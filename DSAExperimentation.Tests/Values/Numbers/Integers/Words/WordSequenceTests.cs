@@ -1,6 +1,6 @@
-using DSAExperimentation.Values.Numbers.Integers;
+using DSAExperimentation.Values.Numbers.Integers.Words;
 
-namespace DSAExperimentation.Tests.Values.Numbers.Integers;
+namespace DSAExperimentation.Tests.Values.Numbers.Integers.Words;
 
 // The two places an integer can keep its words, held to the one contract.
 public sealed partial class WordSequenceTests

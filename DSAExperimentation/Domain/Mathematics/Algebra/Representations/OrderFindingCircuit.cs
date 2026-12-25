@@ -27,7 +27,7 @@ public static class OrderFindingCircuit
             throw new ArgumentOutOfRangeException(nameof(precisionBits));
         }
 
-        if (GreatestCommonDivisor(a, modulus) != 1)
+        if (GreatestCommonDivisor.Of(a, modulus) != 1)
         {
             throw new ArgumentException("The base must be coprime to the modulus.", nameof(a));
         }
@@ -121,17 +121,5 @@ public static class OrderFindingCircuit
         }
 
         return probabilities;
-    }
-
-    private static int GreatestCommonDivisor(int left, int right)
-    {
-        var first = Math.Abs(left);
-        var second = Math.Abs(right);
-        while (second != 0)
-        {
-            (first, second) = (second, first % second);
-        }
-
-        return first;
     }
 }

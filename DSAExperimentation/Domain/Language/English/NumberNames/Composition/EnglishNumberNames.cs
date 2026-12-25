@@ -2,7 +2,9 @@ using System.Globalization;
 using System.Text;
 using DSAExperimentation.Domain.Language.English.NumberNames.Ordinals;
 using DSAExperimentation.Domain.Language.English.NumberNames.Scales;
+using DSAExperimentation.Domain.Mathematics.Algebra.Monoids;
 using DSAExperimentation.Domain.Mathematics.Algebra.Notation;
+using DSAExperimentation.Operations.Monoids;
 
 namespace DSAExperimentation.Domain.Language.English.NumberNames.Composition;
 
@@ -228,17 +230,7 @@ public static class EnglishNumberNames<TScale>
     public static string Percentage(decimal value) =>
         string.Join(Separator, Decimal(value), EnglishOperatorWords.Percent);
 
-    private static ulong PowerOfTen(int digits)
-    {
-        var power = 1UL;
-
-        for (var digit = 0; digit < digits; digit++)
-        {
-            power *= DecimalDigits.Size;
-        }
-
-        return power;
-    }
+    private static ulong PowerOfTen(int digits) => RepeatedCombination.Of<Multiplication<ulong>, ulong>(DecimalDigits.Size, digits);
 
     private static void AppendNonzero<TSink>(ulong magnitude, ref TSink sink)
         where TSink : struct, INumberWordSink

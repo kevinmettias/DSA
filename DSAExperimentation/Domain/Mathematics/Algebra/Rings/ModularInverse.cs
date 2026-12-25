@@ -1,4 +1,5 @@
 using DSAExperimentation.Domain.Mathematics.Algebra.Modulus;
+using DSAExperimentation.Values.Numbers.Integers;
 
 namespace DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 
@@ -29,7 +30,7 @@ public static class ModularInverse
     {
         ArgumentOutOfRangeException.ThrowIfLessThan(modulus, 1);
 
-        var residue = ((value % modulus) + modulus) % modulus;
+        var residue = LeastResidue.Of(value, modulus);
         var (divisor, coefficient, _) = ExtendedEuclid.Of(residue, modulus);
 
         if (divisor != 1)
@@ -37,6 +38,6 @@ public static class ModularInverse
             throw new ArgumentException("A value shares a factor with the modulus, so it has no inverse.", nameof(value));
         }
 
-        return ((coefficient % modulus) + modulus) % modulus;
+        return LeastResidue.Of(coefficient, modulus);
     }
 }

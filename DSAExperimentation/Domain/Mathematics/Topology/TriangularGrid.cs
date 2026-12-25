@@ -1,3 +1,5 @@
+using DSAExperimentation.Values.Numbers.Integers;
+
 namespace DSAExperimentation.Domain.Mathematics.Topology;
 
 // The triangular tiling's cells as a grid: rows of triangles, each row alternating triangles that point
@@ -88,7 +90,7 @@ public readonly struct TriangularGrid
     {
         if (Wraps)
         {
-            cell = (Wrap(row, Rows) * Columns) + Wrap(column, Columns);
+            cell = (LeastResidue.Of(row, Rows) * Columns) + LeastResidue.Of(column, Columns);
             return true;
         }
 
@@ -96,6 +98,4 @@ public readonly struct TriangularGrid
         cell = inside ? (row * Columns) + column : -1;
         return inside;
     }
-
-    private static int Wrap(int index, int length) => ((index % length) + length) % length;
 }

@@ -1,6 +1,7 @@
 using System.Numerics;
 using DSAExperimentation.Domain.Mathematics.Algebra.Modulus;
 using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
+using DSAExperimentation.Values.Numbers.Integers;
 
 namespace DSAExperimentation.Domain.Mathematics.Algebra.Homology;
 
@@ -203,7 +204,7 @@ public static class ResidueRingLinearSystem<TModulus>
         // gcd(d, m): how many values of y solve d y = c when any does; m itself for d = 0.
         private static long Gcd(long pivot) => ExtendedEuclid.Of(pivot, TModulus.Value).Divisor;
 
-        private static long Residue(long value) => ((value % TModulus.Value) + TModulus.Value) % TModulus.Value;
+        private static long Residue(long value) => LeastResidue.Of(value, TModulus.Value);
 
         private static bool TryFindEntry(long[][] rows, int corner, out int row, out int column)
         {
@@ -309,7 +310,7 @@ public static class ResidueRingLinearSystem<TModulus>
             }
         }
 
-        private static long Reduce(long value) => ((value % TModulus.Value) + TModulus.Value) % TModulus.Value;
+        private static long Reduce(long value) => LeastResidue.Of(value, TModulus.Value);
 
         private static long Negate(long residue) => (TModulus.Value - (residue % TModulus.Value)) % TModulus.Value;
 

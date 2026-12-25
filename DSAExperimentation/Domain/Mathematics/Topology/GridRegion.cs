@@ -1,4 +1,5 @@
 using System.Collections.Immutable;
+using DSAExperimentation.Values.Numbers.Integers;
 
 namespace DSAExperimentation.Domain.Mathematics.Topology;
 
@@ -56,7 +57,7 @@ public readonly struct GridRegion(int rows, int columns, bool wraps)
     }
 
     // The cell at a row and column taken modulo the rectangle's sides.
-    private int WrappedCell(int row, int column) => (Wrap(row, rows) * columns) + Wrap(column, columns);
+    private int WrappedCell(int row, int column) => (LeastResidue.Of(row, rows) * columns) + LeastResidue.Of(column, columns);
 
     // The cell at a row and column, or -1 when they lie outside the rectangle.
     private int BoundedCell(int row, int column)
@@ -64,6 +65,4 @@ public readonly struct GridRegion(int rows, int columns, bool wraps)
         var inside = (uint)row < (uint)rows && (uint)column < (uint)columns;
         return inside ? (row * columns) + column : -1;
     }
-
-    private static int Wrap(int index, int length) => ((index % length) + length) % length;
 }

@@ -1,6 +1,6 @@
 using DSAExperimentation.Products.Sequences;
 
-namespace DSAExperimentation.Values.Numbers.Integers;
+namespace DSAExperimentation.Values.Numbers.Integers.Words;
 
 // Where an integer keeps its machine words: a sequence read by position that can also be made from the words of a result.
 // The number is written in base 2^32 with the lowest word first, so position i counts 2^(32·i). How many words there can

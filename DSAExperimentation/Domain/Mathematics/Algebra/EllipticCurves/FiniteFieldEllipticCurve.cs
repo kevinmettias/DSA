@@ -1,4 +1,6 @@
 using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
+using DSAExperimentation.Operations.Monoids;
+using DSAExperimentation.Values.Numbers.Integers;
 
 namespace DSAExperimentation.Domain.Mathematics.Algebra.EllipticCurves;
 
@@ -109,12 +111,12 @@ public readonly struct EllipticCurve
             }
 
             var numerator = Mod(3 * Mod((long)left.X * left.X, P) + A, P);
-            slope = Mod(numerator * Inverse(2L * left.Y, P), P);
+            slope = Mod(numerator * ModularInverse.ByExtendedEuclid(2L * left.Y, P), P);
         }
         else
         {
             var numerator = Mod((long)right.Y - left.Y, P);
-            slope = Mod(numerator * Inverse((long)right.X - left.X, P), P);
+            slope = Mod(numerator * ModularInverse.ByExtendedEuclid((long)right.X - left.X, P), P);
         }
 
         var x = Mod(slope * slope - left.X - right.X, P);
@@ -126,25 +128,8 @@ public readonly struct EllipticCurve
     /// <param name="point">The base point.</param>
     /// <param name="scalar">The nonnegative scalar.</param>
     /// <returns>scalar * point.</returns>
-    public EllipticPoint Multiply(EllipticPoint point, int scalar)
-    {
-        ArgumentOutOfRangeException.ThrowIfNegative(scalar);
-        var result = EllipticPoint.Infinity;
-        var addend = point;
-
-        while (scalar > 0)
-        {
-            if ((scalar & 1) != 0)
-            {
-                result = Add(result, addend);
-            }
-
-            addend = Add(addend, addend);
-            scalar >>= 1;
-        }
-
-        return result;
-    }
+    public EllipticPoint Multiply(EllipticPoint point, int scalar) =>
+        RepeatedCombination.Of(point, scalar, EllipticPoint.Infinity, new ChordAndTangent(this));
 
     /// <summary>Enumerates all affine points on the curve, followed by the point at infinity.</summary>
     /// <returns>The whole point group.</returns>
@@ -176,29 +161,10 @@ public readonly struct EllipticCurve
     // x³ + a x + b as (x² + a) x + b.
     private long RightSide(int x) => Mod(Mod((long)x * x + A, P) * x + B, P);
 
-    private static long Mod(long value, int modulus)
+    private static long Mod(long value, int modulus) => LeastResidue.Of(value, modulus);
+
+    private readonly struct ChordAndTangent(EllipticCurve curve) : IBinaryOperation<EllipticPoint>
     {
-        var remainder = value % modulus;
-        return remainder < 0 ? remainder + modulus : remainder;
-    }
-
-    private static long Inverse(long value, int modulus)
-    {
-        var (oldR, r) = (Mod(value, modulus), (long)modulus);
-        var (oldS, s) = (1L, 0L);
-
-        while (r != 0)
-        {
-            var quotient = oldR / r;
-            (oldR, r) = (r, oldR - quotient * r);
-            (oldS, s) = (s, oldS - quotient * s);
-        }
-
-        if (oldR != 1)
-        {
-            throw new InvalidOperationException("The value is not invertible modulo p.");
-        }
-
-        return Mod(oldS, modulus);
+        public EllipticPoint Combine(EllipticPoint left, EllipticPoint right) => curve.Add(left, right);
     }
 }

@@ -1,6 +1,6 @@
 using System.Numerics;
 
-namespace DSAExperimentation.Values.Numbers.Integers;
+namespace DSAExperimentation.Values.Numbers.Integers.Words;
 
 // The arithmetic taught in school, in base 2^32: sizes only, no signs, lowest word first. Each step works on 64 bits, which
 // hold the product of two words with two more words added to it, so a carry is always one word. The caller gives the span

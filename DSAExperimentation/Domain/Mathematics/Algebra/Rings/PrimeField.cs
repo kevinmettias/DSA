@@ -1,4 +1,5 @@
 using DSAExperimentation.Domain.Mathematics.Algebra.Modulus;
+using DSAExperimentation.Values.Numbers.Integers;
 
 namespace DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 
@@ -40,5 +41,5 @@ public readonly struct PrimeField<TModulus> : IField<long>
     /// <returns>The inverse residue.</returns>
     public static long MultiplicativeInverse(long value) => ModularInverse.ByFermat<TModulus>(value);
 
-    private static long Mod(long value) => ((value % TModulus.Value) + TModulus.Value) % TModulus.Value;
+    private static long Mod(long value) => LeastResidue.Of(value, TModulus.Value);
 }

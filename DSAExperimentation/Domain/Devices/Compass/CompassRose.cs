@@ -1,4 +1,5 @@
 using DSAExperimentation.Domain.Mathematics.Topology;
+using DSAExperimentation.Values.Numbers.Integers;
 
 namespace DSAExperimentation.Domain.Devices.Compass;
 
@@ -49,7 +50,7 @@ public static class CompassRose<TPoints>
     /// <param name="clockwise">How many points to turn clockwise; negative turns anticlockwise.</param>
     /// <returns>The point reached, from 0 below the rose's count.</returns>
     public static int Turn(int point, int clockwise) =>
-        (int)((((long)point + clockwise) % TPoints.Count + TPoints.Count) % TPoints.Count);
+        (int)LeastResidue.Of((long)point + clockwise, TPoints.Count);
 
     /// <summary>Finds the point opposite a point, half a turn away.</summary>
     /// <param name="point">The point, from 0 below the rose's count.</param>

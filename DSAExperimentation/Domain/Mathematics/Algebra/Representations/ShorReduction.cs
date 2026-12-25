@@ -1,4 +1,5 @@
 using DSAExperimentation.Domain.Computing.Pseudorandom;
+using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 
 namespace DSAExperimentation.Domain.Mathematics.Algebra.Representations;
 
@@ -67,9 +68,9 @@ public static class ShorReduction
         }
 
         var candidate = (int)denominator;
-        return PowerModulo(a, candidate, modulus) == 1
+        return (int)ModularPower.Of(a, candidate, modulus) == 1
             ? Enumerable.Range(1, candidate).First(divisor =>
-                candidate % divisor == 0 && PowerModulo(a, divisor, modulus) == 1)
+                candidate % divisor == 0 && (int)ModularPower.Of(a, divisor, modulus) == 1)
             : null;
     }
 
@@ -90,7 +91,7 @@ public static class ShorReduction
         }
 
         // A base that shares a factor would give the answer away without any order, so it is passed over.
-        foreach (var a in Enumerable.Range(2, composite - 3).Where(a => GreatestCommonDivisor(a, composite) == 1))
+        foreach (var a in Enumerable.Range(2, composite - 3).Where(a => GreatestCommonDivisor.Of(a, composite) == 1))
         {
             var (order, _) = FindOrder(a, composite, seed);
 
@@ -99,7 +100,7 @@ public static class ShorReduction
                 continue;
             }
 
-            var factor = GreatestCommonDivisor(PowerModulo(a, order / 2, composite) - 1, composite);
+            var factor = GreatestCommonDivisor.Of((int)ModularPower.Of(a, order / 2, composite) - 1, composite);
 
             if (factor > 1 && factor < composite)
             {
@@ -126,19 +127,4 @@ public static class ShorReduction
 
         return probabilities.Length - 1;
     }
-
-    private static int PowerModulo(int value, int exponent, int modulus)
-    {
-        var result = 1L;
-
-        for (var step = 0; step < exponent; step++)
-        {
-            result = result * value % modulus;
-        }
-
-        return (int)result;
-    }
-
-    private static int GreatestCommonDivisor(int left, int right) =>
-        right == 0 ? left : GreatestCommonDivisor(right, left % right);
 }

@@ -1,5 +1,6 @@
 using DSAExperimentation.Domain.Mathematics.Algebra.Modulus;
 using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
+using DSAExperimentation.Values.Numbers.Integers;
 
 namespace DSAExperimentation.Domain.Mathematics.Algebra.Homology;
 
@@ -209,7 +210,7 @@ public static class ModularLinearSystem<TModulus>
 
     private static long Negate(long residue) => (TModulus.Value - residue) % TModulus.Value;
 
-    private static long Residue(long value) => ((value % TModulus.Value) + TModulus.Value) % TModulus.Value;
+    private static long Residue(long value) => LeastResidue.Of(value, TModulus.Value);
 
     private static int Columns(long[][] matrix)
     {

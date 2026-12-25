@@ -1,3 +1,5 @@
+using DSAExperimentation.Values.Numbers.Integers;
+
 namespace DSAExperimentation.Products.Sequences.SlidingWindow;
 
 /// <summary>A stream event with an event-time timestamp and value.</summary>
@@ -82,8 +84,7 @@ public static class StreamWindowing
 
         foreach (var streamEvent in events)
         {
-            var remainder = streamEvent.Timestamp % slide;
-            var sinceLastStart = remainder < 0 ? remainder + slide : remainder;
+            var sinceLastStart = LeastResidue.Of(streamEvent.Timestamp, slide);
 
             for (var elapsed = sinceLastStart; elapsed < span; elapsed += slide)
             {

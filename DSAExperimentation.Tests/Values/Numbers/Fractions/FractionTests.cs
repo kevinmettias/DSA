@@ -2,9 +2,9 @@ using System.Numerics;
 using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 using DSAExperimentation.Operations.Rings;
 using DSAExperimentation.Values.Numbers.Fractions;
-using DSAExperimentation.Values.Numbers.Integers;
+using DSAExperimentation.Values.Numbers.Integers.Words;
 using Small = DSAExperimentation.Values.Numbers.Fractions.Fraction<DSAExperimentation.Operations.Rings.CheckedInteger<sbyte>, sbyte>;
-using Words = DSAExperimentation.Values.Numbers.Integers.WordInteger<DSAExperimentation.Values.Numbers.Integers.ArrayWords>;
+using Words = DSAExperimentation.Values.Numbers.Integers.Words.WordInteger<DSAExperimentation.Values.Numbers.Integers.Words.ArrayWords>;
 
 namespace DSAExperimentation.Tests.Values.Numbers.Fractions;
 

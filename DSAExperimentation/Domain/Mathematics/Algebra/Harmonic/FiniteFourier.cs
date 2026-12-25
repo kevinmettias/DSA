@@ -1,5 +1,6 @@
 using DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups;
 using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
+using DSAExperimentation.Operations.Monoids;
 
 namespace DSAExperimentation.Domain.Mathematics.Algebra.Harmonic;
 
@@ -31,7 +32,8 @@ public static class FiniteFourier
 
             for (var position = 0; position < order; position++)
             {
-                table[frequency][position] = Power<TField>(primitiveRoot, Exponent<TGroup>(frequency, position));
+                table[frequency][position] = RepeatedCombination.Of<MultiplicativeMonoid<TField, long>, long>(
+                    primitiveRoot, RepeatedCombination.Of<TGroup, int>(frequency, position));
             }
         }
 
@@ -80,7 +82,7 @@ public static class FiniteFourier
         var order = values.Length;
         var inverseRoot = TField.MultiplicativeInverse(primitiveRoot);
         var unscaled = Transform<TGroup, TField>(values, inverseRoot);
-        var orderInField = Scalar<TField>(order);
+        var orderInField = RepeatedCombination.Of<TField, long>(TField.One, order);
         var scale = TField.MultiplicativeInverse(orderInField);
 
         for (var index = 0; index < unscaled.Length; index++)
@@ -116,44 +118,5 @@ public static class FiniteFourier
         }
 
         return InverseTransform<TGroup, TField>(leftTransform, primitiveRoot);
-    }
-
-    private static int Exponent<TGroup>(int frequency, int position)
-        where TGroup : struct, IAbelianGroup<int>
-    {
-        var sum = TGroup.Identity;
-
-        for (var step = 0; step < position; step++)
-        {
-            sum = TGroup.Combine(sum, frequency);
-        }
-
-        return sum;
-    }
-
-    private static long Power<TField>(long value, int exponent)
-        where TField : struct, IField<long>
-    {
-        var result = TField.One;
-
-        for (var step = 0; step < exponent; step++)
-        {
-            result = TField.Multiply(result, value);
-        }
-
-        return result;
-    }
-
-    private static long Scalar<TField>(int value)
-        where TField : struct, IField<long>
-    {
-        var result = TField.Identity;
-
-        for (var step = 0; step < value; step++)
-        {
-            result = TField.Combine(result, TField.One);
-        }
-
-        return result;
     }
 }

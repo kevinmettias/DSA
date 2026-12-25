@@ -1,3 +1,5 @@
+using DSAExperimentation.Values.Numbers.Integers;
+
 namespace DSAExperimentation.Mechanisms.Timed;
 
 // The review's deadline family (the architecture review of 2026-12-04, its Mechanisms family), its
@@ -125,5 +127,5 @@ public sealed class BucketedDeadlineQueue<TItem> : IDeadlineQueue<TItem>
         _latest = now;
     }
 
-    private int BucketOf(long moment) => (int)(((moment % _capacity) + _capacity) % _capacity);
+    private int BucketOf(long moment) => (int)LeastResidue.Of(moment, _capacity);
 }

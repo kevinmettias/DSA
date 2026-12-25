@@ -1,3 +1,5 @@
+using DSAExperimentation.Values.Numbers.Integers;
+
 namespace DSAExperimentation.Mechanisms.RateLimiters;
 
 // The review's expiration family (the architecture review of 2026-12-04, its Mechanisms family) names
@@ -71,5 +73,5 @@ public sealed class SlidingWindowLimiter(int limit, int windowLength) : ISliding
         return total;
     }
 
-    private int SlotOf(int moment) => (int)(((long)moment % _windowLength + _windowLength) % _windowLength);
+    private int SlotOf(int moment) => LeastResidue.Of(moment, _windowLength);
 }

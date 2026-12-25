@@ -1,3 +1,5 @@
+using DSAExperimentation.Values.Numbers.Integers;
+
 namespace DSAExperimentation.Products.Sequences.Text;
 
 // Precomputes a polynomial rolling hash over a fixed text in O(text.Length), then
@@ -158,7 +160,7 @@ public sealed class RollingHash
     {
         var end = lane.PrefixHashes[start + length];
         var scaledStart = lane.PrefixHashes[start] * lane.Powers[length] % lane.Modulus;
-        return Normalize(end - scaledStart, lane.Modulus);
+        return LeastResidue.Of(end - scaledStart, lane.Modulus);
     }
 
     private static LaneState BuildLane(ReadOnlySpan<char> text, IEqualityComparer<char> comparer, RollingHashLane lane)
@@ -170,14 +172,12 @@ public sealed class RollingHash
         for (var i = 0; i < text.Length; i++)
         {
             var code = comparer.GetHashCode(text[i]);
-            prefixHashes[i + 1] = (prefixHashes[i] * lane.Base + Normalize(code, lane.Modulus)) % lane.Modulus;
+            prefixHashes[i + 1] = (prefixHashes[i] * lane.Base + LeastResidue.Of(code, lane.Modulus)) % lane.Modulus;
             powers[i + 1] = powers[i] * lane.Base % lane.Modulus;
         }
 
         return new LaneState(prefixHashes, powers, lane.Modulus);
     }
-
-    private static long Normalize(long value, long modulus) => ((value % modulus) + modulus) % modulus;
 
     // Bundles one lane's derived arrays with its modulus - the same "group state
     // Combine/BuildLane need beyond their own parameters" role

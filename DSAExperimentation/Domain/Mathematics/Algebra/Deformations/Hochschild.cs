@@ -1,5 +1,7 @@
 using DSAExperimentation.Domain.Mathematics.Algebra.Modules;
 using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
+using DSAExperimentation.Operations.Monoids;
+using DSAExperimentation.Operations.Rings;
 
 namespace DSAExperimentation.Domain.Mathematics.Algebra.Deformations;
 
@@ -190,17 +192,8 @@ public static class HochschildCohomology<TElement, TField>
         return index;
     }
 
-    private static int Power(int size, int exponent)
-    {
-        var power = 1;
-
-        for (var count = 0; count < exponent; count++)
-        {
-            power = checked(power * size);
-        }
-
-        return power;
-    }
+    private static int Power(int size, int exponent) =>
+        RepeatedCombination.Of<MultiplicativeMonoid<CheckedInteger<int>, int>, int>(size, exponent);
 
     private static bool IsZero(TElement value) => EqualityComparer<TElement>.Default.Equals(value, TField.Identity);
 

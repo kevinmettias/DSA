@@ -1,4 +1,6 @@
 using DSAExperimentation.Domain.Mathematics.Algebra.Modulus;
+using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
+using DSAExperimentation.Values.Numbers.Integers;
 
 namespace DSAExperimentation.Domain.Mathematics.Algebra.Polynomials;
 
@@ -176,12 +178,7 @@ public sealed class MultivariatePolynomial<TModulus>
         return FromTerms(value.VariableCount, terms);
     }
 
-    private static long Mod(long value)
-    {
-        var modulus = TModulus.Value;
-        var residue = value % modulus;
-        return residue < 0 ? residue + modulus : residue;
-    }
+    private static long Mod(long value) => LeastResidue.Of(value, TModulus.Value);
 
     private static void RequireSameVariables(
         MultivariatePolynomial<TModulus> left, MultivariatePolynomial<TModulus> right)
@@ -304,7 +301,7 @@ public static class GroebnerBasis<TModulus>
             var factorExponents = leading.Exponents
                 .Zip(divisorLeading.Exponents, (exponent, divided) => exponent - divided)
                 .ToArray();
-            var factorCoefficient = checked(leading.Coefficient * Inverse(divisorLeading.Coefficient) % TModulus.Value);
+            var factorCoefficient = checked(leading.Coefficient * ModularInverse.ByFermat<TModulus>(divisorLeading.Coefficient) % TModulus.Value);
             remaining = MultivariatePolynomial<TModulus>.Subtract(
                 remaining,
                 MultivariatePolynomial<TModulus>.MultiplyByMonomial(divisor, factorExponents, factorCoefficient));
@@ -335,9 +332,9 @@ public static class GroebnerBasis<TModulus>
         }
 
         var left = MultivariatePolynomial<TModulus>.MultiplyByMonomial(
-            first, firstFactor, Inverse(firstLead.Coefficient));
+            first, firstFactor, ModularInverse.ByFermat<TModulus>(firstLead.Coefficient));
         var right = MultivariatePolynomial<TModulus>.MultiplyByMonomial(
-            second, secondFactor, Inverse(secondLead.Coefficient));
+            second, secondFactor, ModularInverse.ByFermat<TModulus>(secondLead.Coefficient));
         return MultivariatePolynomial<TModulus>.Subtract(left, right);
     }
 
@@ -352,26 +349,5 @@ public static class GroebnerBasis<TModulus>
         }
 
         return true;
-    }
-
-    private static long Inverse(long value)
-    {
-        var modulus = TModulus.Value;
-        var result = 1L;
-        var baseValue = value % modulus;
-        var exponent = modulus - 2;
-
-        while (exponent > 0)
-        {
-            if ((exponent & 1) == 1)
-            {
-                result = result * baseValue % modulus;
-            }
-
-            baseValue = baseValue * baseValue % modulus;
-            exponent >>= 1;
-        }
-
-        return result;
     }
 }

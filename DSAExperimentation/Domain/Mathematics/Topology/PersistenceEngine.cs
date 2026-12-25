@@ -1,5 +1,6 @@
 using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 using DSAExperimentation.Domain.Mathematics.Algebra.Modulus;
+using DSAExperimentation.Values.Numbers.Integers;
 
 namespace DSAExperimentation.Domain.Mathematics.Topology;
 
@@ -110,7 +111,7 @@ public static class PersistenceEngine
     // A column holds only the rows that are not 0, so that its last row is a pivot and a column of zeros is empty.
     private static void Add(Dictionary<int, long> column, int row, long value, long modulus)
     {
-        var sum = PrimeFieldMod(column.GetValueOrDefault(row) + PrimeFieldMod(value, modulus), modulus);
+        var sum = LeastResidue.Of(column.GetValueOrDefault(row) + LeastResidue.Of(value, modulus), modulus);
 
         if (sum == 0)
         {
@@ -145,6 +146,4 @@ public static class PersistenceEngine
 
         return column;
     }
-
-    private static long PrimeFieldMod(long value, long modulus) => ((value % modulus) + modulus) % modulus;
 }

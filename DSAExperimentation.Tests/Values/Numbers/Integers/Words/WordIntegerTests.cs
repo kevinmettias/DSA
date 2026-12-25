@@ -1,7 +1,7 @@
 using System.Numerics;
-using DSAExperimentation.Values.Numbers.Integers;
+using DSAExperimentation.Values.Numbers.Integers.Words;
 
-namespace DSAExperimentation.Tests.Values.Numbers.Integers;
+namespace DSAExperimentation.Tests.Values.Numbers.Integers.Words;
 
 // The integer built from words against BigInteger, which shares no code with it: on every pair of numbers near a power of
 // the word size, where a carry or a borrow runs through whole words, and on generated ones. Words of all zeros and all ones

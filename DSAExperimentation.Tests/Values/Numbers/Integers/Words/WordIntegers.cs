@@ -1,5 +1,5 @@
 using System.Numerics;
-using DSAExperimentation.Values.Numbers.Integers;
+using DSAExperimentation.Values.Numbers.Integers.Words;
 
 namespace DSAExperimentation.Tests;
 

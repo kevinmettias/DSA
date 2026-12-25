@@ -3,7 +3,7 @@ using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 namespace DSAExperimentation.Domain.Mathematics.Algebra.Representations;
 
 /// <summary>The complex number field as a scalar witness for qubit vector spaces.</summary>
-public readonly struct ComplexField : DSAExperimentation.Domain.Mathematics.Algebra.Rings.IField<Complex>
+public readonly struct ComplexField : IField<Complex>
 {
     /// <inheritdoc/>
     public static Complex Identity => Complex.Zero;
@@ -21,13 +21,5 @@ public readonly struct ComplexField : DSAExperimentation.Domain.Mathematics.Alge
     public static Complex Multiply(Complex left, Complex right) => left * right;
 
     /// <inheritdoc/>
-    public static Complex MultiplicativeInverse(Complex value)
-    {
-        if (value == Complex.Zero)
-        {
-            throw new DivideByZeroException("Zero has no multiplicative inverse.");
-        }
-
-        return Complex.Reciprocal(value);
-    }
+    public static Complex MultiplicativeInverse(Complex value) => Complex.MultiplicativeInverse(value);
 }

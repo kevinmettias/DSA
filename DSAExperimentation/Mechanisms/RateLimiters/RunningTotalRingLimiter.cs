@@ -1,3 +1,5 @@
+using DSAExperimentation.Values.Numbers.Integers;
+
 namespace DSAExperimentation.Mechanisms.RateLimiters;
 
 // The ring with its sum kept (program S; the dedicated arm run 25 asked for): SlidingWindowLimiter's one slot per moment
@@ -61,5 +63,5 @@ public sealed class RunningTotalRingLimiter : ISlidingWindowLimiter
         _latest = now;
     }
 
-    private int SlotOf(long moment) => (int)((moment % _windowLength + _windowLength) % _windowLength);
+    private int SlotOf(long moment) => (int)LeastResidue.Of(moment, _windowLength);
 }

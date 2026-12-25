@@ -1,3 +1,5 @@
+using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
+
 namespace DSAExperimentation.Domain.Mathematics.Algebra.Representations;
 
 /// <summary>Classical multiplicative order finding used as Shor's period-finding witness.</summary>
@@ -19,7 +21,7 @@ public static class ShorsAlgorithm
             throw new ArgumentOutOfRangeException(nameof(a));
         }
 
-        if (GreatestCommonDivisor(a, modulus) != 1)
+        if (GreatestCommonDivisor.Of(a, modulus) != 1)
         {
             throw new ArgumentException("The base must be coprime to the modulus.", nameof(a));
         }
@@ -50,9 +52,9 @@ public static class ShorsAlgorithm
 
         for (var a = 2; a < composite; a++)
         {
-            if (GreatestCommonDivisor(a, composite) != 1)
+            if (GreatestCommonDivisor.Of(a, composite) != 1)
             {
-                var factor = GreatestCommonDivisor(a, composite);
+                var factor = GreatestCommonDivisor.Of(a, composite);
                 if (factor > 1 && factor < composite)
                 {
                     return (factor, composite / factor);
@@ -67,19 +69,19 @@ public static class ShorsAlgorithm
                 continue;
             }
 
-            var root = PowModulo(a, order / 2, composite);
+            var root = (int)ModularPower.Of(a, order / 2, composite);
             if (root == 1 || root == composite - 1)
             {
                 continue;
             }
 
-            var first = GreatestCommonDivisor(root - 1, composite);
+            var first = GreatestCommonDivisor.Of(root - 1, composite);
             if (first > 1 && first < composite)
             {
                 return (first, composite / first);
             }
 
-            var second = GreatestCommonDivisor(root + 1, composite);
+            var second = GreatestCommonDivisor.Of(root + 1, composite);
             if (second > 1 && second < composite)
             {
                 return (second, composite / second);
@@ -87,36 +89,5 @@ public static class ShorsAlgorithm
         }
 
         return null;
-    }
-
-    private static int PowModulo(int baseValue, int exponent, int modulus)
-    {
-        long result = 1;
-        long value = baseValue % modulus;
-        var power = exponent;
-        while (power > 0)
-        {
-            if ((power & 1) == 1)
-            {
-                result = (result * value) % modulus;
-            }
-
-            value = (value * value) % modulus;
-            power >>= 1;
-        }
-
-        return (int)result;
-    }
-
-    private static int GreatestCommonDivisor(int left, int right)
-    {
-        var first = Math.Abs(left);
-        var second = Math.Abs(right);
-        while (second != 0)
-        {
-            (first, second) = (second, first % second);
-        }
-
-        return first;
     }
 }

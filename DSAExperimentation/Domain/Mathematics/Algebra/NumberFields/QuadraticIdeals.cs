@@ -1,4 +1,6 @@
 using System.Numerics;
+using DSAExperimentation.Operations.Rings;
+using DSAExperimentation.Values.Numbers.Integers;
 
 namespace DSAExperimentation.Domain.Mathematics.Algebra.NumberFields;
 
@@ -143,26 +145,16 @@ public readonly struct QuadraticIntegerRing(int squareFreeD)
             throw new ArgumentException("The generators do not span a full-rank ideal lattice.", nameof(generators));
         }
 
-        var reducedY = ((horizontalY % vertical) + vertical) % vertical;
+        var reducedY = LeastResidue.Of(horizontalY, vertical);
 
         return new QuadraticIdeal((int)horizontalX, (int)reducedY, (int)vertical);
     }
 
     private static (BigInteger Gcd, BigInteger S, BigInteger T) ExtendedGcd(BigInteger left, BigInteger right)
     {
-        var (oldR, r) = (left, right);
-        var (oldS, s) = (BigInteger.One, BigInteger.Zero);
-        var (oldT, t) = (BigInteger.Zero, BigInteger.One);
+        var (divisor, s, t) = EuclideanAlgorithm.WithCoefficients<CheckedInteger<BigInteger>, BigInteger>(left, right);
 
-        while (!r.IsZero)
-        {
-            var quotient = oldR / r;
-            (oldR, r) = (r, oldR - quotient * r);
-            (oldS, s) = (s, oldS - quotient * s);
-            (oldT, t) = (t, oldT - quotient * t);
-        }
-
-        return oldR.Sign < 0 ? (-oldR, -oldS, -oldT) : (oldR, oldS, oldT);
+        return divisor.Sign < 0 ? (-divisor, -s, -t) : (divisor, s, t);
     }
 }
 

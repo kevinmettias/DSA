@@ -1,4 +1,4 @@
-namespace DSAExperimentation.Values.Numbers.Integers;
+namespace DSAExperimentation.Values.Numbers.Integers.Words;
 
 // As many words as a result needs, in an array of their own. An integer kept here has no largest value.
 /// <summary>Words in an array of just the length they need.</summary>

@@ -1,4 +1,5 @@
 using System.Collections.Immutable;
+using DSAExperimentation.Values.Numbers.Integers;
 
 namespace DSAExperimentation.Domain.Mathematics.Topology;
 
@@ -81,7 +82,7 @@ public readonly struct LatticeBox
 
             if (Wraps)
             {
-                moved = ((moved % side) + side) % side;
+                moved = LeastResidue.Of(moved, side);
             }
             else if ((uint)moved >= (uint)side)
             {

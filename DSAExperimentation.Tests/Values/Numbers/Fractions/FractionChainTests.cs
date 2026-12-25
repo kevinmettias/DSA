@@ -8,8 +8,8 @@ using DSAExperimentation.Relations.Graphs.Adjacency;
 using DSAExperimentation.Tests.Operations.Fixtures;
 using DSAExperimentation.Values.Numbers;
 using DSAExperimentation.Values.Numbers.Fractions;
-using DSAExperimentation.Values.Numbers.Integers;
-using Integer = DSAExperimentation.Values.Numbers.Integers.WordInteger<DSAExperimentation.Values.Numbers.Integers.ArrayWords>;
+using DSAExperimentation.Values.Numbers.Integers.Words;
+using Integer = DSAExperimentation.Values.Numbers.Integers.Words.WordInteger<DSAExperimentation.Values.Numbers.Integers.Words.ArrayWords>;
 
 namespace DSAExperimentation.Tests.Values.Numbers.Fractions;
 

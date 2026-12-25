@@ -2,7 +2,7 @@ using System.Globalization;
 using DSAExperimentation.Domain.Mathematics.Relation;
 using DSAExperimentation.Operations.Rings;
 
-namespace DSAExperimentation.Values.Numbers.Integers;
+namespace DSAExperimentation.Values.Numbers.Integers.Words;
 
 // An integer of any size, built from an indexed sequence of machine words and a sign. The arithmetic is WordArithmetic's,
 // and where the words are kept is the one choice: ArrayWords for a number of any size, FourWords for one of at most 128

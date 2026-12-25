@@ -1,6 +1,8 @@
+using DSAExperimentation.Operations.Monoids;
+
 namespace DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 
-// value^exponent mod modulus by repeated squaring, O(log exponent) - the algorithm. Which modulus a
+// value^exponent mod modulus by repeated squaring, which RepeatedCombination does. Which modulus a
 // problem reports in is not part of it: LeetCode's 1_000_000_007 is LeetCodeModulus, at the
 // LeetCode tier's root, and its callers pass it in - the split 17.6 draws between a classic
 // algorithm and the convention that pins its content.
@@ -22,22 +24,11 @@ public static class ModularPower
     /// The power modulo the modulus, with C#'s % sign rule: a negative base can give a negative result.
     /// </returns>
     /// <exception cref="DivideByZeroException">Thrown when <paramref name="modulus"/> is 0.</exception>
-    public static long Of(long value, long exponent, long modulus)
+    public static long Of(long value, long exponent, long modulus) =>
+        RepeatedCombination.Of(value % modulus, Math.Max(exponent, 0), 1 % modulus, new Product(modulus));
+
+    private readonly struct Product(long modulus) : IBinaryOperation<long>
     {
-        var result = 1 % modulus;
-        value %= modulus;
-
-        while (exponent > 0)
-        {
-            if ((exponent & 1) == 1)
-            {
-                result = result * value % modulus;
-            }
-
-            value = value * value % modulus;
-            exponent >>= 1;
-        }
-
-        return result;
+        public long Combine(long left, long right) => left * right % modulus;
     }
 }

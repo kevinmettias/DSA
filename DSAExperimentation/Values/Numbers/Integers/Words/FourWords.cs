@@ -1,6 +1,6 @@
 using System.Runtime.CompilerServices;
 
-namespace DSAExperimentation.Values.Numbers.Integers;
+namespace DSAExperimentation.Values.Numbers.Integers.Words;
 
 // Up to four words inside the value itself, so nothing is allocated. An integer kept here goes up to 2^128 − 1 on either
 // side of 0, and a result beyond that is refused.
