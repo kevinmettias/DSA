@@ -1,6 +1,6 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 using DSAExperimentation.Products.Sequences.Arrays;
 using DSAExperimentation.Relations.Maps;
+using DSAExperimentation.Values.Numbers.Integers.PrimeNumbers;
 
 namespace DSAExperimentation.LeetCode.Solutions.MaximizeCountOfDistinctPrimesAfterSplit;
 

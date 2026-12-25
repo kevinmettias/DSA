@@ -1,6 +1,6 @@
 using System.Numerics;
 using DSAExperimentation.Domain.Mathematics.Algebra.Harmonic;
-using Complex = DSAExperimentation.Domain.Mathematics.Algebra.Rings.Complex;
+using Complex = DSAExperimentation.Values.Numbers.ComplexNumbers.Complex;
 
 namespace DSAExperimentation.Domain.Mathematics.Algebra.Representations;
 

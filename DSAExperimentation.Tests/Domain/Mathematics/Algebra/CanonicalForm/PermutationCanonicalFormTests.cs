@@ -1,5 +1,5 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Permutations;
 using DSAExperimentation.Domain.Mathematics.Algebra.CanonicalForm;
+using DSAExperimentation.Transformations.Permutations;
 
 namespace DSAExperimentation.Tests.Domain.Mathematics.Algebra.CanonicalForm;
 

@@ -1,6 +1,5 @@
 using System.Numerics;
-
-using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
+using DSAExperimentation.Operations.Semirings.Rings;
 
 namespace DSAExperimentation.Domain.Mathematics.Algebra.Polynomials;
 

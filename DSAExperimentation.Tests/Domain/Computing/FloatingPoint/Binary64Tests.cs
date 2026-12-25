@@ -1,6 +1,6 @@
 using System.Numerics;
 using DSAExperimentation.Domain.Computing.FloatingPoint;
-using DSAExperimentation.Domain.Mathematics.Algebra.ExtendedReal;
+using DSAExperimentation.Values.Numbers.ExtendedReals;
 
 namespace DSAExperimentation.Tests.Domain.Computing.FloatingPoint;
 

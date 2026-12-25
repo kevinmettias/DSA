@@ -2,9 +2,8 @@ using System.Globalization;
 using System.Text;
 using DSAExperimentation.Domain.Language.English.NumberNames.Ordinals;
 using DSAExperimentation.Domain.Language.English.NumberNames.Scales;
-using DSAExperimentation.Domain.Mathematics.Algebra.Monoids;
-using DSAExperimentation.Domain.Mathematics.Algebra.Notation;
 using DSAExperimentation.Operations.Monoids;
+using DSAExperimentation.Values.Numbers.Notation;
 
 namespace DSAExperimentation.Domain.Language.English.NumberNames.Composition;
 

@@ -1,6 +1,6 @@
 using DSAExperimentation.Domain.Devices.Clock;
-using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 using DSAExperimentation.Domain.Mathematics.Topology;
+using DSAExperimentation.Values.Numbers.Fractions;
 
 namespace DSAExperimentation.Tests.Domain.Devices.Clock;
 

@@ -1,4 +1,4 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Permutations;
+using DSAExperimentation.Transformations.Permutations;
 
 namespace DSAExperimentation.Domain.Games.SlidingPuzzle;
 
@@ -19,7 +19,7 @@ namespace DSAExperimentation.Domain.Games.SlidingPuzzle;
 // is solvable exactly when the permutation is even with the empty cell on an odd row counted from
 // the bottom, or odd with it on an even row, as the solved board's identity on row 1 is. Half of
 // all arrangements are solvable either way. The parity comes from the permutation's cycles
-// (Domain/Mathematics/Algebra/Monoids/Groups/Permutations), and is the parity of the inversions,
+// (Transformations/Permutations), and is the parity of the inversions,
 // the pairs of tiles out of order, which InversionCount counts.
 /// <summary>The arrangements of a sliding puzzle, the slides between them, and which can be solved.</summary>
 /// <typeparam name="TBoard">The board's shape.</typeparam>

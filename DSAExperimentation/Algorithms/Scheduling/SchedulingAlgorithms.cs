@@ -1,4 +1,4 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
+using DSAExperimentation.Operations.Semirings;
 using DSAExperimentation.Relations.Graphs;
 
 namespace DSAExperimentation.Algorithms.Scheduling;

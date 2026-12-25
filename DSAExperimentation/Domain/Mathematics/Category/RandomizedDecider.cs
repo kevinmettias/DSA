@@ -1,5 +1,5 @@
 using System.Numerics;
-using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
+using DSAExperimentation.Values.Numbers.Fractions;
 
 namespace DSAExperimentation.Domain.Mathematics.Category;
 

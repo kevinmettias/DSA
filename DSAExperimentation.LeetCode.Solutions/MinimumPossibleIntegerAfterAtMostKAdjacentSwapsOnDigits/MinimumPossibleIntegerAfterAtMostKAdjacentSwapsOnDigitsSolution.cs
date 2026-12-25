@@ -1,6 +1,6 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups;
-using DSAExperimentation.Domain.Mathematics.Algebra.Notation;
+using DSAExperimentation.Operations.Monoids.Groups;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick;
+using DSAExperimentation.Values.Numbers.Notation;
 using RepoIntQueue = DSAExperimentation.Products.Sequences.Deques.Queues.Queue<int>;
 
 namespace DSAExperimentation.LeetCode.Solutions.MinimumPossibleIntegerAfterAtMostKAdjacentSwapsOnDigits;

@@ -1,5 +1,5 @@
 using System.Numerics;
-using DSAExperimentation.Domain.Mathematics.Algebra.Monoids;
+using DSAExperimentation.Operations.Monoids;
 
 namespace DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Segment;
 

@@ -1,5 +1,4 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Modulus;
-using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
+using DSAExperimentation.Operations.Semirings.Rings.Residues;
 using DSAExperimentation.Values.Numbers.Integers;
 
 namespace DSAExperimentation.Domain.Mathematics.Algebra.Homology;

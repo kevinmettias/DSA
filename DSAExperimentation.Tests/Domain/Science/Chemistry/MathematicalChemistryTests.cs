@@ -1,7 +1,6 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Modulus;
 using DSAExperimentation.Domain.Mathematics.Algebra.Polynomials;
-using DSAExperimentation.Domain.Mathematics.Algebra.Representations;
 using DSAExperimentation.Domain.Science.Chemistry;
+using DSAExperimentation.Operations.Semirings.Rings.Residues;
 
 namespace DSAExperimentation.Tests.Domain.Science.Chemistry;
 

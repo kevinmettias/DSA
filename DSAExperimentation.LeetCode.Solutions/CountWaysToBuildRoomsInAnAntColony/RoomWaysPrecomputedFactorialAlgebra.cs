@@ -1,6 +1,6 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees;
 using DSAExperimentation.Relations.Graphs.Folding;
+using DSAExperimentation.Values.Numbers.Integers.Binomials;
 
 namespace DSAExperimentation.LeetCode.Solutions.CountWaysToBuildRoomsInAnAntColony;
 

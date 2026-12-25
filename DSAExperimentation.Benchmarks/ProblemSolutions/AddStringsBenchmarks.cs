@@ -1,5 +1,5 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Notation;
 using DSAExperimentation.LeetCode.Solutions.AddStrings;
+using DSAExperimentation.Values.Numbers.Notation;
 
 namespace DSAExperimentation.Benchmarks.ProblemSolutions;
 

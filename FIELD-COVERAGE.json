@@ -640,7 +640,7 @@
       ],
       "notes": "U1-U56 lattice, fields, sets, orders, maps and worked witnesses.",
       "tests": [
-        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Monoids/Groups/FiniteGroupTests.cs",
+        "DSAExperimentation.Tests/Operations/Monoids/Groups/FiniteGroupTests.cs",
         "DSAExperimentation.Tests/Domain/Mathematics/Relation/FixedPointLawTests.cs",
         "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Homology/SimplicialComplexTests.cs",
         "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Homology/FiniteChainHomologyTests.cs",
@@ -803,7 +803,7 @@
         "DSAExperimentation/Domain/Mathematics/Algebra/Representations/U1Connection.cs",
         "DSAExperimentation/Domain/Mathematics/Algebra/Representations/U1FieldStrength.cs",
         "DSAExperimentation/Domain/Mathematics/Algebra/Representations/StandardModel.cs",
-        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ComplexField.cs",
+        "DSAExperimentation/Operations/Semirings/Rings/Fields/ComplexField.cs",
         "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QubitOperations.cs",
         "DSAExperimentation/Domain/Mathematics/Algebra/Representations/TightBinding.cs",
         "DSAExperimentation/Domain/Mathematics/Algebra/Representations/BlochBand.cs",

@@ -1,7 +1,7 @@
 using DSAExperimentation.Domain.Games.LightsOut;
-using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 using DSAExperimentation.Domain.Mathematics.Algebra;
 using DSAExperimentation.Domain.Mathematics.Algebra.LinearCode;
+using DSAExperimentation.Operations.Semirings.Rings.Residues;
 
 namespace DSAExperimentation.Tests.Domain.Mathematics.Algebra.LinearCode;
 

@@ -1,5 +1,5 @@
 using DSAExperimentation.Domain.Mathematics.Algebra.Dirichlet;
-using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
+using DSAExperimentation.Operations.Semirings.Rings;
 
 namespace DSAExperimentation.Tests.Domain.Mathematics.Algebra.Dirichlet;
 

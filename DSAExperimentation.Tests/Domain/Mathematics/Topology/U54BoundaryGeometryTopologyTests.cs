@@ -1,5 +1,6 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
 using DSAExperimentation.Domain.Mathematics.Topology;
+using DSAExperimentation.Operations.Semirings;
+using DSAExperimentation.Values.Numbers.DualNumbers;
 
 namespace DSAExperimentation.Tests.Domain.Mathematics.Topology;
 

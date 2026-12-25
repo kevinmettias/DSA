@@ -1,7 +1,7 @@
 using System.Numerics;
 using DSAExperimentation.Domain.Computing.FloatingPoint;
 using DSAExperimentation.Domain.Mathematics.Algebra.Modules;
-using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
+using DSAExperimentation.Operations.Semirings.Rings.Fields;
 using DSAExperimentation.Relations.Graphs;
 
 namespace DSAExperimentation.Domain.Mathematics.Topology;

@@ -1,5 +1,3 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
-
 namespace DSAExperimentation.Domain.Mathematics.Algebra.Representations;
 
 /// <summary>A reversible quantum gate on one or two qubits.</summary>

@@ -1,5 +1,3 @@
-using DSAExperimentation.Domain.Mathematics.Topology;
-
 namespace DSAExperimentation.Domain.Mathematics.Topology.Equivalences;
 
 // Fixed polyforms: no turn and no turning over, so two pieces are the same only when one is a

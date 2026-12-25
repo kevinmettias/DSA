@@ -1,5 +1,5 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Monoids;
 using DSAExperimentation.Experiments.Declarations;
+using DSAExperimentation.Operations.Monoids;
 using DSAExperimentation.Products.Sequences.Aggregates;
 using DSAExperimentation.Products.Sequences.Substrings;
 using DSAExperimentation.Products.Sequences.Text;

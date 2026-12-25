@@ -1,6 +1,6 @@
 using System.Numerics;
-using DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
 using DSAExperimentation.Domain.Mathematics.Category;
+using DSAExperimentation.Operations.Semirings;
 
 namespace DSAExperimentation.Tests.Domain.Mathematics.Category;
 

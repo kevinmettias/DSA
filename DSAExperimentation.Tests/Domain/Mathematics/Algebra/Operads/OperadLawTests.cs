@@ -1,10 +1,11 @@
 using DSAExperimentation.Domain.Mathematics.Algebra.Lie;
 using DSAExperimentation.Domain.Mathematics.Algebra.Modules;
-using DSAExperimentation.Domain.Mathematics.Algebra.Monoids;
-using DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Permutations;
 using DSAExperimentation.Domain.Mathematics.Algebra.Operads;
-using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
+using DSAExperimentation.Operations.Monoids;
+using DSAExperimentation.Operations.Semirings.Rings.Residues;
 using DSAExperimentation.Tests.Domain.Mathematics.Algebra.Homology.Fixtures;
+using DSAExperimentation.Transformations.Permutations;
+using DSAExperimentation.Values.Numbers.Fractions;
 
 namespace DSAExperimentation.Tests.Domain.Mathematics.Algebra.Operads;
 

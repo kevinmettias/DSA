@@ -1,6 +1,6 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 using DSAExperimentation.LeetCode;
 using DSAExperimentation.LeetCode.Solutions.CountValidSequences;
+using DSAExperimentation.Values.Numbers.Integers.Binomials;
 
 namespace DSAExperimentation.Benchmarks.ProblemSolutions;
 

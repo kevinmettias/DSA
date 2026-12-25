@@ -1,8 +1,7 @@
 using DSAExperimentation.Domain.Mathematics.Algebra.Modules;
-using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
-using DSAExperimentation.Domain.Mathematics.Topology;
-using DSAExperimentation.Domain.Mathematics.Algebra.Modulus;
 using DSAExperimentation.Domain.Mathematics.Relation;
+using DSAExperimentation.Domain.Mathematics.Topology;
+using DSAExperimentation.Operations.Semirings.Rings.Residues;
 
 namespace DSAExperimentation.Tests.Domain.Mathematics.Topology;
 

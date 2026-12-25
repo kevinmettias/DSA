@@ -1,6 +1,6 @@
 using DSAExperimentation.Domain.Mathematics.Algebra.Homology;
 using DSAExperimentation.Domain.Mathematics.Algebra.Modules;
-using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
+using DSAExperimentation.Values.Numbers.Fractions;
 
 namespace DSAExperimentation.Domain.Mathematics.Topology;
 

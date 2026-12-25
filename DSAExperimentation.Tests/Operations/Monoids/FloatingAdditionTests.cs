@@ -1,5 +1,3 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Monoids;
-using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 using DSAExperimentation.Operations.Aggregation;
 using DSAExperimentation.Operations.Monoids;
 using DSAExperimentation.Products.Sequences.Aggregates;
@@ -7,6 +5,7 @@ using DSAExperimentation.Products.Sequences.Scans;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Segment;
 using DSAExperimentation.Tests.Operations.Fixtures;
 using DSAExperimentation.Values.Numbers;
+using DSAExperimentation.Values.Numbers.Fractions;
 
 namespace DSAExperimentation.Tests.Operations.Monoids;
 
@@ -104,7 +103,7 @@ public sealed partial class FloatingAdditionTests
     {
         Assert.Equal(Math.ScaleB(1, -53), RoundoffOf<FloatingAddition<double>, double>());
         Assert.Equal(Math.ScaleB(1, -24), RoundoffOf<FloatingAddition<float>, float>());
-        Assert.Equal(0, RoundoffOf<DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<int>, int>());
+        Assert.Equal(0, RoundoffOf<DSAExperimentation.Operations.Monoids.Groups.Addition<int>, int>());
         Assert.Equal(0, RoundoffOf<Maximum<double>, double>());
         Assert.Equal(0, RoundoffOf<Concatenation, string>());
     }

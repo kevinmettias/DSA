@@ -63,7 +63,7 @@ public sealed partial class LibraryValueCopiesTests
     [Fact]
     public void In_PowerOfTen_IsACopy()
         => Assert.Contains(
-            new LibraryValueCopies.Copy("DSAExperimentation.LeetCode.Solutions.Probe.ProbeSolution.Bound", "DSAExperimentation.Domain.Mathematics.Algebra.Notation.Permille.PartsPerWhole"),
+            new LibraryValueCopies.Copy("DSAExperimentation.LeetCode.Solutions.Probe.ProbeSolution.Bound", "DSAExperimentation.Values.Numbers.Notation.Permille.PartsPerWhole"),
             CopiesIn("private const int Bound = 1_000;"));
 
     // The harness's copies count as a solution's do: 26 shares no word with EnglishLetters.Size.
@@ -82,7 +82,7 @@ public sealed partial class LibraryValueCopiesTests
     [Fact]
     public void InHarness_PowerOfTenSharingASubjectWord_IsACopy()
         => Assert.Contains(
-            new LibraryValueCopies.Copy("DSAExperimentation.Benchmarks.Probe.ProbeBenchmarks.PermilleScale", "DSAExperimentation.Domain.Mathematics.Algebra.Notation.Permille.PartsPerWhole"),
+            new LibraryValueCopies.Copy("DSAExperimentation.Benchmarks.Probe.ProbeBenchmarks.PermilleScale", "DSAExperimentation.Values.Numbers.Notation.Permille.PartsPerWhole"),
             HarnessCopiesIn("private const int PermilleScale = 1_000;"));
 
     // The probe stands in for both the conventions and the solutions: each side reads its own namespace.

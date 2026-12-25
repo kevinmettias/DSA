@@ -1,4 +1,4 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Notation;
+using DSAExperimentation.Values.Numbers.Notation;
 using DecimalStack = DSAExperimentation.Products.Sequences.Deques.Stacks.Stack<char>;
 
 namespace DSAExperimentation.LeetCode.Solutions.MultiplyStrings;

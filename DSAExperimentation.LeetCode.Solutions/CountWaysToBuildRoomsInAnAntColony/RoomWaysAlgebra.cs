@@ -1,4 +1,4 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
+using DSAExperimentation.Operations.Semirings.Rings.Residues;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees;
 using DSAExperimentation.Relations.Graphs.Folding;
 

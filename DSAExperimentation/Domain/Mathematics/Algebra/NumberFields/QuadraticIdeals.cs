@@ -1,5 +1,5 @@
 using System.Numerics;
-using DSAExperimentation.Operations.Rings;
+using DSAExperimentation.Operations.Semirings.Rings;
 using DSAExperimentation.Values.Numbers.Integers;
 
 namespace DSAExperimentation.Domain.Mathematics.Algebra.NumberFields;

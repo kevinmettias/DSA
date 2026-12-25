@@ -5,7 +5,7 @@ namespace DSAExperimentation.Operations.Monoids;
 // for that takes its values in one fixed order and never groups them another way.
 //
 // The laws come on top, in two strengths. IRoundedMonoid has them up to rounding, with a stated bound, and ISemigroup
-// and IMonoid (Domain/Mathematics/Algebra/Monoids) have them exactly.
+// and IMonoid (Operations/Monoids) have them exactly.
 /// <summary>A way to combine two values, with no law promised.</summary>
 /// <typeparam name="Element">The value combined.</typeparam>
 public interface IMagma<Element>

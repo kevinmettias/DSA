@@ -1,4 +1,4 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
+using DSAExperimentation.Operations.Semirings;
 
 namespace DSAExperimentation.Relations.Graphs.Paths;
 

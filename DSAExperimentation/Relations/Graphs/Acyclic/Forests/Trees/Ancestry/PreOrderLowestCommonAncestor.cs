@@ -1,5 +1,5 @@
 using ParentPositionTree = DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Segment.SegmentTree<
-    int, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Minimum<int>>;
+    int, DSAExperimentation.Operations.Monoids.Minimum<int>>;
 
 namespace DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Ancestry;
 

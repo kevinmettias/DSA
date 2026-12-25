@@ -37,8 +37,8 @@ Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#179-gate-compliance-notes-for-the
   valid answer" is LeetCode's convention, not any one problem's value, so it is
   `LeetCode/LeetCodeAnswer.cs`'s, and `check-duplicate-constant` flags a solution that declares its
   own. `1_000_000_007` is the same kind of convention, and lives beside it as
-  `LeetCode/LeetCodeModulus.cs`. What a modulus is belongs to `Domain/Mathematics/Modular`, and the
-  arithmetic over one to `Algorithms/NumberTheory` (§17.6); which prime LeetCode reports in is
+  `LeetCode/LeetCodeModulus.cs`. What a modulus is, and the arithmetic over
+  one, belong to `Operations/Semirings/Rings/Residues` (§17.6); which prime LeetCode reports in is
   LeetCode's.
 - **`check-test-coverage` asks for a corresponding file and member-named methods, nothing more.**
   It wants a test file whose **name corresponds to the source file** and whose **method names
@@ -306,7 +306,7 @@ Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#195-pascaltriangle-the-general-fo
 modulus guarantees, so it takes an `IPrimeModulus` witness (§17.6). `PascalTriangle`
 builds by addition, so any modulus works — 10 and 5 are the ones LeetCode asks for — and an exact
 mode holds coefficients through row 66, the last whose middle entry fits in `long`. The modulus is
-the caller's, so it is an `Algorithms/NumberTheory` type beside `ModularPower`, not a LeetCode one.
+the caller's, so it is a library type beside `FactorialTable`, not a LeetCode one.
 Two composed arms use it today, fewer than the eight that moved `FactorialTable`, after a third went
 back to a rolling row (§19.8). It was built anyway, on the owner's call that an exact and
 composite-modulus binomial table belongs in the library before more solutions hand-roll one.

@@ -1,5 +1,5 @@
 using DSAExperimentation.Domain.Computing.Circuits;
-using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
+using DSAExperimentation.Values.Numbers.ComplexNumbers;
 
 namespace DSAExperimentation.Tests.Domain.Computing.Circuits;
 

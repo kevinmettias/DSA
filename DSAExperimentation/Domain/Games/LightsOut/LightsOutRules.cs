@@ -1,5 +1,5 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Modulus;
 using DSAExperimentation.Domain.Mathematics.Algebra.Homology;
+using DSAExperimentation.Operations.Semirings.Rings.Residues;
 
 namespace DSAExperimentation.Domain.Games.LightsOut;
 

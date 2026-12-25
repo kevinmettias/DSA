@@ -1,7 +1,7 @@
 using DSAExperimentation.Domain.Games.LightsOut;
-using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 using DSAExperimentation.Domain.Mathematics.Algebra;
 using DSAExperimentation.Domain.Mathematics.Algebra.LinearCode;
+using DSAExperimentation.Operations.Semirings.Rings.Residues;
 
 namespace DSAExperimentation.Tests.Domain.Mathematics.Algebra.LinearCode;
 
@@ -72,7 +72,7 @@ public sealed class SyndromeDecoderTests
         }
     }
 
-    private readonly struct ThreeSymbols : DSAExperimentation.Domain.Mathematics.Algebra.Modulus.IPrimeModulus
+    private readonly struct ThreeSymbols : DSAExperimentation.Operations.Semirings.Rings.Residues.IPrimeModulus
     {
         public static long Value => 3;
     }

@@ -1,7 +1,7 @@
 using DSAExperimentation.Domain.Mathematics.Algebra.Lie;
 using DSAExperimentation.Domain.Mathematics.Algebra.Modules;
 using DSAExperimentation.Domain.Mathematics.Algebra.Representations;
-using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
+using DSAExperimentation.Values.Numbers.Fractions;
 
 namespace DSAExperimentation.Tests.Domain.Mathematics.Algebra.Lie;
 

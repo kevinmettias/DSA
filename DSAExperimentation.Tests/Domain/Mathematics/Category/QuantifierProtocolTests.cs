@@ -1,5 +1,5 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Modulus;
 using DSAExperimentation.Domain.Mathematics.Category;
+using DSAExperimentation.Operations.Semirings.Rings.Residues;
 
 namespace DSAExperimentation.Tests.Domain.Mathematics.Category;
 

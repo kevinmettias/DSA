@@ -1,4 +1,4 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups;
+using DSAExperimentation.Operations.Monoids.Groups;
 using DSAExperimentation.Products.Sequences;
 using DSAExperimentation.Products.Sequences.Aggregates;
 using DSAExperimentation.Products.Sequences.Searching;

@@ -1,6 +1,7 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups;
-using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 using DSAExperimentation.Operations.Monoids;
+using DSAExperimentation.Operations.Monoids.Groups;
+using DSAExperimentation.Operations.Semirings.Rings;
+using DSAExperimentation.Operations.Semirings.Rings.Fields;
 
 namespace DSAExperimentation.Domain.Mathematics.Algebra.Harmonic;
 

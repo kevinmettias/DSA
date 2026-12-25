@@ -1,6 +1,7 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
+using DSAExperimentation.Operations.Monoids;
 using DSAExperimentation.Products.Sequences.Searching;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Segment;
+using DSAExperimentation.Values.Numbers.Integers;
 
 namespace DSAExperimentation.LeetCode.Solutions.MinimumStabilityFactorOfArray;
 

@@ -1,4 +1,4 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Permutations;
+using DSAExperimentation.Transformations.Permutations;
 
 namespace DSAExperimentation.Domain.Mathematics.Algebra.Operads;
 

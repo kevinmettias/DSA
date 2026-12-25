@@ -399,7 +399,7 @@ Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#114-element-algebras-one-chain-ac
 
 `SegmentTree` (in both its configurations, §13.10), `FenwickTree`, `RangeFenwickTree` and
 `PrefixFenwickTree` (one tree in three configurations, §13.13) each need an algebra over
-their elements, and they share one chain in `Domain/Mathematics/Algebra/Monoids/`, the groups in
+their elements, and they share one chain in `Operations/Monoids/`, the groups in
 `Monoids/Groups/` beneath (§13) — `IMonoid`
 (monoid) ← `ICommutativeMonoid` (+ commutativity, a law with no member), ← `IIdempotentMonoid`
 (+ x * x = x, the sparse table's law) and ← `IGroup`
@@ -438,7 +438,7 @@ the first component is an `ICancellativeSemiring`, which adds only that law.
 **A group that does not commute (F4).** `IGroup` is the link between the monoid and the abelian
 group: an inverse for every element, with no promise that `Combine` commutes. No range structure
 asks for exactly that. It is there because the permutations of a set form such a group
-(`Domain/Mathematics/Algebra/Monoids/Groups/Permutations`, `SymmetricGroup<TDegree>`), and a
+(`Transformations/Permutations`, `SymmetricGroup<TDegree>`), and a
 group that does not commute is
 not an abelian group with a law missing but the more general thing the abelian one refines.
 `Invert` moved from `IAbelianGroup` to `IGroup`, so it is declared once, and `IAbelianGroup` adds

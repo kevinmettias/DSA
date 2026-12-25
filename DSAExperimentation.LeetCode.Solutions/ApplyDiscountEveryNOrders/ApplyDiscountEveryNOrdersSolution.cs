@@ -1,5 +1,5 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Notation;
 using DSAExperimentation.Relations.Maps;
+using DSAExperimentation.Values.Numbers.Notation;
 
 namespace DSAExperimentation.LeetCode.Solutions.ApplyDiscountEveryNOrders;
 
@@ -63,7 +63,7 @@ internal static class ApplyDiscountEveryNOrdersSolution
         }
 
         // The discounted bill: the discount percentage of the whole total taken off,
-        // in the per cent LeetCode states the discount in (Domain/Mathematics/Numerals).
+        // in the per cent LeetCode states the discount in (Values/Numbers/Notation).
         private double DiscountedBill(double total) => total - (total * _discount / Percent.PartsPerWhole);
     }
 

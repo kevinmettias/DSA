@@ -11,7 +11,7 @@ public sealed partial class LibraryPreconditionDocumentationTests
     {
         ["DSAExperimentation/Relations/Graphs/Traversal/DepthFirst/DepthFirstSearch.cs"] =
             ["Precondition law: successors must produce a finite reachable set from start", "unchecked-precondition shape"],
-        ["DSAExperimentation/Domain/Mathematics/Algebra/Rings/LeastCommonMultiple.cs"] =
+        ["DSAExperimentation/Values/Numbers/Integers/LeastCommonMultiple.cs"] =
             ["Precondition law: the answer must fit in Integer", "wraps silently rather than throwing"],
         ["DSAExperimentation/Algorithms/Search/Backtracking/Backtrack.cs"] =
             ["Precondition law", "Candidates must eventually stop offering legal"],
@@ -25,7 +25,7 @@ public sealed partial class LibraryPreconditionDocumentationTests
             ["Unenforced precondition", "nodes must include a representative from"],
         ["DSAExperimentation/Relations/Graphs/MinimumSpanningTrees/MinimumSpanningTree.cs"] =
             ["incomplete-vertices precondition violation", "same \"unchecked precondition\" treatment"],
-        ["DSAExperimentation/Domain/Mathematics/Algebra/Rings/GreatestCommonDivisor.cs"] =
+        ["DSAExperimentation/Values/Numbers/Integers/GreatestCommonDivisor.cs"] =
             ["Precondition law, unchecked", "Integer.MinValue has no magnitude"],
         ["DSAExperimentation/Relations/Orders/Frontiers/IParetoOrder.cs"] =
             ["Precondition law, unchecked", "strict partial order"],
@@ -33,7 +33,7 @@ public sealed partial class LibraryPreconditionDocumentationTests
             ["unenforced precondition laws", "TOperation.Combine must be associative"],
         ["DSAExperimentation/Products/Sequences/Deques/Monotonic/MinMaxWindow.cs"] =
             ["Precondition law, unchecked", "positions are pushed in non-decreasing order"],
-        ["DSAExperimentation/Domain/Mathematics/Algebra/Monoids/IMonoid.cs"] =
+        ["DSAExperimentation/Operations/Monoids/IMonoid.cs"] =
             ["Associativity is an unenforced precondition law", "wrong combined value"],
         ["DSAExperimentation/Relations/Orders/PriorityQueues/BucketQueue.cs"] =
             ["IBucketKey's precondition law", "Memory is one bucket per key"],
@@ -133,9 +133,9 @@ public sealed partial class LibraryPreconditionDocumentationTests
             ["the universe is the caller's precondition"],
         ["DSAExperimentation/Domain/Mathematics/Relation/ProgramSemantics.cs"] =
             ["weakest precondition for postcondition", "Weakest preconditions for while need a loop invariant"],
-        ["DSAExperimentation/Domain/Mathematics/Algebra/Semirings/FloatingMinPlus.cs"] =
+        ["DSAExperimentation/Operations/Semirings/FloatingMinPlus.cs"] =
             ["NaN is the caller's precondition violation, unchecked", "NaN stays the caller's precondition"],
-        ["DSAExperimentation/Domain/Mathematics/Algebra/Semirings/MaxTimes.cs"] =
+        ["DSAExperimentation/Operations/Semirings/MaxTimes.cs"] =
             ["outside that range is the caller's precondition violation"],
         ["DSAExperimentation/Algorithms/Geometry/ConvexHull.cs"] =
             ["range precondition", "chain is built in one array"],

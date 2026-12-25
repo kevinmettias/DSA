@@ -1,5 +1,5 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 using DSAExperimentation.LeetCode.Solutions.CheckIfDigitsAreEqualInStringAfterOperationsI;
+using DSAExperimentation.Values.Numbers.Integers.Binomials;
 
 namespace DSAExperimentation.LeetCode.Solutions.CheckIfDigitsAreEqualInStringAfterOperationsII;
 

@@ -1,6 +1,6 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Monoids;
-using DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups;
 using DSAExperimentation.Domain.Mathematics.Category;
+using DSAExperimentation.Operations.Monoids;
+using DSAExperimentation.Operations.Monoids.Groups;
 using DSAExperimentation.Relations.Graphs;
 
 namespace DSAExperimentation.Tests.Domain.Mathematics.Category;

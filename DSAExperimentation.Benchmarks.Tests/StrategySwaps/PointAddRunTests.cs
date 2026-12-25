@@ -1,5 +1,5 @@
 using DSAExperimentation.Benchmarks.StrategySwaps;
-using DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups;
+using DSAExperimentation.Operations.Monoids.Groups;
 using DSAExperimentation.Products.Sequences.Aggregates;
 
 namespace DSAExperimentation.Benchmarks.Tests.StrategySwaps;

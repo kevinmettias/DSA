@@ -1,4 +1,4 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Monoids;
+using DSAExperimentation.Operations.Monoids;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Segment;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Folding;

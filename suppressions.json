@@ -330,14 +330,14 @@
     },
     {
       "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation/Domain/Mathematics/ExtendedReals/AffinelyExtendedReal.cs",
+      "path": "DSAExperimentation/Values/Numbers/ExtendedReals/AffinelyExtendedReal.cs",
       "reason": "check-responsibility-extraction's own doc (shared-prefix-signals-a-hidden-module.md) calls a prefix cluster a review rather than an automatic defect, and `Try` is the BCL's attempt-returns-success shape (TryParse, TryGetValue), absent from the check's conventional-prefix table only by omission - the same reading as Products/Sequences/Circular/CircularBuffer.cs's own check-responsibility-extraction waiver. The five Try members (TryAdd, TrySubtract, TryMultiply, TryDivide, TryGetFinite) are this number type's whole arithmetic: each operation is undefined on some operands (infinity minus infinity, zero times infinity, a quotient of infinities), so a Try form answering false there is the only exact signature, and the type's subject is that one arithmetic. Extracting the operations would separate them from the private ends and finite value they read. The ninth public declaration is CompareTo, the order the affine extension keeps and the projective one lacks, so the count past eight is the subject itself, not a second one.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation/Domain/Mathematics/ExtendedReals/ProjectivelyExtendedReal.cs",
+      "path": "DSAExperimentation/Values/Numbers/ExtendedReals/ProjectivelyExtendedReal.cs",
       "reason": "check-responsibility-extraction's own doc (shared-prefix-signals-a-hidden-module.md) calls a prefix cluster a review rather than an automatic defect, and `Try` is the BCL's attempt-returns-success shape (TryParse, TryGetValue), absent from the check's conventional-prefix table only by omission - the same reading as Products/Sequences/Circular/CircularBuffer.cs's own check-responsibility-extraction waiver. The five Try members (TryAdd, TrySubtract, TryMultiply, TryDivide, TryGetFinite) are this number type's whole arithmetic: each operation is undefined on some operands (infinity minus infinity, zero times infinity, a quotient of infinities), so a Try form answering false there is the only exact signature, and the type's subject is that one arithmetic. Extracting the operations would separate them from the private ends and finite value they read.",
       "owner": "@kmettias",
       "expires": "2027-05-01"

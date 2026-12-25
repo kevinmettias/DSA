@@ -1,5 +1,3 @@
-using DSAExperimentation.Domain.Mathematics.Topology;
-
 namespace DSAExperimentation.Domain.Mathematics.Topology.Equivalences;
 
 // Free polyforms: any turn, and either side up, as pieces that may be picked up and turned over,

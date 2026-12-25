@@ -2,7 +2,7 @@ using System.Numerics;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Ancestry;
 using RootMaskTree = DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickTree<
-    int, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.BitwiseXor<int>>;
+    int, DSAExperimentation.Operations.Monoids.Groups.BitwiseXor<int>>;
 
 namespace DSAExperimentation.LeetCode.Solutions.PalindromicPathQueriesInATree;
 

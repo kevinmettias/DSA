@@ -1,5 +1,4 @@
 using DSAExperimentation.Domain.Mathematics.Algebra.Representations;
-using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 
 namespace DSAExperimentation.Tests.Domain.Mathematics.Algebra.Representations;
 

@@ -1,5 +1,5 @@
 using System.Numerics;
-using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
+using DSAExperimentation.Values.Numbers.Integers.PrimeNumbers;
 
 namespace DSAExperimentation.LeetCode.Solutions.CountTheNumberOfIdealArrays;
 

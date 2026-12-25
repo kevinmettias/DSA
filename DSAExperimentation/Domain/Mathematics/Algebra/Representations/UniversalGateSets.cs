@@ -1,3 +1,5 @@
+using DSAExperimentation.Values.Numbers.ComplexNumbers;
+
 namespace DSAExperimentation.Domain.Mathematics.Algebra.Representations;
 
 // A gate set is universal for one qubit when its products come as close as wanted to every rotation. The Clifford gates
@@ -49,10 +51,10 @@ public static class UniversalGateSets
     private static bool IsSameRotation(ComplexMatrix2 left, ComplexMatrix2 right)
     {
         var turn = new ComplexMatrix2(
-            Rings.Complex.Conjugate(left.A),
-            Rings.Complex.Conjugate(left.C),
-            Rings.Complex.Conjugate(left.B),
-            Rings.Complex.Conjugate(left.D)) * right;
+            Complex.Conjugate(left.A),
+            Complex.Conjugate(left.C),
+            Complex.Conjugate(left.B),
+            Complex.Conjugate(left.D)) * right;
 
         return turn.B.Magnitude < SameRotation
             && turn.C.Magnitude < SameRotation

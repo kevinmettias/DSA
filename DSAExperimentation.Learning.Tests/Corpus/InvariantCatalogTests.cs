@@ -1,15 +1,13 @@
 using System.Numerics;
-
 using DSAExperimentation.Domain.Mathematics.Algebra.EllipticCurves;
 using DSAExperimentation.Domain.Mathematics.Algebra.Groups;
 using DSAExperimentation.Domain.Mathematics.Algebra.Harmonic;
 using DSAExperimentation.Domain.Mathematics.Algebra.Homology;
-using DSAExperimentation.Domain.Mathematics.Algebra.Modulus;
-using DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups;
-using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 using DSAExperimentation.Domain.Mathematics.Category;
 using DSAExperimentation.Domain.Mathematics.Topology;
 using DSAExperimentation.Learning.Corpus;
+using DSAExperimentation.Operations.Monoids.Groups;
+using DSAExperimentation.Operations.Semirings.Rings.Residues;
 
 namespace DSAExperimentation.Learning.Tests.Corpus;
 

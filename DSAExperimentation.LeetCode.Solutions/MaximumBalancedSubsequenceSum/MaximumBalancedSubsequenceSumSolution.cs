@@ -1,6 +1,6 @@
 using DSAExperimentation.Products.Sequences.Searching;
 
-using RepoSegmentTree = DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Segment.SegmentTree<long, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Maximum<long>>;
+using RepoSegmentTree = DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Segment.SegmentTree<long, DSAExperimentation.Operations.Monoids.Maximum<long>>;
 
 namespace DSAExperimentation.LeetCode.Solutions.MaximumBalancedSubsequenceSum;
 

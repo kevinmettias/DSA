@@ -1,7 +1,6 @@
 using DSAExperimentation.Domain.Mathematics.Algebra.Groups;
-using DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Permutations;
-using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
-using DSAExperimentation.Domain.Mathematics.Algebra.Modulus;
+using DSAExperimentation.Operations.Semirings.Rings.Residues;
+using DSAExperimentation.Transformations.Permutations;
 
 namespace DSAExperimentation.Tests.Domain.Mathematics.Algebra.Groups;
 

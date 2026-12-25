@@ -1,6 +1,6 @@
 using System.Diagnostics;
 using DSAExperimentation.Domain.Games.OctalGames;
-using DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups;
+using DSAExperimentation.Operations.Monoids.Groups;
 
 namespace DSAExperimentation.Algorithms.Search.GameSearch.OctalGames;
 

@@ -1,4 +1,4 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
+using DSAExperimentation.Values.Numbers.ComplexNumbers;
 
 namespace DSAExperimentation.Domain.Mathematics.Algebra.Representations;
 

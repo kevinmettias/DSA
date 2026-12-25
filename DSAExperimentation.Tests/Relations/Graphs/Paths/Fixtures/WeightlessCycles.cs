@@ -1,7 +1,7 @@
 using System.Numerics;
-using DSAExperimentation.Domain.Mathematics.Algebra.ExtendedReal;
-using DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
+using DSAExperimentation.Operations.Semirings;
 using DSAExperimentation.Relations.Graphs.Paths;
+using DSAExperimentation.Values.Numbers.ExtendedReals;
 
 namespace DSAExperimentation.Tests.Relations.Graphs.Paths.Fixtures;
 

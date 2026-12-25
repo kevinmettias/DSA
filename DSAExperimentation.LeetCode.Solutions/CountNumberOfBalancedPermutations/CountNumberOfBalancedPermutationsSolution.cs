@@ -1,5 +1,5 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
-using DSAExperimentation.Domain.Mathematics.Algebra.Notation;
+using DSAExperimentation.Values.Numbers.Integers.Binomials;
+using DSAExperimentation.Values.Numbers.Notation;
 
 namespace DSAExperimentation.LeetCode.Solutions.CountNumberOfBalancedPermutations;
 

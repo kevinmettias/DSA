@@ -1,6 +1,6 @@
 using DSAExperimentation.Domain.Devices.Locks;
-using DSAExperimentation.Domain.Mathematics.Algebra.Notation;
 using DSAExperimentation.Relations.Maps.Alphabets;
+using DSAExperimentation.Values.Numbers.Notation;
 
 namespace DSAExperimentation.Tests.Domain.Devices.Locks;
 

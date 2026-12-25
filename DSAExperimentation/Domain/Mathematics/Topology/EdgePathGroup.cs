@@ -1,5 +1,5 @@
 using DSAExperimentation.Domain.Mathematics.Algebra.Homology;
-using DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Presentations;
+using DSAExperimentation.Operations.Monoids.Groups.Presentations;
 
 namespace DSAExperimentation.Domain.Mathematics.Topology;
 

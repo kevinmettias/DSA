@@ -1,6 +1,7 @@
 using DSAExperimentation.Domain.Mathematics.Algebra.Lie;
-using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
+using DSAExperimentation.Operations.Semirings.Rings;
 using DSAExperimentation.Relations.Graphs;
+using DSAExperimentation.Values.Numbers.Fractions;
 
 namespace DSAExperimentation.Domain.Mathematics.Algebra.Representations;
 

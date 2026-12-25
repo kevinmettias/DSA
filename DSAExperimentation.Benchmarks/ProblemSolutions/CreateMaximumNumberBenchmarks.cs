@@ -1,6 +1,6 @@
 using DSAExperimentation.Benchmarks.Fixtures;
-using DSAExperimentation.Domain.Mathematics.Algebra.Notation;
 using DSAExperimentation.LeetCode.Solutions.CreateMaximumNumber;
+using DSAExperimentation.Values.Numbers.Notation;
 
 namespace DSAExperimentation.Benchmarks.ProblemSolutions;
 

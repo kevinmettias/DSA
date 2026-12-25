@@ -1,7 +1,7 @@
 using System.Numerics;
-using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 using DSAExperimentation.Algorithms.Search.GameSearch.Minesweeper;
 using DSAExperimentation.Domain.Games.Minesweeper;
+using DSAExperimentation.Values.Numbers.Integers.Binomials;
 
 namespace DSAExperimentation.Tests.Algorithms.Search.GameSearch.Minesweeper;
 

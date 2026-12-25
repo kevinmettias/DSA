@@ -1,5 +1,5 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Monoids;
-using DSAExperimentation.Domain.Mathematics.Algebra.Modulus;
+using DSAExperimentation.Operations.Monoids;
+using DSAExperimentation.Operations.Semirings.Rings.Residues;
 
 namespace DSAExperimentation.LeetCode.Solutions.FindXValueOfArrayII;
 

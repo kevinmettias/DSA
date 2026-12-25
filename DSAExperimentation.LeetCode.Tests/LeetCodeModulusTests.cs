@@ -1,5 +1,5 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
-using DSAExperimentation.Domain.Mathematics.Algebra.Modulus;
+using DSAExperimentation.Operations.Semirings.Rings.Residues;
+using DSAExperimentation.Values.Numbers.Integers.PrimeNumbers;
 
 namespace DSAExperimentation.LeetCode.Tests;
 

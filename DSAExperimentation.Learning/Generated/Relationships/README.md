@@ -39,7 +39,7 @@ with no edge is absent.
 
 ## Requires
 
-- [Range aggregation](../Concepts/RangeAggregation.md) requires [Algebraic law](../Concepts/AlgebraicLaw.md) — `DSAExperimentation/Domain/Mathematics/Algebra/Monoids/Groups/Addition.cs`
+- [Range aggregation](../Concepts/RangeAggregation.md) requires [Algebraic law](../Concepts/AlgebraicLaw.md) — `DSAExperimentation/Operations/Monoids/Groups/Addition.cs`
 
 ## Alternatives
 

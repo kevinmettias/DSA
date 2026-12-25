@@ -1,6 +1,7 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
-using DSAExperimentation.Relations.Maps;
 using System.Numerics;
+using DSAExperimentation.Relations.Maps;
+using DSAExperimentation.Values.Numbers.Integers;
+using DSAExperimentation.Values.Numbers.Integers.PrimeNumbers;
 
 namespace DSAExperimentation.LeetCode.Solutions.SplitTheArrayToMakeCoprimeProducts;
 

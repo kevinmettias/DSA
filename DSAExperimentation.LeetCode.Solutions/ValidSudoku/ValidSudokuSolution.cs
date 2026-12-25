@@ -1,6 +1,6 @@
 using DSAExperimentation.Domain.Games.Sudoku;
-using DSAExperimentation.Domain.Mathematics.Algebra.Notation;
 using DSAExperimentation.Relations.Maps;
+using DSAExperimentation.Values.Numbers.Notation;
 
 namespace DSAExperimentation.LeetCode.Solutions.ValidSudoku;
 

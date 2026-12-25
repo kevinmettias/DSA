@@ -1,6 +1,6 @@
 using System.Globalization;
 using DSAExperimentation.Domain.Mathematics.Relation;
-using DSAExperimentation.Operations.Rings;
+using DSAExperimentation.Operations.Semirings.Rings;
 
 namespace DSAExperimentation.Values.Numbers.Integers.Words;
 

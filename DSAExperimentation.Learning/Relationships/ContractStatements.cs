@@ -1,10 +1,10 @@
 using DSAExperimentation.Algorithms.Search.Backtracking;
 using DSAExperimentation.Algorithms.Search.BranchAndBound;
 using DSAExperimentation.Algorithms.Search.DynamicProgramming;
-using DSAExperimentation.Domain.Mathematics.Algebra.Monoids;
 using DSAExperimentation.Learning.Concepts;
 using DSAExperimentation.Learning.Model;
 using DSAExperimentation.Operations.Aggregation;
+using DSAExperimentation.Operations.Monoids;
 using DSAExperimentation.Relations.Graphs;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps;
 using DSAExperimentation.Relations.Orders.OrderedSets;
@@ -68,10 +68,10 @@ internal static class ContractStatements
             typeof(BoundedOptimization),
             "DSAExperimentation/Algorithms/Search/BranchAndBound/IBranchAndBoundRules.cs"),
 
-        // The algebraic laws are stated by the monoid chain's head, a Domain model.
-        Relationship.StatesDomain(
+        // The algebraic laws are stated by the monoid chain's head.
+        Relationship.States(
             typeof(IMonoid<>),
             typeof(AlgebraicLaw),
-            "DSAExperimentation/Domain/Mathematics/Algebra/Monoids/IMonoid.cs"),
+            "DSAExperimentation/Operations/Monoids/IMonoid.cs"),
     ];
 }

@@ -1,7 +1,7 @@
 using DSAExperimentation.Domain.Mathematics.Algebra.Lie;
-using DSAExperimentation.Domain.Mathematics.Algebra.Monoids;
-using DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Permutations;
-using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
+using DSAExperimentation.Operations.Monoids;
+using DSAExperimentation.Operations.Semirings.Rings.Fields;
+using DSAExperimentation.Transformations.Permutations;
 
 namespace DSAExperimentation.Domain.Mathematics.Algebra.Operads;
 

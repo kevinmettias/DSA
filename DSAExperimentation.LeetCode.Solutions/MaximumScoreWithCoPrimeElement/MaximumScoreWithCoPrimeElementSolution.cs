@@ -1,4 +1,4 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
+using DSAExperimentation.Values.Numbers.Integers.PrimeNumbers;
 namespace DSAExperimentation.LeetCode.Solutions.MaximumScoreWithCoPrimeElement;
 
 // LeetCode 3953. Maximum Score with Co-Prime Element: pick a final value v for

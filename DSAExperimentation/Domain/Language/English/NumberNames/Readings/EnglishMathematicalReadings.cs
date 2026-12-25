@@ -2,12 +2,12 @@ using System.Numerics;
 using System.Text;
 using DSAExperimentation.Domain.Language.English.NumberNames.Composition;
 using DSAExperimentation.Domain.Language.English.NumberNames.Scales;
-using DSAExperimentation.Domain.Mathematics.Algebra.ExtendedReal;
 using DSAExperimentation.Domain.Mathematics.Relation;
+using DSAExperimentation.Values.Numbers.ExtendedReals;
 
 namespace DSAExperimentation.Domain.Language.English.NumberNames.Readings;
 
-// How English reads aloud the numbers Mathematics/NumberSystems, ExtendedReals and SetTheory
+// How English reads aloud the numbers Values/Numbers/Systems, ExtendedReals and SetTheory
 // define, built on the composer for the numbers inside them and on EnglishMathematicalWords'
 // readings. A complex number is read real part first, "three plus four i", and a quaternion through
 // its units i, j and k; the octonions' seven units have no spoken names English agrees on, so they

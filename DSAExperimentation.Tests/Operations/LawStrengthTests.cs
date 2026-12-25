@@ -1,12 +1,11 @@
 using System.Numerics;
 using System.Reflection;
-using DSAExperimentation.Domain.Mathematics.Algebra.Monoids;
-using DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups;
-using DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
 using DSAExperimentation.Domain.Mathematics.Category;
 using DSAExperimentation.Domain.Mathematics.Measure;
 using DSAExperimentation.Domain.Mathematics.Topology;
+using DSAExperimentation.Operations.Aggregation;
 using DSAExperimentation.Operations.Monoids;
+using DSAExperimentation.Operations.Monoids.Groups;
 using DSAExperimentation.Operations.Semirings;
 using DSAExperimentation.Products.Sequences.Aggregates;
 using DSAExperimentation.Products.Sequences.Scans;

@@ -1,6 +1,6 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Permutations;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.DisjointSets;
 using DSAExperimentation.Relations.Maps;
+using DSAExperimentation.Transformations.Permutations;
 
 namespace DSAExperimentation.LeetCode.Solutions.CouplesHoldingHands;
 

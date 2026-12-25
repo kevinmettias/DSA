@@ -1,6 +1,6 @@
 using DSAExperimentation.Benchmarks.Fixtures;
-using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 using DSAExperimentation.LeetCode.Solutions.MinimumStabilityFactorOfArray;
+using DSAExperimentation.Operations.Monoids;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Segment;
 
 namespace DSAExperimentation.Benchmarks.ProblemSolutions;

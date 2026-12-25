@@ -1,5 +1,5 @@
 using System.Text;
-using DSAExperimentation.Domain.Mathematics.Algebra.Notation;
+using DSAExperimentation.Values.Numbers.Notation;
 
 namespace DSAExperimentation.Benchmarks.Fixtures;
 

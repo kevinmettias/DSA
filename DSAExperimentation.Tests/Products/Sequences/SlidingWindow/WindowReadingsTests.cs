@@ -1,5 +1,5 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Monoids;
-using DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups;
+using DSAExperimentation.Operations.Monoids;
+using DSAExperimentation.Operations.Monoids.Groups;
 using DSAExperimentation.Products.Sequences.Aggregates;
 using DSAExperimentation.Products.Sequences.Deques.Monotonic;
 using DSAExperimentation.Products.Sequences.SlidingWindow;

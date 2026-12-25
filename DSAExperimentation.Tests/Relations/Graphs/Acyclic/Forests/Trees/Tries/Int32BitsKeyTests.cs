@@ -1,5 +1,5 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Notation;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries;
+using DSAExperimentation.Values.Numbers.Notation;
 
 namespace DSAExperimentation.Tests.Relations.Graphs.Acyclic.Forests.Trees.Tries;
 

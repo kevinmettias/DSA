@@ -1,9 +1,9 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups;
-using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 using DSAExperimentation.Operations.Monoids;
+using DSAExperimentation.Operations.Monoids.Groups;
 using DSAExperimentation.Products.Sequences.Aggregates;
 using DSAExperimentation.Tests.Operations.Fixtures;
 using DSAExperimentation.Values.Numbers;
+using DSAExperimentation.Values.Numbers.Fractions;
 
 namespace DSAExperimentation.Tests.Products.Sequences.Aggregates;
 

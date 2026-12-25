@@ -1,5 +1,5 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 using DSAExperimentation.Products.Sequences.Searching;
+using DSAExperimentation.Values.Numbers.Integers;
 
 namespace DSAExperimentation.LeetCode.Solutions.NthMagicalNumber;
 

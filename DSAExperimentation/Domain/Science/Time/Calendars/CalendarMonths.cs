@@ -1,6 +1,6 @@
 using System.Collections.Immutable;
-using DSAExperimentation.Domain.Mathematics.Algebra.Monoids;
-using DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups;
+using DSAExperimentation.Operations.Aggregation;
+using DSAExperimentation.Operations.Monoids.Groups;
 
 namespace DSAExperimentation.Domain.Science.Time.Calendars;
 

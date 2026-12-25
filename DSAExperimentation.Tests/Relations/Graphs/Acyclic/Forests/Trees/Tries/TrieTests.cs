@@ -1,5 +1,4 @@
 using DSAExperimentation.Domain.Language.English;
-using DSAExperimentation.Domain.Mathematics.Algebra.Notation;
 using DSAExperimentation.Domain.Science.Dna;
 using DSAExperimentation.Experiments.Declarations;
 using DSAExperimentation.Experiments.Families.Tries;

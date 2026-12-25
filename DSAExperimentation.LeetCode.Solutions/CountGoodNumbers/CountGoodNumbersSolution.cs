@@ -1,4 +1,4 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
+using DSAExperimentation.Operations.Semirings.Rings.Residues;
 
 namespace DSAExperimentation.LeetCode.Solutions.CountGoodNumbers;
 
@@ -16,7 +16,7 @@ namespace DSAExperimentation.LeetCode.Solutions.CountGoodNumbers;
 // "lighter repo-primitive fit" this repo already accepted for Pow(x, n) and Super
 // Pow. The modulus is LeetCodeModulus, because 1e9+7 is LeetCode's reporting
 // convention rather than this problem's own value, and the squaring loop is the
-// general ModularPower from Algorithms.NumberTheory.
+// general ModularPower.
 [LeetCodeQuestion("count-good-numbers", LeetCodeAnswerOrder.AsWritten)]
 internal static class CountGoodNumbersSolution
 {

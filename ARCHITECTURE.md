@@ -68,8 +68,9 @@ The same rule governs mathematics and the DSA capability layer. A contract is a 
 is `ISuccessors`, `IMonoid` or `ILinearCode`; what distinguishes them is a declared **role**, never a
 folder or a kind. A **Capability** is a composable strategy-surface dimension with a zero-cost struct
 witness; an **Object** is a computation domain computed over by an engine. The mathematics tree is one
-structural tree under `Domain/Mathematics/`, rooted in the five structural primitives `Algebra`,
-`Category`, `Measure`, `Relation` and `Topology`; a field name (`Geometry`, `NumberTheory`, ...) is
+structural tree under `Domain/Mathematics/`, rooted in the structural primitives `Algebra`,
+`Category`, `Measure`, `Relation` and `Topology`, until Program Y has moved each to the library's own
+roots, as it has the numbers and their algebra; a field name (`Geometry`, `NumberTheory`, ...) is
 provenance in the concept index, never a folder. A witness files beside the contract it satisfies, an
 engine beside the weakest contract it computes over, and refinements nest by composition depth.
 
@@ -989,7 +990,7 @@ tree has not emptied yet:
 
 | Tier | Location | Holds |
 | --- | --- | --- |
-| 1. Structures, 2. Computations | `DSAExperimentation/{Products,Relations,Operations,Transformations,Values}/**` | Structures by the shape they are built from, one condition at a time, and computations by their contract (Program Y). `Products/Sequences/` holds values told apart by position. `Relations/Maps/` holds values kept for a key, `Relations/Orders/` what an order lets one ask, and `Relations/Graphs/` the graphs, from any graph down to a binary tree: `Graphs/Acyclic/Forests/Trees/Binary/` holds the chain from a directed graph to a right-to-left binary tree (proof A), and `Graphs/` the one weighted step a Markov chain, a weighted automaton and a matrix application all take (proof B). `Operations/` holds what a computation can ask of an operation: a range query's contract, and an operation with its laws exact or up to rounding (proof E). `Transformations/Sorting/` rearranges, and `Values/Numbers/` holds the number types and what their arithmetic promises |
+| 1. Structures, 2. Computations | `DSAExperimentation/{Products,Relations,Operations,Transformations,Values}/**` | Structures by the shape they are built from, one condition at a time, and computations by their contract (Program Y). `Products/Sequences/` holds values told apart by position. `Relations/Maps/` holds values kept for a key, `Relations/Orders/` what an order lets one ask, and `Relations/Graphs/` the graphs, from any graph down to a binary tree: `Graphs/Acyclic/Forests/Trees/Binary/` holds the chain from a directed graph to a right-to-left binary tree (proof A), and `Graphs/` the one weighted step a Markov chain, a weighted automaton and a matrix application all take (proof B). `Operations/` holds what a computation can ask of an operation: a range query's contract, and an operation's laws, from a combine alone through monoids and groups to semirings, rings and fields, exact or up to rounding (proof E). `Transformations/Sorting/` rearranges, and `Transformations/Permutations/` holds the permutations. `Values/Numbers/` holds the numbers, from integers made of machine words to complex numbers, with how each is stored and written |
 | 2. Computations not moved yet | `DSAExperimentation/Algorithms/**` | §2's third axis, for the families batch 4 has not reached |
 | 3. Domain | `DSAExperimentation/Domain/**` | What a problem says about its world, pulled out of the problems that say it: models, rules, constants (§17.6) |
 | Mechanisms | `DSAExperimentation/Mechanisms/**` | State run by a rule of its own that the caller observes — dropping what no caller named, or handing out what the caller never stored: the LRU and LFU caches, keys that expire, and an allocator of the smallest free number (§17.6b) |
@@ -1234,12 +1235,13 @@ library-against-library comparison each was written for still stands.
   `DSAExperimentation.Tests/Domain/`. Not "a shape that happens to have been introduced for one
   problem"; a shape is tier 1 or 2 by the first two rules.
 
-**A mathematical topic is split by register, not duplicated.** Its objects, facts and capabilities
-are `Domain/` (`Domain/Mathematics/NumberTheory`'s `Primes`, `Domain/Mathematics/Geometry`'s
-`EuclideanPlane`, `Domain/Mathematics/Modular`'s `IModulus`/`IPrimeModulus`); its engines — the
-computations over them, generic over a capability (`IBinaryInteger<T>`, `IPrimeModulus`) or composing
-one — are `Algorithms/` (`Algorithms/NumberTheory`, `Algorithms/Geometry`, `Algorithms/LinearAlgebra`,
-`Algorithms/PermutationGroups`). The same topic name appears in both tiers by design, once per
+**A mathematical topic is split by register, not duplicated,** until Program Y moves it. Its objects,
+facts and capabilities are `Domain/` (`Domain/Mathematics/Geometry`'s `EuclideanPlane`); its engines —
+the computations over them, generic over a capability or composing
+one — are `Algorithms/` (`Algorithms/Geometry`, `Algorithms/Matrices`). The numbers and their algebra
+have moved, and there the split is gone: a law sits in `Operations/`, a number in `Values/Numbers/`,
+and a computation beside the law or the number it needs, as `ModularInverse` beside `IPrimeModulus`
+and `Primality` beside `Primes`. The same topic name appears in both tiers by design, once per
 register, and the concept index joins the two; this is §13.5's engine rule applied to a mathematical
 subject, not a seam.
 
@@ -1300,7 +1302,7 @@ about LeetCode rather than about any problem's world, and one problem's own spel
 The Domain folder inventory is in [ARCHITECTURE-INVENTORY.md](ARCHITECTURE-INVENTORY.md#176-domain-models).
 
 
-Their tests mirror them in `DSAExperimentation.Tests/Domain/{Computing/Binary,Computing/FloatingPoint,Computing/Paths,Devices/Compass,Devices/Locks,Devices/Telephone,Games/Chess,Games/Dice,Games/Life,Games/PositionalGames,Games/PositionalGames/InARow,Games/PositionalGames/InARow/TicTacToe,Games/SlidingPuzzle,Games/Sudoku,Games/Turns,Games/Zuma,Language,Language/English,Language/English/NumberNames,Language/English/NumberNames/Composition,Language/English/NumberNames/Ordinals,Language/English/NumberNames/Readings,Language/English/NumberNames/Scales,Language/English/Orthography,Language/English/Phonology,Language/Phonetics,Language/Phonetics/Consonants,Language/Phonetics/Vowels,Language/Scripts/Latin,Mathematics/Algebra/Monoids,Mathematics/Algebra/Monoids/Groups,Mathematics/Algebra/Monoids/Groups/Permutations,Mathematics/Algebra/Semirings,Mathematics/Combinatorics/ExactCovers,Mathematics/Combinatorics/LatinSquares,Mathematics/ExtendedReals,Mathematics/GameTheory,Mathematics/Geometry,Mathematics/Lattices,Mathematics/Metrics,Mathematics/NumberSystems,Mathematics/NumberTheory,Mathematics/Numerals,Mathematics/Polyominoes,Mathematics/Polyominoes/Equivalences,Mathematics/Polyominoes/Tilings,Mathematics/SetTheory,Mathematics/Surfaces,Mathematics/Surfaces/Gluings,Science/Dna,Science/Time,Science/Time/Calendars}/`. The
+Their tests mirror them in `DSAExperimentation.Tests/Domain/{Computing/Binary,Computing/FloatingPoint,Computing/Paths,Devices/Compass,Devices/Locks,Devices/Telephone,Games/Chess,Games/Dice,Games/Life,Games/PositionalGames,Games/PositionalGames/InARow,Games/PositionalGames/InARow/TicTacToe,Games/SlidingPuzzle,Games/Sudoku,Games/Turns,Games/Zuma,Language,Language/English,Language/English/NumberNames,Language/English/NumberNames/Composition,Language/English/NumberNames/Ordinals,Language/English/NumberNames/Readings,Language/English/NumberNames/Scales,Language/English/Orthography,Language/English/Phonology,Language/Phonetics,Language/Phonetics/Consonants,Language/Phonetics/Vowels,Language/Scripts/Latin,Mathematics/Combinatorics/ExactCovers,Mathematics/Combinatorics/LatinSquares,Mathematics/GameTheory,Mathematics/Geometry,Mathematics/Lattices,Mathematics/Metrics,Mathematics/Polyominoes,Mathematics/Polyominoes/Equivalences,Mathematics/Polyominoes/Tilings,Mathematics/SetTheory,Mathematics/Surfaces,Mathematics/Surfaces/Gluings,Science/Dna,Science/Time,Science/Time/Calendars}/`. The
 domain knowledge still written inside individual problem folders moves here problem by problem
 (§17.10).
 
@@ -2247,7 +2249,7 @@ of them. The ledger tracks the work as L12 (IMPROVEMENT-WORKLIST.md).
 ### 21.1 The layout keeps each family together
 
 Folders stay organized by family (§13.3). **A concept belongs to the narrowest domain that
-accurately expresses its generality**: the monoid in `Domain/Mathematics/Algebra/Monoids`, geometric growth
+accurately expresses its generality**: the monoid in `Operations/Monoids`, geometric growth
 beside the storage it grows (`Products/Sequences/Arrays`, `ArrayGrowth`), the heap ordering in `Relations/Orders/PriorityQueues/`,
 segment-tree propagation in `Relations/Graphs/Acyclic/Forests/Trees/Binary/Segment/` until a second family needs it. There is no generic
 `Shared/` folder. Representation, property, capability and strategy are a conceptual classification,

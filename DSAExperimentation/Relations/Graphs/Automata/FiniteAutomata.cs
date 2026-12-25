@@ -308,7 +308,7 @@ public sealed class StarRegex(RegexNode inner) : RegexNode
 }
 
 /// <summary>The language Kleene algebra over regular-expression nodes.</summary>
-public readonly struct RegexKleeneAlgebra : DSAExperimentation.Domain.Mathematics.Algebra.Semirings.IKleeneAlgebra<RegexNode>
+public readonly struct RegexKleeneAlgebra : DSAExperimentation.Operations.Semirings.IKleeneAlgebra<RegexNode>
 {
     /// <inheritdoc/>
     public static RegexNode Zero => RegexNode.Empty;

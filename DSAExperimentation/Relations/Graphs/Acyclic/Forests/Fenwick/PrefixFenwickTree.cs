@@ -1,4 +1,4 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Monoids;
+using DSAExperimentation.Operations.Monoids;
 using DSAExperimentation.Products.Sequences;
 
 namespace DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick;

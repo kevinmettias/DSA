@@ -1,11 +1,10 @@
+using System.Runtime.CompilerServices;
+using DSAExperimentation.Values.Numbers.Notation;
 using CountedWalk = DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.TrieWalk<
     DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.CountedBitTrieNode,
     DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.BinarySlots<
         DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.CountedBitTrieNode>,
     int>;
-
-using System.Runtime.CompilerServices;
-using DSAExperimentation.Domain.Mathematics.Algebra.Notation;
 
 namespace DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries;
 

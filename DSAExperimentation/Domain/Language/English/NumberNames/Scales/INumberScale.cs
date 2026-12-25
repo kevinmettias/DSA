@@ -11,7 +11,7 @@ namespace DSAExperimentation.Domain.Language.English.NumberNames.Scales;
 // digit above it, read again in the same scale, so 10^12 is one lakh crore in Indian English.
 //
 // The group sizes are static abstract members of a struct, read from the digit groupings of
-// Mathematics/Numerals where a scale names the groups a numeral is written in, so they fold to the
+// Values/Numbers/Notation where a scale names the groups a numeral is written in, so they fold to the
 // preset's numbers; each group word is a NumberWord whose number is 10 to the digits below it.
 /// <summary>
 /// A scale of English number names: the groups of digits it names, and their words.

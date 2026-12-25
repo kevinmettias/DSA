@@ -1,5 +1,5 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups;
 using DSAExperimentation.LeetCode.Solutions.MinimumCostToPartitionABinaryString;
+using DSAExperimentation.Operations.Monoids.Groups;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick;
 
 namespace DSAExperimentation.Benchmarks.ProblemSolutions;

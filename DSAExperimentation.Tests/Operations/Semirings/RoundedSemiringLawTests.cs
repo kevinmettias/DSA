@@ -1,9 +1,10 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
-using DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
-using DSAExperimentation.Domain.Mathematics.Topology;
 using DSAExperimentation.Operations.Semirings;
+using DSAExperimentation.Operations.Semirings.Rings;
 using DSAExperimentation.Tests.Operations.Fixtures;
 using DSAExperimentation.Values.Numbers;
+using DSAExperimentation.Values.Numbers.ComplexNumbers;
+using DSAExperimentation.Values.Numbers.DualNumbers;
+using DSAExperimentation.Values.Numbers.Fractions;
 
 namespace DSAExperimentation.Tests.Operations.Semirings;
 

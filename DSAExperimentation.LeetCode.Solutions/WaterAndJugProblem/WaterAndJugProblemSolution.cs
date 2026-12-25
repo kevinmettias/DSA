@@ -1,5 +1,5 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 using DSAExperimentation.Relations.Graphs.Traversal.DepthFirst;
+using DSAExperimentation.Values.Numbers.Integers;
 
 namespace DSAExperimentation.LeetCode.Solutions.WaterAndJugProblem;
 

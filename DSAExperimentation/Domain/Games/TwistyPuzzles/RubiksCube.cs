@@ -1,5 +1,5 @@
 using System.Collections.Immutable;
-using DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Permutations;
+using DSAExperimentation.Transformations.Permutations;
 
 namespace DSAExperimentation.Domain.Games.TwistyPuzzles;
 

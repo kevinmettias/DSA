@@ -1,5 +1,3 @@
-using DSAExperimentation.Domain.Mathematics.Topology;
-
 namespace DSAExperimentation.Domain.Mathematics.Topology.Tilings;
 
 // One row of a tiling's exact cover: a piece in one orientation, put down with its first cell on

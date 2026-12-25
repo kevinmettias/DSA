@@ -68,9 +68,9 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 A type's line names the curation that claims it, the derived count of enrolled
 strategies whose code reaches it, or both.
 
-- `DSAExperimentation.Domain.Mathematics.Algebra.Rings.FactorialTable`1` — named by the curated implementation relationship (DSAExperimentation/Domain/Mathematics/Algebra/Rings/FactorialTable.cs); reached by 10 enrolled strategies (derived)
-- `DSAExperimentation.Domain.Mathematics.Algebra.Rings.GreatestCommonDivisor` — named by the curated implementation relationship (DSAExperimentation/Domain/Mathematics/Algebra/Rings/GreatestCommonDivisor.cs); reached by 12 enrolled strategies (derived)
-- `DSAExperimentation.Domain.Mathematics.Algebra.Rings.PrimeSieve` — named by the curated implementation relationship (DSAExperimentation/Domain/Mathematics/Algebra/Rings/PrimeSieve.cs); reached by 6 enrolled strategies (derived)
+- `DSAExperimentation.Values.Numbers.Integers.Binomials.FactorialTable`1` — named by the curated implementation relationship (DSAExperimentation/Values/Numbers/Integers/Binomials/FactorialTable.cs); reached by 10 enrolled strategies (derived)
+- `DSAExperimentation.Values.Numbers.Integers.GreatestCommonDivisor` — named by the curated implementation relationship (DSAExperimentation/Values/Numbers/Integers/GreatestCommonDivisor.cs); reached by 12 enrolled strategies (derived)
+- `DSAExperimentation.Values.Numbers.Integers.PrimeNumbers.PrimeSieve` — named by the curated implementation relationship (DSAExperimentation/Values/Numbers/Integers/PrimeNumbers/PrimeSieve.cs); reached by 6 enrolled strategies (derived)
 
 ## Experiments
 

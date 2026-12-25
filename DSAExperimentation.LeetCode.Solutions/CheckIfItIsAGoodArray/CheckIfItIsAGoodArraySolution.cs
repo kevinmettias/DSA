@@ -1,4 +1,4 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
+using DSAExperimentation.Values.Numbers.Integers;
 namespace DSAExperimentation.LeetCode.Solutions.CheckIfItIsAGoodArray;
 
 // LeetCode 1250. Check If It Is a Good Array: decide whether some

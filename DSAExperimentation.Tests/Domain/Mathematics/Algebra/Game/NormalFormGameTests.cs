@@ -1,6 +1,6 @@
 using DSAExperimentation.Domain.Mathematics.Algebra;
 using DSAExperimentation.Domain.Mathematics.Algebra.Game;
-using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
+using DSAExperimentation.Values.Numbers.Fractions;
 
 namespace DSAExperimentation.Tests.Domain.Mathematics.Algebra.Game;
 

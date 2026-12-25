@@ -1,6 +1,6 @@
 using DSAExperimentation.Products.Sequences.Searching;
 using RepoRangeFenwickTree = DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.RangeFenwickTree<
-    long, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<long>>;
+    long, DSAExperimentation.Operations.Monoids.Groups.Addition<long>>;
 
 namespace DSAExperimentation.LeetCode.Solutions.MaximizeTheMinimumPoweredCity;
 

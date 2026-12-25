@@ -1,6 +1,6 @@
 using DSAExperimentation.Benchmarks.Fixtures;
-using DSAExperimentation.Domain.Mathematics.Algebra.Monoids;
 using DSAExperimentation.LeetCode.Solutions.MaximumTotalSubarrayValueII;
+using DSAExperimentation.Operations.Monoids;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Segment;
 
 namespace DSAExperimentation.Benchmarks.ProblemSolutions;

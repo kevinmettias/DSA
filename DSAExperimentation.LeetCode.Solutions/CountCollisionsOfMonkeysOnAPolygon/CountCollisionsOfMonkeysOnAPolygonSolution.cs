@@ -1,4 +1,4 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
+using DSAExperimentation.Operations.Semirings.Rings.Residues;
 
 namespace DSAExperimentation.LeetCode.Solutions.CountCollisionsOfMonkeysOnAPolygon;
 
@@ -15,7 +15,7 @@ namespace DSAExperimentation.LeetCode.Solutions.CountCollisionsOfMonkeysOnAPolyg
 // primitive fit" CountGoodNumbersSolution records for its own 5^a * 4^b product.
 // The modulus is LeetCodeModulus, because 1e9+7 is LeetCode's reporting
 // convention rather than this problem's own value, and the squaring loop is the
-// general ModularPower from Algorithms.NumberTheory.
+// general ModularPower.
 [LeetCodeQuestion("count-collisions-of-monkeys-on-a-polygon", LeetCodeAnswerOrder.AsWritten)]
 internal static class CountCollisionsOfMonkeysOnAPolygonSolution
 {

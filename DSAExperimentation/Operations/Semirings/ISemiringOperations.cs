@@ -5,7 +5,7 @@ namespace DSAExperimentation.Operations.Semirings;
 // fixed order, as one step along the edges of a graph does (WeightedStep).
 //
 // The laws come on top, in two strengths. IRoundedSemiring has them up to rounding, with a stated bound for each
-// operation, and ISemiring (Domain/Mathematics/Algebra/Semirings) has them exactly.
+// operation, and ISemiring (Operations/Semirings) has them exactly.
 //
 // A static-abstract witness, as IMagma is: each operation is a stateless pure function of its inputs.
 /// <summary>The two operations of a semiring, choosing (Add) and extending (Multiply), with no law promised.</summary>

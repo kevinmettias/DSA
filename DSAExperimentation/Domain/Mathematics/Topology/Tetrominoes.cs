@@ -1,5 +1,4 @@
 using System.Collections.Immutable;
-using DSAExperimentation.Domain.Mathematics.Topology;
 
 namespace DSAExperimentation.Domain.Mathematics.Topology;
 

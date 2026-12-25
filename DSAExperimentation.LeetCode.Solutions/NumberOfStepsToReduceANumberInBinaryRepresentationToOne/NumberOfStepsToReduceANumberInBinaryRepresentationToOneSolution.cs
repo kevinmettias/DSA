@@ -1,4 +1,4 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Notation;
+using DSAExperimentation.Values.Numbers.Notation;
 using BitStack = System.Collections.Generic.Stack<char>;
 
 namespace DSAExperimentation.LeetCode.Solutions.NumberOfStepsToReduceANumberInBinaryRepresentationToOne;

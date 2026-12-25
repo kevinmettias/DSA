@@ -3,11 +3,12 @@ using System.Reflection;
 using DSAExperimentation.Domain.Mathematics.Algebra.CStar;
 using DSAExperimentation.Domain.Mathematics.Algebra.Dirichlet;
 using DSAExperimentation.Domain.Mathematics.Algebra.Grothendieck;
-using DSAExperimentation.Domain.Mathematics.Algebra.Monoids;
-using DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups;
 using DSAExperimentation.Domain.Mathematics.Algebra.Representations;
-using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
-using DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
+using DSAExperimentation.Operations.Monoids;
+using DSAExperimentation.Operations.Monoids.Groups;
+using DSAExperimentation.Operations.Semirings;
+using DSAExperimentation.Operations.Semirings.Rings;
+using DSAExperimentation.Operations.Semirings.Rings.Fields;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Segment;
 using DSAExperimentation.Values.Numbers.Fractions;
 

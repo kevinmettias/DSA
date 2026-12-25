@@ -1,6 +1,6 @@
 using DSAExperimentation.Domain.Mathematics.Algebra.Polynomials;
-using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 using DSAExperimentation.Domain.Mathematics.Category;
+using DSAExperimentation.Values.Numbers.Fractions;
 using static DSAExperimentation.Domain.Mathematics.Category.RingInstruction;
 
 namespace DSAExperimentation.Tests.Domain.Mathematics.Category;

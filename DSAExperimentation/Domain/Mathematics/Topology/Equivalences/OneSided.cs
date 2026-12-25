@@ -1,5 +1,3 @@
-using DSAExperimentation.Domain.Mathematics.Topology;
-
 namespace DSAExperimentation.Domain.Mathematics.Topology.Equivalences;
 
 // One-sided polyforms: any turn, but never turned over, as pieces slid about a table. A chiral

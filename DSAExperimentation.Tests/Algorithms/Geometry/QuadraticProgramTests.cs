@@ -1,6 +1,6 @@
 using DSAExperimentation.Algorithms.Geometry;
 using DSAExperimentation.Domain.Mathematics.Algebra.Modules;
-using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
+using DSAExperimentation.Values.Numbers.Fractions;
 
 namespace DSAExperimentation.Tests.Algorithms.Geometry;
 

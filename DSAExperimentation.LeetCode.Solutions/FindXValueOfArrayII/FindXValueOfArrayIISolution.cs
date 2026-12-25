@@ -1,4 +1,4 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Modulus;
+using DSAExperimentation.Operations.Semirings.Rings.Residues;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Segment;
 
 namespace DSAExperimentation.LeetCode.Solutions.FindXValueOfArrayII;

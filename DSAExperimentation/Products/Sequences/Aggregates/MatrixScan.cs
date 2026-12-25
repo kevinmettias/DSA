@@ -1,5 +1,5 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups;
 using DSAExperimentation.Operations.Aggregation;
+using DSAExperimentation.Operations.Monoids.Groups;
 
 namespace DSAExperimentation.Products.Sequences.Aggregates;
 

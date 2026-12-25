@@ -1,7 +1,7 @@
 using DSAExperimentation.Domain.Mathematics.Algebra.Grothendieck;
 using DSAExperimentation.Domain.Mathematics.Algebra.Homology;
-using DSAExperimentation.Domain.Mathematics.Algebra.Monoids;
-using DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups;
+using DSAExperimentation.Operations.Monoids;
+using DSAExperimentation.Operations.Monoids.Groups;
 
 namespace DSAExperimentation.Tests.Domain.Mathematics.Algebra.Grothendieck;
 

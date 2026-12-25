@@ -1,10 +1,10 @@
-using PriorityQueueConcept = DSAExperimentation.Learning.Concepts.PriorityQueue;
-using DSAExperimentation.Domain.Mathematics.Algebra.Monoids;
+using DSAExperimentation.Domain.Devices.Compass;
 using DSAExperimentation.Learning.Concepts;
 using DSAExperimentation.Learning.Model;
 using DSAExperimentation.Learning.Tests.Concepts;
 using DSAExperimentation.Relations.Graphs.Reducing;
 using DSAExperimentation.Relations.Orders.PriorityQueues;
+using PriorityQueueConcept = DSAExperimentation.Learning.Concepts.PriorityQueue;
 
 namespace DSAExperimentation.Learning.Tests;
 
@@ -250,7 +250,7 @@ public sealed partial class RelationshipTests
     public void ImplementsDomain_ADomainModelAndAConcept_StatesTheModelAsFrom()
     {
         var relationship = Relationship.ImplementsDomain(
-            typeof(DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Minimum<int>), typeof(TreeFold), Source);
+            typeof(CompassPoint), typeof(TreeFold), Source);
 
         Assert.Equal(RelationshipEndKind.DomainModel, relationship.From.Kind);
         Assert.Equal(typeof(TreeFold), relationship.To.Type);
@@ -292,15 +292,6 @@ public sealed partial class RelationshipTests
         Assert.Equal(typeof(PriorityQueueConcept), relationship.To.Type);
         Assert.Equal(RelationshipKind.States, relationship.Kind);
         Assert.Equal(EvidenceClass.Declared, relationship.Evidence);
-    }
-
-    [Fact]
-    public void StatesDomain_ADomainContractAndAConcept_StatesTheModelAsFrom()
-    {
-        var relationship = Relationship.StatesDomain(typeof(IMonoid<>), typeof(AlgebraicLaw), Source);
-
-        Assert.Equal(RelationshipEndKind.DomainModel, relationship.From.Kind);
-        Assert.Equal(RelationshipKind.States, relationship.Kind);
     }
 
     [Fact]

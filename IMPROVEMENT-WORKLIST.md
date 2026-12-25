@@ -1375,7 +1375,7 @@ recommendation. The loop works on other items meanwhile.
 
 - **Does `Domain/` hold only world-facts, or also operations hardwired to a domain value?** What:
   `Permutation` (the value) and `PermutationCycles` (sign, order, cycle decomposition — algorithms over
-  it) both sit in `Domain/Mathematics/Algebra/Monoids/Groups/Permutations/`, while `StabilizerChain`
+  it) both sit in `Transformations/Permutations/`, while `StabilizerChain`
   (Schreier-Sims, another algorithm over permutations) sits in `Algorithms/PermutationGroups/`, and the
   symmetry canonical forms sit in `Domain/Mathematics/Symmetry/`. Why: §13.5 (operations hardwired to one
   representation co-locate) justifies `PermutationCycles` beside `Permutation`, but §17.6 describes
@@ -2554,7 +2554,7 @@ toward identity, representation and workspace, with no wider authorization and n
 - **The foundational dependency audit (2026-12-06, read-only, authorized by the owner).** Whether
   the tier rules - DataStructures reads only Domain, Algorithms reads both - force general
   computations into the wrong area. For each operation, where it lives and who reads it:
-  - *Scan:* `Domain/Mathematics/Algebra/Monoids/`, read by `PrefixSums` (DataStructures) and
+  - *Scan:* `Operations/Monoids/`, read by `PrefixSums` (DataStructures) and
     `ExceptSelf` (Algorithms). The one file in Domain whose comment gives the tier rule as its
     reason for being there: forced.
   - *Rank and select under a mask:* written out with the BCL's `PopCount` at nine sites across all

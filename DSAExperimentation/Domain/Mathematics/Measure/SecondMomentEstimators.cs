@@ -1,6 +1,5 @@
 using DSAExperimentation.Algorithms.Matrices.Factorizations;
 using DSAExperimentation.Algorithms.Matrices.Spectra;
-using DSAExperimentation.Domain.Mathematics.Algebra.Representations;
 
 namespace DSAExperimentation.Domain.Mathematics.Measure;
 

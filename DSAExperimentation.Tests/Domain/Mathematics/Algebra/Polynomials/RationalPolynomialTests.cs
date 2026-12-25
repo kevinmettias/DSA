@@ -1,5 +1,5 @@
 using DSAExperimentation.Domain.Mathematics.Algebra.Polynomials;
-using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
+using DSAExperimentation.Values.Numbers.Fractions;
 
 namespace DSAExperimentation.Tests.Domain.Mathematics.Algebra.Polynomials;
 

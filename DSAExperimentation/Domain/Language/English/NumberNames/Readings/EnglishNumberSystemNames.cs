@@ -1,10 +1,10 @@
 using System.Collections.Immutable;
-using DSAExperimentation.Domain.Mathematics.Algebra.NumberStructure;
+using DSAExperimentation.Values.Numbers.Systems;
 
 namespace DSAExperimentation.Domain.Language.English.NumberNames.Readings;
 
 // English's names for the number systems, each a named value pairing a system of
-// Mathematics/NumberSystems with its name, lowercase and plural as written within a sentence.
+// Values/Numbers/Systems with its name, lowercase and plural as written within a sentence.
 /// <summary>English's names for the number systems, the naturals to the sedenions.</summary>
 public static class EnglishNumberSystemNames
 {

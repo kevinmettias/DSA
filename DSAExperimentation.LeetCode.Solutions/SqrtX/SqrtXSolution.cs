@@ -1,4 +1,4 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
+using DSAExperimentation.Values.Numbers.Integers.Roots;
 
 namespace DSAExperimentation.LeetCode.Solutions.SqrtX;
 

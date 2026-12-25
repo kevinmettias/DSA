@@ -1,7 +1,8 @@
 using System.Numerics;
 using DSAExperimentation.Domain.Mathematics.Algebra.Homology;
-using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
+using DSAExperimentation.Operations.Semirings.Rings.Residues;
 using DSAExperimentation.Tests.Domain.Mathematics.Algebra.Homology.Fixtures;
+using DSAExperimentation.Values.Numbers.Integers;
 
 namespace DSAExperimentation.Tests.Domain.Mathematics.Algebra.Homology;
 

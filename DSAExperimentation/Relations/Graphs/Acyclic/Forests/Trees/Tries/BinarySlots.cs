@@ -1,5 +1,5 @@
 using System.Runtime.CompilerServices;
-using DSAExperimentation.Domain.Mathematics.Algebra.Notation;
+using DSAExperimentation.Values.Numbers.Notation;
 
 namespace DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries;
 

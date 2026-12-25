@@ -1,6 +1,5 @@
 using DSAExperimentation.Algorithms.Geometry;
 using DSAExperimentation.Domain.Devices.Compass;
-using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 using DSAExperimentation.Learning.Concepts;
 using DSAExperimentation.Learning.Model;
 using DSAExperimentation.Products.Sequences.Aggregates;
@@ -15,6 +14,9 @@ using DSAExperimentation.Relations.Graphs.Grids;
 using DSAExperimentation.Relations.Maps;
 using DSAExperimentation.Relations.Maps.Alphabets;
 using DSAExperimentation.Transformations.Sorting;
+using DSAExperimentation.Values.Numbers.Integers;
+using DSAExperimentation.Values.Numbers.Integers.Binomials;
+using DSAExperimentation.Values.Numbers.Integers.PrimeNumbers;
 using BinarySearchAlgorithm = DSAExperimentation.Products.Sequences.Searching.BinarySearch;
 
 namespace DSAExperimentation.Learning.Relationships;
@@ -32,15 +34,15 @@ internal static class ComputationImplementations
         Relationship.Implements(
             typeof(PrimeSieve),
             typeof(BoundedIntegerArithmetic),
-            "DSAExperimentation/Domain/Mathematics/Algebra/Rings/PrimeSieve.cs"),
+            "DSAExperimentation/Values/Numbers/Integers/PrimeNumbers/PrimeSieve.cs"),
         Relationship.Implements(
             typeof(GreatestCommonDivisor),
             typeof(BoundedIntegerArithmetic),
-            "DSAExperimentation/Domain/Mathematics/Algebra/Rings/GreatestCommonDivisor.cs"),
+            "DSAExperimentation/Values/Numbers/Integers/GreatestCommonDivisor.cs"),
         Relationship.Implements(
             typeof(FactorialTable<>),
             typeof(BoundedIntegerArithmetic),
-            "DSAExperimentation/Domain/Mathematics/Algebra/Rings/FactorialTable.cs"),
+            "DSAExperimentation/Values/Numbers/Integers/Binomials/FactorialTable.cs"),
         Relationship.Implements(
             typeof(LetterSet<,>),
             typeof(CharacterSequenceScanning),

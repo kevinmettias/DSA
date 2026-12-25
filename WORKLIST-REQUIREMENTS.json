@@ -81,11 +81,11 @@
           "status": "covered",
           "notes": "The field of complex numbers, with its laws checked on sample values.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Rings/Complex.cs"
+            "DSAExperimentation/Values/Numbers/ComplexNumbers/Complex.cs"
           ],
           "symbol": "Complex",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Rings/ComplexTests.cs"
+            "DSAExperimentation.Tests/Values/Numbers/ComplexNumbers/ComplexTests.cs"
           ],
           "testSymbol": "ComplexTests"
         },
@@ -124,11 +124,11 @@
           "status": "covered",
           "notes": "Binary fixed-point numbers with exact integer scaling and refusal of overflow.",
           "evidence": [
-            "DSAExperimentation/Domain/Computing/FixedPointArithmetic/FixedPoint.cs"
+            "DSAExperimentation/Values/Numbers/Scaled/FixedPoint.cs"
           ],
           "symbol": "FixedPoint",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Computing/FixedPointArithmetic/FixedPointTests.cs"
+            "DSAExperimentation.Tests/Values/Numbers/Scaled/FixedPointTests.cs"
           ],
           "testSymbol": "FixedPointTests"
         },
@@ -152,11 +152,11 @@
           "status": "covered",
           "notes": "The field of complex numbers, with its laws checked on sample values.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Rings/Complex.cs"
+            "DSAExperimentation/Values/Numbers/ComplexNumbers/Complex.cs"
           ],
           "symbol": "Complex",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Rings/ComplexTests.cs"
+            "DSAExperimentation.Tests/Values/Numbers/ComplexNumbers/ComplexTests.cs"
           ],
           "testSymbol": "ComplexTests"
         },
@@ -195,11 +195,11 @@
           "status": "covered",
           "notes": "Binary fixed-point numbers with exact integer scaling and refusal of overflow.",
           "evidence": [
-            "DSAExperimentation/Domain/Computing/FixedPointArithmetic/FixedPoint.cs"
+            "DSAExperimentation/Values/Numbers/Scaled/FixedPoint.cs"
           ],
           "symbol": "FixedPoint",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Computing/FixedPointArithmetic/FixedPointTests.cs"
+            "DSAExperimentation.Tests/Values/Numbers/Scaled/FixedPointTests.cs"
           ],
           "testSymbol": "FixedPointTests"
         }
@@ -2484,12 +2484,12 @@
           "status": "witnessed",
           "notes": "LinearSequentCalculus has an ordered mode without exchange. SeparationAlgebra decides separating conjunction, magic wand and the frame rule over any partial commutative monoid that is given as a finite table, so heaps are finite.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Monoids/SeparationAlgebra.cs",
+            "DSAExperimentation/Operations/Monoids/SeparationAlgebra.cs",
             "DSAExperimentation/Domain/Mathematics/Category/LinearSequentCalculus.cs"
           ],
           "symbol": "SeparationAlgebra",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Monoids/SeparationAlgebraTests.cs"
+            "DSAExperimentation.Tests/Operations/Monoids/SeparationAlgebraTests.cs"
           ],
           "testSymbol": "SeparationAlgebraTests"
         },

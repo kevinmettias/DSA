@@ -302,6 +302,20 @@ algorithms and domain code, as long as no two parts end up depending on each oth
 that condition, so the sentence went, and of the rule only the part about the four families the owner had
 not been asked about stayed. Nothing was moved for it.
 
+### §17.5 The numbers and their algebra leave `Domain/Mathematics` (2026-12-25)
+
+`Domain/Mathematics/Algebra` held the laws of operations, the number types, how numbers are written and the procedures
+over them in one tree, and `Operations/` and `Values/` held the newer half of the same things. The two orders kept them
+apart: `Domain/` was the tier of what a problem says about its world, and a monoid says nothing about a world. Batch 4 of
+Program Y ended it. The laws are in `Operations/`, in one chain from `IMagma` to `IField`; the numbers are in
+`Values/Numbers/`, each with its storage and its notation; the permutations are in `Transformations/`, beside the sorts; and a
+procedure is beside the number or the law it needs, where the old rule sent it to `Algorithms/NumberTheory`.
+
+The first arrangement of the new folders had two cycles, and each named something misfiled. `IntegerSquareRoot` is a
+search, so beside the plain integers it made them read `BinarySearch`, which reads them: it is in `Roots/`. The extended
+Euclidean algorithm was written twice, because the version for longs could not read the one for any ring without a cycle
+between `Domain/` and `Operations/`; in one tree the version for longs is a call.
+
 ### §17.6 The criterion that first got `Domain/` wrong
 
 Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#176-tier-3-what-a-problem-says-about-its-world).

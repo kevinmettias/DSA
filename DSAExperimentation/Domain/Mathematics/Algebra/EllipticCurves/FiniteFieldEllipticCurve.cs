@@ -1,6 +1,7 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 using DSAExperimentation.Operations.Monoids;
+using DSAExperimentation.Operations.Semirings.Rings.Residues;
 using DSAExperimentation.Values.Numbers.Integers;
+using DSAExperimentation.Values.Numbers.Integers.PrimeNumbers;
 
 namespace DSAExperimentation.Domain.Mathematics.Algebra.EllipticCurves;
 

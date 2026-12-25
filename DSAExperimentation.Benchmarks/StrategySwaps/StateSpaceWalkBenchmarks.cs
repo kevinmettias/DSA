@@ -1,11 +1,11 @@
 using DSAExperimentation.Benchmarks.Fixtures;
 using DSAExperimentation.Domain.Computing.Hashing;
 using DSAExperimentation.Domain.Devices.Locks;
-using DSAExperimentation.Domain.Mathematics.Algebra.Notation;
 using DSAExperimentation.Experiments.Declarations;
 using DSAExperimentation.Experiments.Families.Graphs;
 using DSAExperimentation.LeetCode.Solutions.OpenTheLock;
 using DSAExperimentation.Relations.Graphs.States;
+using DSAExperimentation.Values.Numbers.Notation;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
 

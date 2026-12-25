@@ -3,8 +3,8 @@ namespace DSAExperimentation.Domain.Language.English.NumberNames.Readings;
 // English's readings of the symbols mathematics and computing add to the numbers: ∞ is "infinity"
 // (the affine +∞ and the projective ∞ alike) and -∞ "negative infinity"; IEEE 754's NaN "not a
 // number"; i, the imaginary unit, "i"; ω "omega"; ℵ0 "aleph-null", also said aleph-nought or
-// aleph-zero. The concepts are Mathematics/ExtendedReals, Computing/FloatingPoint,
-// Mathematics/NumberSystems and Mathematics/SetTheory's; English only names them.
+// aleph-zero. The concepts are Values/Numbers/ExtendedReals, Computing/FloatingPoint,
+// Values/Numbers/Systems and Mathematics/SetTheory's; English only names them.
 /// <summary>
 /// English's readings of infinity, NaN, the imaginary unit, omega and aleph-null.
 /// </summary>

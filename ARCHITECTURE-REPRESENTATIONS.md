@@ -940,7 +940,7 @@ times, once per tree at each end of the range, and every prefix walked the query
 each index was checked once by the range tree and again by each tree it handed it to. It is now the
 one Fenwick tree configured for range updates (the composition plan's C2, second part): one
 `FenwickTree` whose elements are pairs, over `DirectProduct<Element, Element, TOperation,
-TOperation>`, the direct product of the group with itself (`Domain/Mathematics/Algebra/Monoids/Groups`). Each law
+TOperation>`, the direct product of the group with itself (`Operations/Monoids/Groups`). Each law
 of an abelian group holds of a pair because it holds of both components, so the point tree's two
 walks, written once, carry both values at a time:
 

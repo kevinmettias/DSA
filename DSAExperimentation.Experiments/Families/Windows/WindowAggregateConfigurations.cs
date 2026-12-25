@@ -1,6 +1,6 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Monoids;
 using DSAExperimentation.Experiments.Declarations;
 using DSAExperimentation.Operations.Aggregation;
+using DSAExperimentation.Operations.Monoids;
 using DSAExperimentation.Products.Sequences.Aggregates;
 using DSAExperimentation.Products.Sequences.Deques;
 using DSAExperimentation.Products.Sequences.Deques.Monotonic;

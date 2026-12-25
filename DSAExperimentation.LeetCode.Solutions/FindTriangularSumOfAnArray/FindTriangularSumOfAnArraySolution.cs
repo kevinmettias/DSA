@@ -1,5 +1,5 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Notation;
 using DSAExperimentation.Products.Sequences.Arrays;
+using DSAExperimentation.Values.Numbers.Notation;
 
 namespace DSAExperimentation.LeetCode.Solutions.FindTriangularSumOfAnArray;
 

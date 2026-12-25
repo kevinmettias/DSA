@@ -1,7 +1,7 @@
 using DSAExperimentation.Algorithms.Geometry;
 using DSAExperimentation.Domain.Computing.FloatingPoint;
 using DSAExperimentation.Domain.Mathematics.Algebra.Modules;
-using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
+using DSAExperimentation.Values.Numbers.Fractions;
 
 namespace DSAExperimentation.Domain.Mathematics.Algebra.Game;
 

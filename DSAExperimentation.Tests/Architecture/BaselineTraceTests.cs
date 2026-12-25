@@ -26,7 +26,7 @@ public sealed partial class BaselineTraceTests
     [Fact]
     public void From_DomainFactTheBaselineCalls_IsNotCharged()
         => Assert.Empty(ReachedLibraryNames(
-            "public static int Baseline(int[] values) => values.Length + DSAExperimentation.Domain.Mathematics.Algebra.Notation.DecimalDigits.IndexOf('7');",
+            "public static int Baseline(int[] values) => values.Length + DSAExperimentation.Values.Numbers.Notation.DecimalDigits.IndexOf('7');",
             ArmCalling("ProbeSolution.Baseline(_values)")));
 
     // A hand-written layer may implement the library's contract for that layer.

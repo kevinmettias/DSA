@@ -1,6 +1,5 @@
 using System.Collections.Immutable;
 using DSAExperimentation.Domain.Mathematics.Category.ExactCovers;
-using DSAExperimentation.Domain.Mathematics.Topology;
 using DSAExperimentation.Domain.Mathematics.Topology.Equivalences;
 
 namespace DSAExperimentation.Domain.Mathematics.Topology.Tilings;

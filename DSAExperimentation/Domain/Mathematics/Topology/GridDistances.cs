@@ -1,5 +1,3 @@
-using DSAExperimentation.Domain.Mathematics.Topology;
-
 namespace DSAExperimentation.Domain.Mathematics.Topology;
 
 // The distance each of GridDirections' neighbour tables makes of the square lattice: the fewest of

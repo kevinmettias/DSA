@@ -1,6 +1,6 @@
 using System.Numerics;
-using DSAExperimentation.Domain.Mathematics.Algebra.Notation;
 using DSAExperimentation.Products.Sequences.Linked;
+using DSAExperimentation.Values.Numbers.Notation;
 
 namespace DSAExperimentation.LeetCode.Solutions.AddTwoNumbers;
 

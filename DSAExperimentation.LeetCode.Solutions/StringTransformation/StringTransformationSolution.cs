@@ -1,4 +1,3 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 using DSAExperimentation.Products.Sequences.Patterns;
 
 namespace DSAExperimentation.LeetCode.Solutions.StringTransformation;

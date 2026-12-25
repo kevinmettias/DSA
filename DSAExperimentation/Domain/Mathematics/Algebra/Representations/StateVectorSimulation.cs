@@ -1,5 +1,5 @@
 using System.Numerics;
-using Complex = DSAExperimentation.Domain.Mathematics.Algebra.Rings.Complex;
+using Complex = DSAExperimentation.Values.Numbers.ComplexNumbers.Complex;
 
 namespace DSAExperimentation.Domain.Mathematics.Algebra.Representations;
 

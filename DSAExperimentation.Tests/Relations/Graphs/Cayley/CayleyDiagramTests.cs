@@ -1,5 +1,5 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Permutations;
 using DSAExperimentation.Relations.Graphs.Cayley;
+using DSAExperimentation.Transformations.Permutations;
 
 namespace DSAExperimentation.Tests.Relations.Graphs.Cayley;
 

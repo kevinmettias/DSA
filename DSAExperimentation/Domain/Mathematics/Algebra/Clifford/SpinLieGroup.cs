@@ -1,5 +1,5 @@
 using DSAExperimentation.Domain.Mathematics.Algebra.Lie;
-using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
+using DSAExperimentation.Operations.Semirings.Rings.Fields;
 
 namespace DSAExperimentation.Domain.Mathematics.Algebra.Clifford;
 

@@ -1144,7 +1144,7 @@ investigations and eventual measurements.
     the LeetCode tiers (P2.8f), and the evidence store.
   The loop that drove this round stops here: nothing further is implementable without a decision.
 - **A checked min-plus realization - DONE (2026-12-07, round 8, H1), G6's recommended option (a).**
-  `CheckedMinPlus<Element>` (`Domain/Mathematics/Algebra/Semirings/`), for `IBinaryInteger`
+  `CheckedMinPlus<Element>` (`Operations/Semirings/`), for `IBinaryInteger`
   elements: the same minimum and addition as `MinPlus`, zero still `Element.MaxValue`, but a finite
   sum past either end of the type, or one landing exactly on the maximum, throws
   `OverflowException` instead of reading as unreachable. Every value it returns is exact, negative
@@ -1268,7 +1268,7 @@ investigations and eventual measurements.
   tiers (P2.8f and round 6-8's tier follow-ups), the evidence store, and the waits (RQ6, RQ4, a
   path-compressed transition contract).
 - **The floating and exact min-plus realizations - DONE (2026-12-07, round 9, I1), G6's options (b)
-  and (c).** Both in `Domain/Mathematics/Algebra/Semirings/`, beside `MinPlus` and `CheckedMinPlus`;
+  and (c).** Both in `Operations/Semirings/`, beside `MinPlus` and `CheckedMinPlus`;
   neither replaces anything.
   - `FloatingMinPlus<Element>`, for `IFloatingPointIeee754` elements: zero is positive infinity, Add
     the minimum, Multiply plain addition, since IEEE already keeps +∞ absorbing. NaN and -∞ are stated
@@ -3667,7 +3667,7 @@ Items:
     monoid, with distributivity the checked law joining them — no member names change. The
     multiplicative group's inverse domain is the nonzero elements, stated by the witness as
     `PrimeField` states its own domain.
-  - Territory: `Domain/Mathematics/Algebra/Rings/` and the law suite.
+  - Territory: `Operations/Semirings/Rings/` and the law suite.
   - Done when: the multiplicative monoid of a field satisfies `IMonoid`'s laws and its nonzero
     multiplicative group `IGroup`'s; a monoid-generic engine (`Scan`) runs over a field's
     multiplication; a mutation of the distributivity law is killed.
@@ -5209,6 +5209,23 @@ What the move showed:
   comments argued for it. Both are with their shape, and the arguments are gone.
 - **An alias in `SuffixTree` worked around a folder named like its type.** The folder has another name now, and the alias
   is gone.
+
+**Numbers and their algebra, moved 2026-12-25.** `Domain/Mathematics/Algebra/` keeps no monoid, semiring, ring, field,
+modulus or number. What an operation promises is in `Operations/`: monoids and groups, then semirings, rings, fields and
+residues, each folder adding a law to the one around it. The numbers are in `Values/Numbers/`, from integers made of words
+to complex numbers, with their notation. The permutations are in `Transformations/`, beside the sorts.
+
+These were written several times and are written once now:
+
+| What | Times before | Where it is now |
+| --- | --- | --- |
+| The remainder that is never negative | 19 | `LeastResidue` |
+| Combining n copies of a value | 10: four by doubling, six one at a time | `RepeatedCombination` |
+| The greatest common divisor | 4: one public, three private | `GreatestCommonDivisor`, and `EuclideanAlgorithm` for any ring that divides |
+| Euclid's algorithm with Bézout's coefficients | 2 | `EuclideanAlgorithm.WithCoefficients` |
+| The inverse modulo a number | 3: one public, two private | `ModularInverse` |
+
+Left for the family of modules and matrices: elimination is still written once for each kind of number it runs over.
 
 #### Batch 5: domains, views and measurement
 

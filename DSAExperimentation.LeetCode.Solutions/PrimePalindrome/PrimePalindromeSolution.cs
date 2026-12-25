@@ -1,7 +1,7 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Notation;
-using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 using DSAExperimentation.Products.Sequences.Arrays;
 using DSAExperimentation.Values;
+using DSAExperimentation.Values.Numbers.Integers.PrimeNumbers;
+using DSAExperimentation.Values.Numbers.Notation;
 
 namespace DSAExperimentation.LeetCode.Solutions.PrimePalindrome;
 

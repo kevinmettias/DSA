@@ -1,5 +1,3 @@
-using DSAExperimentation.Domain.Mathematics.Topology;
-
 namespace DSAExperimentation.Domain.Mathematics.Topology.Equivalences;
 
 // Which images of a piece count as the same piece. The lattice's symmetries that keep the origin

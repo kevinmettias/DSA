@@ -1,6 +1,6 @@
 using System.Numerics;
 using DSAExperimentation.Domain.Games.TwistyPuzzles;
-using DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Permutations;
+using DSAExperimentation.Transformations.Permutations;
 
 namespace DSAExperimentation.Tests.Domain.Games.TwistyPuzzles;
 

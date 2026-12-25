@@ -1,0 +1,25 @@
+using DSAExperimentation.Values.Numbers.ComplexNumbers;
+
+namespace DSAExperimentation.Operations.Semirings.Rings.Fields;
+
+/// <summary>The complex number field as a scalar witness for qubit vector spaces.</summary>
+public readonly struct ComplexField : IField<Complex>
+{
+    /// <inheritdoc/>
+    public static Complex Identity => Complex.Zero;
+
+    /// <inheritdoc/>
+    public static Complex One => Complex.One;
+
+    /// <inheritdoc/>
+    public static Complex Combine(Complex left, Complex right) => left + right;
+
+    /// <inheritdoc/>
+    public static Complex Invert(Complex value) => -value;
+
+    /// <inheritdoc/>
+    public static Complex Multiply(Complex left, Complex right) => left * right;
+
+    /// <inheritdoc/>
+    public static Complex MultiplicativeInverse(Complex value) => Complex.MultiplicativeInverse(value);
+}

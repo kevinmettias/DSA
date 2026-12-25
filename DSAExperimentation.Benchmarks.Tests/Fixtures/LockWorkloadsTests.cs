@@ -1,7 +1,7 @@
 using DSAExperimentation.Benchmarks.Fixtures;
 using DSAExperimentation.Domain.Devices.Locks;
-using DSAExperimentation.Domain.Mathematics.Algebra.Notation;
 using DSAExperimentation.LeetCode.Solutions.OpenTheLock;
+using DSAExperimentation.Values.Numbers.Notation;
 
 namespace DSAExperimentation.Benchmarks.Tests.Fixtures;
 

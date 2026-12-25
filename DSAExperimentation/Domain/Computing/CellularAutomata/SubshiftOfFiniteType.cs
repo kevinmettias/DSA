@@ -1,6 +1,6 @@
 using System.Numerics;
 using DSAExperimentation.Algorithms.Matrices.Spectra;
-using DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
+using DSAExperimentation.Operations.Semirings;
 using DSAExperimentation.Relations.Graphs;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees;
 using DSAExperimentation.Relations.Graphs.Adjacency;

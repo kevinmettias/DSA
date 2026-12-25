@@ -1,17 +1,18 @@
 using DSAExperimentation.Algorithms.Matrices.Spectra;
 using DSAExperimentation.Domain.Mathematics.Algebra.Harmonic;
 using DSAExperimentation.Domain.Mathematics.Algebra.Lie;
-using DSAExperimentation.Domain.Mathematics.Algebra.Modulus;
-using DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups;
-using DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Permutations;
 using DSAExperimentation.Domain.Mathematics.Algebra.Polynomials;
 using DSAExperimentation.Domain.Mathematics.Algebra.Representations;
-using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 using DSAExperimentation.Domain.Mathematics.Topology;
 using DSAExperimentation.Domain.Science.Biochemistry;
+using DSAExperimentation.Operations.Monoids.Groups;
 using DSAExperimentation.Operations.Semirings;
+using DSAExperimentation.Operations.Semirings.Rings.Residues;
 using DSAExperimentation.Relations.Graphs;
 using DSAExperimentation.Relations.Graphs.ShortestPaths;
+using DSAExperimentation.Transformations.Permutations;
+using DSAExperimentation.Values.Numbers.ComplexNumbers;
+using DSAExperimentation.Values.Numbers.Integers.PrimeNumbers;
 using Complex = System.Numerics.Complex;
 
 namespace DSAExperimentation.Domain.Science.Chemistry;

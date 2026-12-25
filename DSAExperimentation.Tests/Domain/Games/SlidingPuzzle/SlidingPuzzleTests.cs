@@ -1,8 +1,8 @@
 using DSAExperimentation.Domain.Games.SlidingPuzzle;
-using DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Permutations;
 using DSAExperimentation.Relations.Graphs;
 using DSAExperimentation.Relations.Graphs.ShortestPaths;
 using DSAExperimentation.Relations.Graphs.States;
+using DSAExperimentation.Transformations.Permutations;
 
 namespace DSAExperimentation.Tests.Domain.Games.SlidingPuzzle;
 

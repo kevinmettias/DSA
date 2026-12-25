@@ -1,7 +1,7 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Monoids;
-using DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups;
 using DSAExperimentation.Learning.Concepts;
 using DSAExperimentation.Learning.Model;
+using DSAExperimentation.Operations.Monoids;
+using DSAExperimentation.Operations.Monoids.Groups;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Segment;
 
@@ -25,7 +25,7 @@ internal static class IncrementalAggregationRelationships
     private const string FenwickTreeSource =
         "DSAExperimentation/Relations/Graphs/Acyclic/Forests/Fenwick/FenwickTree.cs";
 
-    private const string MonoidsFolder = "DSAExperimentation/Domain/Mathematics/Algebra/Monoids/";
+    private const string MonoidsFolder = "DSAExperimentation/Operations/Monoids/";
     private const string GroupsFolder = $"{MonoidsFolder}Groups/";
     private const string AdditionSource = $"{GroupsFolder}Addition.cs";
     private const string BitwiseXorSource = $"{GroupsFolder}BitwiseXor.cs";
@@ -44,11 +44,11 @@ internal static class IncrementalAggregationRelationships
         Relationship.AlternativeImplementation(typeof(FenwickTree<,>), typeof(SegmentTree<,>), FenwickTreeSource),
         Relationship.Requires(typeof(RangeAggregation), typeof(AlgebraicLaw), AdditionSource),
 
-        // The family's law and its witnesses, in Domain/Mathematics/Algebra/Monoids and its Groups.
-        Relationship.ImplementsDomain(typeof(Addition<>), typeof(AlgebraicLaw), AdditionSource),
-        Relationship.ImplementsDomain(typeof(BitwiseXor<>), typeof(AlgebraicLaw), BitwiseXorSource),
-        Relationship.ImplementsDomain(typeof(Minimum<>), typeof(AlgebraicLaw), MinimumSource),
-        Relationship.ImplementsDomain(typeof(Maximum<>), typeof(AlgebraicLaw), MaximumSource),
-        Relationship.ImplementsDomain(typeof(DirectProduct<,,,>), typeof(AlgebraicLaw), DirectProductSource),
+        // The family's law and its witnesses, in Operations/Monoids and its Groups.
+        Relationship.Implements(typeof(Addition<>), typeof(AlgebraicLaw), AdditionSource),
+        Relationship.Implements(typeof(BitwiseXor<>), typeof(AlgebraicLaw), BitwiseXorSource),
+        Relationship.Implements(typeof(Minimum<>), typeof(AlgebraicLaw), MinimumSource),
+        Relationship.Implements(typeof(Maximum<>), typeof(AlgebraicLaw), MaximumSource),
+        Relationship.Implements(typeof(DirectProduct<,,,>), typeof(AlgebraicLaw), DirectProductSource),
     ];
 }

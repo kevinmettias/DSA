@@ -1,6 +1,6 @@
 using System.Security.Cryptography;
 using DSAExperimentation.Domain.Computing.Pseudorandom;
-using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
+using DSAExperimentation.Values.Numbers.ComplexNumbers;
 
 namespace DSAExperimentation.Domain.Mathematics.Category;
 
