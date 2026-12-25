@@ -1,3 +1,5 @@
+using DSAExperimentation.Relations.Graphs.Grids;
+
 namespace DSAExperimentation.Domain.Games.Sudoku;
 
 // A board n = BoxRows x BoxColumns a side is cut into bands of BoxRows rows and stacks of
@@ -21,12 +23,12 @@ internal static class BoxPartition<TBox>
     /// <param name="region">The box's number.</param>
     /// <param name="index">Which of the box's cells, from 0.</param>
     /// <returns>The cell's row and column.</returns>
-    public static (int Row, int Col) CellOf(int region, int index)
+    public static GridCell CellOf(int region, int index)
     {
         var top = region / TBox.BoxRows * TBox.BoxRows;
         var left = region % TBox.BoxRows * TBox.BoxColumns;
 
-        return (top + (index / TBox.BoxColumns), left + (index % TBox.BoxColumns));
+        return new GridCell(top + (index / TBox.BoxColumns), left + (index % TBox.BoxColumns));
     }
 
     /// <summary>Whether the box around a cell already holds a symbol.</summary>

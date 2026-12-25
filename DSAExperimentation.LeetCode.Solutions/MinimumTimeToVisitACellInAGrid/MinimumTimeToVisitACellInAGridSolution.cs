@@ -60,7 +60,7 @@ internal static class MinimumTimeToVisitACellInAGridSolution
             return LeetCodeAnswer.None;
         }
 
-        return GridEarliestArrival.Time<ParityBounceArrival>(grid, (0, 0), (rows - 1, cols - 1));
+        return GridEarliestArrival.Time<ParityBounceArrival>(grid, new(0, 0), new(rows - 1, cols - 1));
     }
 
     // The only move out of (0,0) at second 0 with no predecessor yet to bounce with -

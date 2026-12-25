@@ -100,8 +100,8 @@ internal static class CountSubIslandsSolution
 
         var size = GridSize.Of(remaining);
         var land = new LandCell(remaining);
-        var island = DepthFirstSearch.Traverse<(int Row, int Col)>(
-            (row, col), cell => GridNeighbors.Of(cell, size, GridDirections.Orthogonal, land));
+        var island = DepthFirstSearch.Traverse(
+            new GridCell(row, col), cell => GridNeighbors.Of(cell, size, GridDirections.Orthogonal, land));
 
         return IsIslandCovered(grid1, remaining, island);
     }
@@ -110,7 +110,7 @@ internal static class CountSubIslandsSolution
     // through its LandCell filter, so zeroing cells mid-walk would truncate the island.
     // Clears the island out of `remaining` as it checks each cell against grid1.
     private static bool IsIslandCovered(
-        int[][] grid1, int[][] remaining, List<(int Row, int Col)> island)
+        int[][] grid1, int[][] remaining, List<GridCell> island)
     {
         var isSubIsland = true;
 

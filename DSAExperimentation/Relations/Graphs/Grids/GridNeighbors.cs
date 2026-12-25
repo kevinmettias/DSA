@@ -28,8 +28,8 @@ public static class GridNeighbors
     /// <param name="directions">The offsets to try, such as <see cref="GridDirections.Orthogonal"/>.</param>
     /// <param name="filter">Decides which on-board cells a search may enter; the scan works on its own copy.</param>
     /// <returns>The neighbours in <paramref name="directions"/> order, found afresh on every enumeration.</returns>
-    public static IEnumerable<(int Row, int Col)> Of<TFilter>(
-        (int Row, int Col) cell,
+    public static IEnumerable<GridCell> Of<TFilter>(
+        GridCell cell,
         GridSize size,
         ImmutableArray<GridStep> directions,
         TFilter filter)
@@ -39,23 +39,23 @@ public static class GridNeighbors
     // The scan, written out rather than generated: the enumerable hands itself out as its first
     // enumerator and a fresh copy after that, so enumerating it twice still sees every neighbour.
     private sealed class Scan<TFilter>(
-        (int Row, int Col) cell,
+        GridCell cell,
         GridSize size,
         ImmutableArray<GridStep> directions,
         TFilter filter)
-        : IEnumerable<(int Row, int Col)>, IEnumerator<(int Row, int Col)>
+        : IEnumerable<GridCell>, IEnumerator<GridCell>
         where TFilter : struct, IGridCellFilter
     {
         private const int NotYetHandedOut = -1;
 
         private int _nextDirection = NotYetHandedOut;
-        private (int Row, int Col) _current;
+        private GridCell _current;
 
-        (int Row, int Col) IEnumerator<(int Row, int Col)>.Current => _current;
+        GridCell IEnumerator<GridCell>.Current => _current;
 
         object IEnumerator.Current => _current;
 
-        IEnumerator<(int Row, int Col)> IEnumerable<(int Row, int Col)>.GetEnumerator()
+        IEnumerator<GridCell> IEnumerable<GridCell>.GetEnumerator()
         {
             var enumerator = _nextDirection == NotYetHandedOut ? this : new Scan<TFilter>(cell, size, directions, filter);
             enumerator._nextDirection = 0;
@@ -63,19 +63,17 @@ public static class GridNeighbors
             return enumerator;
         }
 
-        IEnumerator IEnumerable.GetEnumerator() => ((IEnumerable<(int Row, int Col)>)this).GetEnumerator();
+        IEnumerator IEnumerable.GetEnumerator() => ((IEnumerable<GridCell>)this).GetEnumerator();
 
         bool IEnumerator.MoveNext()
         {
             while (_nextDirection < directions.Length)
             {
-                var (deltaRow, deltaCol) = directions[_nextDirection++];
-                var row = cell.Row + deltaRow;
-                var col = cell.Col + deltaCol;
+                var next = cell + directions[_nextDirection++];
 
-                if (size.HasCell(row, col) && filter.CanEnter(row, col))
+                if (size.HasCell(next) && filter.CanEnter(next.Row, next.Col))
                 {
-                    _current = (row, col);
+                    _current = next;
                     return true;
                 }
             }

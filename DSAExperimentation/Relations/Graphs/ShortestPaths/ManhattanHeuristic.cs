@@ -13,8 +13,11 @@ namespace DSAExperimentation.Relations.Graphs.ShortestPaths;
 /// Estimates a cell's remaining distance as its Manhattan distance to the target, consistent when every move
 /// is one orthogonal step costing 1.
 /// </summary>
-public readonly struct ManhattanHeuristic : IPathHeuristic<WeightedGridNode, int>
+public readonly struct ManhattanHeuristic : IPathHeuristic<WeightedGridNode, int>, IPathHeuristic<GridCell, int>
 {
     public static int Estimate(WeightedGridNode node, WeightedGridNode target)
-        => Math.Abs(node.Row - target.Row) + Math.Abs(node.Col - target.Col);
+        => Estimate(new GridCell(node.Row, node.Col), new GridCell(target.Row, target.Col));
+
+    /// <inheritdoc/>
+    public static int Estimate(GridCell node, GridCell target) => (target - node).ManhattanLength;
 }

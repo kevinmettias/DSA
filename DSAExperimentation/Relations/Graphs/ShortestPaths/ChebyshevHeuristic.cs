@@ -10,8 +10,11 @@ namespace DSAExperimentation.Relations.Graphs.ShortestPaths;
 // true shortest path longer than the unobstructed king-move distance, never
 // shorter.
 /// <summary>King-move distance, a consistent A* heuristic for unit-weight 8-directional grids.</summary>
-public readonly struct ChebyshevHeuristic : IPathHeuristic<WeightedGridNode, int>
+public readonly struct ChebyshevHeuristic : IPathHeuristic<WeightedGridNode, int>, IPathHeuristic<GridCell, int>
 {
     public static int Estimate(WeightedGridNode node, WeightedGridNode target)
-        => Math.Max(Math.Abs(node.Row - target.Row), Math.Abs(node.Col - target.Col));
+        => Estimate(new GridCell(node.Row, node.Col), new GridCell(target.Row, target.Col));
+
+    /// <inheritdoc/>
+    public static int Estimate(GridCell node, GridCell target) => (target - node).ChebyshevLength;
 }

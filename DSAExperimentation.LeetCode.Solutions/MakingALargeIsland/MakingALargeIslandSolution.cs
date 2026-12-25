@@ -90,12 +90,12 @@ internal static class MakingALargeIslandSolution
         {
             for (var c = 0; c < context.Size.Cols; c++)
             {
-                nextId = LabelIslandIfLand(context, (r, c), nextId);
+                nextId = LabelIslandIfLand(context, new(r, c), nextId);
             }
         }
     }
 
-    private static int LabelIslandIfLand(IslandGrid context, (int Row, int Col) cell, int nextId)
+    private static int LabelIslandIfLand(IslandGrid context, GridCell cell, int nextId)
     {
         if (context.Grid[cell.Row][cell.Col] != 1)
         {
@@ -122,7 +122,7 @@ internal static class MakingALargeIslandSolution
         {
             for (var c = 0; c < context.Size.Cols; c++)
             {
-                var merged = MergedAreaForWaterCell(context, (r, c));
+                var merged = MergedAreaForWaterCell(context, new(r, c));
                 best = Math.Max(best, merged);
             }
         }
@@ -130,7 +130,7 @@ internal static class MakingALargeIslandSolution
         return best;
     }
 
-    private static int MergedAreaForWaterCell(IslandGrid context, (int Row, int Col) cell)
+    private static int MergedAreaForWaterCell(IslandGrid context, GridCell cell)
     {
         if (context.Grid[cell.Row][cell.Col] != 0)
         {
@@ -140,25 +140,22 @@ internal static class MakingALargeIslandSolution
         var seenIslandIds = new Set<int>();
         var merged = 1;
 
-        foreach (var (dRow, dCol) in GridDirections.Orthogonal)
+        foreach (var step in GridDirections.Orthogonal)
         {
-            merged += NeighborIslandArea(context, cell, (dRow, dCol), seenIslandIds);
+            merged += NeighborIslandArea(context, cell + step, seenIslandIds);
         }
 
         return merged;
     }
 
-    private static int NeighborIslandArea(IslandGrid context, (int Row, int Col) cell, (int DRow, int DCol) direction, Set<int> seenIslandIds)
+    private static int NeighborIslandArea(IslandGrid context, GridCell neighbor, Set<int> seenIslandIds)
     {
-        var nextRow = cell.Row + direction.DRow;
-        var nextCol = cell.Col + direction.DCol;
-
-        if (!context.Size.HasCell(nextRow, nextCol))
+        if (!context.Size.HasCell(neighbor))
         {
             return 0;
         }
 
-        var neighborId = context.Grid[nextRow][nextCol];
+        var neighborId = context.Grid[neighbor.Row][neighbor.Col];
 
         if (neighborId < FirstIslandId || !seenIslandIds.TryAdd(neighborId))
         {

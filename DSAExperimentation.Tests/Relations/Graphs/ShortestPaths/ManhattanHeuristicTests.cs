@@ -52,7 +52,7 @@ public sealed partial class ManhattanHeuristicTests
         // Consistency - h(u) <= cost(u,v) + h(v) with cost 1 - is the property
         // ShortestPath.AStar relies on to settle each node exactly once.
         var nodes = WeightedGrid.Build(4, 4);
-        var target = nodes[(3, 3)];
+        var target = nodes[new(3, 3)];
 
         foreach (var node in nodes.Values)
         {

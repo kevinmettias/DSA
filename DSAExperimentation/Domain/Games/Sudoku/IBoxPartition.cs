@@ -1,4 +1,5 @@
 using DSAExperimentation.Relations.Constraints.LatinSquares;
+using DSAExperimentation.Relations.Graphs.Grids;
 
 namespace DSAExperimentation.Domain.Games.Sudoku;
 
@@ -27,7 +28,7 @@ public interface IBoxPartition<TSelf> : IRegionPartition
         BoxPartition<TSelf>.RegionOf(row, col);
 
     /// <inheritdoc/>
-    static (int Row, int Col) IRegionPartition.CellOf(int region, int index) =>
+    static GridCell IRegionPartition.CellOf(int region, int index) =>
         BoxPartition<TSelf>.CellOf(region, index);
 
     /// <inheritdoc/>

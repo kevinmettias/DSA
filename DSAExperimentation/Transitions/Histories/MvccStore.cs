@@ -1,113 +1,34 @@
-using DSAExperimentation.Relations.Graphs.Acyclic.Orderings;
-
 namespace DSAExperimentation.Transitions.Histories;
 
-/// <summary>A multiversion key-value store with snapshot-isolated transactions.</summary>
-public sealed class MvccStore
+// Every commit adds a version and none is overwritten, so a transaction that began earlier still finds what it began
+// with. The store is touched only through a transaction, and a transaction is an object and not a number, so nothing
+// can be read or written outside of one and no made-up number can stand for one.
+/// <summary>A key-value store that keeps every version, read and written by transactions that each see one moment.</summary>
+/// <typeparam name="TKey">The keys.</typeparam>
+/// <typeparam name="TValue">The values.</typeparam>
+public sealed class MvccStore<TKey, TValue>
+    where TKey : notnull
 {
-    private readonly Dictionary<string, List<Version>> _versions = new(StringComparer.Ordinal);
-    private readonly Dictionary<long, Transaction> _transactions = [];
-    private long _nextTransaction;
-    private long _commitClock;
+    private readonly Dictionary<TKey, List<Version>> _versions = [];
+    private long _lastCommit;
 
-    /// <summary>Begins a transaction with the current committed snapshot.</summary>
-    /// <returns>The transaction id.</returns>
-    public long Begin()
+    /// <summary>Begins a transaction that sees what is committed now.</summary>
+    /// <returns>The transaction.</returns>
+    public OpenTransaction Begin() => new(this);
+
+    private Version? LastVersionUntil(TKey key, long moment) =>
+        _versions.TryGetValue(key, out var versions) ? versions.FindLast(version => version.Moment <= moment) : null;
+
+    private bool TryInstall(IReadOnlyDictionary<TKey, Written> writes, long snapshot)
     {
-        var id = ++_nextTransaction;
-        _transactions[id] = new Transaction(_commitClock);
-        return id;
-    }
-
-    /// <summary>Reads a key at a transaction's snapshot.</summary>
-    /// <param name="transactionId">The transaction id.</param>
-    /// <param name="key">The key.</param>
-    /// <param name="value">The snapshot value when present.</param>
-    /// <returns>True when the snapshot sees a live value.</returns>
-    public bool TryGet(long transactionId, string key, out string value)
-    {
-        ArgumentNullException.ThrowIfNull(key);
-        var transaction = _transactions[transactionId];
-
-        if (transaction.Pending.TryGetValue(key, out var pending))
-        {
-            if (pending is null)
-            {
-                value = string.Empty;
-                return false;
-            }
-
-            value = pending;
-            return true;
-        }
-
-        if (!_versions.TryGetValue(key, out var versions))
-        {
-            value = string.Empty;
-            return false;
-        }
-
-        for (var index = versions.Count - 1; index >= 0; index--)
-        {
-            if (versions[index].CommitTime <= transaction.Snapshot)
-            {
-                if (versions[index].Value is null)
-                {
-                    value = string.Empty;
-                    return false;
-                }
-
-                value = versions[index].Value!;
-                return true;
-            }
-        }
-
-        value = string.Empty;
-        return false;
-    }
-
-    /// <summary>Stages a write in a transaction.</summary>
-    /// <param name="transactionId">The transaction id.</param>
-    /// <param name="key">The key.</param>
-    /// <param name="value">The value.</param>
-    public void Set(long transactionId, string key, string value)
-    {
-        ArgumentNullException.ThrowIfNull(key);
-        ArgumentNullException.ThrowIfNull(value);
-        _transactions[transactionId].Pending[key] = value;
-    }
-
-    /// <summary>Stages a delete in a transaction.</summary>
-    /// <param name="transactionId">The transaction id.</param>
-    /// <param name="key">The key.</param>
-    public void Delete(long transactionId, string key)
-    {
-        ArgumentNullException.ThrowIfNull(key);
-        _transactions[transactionId].Pending[key] = null;
-    }
-
-    /// <summary>
-    /// Commits a transaction at a new commit timestamp unless it lost a write-write conflict: the first of two
-    /// concurrent writers of a key to commit wins, and the other is aborted so that no update is lost.
-    /// </summary>
-    /// <param name="transactionId">The transaction id, which is finished whatever the outcome.</param>
-    /// <returns>
-    /// True when the writes were installed; false when a key this transaction wrote was committed by another one
-    /// after this one began, in which case nothing was written and the work has to be redone on a new snapshot.
-    /// </returns>
-    public bool TryCommit(long transactionId)
-    {
-        var transaction = _transactions[transactionId];
-        _transactions.Remove(transactionId);
-
-        if (transaction.Pending.Keys.Any(key => LastCommitTime(key) > transaction.Snapshot))
+        if (writes.Keys.Any(key => LastVersionUntil(key, _lastCommit)?.Moment > snapshot))
         {
             return false;
         }
 
-        var commitTime = ++_commitClock;
+        _lastCommit++;
 
-        foreach (var (key, value) in transaction.Pending)
+        foreach (var (key, written) in writes)
         {
             if (!_versions.TryGetValue(key, out var versions))
             {
@@ -115,144 +36,85 @@ public sealed class MvccStore
                 _versions[key] = versions;
             }
 
-            versions.Add(new Version(commitTime, value));
+            versions.Add(new Version(_lastCommit, written));
         }
 
         return true;
     }
 
-    private long LastCommitTime(string key) =>
-        _versions.TryGetValue(key, out var versions) ? versions[^1].CommitTime : 0;
+    // What a transaction leaves at a key: a value, or nothing after a delete.
+    private readonly record struct Written(bool IsPresent, TValue Value);
 
-    private sealed class Transaction(long snapshot)
+    private sealed record Version(long Moment, Written Written);
+
+    /// <summary>A transaction that has not been finished.</summary>
+    public sealed class OpenTransaction
     {
-        public long Snapshot { get; } = snapshot;
+        private const string FinishedMessage = "The transaction is finished: begin another one.";
 
-        public Dictionary<string, string?> Pending { get; } = new(StringComparer.Ordinal);
-    }
+        private readonly MvccStore<TKey, TValue> _store;
+        private readonly long _snapshot;
+        private readonly Dictionary<TKey, Written> _writes = [];
+        private bool _isFinished;
 
-    private sealed record Version(long CommitTime, string? Value);
-}
+        internal OpenTransaction(MvccStore<TKey, TValue> store) => (_store, _snapshot) = (store, store._lastCommit);
 
-/// <summary>A two-phase locking manager with growing and shrinking phases.</summary>
-public sealed class TwoPhaseLockManager
-{
-    private readonly Dictionary<string, List<LockEntry>> _locks = new(StringComparer.Ordinal);
-    private readonly HashSet<string> _shrinkingTransactions = new(StringComparer.Ordinal);
-
-    /// <summary>Tries to acquire a shared or exclusive lock for a transaction.</summary>
-    /// <param name="transaction">The transaction name.</param>
-    /// <param name="item">The data item.</param>
-    /// <param name="exclusive">Whether an exclusive lock is requested.</param>
-    /// <returns>True when the lock was granted immediately.</returns>
-    public bool TryAcquire(string transaction, string item, bool exclusive)
-    {
-        ArgumentNullException.ThrowIfNull(transaction);
-        ArgumentNullException.ThrowIfNull(item);
-        if (_shrinkingTransactions.Contains(transaction))
+        /// <summary>Reads a key: what this transaction wrote, or else what was committed when it began.</summary>
+        /// <param name="key">The key.</param>
+        /// <param name="value">The value, when there is one.</param>
+        /// <returns>True when the transaction sees a value.</returns>
+        /// <exception cref="InvalidOperationException">The transaction is finished.</exception>
+        public bool TryGet(TKey key, [System.Diagnostics.CodeAnalysis.MaybeNullWhen(false)] out TValue value)
         {
-            throw new InvalidOperationException("A shrinking transaction cannot acquire new locks.");
+            RequireOpen();
+            var seen = _writes.TryGetValue(key, out var written)
+                ? written
+                : _store.LastVersionUntil(key, _snapshot)?.Written ?? default;
+            value = seen.Value;
+            return seen.IsPresent;
         }
 
-        if (!_locks.TryGetValue(item, out var entries))
+        /// <summary>Writes a value, which others see once the transaction is committed.</summary>
+        /// <param name="key">The key.</param>
+        /// <param name="value">The value.</param>
+        /// <exception cref="InvalidOperationException">The transaction is finished.</exception>
+        public void Set(TKey key, TValue value)
         {
-            entries = [];
-            _locks[item] = entries;
+            RequireOpen();
+            _writes[key] = new Written(true, value);
         }
 
-        var existing = entries.FirstOrDefault(entry => entry.Transaction == transaction);
-        if (existing is not null)
+        /// <summary>Deletes a key, which others see once the transaction is committed.</summary>
+        /// <param name="key">The key.</param>
+        /// <exception cref="InvalidOperationException">The transaction is finished.</exception>
+        public void Delete(TKey key)
         {
-            if (!exclusive || existing.Exclusive)
+            RequireOpen();
+            _writes[key] = default;
+        }
+
+        /// <summary>
+        /// Finishes the transaction. Its writes are kept unless it lost a write-write conflict: the first of two
+        /// concurrent writers of a key to commit wins, and the other writes nothing, so that no update is lost.
+        /// </summary>
+        /// <returns>
+        /// True when the writes were kept; false when another transaction committed one of the same keys after this one
+        /// began, in which case the work has to be done again in a new one.
+        /// </returns>
+        /// <exception cref="InvalidOperationException">The transaction is finished already.</exception>
+        public bool TryCommit()
+        {
+            RequireOpen();
+            _isFinished = true;
+            return _store.TryInstall(_writes, _snapshot);
+        }
+
+        private void RequireOpen()
+        {
+            if (_isFinished)
             {
-                return true;
-            }
-
-            if (entries.Any(entry => entry.Transaction != transaction))
-            {
-                return false;
-            }
-
-            existing.Exclusive = true;
-            return true;
-        }
-
-        var conflict = entries.Any(entry =>
-            exclusive || entry.Exclusive);
-        if (conflict)
-        {
-            return false;
-        }
-
-        entries.Add(new LockEntry(transaction, exclusive));
-        return true;
-    }
-
-    /// <summary>Releases one lock and enters the shrinking phase for the transaction.</summary>
-    /// <param name="transaction">The transaction name.</param>
-    /// <param name="item">The data item.</param>
-    public void Release(string transaction, string item)
-    {
-        ArgumentNullException.ThrowIfNull(transaction);
-        ArgumentNullException.ThrowIfNull(item);
-        _shrinkingTransactions.Add(transaction);
-        if (!_locks.TryGetValue(item, out var entries))
-        {
-            return;
-        }
-
-        entries.RemoveAll(entry => entry.Transaction == transaction);
-        if (entries.Count == 0)
-        {
-            _locks.Remove(item);
-        }
-    }
-
-    /// <summary>Whether the transaction has entered its shrinking phase.</summary>
-    /// <param name="transaction">The transaction name.</param>
-    /// <returns>True after the first release.</returns>
-    public bool IsShrinking(string transaction) => _shrinkingTransactions.Contains(transaction);
-
-    private sealed class LockEntry(string transaction, bool exclusive)
-    {
-        public string Transaction { get; } = transaction;
-
-        public bool Exclusive { get; set; } = exclusive;
-    }
-}
-
-/// <summary>An operation in a conflict schedule.</summary>
-/// <param name="Transaction">The transaction label.</param>
-/// <param name="Item">The data item.</param>
-/// <param name="IsWrite">Whether the operation is a write.</param>
-public sealed record ScheduleOperation(string Transaction, string Item, bool IsWrite);
-
-/// <summary>Conflict serializability via the precedence graph cycle test.</summary>
-public static class Serializability
-{
-    /// <summary>Checks whether a schedule is conflict-serializable.</summary>
-    /// <param name="operations">The ordered operations.</param>
-    /// <returns>True when the precedence graph is acyclic.</returns>
-    public static bool IsConflictSerializable(IReadOnlyList<ScheduleOperation> operations)
-    {
-        ArgumentNullException.ThrowIfNull(operations);
-        var names = operations.Select(operation => operation.Transaction).Distinct().Order().ToList();
-        var index = names.Select((name, position) => (name, position)).ToDictionary(pair => pair.name, pair => pair.position);
-        var edges = new List<(int From, int To)>();
-
-        for (var first = 0; first < operations.Count; first++)
-        {
-            for (var second = first + 1; second < operations.Count; second++)
-            {
-                if (operations[first].Transaction != operations[second].Transaction
-                    && operations[first].Item == operations[second].Item
-                    && (operations[first].IsWrite || operations[second].IsWrite))
-                {
-                    edges.Add((index[operations[first].Transaction], index[operations[second].Transaction]));
-                }
+                throw new InvalidOperationException(FinishedMessage);
             }
         }
-
-        return !DeadlockDetection.HasDeadlock(names.Count, [.. edges.Distinct()]);
     }
 }

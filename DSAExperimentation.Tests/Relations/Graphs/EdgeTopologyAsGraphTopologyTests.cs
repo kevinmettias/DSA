@@ -13,7 +13,7 @@ public sealed partial class EdgeTopologyAsGraphTopologyTests
         var nodes = WeightedGrid.Build(2, 2);
 
         var children = EdgeTopologyAsGraphTopology<
-            WeightedGridNode, WeightedGridTopology, ListEdges<WeightedGridNode, int>, int>.GetChildren(nodes[(0, 0)]);
+            WeightedGridNode, WeightedGridTopology, ListEdges<WeightedGridNode, int>, int>.GetChildren(nodes[new(0, 0)]);
 
         Assert.Equal(2, children.Count);
         Assert.Equal(
@@ -25,7 +25,7 @@ public sealed partial class EdgeTopologyAsGraphTopologyTests
     public void GetChildren_CountMatchesTheUnderlyingEdgeCount()
     {
         var nodes = WeightedGrid.Build(3, 3);
-        var node = nodes[(1, 1)];
+        var node = nodes[new(1, 1)];
 
         var children = EdgeTopologyAsGraphTopology<
             WeightedGridNode, WeightedGridTopology, ListEdges<WeightedGridNode, int>, int>.GetChildren(node);

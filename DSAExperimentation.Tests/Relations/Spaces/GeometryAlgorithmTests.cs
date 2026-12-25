@@ -1,32 +1,39 @@
 using DSAExperimentation.Relations.Graphs.Grids;
 using DSAExperimentation.Relations.Graphs.Layout;
+using DSAExperimentation.Relations.Graphs.ShortestPaths.Grids;
 
 namespace DSAExperimentation.Tests.Relations.Spaces;
 
 // Configuration-space motion planning and Laplacian smoothing.
 public sealed class GeometryAlgorithmTests
 {
+    // A wall with one gap at the bottom. A point goes around it; a body that needs one cell on every side does not fit.
     [Fact]
-    public void MotionPlanning_FindsAPathAroundAWallAndInflatesObstacles()
+    public void MotionPlanning_GrowsObstaclesByTheClearanceOfTheBody()
     {
         var obstacles = new bool[5, 5];
+
         for (var row = 0; row < 4; row++)
         {
             obstacles[row, 2] = true;
         }
 
-        var path = MotionPlanning.FindPath(obstacles, (0, 0), (0, 4));
+        var forAPoint = GridShortestPath.Path(MotionPlanning.FreeSpace(obstacles, 0), new(0, 0), new(0, 4));
+        var forABody = MotionPlanning.FreeSpace(obstacles, 1);
 
-        Assert.NotNull(path);
-        Assert.Equal((0, 0), path[0]);
-        Assert.Equal((0, 4), path[^1]);
-        Assert.Equal(13, path.Count);
-        Assert.All(path, cell => Assert.False(obstacles[cell.Row, cell.Column]));
+        Assert.Equal(new GridCell(0, 0), forAPoint[0]);
+        Assert.Equal(new GridCell(0, 4), forAPoint[^1]);
+        Assert.Equal(13, forAPoint.Count);
+        Assert.All(forAPoint, cell => Assert.False(obstacles[cell.Row, cell.Col]));
+        Assert.Empty(GridShortestPath.Path(forABody, new(0, 0), new(0, 4)));
 
-        var inflated = MotionPlanning.InflateObstacles(obstacles, 1);
-        Assert.True(inflated[1, 1]);
-        Assert.True(inflated[1, 3]);
-        Assert.True(inflated[3, 2]);
+        for (var row = 0; row < 5; row++)
+        {
+            for (var col = 0; col < 5; col++)
+            {
+                Assert.Equal(col is 0 or 4, forABody.IsPassable(row, col));
+            }
+        }
     }
 
     [Fact]

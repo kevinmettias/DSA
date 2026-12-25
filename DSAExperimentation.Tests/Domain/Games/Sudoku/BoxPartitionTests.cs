@@ -32,7 +32,7 @@ public sealed partial class BoxPartitionTests
     [Fact]
     public void CellOf_SixBySix_ListsABoxsCellsRowByRow() =>
         Assert.Equal(
-            [(2, 3), (2, 4), (2, 5), (3, 3), (3, 4), (3, 5)],
+            [new(2, 3), new(2, 4), new(2, 5), new(3, 3), new(3, 4), new(3, 5)],
             Enumerable.Range(0, Sudoku<SixBySixSudoku>.Size)
                 .Select(index => BoxPartition<SixBySixSudoku>.CellOf(3, index)));
 

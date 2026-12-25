@@ -25,20 +25,19 @@ public sealed class W22DatabaseTests
     [Fact]
     public void Mvcc_SnapshotDoesNotLeakLaterCommit()
     {
-        var store = new MvccStore();
+        var store = new MvccStore<string, string>();
         var writer = store.Begin();
-        store.Set(writer, "k", "first");
-        Assert.True(store.TryCommit(writer));
+        writer.Set("k", "first");
+        Assert.True(writer.TryCommit());
         var reader = store.Begin();
         var later = store.Begin();
-        store.Set(later, "k", "second");
-        Assert.True(store.TryCommit(later));
+        later.Set("k", "second");
+        Assert.True(later.TryCommit());
 
-        Assert.True(store.TryGet(reader, "k", out var value));
+        Assert.True(reader.TryGet("k", out var value));
         Assert.Equal("first", value);
-        var fresh = store.Begin();
-        Assert.True(store.TryGet(fresh, "k", out var freshValue));
-        Assert.Equal("second", freshValue);
+        Assert.True(store.Begin().TryGet("k", out var fresh));
+        Assert.Equal("second", fresh);
     }
 
     // Two transactions each add one to a counter they both read as 10. Snapshot isolation has to refuse the
@@ -46,31 +45,49 @@ public sealed class W22DatabaseTests
     [Fact]
     public void Mvcc_AbortsTheSecondOfTwoConcurrentWritersOfAKey()
     {
-        var store = new MvccStore();
+        var store = new MvccStore<string, int>();
         var setup = store.Begin();
-        store.Set(setup, "counter", "10");
-        store.Set(setup, "other", "0");
-        Assert.True(store.TryCommit(setup));
+        setup.Set("counter", 10);
+        setup.Set("other", 0);
+        Assert.True(setup.TryCommit());
 
         var first = store.Begin();
         var second = store.Begin();
         var elsewhere = store.Begin();
-        store.Set(first, "counter", "11");
-        store.Set(second, "counter", "11");
-        store.Set(second, "other", "1");
-        store.Set(elsewhere, "other", "2");
+        first.Set("counter", 11);
+        second.Set("counter", 11);
+        second.Set("other", 1);
+        elsewhere.Set("other", 2);
 
-        Assert.True(store.TryCommit(first));
-        Assert.False(store.TryCommit(second));
-        Assert.True(store.TryCommit(elsewhere));
+        Assert.True(first.TryCommit());
+        Assert.False(second.TryCommit());
+        Assert.True(elsewhere.TryCommit());
 
         var retry = store.Begin();
-        Assert.True(store.TryGet(retry, "counter", out var counter));
-        Assert.Equal("11", counter);
-        Assert.True(store.TryGet(retry, "other", out var other));
-        Assert.Equal("2", other);
-        store.Delete(retry, "counter");
-        Assert.True(store.TryCommit(retry));
+        Assert.True(retry.TryGet("counter", out var counter));
+        Assert.Equal(11, counter);
+        Assert.True(retry.TryGet("other", out var other));
+        Assert.Equal(2, other);
+        retry.Delete("counter");
+        Assert.False(retry.TryGet("counter", out _));
+        Assert.True(retry.TryCommit());
+        Assert.False(store.Begin().TryGet("counter", out _));
+    }
+
+    [Fact]
+    public void Mvcc_FinishedTransaction_IsRefused()
+    {
+        var store = new MvccStore<string, int>();
+        var done = store.Begin();
+        done.Set("k", 1);
+        Assert.True(done.TryCommit());
+
+        Assert.Throws<InvalidOperationException>(() => done.TryGet("k", out _));
+        Assert.Throws<InvalidOperationException>(() => done.Set("k", 2));
+        Assert.Throws<InvalidOperationException>(() => done.Delete("k"));
+        Assert.Throws<InvalidOperationException>(() => done.TryCommit());
+        Assert.True(store.Begin().TryGet("k", out var kept));
+        Assert.Equal(1, kept);
     }
 
     [Fact]
@@ -97,18 +114,75 @@ public sealed class W22DatabaseTests
     [Fact]
     public void TwoPhaseLocking_EnforcesConflictsAndShrinkingPhase()
     {
-        var manager = new TwoPhaseLockManager();
+        var table = new TwoPhaseLockTable<string>();
+        var (first, second, third) = (table.Begin(), table.Begin(), table.Begin());
 
-        Assert.True(manager.TryAcquire("T1", "A", exclusive: true));
-        Assert.False(manager.TryAcquire("T2", "A", exclusive: false));
-        Assert.True(manager.TryAcquire("T2", "B", exclusive: false));
-        Assert.True(manager.TryAcquire("T3", "B", exclusive: false));
-        Assert.False(manager.TryAcquire("T2", "B", exclusive: true));
+        Assert.True(first.TryAcquire("A", LockMode.Exclusive));
+        Assert.True(first.TryAcquire("A", LockMode.Shared));
+        Assert.False(second.TryAcquire("A", LockMode.Shared));
+        Assert.True(second.TryAcquire("B", LockMode.Shared));
+        Assert.True(third.TryAcquire("B", LockMode.Shared));
+        Assert.False(second.TryAcquire("B", LockMode.Exclusive));
 
-        manager.Release("T1", "A");
-        Assert.True(manager.IsShrinking("T1"));
-        Assert.True(manager.TryAcquire("T2", "A", exclusive: false));
-        Assert.Throws<InvalidOperationException>(() => manager.TryAcquire("T1", "C", exclusive: false));
+        var releasing = first.StartReleasing();
+        Assert.False(second.TryAcquire("A", LockMode.Shared));
+        Assert.True(releasing.Release("A"));
+        Assert.False(releasing.Release("A"));
+        Assert.True(second.TryAcquire("A", LockMode.Shared));
+        Assert.Throws<InvalidOperationException>(() => first.TryAcquire("C", LockMode.Shared));
+        Assert.Throws<InvalidOperationException>(() => first.StartReleasing());
+    }
+
+    // Four transactions touch three items in an order drawn at random and go on only when the table gives the lock.
+    // Whatever got through can be put in an order without a conflict, and some of the schedules drawn could not have
+    // been without the locks.
+    [Fact]
+    public void TwoPhaseLocking_LetsOnlySerializableSchedulesThrough()
+    {
+        var random = new Random(22);
+        var refusedWithoutLocks = 0;
+
+        for (var trial = 0; trial < 300; trial++)
+        {
+            var table = new TwoPhaseLockTable<int>();
+            var growing = Enumerable.Range(0, 4).Select(_ => table.Begin()).ToArray();
+            var finished = new bool[4];
+            var held = Enumerable.Range(0, 4).Select(_ => new HashSet<int>()).ToArray();
+            List<ScheduleOperation> asked = [];
+            List<ScheduleOperation> allowed = [];
+
+            for (var step = 0; step < 24; step++)
+            {
+                var who = random.Next(4);
+                var item = random.Next(3);
+                var writes = random.Next(2) == 0;
+                var operation = new ScheduleOperation($"T{who}", $"{item}", writes);
+                asked.Add(operation);
+
+                if (finished[who])
+                {
+                    continue;
+                }
+
+                if (growing[who].TryAcquire(item, writes ? LockMode.Exclusive : LockMode.Shared))
+                {
+                    held[who].Add(item);
+                    allowed.Add(operation);
+                }
+
+                if (held[who].Count > 0 && random.Next(4) == 0)
+                {
+                    var releasing = growing[who].StartReleasing();
+                    Assert.All(held[who], taken => Assert.True(releasing.Release(taken)));
+                    finished[who] = true;
+                }
+            }
+
+            Assert.True(Serializability.IsConflictSerializable([.. allowed]));
+            refusedWithoutLocks += Serializability.IsConflictSerializable([.. asked]) ? 0 : 1;
+        }
+
+        Assert.InRange(refusedWithoutLocks, 200, 300);
     }
 
     // The first join reads 100,000 · 100,000 pairs, which no 32-bit number holds.

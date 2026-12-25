@@ -13,6 +13,6 @@ internal static class WeightedGridWorkloads
     {
         var nodes = WeightedGrid.Build(size, size);
 
-        return (nodes[(0, 0)], nodes[(size - 1, size - 1)]);
+        return (nodes[new(0, 0)], nodes[new(size - 1, size - 1)]);
     }
 }

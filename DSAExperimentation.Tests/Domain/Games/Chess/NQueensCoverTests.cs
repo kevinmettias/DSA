@@ -1,5 +1,6 @@
 using DSAExperimentation.Domain.Games.Chess;
 using DSAExperimentation.Relations.Constraints.ExactCovers;
+using DSAExperimentation.Relations.Graphs.Grids;
 
 namespace DSAExperimentation.Tests.Domain.Games.Chess;
 
@@ -53,7 +54,7 @@ public sealed partial class NQueensCoverTests
 
     [Fact]
     public void SquareOf_SquareNumber_IsItsRowAndColumn() =>
-        Assert.Equal((1, 3), new NQueensCover(4).SquareOf(7));
+        Assert.Equal(new GridCell(1, 3), new NQueensCover(4).SquareOf(7));
 
     [Theory]
     [MemberData(nameof(SolutionCounts))]

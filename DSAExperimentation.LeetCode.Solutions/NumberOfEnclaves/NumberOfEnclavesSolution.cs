@@ -64,7 +64,7 @@ internal static class NumberOfEnclavesSolution
         var size = GridSize.Of(grid);
         var land = new LandCell(grid);
         var component = DepthFirstSearch.Traverse(
-            (startRow, startCol), cell => GridNeighbors.Of(cell, size, GridDirections.Orthogonal, land));
+            new GridCell(startRow, startCol), cell => GridNeighbors.Of(cell, size, GridDirections.Orthogonal, land));
 
         foreach (var (row, col) in component)
         {

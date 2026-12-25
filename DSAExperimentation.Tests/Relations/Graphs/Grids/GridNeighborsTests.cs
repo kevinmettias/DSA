@@ -10,39 +10,39 @@ public sealed partial class GridNeighborsTests
     [Fact]
     public void Of_InteriorCell_YieldsEveryNeighbourInTheTablesOrder() =>
         Assert.Equal(
-            [(0, 1), (2, 1), (1, 0), (1, 2)],
-            GridNeighbors.Of((1, 1), ThreeByThree, GridDirections.Orthogonal, default(EveryCell)));
+            [new(0, 1), new(2, 1), new(1, 0), new(1, 2)],
+            GridNeighbors.Of(new(1, 1), ThreeByThree, GridDirections.Orthogonal, default(EveryCell)));
 
     [Fact]
     public void Of_CornerCell_LeavesOutTheCellsOffTheGrid() =>
         Assert.Equal(
-            [(1, 0), (0, 1)],
-            GridNeighbors.Of((0, 0), ThreeByThree, GridDirections.Orthogonal, default(EveryCell)));
+            [new(1, 0), new(0, 1)],
+            GridNeighbors.Of(new(0, 0), ThreeByThree, GridDirections.Orthogonal, default(EveryCell)));
 
     [Fact]
     public void Of_CellTheFilterRefuses_IsLeftOut() =>
         Assert.Equal(
-            [(0, 1), (2, 1), (1, 2)],
-            GridNeighbors.Of((1, 1), ThreeByThree, GridDirections.Orthogonal, new EveryCellBut((1, 0))));
+            [new(0, 1), new(2, 1), new(1, 2)],
+            GridNeighbors.Of(new(1, 1), ThreeByThree, GridDirections.Orthogonal, new EveryCellBut(new(1, 0))));
 
     [Fact]
     public void Of_OctilinearTable_YieldsTheEightNeighboursRowMajor() =>
         Assert.Equal(
-            [(0, 0), (0, 1), (0, 2), (1, 0), (1, 2), (2, 0), (2, 1), (2, 2)],
-            GridNeighbors.Of((1, 1), ThreeByThree, GridDirections.Octilinear, default(EveryCell)));
+            [new(0, 0), new(0, 1), new(0, 2), new(1, 0), new(1, 2), new(2, 0), new(2, 1), new(2, 2)],
+            GridNeighbors.Of(new(1, 1), ThreeByThree, GridDirections.Octilinear, default(EveryCell)));
 
     // A one-row board: only left and right exist, so a Rows/Cols swap in the bounds check shows up.
     [Fact]
     public void Of_NonSquareGrid_RespectsBothDimensions() =>
         Assert.Equal(
-            [(0, 0), (0, 2)],
-            GridNeighbors.Of((0, 1), new GridSize(1, 3), GridDirections.Orthogonal, default(EveryCell)));
+            [new(0, 0), new(0, 2)],
+            GridNeighbors.Of(new(0, 1), new GridSize(1, 3), GridDirections.Orthogonal, default(EveryCell)));
 
     // The first enumeration reuses the scan itself; a second must start again from the first direction.
     [Fact]
     public void Of_EnumeratedTwice_YieldsTheSameNeighboursEachTime()
     {
-        var neighbours = GridNeighbors.Of((0, 0), ThreeByThree, GridDirections.Orthogonal, default(EveryCell));
+        var neighbours = GridNeighbors.Of(new(0, 0), ThreeByThree, GridDirections.Orthogonal, default(EveryCell));
 
         Assert.Equal(neighbours.ToList(), neighbours.ToList());
     }
@@ -52,11 +52,11 @@ public sealed partial class GridNeighborsTests
     [Fact]
     public void Of_CanEnter_IsAskedOnlyAboutCellsOnTheGrid()
     {
-        var asked = new List<(int Row, int Col)>();
+        var asked = new List<GridCell>();
 
-        _ = GridNeighbors.Of((0, 0), ThreeByThree, GridDirections.Orthogonal, new RecordingFilter(asked)).ToList();
+        _ = GridNeighbors.Of(new(0, 0), ThreeByThree, GridDirections.Orthogonal, new RecordingFilter(asked)).ToList();
 
-        Assert.Equal([(1, 0), (0, 1)], asked);
+        Assert.Equal([new(1, 0), new(0, 1)], asked);
     }
 
     private readonly struct EveryCell : IGridCellFilter
@@ -64,17 +64,17 @@ public sealed partial class GridNeighborsTests
         public bool CanEnter(int row, int col) => true;
     }
 
-    private readonly struct EveryCellBut((int Row, int Col) refused) : IGridCellFilter
+    private readonly struct EveryCellBut(GridCell refused) : IGridCellFilter
     {
-        public bool CanEnter(int row, int col) => (row, col) != refused;
+        public bool CanEnter(int row, int col) => new GridCell(row, col) != refused;
     }
 
     // Holds a reference, so what it records survives the scan's copy of it.
-    private readonly struct RecordingFilter(List<(int Row, int Col)> asked) : IGridCellFilter
+    private readonly struct RecordingFilter(List<GridCell> asked) : IGridCellFilter
     {
         public bool CanEnter(int row, int col)
         {
-            asked.Add((row, col));
+            asked.Add(new(row, col));
             return true;
         }
     }

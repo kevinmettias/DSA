@@ -19,7 +19,7 @@ public sealed class MinCutPlacementTests
         var slots = MinCutPlacement.Place(36, nets, 6, 6);
 
         Assert.Equal(36, slots.Distinct().Count());
-        Assert.All(slots, slot => Assert.True(slot is { Row: >= 0 and < 6, Column: >= 0 and < 6 }));
+        Assert.All(slots, slot => Assert.True(slot is { Row: >= 0 and < 6, Col: >= 0 and < 6 }));
         Assert.InRange(MinCutPlacement.WireLength(nets, slots), 60, 90);
     }
 
@@ -43,7 +43,7 @@ public sealed class MinCutPlacementTests
         var slots = MinCutPlacement.Place(cells, [[.. Enumerable.Range(0, cells)]], rows, columns);
 
         Assert.Equal(cells, slots.Distinct().Count());
-        Assert.All(slots, slot => Assert.True(slot.Row >= 0 && slot.Row < rows && slot.Column >= 0 && slot.Column < columns));
+        Assert.All(slots, slot => Assert.True(slot.Row >= 0 && slot.Row < rows && slot.Col >= 0 && slot.Col < columns));
     }
 
     [Fact]
@@ -52,5 +52,5 @@ public sealed class MinCutPlacementTests
 
     [Fact]
     public void WireLength_IsHalfTheOutlineOfEachNet() =>
-        Assert.Equal(5 + 1, MinCutPlacement.WireLength([[0, 1, 2], [1, 3]], [(0, 0), (2, 1), (1, 3), (2, 2)]));
+        Assert.Equal(5 + 1, MinCutPlacement.WireLength([[0, 1, 2], [1, 3]], [new(0, 0), new(2, 1), new(1, 3), new(2, 2)]));
 }

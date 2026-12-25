@@ -77,7 +77,7 @@ internal static class MaximumNumberOfFishInAGridSolution
         var size = GridSize.Of(grid);
         var water = new WaterCell(grid);
         var component = DepthFirstSearch.Traverse(
-            (Row: row, Col: col), cell => GridNeighbors.Of(cell, size, GridDirections.Orthogonal, water));
+            new GridCell(row, col), cell => GridNeighbors.Of(cell, size, GridDirections.Orthogonal, water));
         var total = component.Sum(cell => grid[cell.Row][cell.Col]);
 
         foreach (var (componentRow, componentCol) in component)

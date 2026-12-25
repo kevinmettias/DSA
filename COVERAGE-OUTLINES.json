@@ -1235,7 +1235,7 @@
             "DSAExperimentation/Relations/Graphs/Acyclic/Circuits/ScanChain.cs",
             "DSAExperimentation/Relations/Graphs/Acyclic/Circuits/BoundedModelChecking.cs",
             "DSAExperimentation/Relations/Graphs/Cuts/GraphBisection.cs",
-            "DSAExperimentation/Relations/Graphs/Grids/MazeRouting.cs"
+            "DSAExperimentation/Relations/Graphs/ShortestPaths/Grids/MazeRouting.cs"
           ],
           "symbol": "BddManager",
           "tests": [

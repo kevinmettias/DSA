@@ -51,8 +51,8 @@ public sealed partial class ShortestPathTests
     public void AStar_RoutesAroundAWall_MatchingDijkstrasDistance()
     {
         var nodes = WeightedGrids.WithCenterWall();
-        var start = nodes[(1, 0)];
-        var target = nodes[(1, 2)];
+        var start = nodes[new(1, 0)];
+        var target = nodes[new(1, 2)];
 
         var aStarDistance = ShortestPath.AStar<
             WeightedGridNode, WeightedGridTopology, ListEdges<WeightedGridNode, int>, int, ManhattanHeuristic>(
@@ -72,7 +72,7 @@ public sealed partial class ShortestPathTests
     public void AStar_UnreachableTarget_ReturnsNull()
     {
         var nodes = WeightedGrids.WithCenterWall();
-        var start = nodes[(0, 0)];
+        var start = nodes[new(0, 0)];
         var unreachable = new WeightedGridNode(99, 99);
 
         var distance = ShortestPath.AStar<

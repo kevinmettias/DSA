@@ -74,7 +74,7 @@ internal static class MaxAreaOfIslandSolution
         var size = GridSize.Of(working);
         var land = new LandCell(working);
         var island = DepthFirstSearch.Traverse(
-            (rowIndex, columnIndex), cell => GridNeighbors.Of(cell, size, GridDirections.Orthogonal, land));
+            new GridCell(rowIndex, columnIndex), cell => GridNeighbors.Of(cell, size, GridDirections.Orthogonal, land));
 
         foreach (var (row, col) in island)
         {

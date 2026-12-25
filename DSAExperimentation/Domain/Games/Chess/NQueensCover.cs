@@ -1,4 +1,5 @@
 using DSAExperimentation.Relations.Constraints.ExactCovers;
+using DSAExperimentation.Relations.Graphs.Grids;
 
 namespace DSAExperimentation.Domain.Games.Chess;
 
@@ -72,5 +73,5 @@ public readonly struct NQueensCover : IExactCoverProblem
     /// <summary>Finds the row and column of a square.</summary>
     /// <param name="square">The square, numbered row by row from 0.</param>
     /// <returns>The square's row and column.</returns>
-    public (int Row, int Col) SquareOf(int square) => (square / _boardSize, square % _boardSize);
+    public GridCell SquareOf(int square) => new(square / _boardSize, square % _boardSize);
 }

@@ -1,4 +1,5 @@
 using DSAExperimentation.Domain.Computing.Pseudorandom;
+using DSAExperimentation.Relations.Graphs.Grids;
 
 namespace DSAExperimentation.Relations.Graphs.Cuts;
 
@@ -17,7 +18,7 @@ public static class MinCutPlacement
     /// <param name="attempts">How many random splits each cut is improved from.</param>
     /// <param name="seed">The seed of the random splits.</param>
     /// <returns>The slot of each cell.</returns>
-    public static (int Row, int Column)[] Place(
+    public static GridCell[] Place(
         int cellCount, IReadOnlyList<int[]> nets, int rows, int columns, int attempts = 8, ulong seed = 0)
     {
         ArgumentNullException.ThrowIfNull(nets);
@@ -48,7 +49,7 @@ public static class MinCutPlacement
             waiting.Enqueue(second);
         }
 
-        return [.. regions.Take(cellCount).Select(region => (region.Row, region.Column))];
+        return [.. regions.Take(cellCount).Select(region => new GridCell(region.Row, region.Column))];
 
         bool[] Split(int[] cells, Region first, Region second)
         {
@@ -87,13 +88,13 @@ public static class MinCutPlacement
     /// <param name="nets">The cells of each net.</param>
     /// <param name="slots">The slot of each cell.</param>
     /// <returns>The sum over the nets.</returns>
-    public static int WireLength(IReadOnlyList<int[]> nets, IReadOnlyList<(int Row, int Column)> slots)
+    public static int WireLength(IReadOnlyList<int[]> nets, IReadOnlyList<GridCell> slots)
     {
         ArgumentNullException.ThrowIfNull(nets);
         ArgumentNullException.ThrowIfNull(slots);
         return nets.Where(net => net.Length > 0).Sum(net =>
             net.Max(cell => slots[cell].Row) - net.Min(cell => slots[cell].Row)
-            + net.Max(cell => slots[cell].Column) - net.Min(cell => slots[cell].Column));
+            + net.Max(cell => slots[cell].Col) - net.Min(cell => slots[cell].Col));
     }
 
     private readonly record struct Region(int Row, int Column, int Height, int Width)

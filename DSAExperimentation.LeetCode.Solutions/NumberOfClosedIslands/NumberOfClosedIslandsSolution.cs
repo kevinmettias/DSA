@@ -89,7 +89,7 @@ internal static class NumberOfClosedIslandsSolution
 
         var size = new GridSize(grid.Rows, grid.Cols);
         var water = new WaterCell(grid.Cells);
-        var island = DepthFirstSearch.Traverse((row, col), cell => GridNeighbors.Of(cell, size, GridDirections.Orthogonal, water));
+        var island = DepthFirstSearch.Traverse(new GridCell(row, col), cell => GridNeighbors.Of(cell, size, GridDirections.Orthogonal, water));
         var closed = true;
 
         foreach (var (islandRow, islandCol) in island)

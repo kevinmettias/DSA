@@ -45,4 +45,18 @@ public static class GridShortestPath
         return BreadthFirstDistances.To<GridSuccessors, GridVertices, GridCell, CellChildren>(
             new GridSuccessors(grid), vertices, start, target);
     }
+
+    /// <summary>Finds a way of the fewest moves along the grid's steps between two cells.</summary>
+    /// <param name="grid">The board both cells are on.</param>
+    /// <param name="start">The cell the path begins on.</param>
+    /// <param name="target">The cell the path ends on.</param>
+    /// <returns>The cells from start to target, or none when no path leads there over open cells.</returns>
+    public static IReadOnlyList<GridCell> Path(Grid grid, GridCell start, GridCell target)
+    {
+        ArgumentNullException.ThrowIfNull(grid);
+
+        return grid.IsPassable(start)
+            ? BreadthFirstPath.Between<GridSuccessors, GridCell, CellChildren>(new GridSuccessors(grid), start, target)
+            : [];
+    }
 }

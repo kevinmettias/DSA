@@ -87,6 +87,21 @@ public readonly record struct GridStep(int DeltaRow, int DeltaCol) : IPlanarLatt
     /// <returns>The step that undoes it.</returns>
     public static GridStep operator -(GridStep step) => new(-step.DeltaRow, -step.DeltaCol);
 
+    /// <summary>Whether the step goes along a row and a column at once.</summary>
+    public bool IsDiagonal => DeltaRow != 0 && DeltaCol != 0;
+
+    /// <summary>How many straight moves of one cell the step takes.</summary>
+    public int ManhattanLength => Math.Abs(DeltaRow) + Math.Abs(DeltaCol);
+
+    /// <summary>How many moves of one cell the step takes when diagonal ones are allowed.</summary>
+    public int ChebyshevLength => Math.Max(Math.Abs(DeltaRow), Math.Abs(DeltaCol));
+
+    /// <summary>The length of the straight line from one end of the step to the other.</summary>
+    public double EuclideanLength => Math.Sqrt(((double)DeltaRow * DeltaRow) + ((double)DeltaCol * DeltaCol));
+
+    /// <summary>The length of the shortest way from one end to the other by straight and diagonal moves of one cell.</summary>
+    public double OctileLength => ChebyshevLength + ((Math.Sqrt(2.0) - 1.0) * (ManhattanLength - ChebyshevLength));
+
     /// <inheritdoc/>
     public static GridStep Rotate(GridStep step) => new(step.DeltaCol, -step.DeltaRow);
 

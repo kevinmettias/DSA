@@ -1,84 +1,44 @@
-using DSAExperimentation.Relations.Graphs.Reachability;
+using System.Collections.Immutable;
+using DSAExperimentation.Relations.Spaces.Lattices;
 
 namespace DSAExperimentation.Relations.Graphs.Grids;
 
-/// <summary>Configuration-space motion planning over a grid: obstacle inflation and shortest-path search.</summary>
+// A body that keeps some clearance around itself moves among obstacles as a point moves among obstacles grown by that
+// clearance. So planning a motion is two steps: grow the obstacles here, and look for a way over what is left with any
+// search of a board, such as GridShortestPath, A* or ThetaStar.
+/// <summary>The board on which a body with a clearance moves as a point.</summary>
 public static class MotionPlanning
 {
-    /// <summary>Inflates obstacles by a square clearance radius in the configuration space.</summary>
-    /// <param name="obstacles">The workspace obstacle grid [row, column].</param>
-    /// <param name="clearance">The Chebyshev clearance radius; zero leaves the grid unchanged.</param>
-    /// <returns>The configuration-space obstacle grid.</returns>
-    public static bool[,] InflateObstacles(bool[,] obstacles, int clearance)
+    /// <summary>Finds where the middle of a body may be.</summary>
+    /// <param name="obstacles">The obstacles by row and column.</param>
+    /// <param name="clearance">How many cells the body needs free on every side, corners included.</param>
+    /// <returns>The board whose open cells are at least that far from every obstacle.</returns>
+    public static Grid FreeSpace(bool[,] obstacles, int clearance)
     {
         ArgumentNullException.ThrowIfNull(obstacles);
         ArgumentOutOfRangeException.ThrowIfNegative(clearance);
-        if (clearance == 0)
-        {
-            return (bool[,])obstacles.Clone();
-        }
-
-        var rows = obstacles.GetLength(0);
-        var columns = obstacles.GetLength(1);
-        var inflated = new bool[rows, columns];
-
-        for (var row = 0; row < rows; row++)
-        {
-            for (var column = 0; column < columns; column++)
-            {
-                if (!obstacles[row, column])
-                {
-                    continue;
-                }
-
-                for (var dr = -clearance; dr <= clearance; dr++)
-                {
-                    for (var dc = -clearance; dc <= clearance; dc++)
-                    {
-                        var targetRow = row + dr;
-                        var targetColumn = column + dc;
-                        if (targetRow >= 0 && targetRow < rows && targetColumn >= 0 && targetColumn < columns)
-                        {
-                            inflated[targetRow, targetColumn] = true;
-                        }
-                    }
-                }
-            }
-        }
-
-        return inflated;
+        var workspace = new GridSize(obstacles.GetLength(0), obstacles.GetLength(1));
+        return Grid.Where(workspace, new KeepsClear(obstacles, workspace, GridDirections.WithinChebyshev(clearance)));
     }
 
-    /// <summary>Finds a shortest four-neighbour path through a free grid by breadth-first search.</summary>
-    /// <param name="configurationSpace">The obstacle grid [row, column], true for blocked.</param>
-    /// <param name="start">The start cell.</param>
-    /// <param name="goal">The goal cell.</param>
-    /// <returns>The path from start to goal, or null when unreachable.</returns>
-    public static IReadOnlyList<(int Row, int Column)>? FindPath(
-        bool[,] configurationSpace, (int Row, int Column) start, (int Row, int Column) goal)
+    private readonly struct KeepsClear(bool[,] obstacles, GridSize workspace, ImmutableArray<GridStep> reach) : IGridCellFilter
     {
-        ArgumentNullException.ThrowIfNull(configurationSpace);
-        var rows = configurationSpace.GetLength(0);
-        var columns = configurationSpace.GetLength(1);
+        private readonly bool[,] _obstacles = obstacles;
+        private readonly GridSize _workspace = workspace;
+        private readonly ImmutableArray<GridStep> _reach = reach;
 
-        if (!Inside(start, rows, columns) || !Inside(goal, rows, columns)
-            || configurationSpace[start.Row, start.Column] || configurationSpace[goal.Row, goal.Column])
+        public bool CanEnter(int row, int col)
         {
-            return null;
+            var middle = new GridCell(row, col);
+            var isClear = !_obstacles[row, col];
+
+            foreach (var step in _reach)
+            {
+                var cell = middle + step;
+                isClear &= !_workspace.HasCell(cell) || !_obstacles[cell.Row, cell.Col];
+            }
+
+            return isClear;
         }
-
-        return ReachableVertices<(int Row, int Column)>.TryFind([start], FreeBeside, cell => cell == goal, out var path) ? path : null;
-
-        IEnumerable<(int Row, int Column)> FreeBeside((int Row, int Column) cell) =>
-            Neighbors.Select(step => (Row: cell.Row + step.Dr, Column: cell.Column + step.Dc))
-                .Where(next => Inside(next, rows, columns) && !configurationSpace[next.Row, next.Column]);
     }
-
-    private static readonly (int Dr, int Dc)[] Neighbors =
-    [
-        (-1, 0), (1, 0), (0, -1), (0, 1),
-    ];
-
-    private static bool Inside((int Row, int Column) cell, int rows, int columns) =>
-        cell.Row >= 0 && cell.Row < rows && cell.Column >= 0 && cell.Column < columns;
 }

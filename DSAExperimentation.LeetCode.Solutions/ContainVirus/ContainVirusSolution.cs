@@ -61,7 +61,10 @@ internal static class ContainVirusSolution
             var size = GridSize.Of(grid);
             var infected = new InfectedCell(grid);
 
-            return DepthFirstSearch.Traverse(start, cell => GridNeighbors.Of(cell, size, GridDirections.Orthogonal, infected));
+            var region = DepthFirstSearch.Traverse(
+                new GridCell(start.Row, start.Col), cell => GridNeighbors.Of(cell, size, GridDirections.Orthogonal, infected));
+
+            return [.. region.Select(cell => (cell.Row, cell.Col))];
         }
     }
 

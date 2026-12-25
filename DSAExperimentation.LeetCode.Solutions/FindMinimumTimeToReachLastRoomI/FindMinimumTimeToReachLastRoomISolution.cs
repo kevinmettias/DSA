@@ -73,7 +73,7 @@ internal static class FindMinimumTimeToReachLastRoomISolution
     // Composed: GridEarliestArrival, this repo's time-dependent grid search over its own
     // Heap, priced by WaitInPlaceArrival.
     public static int MinimumTimeByHeap(int[][] moveTime) =>
-        GridEarliestArrival.Time<WaitInPlaceArrival>(moveTime, (0, 0), (moveTime.Length - 1, moveTime[0].Length - 1));
+        GridEarliestArrival.Time<WaitInPlaceArrival>(moveTime, new(0, 0), new(moveTime.Length - 1, moveTime[0].Length - 1));
 
     // One search's state: the rooms' move times, each room's best arrival so far, the rooms
     // already settled, and the queue of pending arrivals.

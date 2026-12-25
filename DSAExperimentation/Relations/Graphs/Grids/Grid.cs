@@ -76,6 +76,11 @@ public sealed class Grid(bool[,] passable, ImmutableArray<GridStep> steps)
     /// <returns>True when the cell is on the board and open; false when it is off the board or blocked.</returns>
     public bool IsPassable(int row, int col) => Size.HasCell(row, col) && passable[row, col];
 
+    /// <summary>Whether a cell is on the board and open.</summary>
+    /// <param name="cell">The cell.</param>
+    /// <returns>True when a walk may enter it.</returns>
+    public bool IsPassable(GridCell cell) => IsPassable(cell.Row, cell.Col);
+
     /// <summary>The board's node for a cell, the same node every time the cell is asked for.</summary>
     /// <param name="row">The cell's row.</param>
     /// <param name="col">The cell's column.</param>

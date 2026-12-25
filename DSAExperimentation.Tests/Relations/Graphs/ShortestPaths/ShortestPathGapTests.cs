@@ -3,7 +3,7 @@ using DSAExperimentation.Relations.Graphs.ShortestPaths;
 
 namespace DSAExperimentation.Tests.Relations.Graphs.ShortestPaths;
 
-// IDA*, weighted bidirectional Dijkstra/A*, and transitive reduction strategy witnesses.
+// Weighted search from both ends, and the transitive reduction.
 public sealed class ShortestPathGapTests
 {
     private static readonly (int From, int To, int Weight)[] Graph =
@@ -12,12 +12,10 @@ public sealed class ShortestPathGapTests
     ];
 
     [Fact]
-    public void WeightedBidirectionalAndIdaStar_FindTheShortestDistance()
+    public void WeightedBidirectionalSearch_FindsTheShortestDistance()
     {
         Assert.Equal(7, BidirectionalWeightedSearch.Dijkstra(5, Graph, 0, 4));
         Assert.Equal(7, BidirectionalWeightedSearch.AStar(5, Graph, 0, 4, vertex => vertex == 4 ? 0 : 1));
-        Assert.Equal(7, IdaStar.ShortestDistance(5, Graph, 0, 4, _ => 0));
-        Assert.Equal(int.MaxValue, IdaStar.ShortestDistance(5, [(0, 1, 1)], 0, 4, _ => 0));
     }
 
     [Fact]

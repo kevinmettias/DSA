@@ -1,3 +1,6 @@
+using System.Numerics;
+using DSAExperimentation.Relations.Graphs.Searching;
+
 namespace DSAExperimentation.Relations.Graphs.ShortestPaths;
 
 // A shortest path over nonnegative weights never needs a vertex twice, so the search skips the vertices already on
@@ -7,102 +10,109 @@ namespace DSAExperimentation.Relations.Graphs.ShortestPaths;
 /// <summary>Iterative deepening A* (IDA*) for weighted shortest paths.</summary>
 public static class IdaStar
 {
-    /// <summary>Finds the shortest distance by threshold-increasing depth-first search.</summary>
-    /// <param name="vertexCount">The number of vertices.</param>
-    /// <param name="edges">Directed weighted edges.</param>
-    /// <param name="source">The source vertex.</param>
-    /// <param name="target">The target vertex.</param>
-    /// <param name="heuristic">An admissible heuristic estimate to the target.</param>
-    /// <returns>The shortest distance, or int.MaxValue when unreachable.</returns>
-    public static int ShortestDistance(
-        int vertexCount,
-        IReadOnlyList<(int From, int To, int Weight)> edges,
-        int source,
-        int target,
-        Func<int, int> heuristic)
+    /// <summary>Finds a shortest way by a depth-first search that is repeated with a higher threshold.</summary>
+    /// <typeparam name="TWeighted">The graph.</typeparam>
+    /// <typeparam name="TVertex">The vertices.</typeparam>
+    /// <typeparam name="TEdges">The view over one vertex's edges.</typeparam>
+    /// <typeparam name="TWeight">The weights, none of them negative.</typeparam>
+    /// <typeparam name="TKey">The bound that the threshold is held against.</typeparam>
+    /// <param name="weighted">The graph's weighted adjacency.</param>
+    /// <param name="source">Where the way starts.</param>
+    /// <param name="target">Where it ends.</param>
+    /// <param name="key">
+    /// The length of a way to a vertex and an estimate of what is left, which is not negative and not more than the vertex's
+    /// distance to the target. The estimate may be any number for a vertex that cannot reach the target.
+    /// </param>
+    /// <returns>A shortest way, or none when the target cannot be reached.</returns>
+    /// <exception cref="ArgumentException">The search met an edge with a negative weight.</exception>
+    public static (TWeight Length, IReadOnlyList<TVertex> Path)? Between<TWeighted, TVertex, TEdges, TWeight, TKey>(
+        TWeighted weighted, TVertex source, TVertex target, TKey key)
+        where TWeighted : struct, IWeightedSuccessors<TVertex, TEdges, TWeight>
+        where TVertex : notnull
+        where TEdges : struct, IEdges<TVertex, TWeight>
+        where TWeight : struct, INumber<TWeight>
+        where TKey : struct, ISearchKey<TVertex, TWeight, TWeight>
     {
-        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(vertexCount);
-        ArgumentNullException.ThrowIfNull(edges);
-        ArgumentNullException.ThrowIfNull(heuristic);
-        if (source < 0 || source >= vertexCount || target < 0 || target >= vertexCount)
-        {
-            throw new ArgumentOutOfRangeException(nameof(source));
-        }
+        TWeight? threshold = key.KeyOf(source, TWeight.Zero);
 
-        var adjacency = new List<(int To, int Weight)>[vertexCount];
-        for (var index = 0; index < vertexCount; index++)
+        while (threshold is { } most)
         {
-            adjacency[index] = [];
-        }
+            (var way, threshold) = Within<TWeighted, TVertex, TEdges, TWeight, TKey>(weighted, source, target, key, most);
 
-        foreach (var (from, to, weight) in edges)
-        {
-            if (weight < 0)
+            if (way is { } found)
             {
-                throw new ArgumentException("IDA* needs nonnegative weights.", nameof(edges));
+                return found;
             }
-
-            adjacency[from].Add((to, weight));
         }
 
-        var onPath = new bool[vertexCount];
-        long threshold = heuristic(source);
-        while (threshold < long.MaxValue)
+        return null;
+    }
+
+    // The way when the target is within the threshold, otherwise the least estimate beyond it if there is one.
+    private static ((TWeight Length, IReadOnlyList<TVertex> Path)? Way, TWeight? Next) Within<TWeighted, TVertex, TEdges, TWeight, TKey>(
+        TWeighted weighted, TVertex source, TVertex target, TKey key, TWeight threshold)
+        where TWeighted : struct, IWeightedSuccessors<TVertex, TEdges, TWeight>
+        where TVertex : notnull
+        where TEdges : struct, IEdges<TVertex, TWeight>
+        where TWeight : struct, INumber<TWeight>
+        where TKey : struct, ISearchKey<TVertex, TWeight, TWeight>
+    {
+        TWeight? next = null;
+        var onPath = new HashSet<TVertex>();
+        var path = new Stack<(TVertex Vertex, TWeight Cost, int Tried)>([(source, TWeight.Zero, 0)]);
+
+        while (path.TryPop(out var at))
         {
-            var (distance, next) = Search();
-            if (distance is { } found)
+            var (current, cost, tried) = at;
+
+            if (tried == 0)
             {
-                return checked((int)found);
-            }
+                var total = key.KeyOf(current, cost);
 
-            threshold = next;
-        }
-
-        return int.MaxValue;
-
-        // The distance when the target is within the threshold, otherwise null and the least estimate beyond it.
-        (long? Distance, long Next) Search()
-        {
-            var next = long.MaxValue;
-            var path = new Stack<(int Vertex, long Cost, int Tried)>([(source, 0, 0)]);
-
-            while (path.TryPop(out var at))
-            {
-                var (current, cost, tried) = at;
-                if (tried == 0)
+                // A dead end may be given the largest number there is, and then the sum runs past it.
+                if (total < cost)
                 {
-                    var estimate = cost + heuristic(current);
-                    if (estimate > threshold)
-                    {
-                        next = Math.Min(next, estimate);
-                        continue;
-                    }
-
-                    if (current == target)
-                    {
-                        return (cost, next);
-                    }
-
-                    onPath[current] = true;
-                }
-
-                while (tried < adjacency[current].Count && onPath[adjacency[current][tried].To])
-                {
-                    tried++;
-                }
-
-                if (tried == adjacency[current].Count)
-                {
-                    onPath[current] = false;
                     continue;
                 }
 
-                var (to, weight) = adjacency[current][tried];
-                path.Push((current, cost, tried + 1));
-                path.Push((to, cost + weight, 0));
+                if (total > threshold)
+                {
+                    next = next <= total ? next : total;
+                    continue;
+                }
+
+                if (EqualityComparer<TVertex>.Default.Equals(current, target))
+                {
+                    return ((cost, [.. path.Reverse().Select(step => step.Vertex), current]), next);
+                }
+
+                onPath.Add(current);
             }
 
-            return (null, next);
+            var edges = weighted.Successors(current);
+
+            while (tried < edges.Count && onPath.Contains(edges.Get(tried).Target))
+            {
+                tried++;
+            }
+
+            if (tried == edges.Count)
+            {
+                onPath.Remove(current);
+                continue;
+            }
+
+            var (weight, to) = edges.Get(tried);
+
+            if (TWeight.IsNegative(weight))
+            {
+                throw new ArgumentException("IDA* needs weights that are not negative.", nameof(weighted));
+            }
+
+            path.Push((current, cost, tried + 1));
+            path.Push((to, cost + weight, 0));
         }
+
+        return (null, next);
     }
 }

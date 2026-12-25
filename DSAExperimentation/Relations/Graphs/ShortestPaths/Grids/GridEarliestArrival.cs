@@ -38,12 +38,12 @@ public static class GridEarliestArrival
     /// The search runs out of cells without settling the target, which cannot happen since every cell is
     /// reachable.
     /// </exception>
-    public static int Time<TRule>(int[][] cellTimes, (int Row, int Col) start, (int Row, int Col) target)
+    public static int Time<TRule>(int[][] cellTimes, GridCell start, GridCell target)
         where TRule : struct, IArrivalRule
     {
         var size = GridSize.Of(cellTimes);
 
-        if (!size.HasCell(start.Row, start.Col) || !size.HasCell(target.Row, target.Col))
+        if (!size.HasCell(start) || !size.HasCell(target))
         {
             throw new ArgumentOutOfRangeException(nameof(target), OffTheGrid);
         }
@@ -51,11 +51,11 @@ public static class GridEarliestArrival
         var board = new Grid(size.Rows, size.Cols);
         var cells = new GridVertices(board);
         var arrivals = new DenseVertexMap<GridCell, int, GridVertices>(cells);
-        var goal = new UntilVertex<GridCell, int>(new(target.Row, target.Col));
+        var goal = new UntilVertex<GridCell, int>(target);
         var open = new HeapedVertices<
             GridCell, int, int, UntilVertex<GridCell, int>, LesserNumber<int>, Heap<(GridCell Node, int Priority), ByPriorityOrder<GridCell, int>>,
             DenseVertexMap<GridCell, int, GridVertices>, DenseVertexSet<GridCell, GridVertices>>(new(), goal, arrivals, new(cells));
-        open.Offer(new(start.Row, start.Col), 0);
+        open.Offer(start, 0);
 
         GraphSearch.Run<
             GridCell, EnteredCells, int, int, CellTimes, ArrivalBy<TRule>,
@@ -64,7 +64,7 @@ public static class GridEarliestArrival
                 DenseVertexMap<GridCell, int, GridVertices>, DenseVertexSet<GridCell, GridVertices>>,
             UntilVertex<GridCell, int>, DiscardingVertexSink<GridCell, GridCell>>(new(board, cellTimes), default, ref open, ref goal, default);
 
-        return arrivals.TryGetValue(new(target.Row, target.Col), out var second)
+        return arrivals.TryGetValue(target, out var second)
             ? second
             : throw new InvalidOperationException(NeverSettled);
     }

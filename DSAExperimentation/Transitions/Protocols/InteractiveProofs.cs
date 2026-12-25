@@ -195,7 +195,7 @@ public static class ColoringInteractiveProof
     /// <param name="seed">The seed of both sides' random choices.</param>
     /// <returns>True when every challenge round accepts.</returns>
     public static bool Run(int[] coloring, IReadOnlyList<(int First, int Second)> edges, int rounds, ulong seed = 1) =>
-        Run(new ColoringProver(coloring, seed ^ ProverSeedMask), edges, rounds, seed);
+        Run(new ColoringProver(coloring, edges, seed ^ ProverSeedMask), edges, rounds, seed);
 
     /// <summary>Runs the protocol against any prover.</summary>
     /// <param name="prover">The prover.</param>
@@ -219,14 +219,13 @@ public static class ColoringInteractiveProof
 
         for (var round = 0; round < rounds; round++)
         {
-            var commitments = prover.Commit();
-            var (first, second) = edges[(int)(random.Next() % (ulong)edges.Count)];
-            var firstOpening = prover.Open(first);
-            var secondOpening = prover.Open(second);
+            var committed = prover.Commit();
+            var edge = edges[(int)(random.Next() % (ulong)edges.Count)];
+            var (first, second) = committed.Open(edge);
 
-            if (!IsCommitted(firstOpening, commitments[first])
-                || !IsCommitted(secondOpening, commitments[second])
-                || firstOpening.Color == secondOpening.Color)
+            if (!IsCommitted(first, committed.Commitments[edge.First])
+                || !IsCommitted(second, committed.Commitments[edge.Second])
+                || first.Color == second.Color)
             {
                 return false;
             }
@@ -235,7 +234,7 @@ public static class ColoringInteractiveProof
         return true;
     }
 
-    private static bool IsCommitted((int Color, byte[] Nonce) opening, byte[] commitment) =>
+    private static bool IsCommitted(ColorOpening opening, byte[] commitment) =>
         opening.Color is >= 0 and < ColorCount
         && Commitment(opening.Color, opening.Nonce).AsSpan().SequenceEqual(commitment);
 }

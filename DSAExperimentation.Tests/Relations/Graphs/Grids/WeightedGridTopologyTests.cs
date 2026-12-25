@@ -9,7 +9,7 @@ public sealed partial class WeightedGridTopologyTests
     {
         var nodes = WeightedGrid.Build(2, 2);
 
-        var edges = WeightedGridTopology.GetEdges(nodes[(0, 0)]);
+        var edges = WeightedGridTopology.GetEdges(nodes[new(0, 0)]);
 
         Assert.Equal(2, edges.Count);
     }
@@ -19,6 +19,6 @@ public sealed partial class WeightedGridTopologyTests
     {
         var nodes = WeightedGrid.Build(1, 1);
 
-        Assert.Equal(0, WeightedGridTopology.GetEdges(nodes[(0, 0)]).Count);
+        Assert.Equal(0, WeightedGridTopology.GetEdges(nodes[new(0, 0)]).Count);
     }
 }

@@ -55,31 +55,31 @@ internal static class PacificAtlanticWaterFlowSolution
 
     // This repo's own DepthFirstSearch.Traverse, run once per border cell walking
     // "uphill or flat" outward - the reverse direction of the baseline's downhill
-    // walk - deduped into two Set<(int,int)> reachability sets instead of
+    // walk - deduped into two sets of reached cells instead of
     // SurroundedRegions' in-place board mutation (heights must stay untouched here).
     public static List<(int Row, int Col)> FindCellsByMultiSourceFloodFill(int[][] heights)
     {
         var rows = heights.Length;
         var cols = heights[0].Length;
-        var pacific = new Set<(int Row, int Col)>();
-        var atlantic = new Set<(int Row, int Col)>();
+        var pacific = new Set<GridCell>();
+        var atlantic = new Set<GridCell>();
 
         for (var r = 0; r < rows; r++)
         {
-            FloodFrom((r, 0), pacific, heights);
-            FloodFrom((r, cols - 1), atlantic, heights);
+            FloodFrom(new(r, 0), pacific, heights);
+            FloodFrom(new(r, cols - 1), atlantic, heights);
         }
 
         for (var c = 0; c < cols; c++)
         {
-            FloodFrom((0, c), pacific, heights);
-            FloodFrom((rows - 1, c), atlantic, heights);
+            FloodFrom(new(0, c), pacific, heights);
+            FloodFrom(new(rows - 1, c), atlantic, heights);
         }
 
         return CellsReachingBothOceans(heights, pacific, atlantic);
     }
 
-    private static void FloodFrom((int Row, int Col) start, Set<(int Row, int Col)> reached, int[][] heights)
+    private static void FloodFrom(GridCell start, Set<GridCell> reached, int[][] heights)
     {
         if (reached.Has(start))
         {
@@ -95,7 +95,7 @@ internal static class PacificAtlanticWaterFlowSolution
     }
 
     // Walking back from the ocean, water could have flowed down from a neighbour no lower than this cell.
-    private static IEnumerable<(int Row, int Col)> UphillNeighbors((int Row, int Col) cell, GridSize size, int[][] heights)
+    private static IEnumerable<GridCell> UphillNeighbors(GridCell cell, GridSize size, int[][] heights)
     {
         var noLower = new NoLowerThan(heights, heights[cell.Row][cell.Col]);
 
@@ -103,7 +103,7 @@ internal static class PacificAtlanticWaterFlowSolution
     }
 
     private static List<(int Row, int Col)> CellsReachingBothOceans(
-        int[][] heights, Set<(int Row, int Col)> pacific, Set<(int Row, int Col)> atlantic)
+        int[][] heights, Set<GridCell> pacific, Set<GridCell> atlantic)
     {
         var result = new List<(int Row, int Col)>();
 
@@ -111,7 +111,7 @@ internal static class PacificAtlanticWaterFlowSolution
         {
             for (var c = 0; c < heights[0].Length; c++)
             {
-                if (pacific.Has((r, c)) && atlantic.Has((r, c)))
+                if (pacific.Has(new(r, c)) && atlantic.Has(new(r, c)))
                 {
                     result.Add((r, c));
                 }

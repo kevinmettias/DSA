@@ -5373,11 +5373,22 @@ What the move showed:
   The numbers from 0 to 1 done 2026-12-25. `UnitInterval` checks a number once. It is named after the set and not after
   probability, because degrees of truth, shares and places on a curve are the same numbers with the same products,
   complements and mixtures. 25 files use it instead of checking for themselves, and fourteen of the old checks let
-  "not a number" pass. Coordinates and identities are open.
+  "not a number" pass.
+
+  The places of a board done 2026-12-25. A place (`GridCell`), a move (`GridStep`) and an extent (`GridSize`) are three
+  types with the operations that make sense: a place and a move give a place, two places give a move, and two places
+  have no sum. The searches, the routes and the motion planner take them. A judged solution keeps its own pairs of
+  numbers, because it may not lean on the library, and turns them into cells where it calls it. Points of the plane, the
+  steps of the triangular lattice and the wires of a circuit are open.
 - **The formulas of the domains use proof H's description**, starting with those that already have two uses, such as
   evaluating and differentiating.
 - **A type for each state of a lifecycle**, wherever the library has one: opened and closed, building and built. C#
   cannot stop a caller from keeping the object in its old state, so the old one refuses to be used and a test shows it.
+
+  Four done 2026-12-25. `MvccStore` is touched only through an `OpenTransaction`, where a number stood for one before.
+  `TwoPhaseLockTable` gives a growing transaction that takes locks and a releasing one that gives them back. A prover of
+  a colouring can be asked to open only once it has committed. A node of a `ComputationGraph` is made from nodes that
+  exist and has its value at once, so the check for a cycle and the state "not computed yet" are gone.
 - Split `StrategyDimensionDeclarations.cs` (7,152 lines) by family and generate the combined list. Done 2026-12-25: each
   of the 79 families declares its dimensions in a file beside its configurations, and the list gathers those files by
   itself.

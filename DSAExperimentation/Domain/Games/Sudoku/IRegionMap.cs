@@ -1,3 +1,5 @@
+using DSAExperimentation.Relations.Graphs.Grids;
+
 namespace DSAExperimentation.Domain.Games.Sudoku;
 
 // Regions drawn as a puzzle likes, as jigsaw Sudoku draws them: a table giving each cell's region,
@@ -18,7 +20,7 @@ public interface IRegionMap<TSelf> : IRegionPartition
     static int IRegionPartition.RegionOf(int row, int col) => RegionMap<TSelf>.RegionOf(row, col);
 
     /// <inheritdoc/>
-    static (int Row, int Col) IRegionPartition.CellOf(int region, int index) =>
+    static GridCell IRegionPartition.CellOf(int region, int index) =>
         RegionMap<TSelf>.CellOf(region, index);
 
     /// <inheritdoc/>

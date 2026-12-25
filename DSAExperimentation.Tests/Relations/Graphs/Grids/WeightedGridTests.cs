@@ -10,7 +10,7 @@ public sealed partial class WeightedGridTests
         var nodes = WeightedGrid.Build(3, 4);
 
         Assert.Equal(12, nodes.Count);
-        Assert.All(nodes, entry => Assert.Equal(entry.Key, (entry.Value.Row, entry.Value.Col)));
+        Assert.All(nodes, entry => Assert.Equal(entry.Key, new GridCell(entry.Value.Row, entry.Value.Col)));
     }
 
     [Fact]
@@ -18,9 +18,9 @@ public sealed partial class WeightedGridTests
     {
         var nodes = WeightedGrid.Build(3, 3);
 
-        Assert.Equal(4, nodes[(1, 1)].Edges.Count);
-        Assert.Equal(2, nodes[(0, 0)].Edges.Count);
-        Assert.Equal(3, nodes[(0, 1)].Edges.Count);
+        Assert.Equal(4, nodes[new(1, 1)].Edges.Count);
+        Assert.Equal(2, nodes[new(0, 0)].Edges.Count);
+        Assert.Equal(3, nodes[new(0, 1)].Edges.Count);
     }
 
     [Fact]
@@ -28,7 +28,7 @@ public sealed partial class WeightedGridTests
     {
         var nodes = WeightedGrid.Build(2, 2);
 
-        var targets = nodes[(0, 0)].Edges.Select(e => (e.Target.Row, e.Target.Col)).OrderBy(t => t);
+        var targets = nodes[new(0, 0)].Edges.Select(e => (e.Target.Row, e.Target.Col)).OrderBy(t => t);
 
         Assert.Equal([(0, 1), (1, 0)], targets);
     }
@@ -44,21 +44,21 @@ public sealed partial class WeightedGridTests
     [Fact]
     public void Build_OmitsWalledCellsEntirelyRatherThanIsolatingThem()
     {
-        var nodes = WeightedGrid.Build(3, 3, new HashSet<(int Row, int Col)> { (1, 1) });
+        var nodes = WeightedGrid.Build(3, 3, new HashSet<GridCell> { new(1, 1) });
 
         Assert.Equal(8, nodes.Count);
-        Assert.False(nodes.ContainsKey((1, 1)));
+        Assert.False(nodes.ContainsKey(new(1, 1)));
     }
 
     [Fact]
     public void Build_NoEdgeEverPointsAtAWalledCell()
     {
-        var nodes = WeightedGrid.Build(3, 3, new HashSet<(int Row, int Col)> { (1, 1) });
+        var nodes = WeightedGrid.Build(3, 3, new HashSet<GridCell> { new(1, 1) });
 
         Assert.All(nodes.Values, node => Assert.All(node.Edges,
             edge => Assert.NotEqual((1, 1), (edge.Target.Row, edge.Target.Col))));
 
-        Assert.Equal(2, nodes[(1, 0)].Edges.Count);
+        Assert.Equal(2, nodes[new(1, 0)].Edges.Count);
     }
 
     [Fact]
@@ -67,6 +67,6 @@ public sealed partial class WeightedGridTests
         var nodes = WeightedGrid.Build(1, 1);
 
         Assert.Single(nodes);
-        Assert.Empty(nodes[(0, 0)].Edges);
+        Assert.Empty(nodes[new(0, 0)].Edges);
     }
 }

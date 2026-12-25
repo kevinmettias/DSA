@@ -112,8 +112,8 @@ internal static class MinimumNumberOfDaysToDisconnectIslandSolution
         var size = new GridSize(scan.Rows, scan.Cols);
         var land = new LandExceptSkipped(scan);
 
-        foreach (var (islandRow, islandCol) in
-                 DepthFirstSearch.Traverse(start, cell => GridNeighbors.Of(cell, size, GridDirections.Orthogonal, land)))
+        foreach (var (islandRow, islandCol) in DepthFirstSearch.Traverse(
+                     new GridCell(start.Row, start.Col), cell => GridNeighbors.Of(cell, size, GridDirections.Orthogonal, land)))
         {
             visited[islandRow, islandCol] = true;
         }

@@ -1,4 +1,5 @@
 using DSAExperimentation.Relations.Constraints.LatinSquares;
+using DSAExperimentation.Relations.Graphs.Grids;
 
 namespace DSAExperimentation.Domain.Games.Sudoku;
 
@@ -22,7 +23,7 @@ public interface IRegionPartition : ILatinSquare
     /// <param name="region">The region's number, from 0 to n - 1.</param>
     /// <param name="index">Which of the region's cells, from 0 to n - 1.</param>
     /// <returns>The cell's row and column.</returns>
-    static abstract (int Row, int Col) CellOf(int region, int index);
+    static abstract GridCell CellOf(int region, int index);
 
     /// <summary>Whether the region a cell lies in already holds a symbol.</summary>
     /// <param name="board">The board, one array of n characters per row.</param>

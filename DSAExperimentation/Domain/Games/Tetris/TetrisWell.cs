@@ -1,3 +1,4 @@
+using DSAExperimentation.Relations.Graphs.Grids;
 using DSAExperimentation.Relations.Spaces.Lattices;
 using DSAExperimentation.Relations.Spaces.Lattices.Polyforms;
 
@@ -149,7 +150,7 @@ public sealed class TetrisWell
     }
 
     // The piece's cells with its box's top-left corner on the given cell.
-    private static IEnumerable<(int Row, int Column)> CellsOf(Polyform<GridStep, SquareCells> piece, int row, int column)
+    private static IEnumerable<GridCell> CellsOf(Polyform<GridStep, SquareCells> piece, int row, int column)
     {
         var cells = piece.Cells;
         var top = cells.Min(cell => cell.DeltaRow);
@@ -157,7 +158,7 @@ public sealed class TetrisWell
 
         foreach (var cell in cells)
         {
-            yield return (row + cell.DeltaRow - top, column + cell.DeltaCol - left);
+            yield return new GridCell(row - top, column - left) + cell;
         }
     }
 }

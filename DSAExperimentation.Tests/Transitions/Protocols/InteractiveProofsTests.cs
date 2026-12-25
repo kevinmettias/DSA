@@ -70,32 +70,50 @@ public sealed class InteractiveProofsTests
     {
         foreach (var coloring in new int[][] { [0, 1, 2], [2, 0, 0] })
         {
-            var prover = new ColoringProver(coloring, seed: 7);
+            var prover = new ColoringProver(coloring, [(0, 1), (1, 2)], seed: 7);
             var seen = new int[3, 3];
 
             for (var round = 0; round < 6000; round++)
             {
-                prover.Commit();
-                seen[prover.Open(0).Color, prover.Open(1).Color]++;
+                var (first, second) = prover.Commit().Open((0, 1));
+                seen[first.Color, second.Color]++;
             }
 
-            for (var first = 0; first < 3; first++)
+            for (var one = 0; one < 3; one++)
             {
-                for (var second = 0; second < 3; second++)
+                for (var other = 0; other < 3; other++)
                 {
-                    Assert.InRange(seen[first, second], first == second ? 0 : 850, first == second ? 0 : 1150);
+                    Assert.InRange(seen[one, other], one == other ? 0 : 850, one == other ? 0 : 1150);
                 }
             }
         }
     }
 
-    private sealed class LyingProver(int vertexCount) : IColoringProver
+    // A second edge, or two vertices that are not joined, would show something of the colouring itself.
+    [Fact]
+    public void ProverThatHasCommitted_AnswersForOneEdgeOnly()
+    {
+        var prover = new ColoringProver([0, 1, 0], [(0, 1), (1, 2)], seed: 7);
+        var committed = prover.Commit();
+
+        Assert.Throws<ArgumentException>(() => committed.Open((0, 2)));
+        var (second, first) = committed.Open((1, 0));
+        Assert.NotEqual(first.Color, second.Color);
+        Assert.Throws<InvalidOperationException>(() => committed.Open((1, 2)));
+        Assert.Throws<InvalidOperationException>(() => committed.Open((0, 1)));
+        prover.Commit().Open((1, 2));
+    }
+
+    private sealed class LyingProver(int vertexCount) : IColoringProver, ICommittedColoring
     {
         private static readonly byte[] Nonce = [1, 2, 3];
 
-        public IReadOnlyList<byte[]> Commit() =>
+        public IReadOnlyList<byte[]> Commitments =>
             [.. Enumerable.Range(0, vertexCount).Select(_ => ColoringInteractiveProof.Commitment(0, Nonce))];
 
-        public (int Color, byte[] Nonce) Open(int vertex) => (vertex, Nonce);
+        public ICommittedColoring Commit() => this;
+
+        public (ColorOpening First, ColorOpening Second) Open((int First, int Second) edge) =>
+            (new ColorOpening(edge.First, Nonce), new ColorOpening(edge.Second, Nonce));
     }
 }

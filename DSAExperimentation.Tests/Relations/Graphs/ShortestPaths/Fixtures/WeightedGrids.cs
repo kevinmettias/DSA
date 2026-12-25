@@ -8,7 +8,7 @@ internal static class WeightedGrids
 {
     private const int GridSize = 3;
 
-    private static readonly HashSet<(int Row, int Col)> CenterWall = [(1, 1)];
+    private static readonly HashSet<GridCell> CenterWall = [new(1, 1)];
 
     // . . .
     // . # .
@@ -18,6 +18,6 @@ internal static class WeightedGrids
     // cells only, so the straight Manhattan distance from (1,0) to (1,2) (2)
     // undercounts the true shortest path (4) - proving AStar's heuristic only ever
     // *biases* the search order, it never shortcuts past the wall.
-    public static Dictionary<(int Row, int Col), WeightedGridNode> WithCenterWall() =>
+    public static Dictionary<GridCell, WeightedGridNode> WithCenterWall() =>
         WeightedGrid.Build(GridSize, GridSize, CenterWall);
 }

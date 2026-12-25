@@ -27,4 +27,9 @@ public readonly record struct GridSize(int Rows, int Cols)
     /// <param name="col">The cell's column, which may be negative or past the last column.</param>
     /// <returns>True when both the row and the column fall within the board; otherwise false.</returns>
     public bool HasCell(int row, int col) => BoundedRectangle.TryLand(ref row, ref col, (Rows, Cols), out _);
+
+    /// <summary>Whether a cell is on the board.</summary>
+    /// <param name="cell">The cell.</param>
+    /// <returns>True when both its coordinates are within the extent.</returns>
+    public bool HasCell(GridCell cell) => HasCell(cell.Row, cell.Col);
 }

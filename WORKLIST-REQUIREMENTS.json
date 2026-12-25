@@ -2038,7 +2038,7 @@
             "DSAExperimentation/Transitions/SimulatedAnnealing.cs",
             "DSAExperimentation/Relations/Spaces/Packings/FloorplanAnnealing.cs",
             "DSAExperimentation/Relations/Graphs/Cuts/GraphBisection.cs",
-            "DSAExperimentation/Relations/Graphs/Grids/MazeRouting.cs",
+            "DSAExperimentation/Relations/Graphs/ShortestPaths/Grids/MazeRouting.cs",
             "DSAExperimentation/Relations/Graphs/Layout/ForceDirectedPlacement.cs",
             "DSAExperimentation/Relations/Spaces/Packings/SequencePair.cs",
             "DSAExperimentation/Relations/Graphs/Acyclic/Circuits/FaultSimulation.cs",
@@ -5110,9 +5110,9 @@
           "status": "covered",
           "notes": "Implemented two-phase locking manager with shared/exclusive conflict checks and shrinking-phase enforcement.",
           "evidence": [
-            "DSAExperimentation/Transitions/Histories/MvccStore.cs"
+            "DSAExperimentation/Transitions/Histories/TwoPhaseLockTable.cs"
           ],
-          "symbol": "TwoPhaseLockManager",
+          "symbol": "TwoPhaseLockTable",
           "tests": [
             "DSAExperimentation.Tests/Relations/Joins/W22DatabaseTests.cs"
           ],

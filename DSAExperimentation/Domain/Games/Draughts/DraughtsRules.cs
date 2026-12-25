@@ -1,4 +1,5 @@
 using System.Numerics;
+using DSAExperimentation.Relations.Spaces.Lattices;
 
 namespace DSAExperimentation.Domain.Games.Draughts;
 
@@ -128,7 +129,7 @@ public static class DraughtsRules<TRules>
     private static int[][] BuildSteps()
     {
         var steps = new int[Directions][];
-        (int Row, int Column)[] deltas = [(-1, -1), (-1, 1), (1, -1), (1, 1)];
+        GridStep[] deltas = [GridStep.UpLeft, GridStep.UpRight, GridStep.DownLeft, GridStep.DownRight];
 
         for (var direction = 0; direction < Directions; direction++)
         {
@@ -138,8 +139,8 @@ public static class DraughtsRules<TRules>
             {
                 var row = square / SquaresPerRow;
                 var column = (2 * (square % SquaresPerRow)) + (row % 2 == 0 ? 1 : 0);
-                var toRow = row + deltas[direction].Row;
-                var toColumn = column + deltas[direction].Column;
+                var toRow = row + deltas[direction].DeltaRow;
+                var toColumn = column + deltas[direction].DeltaCol;
                 var inside = (uint)toRow < (uint)TRules.Side && (uint)toColumn < (uint)TRules.Side;
                 steps[direction][square] = inside ? (toRow * SquaresPerRow) + (toColumn / 2) : NoSquare;
             }

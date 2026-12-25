@@ -29,7 +29,7 @@ public sealed partial class RegionMapTests
     [Fact]
     public void CellOf_Jigsaw_ListsARegionsCellsRowByRow() =>
         Assert.Equal(
-            [(0, 0), (0, 1), (0, 2), (1, 0), (1, 2)],
+            [new(0, 0), new(0, 1), new(0, 2), new(1, 0), new(1, 2)],
             Enumerable.Range(0, PentominoJigsaw.Order)
                 .Select(index => RegionMap<PentominoJigsaw>.CellOf(0, index)));
 

@@ -17,7 +17,7 @@ public readonly struct FallingPiece<TRotation> : ITransition<PiecePlacement>
     private const int QuarterTurns = 4;
     private const int Moves = 5;
 
-    private static readonly (int Row, int Column)[] Slides = [(0, -1), (0, 1), (1, 0)];
+    private static readonly GridStep[] Slides = [GridStep.Left, GridStep.Right, GridStep.Down];
 
     private readonly TetrisWell _well;
 
@@ -106,7 +106,7 @@ public readonly struct FallingPiece<TRotation> : ITransition<PiecePlacement>
     {
         if (kind < Slides.Length)
         {
-            after = state with { Row = state.Row + Slides[kind].Row, Column = state.Column + Slides[kind].Column };
+            after = state with { Row = state.Row + Slides[kind].DeltaRow, Column = state.Column + Slides[kind].DeltaCol };
             return Fits(after);
         }
 

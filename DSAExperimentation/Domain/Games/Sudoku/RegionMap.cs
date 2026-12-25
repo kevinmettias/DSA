@@ -1,3 +1,5 @@
+using DSAExperimentation.Relations.Graphs.Grids;
+
 namespace DSAExperimentation.Domain.Games.Sudoku;
 
 // A region map's two tables, built once per grid: each cell's region, checked to be a partition
@@ -10,7 +12,7 @@ internal static class RegionMap<TMap>
 {
     private static readonly byte[] Regions = CheckedPartition(TMap.RegionOfCell);
 
-    private static readonly (int Row, int Col)[] CellsByRegion = ListCellsByRegion(Regions);
+    private static readonly GridCell[] CellsByRegion = ListCellsByRegion(Regions);
 
     /// <summary>Reads the region a cell lies in from the table.</summary>
     /// <param name="row">The cell's row, from 0.</param>
@@ -22,7 +24,7 @@ internal static class RegionMap<TMap>
     /// <param name="region">The region's number.</param>
     /// <param name="index">Which of the region's cells, from 0.</param>
     /// <returns>The cell's row and column.</returns>
-    public static (int Row, int Col) CellOf(int region, int index) =>
+    public static GridCell CellOf(int region, int index) =>
         CellsByRegion[(region * TMap.Order) + index];
 
     /// <summary>Whether the region around a cell already holds a symbol.</summary>
@@ -92,16 +94,16 @@ internal static class RegionMap<TMap>
     }
 
     // Each region's cells, row by row: a cell goes into its region's next free place.
-    private static (int Row, int Col)[] ListCellsByRegion(byte[] regions)
+    private static GridCell[] ListCellsByRegion(byte[] regions)
     {
         var order = TMap.Order;
-        var cells = new (int Row, int Col)[regions.Length];
+        var cells = new GridCell[regions.Length];
         Span<int> placed = stackalloc int[order];
 
         for (var cell = 0; cell < regions.Length; cell++)
         {
             var region = regions[cell];
-            cells[(region * order) + placed[region]] = (cell / order, cell % order);
+            cells[(region * order) + placed[region]] = new GridCell(cell / order, cell % order);
             placed[region]++;
         }
 
