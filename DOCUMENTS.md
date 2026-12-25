@@ -17,10 +17,10 @@ you need; the generated indexes join the authored documents without replacing th
 - [ARCHITECTURE-EVIDENCE.md](ARCHITECTURE-EVIDENCE.md) — Evidence: measurements, run logs and generated-code inspections (596 lines).
 - [ARCHITECTURE-REPRESENTATIONS.md](ARCHITECTURE-REPRESENTATIONS.md) — Decisions: the detailed representation-decision rationale (1206 lines).
 - [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md) — Worked examples: the worked examples linked from the active rules (944 lines).
-- [ARCHITECTURE-INVENTORY.md](ARCHITECTURE-INVENTORY.md) — Inventory: the folder and type inventories (389 lines).
+- [ARCHITECTURE-INVENTORY.md](ARCHITECTURE-INVENTORY.md) — Inventory: the folder and type inventories (390 lines).
 - [IMPROVEMENT-WORKLIST-REFERENCE.md](IMPROVEMENT-WORKLIST-REFERENCE.md) — Generated worklist index: active, programme and historical worklist headings (703 lines).
 - [IMPROVEMENT-WORKLIST.md](IMPROVEMENT-WORKLIST.md) — Active ledger: open work, owner queue, open programmes and recorded objectives (3115 lines).
-- [IMPROVEMENT-WORKLIST-PROGRAM.md](IMPROVEMENT-WORKLIST-PROGRAM.md) — Programme records: detailed programme specifications and decision records (5520 lines).
+- [IMPROVEMENT-WORKLIST-PROGRAM.md](IMPROVEMENT-WORKLIST-PROGRAM.md) — Programme records: detailed programme specifications and decision records (5553 lines).
 - [IMPROVEMENT-WORKLIST-HISTORY.md](IMPROVEMENT-WORKLIST-HISTORY.md) — History: closed phase ledgers and loop decisions (20780 lines).
 - [DSAExperimentation.Learning/Generated/README.md](DSAExperimentation.Learning/Generated/README.md) — Learning front door: concepts grouped by family and study path (115 lines).
 - [DSAExperimentation.Learning/Generated/Problems/README.md](DSAExperimentation.Learning/Generated/Problems/README.md) — Problem index: all 1,105 problems grouped by specialization chain (2536 lines).
@@ -29,7 +29,7 @@ you need; the generated indexes join the authored documents without replacing th
 - [DSAExperimentation.Learning/Generated/Specializations/README.md](DSAExperimentation.Learning/Generated/Specializations/README.md) — Specialization index: every specialization record and its implementations (34 lines).
 - [DSAExperimentation.Learning/Generated/Specializations/Matrices.md](DSAExperimentation.Learning/Generated/Specializations/Matrices.md) — Specialization matrices: representation-by-algorithm experiment matrices (210 lines).
 - [DSAExperimentation.Learning/Generated/Study/README.md](DSAExperimentation.Learning/Generated/Study/README.md) — Study views: study paths, blind lists, keys and progress (45 lines).
-- [DSAExperimentation.Learning/Generated/knowledge-model.json](DSAExperimentation.Learning/Generated/knowledge-model.json) — Machine-readable knowledge model: concepts, relationships, specializations and invariant assurances for external tools (171192 lines).
+- [DSAExperimentation.Learning/Generated/knowledge-model.json](DSAExperimentation.Learning/Generated/knowledge-model.json) — Machine-readable knowledge model: concepts, relationships, specializations and invariant assurances for external tools (173474 lines).
 
 ## Quick routes
 

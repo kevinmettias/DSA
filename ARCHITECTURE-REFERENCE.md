@@ -16,7 +16,7 @@ Repository-wide documentation map: [DOCUMENTS.md](DOCUMENTS.md).
 - [ARCHITECTURE-EVIDENCE.md](ARCHITECTURE-EVIDENCE.md) — Evidence: measurements, run logs and generated-code inspections (596 lines).
 - [ARCHITECTURE-REPRESENTATIONS.md](ARCHITECTURE-REPRESENTATIONS.md) — Decisions: the detailed representation-decision rationale (1206 lines).
 - [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md) — Worked examples: the worked examples linked from the active rules (944 lines).
-- [ARCHITECTURE-INVENTORY.md](ARCHITECTURE-INVENTORY.md) — Inventory: the folder and type inventories (389 lines).
+- [ARCHITECTURE-INVENTORY.md](ARCHITECTURE-INVENTORY.md) — Inventory: the folder and type inventories (390 lines).
 
 ## Stable section map
 
@@ -62,7 +62,7 @@ carrying the number is listed under it.
 - `13` — [13. Physical layout](ARCHITECTURE.md#13-physical-layout) (Active rules, line 601); [§13 Physical layout: seven reorgs](ARCHITECTURE-HISTORY.md#13-physical-layout-seven-reorgs) (History, line 152)
 - `13.1` — [13.1 Namespace mapping rule](ARCHITECTURE.md#131-namespace-mapping-rule) (Active rules, line 678)
 - `13.2` — [13.2 Two axis-classification judgment calls](ARCHITECTURE.md#132-two-axis-classification-judgment-calls) (Active rules, line 690)
-- `13.3` — [13.3 Where everything lives now](ARCHITECTURE.md#133-where-everything-lives-now) (Active rules, line 707); [13.3 Products, Operations, Transformations, Transitions, Recursion and Values](ARCHITECTURE-INVENTORY.md#133-products-operations-transformations-transitions-recursion-and-values) (Inventory, line 8); [13.3 Relations folders and types](ARCHITECTURE-INVENTORY.md#133-relations-folders-and-types) (Inventory, line 149); [13.3 Domain folders and types](ARCHITECTURE-INVENTORY.md#133-domain-folders-and-types) (Inventory, line 283)
+- `13.3` — [13.3 Where everything lives now](ARCHITECTURE.md#133-where-everything-lives-now) (Active rules, line 707); [13.3 Products, Operations, Transformations, Transitions, Recursion and Values](ARCHITECTURE-INVENTORY.md#133-products-operations-transformations-transitions-recursion-and-values) (Inventory, line 8); [13.3 Relations folders and types](ARCHITECTURE-INVENTORY.md#133-relations-folders-and-types) (Inventory, line 149); [13.3 Domain folders and types](ARCHITECTURE-INVENTORY.md#133-domain-folders-and-types) (Inventory, line 284)
 - `13.4` — [13.4 `suppressions.json`](ARCHITECTURE.md#134-suppressionsjson) (Active rules, line 783); [§13.4 `suppressions.json`](ARCHITECTURE-HISTORY.md#134-suppressionsjson) (History, line 203)
 - `13.5` — [13.5 Operations rejoins Representation when it is hardwired to one](ARCHITECTURE.md#135-operations-rejoins-representation-when-it-is-hardwired-to-one) (Active rules, line 803)
 - `13.6` — [13.6 A folder is named for what its types are: `Sequences/`](ARCHITECTURE.md#136-a-folder-is-named-for-what-its-types-are-sequences) (Active rules, line 846)
@@ -98,7 +98,7 @@ carrying the number is listed under it.
 - `17.3` — [17.3 Tier 4: a solution class holds *every* strategy, not just the good one](ARCHITECTURE.md#173-tier-4-a-solution-class-holds-every-strategy-not-just-the-good-one) (Active rules, line 1046)
 - `17.4` — [17.4 The hoisted-overload rule](ARCHITECTURE.md#174-the-hoisted-overload-rule) (Active rules, line 1098)
 - `17.5` — [17.5 What a baseline arm may use](ARCHITECTURE.md#175-what-a-baseline-arm-may-use) (Active rules, line 1124); [§17.5 The numbers and their algebra leave `Domain/Mathematics` (2026-12-25)](ARCHITECTURE-HISTORY.md#175-the-numbers-and-their-algebra-leave-domainmathematics-2026-12-25) (History, line 305)
-- `17.6` — [17.6 Tier 3: what a problem says about its world](ARCHITECTURE.md#176-tier-3-what-a-problem-says-about-its-world) (Active rules, line 1240); [§17.6 The criterion that first got `Domain/` wrong](ARCHITECTURE-HISTORY.md#176-the-criterion-that-first-got-domain-wrong) (History, line 319); [17.6 Domain models](ARCHITECTURE-INVENTORY.md#176-domain-models) (Inventory, line 338)
+- `17.6` — [17.6 Tier 3: what a problem says about its world](ARCHITECTURE.md#176-tier-3-what-a-problem-says-about-its-world) (Active rules, line 1240); [§17.6 The criterion that first got `Domain/` wrong](ARCHITECTURE-HISTORY.md#176-the-criterion-that-first-got-domain-wrong) (History, line 319); [17.6 Domain models](ARCHITECTURE-INVENTORY.md#176-domain-models) (Inventory, line 339)
 - `17.6a` — [17.6a How the boundaries are enforced](ARCHITECTURE.md#176a-how-the-boundaries-are-enforced) (Active rules, line 1320); [§17.6a How the tier order came to be enforced](ARCHITECTURE-HISTORY.md#176a-how-the-tier-order-came-to-be-enforced) (History, line 361)
 - `17.6b` — [17.6b Mechanisms: a rule of their own that the caller observes](ARCHITECTURE.md#176b-mechanisms-a-rule-of-their-own-that-the-caller-observes) (Active rules, line 1393)
 - `17.6c` — [17.6c Nothing below the harness touches the machine](ARCHITECTURE.md#176c-nothing-below-the-harness-touches-the-machine) (Active rules, line 1451)
@@ -409,7 +409,7 @@ carrying the number is listed under it.
 
 - [13.3 Products, Operations, Transformations, Transitions, Recursion and Values](ARCHITECTURE-INVENTORY.md#133-products-operations-transformations-transitions-recursion-and-values) (line 8)
 - [13.3 Relations folders and types](ARCHITECTURE-INVENTORY.md#133-relations-folders-and-types) (line 149)
-- [13.3 Domain folders and types](ARCHITECTURE-INVENTORY.md#133-domain-folders-and-types) (line 283)
-- [17.6 Domain models](ARCHITECTURE-INVENTORY.md#176-domain-models) (line 338)
+- [13.3 Domain folders and types](ARCHITECTURE-INVENTORY.md#133-domain-folders-and-types) (line 284)
+- [17.6 Domain models](ARCHITECTURE-INVENTORY.md#176-domain-models) (line 339)
 
 The active rules: [ARCHITECTURE.md](ARCHITECTURE.md).

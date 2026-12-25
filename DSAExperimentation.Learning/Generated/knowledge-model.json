@@ -66397,21 +66397,70 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.CheapestFlightsWithinKStops.CheapestFlightsWithinKStopsSolution.FindCheapestPriceByDijkstraOverStopLayers",
       "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.EveryVertex\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.CheapestFlightsWithinKStops.CheapestFlightsWithinKStopsSolution.FindCheapestPriceByDijkstraOverStopLayers",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.GraphSearch",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.CheapestFlightsWithinKStops.CheapestFlightsWithinKStopsSolution.FindCheapestPriceByDijkstraOverStopLayers",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.HeapedVertices\u00608",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.CheapestFlightsWithinKStops.CheapestFlightsWithinKStopsSolution.FindCheapestPriceByDijkstraOverStopLayers",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.IOpenVertices\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.CheapestFlightsWithinKStops.CheapestFlightsWithinKStopsSolution.FindCheapestPriceByDijkstraOverStopLayers",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.ISearchKey\u00603",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.CheapestFlightsWithinKStops.CheapestFlightsWithinKStopsSolution.FindCheapestPriceByDijkstraOverStopLayers",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.ISearchVisitor\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.CheapestFlightsWithinKStops.CheapestFlightsWithinKStopsSolution.FindCheapestPriceByDijkstraOverStopLayers",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.IWayExtension\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.CheapestFlightsWithinKStops.CheapestFlightsWithinKStopsSolution.FindCheapestPriceByDijkstraOverStopLayers",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.LesserNumber\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.CheapestFlightsWithinKStops.CheapestFlightsWithinKStopsSolution.FindCheapestPriceByDijkstraOverStopLayers",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.WeightSum\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.CheapestFlightsWithinKStops.CheapestFlightsWithinKStopsSolution.FindCheapestPriceByDijkstraOverStopLayers",
+      "kind": "uses",
       "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath",
-      "evidence": "Derived",
-      "source": "IL reach through the solution tier"
-    },
-    {
-      "from": "DSAExperimentation.LeetCode.Solutions.CheapestFlightsWithinKStops.CheapestFlightsWithinKStopsSolution.FindCheapestPriceByDijkstraOverStopLayers",
-      "kind": "uses",
-      "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath\u002BExhaustiveGoal\u00602",
-      "evidence": "Derived",
-      "source": "IL reach through the solution tier"
-    },
-    {
-      "from": "DSAExperimentation.LeetCode.Solutions.CheapestFlightsWithinKStops.CheapestFlightsWithinKStopsSolution.FindCheapestPriceByDijkstraOverStopLayers",
-      "kind": "uses",
-      "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath\u002BISearchGoal\u00602",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -78556,21 +78605,70 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.DesignGraphWithShortestPathCalculator.DesignGraphWithShortestPathCalculatorSolution.CreateByHeapDijkstra",
       "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.EveryVertex\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.DesignGraphWithShortestPathCalculator.DesignGraphWithShortestPathCalculatorSolution.CreateByHeapDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.GraphSearch",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.DesignGraphWithShortestPathCalculator.DesignGraphWithShortestPathCalculatorSolution.CreateByHeapDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.HeapedVertices\u00608",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.DesignGraphWithShortestPathCalculator.DesignGraphWithShortestPathCalculatorSolution.CreateByHeapDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.IOpenVertices\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.DesignGraphWithShortestPathCalculator.DesignGraphWithShortestPathCalculatorSolution.CreateByHeapDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.ISearchKey\u00603",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.DesignGraphWithShortestPathCalculator.DesignGraphWithShortestPathCalculatorSolution.CreateByHeapDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.ISearchVisitor\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.DesignGraphWithShortestPathCalculator.DesignGraphWithShortestPathCalculatorSolution.CreateByHeapDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.IWayExtension\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.DesignGraphWithShortestPathCalculator.DesignGraphWithShortestPathCalculatorSolution.CreateByHeapDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.LesserNumber\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.DesignGraphWithShortestPathCalculator.DesignGraphWithShortestPathCalculatorSolution.CreateByHeapDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.WeightSum\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.DesignGraphWithShortestPathCalculator.DesignGraphWithShortestPathCalculatorSolution.CreateByHeapDijkstra",
+      "kind": "uses",
       "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath",
-      "evidence": "Derived",
-      "source": "IL reach through the solution tier"
-    },
-    {
-      "from": "DSAExperimentation.LeetCode.Solutions.DesignGraphWithShortestPathCalculator.DesignGraphWithShortestPathCalculatorSolution.CreateByHeapDijkstra",
-      "kind": "uses",
-      "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath\u002BExhaustiveGoal\u00602",
-      "evidence": "Derived",
-      "source": "IL reach through the solution tier"
-    },
-    {
-      "from": "DSAExperimentation.LeetCode.Solutions.DesignGraphWithShortestPathCalculator.DesignGraphWithShortestPathCalculatorSolution.CreateByHeapDijkstra",
-      "kind": "uses",
-      "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath\u002BISearchGoal\u00602",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -80194,21 +80292,70 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.DigitOperationsToMakeTwoIntegersEqual.DigitOperationsToMakeTwoIntegersEqualSolution.MinOperationsByDijkstraOverDigitGraph",
       "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.EveryVertex\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.DigitOperationsToMakeTwoIntegersEqual.DigitOperationsToMakeTwoIntegersEqualSolution.MinOperationsByDijkstraOverDigitGraph",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.GraphSearch",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.DigitOperationsToMakeTwoIntegersEqual.DigitOperationsToMakeTwoIntegersEqualSolution.MinOperationsByDijkstraOverDigitGraph",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.HeapedVertices\u00608",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.DigitOperationsToMakeTwoIntegersEqual.DigitOperationsToMakeTwoIntegersEqualSolution.MinOperationsByDijkstraOverDigitGraph",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.IOpenVertices\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.DigitOperationsToMakeTwoIntegersEqual.DigitOperationsToMakeTwoIntegersEqualSolution.MinOperationsByDijkstraOverDigitGraph",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.ISearchKey\u00603",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.DigitOperationsToMakeTwoIntegersEqual.DigitOperationsToMakeTwoIntegersEqualSolution.MinOperationsByDijkstraOverDigitGraph",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.ISearchVisitor\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.DigitOperationsToMakeTwoIntegersEqual.DigitOperationsToMakeTwoIntegersEqualSolution.MinOperationsByDijkstraOverDigitGraph",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.IWayExtension\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.DigitOperationsToMakeTwoIntegersEqual.DigitOperationsToMakeTwoIntegersEqualSolution.MinOperationsByDijkstraOverDigitGraph",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.LesserNumber\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.DigitOperationsToMakeTwoIntegersEqual.DigitOperationsToMakeTwoIntegersEqualSolution.MinOperationsByDijkstraOverDigitGraph",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.WeightSum\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.DigitOperationsToMakeTwoIntegersEqual.DigitOperationsToMakeTwoIntegersEqualSolution.MinOperationsByDijkstraOverDigitGraph",
+      "kind": "uses",
       "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath",
-      "evidence": "Derived",
-      "source": "IL reach through the solution tier"
-    },
-    {
-      "from": "DSAExperimentation.LeetCode.Solutions.DigitOperationsToMakeTwoIntegersEqual.DigitOperationsToMakeTwoIntegersEqualSolution.MinOperationsByDijkstraOverDigitGraph",
-      "kind": "uses",
-      "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath\u002BExhaustiveGoal\u00602",
-      "evidence": "Derived",
-      "source": "IL reach through the solution tier"
-    },
-    {
-      "from": "DSAExperimentation.LeetCode.Solutions.DigitOperationsToMakeTwoIntegersEqual.DigitOperationsToMakeTwoIntegersEqualSolution.MinOperationsByDijkstraOverDigitGraph",
-      "kind": "uses",
-      "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath\u002BISearchGoal\u00602",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -83204,21 +83351,70 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.FindASafeWalkThroughAGrid.FindASafeWalkThroughAGridSolution.IsSafeByWeightedGridDijkstra",
       "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.EveryVertex\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.FindASafeWalkThroughAGrid.FindASafeWalkThroughAGridSolution.IsSafeByWeightedGridDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.GraphSearch",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.FindASafeWalkThroughAGrid.FindASafeWalkThroughAGridSolution.IsSafeByWeightedGridDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.HeapedVertices\u00608",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.FindASafeWalkThroughAGrid.FindASafeWalkThroughAGridSolution.IsSafeByWeightedGridDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.IOpenVertices\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.FindASafeWalkThroughAGrid.FindASafeWalkThroughAGridSolution.IsSafeByWeightedGridDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.ISearchKey\u00603",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.FindASafeWalkThroughAGrid.FindASafeWalkThroughAGridSolution.IsSafeByWeightedGridDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.ISearchVisitor\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.FindASafeWalkThroughAGrid.FindASafeWalkThroughAGridSolution.IsSafeByWeightedGridDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.IWayExtension\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.FindASafeWalkThroughAGrid.FindASafeWalkThroughAGridSolution.IsSafeByWeightedGridDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.LesserNumber\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.FindASafeWalkThroughAGrid.FindASafeWalkThroughAGridSolution.IsSafeByWeightedGridDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.WeightSum\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.FindASafeWalkThroughAGrid.FindASafeWalkThroughAGridSolution.IsSafeByWeightedGridDijkstra",
+      "kind": "uses",
       "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath",
-      "evidence": "Derived",
-      "source": "IL reach through the solution tier"
-    },
-    {
-      "from": "DSAExperimentation.LeetCode.Solutions.FindASafeWalkThroughAGrid.FindASafeWalkThroughAGridSolution.IsSafeByWeightedGridDijkstra",
-      "kind": "uses",
-      "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath\u002BExhaustiveGoal\u00602",
-      "evidence": "Derived",
-      "source": "IL reach through the solution tier"
-    },
-    {
-      "from": "DSAExperimentation.LeetCode.Solutions.FindASafeWalkThroughAGrid.FindASafeWalkThroughAGridSolution.IsSafeByWeightedGridDijkstra",
-      "kind": "uses",
-      "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath\u002BISearchGoal\u00602",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -84002,21 +84198,70 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.FindEdgesInShortestPaths.FindEdgesInShortestPathsSolution.AnswerByShortestPathDijkstra",
       "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.EveryVertex\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.FindEdgesInShortestPaths.FindEdgesInShortestPathsSolution.AnswerByShortestPathDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.GraphSearch",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.FindEdgesInShortestPaths.FindEdgesInShortestPathsSolution.AnswerByShortestPathDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.HeapedVertices\u00608",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.FindEdgesInShortestPaths.FindEdgesInShortestPathsSolution.AnswerByShortestPathDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.IOpenVertices\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.FindEdgesInShortestPaths.FindEdgesInShortestPathsSolution.AnswerByShortestPathDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.ISearchKey\u00603",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.FindEdgesInShortestPaths.FindEdgesInShortestPathsSolution.AnswerByShortestPathDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.ISearchVisitor\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.FindEdgesInShortestPaths.FindEdgesInShortestPathsSolution.AnswerByShortestPathDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.IWayExtension\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.FindEdgesInShortestPaths.FindEdgesInShortestPathsSolution.AnswerByShortestPathDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.LesserNumber\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.FindEdgesInShortestPaths.FindEdgesInShortestPathsSolution.AnswerByShortestPathDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.WeightSum\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.FindEdgesInShortestPaths.FindEdgesInShortestPathsSolution.AnswerByShortestPathDijkstra",
+      "kind": "uses",
       "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath",
-      "evidence": "Derived",
-      "source": "IL reach through the solution tier"
-    },
-    {
-      "from": "DSAExperimentation.LeetCode.Solutions.FindEdgesInShortestPaths.FindEdgesInShortestPathsSolution.AnswerByShortestPathDijkstra",
-      "kind": "uses",
-      "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath\u002BExhaustiveGoal\u00602",
-      "evidence": "Derived",
-      "source": "IL reach through the solution tier"
-    },
-    {
-      "from": "DSAExperimentation.LeetCode.Solutions.FindEdgesInShortestPaths.FindEdgesInShortestPathsSolution.AnswerByShortestPathDijkstra",
-      "kind": "uses",
-      "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath\u002BISearchGoal\u00602",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -85003,6 +85248,13 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.FindMinimumTimeToReachLastRoomI.FindMinimumTimeToReachLastRoomISolution.MinimumTimeByHeap",
       "kind": "uses",
+      "to": "DSAExperimentation.Domain.Computing.Binary.RankSelect",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.FindMinimumTimeToReachLastRoomI.FindMinimumTimeToReachLastRoomISolution.MinimumTimeByHeap",
+      "kind": "uses",
       "to": "DSAExperimentation.Products.Sequences.Arrays.HeapArray\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
@@ -85024,7 +85276,77 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.FindMinimumTimeToReachLastRoomI.FindMinimumTimeToReachLastRoomISolution.MinimumTimeByHeap",
       "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Grids.CellChildren",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.FindMinimumTimeToReachLastRoomI.FindMinimumTimeToReachLastRoomISolution.MinimumTimeByHeap",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Grids.Grid",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.FindMinimumTimeToReachLastRoomI.FindMinimumTimeToReachLastRoomISolution.MinimumTimeByHeap",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Grids.Grid\u002B\u003CPassableNodes\u003Ed__28\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.FindMinimumTimeToReachLastRoomI.FindMinimumTimeToReachLastRoomISolution.MinimumTimeByHeap",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Grids.Grid\u002BRankTables",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.FindMinimumTimeToReachLastRoomI.FindMinimumTimeToReachLastRoomISolution.MinimumTimeByHeap",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Grids.GridCell",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.FindMinimumTimeToReachLastRoomI.FindMinimumTimeToReachLastRoomISolution.MinimumTimeByHeap",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Grids.GridNode",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.FindMinimumTimeToReachLastRoomI.FindMinimumTimeToReachLastRoomISolution.MinimumTimeByHeap",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Grids.GridOpenSteps",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.FindMinimumTimeToReachLastRoomI.FindMinimumTimeToReachLastRoomISolution.MinimumTimeByHeap",
+      "kind": "uses",
       "to": "DSAExperimentation.Relations.Graphs.Grids.GridSize",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.FindMinimumTimeToReachLastRoomI.FindMinimumTimeToReachLastRoomISolution.MinimumTimeByHeap",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Grids.GridVertices",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.FindMinimumTimeToReachLastRoomI.FindMinimumTimeToReachLastRoomISolution.MinimumTimeByHeap",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Grids.IGridCellFilter",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.FindMinimumTimeToReachLastRoomI.FindMinimumTimeToReachLastRoomISolution.MinimumTimeByHeap",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Grids.IGridNodeSource",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -85066,6 +85388,111 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.FindMinimumTimeToReachLastRoomI.FindMinimumTimeToReachLastRoomISolution.MinimumTimeByHeap",
       "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.IDenseVertices\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.FindMinimumTimeToReachLastRoomI.FindMinimumTimeToReachLastRoomISolution.MinimumTimeByHeap",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.IEdges\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.FindMinimumTimeToReachLastRoomI.FindMinimumTimeToReachLastRoomISolution.MinimumTimeByHeap",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.IVertices\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.FindMinimumTimeToReachLastRoomI.FindMinimumTimeToReachLastRoomISolution.MinimumTimeByHeap",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.IWeightedSuccessors\u00603",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.FindMinimumTimeToReachLastRoomI.FindMinimumTimeToReachLastRoomISolution.MinimumTimeByHeap",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Properties.DenseVertexMap\u00603",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.FindMinimumTimeToReachLastRoomI.FindMinimumTimeToReachLastRoomISolution.MinimumTimeByHeap",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Properties.DenseVertexSet\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.FindMinimumTimeToReachLastRoomI.FindMinimumTimeToReachLastRoomISolution.MinimumTimeByHeap",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Properties.DiscardingVertexSink\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.FindMinimumTimeToReachLastRoomI.FindMinimumTimeToReachLastRoomISolution.MinimumTimeByHeap",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.GraphSearch",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.FindMinimumTimeToReachLastRoomI.FindMinimumTimeToReachLastRoomISolution.MinimumTimeByHeap",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.HeapedVertices\u00608",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.FindMinimumTimeToReachLastRoomI.FindMinimumTimeToReachLastRoomISolution.MinimumTimeByHeap",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.IOpenVertices\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.FindMinimumTimeToReachLastRoomI.FindMinimumTimeToReachLastRoomISolution.MinimumTimeByHeap",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.ISearchKey\u00603",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.FindMinimumTimeToReachLastRoomI.FindMinimumTimeToReachLastRoomISolution.MinimumTimeByHeap",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.ISearchVisitor\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.FindMinimumTimeToReachLastRoomI.FindMinimumTimeToReachLastRoomISolution.MinimumTimeByHeap",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.IWayExtension\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.FindMinimumTimeToReachLastRoomI.FindMinimumTimeToReachLastRoomISolution.MinimumTimeByHeap",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.LesserNumber\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.FindMinimumTimeToReachLastRoomI.FindMinimumTimeToReachLastRoomISolution.MinimumTimeByHeap",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.UntilVertex\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.FindMinimumTimeToReachLastRoomI.FindMinimumTimeToReachLastRoomISolution.MinimumTimeByHeap",
+      "kind": "uses",
       "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.Grids.GridEarliestArrival",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
@@ -85073,14 +85500,21 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.FindMinimumTimeToReachLastRoomI.FindMinimumTimeToReachLastRoomISolution.MinimumTimeByHeap",
       "kind": "uses",
-      "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.Grids.GridEarliestArrival\u002BSearch",
+      "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.Grids.GridEarliestArrival\u002BArrivalBy\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
     {
       "from": "DSAExperimentation.LeetCode.Solutions.FindMinimumTimeToReachLastRoomI.FindMinimumTimeToReachLastRoomISolution.MinimumTimeByHeap",
       "kind": "uses",
-      "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.Grids.IArrivalRule",
+      "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.Grids.GridEarliestArrival\u002BCellTimes",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.FindMinimumTimeToReachLastRoomI.FindMinimumTimeToReachLastRoomISolution.MinimumTimeByHeap",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.Grids.GridEarliestArrival\u002BEnteredCells",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -85088,6 +85522,27 @@
       "from": "DSAExperimentation.LeetCode.Solutions.FindMinimumTimeToReachLastRoomI.FindMinimumTimeToReachLastRoomISolution.MinimumTimeByHeap",
       "kind": "uses",
       "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.Grids.WaitInPlaceArrival",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.FindMinimumTimeToReachLastRoomI.FindMinimumTimeToReachLastRoomISolution.MinimumTimeByHeap",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Maps.IPropertyMap\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.FindMinimumTimeToReachLastRoomI.FindMinimumTimeToReachLastRoomISolution.MinimumTimeByHeap",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Maps.IPropertySet\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.FindMinimumTimeToReachLastRoomI.FindMinimumTimeToReachLastRoomISolution.MinimumTimeByHeap",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Maps.IPropertySink\u00602",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -85102,6 +85557,13 @@
       "from": "DSAExperimentation.LeetCode.Solutions.FindMinimumTimeToReachLastRoomI.FindMinimumTimeToReachLastRoomISolution.MinimumTimeByHeap",
       "kind": "uses",
       "to": "DSAExperimentation.Relations.Orders.PriorityQueues.IHeapOrder\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.FindMinimumTimeToReachLastRoomI.FindMinimumTimeToReachLastRoomISolution.MinimumTimeByHeap",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Orders.PriorityQueues.IPriorityQueue\u00602",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -85955,21 +86417,70 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.FindTheCityWithTheSmallestNumberOfNeighborsAtAThresholdDistance.FindTheCityWithTheSmallestNumberOfNeighborsAtAThresholdDistanceSolution.FindCityByDijkstraPerSource",
       "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.EveryVertex\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.FindTheCityWithTheSmallestNumberOfNeighborsAtAThresholdDistance.FindTheCityWithTheSmallestNumberOfNeighborsAtAThresholdDistanceSolution.FindCityByDijkstraPerSource",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.GraphSearch",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.FindTheCityWithTheSmallestNumberOfNeighborsAtAThresholdDistance.FindTheCityWithTheSmallestNumberOfNeighborsAtAThresholdDistanceSolution.FindCityByDijkstraPerSource",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.HeapedVertices\u00608",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.FindTheCityWithTheSmallestNumberOfNeighborsAtAThresholdDistance.FindTheCityWithTheSmallestNumberOfNeighborsAtAThresholdDistanceSolution.FindCityByDijkstraPerSource",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.IOpenVertices\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.FindTheCityWithTheSmallestNumberOfNeighborsAtAThresholdDistance.FindTheCityWithTheSmallestNumberOfNeighborsAtAThresholdDistanceSolution.FindCityByDijkstraPerSource",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.ISearchKey\u00603",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.FindTheCityWithTheSmallestNumberOfNeighborsAtAThresholdDistance.FindTheCityWithTheSmallestNumberOfNeighborsAtAThresholdDistanceSolution.FindCityByDijkstraPerSource",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.ISearchVisitor\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.FindTheCityWithTheSmallestNumberOfNeighborsAtAThresholdDistance.FindTheCityWithTheSmallestNumberOfNeighborsAtAThresholdDistanceSolution.FindCityByDijkstraPerSource",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.IWayExtension\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.FindTheCityWithTheSmallestNumberOfNeighborsAtAThresholdDistance.FindTheCityWithTheSmallestNumberOfNeighborsAtAThresholdDistanceSolution.FindCityByDijkstraPerSource",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.LesserNumber\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.FindTheCityWithTheSmallestNumberOfNeighborsAtAThresholdDistance.FindTheCityWithTheSmallestNumberOfNeighborsAtAThresholdDistanceSolution.FindCityByDijkstraPerSource",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.WeightSum\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.FindTheCityWithTheSmallestNumberOfNeighborsAtAThresholdDistance.FindTheCityWithTheSmallestNumberOfNeighborsAtAThresholdDistanceSolution.FindCityByDijkstraPerSource",
+      "kind": "uses",
       "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath",
-      "evidence": "Derived",
-      "source": "IL reach through the solution tier"
-    },
-    {
-      "from": "DSAExperimentation.LeetCode.Solutions.FindTheCityWithTheSmallestNumberOfNeighborsAtAThresholdDistance.FindTheCityWithTheSmallestNumberOfNeighborsAtAThresholdDistanceSolution.FindCityByDijkstraPerSource",
-      "kind": "uses",
-      "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath\u002BExhaustiveGoal\u00602",
-      "evidence": "Derived",
-      "source": "IL reach through the solution tier"
-    },
-    {
-      "from": "DSAExperimentation.LeetCode.Solutions.FindTheCityWithTheSmallestNumberOfNeighborsAtAThresholdDistance.FindTheCityWithTheSmallestNumberOfNeighborsAtAThresholdDistanceSolution.FindCityByDijkstraPerSource",
-      "kind": "uses",
-      "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath\u002BISearchGoal\u00602",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -110868,21 +111379,70 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.MinimumCostOfAPathWithSpecialRoads.MinimumCostOfAPathWithSpecialRoadsSolution.MinimumCostByHeapDijkstra",
       "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.EveryVertex\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumCostOfAPathWithSpecialRoads.MinimumCostOfAPathWithSpecialRoadsSolution.MinimumCostByHeapDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.GraphSearch",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumCostOfAPathWithSpecialRoads.MinimumCostOfAPathWithSpecialRoadsSolution.MinimumCostByHeapDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.HeapedVertices\u00608",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumCostOfAPathWithSpecialRoads.MinimumCostOfAPathWithSpecialRoadsSolution.MinimumCostByHeapDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.IOpenVertices\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumCostOfAPathWithSpecialRoads.MinimumCostOfAPathWithSpecialRoadsSolution.MinimumCostByHeapDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.ISearchKey\u00603",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumCostOfAPathWithSpecialRoads.MinimumCostOfAPathWithSpecialRoadsSolution.MinimumCostByHeapDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.ISearchVisitor\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumCostOfAPathWithSpecialRoads.MinimumCostOfAPathWithSpecialRoadsSolution.MinimumCostByHeapDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.IWayExtension\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumCostOfAPathWithSpecialRoads.MinimumCostOfAPathWithSpecialRoadsSolution.MinimumCostByHeapDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.LesserNumber\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumCostOfAPathWithSpecialRoads.MinimumCostOfAPathWithSpecialRoadsSolution.MinimumCostByHeapDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.WeightSum\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumCostOfAPathWithSpecialRoads.MinimumCostOfAPathWithSpecialRoadsSolution.MinimumCostByHeapDijkstra",
+      "kind": "uses",
       "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath",
-      "evidence": "Derived",
-      "source": "IL reach through the solution tier"
-    },
-    {
-      "from": "DSAExperimentation.LeetCode.Solutions.MinimumCostOfAPathWithSpecialRoads.MinimumCostOfAPathWithSpecialRoadsSolution.MinimumCostByHeapDijkstra",
-      "kind": "uses",
-      "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath\u002BExhaustiveGoal\u00602",
-      "evidence": "Derived",
-      "source": "IL reach through the solution tier"
-    },
-    {
-      "from": "DSAExperimentation.LeetCode.Solutions.MinimumCostOfAPathWithSpecialRoads.MinimumCostOfAPathWithSpecialRoadsSolution.MinimumCostByHeapDijkstra",
-      "kind": "uses",
-      "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath\u002BISearchGoal\u00602",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -111036,21 +111596,70 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.MinimumCostPathWithAlternatingDirectionsIII.MinimumCostPathWithAlternatingDirectionsIIISolution.MinCostByStateDijkstra",
       "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.EveryVertex\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumCostPathWithAlternatingDirectionsIII.MinimumCostPathWithAlternatingDirectionsIIISolution.MinCostByStateDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.GraphSearch",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumCostPathWithAlternatingDirectionsIII.MinimumCostPathWithAlternatingDirectionsIIISolution.MinCostByStateDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.HeapedVertices\u00608",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumCostPathWithAlternatingDirectionsIII.MinimumCostPathWithAlternatingDirectionsIIISolution.MinCostByStateDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.IOpenVertices\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumCostPathWithAlternatingDirectionsIII.MinimumCostPathWithAlternatingDirectionsIIISolution.MinCostByStateDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.ISearchKey\u00603",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumCostPathWithAlternatingDirectionsIII.MinimumCostPathWithAlternatingDirectionsIIISolution.MinCostByStateDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.ISearchVisitor\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumCostPathWithAlternatingDirectionsIII.MinimumCostPathWithAlternatingDirectionsIIISolution.MinCostByStateDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.IWayExtension\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumCostPathWithAlternatingDirectionsIII.MinimumCostPathWithAlternatingDirectionsIIISolution.MinCostByStateDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.LesserNumber\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumCostPathWithAlternatingDirectionsIII.MinimumCostPathWithAlternatingDirectionsIIISolution.MinCostByStateDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.WeightSum\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumCostPathWithAlternatingDirectionsIII.MinimumCostPathWithAlternatingDirectionsIIISolution.MinCostByStateDijkstra",
+      "kind": "uses",
       "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath",
-      "evidence": "Derived",
-      "source": "IL reach through the solution tier"
-    },
-    {
-      "from": "DSAExperimentation.LeetCode.Solutions.MinimumCostPathWithAlternatingDirectionsIII.MinimumCostPathWithAlternatingDirectionsIIISolution.MinCostByStateDijkstra",
-      "kind": "uses",
-      "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath\u002BExhaustiveGoal\u00602",
-      "evidence": "Derived",
-      "source": "IL reach through the solution tier"
-    },
-    {
-      "from": "DSAExperimentation.LeetCode.Solutions.MinimumCostPathWithAlternatingDirectionsIII.MinimumCostPathWithAlternatingDirectionsIIISolution.MinCostByStateDijkstra",
-      "kind": "uses",
-      "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath\u002BISearchGoal\u00602",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -111218,21 +111827,70 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.MinimumCostPathWithEdgeReversals.MinimumCostPathWithEdgeReversalsSolution.MinCostByShortestPathDijkstra",
       "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.EveryVertex\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumCostPathWithEdgeReversals.MinimumCostPathWithEdgeReversalsSolution.MinCostByShortestPathDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.GraphSearch",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumCostPathWithEdgeReversals.MinimumCostPathWithEdgeReversalsSolution.MinCostByShortestPathDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.HeapedVertices\u00608",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumCostPathWithEdgeReversals.MinimumCostPathWithEdgeReversalsSolution.MinCostByShortestPathDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.IOpenVertices\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumCostPathWithEdgeReversals.MinimumCostPathWithEdgeReversalsSolution.MinCostByShortestPathDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.ISearchKey\u00603",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumCostPathWithEdgeReversals.MinimumCostPathWithEdgeReversalsSolution.MinCostByShortestPathDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.ISearchVisitor\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumCostPathWithEdgeReversals.MinimumCostPathWithEdgeReversalsSolution.MinCostByShortestPathDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.IWayExtension\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumCostPathWithEdgeReversals.MinimumCostPathWithEdgeReversalsSolution.MinCostByShortestPathDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.LesserNumber\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumCostPathWithEdgeReversals.MinimumCostPathWithEdgeReversalsSolution.MinCostByShortestPathDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.WeightSum\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumCostPathWithEdgeReversals.MinimumCostPathWithEdgeReversalsSolution.MinCostByShortestPathDijkstra",
+      "kind": "uses",
       "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath",
-      "evidence": "Derived",
-      "source": "IL reach through the solution tier"
-    },
-    {
-      "from": "DSAExperimentation.LeetCode.Solutions.MinimumCostPathWithEdgeReversals.MinimumCostPathWithEdgeReversalsSolution.MinCostByShortestPathDijkstra",
-      "kind": "uses",
-      "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath\u002BExhaustiveGoal\u00602",
-      "evidence": "Derived",
-      "source": "IL reach through the solution tier"
-    },
-    {
-      "from": "DSAExperimentation.LeetCode.Solutions.MinimumCostPathWithEdgeReversals.MinimumCostPathWithEdgeReversalsSolution.MinCostByShortestPathDijkstra",
-      "kind": "uses",
-      "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath\u002BISearchGoal\u00602",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -111386,21 +112044,70 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.MinimumCostToBuyApplesII.MinimumCostToBuyApplesIISolution.MinCostsByReduceGraph",
       "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.EveryVertex\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumCostToBuyApplesII.MinimumCostToBuyApplesIISolution.MinCostsByReduceGraph",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.GraphSearch",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumCostToBuyApplesII.MinimumCostToBuyApplesIISolution.MinCostsByReduceGraph",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.HeapedVertices\u00608",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumCostToBuyApplesII.MinimumCostToBuyApplesIISolution.MinCostsByReduceGraph",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.IOpenVertices\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumCostToBuyApplesII.MinimumCostToBuyApplesIISolution.MinCostsByReduceGraph",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.ISearchKey\u00603",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumCostToBuyApplesII.MinimumCostToBuyApplesIISolution.MinCostsByReduceGraph",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.ISearchVisitor\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumCostToBuyApplesII.MinimumCostToBuyApplesIISolution.MinCostsByReduceGraph",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.IWayExtension\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumCostToBuyApplesII.MinimumCostToBuyApplesIISolution.MinCostsByReduceGraph",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.LesserNumber\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumCostToBuyApplesII.MinimumCostToBuyApplesIISolution.MinCostsByReduceGraph",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.WeightSum\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumCostToBuyApplesII.MinimumCostToBuyApplesIISolution.MinCostsByReduceGraph",
+      "kind": "uses",
       "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath",
-      "evidence": "Derived",
-      "source": "IL reach through the solution tier"
-    },
-    {
-      "from": "DSAExperimentation.LeetCode.Solutions.MinimumCostToBuyApplesII.MinimumCostToBuyApplesIISolution.MinCostsByReduceGraph",
-      "kind": "uses",
-      "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath\u002BExhaustiveGoal\u00602",
-      "evidence": "Derived",
-      "source": "IL reach through the solution tier"
-    },
-    {
-      "from": "DSAExperimentation.LeetCode.Solutions.MinimumCostToBuyApplesII.MinimumCostToBuyApplesIISolution.MinCostsByReduceGraph",
-      "kind": "uses",
-      "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath\u002BISearchGoal\u00602",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -112093,21 +112800,70 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.MinimumCostToReachDestinationInTime.MinimumCostToReachDestinationInTimeSolution.MinCostByStateExpandedDijkstra",
       "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.EveryVertex\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumCostToReachDestinationInTime.MinimumCostToReachDestinationInTimeSolution.MinCostByStateExpandedDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.GraphSearch",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumCostToReachDestinationInTime.MinimumCostToReachDestinationInTimeSolution.MinCostByStateExpandedDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.HeapedVertices\u00608",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumCostToReachDestinationInTime.MinimumCostToReachDestinationInTimeSolution.MinCostByStateExpandedDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.IOpenVertices\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumCostToReachDestinationInTime.MinimumCostToReachDestinationInTimeSolution.MinCostByStateExpandedDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.ISearchKey\u00603",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumCostToReachDestinationInTime.MinimumCostToReachDestinationInTimeSolution.MinCostByStateExpandedDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.ISearchVisitor\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumCostToReachDestinationInTime.MinimumCostToReachDestinationInTimeSolution.MinCostByStateExpandedDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.IWayExtension\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumCostToReachDestinationInTime.MinimumCostToReachDestinationInTimeSolution.MinCostByStateExpandedDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.LesserNumber\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumCostToReachDestinationInTime.MinimumCostToReachDestinationInTimeSolution.MinCostByStateExpandedDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.WeightSum\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumCostToReachDestinationInTime.MinimumCostToReachDestinationInTimeSolution.MinCostByStateExpandedDijkstra",
+      "kind": "uses",
       "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath",
-      "evidence": "Derived",
-      "source": "IL reach through the solution tier"
-    },
-    {
-      "from": "DSAExperimentation.LeetCode.Solutions.MinimumCostToReachDestinationInTime.MinimumCostToReachDestinationInTimeSolution.MinCostByStateExpandedDijkstra",
-      "kind": "uses",
-      "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath\u002BExhaustiveGoal\u00602",
-      "evidence": "Derived",
-      "source": "IL reach through the solution tier"
-    },
-    {
-      "from": "DSAExperimentation.LeetCode.Solutions.MinimumCostToReachDestinationInTime.MinimumCostToReachDestinationInTimeSolution.MinCostByStateExpandedDijkstra",
-      "kind": "uses",
-      "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath\u002BISearchGoal\u00602",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -114795,21 +115551,70 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.MinimumObstacleRemovalToReachCorner.MinimumObstacleRemovalToReachCornerSolution.MinimumObstaclesByWeightedGridDijkstra",
       "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.EveryVertex\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumObstacleRemovalToReachCorner.MinimumObstacleRemovalToReachCornerSolution.MinimumObstaclesByWeightedGridDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.GraphSearch",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumObstacleRemovalToReachCorner.MinimumObstacleRemovalToReachCornerSolution.MinimumObstaclesByWeightedGridDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.HeapedVertices\u00608",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumObstacleRemovalToReachCorner.MinimumObstacleRemovalToReachCornerSolution.MinimumObstaclesByWeightedGridDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.IOpenVertices\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumObstacleRemovalToReachCorner.MinimumObstacleRemovalToReachCornerSolution.MinimumObstaclesByWeightedGridDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.ISearchKey\u00603",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumObstacleRemovalToReachCorner.MinimumObstacleRemovalToReachCornerSolution.MinimumObstaclesByWeightedGridDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.ISearchVisitor\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumObstacleRemovalToReachCorner.MinimumObstacleRemovalToReachCornerSolution.MinimumObstaclesByWeightedGridDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.IWayExtension\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumObstacleRemovalToReachCorner.MinimumObstacleRemovalToReachCornerSolution.MinimumObstaclesByWeightedGridDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.LesserNumber\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumObstacleRemovalToReachCorner.MinimumObstacleRemovalToReachCornerSolution.MinimumObstaclesByWeightedGridDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.WeightSum\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumObstacleRemovalToReachCorner.MinimumObstacleRemovalToReachCornerSolution.MinimumObstaclesByWeightedGridDijkstra",
+      "kind": "uses",
       "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath",
-      "evidence": "Derived",
-      "source": "IL reach through the solution tier"
-    },
-    {
-      "from": "DSAExperimentation.LeetCode.Solutions.MinimumObstacleRemovalToReachCorner.MinimumObstacleRemovalToReachCornerSolution.MinimumObstaclesByWeightedGridDijkstra",
-      "kind": "uses",
-      "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath\u002BExhaustiveGoal\u00602",
-      "evidence": "Derived",
-      "source": "IL reach through the solution tier"
-    },
-    {
-      "from": "DSAExperimentation.LeetCode.Solutions.MinimumObstacleRemovalToReachCorner.MinimumObstacleRemovalToReachCornerSolution.MinimumObstaclesByWeightedGridDijkstra",
-      "kind": "uses",
-      "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath\u002BISearchGoal\u00602",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -116671,21 +117476,70 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.MinimumTimeToReachTargetWithLimitedPower.MinimumTimeToReachTargetWithLimitedPowerSolution.MinTimeMaxPowerByReduceGraph",
       "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.EveryVertex\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumTimeToReachTargetWithLimitedPower.MinimumTimeToReachTargetWithLimitedPowerSolution.MinTimeMaxPowerByReduceGraph",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.GraphSearch",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumTimeToReachTargetWithLimitedPower.MinimumTimeToReachTargetWithLimitedPowerSolution.MinTimeMaxPowerByReduceGraph",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.HeapedVertices\u00608",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumTimeToReachTargetWithLimitedPower.MinimumTimeToReachTargetWithLimitedPowerSolution.MinTimeMaxPowerByReduceGraph",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.IOpenVertices\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumTimeToReachTargetWithLimitedPower.MinimumTimeToReachTargetWithLimitedPowerSolution.MinTimeMaxPowerByReduceGraph",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.ISearchKey\u00603",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumTimeToReachTargetWithLimitedPower.MinimumTimeToReachTargetWithLimitedPowerSolution.MinTimeMaxPowerByReduceGraph",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.ISearchVisitor\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumTimeToReachTargetWithLimitedPower.MinimumTimeToReachTargetWithLimitedPowerSolution.MinTimeMaxPowerByReduceGraph",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.IWayExtension\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumTimeToReachTargetWithLimitedPower.MinimumTimeToReachTargetWithLimitedPowerSolution.MinTimeMaxPowerByReduceGraph",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.LesserNumber\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumTimeToReachTargetWithLimitedPower.MinimumTimeToReachTargetWithLimitedPowerSolution.MinTimeMaxPowerByReduceGraph",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.WeightSum\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumTimeToReachTargetWithLimitedPower.MinimumTimeToReachTargetWithLimitedPowerSolution.MinTimeMaxPowerByReduceGraph",
+      "kind": "uses",
       "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath",
-      "evidence": "Derived",
-      "source": "IL reach through the solution tier"
-    },
-    {
-      "from": "DSAExperimentation.LeetCode.Solutions.MinimumTimeToReachTargetWithLimitedPower.MinimumTimeToReachTargetWithLimitedPowerSolution.MinTimeMaxPowerByReduceGraph",
-      "kind": "uses",
-      "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath\u002BExhaustiveGoal\u00602",
-      "evidence": "Derived",
-      "source": "IL reach through the solution tier"
-    },
-    {
-      "from": "DSAExperimentation.LeetCode.Solutions.MinimumTimeToReachTargetWithLimitedPower.MinimumTimeToReachTargetWithLimitedPowerSolution.MinTimeMaxPowerByReduceGraph",
-      "kind": "uses",
-      "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath\u002BISearchGoal\u00602",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -116909,21 +117763,70 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.MinimumTimeToTransportAllIndividuals.MinimumTimeToTransportAllIndividualsSolution.MinTimeByDijkstraOverTransportGraph",
       "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.EveryVertex\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumTimeToTransportAllIndividuals.MinimumTimeToTransportAllIndividualsSolution.MinTimeByDijkstraOverTransportGraph",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.GraphSearch",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumTimeToTransportAllIndividuals.MinimumTimeToTransportAllIndividualsSolution.MinTimeByDijkstraOverTransportGraph",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.HeapedVertices\u00608",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumTimeToTransportAllIndividuals.MinimumTimeToTransportAllIndividualsSolution.MinTimeByDijkstraOverTransportGraph",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.IOpenVertices\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumTimeToTransportAllIndividuals.MinimumTimeToTransportAllIndividualsSolution.MinTimeByDijkstraOverTransportGraph",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.ISearchKey\u00603",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumTimeToTransportAllIndividuals.MinimumTimeToTransportAllIndividualsSolution.MinTimeByDijkstraOverTransportGraph",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.ISearchVisitor\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumTimeToTransportAllIndividuals.MinimumTimeToTransportAllIndividualsSolution.MinTimeByDijkstraOverTransportGraph",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.IWayExtension\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumTimeToTransportAllIndividuals.MinimumTimeToTransportAllIndividualsSolution.MinTimeByDijkstraOverTransportGraph",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.LesserNumber\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumTimeToTransportAllIndividuals.MinimumTimeToTransportAllIndividualsSolution.MinTimeByDijkstraOverTransportGraph",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.WeightSum\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumTimeToTransportAllIndividuals.MinimumTimeToTransportAllIndividualsSolution.MinTimeByDijkstraOverTransportGraph",
+      "kind": "uses",
       "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath",
-      "evidence": "Derived",
-      "source": "IL reach through the solution tier"
-    },
-    {
-      "from": "DSAExperimentation.LeetCode.Solutions.MinimumTimeToTransportAllIndividuals.MinimumTimeToTransportAllIndividualsSolution.MinTimeByDijkstraOverTransportGraph",
-      "kind": "uses",
-      "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath\u002BExhaustiveGoal\u00602",
-      "evidence": "Derived",
-      "source": "IL reach through the solution tier"
-    },
-    {
-      "from": "DSAExperimentation.LeetCode.Solutions.MinimumTimeToTransportAllIndividuals.MinimumTimeToTransportAllIndividualsSolution.MinTimeByDijkstraOverTransportGraph",
-      "kind": "uses",
-      "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath\u002BISearchGoal\u00602",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -117021,6 +117924,13 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.MinimumTimeToVisitACellInAGrid.MinimumTimeToVisitACellInAGridSolution.MinimumTimeByHeap",
       "kind": "uses",
+      "to": "DSAExperimentation.Domain.Computing.Binary.RankSelect",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumTimeToVisitACellInAGrid.MinimumTimeToVisitACellInAGridSolution.MinimumTimeByHeap",
+      "kind": "uses",
       "to": "DSAExperimentation.Products.Sequences.Arrays.HeapArray\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
@@ -117042,7 +117952,77 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.MinimumTimeToVisitACellInAGrid.MinimumTimeToVisitACellInAGridSolution.MinimumTimeByHeap",
       "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Grids.CellChildren",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumTimeToVisitACellInAGrid.MinimumTimeToVisitACellInAGridSolution.MinimumTimeByHeap",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Grids.Grid",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumTimeToVisitACellInAGrid.MinimumTimeToVisitACellInAGridSolution.MinimumTimeByHeap",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Grids.Grid\u002B\u003CPassableNodes\u003Ed__28\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumTimeToVisitACellInAGrid.MinimumTimeToVisitACellInAGridSolution.MinimumTimeByHeap",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Grids.Grid\u002BRankTables",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumTimeToVisitACellInAGrid.MinimumTimeToVisitACellInAGridSolution.MinimumTimeByHeap",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Grids.GridCell",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumTimeToVisitACellInAGrid.MinimumTimeToVisitACellInAGridSolution.MinimumTimeByHeap",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Grids.GridNode",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumTimeToVisitACellInAGrid.MinimumTimeToVisitACellInAGridSolution.MinimumTimeByHeap",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Grids.GridOpenSteps",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumTimeToVisitACellInAGrid.MinimumTimeToVisitACellInAGridSolution.MinimumTimeByHeap",
+      "kind": "uses",
       "to": "DSAExperimentation.Relations.Graphs.Grids.GridSize",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumTimeToVisitACellInAGrid.MinimumTimeToVisitACellInAGridSolution.MinimumTimeByHeap",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Grids.GridVertices",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumTimeToVisitACellInAGrid.MinimumTimeToVisitACellInAGridSolution.MinimumTimeByHeap",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Grids.IGridCellFilter",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumTimeToVisitACellInAGrid.MinimumTimeToVisitACellInAGridSolution.MinimumTimeByHeap",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Grids.IGridNodeSource",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -117084,6 +118064,111 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.MinimumTimeToVisitACellInAGrid.MinimumTimeToVisitACellInAGridSolution.MinimumTimeByHeap",
       "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.IDenseVertices\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumTimeToVisitACellInAGrid.MinimumTimeToVisitACellInAGridSolution.MinimumTimeByHeap",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.IEdges\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumTimeToVisitACellInAGrid.MinimumTimeToVisitACellInAGridSolution.MinimumTimeByHeap",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.IVertices\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumTimeToVisitACellInAGrid.MinimumTimeToVisitACellInAGridSolution.MinimumTimeByHeap",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.IWeightedSuccessors\u00603",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumTimeToVisitACellInAGrid.MinimumTimeToVisitACellInAGridSolution.MinimumTimeByHeap",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Properties.DenseVertexMap\u00603",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumTimeToVisitACellInAGrid.MinimumTimeToVisitACellInAGridSolution.MinimumTimeByHeap",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Properties.DenseVertexSet\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumTimeToVisitACellInAGrid.MinimumTimeToVisitACellInAGridSolution.MinimumTimeByHeap",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Properties.DiscardingVertexSink\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumTimeToVisitACellInAGrid.MinimumTimeToVisitACellInAGridSolution.MinimumTimeByHeap",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.GraphSearch",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumTimeToVisitACellInAGrid.MinimumTimeToVisitACellInAGridSolution.MinimumTimeByHeap",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.HeapedVertices\u00608",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumTimeToVisitACellInAGrid.MinimumTimeToVisitACellInAGridSolution.MinimumTimeByHeap",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.IOpenVertices\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumTimeToVisitACellInAGrid.MinimumTimeToVisitACellInAGridSolution.MinimumTimeByHeap",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.ISearchKey\u00603",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumTimeToVisitACellInAGrid.MinimumTimeToVisitACellInAGridSolution.MinimumTimeByHeap",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.ISearchVisitor\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumTimeToVisitACellInAGrid.MinimumTimeToVisitACellInAGridSolution.MinimumTimeByHeap",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.IWayExtension\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumTimeToVisitACellInAGrid.MinimumTimeToVisitACellInAGridSolution.MinimumTimeByHeap",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.LesserNumber\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumTimeToVisitACellInAGrid.MinimumTimeToVisitACellInAGridSolution.MinimumTimeByHeap",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.UntilVertex\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumTimeToVisitACellInAGrid.MinimumTimeToVisitACellInAGridSolution.MinimumTimeByHeap",
+      "kind": "uses",
       "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.Grids.GridEarliestArrival",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
@@ -117091,14 +118176,21 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.MinimumTimeToVisitACellInAGrid.MinimumTimeToVisitACellInAGridSolution.MinimumTimeByHeap",
       "kind": "uses",
-      "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.Grids.GridEarliestArrival\u002BSearch",
+      "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.Grids.GridEarliestArrival\u002BArrivalBy\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
     {
       "from": "DSAExperimentation.LeetCode.Solutions.MinimumTimeToVisitACellInAGrid.MinimumTimeToVisitACellInAGridSolution.MinimumTimeByHeap",
       "kind": "uses",
-      "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.Grids.IArrivalRule",
+      "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.Grids.GridEarliestArrival\u002BCellTimes",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumTimeToVisitACellInAGrid.MinimumTimeToVisitACellInAGridSolution.MinimumTimeByHeap",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.Grids.GridEarliestArrival\u002BEnteredCells",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -117106,6 +118198,27 @@
       "from": "DSAExperimentation.LeetCode.Solutions.MinimumTimeToVisitACellInAGrid.MinimumTimeToVisitACellInAGridSolution.MinimumTimeByHeap",
       "kind": "uses",
       "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.Grids.ParityBounceArrival",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumTimeToVisitACellInAGrid.MinimumTimeToVisitACellInAGridSolution.MinimumTimeByHeap",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Maps.IPropertyMap\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumTimeToVisitACellInAGrid.MinimumTimeToVisitACellInAGridSolution.MinimumTimeByHeap",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Maps.IPropertySet\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumTimeToVisitACellInAGrid.MinimumTimeToVisitACellInAGridSolution.MinimumTimeByHeap",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Maps.IPropertySink\u00602",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -117120,6 +118233,13 @@
       "from": "DSAExperimentation.LeetCode.Solutions.MinimumTimeToVisitACellInAGrid.MinimumTimeToVisitACellInAGridSolution.MinimumTimeByHeap",
       "kind": "uses",
       "to": "DSAExperimentation.Relations.Orders.PriorityQueues.IHeapOrder\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumTimeToVisitACellInAGrid.MinimumTimeToVisitACellInAGridSolution.MinimumTimeByHeap",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Orders.PriorityQueues.IPriorityQueue\u00602",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -117343,21 +118463,70 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.MinimumWeightedSubgraphWithTheRequiredPaths.MinimumWeightedSubgraphWithTheRequiredPathsSolution.MinimumWeightByReverseGraphDijkstra",
       "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.EveryVertex\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumWeightedSubgraphWithTheRequiredPaths.MinimumWeightedSubgraphWithTheRequiredPathsSolution.MinimumWeightByReverseGraphDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.GraphSearch",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumWeightedSubgraphWithTheRequiredPaths.MinimumWeightedSubgraphWithTheRequiredPathsSolution.MinimumWeightByReverseGraphDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.HeapedVertices\u00608",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumWeightedSubgraphWithTheRequiredPaths.MinimumWeightedSubgraphWithTheRequiredPathsSolution.MinimumWeightByReverseGraphDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.IOpenVertices\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumWeightedSubgraphWithTheRequiredPaths.MinimumWeightedSubgraphWithTheRequiredPathsSolution.MinimumWeightByReverseGraphDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.ISearchKey\u00603",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumWeightedSubgraphWithTheRequiredPaths.MinimumWeightedSubgraphWithTheRequiredPathsSolution.MinimumWeightByReverseGraphDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.ISearchVisitor\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumWeightedSubgraphWithTheRequiredPaths.MinimumWeightedSubgraphWithTheRequiredPathsSolution.MinimumWeightByReverseGraphDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.IWayExtension\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumWeightedSubgraphWithTheRequiredPaths.MinimumWeightedSubgraphWithTheRequiredPathsSolution.MinimumWeightByReverseGraphDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.LesserNumber\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumWeightedSubgraphWithTheRequiredPaths.MinimumWeightedSubgraphWithTheRequiredPathsSolution.MinimumWeightByReverseGraphDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.WeightSum\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumWeightedSubgraphWithTheRequiredPaths.MinimumWeightedSubgraphWithTheRequiredPathsSolution.MinimumWeightByReverseGraphDijkstra",
+      "kind": "uses",
       "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath",
-      "evidence": "Derived",
-      "source": "IL reach through the solution tier"
-    },
-    {
-      "from": "DSAExperimentation.LeetCode.Solutions.MinimumWeightedSubgraphWithTheRequiredPaths.MinimumWeightedSubgraphWithTheRequiredPathsSolution.MinimumWeightByReverseGraphDijkstra",
-      "kind": "uses",
-      "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath\u002BExhaustiveGoal\u00602",
-      "evidence": "Derived",
-      "source": "IL reach through the solution tier"
-    },
-    {
-      "from": "DSAExperimentation.LeetCode.Solutions.MinimumWeightedSubgraphWithTheRequiredPaths.MinimumWeightedSubgraphWithTheRequiredPathsSolution.MinimumWeightByReverseGraphDijkstra",
-      "kind": "uses",
-      "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath\u002BISearchGoal\u00602",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -117567,21 +118736,70 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.MinimumWeightedSubgraphWithTheRequiredPaths.MinimumWeightedSubgraphWithTheRequiredPathsSolution.MinimumWeightByReversedSuccessors",
       "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.EveryVertex\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumWeightedSubgraphWithTheRequiredPaths.MinimumWeightedSubgraphWithTheRequiredPathsSolution.MinimumWeightByReversedSuccessors",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.GraphSearch",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumWeightedSubgraphWithTheRequiredPaths.MinimumWeightedSubgraphWithTheRequiredPathsSolution.MinimumWeightByReversedSuccessors",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.HeapedVertices\u00608",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumWeightedSubgraphWithTheRequiredPaths.MinimumWeightedSubgraphWithTheRequiredPathsSolution.MinimumWeightByReversedSuccessors",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.IOpenVertices\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumWeightedSubgraphWithTheRequiredPaths.MinimumWeightedSubgraphWithTheRequiredPathsSolution.MinimumWeightByReversedSuccessors",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.ISearchKey\u00603",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumWeightedSubgraphWithTheRequiredPaths.MinimumWeightedSubgraphWithTheRequiredPathsSolution.MinimumWeightByReversedSuccessors",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.ISearchVisitor\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumWeightedSubgraphWithTheRequiredPaths.MinimumWeightedSubgraphWithTheRequiredPathsSolution.MinimumWeightByReversedSuccessors",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.IWayExtension\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumWeightedSubgraphWithTheRequiredPaths.MinimumWeightedSubgraphWithTheRequiredPathsSolution.MinimumWeightByReversedSuccessors",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.LesserNumber\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumWeightedSubgraphWithTheRequiredPaths.MinimumWeightedSubgraphWithTheRequiredPathsSolution.MinimumWeightByReversedSuccessors",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.WeightSum\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumWeightedSubgraphWithTheRequiredPaths.MinimumWeightedSubgraphWithTheRequiredPathsSolution.MinimumWeightByReversedSuccessors",
+      "kind": "uses",
       "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath",
-      "evidence": "Derived",
-      "source": "IL reach through the solution tier"
-    },
-    {
-      "from": "DSAExperimentation.LeetCode.Solutions.MinimumWeightedSubgraphWithTheRequiredPaths.MinimumWeightedSubgraphWithTheRequiredPathsSolution.MinimumWeightByReversedSuccessors",
-      "kind": "uses",
-      "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath\u002BExhaustiveGoal\u00602",
-      "evidence": "Derived",
-      "source": "IL reach through the solution tier"
-    },
-    {
-      "from": "DSAExperimentation.LeetCode.Solutions.MinimumWeightedSubgraphWithTheRequiredPaths.MinimumWeightedSubgraphWithTheRequiredPathsSolution.MinimumWeightByReversedSuccessors",
-      "kind": "uses",
-      "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath\u002BISearchGoal\u00602",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -117959,21 +119177,70 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.ModifyGraphEdgeWeights.ModifyGraphEdgeWeightsSolution.ModifyEdgeWeightsByHalfDistanceFormula",
       "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.EveryVertex\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.ModifyGraphEdgeWeights.ModifyGraphEdgeWeightsSolution.ModifyEdgeWeightsByHalfDistanceFormula",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.GraphSearch",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.ModifyGraphEdgeWeights.ModifyGraphEdgeWeightsSolution.ModifyEdgeWeightsByHalfDistanceFormula",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.HeapedVertices\u00608",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.ModifyGraphEdgeWeights.ModifyGraphEdgeWeightsSolution.ModifyEdgeWeightsByHalfDistanceFormula",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.IOpenVertices\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.ModifyGraphEdgeWeights.ModifyGraphEdgeWeightsSolution.ModifyEdgeWeightsByHalfDistanceFormula",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.ISearchKey\u00603",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.ModifyGraphEdgeWeights.ModifyGraphEdgeWeightsSolution.ModifyEdgeWeightsByHalfDistanceFormula",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.ISearchVisitor\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.ModifyGraphEdgeWeights.ModifyGraphEdgeWeightsSolution.ModifyEdgeWeightsByHalfDistanceFormula",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.IWayExtension\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.ModifyGraphEdgeWeights.ModifyGraphEdgeWeightsSolution.ModifyEdgeWeightsByHalfDistanceFormula",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.LesserNumber\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.ModifyGraphEdgeWeights.ModifyGraphEdgeWeightsSolution.ModifyEdgeWeightsByHalfDistanceFormula",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.WeightSum\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.ModifyGraphEdgeWeights.ModifyGraphEdgeWeightsSolution.ModifyEdgeWeightsByHalfDistanceFormula",
+      "kind": "uses",
       "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath",
-      "evidence": "Derived",
-      "source": "IL reach through the solution tier"
-    },
-    {
-      "from": "DSAExperimentation.LeetCode.Solutions.ModifyGraphEdgeWeights.ModifyGraphEdgeWeightsSolution.ModifyEdgeWeightsByHalfDistanceFormula",
-      "kind": "uses",
-      "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath\u002BExhaustiveGoal\u00602",
-      "evidence": "Derived",
-      "source": "IL reach through the solution tier"
-    },
-    {
-      "from": "DSAExperimentation.LeetCode.Solutions.ModifyGraphEdgeWeights.ModifyGraphEdgeWeightsSolution.ModifyEdgeWeightsByHalfDistanceFormula",
-      "kind": "uses",
-      "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath\u002BISearchGoal\u00602",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -119079,21 +120346,70 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.NetworkDelayTime.NetworkDelayTimeSolution.MinutesToReachAllByDijkstra",
       "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.EveryVertex\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.NetworkDelayTime.NetworkDelayTimeSolution.MinutesToReachAllByDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.GraphSearch",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.NetworkDelayTime.NetworkDelayTimeSolution.MinutesToReachAllByDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.HeapedVertices\u00608",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.NetworkDelayTime.NetworkDelayTimeSolution.MinutesToReachAllByDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.IOpenVertices\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.NetworkDelayTime.NetworkDelayTimeSolution.MinutesToReachAllByDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.ISearchKey\u00603",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.NetworkDelayTime.NetworkDelayTimeSolution.MinutesToReachAllByDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.ISearchVisitor\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.NetworkDelayTime.NetworkDelayTimeSolution.MinutesToReachAllByDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.IWayExtension\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.NetworkDelayTime.NetworkDelayTimeSolution.MinutesToReachAllByDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.LesserNumber\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.NetworkDelayTime.NetworkDelayTimeSolution.MinutesToReachAllByDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.WeightSum\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.NetworkDelayTime.NetworkDelayTimeSolution.MinutesToReachAllByDijkstra",
+      "kind": "uses",
       "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath",
-      "evidence": "Derived",
-      "source": "IL reach through the solution tier"
-    },
-    {
-      "from": "DSAExperimentation.LeetCode.Solutions.NetworkDelayTime.NetworkDelayTimeSolution.MinutesToReachAllByDijkstra",
-      "kind": "uses",
-      "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath\u002BExhaustiveGoal\u00602",
-      "evidence": "Derived",
-      "source": "IL reach through the solution tier"
-    },
-    {
-      "from": "DSAExperimentation.LeetCode.Solutions.NetworkDelayTime.NetworkDelayTimeSolution.MinutesToReachAllByDijkstra",
-      "kind": "uses",
-      "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath\u002BISearchGoal\u00602",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -119394,21 +120710,70 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.NetworkRecoveryPathways.NetworkRecoveryPathwaysSolution.FindMaxPathScoreByReduceGraph",
       "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.EveryVertex\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.NetworkRecoveryPathways.NetworkRecoveryPathwaysSolution.FindMaxPathScoreByReduceGraph",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.GraphSearch",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.NetworkRecoveryPathways.NetworkRecoveryPathwaysSolution.FindMaxPathScoreByReduceGraph",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.HeapedVertices\u00608",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.NetworkRecoveryPathways.NetworkRecoveryPathwaysSolution.FindMaxPathScoreByReduceGraph",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.IOpenVertices\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.NetworkRecoveryPathways.NetworkRecoveryPathwaysSolution.FindMaxPathScoreByReduceGraph",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.ISearchKey\u00603",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.NetworkRecoveryPathways.NetworkRecoveryPathwaysSolution.FindMaxPathScoreByReduceGraph",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.ISearchVisitor\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.NetworkRecoveryPathways.NetworkRecoveryPathwaysSolution.FindMaxPathScoreByReduceGraph",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.IWayExtension\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.NetworkRecoveryPathways.NetworkRecoveryPathwaysSolution.FindMaxPathScoreByReduceGraph",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.LesserNumber\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.NetworkRecoveryPathways.NetworkRecoveryPathwaysSolution.FindMaxPathScoreByReduceGraph",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.WeightSum\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.NetworkRecoveryPathways.NetworkRecoveryPathwaysSolution.FindMaxPathScoreByReduceGraph",
+      "kind": "uses",
       "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath",
-      "evidence": "Derived",
-      "source": "IL reach through the solution tier"
-    },
-    {
-      "from": "DSAExperimentation.LeetCode.Solutions.NetworkRecoveryPathways.NetworkRecoveryPathwaysSolution.FindMaxPathScoreByReduceGraph",
-      "kind": "uses",
-      "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath\u002BExhaustiveGoal\u00602",
-      "evidence": "Derived",
-      "source": "IL reach through the solution tier"
-    },
-    {
-      "from": "DSAExperimentation.LeetCode.Solutions.NetworkRecoveryPathways.NetworkRecoveryPathwaysSolution.FindMaxPathScoreByReduceGraph",
-      "kind": "uses",
-      "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath\u002BISearchGoal\u00602",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -122803,21 +124168,70 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.NumberOfRestrictedPathsFromFirstToLastNode.NumberOfRestrictedPathsFromFirstToLastNodeSolution.CountRestrictedPathsByDagFold",
       "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.EveryVertex\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.NumberOfRestrictedPathsFromFirstToLastNode.NumberOfRestrictedPathsFromFirstToLastNodeSolution.CountRestrictedPathsByDagFold",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.GraphSearch",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.NumberOfRestrictedPathsFromFirstToLastNode.NumberOfRestrictedPathsFromFirstToLastNodeSolution.CountRestrictedPathsByDagFold",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.HeapedVertices\u00608",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.NumberOfRestrictedPathsFromFirstToLastNode.NumberOfRestrictedPathsFromFirstToLastNodeSolution.CountRestrictedPathsByDagFold",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.IOpenVertices\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.NumberOfRestrictedPathsFromFirstToLastNode.NumberOfRestrictedPathsFromFirstToLastNodeSolution.CountRestrictedPathsByDagFold",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.ISearchKey\u00603",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.NumberOfRestrictedPathsFromFirstToLastNode.NumberOfRestrictedPathsFromFirstToLastNodeSolution.CountRestrictedPathsByDagFold",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.ISearchVisitor\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.NumberOfRestrictedPathsFromFirstToLastNode.NumberOfRestrictedPathsFromFirstToLastNodeSolution.CountRestrictedPathsByDagFold",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.IWayExtension\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.NumberOfRestrictedPathsFromFirstToLastNode.NumberOfRestrictedPathsFromFirstToLastNodeSolution.CountRestrictedPathsByDagFold",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.LesserNumber\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.NumberOfRestrictedPathsFromFirstToLastNode.NumberOfRestrictedPathsFromFirstToLastNodeSolution.CountRestrictedPathsByDagFold",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.WeightSum\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.NumberOfRestrictedPathsFromFirstToLastNode.NumberOfRestrictedPathsFromFirstToLastNodeSolution.CountRestrictedPathsByDagFold",
+      "kind": "uses",
       "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath",
-      "evidence": "Derived",
-      "source": "IL reach through the solution tier"
-    },
-    {
-      "from": "DSAExperimentation.LeetCode.Solutions.NumberOfRestrictedPathsFromFirstToLastNode.NumberOfRestrictedPathsFromFirstToLastNodeSolution.CountRestrictedPathsByDagFold",
-      "kind": "uses",
-      "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath\u002BExhaustiveGoal\u00602",
-      "evidence": "Derived",
-      "source": "IL reach through the solution tier"
-    },
-    {
-      "from": "DSAExperimentation.LeetCode.Solutions.NumberOfRestrictedPathsFromFirstToLastNode.NumberOfRestrictedPathsFromFirstToLastNodeSolution.CountRestrictedPathsByDagFold",
-      "kind": "uses",
-      "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath\u002BISearchGoal\u00602",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -122964,21 +124378,70 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.NumberOfRestrictedPathsFromFirstToLastNode.NumberOfRestrictedPathsFromFirstToLastNodeSolution.CountRestrictedPathsByNaiveDfs",
       "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.EveryVertex\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.NumberOfRestrictedPathsFromFirstToLastNode.NumberOfRestrictedPathsFromFirstToLastNodeSolution.CountRestrictedPathsByNaiveDfs",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.GraphSearch",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.NumberOfRestrictedPathsFromFirstToLastNode.NumberOfRestrictedPathsFromFirstToLastNodeSolution.CountRestrictedPathsByNaiveDfs",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.HeapedVertices\u00608",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.NumberOfRestrictedPathsFromFirstToLastNode.NumberOfRestrictedPathsFromFirstToLastNodeSolution.CountRestrictedPathsByNaiveDfs",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.IOpenVertices\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.NumberOfRestrictedPathsFromFirstToLastNode.NumberOfRestrictedPathsFromFirstToLastNodeSolution.CountRestrictedPathsByNaiveDfs",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.ISearchKey\u00603",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.NumberOfRestrictedPathsFromFirstToLastNode.NumberOfRestrictedPathsFromFirstToLastNodeSolution.CountRestrictedPathsByNaiveDfs",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.ISearchVisitor\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.NumberOfRestrictedPathsFromFirstToLastNode.NumberOfRestrictedPathsFromFirstToLastNodeSolution.CountRestrictedPathsByNaiveDfs",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.IWayExtension\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.NumberOfRestrictedPathsFromFirstToLastNode.NumberOfRestrictedPathsFromFirstToLastNodeSolution.CountRestrictedPathsByNaiveDfs",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.LesserNumber\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.NumberOfRestrictedPathsFromFirstToLastNode.NumberOfRestrictedPathsFromFirstToLastNodeSolution.CountRestrictedPathsByNaiveDfs",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.WeightSum\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.NumberOfRestrictedPathsFromFirstToLastNode.NumberOfRestrictedPathsFromFirstToLastNodeSolution.CountRestrictedPathsByNaiveDfs",
+      "kind": "uses",
       "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath",
-      "evidence": "Derived",
-      "source": "IL reach through the solution tier"
-    },
-    {
-      "from": "DSAExperimentation.LeetCode.Solutions.NumberOfRestrictedPathsFromFirstToLastNode.NumberOfRestrictedPathsFromFirstToLastNodeSolution.CountRestrictedPathsByNaiveDfs",
-      "kind": "uses",
-      "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath\u002BExhaustiveGoal\u00602",
-      "evidence": "Derived",
-      "source": "IL reach through the solution tier"
-    },
-    {
-      "from": "DSAExperimentation.LeetCode.Solutions.NumberOfRestrictedPathsFromFirstToLastNode.NumberOfRestrictedPathsFromFirstToLastNodeSolution.CountRestrictedPathsByNaiveDfs",
-      "kind": "uses",
-      "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath\u002BISearchGoal\u00602",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -123818,21 +125281,70 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.NumberOfWaysToArriveAtDestination.NumberOfWaysToArriveAtDestinationSolution.CountWaysByDagFold",
       "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.EveryVertex\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.NumberOfWaysToArriveAtDestination.NumberOfWaysToArriveAtDestinationSolution.CountWaysByDagFold",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.GraphSearch",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.NumberOfWaysToArriveAtDestination.NumberOfWaysToArriveAtDestinationSolution.CountWaysByDagFold",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.HeapedVertices\u00608",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.NumberOfWaysToArriveAtDestination.NumberOfWaysToArriveAtDestinationSolution.CountWaysByDagFold",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.IOpenVertices\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.NumberOfWaysToArriveAtDestination.NumberOfWaysToArriveAtDestinationSolution.CountWaysByDagFold",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.ISearchKey\u00603",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.NumberOfWaysToArriveAtDestination.NumberOfWaysToArriveAtDestinationSolution.CountWaysByDagFold",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.ISearchVisitor\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.NumberOfWaysToArriveAtDestination.NumberOfWaysToArriveAtDestinationSolution.CountWaysByDagFold",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.IWayExtension\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.NumberOfWaysToArriveAtDestination.NumberOfWaysToArriveAtDestinationSolution.CountWaysByDagFold",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.LesserNumber\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.NumberOfWaysToArriveAtDestination.NumberOfWaysToArriveAtDestinationSolution.CountWaysByDagFold",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.WeightSum\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.NumberOfWaysToArriveAtDestination.NumberOfWaysToArriveAtDestinationSolution.CountWaysByDagFold",
+      "kind": "uses",
       "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath",
-      "evidence": "Derived",
-      "source": "IL reach through the solution tier"
-    },
-    {
-      "from": "DSAExperimentation.LeetCode.Solutions.NumberOfWaysToArriveAtDestination.NumberOfWaysToArriveAtDestinationSolution.CountWaysByDagFold",
-      "kind": "uses",
-      "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath\u002BExhaustiveGoal\u00602",
-      "evidence": "Derived",
-      "source": "IL reach through the solution tier"
-    },
-    {
-      "from": "DSAExperimentation.LeetCode.Solutions.NumberOfWaysToArriveAtDestination.NumberOfWaysToArriveAtDestinationSolution.CountWaysByDagFold",
-      "kind": "uses",
-      "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath\u002BISearchGoal\u00602",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -123979,21 +125491,70 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.NumberOfWaysToArriveAtDestination.NumberOfWaysToArriveAtDestinationSolution.CountWaysByNaiveDfs",
       "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.EveryVertex\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.NumberOfWaysToArriveAtDestination.NumberOfWaysToArriveAtDestinationSolution.CountWaysByNaiveDfs",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.GraphSearch",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.NumberOfWaysToArriveAtDestination.NumberOfWaysToArriveAtDestinationSolution.CountWaysByNaiveDfs",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.HeapedVertices\u00608",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.NumberOfWaysToArriveAtDestination.NumberOfWaysToArriveAtDestinationSolution.CountWaysByNaiveDfs",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.IOpenVertices\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.NumberOfWaysToArriveAtDestination.NumberOfWaysToArriveAtDestinationSolution.CountWaysByNaiveDfs",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.ISearchKey\u00603",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.NumberOfWaysToArriveAtDestination.NumberOfWaysToArriveAtDestinationSolution.CountWaysByNaiveDfs",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.ISearchVisitor\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.NumberOfWaysToArriveAtDestination.NumberOfWaysToArriveAtDestinationSolution.CountWaysByNaiveDfs",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.IWayExtension\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.NumberOfWaysToArriveAtDestination.NumberOfWaysToArriveAtDestinationSolution.CountWaysByNaiveDfs",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.LesserNumber\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.NumberOfWaysToArriveAtDestination.NumberOfWaysToArriveAtDestinationSolution.CountWaysByNaiveDfs",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.WeightSum\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.NumberOfWaysToArriveAtDestination.NumberOfWaysToArriveAtDestinationSolution.CountWaysByNaiveDfs",
+      "kind": "uses",
       "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath",
-      "evidence": "Derived",
-      "source": "IL reach through the solution tier"
-    },
-    {
-      "from": "DSAExperimentation.LeetCode.Solutions.NumberOfWaysToArriveAtDestination.NumberOfWaysToArriveAtDestinationSolution.CountWaysByNaiveDfs",
-      "kind": "uses",
-      "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath\u002BExhaustiveGoal\u00602",
-      "evidence": "Derived",
-      "source": "IL reach through the solution tier"
-    },
-    {
-      "from": "DSAExperimentation.LeetCode.Solutions.NumberOfWaysToArriveAtDestination.NumberOfWaysToArriveAtDestinationSolution.CountWaysByNaiveDfs",
-      "kind": "uses",
-      "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath\u002BISearchGoal\u00602",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -127556,21 +129117,70 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.PathWithMaximumProbability.PathWithMaximumProbabilitySolution.MaxProbabilityByDijkstra",
       "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.EveryVertex\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.PathWithMaximumProbability.PathWithMaximumProbabilitySolution.MaxProbabilityByDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.GraphSearch",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.PathWithMaximumProbability.PathWithMaximumProbabilitySolution.MaxProbabilityByDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.HeapedVertices\u00608",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.PathWithMaximumProbability.PathWithMaximumProbabilitySolution.MaxProbabilityByDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.IOpenVertices\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.PathWithMaximumProbability.PathWithMaximumProbabilitySolution.MaxProbabilityByDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.ISearchKey\u00603",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.PathWithMaximumProbability.PathWithMaximumProbabilitySolution.MaxProbabilityByDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.ISearchVisitor\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.PathWithMaximumProbability.PathWithMaximumProbabilitySolution.MaxProbabilityByDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.IWayExtension\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.PathWithMaximumProbability.PathWithMaximumProbabilitySolution.MaxProbabilityByDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.LesserNumber\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.PathWithMaximumProbability.PathWithMaximumProbabilitySolution.MaxProbabilityByDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.WeightSum\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.PathWithMaximumProbability.PathWithMaximumProbabilitySolution.MaxProbabilityByDijkstra",
+      "kind": "uses",
       "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath",
-      "evidence": "Derived",
-      "source": "IL reach through the solution tier"
-    },
-    {
-      "from": "DSAExperimentation.LeetCode.Solutions.PathWithMaximumProbability.PathWithMaximumProbabilitySolution.MaxProbabilityByDijkstra",
-      "kind": "uses",
-      "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath\u002BExhaustiveGoal\u00602",
-      "evidence": "Derived",
-      "source": "IL reach through the solution tier"
-    },
-    {
-      "from": "DSAExperimentation.LeetCode.Solutions.PathWithMaximumProbability.PathWithMaximumProbabilitySolution.MaxProbabilityByDijkstra",
-      "kind": "uses",
-      "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath\u002BISearchGoal\u00602",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -131735,21 +133345,70 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.ReachableNodesInSubdividedGraph.ReachableNodesInSubdividedGraphSolution.CountReachableNodesByDijkstra",
       "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.EveryVertex\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.ReachableNodesInSubdividedGraph.ReachableNodesInSubdividedGraphSolution.CountReachableNodesByDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.GraphSearch",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.ReachableNodesInSubdividedGraph.ReachableNodesInSubdividedGraphSolution.CountReachableNodesByDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.HeapedVertices\u00608",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.ReachableNodesInSubdividedGraph.ReachableNodesInSubdividedGraphSolution.CountReachableNodesByDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.IOpenVertices\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.ReachableNodesInSubdividedGraph.ReachableNodesInSubdividedGraphSolution.CountReachableNodesByDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.ISearchKey\u00603",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.ReachableNodesInSubdividedGraph.ReachableNodesInSubdividedGraphSolution.CountReachableNodesByDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.ISearchVisitor\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.ReachableNodesInSubdividedGraph.ReachableNodesInSubdividedGraphSolution.CountReachableNodesByDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.IWayExtension\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.ReachableNodesInSubdividedGraph.ReachableNodesInSubdividedGraphSolution.CountReachableNodesByDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.LesserNumber\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.ReachableNodesInSubdividedGraph.ReachableNodesInSubdividedGraphSolution.CountReachableNodesByDijkstra",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.WeightSum\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.ReachableNodesInSubdividedGraph.ReachableNodesInSubdividedGraphSolution.CountReachableNodesByDijkstra",
+      "kind": "uses",
       "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath",
-      "evidence": "Derived",
-      "source": "IL reach through the solution tier"
-    },
-    {
-      "from": "DSAExperimentation.LeetCode.Solutions.ReachableNodesInSubdividedGraph.ReachableNodesInSubdividedGraphSolution.CountReachableNodesByDijkstra",
-      "kind": "uses",
-      "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath\u002BExhaustiveGoal\u00602",
-      "evidence": "Derived",
-      "source": "IL reach through the solution tier"
-    },
-    {
-      "from": "DSAExperimentation.LeetCode.Solutions.ReachableNodesInSubdividedGraph.ReachableNodesInSubdividedGraphSolution.CountReachableNodesByDijkstra",
-      "kind": "uses",
-      "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath\u002BISearchGoal\u00602",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -137349,21 +139008,70 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.ShortestPathWithAtMostKConsecutiveIdenticalCharacters.ShortestPathWithAtMostKConsecutiveIdenticalCharactersSolution.MinimumPathWeightByReduceGraph",
       "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.EveryVertex\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.ShortestPathWithAtMostKConsecutiveIdenticalCharacters.ShortestPathWithAtMostKConsecutiveIdenticalCharactersSolution.MinimumPathWeightByReduceGraph",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.GraphSearch",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.ShortestPathWithAtMostKConsecutiveIdenticalCharacters.ShortestPathWithAtMostKConsecutiveIdenticalCharactersSolution.MinimumPathWeightByReduceGraph",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.HeapedVertices\u00608",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.ShortestPathWithAtMostKConsecutiveIdenticalCharacters.ShortestPathWithAtMostKConsecutiveIdenticalCharactersSolution.MinimumPathWeightByReduceGraph",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.IOpenVertices\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.ShortestPathWithAtMostKConsecutiveIdenticalCharacters.ShortestPathWithAtMostKConsecutiveIdenticalCharactersSolution.MinimumPathWeightByReduceGraph",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.ISearchKey\u00603",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.ShortestPathWithAtMostKConsecutiveIdenticalCharacters.ShortestPathWithAtMostKConsecutiveIdenticalCharactersSolution.MinimumPathWeightByReduceGraph",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.ISearchVisitor\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.ShortestPathWithAtMostKConsecutiveIdenticalCharacters.ShortestPathWithAtMostKConsecutiveIdenticalCharactersSolution.MinimumPathWeightByReduceGraph",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.IWayExtension\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.ShortestPathWithAtMostKConsecutiveIdenticalCharacters.ShortestPathWithAtMostKConsecutiveIdenticalCharactersSolution.MinimumPathWeightByReduceGraph",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.LesserNumber\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.ShortestPathWithAtMostKConsecutiveIdenticalCharacters.ShortestPathWithAtMostKConsecutiveIdenticalCharactersSolution.MinimumPathWeightByReduceGraph",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.WeightSum\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.ShortestPathWithAtMostKConsecutiveIdenticalCharacters.ShortestPathWithAtMostKConsecutiveIdenticalCharactersSolution.MinimumPathWeightByReduceGraph",
+      "kind": "uses",
       "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath",
-      "evidence": "Derived",
-      "source": "IL reach through the solution tier"
-    },
-    {
-      "from": "DSAExperimentation.LeetCode.Solutions.ShortestPathWithAtMostKConsecutiveIdenticalCharacters.ShortestPathWithAtMostKConsecutiveIdenticalCharactersSolution.MinimumPathWeightByReduceGraph",
-      "kind": "uses",
-      "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath\u002BExhaustiveGoal\u00602",
-      "evidence": "Derived",
-      "source": "IL reach through the solution tier"
-    },
-    {
-      "from": "DSAExperimentation.LeetCode.Solutions.ShortestPathWithAtMostKConsecutiveIdenticalCharacters.ShortestPathWithAtMostKConsecutiveIdenticalCharactersSolution.MinimumPathWeightByReduceGraph",
-      "kind": "uses",
-      "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath\u002BISearchGoal\u00602",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -162442,9 +164150,16 @@
       "source": "declaration: generic constraint"
     },
     {
-      "from": "DSAExperimentation.Relations.Graphs.MinimumSpanningTrees.MinimumSpanningTree\u002BPrimState\u00603",
+      "from": "DSAExperimentation.Relations.Graphs.MinimumSpanningTrees.MinimumSpanningTree\u002BTreeEdges\u00603",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.ISearchVisitor\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.MinimumSpanningTrees.MinimumSpanningTree\u002BTreeEdges\u00603",
       "kind": "requires",
-      "to": "DSAExperimentation.Relations.Orders.PriorityQueues.IIndexedPriorityQueue\u00603",
+      "to": "DSAExperimentation.Relations.Graphs.IDenseVertices\u00601",
       "evidence": "Declared",
       "source": "declaration: generic constraint"
     },
@@ -162468,27 +164183,6 @@
       "to": "DSAExperimentation.Operations.Semirings.IIdempotentSemiring\u00601",
       "evidence": "Declared",
       "source": "declaration: generic constraint"
-    },
-    {
-      "from": "DSAExperimentation.Relations.Graphs.Paths.DenseKeying\u00602",
-      "kind": "implements",
-      "to": "DSAExperimentation.Relations.Graphs.Paths.IFrontierKeying\u00602",
-      "evidence": "Declared",
-      "source": "declaration: implemented interface"
-    },
-    {
-      "from": "DSAExperimentation.Relations.Graphs.Paths.DenseKeying\u00602",
-      "kind": "requires",
-      "to": "DSAExperimentation.Relations.Graphs.IDenseVertices\u00601",
-      "evidence": "Declared",
-      "source": "declaration: generic constraint"
-    },
-    {
-      "from": "DSAExperimentation.Relations.Graphs.Paths.SelfKeying\u00601",
-      "kind": "implements",
-      "to": "DSAExperimentation.Relations.Graphs.Paths.IFrontierKeying\u00602",
-      "evidence": "Declared",
-      "source": "declaration: implemented interface"
     },
     {
       "from": "DSAExperimentation.Relations.Graphs.Paths.SemiringOrder\u00602",
@@ -162535,14 +164229,14 @@
     {
       "from": "DSAExperimentation.Relations.Graphs.Paths.SemiringPathSearch",
       "kind": "requires",
-      "to": "DSAExperimentation.Relations.Graphs.Paths.IFrontierKeying\u00602",
+      "to": "DSAExperimentation.Relations.Graphs.Properties.IVertexMap\u00602",
       "evidence": "Declared",
       "source": "declaration: generic constraint"
     },
     {
       "from": "DSAExperimentation.Relations.Graphs.Paths.SemiringPathSearch",
       "kind": "requires",
-      "to": "DSAExperimentation.Relations.Graphs.Properties.IVertexMap\u00602",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.IFrontierKeying\u00602",
       "evidence": "Declared",
       "source": "declaration: generic constraint"
     },
@@ -163086,6 +164780,20 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.Relations.Graphs.Reachability.ListedSuccessors\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.ISuccessors\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Reachability.ReachableVertices\u00601\u002BListing",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.ISearchVisitor\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
       "from": "DSAExperimentation.Relations.Graphs.Reducing.BoundedReduce",
       "kind": "requires",
       "to": "DSAExperimentation.Products.Sequences.Arrays.IIndexedBuffer\u00601",
@@ -163513,6 +165221,363 @@
       "source": "declaration: generic constraint"
     },
     {
+      "from": "DSAExperimentation.Relations.Graphs.Searching.CountedStepEdges\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.IEdges\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Searching.CountedStepEdges\u00602",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Graphs.IChildren\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Searching.CountedSteps\u00603",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.IWeightedSuccessors\u00603",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Searching.CountedSteps\u00603",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Graphs.IChildren\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Searching.CountedSteps\u00603",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Graphs.ISuccessors\u00602",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Searching.DenseKeying\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.IFrontierKeying\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Searching.DenseKeying\u00602",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Graphs.IDenseVertices\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Searching.DequeVertices\u00603",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.IOpenVertices\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Searching.DequeVertices\u00603",
+      "kind": "requires",
+      "to": "DSAExperimentation.Products.Sequences.Deques.IDeque\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Searching.DequeVertices\u00603",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Graphs.Properties.IVertexMap\u00602",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Searching.EveryVertex\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.ISearchKey\u00603",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Searching.EveryVertex\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.ISearchVisitor\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Searching.FewestSteps",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Graphs.IChildren\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Searching.FewestSteps",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Graphs.ISuccessors\u00602",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Searching.FewestSteps",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Graphs.Properties.IVertexMap\u00602",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Searching.FewestSteps",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Graphs.Properties.IVertexSink\u00602",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Searching.FewestSteps",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.ISearchVisitor\u00602",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Searching.GraphSearch",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Graphs.IEdges\u00602",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Searching.GraphSearch",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Graphs.IWeightedSuccessors\u00603",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Searching.GraphSearch",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Graphs.Properties.IVertexSink\u00602",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Searching.GraphSearch",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.IOpenVertices\u00602",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Searching.GraphSearch",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.ISearchVisitor\u00602",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Searching.GraphSearch",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.IWayExtension\u00602",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Searching.HeapedVertices\u00608",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.IOpenVertices\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Searching.HeapedVertices\u00608",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Graphs.Properties.IVertexMap\u00602",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Searching.HeapedVertices\u00608",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Graphs.Properties.IVertexSet\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Searching.HeapedVertices\u00608",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.ISearchKey\u00603",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Searching.HeapedVertices\u00608",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Orders.PriorityQueues.IHeapOrder\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Searching.HeapedVertices\u00608",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Orders.PriorityQueues.IPriorityQueue\u00602",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Searching.IndexedVertices\u00607",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.IOpenVertices\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Searching.IndexedVertices\u00607",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Graphs.Properties.IVertexMap\u00602",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Searching.IndexedVertices\u00607",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.IFrontierKeying\u00602",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Searching.IndexedVertices\u00607",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Orders.PriorityQueues.IHeapOrder\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Searching.IndexedVertices\u00607",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Orders.PriorityQueues.IIndexedPriorityQueue\u00603",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Searching.LastWeight\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.IWayExtension\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Searching.LesserNumber\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Orders.PriorityQueues.IHeapOrder\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Searching.QueuedVertices\u00604",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.IOpenVertices\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Searching.QueuedVertices\u00604",
+      "kind": "requires",
+      "to": "DSAExperimentation.Products.Sequences.Deques.Queues.IQueue\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Searching.QueuedVertices\u00604",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Graphs.Properties.IVertexMap\u00602",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Searching.ReopenableVertices\u00607",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.IOpenVertices\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Searching.ReopenableVertices\u00607",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Graphs.Properties.IVertexMap\u00602",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Searching.ReopenableVertices\u00607",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.ISearchKey\u00603",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Searching.ReopenableVertices\u00607",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Orders.PriorityQueues.IHeapOrder\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Searching.ReopenableVertices\u00607",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Orders.PriorityQueues.IPriorityQueue\u00602",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Searching.SelfKeying\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.IFrontierKeying\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Searching.SemiringProduct\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.IWayExtension\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Searching.SemiringProduct\u00602",
+      "kind": "requires",
+      "to": "DSAExperimentation.Operations.Semirings.ISemiringOperations\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Searching.UntilVertex\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.ISearchKey\u00603",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Searching.UntilVertex\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.ISearchVisitor\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Searching.WeightSum\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.IWayExtension\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Searching.ZeroOneSum",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.IWayExtension\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
       "from": "DSAExperimentation.Relations.Graphs.ShortestPaths.AllPairsShortestPaths",
       "kind": "requires",
       "to": "DSAExperimentation.Relations.Graphs.IDenseVertices\u00601",
@@ -163667,6 +165732,13 @@
       "source": "declaration: generic constraint"
     },
     {
+      "from": "DSAExperimentation.Relations.Graphs.ShortestPaths.BidirectionalWeightedSearch\u002BWithEstimate",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.ISearchKey\u00603",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
       "from": "DSAExperimentation.Relations.Graphs.ShortestPaths.BreadthFirstDistances",
       "kind": "requires",
       "to": "DSAExperimentation.Relations.Graphs.IChildren\u00601",
@@ -163730,6 +165802,27 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.Relations.Graphs.ShortestPaths.ContractionHierarchy\u002BOutward",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.IWeightedSuccessors\u00603",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.ShortestPaths.ContractionHierarchy\u002BWithin",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.ISearchKey\u00603",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.ShortestPaths.ContractionHierarchy\u002BWithin",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.ISearchVisitor\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
       "from": "DSAExperimentation.Relations.Graphs.ShortestPaths.DenseDistanceMatrix",
       "kind": "requires",
       "to": "DSAExperimentation.Relations.Graphs.IDenseVertices\u00601",
@@ -163758,6 +165851,48 @@
       "source": "declaration: generic constraint"
     },
     {
+      "from": "DSAExperimentation.Relations.Graphs.ShortestPaths.Grids.AnyAngleSearch\u002BBoard",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.IWeightedSuccessors\u00603",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.ShortestPaths.Grids.AnyAngleSearch\u002BMoves",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.IEdges\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.ShortestPaths.Grids.AnyAngleSearch\u002BShorter",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Orders.PriorityQueues.IHeapOrder\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.ShortestPaths.Grids.AnyAngleSearch\u002BStraightened",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.IWayExtension\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.ShortestPaths.Grids.AnyAngleSearch\u002BToward",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.ISearchKey\u00603",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.ShortestPaths.Grids.AnyAngleSearch\u002BToward",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.ISearchVisitor\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
       "from": "DSAExperimentation.Relations.Graphs.ShortestPaths.Grids.GridEarliestArrival",
       "kind": "requires",
       "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.Grids.IArrivalRule",
@@ -163765,11 +165900,60 @@
       "source": "declaration: generic constraint"
     },
     {
+      "from": "DSAExperimentation.Relations.Graphs.ShortestPaths.Grids.GridEarliestArrival\u002BArrivalBy\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.IWayExtension\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.ShortestPaths.Grids.GridEarliestArrival\u002BArrivalBy\u00601",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.Grids.IArrivalRule",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.ShortestPaths.Grids.GridEarliestArrival\u002BCellTimes",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.IWeightedSuccessors\u00603",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.ShortestPaths.Grids.GridEarliestArrival\u002BEnteredCells",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.IEdges\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
       "from": "DSAExperimentation.Relations.Graphs.ShortestPaths.Grids.GridShortestPath",
       "kind": "requires",
       "to": "DSAExperimentation.Relations.Graphs.Grids.IGridNodeSource",
       "evidence": "Declared",
       "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.ShortestPaths.Grids.JumpPointSearch\u002BArrival",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.ISearchKey\u00603",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.ShortestPaths.Grids.JumpPointSearch\u002BArrival",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.ISearchVisitor\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.ShortestPaths.Grids.JumpPoints",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.IWeightedSuccessors\u00603",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
     },
     {
       "from": "DSAExperimentation.Relations.Graphs.ShortestPaths.Grids.ParityBounceArrival",
@@ -163851,14 +166035,21 @@
     {
       "from": "DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath",
       "kind": "requires",
-      "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.IPathHeuristic\u00602",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.ISearchKey\u00603",
       "evidence": "Declared",
       "source": "declaration: generic constraint"
     },
     {
       "from": "DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath",
       "kind": "requires",
-      "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath\u002BISearchGoal\u00602",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.ISearchVisitor\u00602",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.IPathHeuristic\u00602",
       "evidence": "Declared",
       "source": "declaration: generic constraint"
     },
@@ -163877,16 +166068,16 @@
       "source": "declaration: generic constraint"
     },
     {
-      "from": "DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath\u002BExhaustiveGoal\u00602",
+      "from": "DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath\u002BTargetGoal\u00603",
       "kind": "implements",
-      "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath\u002BISearchGoal\u00602",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.ISearchKey\u00603",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
     },
     {
       "from": "DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath\u002BTargetGoal\u00603",
       "kind": "implements",
-      "to": "DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath\u002BISearchGoal\u00602",
+      "to": "DSAExperimentation.Relations.Graphs.Searching.ISearchVisitor\u00602",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
     },
@@ -166908,11 +169099,81 @@
       "source": "declaration: generic constraint"
     },
     {
+      "from": "DSAExperimentation.Transformations.LinearMaps.Elimination.ExactLinearSystem\u00602",
+      "kind": "requires",
+      "to": "DSAExperimentation.Transformations.LinearMaps.Elimination.IEliminationArithmetic\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Transformations.LinearMaps.Elimination.FieldArithmetic\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Transformations.LinearMaps.Elimination.IEliminationArithmetic\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Transformations.LinearMaps.Elimination.FieldArithmetic\u00602",
+      "kind": "requires",
+      "to": "DSAExperimentation.Operations.Semirings.Rings.Fields.IField\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
       "from": "DSAExperimentation.Transformations.LinearMaps.Elimination.FieldElimination\u00602",
       "kind": "requires",
       "to": "DSAExperimentation.Operations.Semirings.Rings.Fields.IField\u00601",
       "evidence": "Declared",
       "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Transformations.LinearMaps.Elimination.FirstPivot\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Transformations.LinearMaps.Elimination.IPivotRule\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Transformations.LinearMaps.Elimination.FirstPivot\u00602",
+      "kind": "requires",
+      "to": "DSAExperimentation.Transformations.LinearMaps.Elimination.IEliminationArithmetic\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Transformations.LinearMaps.Elimination.GaussianElimination\u00602",
+      "kind": "requires",
+      "to": "DSAExperimentation.Transformations.LinearMaps.Elimination.IEliminationArithmetic\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Transformations.LinearMaps.Elimination.GaussianElimination\u00602",
+      "kind": "requires",
+      "to": "DSAExperimentation.Transformations.LinearMaps.Elimination.IPivotRule\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Transformations.LinearMaps.Elimination.LargestPivot\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Transformations.LinearMaps.Elimination.IPivotRule\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Transformations.LinearMaps.Elimination.LargestRemainingPivot\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Transformations.LinearMaps.Elimination.IPivotRule\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Transformations.LinearMaps.Elimination.LinearSystem\u002BPivotAboveNoise",
+      "kind": "implements",
+      "to": "DSAExperimentation.Transformations.LinearMaps.Elimination.IPivotRule\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
     },
     {
       "from": "DSAExperimentation.Transformations.LinearMaps.Elimination.ModularLinearSystem\u00601",
@@ -166927,6 +169188,20 @@
       "to": "DSAExperimentation.Transformations.LinearMaps.Elimination.IElimination\u00601",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Transformations.LinearMaps.Elimination.ResidueArithmetic\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Transformations.LinearMaps.Elimination.IEliminationArithmetic\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Transformations.LinearMaps.Elimination.ResidueArithmetic\u00601",
+      "kind": "requires",
+      "to": "DSAExperimentation.Operations.Semirings.Rings.Residues.IPrimeModulus",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
     },
     {
       "from": "DSAExperimentation.Transformations.LinearMaps.Elimination.ResidueRingLinearSystem\u00601",
@@ -166955,6 +169230,13 @@
       "to": "DSAExperimentation.Operations.Semirings.Rings.ICommutativeRing\u00601",
       "evidence": "Declared",
       "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Transformations.LinearMaps.Elimination.RoundedArithmetic\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Transformations.LinearMaps.Elimination.IEliminationArithmetic\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
     },
     {
       "from": "DSAExperimentation.Transformations.LinearMaps.Factorizations.CholeskyFactorization",

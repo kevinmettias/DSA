@@ -1006,7 +1006,6 @@
       "evidence": [
         "DSAExperimentation/Domain/Computing/Circuits",
         "DSAExperimentation/Relations/Graphs/Acyclic/Circuits",
-        "DSAExperimentation.Tests/Domain/Computing/Circuits",
         "DSAExperimentation.Tests/Relations/Graphs/Acyclic/Circuits"
       ],
       "notes": "Structural circuits, adders, HLS, BDD, QMC, ATPG, placement/floorplanning/routing/bisection; behavioral simulation out of scope.",

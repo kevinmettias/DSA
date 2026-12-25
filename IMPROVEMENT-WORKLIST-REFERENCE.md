@@ -14,7 +14,7 @@ Repository-wide documentation map: [DOCUMENTS.md](DOCUMENTS.md).
 ## Documents
 
 - [IMPROVEMENT-WORKLIST.md](IMPROVEMENT-WORKLIST.md) — Active ledger: open work, owner queue, open programmes and recorded objectives (3115 lines).
-- [IMPROVEMENT-WORKLIST-PROGRAM.md](IMPROVEMENT-WORKLIST-PROGRAM.md) — Programme records: detailed programme specifications and decision records (5520 lines).
+- [IMPROVEMENT-WORKLIST-PROGRAM.md](IMPROVEMENT-WORKLIST-PROGRAM.md) — Programme records: detailed programme specifications and decision records (5553 lines).
 - [IMPROVEMENT-WORKLIST-HISTORY.md](IMPROVEMENT-WORKLIST-HISTORY.md) — History: closed phase ledgers and loop decisions (20780 lines).
 
 ## Active worklist
@@ -296,23 +296,23 @@ Repository-wide documentation map: [DOCUMENTS.md](DOCUMENTS.md).
 - [Program U: the algebraic and categorical lattice (2026-12-22)](IMPROVEMENT-WORKLIST-PROGRAM.md#program-u-the-algebraic-and-categorical-lattice-2026-12-22) (line 2757)
 - [Program V: the layout's real primitives — contract, witness, interpretation, computation (2026-12-22)](IMPROVEMENT-WORKLIST-PROGRAM.md#program-v-the-layouts-real-primitives--contract-witness-interpretation-computation-2026-12-22) (line 3606)
 - [Program W: the unentered algorithm families — flow and matching, probabilistic structures, persistence, approximation, online (2026-12-22)](IMPROVEMENT-WORKLIST-PROGRAM.md#program-w-the-unentered-algorithm-families--flow-and-matching-probabilistic-structures-persistence-approximation-online-2026-12-22) (line 4021)
-- [Program Y: one compositional system (owner, 2026-12-24)](IMPROVEMENT-WORKLIST-PROGRAM.md#program-y-one-compositional-system-owner-2026-12-24) (line 4499)
-- [What this replaces](IMPROVEMENT-WORKLIST-PROGRAM.md#what-this-replaces) (line 4516)
-- [The tree](IMPROVEMENT-WORKLIST-PROGRAM.md#the-tree) (line 4532)
-- [Words](IMPROVEMENT-WORKLIST-PROGRAM.md#words) (line 4584)
-- [Numbers](IMPROVEMENT-WORKLIST-PROGRAM.md#numbers) (line 4599)
-- [Putting parts together](IMPROVEMENT-WORKLIST-PROGRAM.md#putting-parts-together) (line 4636)
-- [Guarantees carried by types](IMPROVEMENT-WORKLIST-PROGRAM.md#guarantees-carried-by-types) (line 4652)
-- [Defects found on the way](IMPROVEMENT-WORKLIST-PROGRAM.md#defects-found-on-the-way) (line 4680)
-- [Batch 1: take down the walls](IMPROVEMENT-WORKLIST-PROGRAM.md#batch-1-take-down-the-walls) (line 4702)
-- [Batch 2: prove each idea first](IMPROVEMENT-WORKLIST-PROGRAM.md#batch-2-prove-each-idea-first) (line 4720)
-- [Batch 3: make nomos see it](IMPROVEMENT-WORKLIST-PROGRAM.md#batch-3-make-nomos-see-it) (line 5173)
-- [Batch 4: move one family at a time](IMPROVEMENT-WORKLIST-PROGRAM.md#batch-4-move-one-family-at-a-time) (line 5182)
-- [Batch 5: domains, views and measurement](IMPROVEMENT-WORKLIST-PROGRAM.md#batch-5-domains-views-and-measurement) (line 5319)
-- [How progress is counted](IMPROVEMENT-WORKLIST-PROGRAM.md#how-progress-is-counted) (line 5354)
-- [Where AI fits](IMPROVEMENT-WORKLIST-PROGRAM.md#where-ai-fits) (line 5359)
-- [Where each proposed rule went](IMPROVEMENT-WORKLIST-PROGRAM.md#where-each-proposed-rule-went) (line 5381)
-- [What the owner decided about the large changes](IMPROVEMENT-WORKLIST-PROGRAM.md#what-the-owner-decided-about-the-large-changes) (line 5500)
+- [Program Y: one compositional system (owner, 2026-12-24)](IMPROVEMENT-WORKLIST-PROGRAM.md#program-y-one-compositional-system-owner-2026-12-24) (line 4503)
+- [What this replaces](IMPROVEMENT-WORKLIST-PROGRAM.md#what-this-replaces) (line 4520)
+- [The tree](IMPROVEMENT-WORKLIST-PROGRAM.md#the-tree) (line 4536)
+- [Words](IMPROVEMENT-WORKLIST-PROGRAM.md#words) (line 4588)
+- [Numbers](IMPROVEMENT-WORKLIST-PROGRAM.md#numbers) (line 4603)
+- [Putting parts together](IMPROVEMENT-WORKLIST-PROGRAM.md#putting-parts-together) (line 4640)
+- [Guarantees carried by types](IMPROVEMENT-WORKLIST-PROGRAM.md#guarantees-carried-by-types) (line 4656)
+- [Defects found on the way](IMPROVEMENT-WORKLIST-PROGRAM.md#defects-found-on-the-way) (line 4684)
+- [Batch 1: take down the walls](IMPROVEMENT-WORKLIST-PROGRAM.md#batch-1-take-down-the-walls) (line 4706)
+- [Batch 2: prove each idea first](IMPROVEMENT-WORKLIST-PROGRAM.md#batch-2-prove-each-idea-first) (line 4724)
+- [Batch 3: make nomos see it](IMPROVEMENT-WORKLIST-PROGRAM.md#batch-3-make-nomos-see-it) (line 5177)
+- [Batch 4: move one family at a time](IMPROVEMENT-WORKLIST-PROGRAM.md#batch-4-move-one-family-at-a-time) (line 5186)
+- [Batch 5: domains, views and measurement](IMPROVEMENT-WORKLIST-PROGRAM.md#batch-5-domains-views-and-measurement) (line 5352)
+- [How progress is counted](IMPROVEMENT-WORKLIST-PROGRAM.md#how-progress-is-counted) (line 5387)
+- [Where AI fits](IMPROVEMENT-WORKLIST-PROGRAM.md#where-ai-fits) (line 5392)
+- [Where each proposed rule went](IMPROVEMENT-WORKLIST-PROGRAM.md#where-each-proposed-rule-went) (line 5414)
+- [What the owner decided about the large changes](IMPROVEMENT-WORKLIST-PROGRAM.md#what-the-owner-decided-about-the-large-changes) (line 5533)
 
 ## Programme item index
 
@@ -439,22 +439,22 @@ Repository-wide documentation map: [DOCUMENTS.md](DOCUMENTS.md).
 - **W6** — The classic structure gaps — partly done (line 4113)
 - **W7** — The classic algorithm gaps — partly done (line 4129)
 - **W8** — Small sharp additions — DONE (line 4141)
-- **W9** — The shortest-path and spanning-tree strategy surfaces — DONE (line 4160)
-- **W10** — Allocation and storage primitives — buddy allocator, segregated free lists, slot map — DONE (line 4180)
-- **W11** — The concurrency wing — deferred pending an owner decision; cache eviction — DONE (line 4196)
-- **W12** — The numerical-analysis wing — DONE (line 4214)
-- **W13** — Symbolic logic — terms, unification, term rewriting, and SAT solving — partly done (line 4233)
-- **W14** — Mechanisms: derived state — deterministic replay and change propagation — DONE (line 4252)
-- **W15** — Storage-engine fundamentals: the log, the LSM tree, and columnar component storage — DONE (line 4271)
-- **W16** — Convex collision geometry — GJK, EPA, MPR, and sweep-and-prune — partly done (line 4292)
-- **W17** — Reclamation: mark-sweep, reference counting, and generational collection — partly done (line 4310)
-- **W18** — Bioinformatics structures: the Burrows–Wheeler transform and FM-index, and de Bruijn assembly — DONE (line 4329)
-- **W19** — Information-theory engines: Huffman, arithmetic coding, and LZW — DONE (line 4348)
-- **W20** — Compilers and OS: SSA/dominators, dataflow, disk scheduling, and deadlock detection — partly done (line 4374)
-- **W21** — Networking: consistent hashing, CRC, CIDR addressing, and sliding-window protocols — partly done (line 4396)
-- **W22** — Databases: join algorithms, MVCC, serializability, and join ordering — partly done (line 4417)
-- **W23** — Data engineering: external merge sort, columnar encodings, stream windowing, and roaring bitmaps — partly done (line 4437)
-- **W24** — Curve and surface mathematics — Bézier/de Casteljau, B-splines, barycentric coordinates, and implicit surfaces — DONE (line 4459)
+- **W9** — The shortest-path and spanning-tree strategy surfaces — DONE (line 4162)
+- **W10** — Allocation and storage primitives — buddy allocator, segregated free lists, slot map — DONE (line 4184)
+- **W11** — The concurrency wing — deferred pending an owner decision; cache eviction — DONE (line 4200)
+- **W12** — The numerical-analysis wing — DONE (line 4218)
+- **W13** — Symbolic logic — terms, unification, term rewriting, and SAT solving — partly done (line 4237)
+- **W14** — Mechanisms: derived state — deterministic replay and change propagation — DONE (line 4256)
+- **W15** — Storage-engine fundamentals: the log, the LSM tree, and columnar component storage — DONE (line 4275)
+- **W16** — Convex collision geometry — GJK, EPA, MPR, and sweep-and-prune — partly done (line 4296)
+- **W17** — Reclamation: mark-sweep, reference counting, and generational collection — partly done (line 4314)
+- **W18** — Bioinformatics structures: the Burrows–Wheeler transform and FM-index, and de Bruijn assembly — DONE (line 4333)
+- **W19** — Information-theory engines: Huffman, arithmetic coding, and LZW — DONE (line 4352)
+- **W20** — Compilers and OS: SSA/dominators, dataflow, disk scheduling, and deadlock detection — partly done (line 4378)
+- **W21** — Networking: consistent hashing, CRC, CIDR addressing, and sliding-window protocols — partly done (line 4400)
+- **W22** — Databases: join algorithms, MVCC, serializability, and join ordering — partly done (line 4421)
+- **W23** — Data engineering: external merge sort, columnar encodings, stream windowing, and roaring bitmaps — partly done (line 4441)
+- **W24** — Curve and surface mathematics — Bézier/de Casteljau, B-splines, barycentric coordinates, and implicit surfaces — DONE (line 4463)
 
 ## Closed history
 

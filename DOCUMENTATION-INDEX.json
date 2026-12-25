@@ -1595,13 +1595,13 @@
         },
         {
           "text": "13.3 Domain folders and types",
-          "line": 283,
+          "line": 284,
           "anchor": "133-domain-folders-and-types",
           "section": "13.3"
         },
         {
           "text": "17.6 Domain models",
-          "line": 338,
+          "line": 339,
           "anchor": "176-domain-models",
           "section": "17.6"
         }
@@ -1970,103 +1970,103 @@
         },
         {
           "text": "Program Y: one compositional system (owner, 2026-12-24)",
-          "line": 4499,
+          "line": 4503,
           "anchor": "program-y-one-compositional-system-owner-2026-12-24",
           "section": null
         },
         {
           "text": "What this replaces",
-          "line": 4516,
+          "line": 4520,
           "anchor": "what-this-replaces",
           "section": null
         },
         {
           "text": "The tree",
-          "line": 4532,
+          "line": 4536,
           "anchor": "the-tree",
           "section": null
         },
         {
           "text": "Words",
-          "line": 4584,
+          "line": 4588,
           "anchor": "words",
           "section": null
         },
         {
           "text": "Numbers",
-          "line": 4599,
+          "line": 4603,
           "anchor": "numbers",
           "section": null
         },
         {
           "text": "Putting parts together",
-          "line": 4636,
+          "line": 4640,
           "anchor": "putting-parts-together",
           "section": null
         },
         {
           "text": "Guarantees carried by types",
-          "line": 4652,
+          "line": 4656,
           "anchor": "guarantees-carried-by-types",
           "section": null
         },
         {
           "text": "Defects found on the way",
-          "line": 4680,
+          "line": 4684,
           "anchor": "defects-found-on-the-way",
           "section": null
         },
         {
           "text": "Batch 1: take down the walls",
-          "line": 4702,
+          "line": 4706,
           "anchor": "batch-1-take-down-the-walls",
           "section": null
         },
         {
           "text": "Batch 2: prove each idea first",
-          "line": 4720,
+          "line": 4724,
           "anchor": "batch-2-prove-each-idea-first",
           "section": null
         },
         {
           "text": "Batch 3: make nomos see it",
-          "line": 5173,
+          "line": 5177,
           "anchor": "batch-3-make-nomos-see-it",
           "section": null
         },
         {
           "text": "Batch 4: move one family at a time",
-          "line": 5182,
+          "line": 5186,
           "anchor": "batch-4-move-one-family-at-a-time",
           "section": null
         },
         {
           "text": "Batch 5: domains, views and measurement",
-          "line": 5319,
+          "line": 5352,
           "anchor": "batch-5-domains-views-and-measurement",
           "section": null
         },
         {
           "text": "How progress is counted",
-          "line": 5354,
+          "line": 5387,
           "anchor": "how-progress-is-counted",
           "section": null
         },
         {
           "text": "Where AI fits",
-          "line": 5359,
+          "line": 5392,
           "anchor": "where-ai-fits",
           "section": null
         },
         {
           "text": "Where each proposed rule went",
-          "line": 5381,
+          "line": 5414,
           "anchor": "where-each-proposed-rule-went",
           "section": null
         },
         {
           "text": "What the owner decided about the large changes",
-          "line": 5500,
+          "line": 5533,
           "anchor": "what-the-owner-decided-about-the-large-changes",
           "section": null
         }
@@ -4997,7 +4997,7 @@
       "path": "ARCHITECTURE-INVENTORY.md",
       "role": "Inventory",
       "text": "13.3 Domain folders and types",
-      "line": 283,
+      "line": 284,
       "anchor": "133-domain-folders-and-types"
     },
     {
@@ -5565,7 +5565,7 @@
       "path": "ARCHITECTURE-INVENTORY.md",
       "role": "Inventory",
       "text": "17.6 Domain models",
-      "line": 338,
+      "line": 339,
       "anchor": "176-domain-models"
     },
     {
@@ -8344,97 +8344,97 @@
       "id": "W9",
       "label": "The shortest-path and spanning-tree strategy surfaces \u2014 DONE",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4160
+      "line": 4162
     },
     {
       "id": "W10",
       "label": "Allocation and storage primitives \u2014 buddy allocator, segregated free lists, slot map \u2014 DONE",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4180
+      "line": 4184
     },
     {
       "id": "W11",
       "label": "The concurrency wing \u2014 deferred pending an owner decision; cache eviction \u2014 DONE",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4196
+      "line": 4200
     },
     {
       "id": "W12",
       "label": "The numerical-analysis wing \u2014 DONE",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4214
+      "line": 4218
     },
     {
       "id": "W13",
       "label": "Symbolic logic \u2014 terms, unification, term rewriting, and SAT solving \u2014 partly done",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4233
+      "line": 4237
     },
     {
       "id": "W14",
       "label": "Mechanisms: derived state \u2014 deterministic replay and change propagation \u2014 DONE",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4252
+      "line": 4256
     },
     {
       "id": "W15",
       "label": "Storage-engine fundamentals: the log, the LSM tree, and columnar component storage \u2014 DONE",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4271
+      "line": 4275
     },
     {
       "id": "W16",
       "label": "Convex collision geometry \u2014 GJK, EPA, MPR, and sweep-and-prune \u2014 partly done",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4292
+      "line": 4296
     },
     {
       "id": "W17",
       "label": "Reclamation: mark-sweep, reference counting, and generational collection \u2014 partly done",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4310
+      "line": 4314
     },
     {
       "id": "W18",
       "label": "Bioinformatics structures: the Burrows\u2013Wheeler transform and FM-index, and de Bruijn assembly \u2014 DONE",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4329
+      "line": 4333
     },
     {
       "id": "W19",
       "label": "Information-theory engines: Huffman, arithmetic coding, and LZW \u2014 DONE",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4348
+      "line": 4352
     },
     {
       "id": "W20",
       "label": "Compilers and OS: SSA/dominators, dataflow, disk scheduling, and deadlock detection \u2014 partly done",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4374
+      "line": 4378
     },
     {
       "id": "W21",
       "label": "Networking: consistent hashing, CRC, CIDR addressing, and sliding-window protocols \u2014 partly done",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4396
+      "line": 4400
     },
     {
       "id": "W22",
       "label": "Databases: join algorithms, MVCC, serializability, and join ordering \u2014 partly done",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4417
+      "line": 4421
     },
     {
       "id": "W23",
       "label": "Data engineering: external merge sort, columnar encodings, stream windowing, and roaring bitmaps \u2014 partly done",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4437
+      "line": 4441
     },
     {
       "id": "W24",
       "label": "Curve and surface mathematics \u2014 B\u00E9zier/de Casteljau, B-splines, barycentric coordinates, and implicit surfaces \u2014 DONE",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4459
+      "line": 4463
     }
   ],
   "historicalItems": [
