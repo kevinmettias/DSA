@@ -70,6 +70,28 @@ public sealed class SparseMatrix : ILinearMap
         WeightedStep.Back<FloatingPlusTimes<double>, double, KeptEntries, KeptRows>(new(this), vector, image);
     }
 
+    // The rows are taken as relations and composed, so a product costs an operation for each entry of this matrix with each
+    // entry of the row it meets. Many ways can lead to one place, and Of adds those up as it does any entries.
+    /// <summary>Multiplies by another matrix, which acts first.</summary>
+    /// <param name="right">The right factor.</param>
+    /// <returns>The product, of which again only the entries that are not 0 are kept.</returns>
+    /// <exception cref="ArgumentException">This matrix has not as many columns as the other has rows.</exception>
+    public SparseMatrix Times(SparseMatrix right)
+    {
+        ArgumentNullException.ThrowIfNull(right);
+
+        if (Columns != right.Rows)
+        {
+            throw new ArgumentException("The right matrix must have as many rows as this one has columns.", nameof(right));
+        }
+
+        var rows = new KeptRows(this);
+
+        return Of(Rows, right.Columns, Enumerable.Range(0, Rows).SelectMany(row => WeightedComposition
+            .Ways<FloatingPlusTimes<double>, double, KeptEntries, KeptEntries, KeptRows>(rows.Successors(row), new(right))
+            .Select(way => (row, way.Target, way.Weight))));
+    }
+
     // One row's kept entries as weighted edges, read in place from the runs. The run is found once, when
     // the row is asked for, so reading an entry is two array reads and nothing else.
     private readonly struct KeptEntries(double[] values, int[] columns, int start, int count) : IEdges<int, double>

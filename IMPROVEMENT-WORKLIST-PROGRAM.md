@@ -5319,6 +5319,24 @@ open vertex comes next, what one more edge does to a way, and what ends it.
 - **Timings owed.** Dijkstra, A*, decrease-key, Prim, the semiring search and the arrival times on a grid go through the
   shared loop unmeasured. An older note put `GridEarliestArrival` at 5 to 11% for a call that is not inlined.
 
+**A matrix product, written once 2026-12-25.** Proof B made the step of a weighted relation one engine. The step after it was
+still written by hand in twelve places: two relations one after the other, which is what a matrix product is.
+`WeightedComposition` is that, made of the step's own inner loop, and it takes relations and not tables, so a list of edges, a
+table and a compressed matrix can each stand on either side.
+
+- **What a matrix is made of is not what it does.** `MatrixProduct` gives the composition for entries in two dimensions, as rows
+  or row after row, over any semiring. Circuits, quantum channels, gate synthesis, the measurement of a verifier, linear
+  systems, chain complexes, matrix modules and maps between finite spaces call it.
+- **What follows from being a ring is not written for matrices.** `MatrixRing` is the ring of square matrices, so powers
+  (`RepeatedCombination`) count walks, and matrices of matrices are the same type again. `CommutatorAlgebra` was for matrices
+  and is the bracket of any ring now.
+- **Three more matrices are computed when read.** `TensorWeights` puts two relations side by side and replaces three written-out
+  tensor products. `CommutingEquations` are the equations of the maps that commute with an operator, which Morita equivalence and
+  the Weyl pair each built by hand. `RealForm` is a complex matrix as a real one, so complex rank needs no elimination of its own.
+- **What stays apart.** `RiemannianCurvature` lowers an index with a sum of its own until its metrics are rewritten. A solver
+  that updates a block in place, such as a factorization, is not a product into a new matrix.
+- **Timing owed.** `RealMatrix.Product` skips a factor of 0 and goes through the shared loop, unmeasured.
+
 **The computations, the mechanisms and the mathematics, moved 2026-12-25.** `Algorithms/`, `Mechanisms/` and
 `Domain/Mathematics/` are gone, 1,765 files in one step, because the mathematics of space and the computations over it
 read each other. The library's families are now the seven roots of the tree and `Domain/`. The numbers and what combines

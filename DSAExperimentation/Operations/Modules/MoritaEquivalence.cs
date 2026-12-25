@@ -1,4 +1,7 @@
+using DSAExperimentation.Operations.Semirings.Rings;
 using DSAExperimentation.Operations.Semirings.Rings.Residues;
+using DSAExperimentation.Relations.Graphs;
+using DSAExperimentation.Transformations.LinearMaps;
 using DSAExperimentation.Transformations.LinearMaps.Elimination;
 
 namespace DSAExperimentation.Operations.Modules;
@@ -26,34 +29,9 @@ public static class MoritaEquivalence
         ArgumentNullException.ThrowIfNull(left);
         ArgumentNullException.ThrowIfNull(right);
 
-        if (left.Length == 0 || right.Length == 0 || left[0].Length != right.Length)
-        {
-            throw new ArgumentException("Matrix dimensions are not composable.");
-        }
-
-        var columns = right[0].Length;
-        var result = new long[left.Length][];
-
-        for (var row = 0; row < left.Length; row++)
-        {
-            result[row] = new long[columns];
-
-            for (var column = 0; column < columns; column++)
-            {
-                var sum = PrimeField<TModulus>.Identity;
-
-                for (var inner = 0; inner < right.Length; inner++)
-                {
-                    sum = PrimeField<TModulus>.Combine(
-                        sum,
-                        PrimeField<TModulus>.Multiply(left[row][inner], right[inner][column]));
-                }
-
-                result[row][column] = sum;
-            }
-        }
-
-        return result;
+        return left.Length == 0 || right.Length == 0
+            ? throw new ArgumentException("Matrix dimensions are not composable.")
+            : MatrixProduct.Of<RingSemiring<PrimeField<TModulus>, long>, long>(left, right);
     }
 
     /// <summary>Builds the identity matrix of a given size.</summary>
@@ -98,7 +76,7 @@ public static class MoritaEquivalence
         return
         [
             .. Enumerable.Range(0, Size * Size)
-                .Select(unit => TensorMap(MatrixUnit<TModulus>(Size, unit / Size, unit % Size), IdentityMatrix<TModulus>(copies))),
+                .Select(unit => TensorMap<TModulus>(MatrixUnit<TModulus>(Size, unit / Size, unit % Size), IdentityMatrix<TModulus>(copies))),
         ];
     }
 
@@ -110,7 +88,7 @@ public static class MoritaEquivalence
         where TModulus : struct, IPrimeModulus
     {
         ArgumentNullException.ThrowIfNull(map);
-        return TensorMap(IdentityMatrix<TModulus>(Size), map);
+        return TensorMap<TModulus>(IdentityMatrix<TModulus>(Size), map);
     }
 
     /// <summary>Whether four matrices are an action of M_2(k): E_ij E_kl is E_il when j = k and 0 otherwise, and E11 + E22 is 1.</summary>
@@ -192,32 +170,10 @@ public static class MoritaEquivalence
             return 0;
         }
 
-        var equations = new List<long[]>();
+        var equations = source.Zip(target, (before, after) =>
+            WrittenWeights.AsRows<long, CommutingEquations<long, PrimeField<TModulus>>>(new(before, after)));
 
-        for (var unit = 0; unit < source.Length; unit++)
-        {
-            for (var row = 0; row < rows; row++)
-            {
-                for (var column = 0; column < columns; column++)
-                {
-                    var equation = new long[rows * columns];
-
-                    for (var inner = 0; inner < columns; inner++)
-                    {
-                        equation[(row * columns) + inner] += source[unit][inner][column];
-                    }
-
-                    for (var inner = 0; inner < rows; inner++)
-                    {
-                        equation[(inner * columns) + column] -= target[unit][row][inner];
-                    }
-
-                    equations.Add(equation);
-                }
-            }
-        }
-
-        return (rows * columns) - ModularLinearSystem<TModulus>.Rank([.. equations]);
+        return (rows * columns) - ModularLinearSystem<TModulus>.Rank([.. equations.SelectMany(each => each)]);
     }
 
     /// <summary>Checks that the functor is an equivalence on the modules of a few copies of V.</summary>
@@ -285,15 +241,10 @@ public static class MoritaEquivalence
         return action[0].Length;
     }
 
-    // Entries are 0 or 1 in one factor, so the products need no reduction.
-    private static long[][] TensorMap(long[][] left, long[][] right)
-    {
-        var rightColumns = right.Length == 0 ? 0 : right[0].Length;
-        return Matrix(
-            left.Length * right.Length,
-            left[0].Length * rightColumns,
-            (row, column) => left[row / right.Length][column / rightColumns] * right[row % right.Length][column % rightColumns]);
-    }
+    private static long[][] TensorMap<TModulus>(long[][] left, long[][] right)
+        where TModulus : struct, IPrimeModulus =>
+        WrittenWeights.AsRows<long, TensorWeights<RingSemiring<PrimeField<TModulus>, long>, long, JaggedWeights<long>, JaggedWeights<long>>>(
+            new(new(left, left[0].Length), new(right, right.Length == 0 ? 0 : right[0].Length)));
 
     private static bool AreEqual<TModulus>(long[][] left, long[][] right)
         where TModulus : struct, IPrimeModulus =>

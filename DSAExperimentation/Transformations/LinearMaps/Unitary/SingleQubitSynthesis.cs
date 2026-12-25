@@ -117,17 +117,7 @@ public static class SingleQubitSynthesis
         return 1.0 - Math.Min(1.0, trace.Magnitude / 2.0);
     }
 
-    private static Complex[][] Multiply(Complex[][] left, Complex[][] right) =>
-    [
-        [
-            (left[0][0] * right[0][0]) + (left[0][1] * right[1][0]),
-            (left[0][0] * right[0][1]) + (left[0][1] * right[1][1]),
-        ],
-        [
-            (left[1][0] * right[0][0]) + (left[1][1] * right[1][0]),
-            (left[1][0] * right[0][1]) + (left[1][1] * right[1][1]),
-        ],
-    ];
+    private static Complex[][] Multiply(Complex[][] left, Complex[][] right) => MatrixProduct.Of<Complex, Complex>(left, right);
 
     private static void ValidateUnitary(Complex[][] matrix)
     {

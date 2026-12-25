@@ -1,5 +1,6 @@
 using DSAExperimentation.Operations.Semirings.Rings;
 using DSAExperimentation.Operations.Semirings.Rings.Fields;
+using DSAExperimentation.Transformations.LinearMaps;
 
 namespace DSAExperimentation.Tests.Operations.Semirings.Rings;
 
@@ -13,24 +14,17 @@ public sealed class RingLawTests
     private static readonly int[] Integers = [-3, -1, 0, 1, 2, 4];
     private static readonly int[] Residues = [0, 1, 2, 3, 4, 5, 6];
 
-    private static readonly (int A, int B, int C, int D)[] Matrices =
-    [
-        (0, 0, 0, 0),
-        (1, 0, 0, 1),
-        (1, 1, 0, 1),
-        (0, 1, 1, 0),
-        (-1, 0, 1, 2),
-    ];
+    private static readonly int[][] Matrices = [[0, 0, 0, 0], [1, 0, 0, 1], [1, 1, 0, 1], [0, 1, 1, 0], [-1, 0, 1, 2]];
 
     [Fact]
     public void MatrixRing_HoldsTheRingLawsWithoutCommuting() =>
-        AssertRingLaws<(int A, int B, int C, int D), MatrixRing>(Matrices);
+        AssertRingLaws<int[], MatrixRing<int, IntegerRing, Two>>(Matrices);
 
     [Fact]
     public void MatrixRing_DoesNotCommute() =>
         Assert.NotEqual(
-            MatrixRing.Multiply((1, 1, 0, 1), (0, 1, 1, 0)),
-            MatrixRing.Multiply((0, 1, 1, 0), (1, 1, 0, 1)));
+            MatrixRing<int, IntegerRing, Two>.Multiply([1, 1, 0, 1], [0, 1, 1, 0]),
+            MatrixRing<int, IntegerRing, Two>.Multiply([0, 1, 1, 0], [1, 1, 0, 1]));
 
     [Fact]
     public void IntegerRing_HoldsTheCommutativeRingLaws() =>
@@ -165,27 +159,8 @@ public sealed class RingLawTests
         private static int Mod(long value) => (int)(((value % Modulus) + Modulus) % Modulus);
     }
 
-    private readonly struct MatrixRing : IRing<(int A, int B, int C, int D)>
+    private readonly struct Two : IMatrixSize
     {
-        public static (int A, int B, int C, int D) Identity => (0, 0, 0, 0);
-
-        public static (int A, int B, int C, int D) One => (1, 0, 0, 1);
-
-        public static (int A, int B, int C, int D) Combine(
-            (int A, int B, int C, int D) left,
-            (int A, int B, int C, int D) right) =>
-            (left.A + right.A, left.B + right.B, left.C + right.C, left.D + right.D);
-
-        public static (int A, int B, int C, int D) Invert((int A, int B, int C, int D) value) =>
-            (-value.A, -value.B, -value.C, -value.D);
-
-        public static (int A, int B, int C, int D) Multiply(
-            (int A, int B, int C, int D) left,
-            (int A, int B, int C, int D) right) =>
-            (
-                left.A * right.A + left.B * right.C,
-                left.A * right.B + left.B * right.D,
-                left.C * right.A + left.D * right.C,
-                left.C * right.B + left.D * right.D);
+        public static int Size => 2;
     }
 }

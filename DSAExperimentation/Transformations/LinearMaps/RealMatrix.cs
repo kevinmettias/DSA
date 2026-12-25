@@ -1,3 +1,4 @@
+using DSAExperimentation.Operations.Semirings;
 using DSAExperimentation.Transformations.LinearMaps.Factorizations;
 
 namespace DSAExperimentation.Transformations.LinearMaps;
@@ -7,7 +8,6 @@ namespace DSAExperimentation.Transformations.LinearMaps;
 /// <summary>Dense real matrices held as rows by columns.</summary>
 public static class RealMatrix
 {
-    private const string DifferentInnerSizes = "The left matrix's columns and the right matrix's rows differ in number.";
     private const string NotSquare = "Only a square matrix has a determinant.";
 
     /// <summary>Writes a closed-form entry out as a matrix.</summary>
@@ -36,32 +36,7 @@ public static class RealMatrix
     /// <param name="right">The right factor, which acts first.</param>
     /// <returns>The product.</returns>
     /// <exception cref="ArgumentException">The inner sizes differ.</exception>
-    public static double[,] Product(double[,] left, double[,] right)
-    {
-        ArgumentNullException.ThrowIfNull(left);
-        ArgumentNullException.ThrowIfNull(right);
-        var inner = right.GetLength(0);
-
-        if (left.GetLength(1) != inner)
-        {
-            throw new ArgumentException(DifferentInnerSizes, nameof(right));
-        }
-
-        var product = new double[left.GetLength(0), right.GetLength(1)];
-
-        for (var row = 0; row < product.GetLength(0); row++)
-        {
-            for (var middle = 0; middle < inner; middle++)
-            {
-                for (var column = 0; column < product.GetLength(1); column++)
-                {
-                    product[row, column] += left[row, middle] * right[middle, column];
-                }
-            }
-        }
-
-        return product;
-    }
+    public static double[,] Product(double[,] left, double[,] right) => MatrixProduct.Of<FloatingPlusTimes<double>, double>(left, right);
 
     /// <summary>Adds two matrices of one shape.</summary>
     /// <param name="left">The first matrix.</param>

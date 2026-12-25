@@ -1,7 +1,9 @@
 using DSAExperimentation.Operations.Modules.LieAlgebras;
+using DSAExperimentation.Operations.Semirings.Rings;
 using DSAExperimentation.Operations.Semirings.Rings.Fields;
 using DSAExperimentation.Operations.Semirings.Rings.Residues;
 using DSAExperimentation.Tests.Transformations.LinearMaps.ChainComplexes.Fixtures;
+using DSAExperimentation.Transformations.LinearMaps;
 using DSAExperimentation.Transformations.LinearMaps.Groups;
 using DSAExperimentation.Values.Numbers.Fractions;
 
@@ -12,10 +14,18 @@ public sealed class LieAlgebraLawTests
     [Fact]
     public void Commutator_SatisfiesTheLieLaws()
     {
-        AssertLieLaws<long, PrimeField<ModuloSeven>, long[], CommutatorAlgebra<long, PrimeField<ModuloSeven>, Two>>(
+        AssertLieLaws<long, PrimeField<ModuloSeven>, long[], CommutatorAlgebra<long, PrimeField<ModuloSeven>, long[], MatrixRing<long, PrimeField<ModuloSeven>, Two>>>(
             [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]], [0, 0, 0, 0],
             (left, right) => [.. left.Zip(right, PrimeField<ModuloSeven>.Combine)], (left, right) => left.SequenceEqual(right));
     }
+
+    // The commutator needs a ring and nothing else about it. Where the ring commutes there is nothing left of the bracket.
+    [Fact]
+    public void Commutator_OfACommutativeRing_IsZero() =>
+        Assert.Equal(
+            (0, 0),
+            CommutatorAlgebra<long, PrimeField<ModuloSeven>, (long Real, long Imaginary), GaussianExtension<long, PrimeField<ModuloSeven>>>
+                .Bracket((1, 2), (3, 5)));
 
     [Fact]
     public void CrossProduct_SatisfiesTheLieLaws()

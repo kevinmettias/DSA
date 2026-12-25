@@ -1,3 +1,4 @@
+using DSAExperimentation.Transformations.LinearMaps;
 using DSAExperimentation.Values.Numbers.ComplexNumbers;
 
 namespace DSAExperimentation.Transitions.Protocols;
@@ -29,6 +30,7 @@ public static class QuantumInteractiveProof
     {
         var difference = Difference(first, second);
         var distance = Distance(difference);
+        var square = MatrixProduct.Of<Complex, Complex>(difference, difference);
         var size = difference.Length;
         var projector = new Complex[size][];
 
@@ -40,14 +42,7 @@ public static class QuantumInteractiveProof
 
             for (var column = 0; column < size && distance > 0; column++)
             {
-                var square = Complex.Zero;
-
-                for (var inner = 0; inner < size; inner++)
-                {
-                    square += difference[row][inner] * difference[inner][column];
-                }
-
-                projector[row][column] = (square + (distance * difference[row][column])) / (2.0 * distance * distance);
+                projector[row][column] = (square[row][column] + (distance * difference[row][column])) / (2.0 * distance * distance);
             }
         }
 

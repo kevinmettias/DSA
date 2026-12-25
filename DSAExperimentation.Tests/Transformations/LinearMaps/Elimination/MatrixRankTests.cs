@@ -1,4 +1,5 @@
 using DSAExperimentation.Transformations.LinearMaps.Elimination;
+using DSAExperimentation.Values.Numbers.ComplexNumbers;
 
 namespace DSAExperimentation.Tests.Transformations.LinearMaps.Elimination;
 
@@ -21,10 +22,22 @@ public sealed class MatrixRankTests
         Assert.Equal(3, MatrixRank.Of(Scaled(independent, scale)));
     }
 
+    // The second row is i times the first, which no real number is: over the reals the two rows are independent.
+    [Fact]
+    public void Of_ComplexRows_CountsThoseIndependentOverTheComplexNumbers()
+    {
+        var i = Complex.ImaginaryOne;
+
+        Assert.Equal(1, MatrixRank.Of([[Complex.One, i], [i, -1.0]]));
+        Assert.Equal(2, MatrixRank.Of([[Complex.One, i], [i, 1.0]]));
+        Assert.Equal(1, MatrixRank.Of([[Complex.One, 2.0, i], [new(1, 1), new(2, 2), new(-1, 1)]]));
+        Assert.Equal(0, MatrixRank.Of(new Complex[0][]));
+    }
+
     [Fact]
     public void Of_CountsIndependentRowsOfRectangularMatrices()
     {
-        Assert.Equal(0, MatrixRank.Of([]));
+        Assert.Equal(0, MatrixRank.Of(Array.Empty<double[]>()));
         Assert.Equal(0, MatrixRank.Of([[0, 0], [0, 0]]));
         Assert.Equal(1, MatrixRank.Of([[1, 2, 3], [2, 4, 6]]));
         Assert.Equal(2, MatrixRank.Of([[1, 0], [0, 1], [1, 1]]));

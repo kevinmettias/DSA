@@ -1,3 +1,6 @@
+using DSAExperimentation.Operations.Semirings.Rings.Fields;
+using DSAExperimentation.Relations.Graphs;
+using DSAExperimentation.Transformations.LinearMaps.Elimination;
 using DSAExperimentation.Values.Numbers.ComplexNumbers;
 
 namespace DSAExperimentation.Transformations.LinearMaps.Unitary;
@@ -71,53 +74,12 @@ public static class StoneVonNeumann
             return false;
         }
 
+        // The commutant of the pair: the matrices X with X·shift = shift·X and X·clock = clock·X. The multiples of the identity
+        // always are, so the pair is irreducible when nothing else is and the solutions have one dimension.
         var variables = dimension * dimension;
-        var equations = new Complex[2 * dimension * dimension, variables];
-        var row = 0;
-        for (var i = 0; i < dimension; i++)
-        {
-            for (var j = 0; j < dimension; j++)
-            {
-                for (var k = 0; k < dimension; k++)
-                {
-                    if (shift[k, j] != Complex.Zero)
-                    {
-                        equations[row, (i * dimension) + k] += shift[k, j];
-                    }
+        Complex[][] equations = [.. CommutantEquations(shift), .. CommutantEquations(clock)];
 
-                    if (shift[i, k] != Complex.Zero)
-                    {
-                        equations[row, (k * dimension) + j] -= shift[i, k];
-                    }
-                }
-
-                row++;
-            }
-        }
-
-        for (var i = 0; i < dimension; i++)
-        {
-            for (var j = 0; j < dimension; j++)
-            {
-                for (var k = 0; k < dimension; k++)
-                {
-                    if (clock[k, j] != Complex.Zero)
-                    {
-                        equations[row, (i * dimension) + k] += clock[k, j];
-                    }
-
-                    if (clock[i, k] != Complex.Zero)
-                    {
-                        equations[row, (k * dimension) + j] -= clock[i, k];
-                    }
-                }
-
-                row++;
-            }
-        }
-
-        var rank = ComplexRank(equations, variables);
-        if (variables - rank != 1)
+        if (variables - MatrixRank.Of(equations) != 1)
         {
             return false;
         }
@@ -146,26 +108,14 @@ public static class StoneVonNeumann
             && IsZeroMatrix(SubtractMatrix(MultiplyMatrix(MultiplyMatrix(dft, shift), inverse), momentum));
     }
 
-    private static Complex[,] MultiplyMatrix(Complex[,] left, Complex[,] right)
+    private static Complex[][] CommutantEquations(Complex[,] matrix)
     {
-        var size = left.GetLength(0);
-        var result = new Complex[size, size];
-        for (var i = 0; i < size; i++)
-        {
-            for (var j = 0; j < size; j++)
-            {
-                var sum = Complex.Zero;
-                for (var k = 0; k < size; k++)
-                {
-                    sum += left[i, k] * right[k, j];
-                }
+        var rows = WrittenWeights.AsRows<Complex, ArrayWeights<Complex>>(new(matrix));
 
-                result[i, j] = sum;
-            }
-        }
-
-        return result;
+        return WrittenWeights.AsRows<Complex, CommutingEquations<Complex, ComplexField>>(new(rows, rows));
     }
+
+    private static Complex[,] MultiplyMatrix(Complex[,] left, Complex[,] right) => MatrixProduct.Of<Complex, Complex>(left, right);
 
     private static Complex[,] ScaleMatrix(Complex[,] matrix, Complex scalar)
     {
@@ -219,52 +169,6 @@ public static class StoneVonNeumann
         }
 
         return true;
-    }
-
-    private static int ComplexRank(Complex[,] matrix, int columns)
-    {
-        var rows = matrix.GetLength(0);
-        var rank = 0;
-        for (var column = 0; column < columns && rank < rows; column++)
-        {
-            var pivot = rank;
-            for (var row = rank + 1; row < rows; row++)
-            {
-                if (matrix[row, column].Magnitude > matrix[pivot, column].Magnitude)
-                {
-                    pivot = row;
-                }
-            }
-
-            if (matrix[pivot, column].Magnitude < 1e-12)
-            {
-                continue;
-            }
-
-            for (var inner = 0; inner < columns; inner++)
-            {
-                (matrix[rank, inner], matrix[pivot, inner]) = (matrix[pivot, inner], matrix[rank, inner]);
-            }
-
-            var scale = matrix[rank, column];
-            for (var row = rank + 1; row < rows; row++)
-            {
-                var factor = matrix[row, column] / scale;
-                if (factor.Magnitude < 1e-15)
-                {
-                    continue;
-                }
-
-                for (var inner = column; inner < columns; inner++)
-                {
-                    matrix[row, inner] -= factor * matrix[rank, inner];
-                }
-            }
-
-            rank++;
-        }
-
-        return rank;
     }
 
     private static ComplexMatrix2 Add(ComplexMatrix2 left, ComplexMatrix2 right) => left + right;

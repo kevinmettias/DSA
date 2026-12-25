@@ -1,3 +1,6 @@
+using DSAExperimentation.Operations.Semirings;
+using DSAExperimentation.Relations.Graphs;
+
 namespace DSAExperimentation.Transformations.LinearMaps.Unitary;
 
 // The CHSH expression E(a0,b0) + E(a0,b1) + E(a1,b0) - E(a1,b1). Answers fixed in advance reach 2. Two people who
@@ -65,9 +68,8 @@ public static class TsirelsonBound
     private static double[][] Spin(double angle) =>
         [[Math.Cos(angle), Math.Sin(angle)], [Math.Sin(angle), -Math.Cos(angle)]];
 
+    // What each person measures acts on one half of the shared state, so both together are the tensor product.
     private static double[][] Product(double[][] left, double[][] right) =>
-    [
-        .. Enumerable.Range(0, 4).Select(row => Enumerable.Range(0, 4).Select(column =>
-            left[row >> 1][column >> 1] * right[row & 1][column & 1]).ToArray()),
-    ];
+        WrittenWeights.AsRows<double, TensorWeights<FloatingPlusTimes<double>, double, JaggedWeights<double>, JaggedWeights<double>>>(
+            new(new(left, 2), new(right, 2)));
 }

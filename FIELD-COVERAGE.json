@@ -635,8 +635,14 @@
       "domain": "Formal sciences",
       "status": "witnessed",
       "evidence": [
-        "DSAExperimentation/Domain/Mathematics",
-        "DSAExperimentation.Tests/Domain/Mathematics"
+        "DSAExperimentation/Values",
+        "DSAExperimentation/Operations",
+        "DSAExperimentation/Relations",
+        "DSAExperimentation/Transformations",
+        "DSAExperimentation.Tests/Values",
+        "DSAExperimentation.Tests/Operations",
+        "DSAExperimentation.Tests/Relations",
+        "DSAExperimentation.Tests/Transformations"
       ],
       "notes": "U1-U56 lattice, fields, sets, orders, maps and worked witnesses.",
       "tests": [

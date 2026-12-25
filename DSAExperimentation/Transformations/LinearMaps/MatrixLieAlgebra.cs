@@ -1,10 +1,14 @@
+using DSAExperimentation.Operations.Semirings.Rings;
 using DSAExperimentation.Operations.Semirings.Rings.Fields;
+using DSAExperimentation.Relations.Graphs;
 using DSAExperimentation.Transformations.LinearMaps.Elimination;
 
 namespace DSAExperimentation.Transformations.LinearMaps;
 
 // Matrix arithmetic for matrix Lie algebras: products and commutators of square matrices held row after row, and the
 // exponential series of a nilpotent matrix, which ends because some power is zero. All arithmetic goes through the field.
+// The size is a number here, for a caller that learns it while it runs. Where it is known, MatrixRing is the ring of these
+// matrices and CommutatorAlgebra their Lie algebra.
 /// <summary>Products, commutators and nilpotent exponentials of square matrices held row after row.</summary>
 /// <typeparam name="TElement">The entries.</typeparam>
 /// <typeparam name="TField">Their field.</typeparam>
@@ -22,28 +26,9 @@ public static class MatrixLieAlgebra<TElement, TField>
     /// <param name="right">The second matrix.</param>
     /// <param name="size">The matrix size.</param>
     /// <returns>The matrix product.</returns>
-    public static TElement[] Multiply(TElement[] left, TElement[] right, int size)
-    {
-        ArgumentNullException.ThrowIfNull(left);
-        ArgumentNullException.ThrowIfNull(right);
-        var result = Enumerable.Repeat(TField.Identity, size * size).ToArray();
-
-        for (var row = 0; row < size; row++)
-        {
-            for (var inner = 0; inner < size; inner++)
-            {
-                var factor = left[(row * size) + inner];
-
-                for (var column = 0; column < size && !IsZero(factor); column++)
-                {
-                    ref var entry = ref result[(row * size) + column];
-                    entry = TField.Combine(entry, TField.Multiply(factor, right[(inner * size) + column]));
-                }
-            }
-        }
-
-        return result;
-    }
+    public static TElement[] Multiply(TElement[] left, TElement[] right, int size) =>
+        MatrixProduct.Of<RingSemiring<TField, TElement>, TElement>(
+            new StridedWeights<TElement>(left, size, size), new StridedWeights<TElement>(right, size, size));
 
     /// <summary>Exchanges rows and columns.</summary>
     /// <param name="matrix">The matrix.</param>

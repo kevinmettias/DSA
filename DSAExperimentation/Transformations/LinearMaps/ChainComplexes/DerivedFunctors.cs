@@ -1,4 +1,5 @@
 using System.Numerics;
+using DSAExperimentation.Operations.Semirings.Rings;
 using DSAExperimentation.Operations.Semirings.Rings.Fields;
 using DSAExperimentation.Operations.Semirings.Rings.Residues;
 using DSAExperimentation.Transformations.LinearMaps.Elimination;
@@ -28,34 +29,17 @@ public static class DerivedFunctors
             var lower = algebra.BoundaryAt(degree - 1);
             var upper = algebra.BoundaryAt(degree);
 
-            if (upper.Length == 0 || upper[0].Length == 0)
+            // Where a space is 0 its boundary may be written without rows, which say no size to compare.
+            if (lower.Length == 0 || upper.Length == 0)
             {
                 continue;
             }
 
-            if (lower.Length == 0)
+            var composite = MatrixProduct.Of<RingSemiring<TField, long>, long>(lower, upper);
+
+            if (composite.Any(row => row.Any(entry => entry != TField.Identity)))
             {
-                continue;
-            }
-
-            for (var row = 0; row < lower.Length; row++)
-            {
-                for (var column = 0; column < upper[0].Length; column++)
-                {
-                    var sum = TField.Identity;
-
-                    for (var inner = 0; inner < upper.Length; inner++)
-                    {
-                        sum = TField.Combine(
-                            sum,
-                            TField.Multiply(lower[row][inner], upper[inner][column]));
-                    }
-
-                    if (!EqualityComparer<long>.Default.Equals(sum, TField.Identity))
-                    {
-                        return false;
-                    }
-                }
+                return false;
             }
         }
 

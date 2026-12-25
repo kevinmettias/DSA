@@ -1,5 +1,6 @@
 using System.Numerics;
 using DSAExperimentation.Operations.Modules.LieAlgebras;
+using DSAExperimentation.Transformations.LinearMaps;
 using DSAExperimentation.Transformations.LinearMaps.Elimination;
 using DSAExperimentation.Transformations.LinearMaps.Groups;
 using DSAExperimentation.Values.Numbers.Fractions;

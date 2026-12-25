@@ -1,3 +1,4 @@
+using DSAExperimentation.Transformations.LinearMaps;
 using DSAExperimentation.Values.Numbers.ComplexNumbers;
 
 namespace DSAExperimentation.Domain.Computing.Circuits;
@@ -23,23 +24,7 @@ public static class TransferMatrixCascade
     /// <param name="first">The second network matrix.</param>
     /// <param name="second">The first network matrix.</param>
     /// <returns>The cascaded matrix.</returns>
-    public static Complex[][] Multiply(Complex[][] first, Complex[][] second)
-    {
-        ArgumentNullException.ThrowIfNull(first);
-        ArgumentNullException.ThrowIfNull(second);
-        var result = new Complex[2][];
-        for (var row = 0; row < 2; row++)
-        {
-            result[row] = new Complex[2];
-            for (var column = 0; column < 2; column++)
-            {
-                result[row][column] = (first[row][0] * second[0][column])
-                    + (first[row][1] * second[1][column]);
-            }
-        }
-
-        return result;
-    }
+    public static Complex[][] Multiply(Complex[][] first, Complex[][] second) => MatrixProduct.Of<Complex, Complex>(first, second);
 }
 
 /// <summary>Fortescue symmetrical components as a three-point transform over C.</summary>

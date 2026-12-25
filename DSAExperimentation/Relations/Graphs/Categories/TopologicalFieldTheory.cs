@@ -1,4 +1,6 @@
+using DSAExperimentation.Operations.Semirings.Rings;
 using DSAExperimentation.Operations.Semirings.Rings.Residues;
+using DSAExperimentation.Transformations.LinearMaps;
 
 namespace DSAExperimentation.Relations.Graphs.Categories;
 
@@ -74,6 +76,9 @@ public sealed class FiniteFieldMatrix : IEquatable<FiniteFieldMatrix>
     /// <summary>The row-major entries.</summary>
     public long[] Entries { get; }
 
+    /// <summary>The matrix as a weighted relation from its rows to its columns.</summary>
+    public StridedWeights<long> Weights => new(Entries, Rows, Columns);
+
     /// <summary>Reads one entry.</summary>
     /// <param name="row">The row index.</param>
     /// <param name="column">The column index.</param>
@@ -140,31 +145,10 @@ public readonly struct FiniteFieldVectorCategory<TModulus> : IMonoidalCategory<i
         ArgumentNullException.ThrowIfNull(after);
         ArgumentNullException.ThrowIfNull(before);
 
-        if (after.Columns != before.Rows)
-        {
-            throw new ArgumentException("The matrices are not composable.");
-        }
-
-        var entries = new long[after.Rows * before.Columns];
-
-        for (var row = 0; row < after.Rows; row++)
-        {
-            for (var column = 0; column < before.Columns; column++)
-            {
-                var sum = PrimeField<TModulus>.Identity;
-
-                for (var inner = 0; inner < before.Rows; inner++)
-                {
-                    sum = PrimeField<TModulus>.Combine(
-                        sum,
-                        PrimeField<TModulus>.Multiply(after[row, inner], before[inner, column]));
-                }
-
-                entries[(row * before.Columns) + column] = sum;
-            }
-        }
-
-        return new FiniteFieldMatrix(after.Rows, before.Columns, entries);
+        return new FiniteFieldMatrix(
+            after.Rows,
+            before.Columns,
+            MatrixProduct.Of<RingSemiring<PrimeField<TModulus>, long>, long>(after.Weights, before.Weights));
     }
 
     /// <inheritdoc/>
@@ -175,29 +159,13 @@ public readonly struct FiniteFieldVectorCategory<TModulus> : IMonoidalCategory<i
     {
         ArgumentNullException.ThrowIfNull(left);
         ArgumentNullException.ThrowIfNull(right);
-        var rows = left.Rows * right.Rows;
-        var columns = left.Columns * right.Columns;
-        var entries = new long[rows * columns];
+        var both = new TensorWeights<RingSemiring<PrimeField<TModulus>, long>, long, StridedWeights<long>, StridedWeights<long>>(
+            left.Weights, right.Weights);
 
-        for (var leftRow = 0; leftRow < left.Rows; leftRow++)
-        {
-            for (var rightRow = 0; rightRow < right.Rows; rightRow++)
-            {
-                for (var leftColumn = 0; leftColumn < left.Columns; leftColumn++)
-                {
-                    for (var rightColumn = 0; rightColumn < right.Columns; rightColumn++)
-                    {
-                        var row = (leftRow * right.Rows) + rightRow;
-                        var column = (leftColumn * right.Columns) + rightColumn;
-                        entries[(row * columns) + column] = PrimeField<TModulus>.Multiply(
-                            left[leftRow, leftColumn],
-                            right[rightRow, rightColumn]);
-                    }
-                }
-            }
-        }
-
-        return new FiniteFieldMatrix(rows, columns, entries);
+        return new FiniteFieldMatrix(
+            left.Rows * right.Rows,
+            left.Columns * right.Columns,
+            WrittenWeights.AsRowMajor<long, TensorWeights<RingSemiring<PrimeField<TModulus>, long>, long, StridedWeights<long>, StridedWeights<long>>>(both));
     }
 }
 

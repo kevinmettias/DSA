@@ -285,7 +285,7 @@ public static class WeightedStep
         }
     }
 
-    // The one loop of the forward direction, which adds what arrives to what each target holds. Over
+    // The forward direction, which adds what arrives to what each target holds. Over
     // clears the answer first, so starting from Zero is the same computation with nothing yet gathered.
     private static void GatherOver<TSemiring, TValue, TEdges, TWeighted>(
         TWeighted edges, ReadOnlySpan<TValue> vector, Span<TValue> gathered)
@@ -295,20 +295,28 @@ public static class WeightedStep
     {
         for (var from = 0; from < vector.Length; from++)
         {
-            var leaving = edges.Successors(from);
-            var count = leaving.Count;
+            Spread<TSemiring, TValue, TEdges>(vector[from], edges.Successors(from), gathered);
+        }
+    }
 
-            for (var index = 0; index < count; index++)
+    // What one source contributes. WeightedComposition is made of the same loop: its sources are the edges of another
+    // relation where this step's are the entries of a vector.
+    internal static void Spread<TSemiring, TValue, TEdges>(TValue value, TEdges leaving, Span<TValue> gathered)
+        where TSemiring : struct, ISemiringOperations<TValue>
+        where TEdges : struct, IEdges<int, TValue>
+    {
+        var count = leaving.Count;
+
+        for (var index = 0; index < count; index++)
+        {
+            var (weight, to) = leaving.Get(index);
+
+            if ((uint)to >= (uint)gathered.Length)
             {
-                var (weight, to) = leaving.Get(index);
-
-                if ((uint)to >= (uint)gathered.Length)
-                {
-                    throw new ArgumentOutOfRangeException(nameof(edges), to, "An edge leads past the last target.");
-                }
-
-                gathered[to] = TSemiring.Add(gathered[to], TSemiring.Multiply(vector[from], weight));
+                throw new ArgumentOutOfRangeException(nameof(leaving), to, "An edge leads past the last target.");
             }
+
+            gathered[to] = TSemiring.Add(gathered[to], TSemiring.Multiply(value, weight));
         }
     }
 

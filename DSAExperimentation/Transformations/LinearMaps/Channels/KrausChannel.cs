@@ -25,14 +25,15 @@ public static class KrausChannel
             throw new ArgumentException("A channel needs Kraus operators of one shape that fit the state.", nameof(operators));
         }
 
-        var kept = Sum(operators.Select(given => Multiply(Adjoint(given), given)));
+        var kept = Sum(operators.Select(given => MatrixProduct.Of<Complex, Complex>(Adjoint(given), given)));
 
         if (kept.Where((row, first) => row.Where((entry, second) => (entry - (first == second ? 1 : 0)).Magnitude > Tolerance).Any()).Any())
         {
             throw new ArgumentException("Kraus operators must satisfy Σ K†K = I.", nameof(operators));
         }
 
-        return Sum(operators.Select(given => Multiply(Multiply(given, density), Adjoint(given))));
+        return Sum(operators.Select(given =>
+            MatrixProduct.Of<Complex, Complex>(MatrixProduct.Of<Complex, Complex>(given, density), Adjoint(given))));
     }
 
     private static Complex[][] Sum(IEnumerable<Complex[][]> matrices) =>
@@ -40,8 +41,4 @@ public static class KrausChannel
 
     private static Complex[][] Adjoint(Complex[][] matrix) =>
         [.. matrix[0].Select((_, column) => matrix.Select(row => Complex.Conjugate(row[column])).ToArray())];
-
-    private static Complex[][] Multiply(Complex[][] left, Complex[][] right) =>
-        [.. left.Select(row => right[0].Select((_, column) =>
-            row.Select((entry, middle) => entry * right[middle][column]).Aggregate(Complex.Zero, (sum, part) => sum + part)).ToArray())];
 }

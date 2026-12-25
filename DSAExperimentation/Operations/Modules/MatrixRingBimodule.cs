@@ -1,4 +1,6 @@
+using DSAExperimentation.Operations.Semirings.Rings;
 using DSAExperimentation.Operations.Semirings.Rings.Residues;
+using DSAExperimentation.Relations.Graphs;
 
 namespace DSAExperimentation.Operations.Modules;
 
@@ -18,21 +20,8 @@ public readonly struct MatrixRingBimodule<TModulus> : IBimodule<long[], long[][]
             throw new ArgumentException("The matrix and vector dimensions must agree.");
         }
 
-        var result = new long[value.Length];
-
-        for (var row = 0; row < left.Length; row++)
-        {
-            var sum = PrimeField<TModulus>.Identity;
-
-            for (var column = 0; column < value.Length; column++)
-            {
-                sum = PrimeField<TModulus>.Combine(sum, PrimeField<TModulus>.Multiply(left[row][column], value[column]));
-            }
-
-            result[row] = sum;
-        }
-
-        return result;
+        return WeightedStep.BackOverEveryPair<RingSemiring<PrimeField<TModulus>, long>, long, JaggedWeights<long>>(
+            new(left, value.Length), value);
     }
 
     /// <inheritdoc/>

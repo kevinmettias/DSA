@@ -1,8 +1,9 @@
+using DSAExperimentation.Relations.Graphs;
 using DSAExperimentation.Values.Numbers.ComplexNumbers;
 
 namespace DSAExperimentation.Transformations.LinearMaps.Elimination;
 
-// A complex number a + bi acts on pairs of reals as the matrix (a −b; b a), so n complex equations are 2n real ones.
+// n complex equations are 2n real ones, those of the matrix's real form.
 /// <summary>Elimination over complex numbers, through twice as many real equations.</summary>
 public readonly struct ComplexElimination : IElimination<Complex>
 {
@@ -18,12 +19,7 @@ public readonly struct ComplexElimination : IElimination<Complex>
         }
 
         var solution = LinearSystem.Solve(
-            RealMatrix.Tabulate(2 * size, 2 * size, (row, column) => (row < size, column < size) switch
-            {
-                (true, false) => -matrix[row, column - size].Imaginary,
-                (false, true) => matrix[row - size, column].Imaginary,
-                _ => matrix[row % size, column % size].Real,
-            }),
+            WrittenWeights.AsTable<double, RealForm<ArrayWeights<Complex>>>(new(new(matrix))),
             [.. right.Select(value => value.Real), .. right.Select(value => value.Imaginary)]);
 
         return solution is null

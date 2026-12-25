@@ -7,6 +7,7 @@ using DSAExperimentation.Operations.Semirings;
 using DSAExperimentation.Operations.Semirings.Rings;
 using DSAExperimentation.Operations.Semirings.Rings.Fields;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Segment;
+using DSAExperimentation.Transformations.LinearMaps;
 using DSAExperimentation.Transformations.LinearMaps.Unitary;
 using DSAExperimentation.Values.Numbers.Fractions;
 using DSAExperimentation.Values.Numbers.Integers.ArithmeticFunctions;
@@ -37,6 +38,7 @@ public sealed class ExactLawClaimTests
         typeof(GaussianExtension<,>),
         typeof(GrothendieckGroup<,>),
         typeof(IntegerArithmetic<,>),
+        typeof(MatrixRing<,,>),
         typeof(MultiplicativeCommutativeMonoid<,>),
         typeof(MultiplicativeGroup<,>),
         typeof(MultiplicativeMonoid<,>),
