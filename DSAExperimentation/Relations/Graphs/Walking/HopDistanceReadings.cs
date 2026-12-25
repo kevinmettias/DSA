@@ -1,4 +1,5 @@
-using DSAExperimentation.Relations.Graphs;
+using DSAExperimentation.Relations.Graphs.Properties;
+using DSAExperimentation.Relations.Graphs.Searching;
 
 namespace DSAExperimentation.Relations.Graphs.Walking;
 
@@ -22,31 +23,18 @@ public static class HopDistanceReadings
         where TSuccessors : ISuccessors<int, TChildren>
         where TChildren : struct, IChildren<int>
     {
+        var steps = new DenseVertexMap<int, int, DenseRangeVertices>(new(vertexCount));
+        FewestSteps.From<
+            int, TChildren, TSuccessors, DenseVertexMap<int, int, DenseRangeVertices>, EveryVertex<int, int>, DiscardingVertexSink<int, int>>(
+            successors, [source], steps, default, default);
+
         var distances = new int[vertexCount];
-        Array.Fill(distances, Unreached);
-        var frontier = new Queue<int>();
-        distances[source] = 0;
-        frontier.Enqueue(source);
 
-        while (frontier.TryDequeue(out var vertex))
+        for (var vertex = 0; vertex < vertexCount; vertex++)
         {
-            var children = successors.Successors(vertex);
-
-            for (var index = 0; index < children.Count; index++)
-            {
-                Reach(children.Get(index), distances[vertex] + 1, distances, frontier);
-            }
+            distances[vertex] = steps.TryGetValue(vertex, out var distance) ? distance : Unreached;
         }
 
         return distances;
-    }
-
-    private static void Reach(int vertex, int distance, int[] distances, Queue<int> frontier)
-    {
-        if (distances[vertex] == Unreached)
-        {
-            distances[vertex] = distance;
-            frontier.Enqueue(vertex);
-        }
     }
 }

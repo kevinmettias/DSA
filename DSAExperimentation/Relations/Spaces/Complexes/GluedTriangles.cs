@@ -1,3 +1,5 @@
+using DSAExperimentation.Relations.Graphs.Reachability;
+
 namespace DSAExperimentation.Relations.Spaces.Complexes;
 
 // Triangles that share corners and edges, without a place in space. They make a closed surface when every edge lies in
@@ -90,19 +92,8 @@ public sealed class GluedTriangles
     {
         var next = edges.SelectMany(edge => new[] { (From: edge.First, To: edge.Second), (From: edge.Second, To: edge.First) })
             .ToLookup(step => step.From, step => step.To);
-        var start = next.First().Key;
-        var reached = new HashSet<int> { start };
-        var open = new Stack<int>([start]);
 
-        while (open.TryPop(out var corner))
-        {
-            foreach (var other in next[corner].Where(reached.Add))
-            {
-                open.Push(other);
-            }
-        }
-
-        return reached.Count == next.Count;
+        return ReachableVertices<int>.From([next.First().Key], corner => next[corner]).Count == next.Count;
     }
 
     // A sorted triangle a, b, c runs a to b, b to c and c to a, so it goes up through its first two edges and down through

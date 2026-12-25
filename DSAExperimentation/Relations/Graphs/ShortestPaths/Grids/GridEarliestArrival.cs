@@ -1,23 +1,20 @@
-using System.Runtime.CompilerServices;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps;
 using DSAExperimentation.Relations.Graphs.Grids;
+using DSAExperimentation.Relations.Graphs.Properties;
+using DSAExperimentation.Relations.Graphs.Searching;
 using DSAExperimentation.Relations.Orders.PriorityQueues;
-using DSAExperimentation.Relations.Spaces.Lattices;
 
 namespace DSAExperimentation.Relations.Graphs.ShortestPaths.Grids;
 
 // The earliest second a walker leaving `start` at second 0 can stand on `target`, moving one
-// orthogonal step at a time across a grid whose every cell carries a time. A step has no weight of
-// its own: what it costs depends on the second it leaves at, which is one degree more dynamic than
-// ShortestPath.Dijkstra's fixed-weight IEdgeTopology can express, so the relaxation is written here
-// over the same Heap and ByPriorityOrder frontier Dijkstra uses, with the move priced by TRule.
+// orthogonal step at a time across a grid whose every cell carries a time. What a step costs depends on the
+// second it leaves at, so no fixed weight says it: the edge carries the time of the cell it enters, and
+// TRule prices the move (ArrivalBy). The rest is the search that takes the earliest cell first, over an open board.
 // Settling cells in nondecreasing arrival order stays correct because a rule is first-in-first-out
 // over the departures the search produces (IArrivalRule's laws).
 //
 // There are no walls and a rule never refuses a move, so every cell is reachable and the answer is
-// always a number; a start or target off the grid throws. The search keeps flat arrays indexed
-// row * cols + col for each cell's best arrival and whether it has settled, and walks
-// GridDirections.Orthogonal with GridSize.HasCell, so nothing on the hot path hashes or allocates.
+// always a number; a start or target off the grid throws.
 /// <summary>Earliest-arrival search on a grid whose moves are priced by the second they leave at.</summary>
 public static class GridEarliestArrival
 {
@@ -44,31 +41,6 @@ public static class GridEarliestArrival
     public static int Time<TRule>(int[][] cellTimes, (int Row, int Col) start, (int Row, int Col) target)
         where TRule : struct, IArrivalRule
     {
-        var search = Begin(cellTimes, start, target);
-
-        while (search.Frontier.TryPop(out var entry))
-        {
-            if (entry.Node == target)
-            {
-                return entry.Priority;
-            }
-
-            if (TrySettle(search, entry.Node))
-            {
-                Relax<TRule>(search, cellTimes, entry);
-            }
-        }
-
-        throw new InvalidOperationException(NeverSettled);
-    }
-
-    // The run's state with only the start reached, at second 0. It runs once per search, so it is kept
-    // out of Time: inlined, its two bounds checks (each the bounded rectangle's rule, GridSize.HasCell)
-    // spent enough of Time's inlining budget that the JIT stopped inlining the heap's Swap, which every
-    // push and pop runs, and LC 2577 read 5-11% slower.
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static Search Begin(int[][] cellTimes, (int Row, int Col) start, (int Row, int Col) target)
-    {
         var size = GridSize.Of(cellTimes);
 
         if (!size.HasCell(start.Row, start.Col) || !size.HasCell(target.Row, target.Col))
@@ -76,62 +48,54 @@ public static class GridEarliestArrival
             throw new ArgumentOutOfRangeException(nameof(target), OffTheGrid);
         }
 
-        var search = new Search(size, new int[size.Rows * size.Cols], new bool[size.Rows * size.Cols], new());
-        Array.Fill(search.Best, int.MaxValue);
-        search.Best[IndexOf(search, start)] = 0;
-        search.Frontier.Push((start, 0));
+        var board = new Grid(size.Rows, size.Cols);
+        var cells = new GridVertices(board);
+        var arrivals = new DenseVertexMap<GridCell, int, GridVertices>(cells);
+        var goal = new UntilVertex<GridCell, int>(new(target.Row, target.Col));
+        var open = new HeapedVertices<
+            GridCell, int, int, UntilVertex<GridCell, int>, LesserNumber<int>, Heap<(GridCell Node, int Priority), ByPriorityOrder<GridCell, int>>,
+            DenseVertexMap<GridCell, int, GridVertices>, DenseVertexSet<GridCell, GridVertices>>(new(), goal, arrivals, new(cells));
+        open.Offer(new(start.Row, start.Col), 0);
 
-        return search;
+        GraphSearch.Run<
+            GridCell, EnteredCells, int, int, CellTimes, ArrivalBy<TRule>,
+            HeapedVertices<
+                GridCell, int, int, UntilVertex<GridCell, int>, LesserNumber<int>, Heap<(GridCell Node, int Priority), ByPriorityOrder<GridCell, int>>,
+                DenseVertexMap<GridCell, int, GridVertices>, DenseVertexSet<GridCell, GridVertices>>,
+            UntilVertex<GridCell, int>, DiscardingVertexSink<GridCell, GridCell>>(new(board, cellTimes), default, ref open, ref goal, default);
+
+        return arrivals.TryGetValue(new(target.Row, target.Col), out var second)
+            ? second
+            : throw new InvalidOperationException(NeverSettled);
     }
 
-    // Marks the cell settled, reporting false when an earlier, better copy already settled it.
-    private static bool TrySettle(Search search, (int Row, int Col) cell)
-    {
-        var index = IndexOf(search, cell);
-
-        if (search.Settled[index])
-        {
-            return false;
-        }
-
-        search.Settled[index] = true;
-
-        return true;
-    }
-
-    // Offers every unsettled neighbour of the cell just settled the arrival this move reaches it at;
-    // a better arrival re-enters the frontier, and the stale copy it leaves behind is skipped when it
-    // surfaces, because its cell has settled by then.
-    private static void Relax<TRule>(Search search, int[][] cellTimes, ((int Row, int Col) Node, int Priority) entry)
+    // A way worth the second it arrives, by the rule that prices a move.
+    private readonly struct ArrivalBy<TRule> : IWayExtension<int, int>
         where TRule : struct, IArrivalRule
     {
-        foreach (var (deltaRow, deltaCol) in GridDirections.Orthogonal)
+        public bool TryExtend(int way, int edge, out int longer)
         {
-            var neighbor = (Row: entry.Node.Row + deltaRow, Col: entry.Node.Col + deltaCol);
-
-            if (!search.Size.HasCell(neighbor.Row, neighbor.Col))
-            {
-                continue;
-            }
-
-            var index = IndexOf(search, neighbor);
-            var arrival = TRule.Arrive(entry.Priority, cellTimes[neighbor.Row][neighbor.Col]);
-
-            if (!search.Settled[index] && arrival < search.Best[index])
-            {
-                search.Best[index] = arrival;
-                search.Frontier.Push((neighbor, arrival));
-            }
+            longer = TRule.Arrive(way, edge);
+            return true;
         }
     }
 
-    private static int IndexOf(Search search, (int Row, int Col) cell) => (cell.Row * search.Size.Cols) + cell.Col;
+    // The board as a graph whose every edge carries the time of the cell it enters.
+    private readonly struct CellTimes(Grid board, int[][] cellTimes) : IWeightedSuccessors<GridCell, EnteredCells, int>
+    {
+        public EnteredCells Successors(GridCell vertex) => new(new(board, vertex), cellTimes);
+    }
 
-    // One run's state: the board, each cell's best arrival so far, which cells have settled, and the
-    // frontier ordered by arrival.
-    private sealed record Search(
-        GridSize Size,
-        int[] Best,
-        bool[] Settled,
-        Heap<((int Row, int Col) Node, int Priority), ByPriorityOrder<(int Row, int Col), int>> Frontier);
+    private readonly struct EnteredCells(CellChildren cells, int[][] cellTimes) : IEdges<GridCell, int>
+    {
+        private readonly CellChildren _cells = cells;
+
+        public int Count => _cells.Count;
+
+        public (int Data, GridCell Target) Get(int index)
+        {
+            var cell = _cells.Get(index);
+            return (cellTimes[cell.Row][cell.Col], cell);
+        }
+    }
 }

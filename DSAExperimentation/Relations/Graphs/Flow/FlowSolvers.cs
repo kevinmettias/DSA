@@ -1,5 +1,6 @@
-using DSAExperimentation.Relations.Graphs;
 using DSAExperimentation.Relations.Graphs.Adjacency;
+using DSAExperimentation.Relations.Graphs.Reachability;
+using DSAExperimentation.Relations.Graphs;
 
 namespace DSAExperimentation.Relations.Graphs.Flow;
 
@@ -59,7 +60,7 @@ public static class MinCut
     {
         var solver = default(TSolver);
         var result = solver.Compute(network, vertexCount, source, sink);
-        var reachable = FlowAlgorithms.ResidualReachable(result.Residual, vertexCount, source);
+        var reachable = FlowAlgorithms.ResidualReachable(result.Residual, source);
         long capacity = 0;
 
         for (var from = 0; from < vertexCount; from++)
@@ -82,7 +83,7 @@ public static class MinCut
             }
         }
 
-        return (capacity, [.. reachable.Order()]);
+        return (capacity, [.. reachable.InOrder.Order()]);
     }
 }
 
@@ -181,7 +182,7 @@ public static class FlowLaws
     public static bool HasNoAugmentingPath(FlowResult result, int vertexCount, int source, int sink)
     {
         ArgumentNullException.ThrowIfNull(result);
-        return !FlowAlgorithms.ResidualReachable(result.Residual, vertexCount, source).Contains(sink);
+        return !FlowAlgorithms.ResidualReachable(result.Residual, source).Contains(sink);
     }
 
     /// <summary>Checks conservation, capacity and residual optimality together.</summary>
@@ -357,29 +358,15 @@ internal static class FlowAlgorithms
         return residual.ToResult(excess[sink]);
     }
 
-    public static HashSet<int> ResidualReachable(WeightedAdjacencyArray<long> residual, int vertexCount, int source)
+    public static ReachableVertices<int> ResidualReachable(WeightedAdjacencyArray<long> residual, int source)
     {
-        var visited = new HashSet<int> { source };
-        var queue = new Queue<int>();
-        queue.Enqueue(source);
+        return ReachableVertices<int>.From([source], WithRoom);
 
-        while (queue.Count > 0)
+        IEnumerable<int> WithRoom(int vertex)
         {
-            var current = queue.Dequeue();
-            var edges = residual.Successors(current);
-
-            for (var index = 0; index < edges.Count; index++)
-            {
-                var (capacity, target) = edges.Get(index);
-
-                if (capacity > 0 && visited.Add(target))
-                {
-                    queue.Enqueue(target);
-                }
-            }
+            var edges = residual.Successors(vertex);
+            return Enumerable.Range(0, edges.Count).Select(edges.Get).Where(edge => edge.Data > 0).Select(edge => edge.Target);
         }
-
-        return visited;
     }
 
     // Goes a level down at a time along edges with room, back from a dead end, and never again along an edge that led to

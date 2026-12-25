@@ -2,8 +2,8 @@ using System.Numerics;
 using DSAExperimentation.Relations.Graphs;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps;
 using DSAExperimentation.Relations.Graphs.Properties;
+using DSAExperimentation.Relations.Graphs.Searching;
 using DSAExperimentation.Relations.Orders.PriorityQueues;
-
 
 namespace DSAExperimentation.Relations.Graphs.ShortestPaths;
 
@@ -31,7 +31,7 @@ public static partial class ShortestPath
         where TEdges : struct, IEdges<TVertex, TWeight>
         where TWeight : INumber<TWeight>, IMinMaxValue<TWeight>
         => Explore<
-            TWeighted, TVertex, TEdges, TWeight, ExhaustiveGoal<TVertex, TWeight>,
+            TWeighted, TVertex, TEdges, TWeight, EveryVertex<TVertex, TWeight>,
             Heap<(TVertex Node, TWeight Priority), ByPriorityOrder<TVertex, TWeight>>>(
             weighted, source, default, new());
 
@@ -60,7 +60,7 @@ public static partial class ShortestPath
         ArgumentNullException.ThrowIfNull(predecessors);
 
         return Explore<
-            TWeighted, TVertex, TEdges, TWeight, ExhaustiveGoal<TVertex, TWeight>,
+            TWeighted, TVertex, TEdges, TWeight, EveryVertex<TVertex, TWeight>,
             Heap<(TVertex Node, TWeight Priority), ByPriorityOrder<TVertex, TWeight>>>(
             weighted, source, default, new(), predecessors);
     }
@@ -93,7 +93,7 @@ public static partial class ShortestPath
             throw new ArgumentException(QueueWorkspace.FrontierNotEmptyMessage, nameof(frontier));
         }
 
-        return Explore<TWeighted, TVertex, TEdges, TWeight, ExhaustiveGoal<TVertex, TWeight>, TFrontier>(
+        return Explore<TWeighted, TVertex, TEdges, TWeight, EveryVertex<TVertex, TWeight>, TFrontier>(
             weighted, source, default, frontier);
     }
 
@@ -133,7 +133,7 @@ public static partial class ShortestPath
             throw new ArgumentException(QueueWorkspace.FrontierNotEmptyMessage, nameof(search));
         }
 
-        return Explore<TWeighted, TVertex, TEdges, TWeight, ExhaustiveGoal<TVertex, TWeight>, TFrontier>(
+        return Explore<TWeighted, TVertex, TEdges, TWeight, EveryVertex<TVertex, TWeight>, TFrontier>(
             weighted, source, default, search.Frontier, search.Predecessors);
     }
 
@@ -181,7 +181,7 @@ public static partial class ShortestPath
             throw new ArgumentException(QueueWorkspace.FrontierNotEmptyMessage, nameof(frontier));
         }
 
-        _ = Explore<TWeighted, TVertex, TEdges, TWeight, ExhaustiveGoal<TVertex, TWeight>, TFrontier, TDistances, TSettled, TPredecessors>(
+        _ = Explore<TWeighted, TVertex, TEdges, TWeight, EveryVertex<TVertex, TWeight>, TFrontier, TDistances, TSettled, TPredecessors>(
             weighted, source, default, frontier, new SearchMaps<TDistances, TSettled, TPredecessors>(distances, settled, predecessors));
     }
 
@@ -207,7 +207,7 @@ public static partial class ShortestPath
         where TEdges : struct, IEdges<TVertex, TWeight>
         where TWeight : INumber<TWeight>, IMinMaxValue<TWeight>
         => Explore<
-            TWeighted, TVertex, TEdges, TWeight, ExhaustiveGoal<TVertex, TWeight>,
+            TWeighted, TVertex, TEdges, TWeight, EveryVertex<TVertex, TWeight>,
             Heap<(TVertex Node, TWeight Priority), ByPriorityOrder<TVertex, TWeight>>,
             DenseVertexMap<TVertex, TWeight, TVertices>, DenseVertexSet<TVertex, TVertices>, DiscardingVertexSink<TVertex, TVertex>>(
             weighted, source, default, new(),

@@ -2,6 +2,8 @@ using DSAExperimentation.Relations.Equivalences;
 using DSAExperimentation.Relations.Graphs;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.DisjointSets;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps;
+using DSAExperimentation.Relations.Graphs.Properties;
+using DSAExperimentation.Relations.Graphs.Searching;
 using DSAExperimentation.Relations.Orders.PriorityQueues;
 
 namespace DSAExperimentation.Relations.Graphs.MinimumSpanningTrees;
@@ -241,91 +243,110 @@ public static class MinimumSpanningTree
 
         QueueWorkspace.RequireEmptyFrontier(frontier.Count, nameof(frontier));
 
-        var state = new PrimState<TVertex, TWeight, TFrontier>(frontier, new bool[vertices.Count], new int[vertices.Count], []);
+        var joined = new DenseVertexMap<TVertex, TWeight, TVertices>(vertices);
+        var joinedFrom = new DenseVertexMap<TVertex, TVertex, TVertices>(vertices);
+        var tree = new TreeEdges<TVertex, TWeight, TVertices>(joinedFrom, []);
+        var open = new IndexedVertices<TVertex, TWeight, int, DenseKeying<TVertex, TVertices>, MinHeapOrder<TWeight>, TFrontier, DenseVertexMap<TVertex, TWeight, TVertices>>(
+            frontier, new(vertices), joined);
 
         for (var root = 0; root < vertices.Count; root++)
         {
-            if (!state.InTree[root])
-            {
-                Grow<TWeighted, TVertices, TVertex, TEdges, TWeight, TFrontier>(weighted, vertices, root, state);
-            }
+            // A root joins by no edge, so the weight it is offered at is never read. One already in a tree is refused, and
+            // then there is nothing to grow.
+            open.Offer(vertices.VertexAt(root), default!);
+
+            GraphSearch.Run<
+                TVertex, TEdges, TWeight, TWeight, TWeighted, LastWeight<TWeight>,
+                IndexedVertices<TVertex, TWeight, int, DenseKeying<TVertex, TVertices>, MinHeapOrder<TWeight>, TFrontier, DenseVertexMap<TVertex, TWeight, TVertices>>,
+                TreeEdges<TVertex, TWeight, TVertices>, DenseVertexMap<TVertex, TVertex, TVertices>>(weighted, default, ref open, ref tree, joinedFrom);
         }
 
-        return state.Edges;
+        return tree.Edges;
     }
 
-    // Grows one tree from a root not yet in any: the root joins, then the cheapest edge leaving the tree, again
-    // and again, until no edge leaves it - one component's spanning tree.
-    private static void Grow<TWeighted, TVertices, TVertex, TEdges, TWeight, TFrontier>(
-        TWeighted weighted, TVertices vertices, int root, PrimState<TVertex, TWeight, TFrontier> state)
+    // Boruvka's algorithm: every tree of the forest takes the lightest edge that leaves it, all of them in one pass over the
+    // edges, so each pass at least halves the number of trees. Two trees may take the same edge, or edges of one weight that
+    // would close a cycle, so an edge is added only while its ends are still apart.
+    /// <summary>
+    /// Finds a minimum spanning forest of an undirected graph over a dense universe by joining every tree to its nearest
+    /// neighbour at once, pass after pass.
+    /// </summary>
+    /// <param name="weighted">The graph's weighted adjacency, each edge stored from both of its ends.</param>
+    /// <param name="vertices">The universe that numbers every vertex.</param>
+    /// <returns>The forest's edges, one tree for each connected part.</returns>
+    public static List<(TVertex A, TVertex B, TWeight Weight)> Boruvka<TWeighted, TVertices, TVertex, TEdges, TWeight>(
+        TWeighted weighted, TVertices vertices)
         where TWeighted : struct, IWeightedSuccessors<TVertex, TEdges, TWeight>
         where TVertices : struct, IDenseVertices<TVertex>
         where TVertex : notnull
         where TEdges : struct, IEdges<TVertex, TWeight>
         where TWeight : IComparable<TWeight>
-        where TFrontier : class, IIndexedPriorityQueue<int, TWeight, MinHeapOrder<TWeight>>
     {
-        state.InTree[root] = true;
-        Relax<TWeighted, TVertices, TVertex, TEdges, TWeight, TFrontier>(weighted, vertices, root, state);
+        var edges = WeightedEdgeCollection.Collect<TWeighted, TVertex, TEdges, TWeight>(
+            weighted, VertexEnumeration.Of<TVertex, TVertices>(vertices));
+        var trees = new DisjointSet(vertices.Count);
+        var forest = new List<(TVertex A, TVertex B, TWeight Weight)>();
 
-        while (state.Frontier.TryPop(out var joined, out var weight))
+        while (true)
         {
-            state.InTree[joined] = true;
-            state.Edges.Add((vertices.VertexAt(state.JoinedFrom[joined]), vertices.VertexAt(joined), weight));
-            Relax<TWeighted, TVertices, TVertex, TEdges, TWeight, TFrontier>(weighted, vertices, joined, state);
-        }
-    }
+            var lightest = new Dictionary<int, (TVertex From, TVertex To, TWeight Weight)>();
 
-    // Offers every edge leaving a newly joined vertex to the frontier: a vertex outside the tree enters at
-    // the edge's weight, or is lowered to it when the edge is cheaper than its current best.
-    private static void Relax<TWeighted, TVertices, TVertex, TEdges, TWeight, TFrontier>(
-        TWeighted weighted, TVertices vertices, int from, PrimState<TVertex, TWeight, TFrontier> state)
-        where TWeighted : struct, IWeightedSuccessors<TVertex, TEdges, TWeight>
-        where TVertices : struct, IDenseVertices<TVertex>
-        where TVertex : notnull
-        where TEdges : struct, IEdges<TVertex, TWeight>
-        where TWeight : IComparable<TWeight>
-        where TFrontier : class, IIndexedPriorityQueue<int, TWeight, MinHeapOrder<TWeight>>
-    {
-        var edges = weighted.Successors(vertices.VertexAt(from));
-
-        for (var i = 0; i < edges.Count; i++)
-        {
-            var (weight, neighbor) = edges.Get(i);
-            var to = vertices.IndexOf(neighbor);
-
-            if (!state.InTree[to])
+            foreach (var edge in edges)
             {
-                Offer(state, to, weight, from);
+                var (one, other) = (trees.Find(vertices.IndexOf(edge.From)), trees.Find(vertices.IndexOf(edge.To)));
+
+                if (one != other)
+                {
+                    Take(one, edge);
+                    Take(other, edge);
+                }
+            }
+
+            if (lightest.Count == 0)
+            {
+                return forest;
+            }
+
+            foreach (var edge in lightest.Values)
+            {
+                var (one, other) = (vertices.IndexOf(edge.From), vertices.IndexOf(edge.To));
+
+                if (!trees.IsConnected(one, other))
+                {
+                    trees.Union(one, other);
+                    forest.Add(edge);
+                }
+            }
+
+            void Take(int tree, (TVertex From, TVertex To, TWeight Weight) edge)
+            {
+                if (!lightest.TryGetValue(tree, out var known) || edge.Weight.CompareTo(known.Weight) < 0)
+                {
+                    lightest[tree] = edge;
+                }
             }
         }
     }
 
-    // A vertex outside the tree enters the frontier at the edge's weight, or is lowered to it when the edge is
-    // cheaper than its current best; either way the edge's tree end becomes the vertex it would join from.
-    private static void Offer<TVertex, TWeight, TFrontier>(PrimState<TVertex, TWeight, TFrontier> state, int to, TWeight weight, int from)
+    // Writes down the edge by which each vertex joined. A root joined by none.
+    private readonly struct TreeEdges<TVertex, TWeight, TVertices>(
+        DenseVertexMap<TVertex, TVertex, TVertices> joinedFrom, List<(TVertex A, TVertex B, TWeight Weight)> edges)
+        : ISearchVisitor<TVertex, TWeight>
         where TVertex : notnull
-        where TWeight : IComparable<TWeight>
-        where TFrontier : class, IIndexedPriorityQueue<int, TWeight, MinHeapOrder<TWeight>>
+        where TVertices : struct, IDenseVertices<TVertex>
     {
-        if (!state.Frontier.Contains(to))
+        private readonly DenseVertexMap<TVertex, TVertex, TVertices> _joinedFrom = joinedFrom;
+
+        public List<(TVertex A, TVertex B, TWeight Weight)> Edges { get; } = edges;
+
+        public bool Visit(TVertex vertex, TWeight value)
         {
-            state.Frontier.Push(to, weight);
-            state.JoinedFrom[to] = from;
-        }
-        else if (weight.CompareTo(state.Frontier.PriorityOf(to)) < 0)
-        {
-            state.Frontier.Update(to, weight);
-            state.JoinedFrom[to] = from;
+            if (_joinedFrom.TryGetValue(vertex, out var from))
+            {
+                Edges.Add((from, vertex, value));
+            }
+
+            return true;
         }
     }
-
-    // The search's state - the frontier, which vertices are in a tree, where each would join from, and the
-    // edges taken - bundled so a step names one parameter.
-    private readonly record struct PrimState<TVertex, TWeight, TFrontier>(
-        TFrontier Frontier, bool[] InTree, int[] JoinedFrom, List<(TVertex A, TVertex B, TWeight Weight)> Edges)
-        where TVertex : notnull
-        where TWeight : IComparable<TWeight>
-        where TFrontier : class, IIndexedPriorityQueue<int, TWeight, MinHeapOrder<TWeight>>;
-
 }

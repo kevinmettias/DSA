@@ -1,4 +1,6 @@
+using DSAExperimentation.Relations.Equivalences;
 using DSAExperimentation.Relations.Graphs.Automata;
+using DSAExperimentation.Relations.Graphs.Reachability;
 
 namespace DSAExperimentation.Relations.Graphs.Automata;
 
@@ -151,36 +153,14 @@ public static class AutomataAlgorithms
     public static SyntacticMonoid SyntacticMonoid(IDeterministicFiniteAutomaton dfa)
     {
         dfa = Minimize(dfa);
-        var alphabet = dfa.Alphabet;
         int[] identity = [.. UsefulStates(dfa).Select((useful, state) => useful ? state : -1)];
 
-        var seen = new Dictionary<string, int> { [TransformKey(identity)] = 0 };
-        var queue = new Queue<int[]>();
-        queue.Enqueue(identity);
+        var actions = ReachableVertices<int[]>.From(
+            [identity], action => dfa.Alphabet.Select(symbol => Followed(action, symbol)), SequenceEquality<int>.Instance);
 
-        while (queue.Count > 0)
-        {
-            var transform = queue.Dequeue();
+        return new SyntacticMonoid(actions.Count, 0);
 
-            foreach (var symbol in alphabet)
-            {
-                var next = new int[dfa.StateCount];
-
-                for (var state = 0; state < dfa.StateCount; state++)
-                {
-                    next[state] = transform[state] < 0 ? -1 : dfa.Transition(transform[state], symbol);
-                }
-
-                var key = TransformKey(next);
-
-                if (seen.TryAdd(key, seen.Count))
-                {
-                    queue.Enqueue(next);
-                }
-            }
-        }
-
-        return new SyntacticMonoid(seen.Count, 0);
+        int[] Followed(int[] action, char symbol) => [.. action.Select(state => state < 0 ? -1 : dfa.Transition(state, symbol))];
     }
 
     /// <summary>Compiles a regular expression to a DFA through an internal epsilon NFA.</summary>
@@ -226,32 +206,13 @@ public static class AutomataAlgorithms
             }
         }
 
-        var reachable = Closure([dfa.StartState], Successors);
-        var productive = Closure(
+        var fromStart = ReachableVertices<int>.From([dfa.StartState], Successors);
+        var toAccepting = ReachableVertices<int>.From(
             Enumerable.Range(0, dfa.StateCount).Where(dfa.IsAccepting), state => predecessors[state]);
-        return [.. reachable.Zip(productive, (first, second) => first && second)];
+        return [.. Enumerable.Range(0, dfa.StateCount).Select(state => fromStart.Contains(state) && toAccepting.Contains(state))];
 
         IEnumerable<int> Successors(int state) =>
             dfa.Alphabet.Select(symbol => dfa.Transition(state, symbol)).Where(target => target >= 0);
-
-        bool[] Closure(IEnumerable<int> seeds, Func<int, IEnumerable<int>> neighbours)
-        {
-            var seen = new bool[dfa.StateCount];
-            var pending = new Stack<int>(seeds);
-            while (pending.TryPop(out var state))
-            {
-                if (!seen[state])
-                {
-                    seen[state] = true;
-                    foreach (var neighbour in neighbours(state))
-                    {
-                        pending.Push(neighbour);
-                    }
-                }
-            }
-
-            return seen;
-        }
     }
 
     private static string BuildSignature(
@@ -274,8 +235,6 @@ public static class AutomataAlgorithms
 
         return signature.ToString();
     }
-
-    private static string TransformKey(IEnumerable<int> transform) => string.Join(",", transform);
 
     private sealed class ThompsonCompiler(IReadOnlyList<char> alphabet)
     {
@@ -399,34 +358,8 @@ public static class AutomataAlgorithms
             return index;
         }
 
-        private int[] Closure(IEnumerable<int> states)
-        {
-            var closure = new SortedSet<int>();
-            var stack = new Stack<int>();
-
-            foreach (var state in states)
-            {
-                if (closure.Add(state))
-                {
-                    stack.Push(state);
-                }
-            }
-
-            while (stack.Count > 0)
-            {
-                var state = stack.Pop();
-
-                foreach (var target in _epsilon[state])
-                {
-                    if (closure.Add(target))
-                    {
-                        stack.Push(target);
-                    }
-                }
-            }
-
-            return [.. closure];
-        }
+        private int[] Closure(IEnumerable<int> states) =>
+            [.. ReachableVertices<int>.From(states, state => _epsilon[state]).InOrder.Order()];
 
         private int NewState()
         {

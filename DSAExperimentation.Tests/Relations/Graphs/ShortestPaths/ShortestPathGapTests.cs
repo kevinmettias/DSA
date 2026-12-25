@@ -12,11 +12,9 @@ public sealed class ShortestPathGapTests
     ];
 
     [Fact]
-    public void WeightedBidirectionalAndIdaStar_MatchDijkstra()
+    public void WeightedBidirectionalAndIdaStar_FindTheShortestDistance()
     {
-        var expected = ShortestPathStrategies.Dijkstra(5, Graph, 0);
-        Assert.Equal(7, expected[4]);
-        Assert.Equal(7, ShortestPathStrategies.BidirectionalDijkstra(5, Graph, 0, 4));
+        Assert.Equal(7, BidirectionalWeightedSearch.Dijkstra(5, Graph, 0, 4));
         Assert.Equal(7, BidirectionalWeightedSearch.AStar(5, Graph, 0, 4, vertex => vertex == 4 ? 0 : 1));
         Assert.Equal(7, IdaStar.ShortestDistance(5, Graph, 0, 4, _ => 0));
         Assert.Equal(int.MaxValue, IdaStar.ShortestDistance(5, [(0, 1, 1)], 0, 4, _ => 0));

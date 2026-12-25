@@ -13,9 +13,9 @@ using IntGraph = DSAExperimentation.Relations.Graphs.Adjacency.WeightedAdjacency
 
 namespace DSAExperimentation.Tests.Relations.Graphs.MinimumSpanningTrees;
 
-// Prim against Kruskal, the strategy it is an alternative to: on random undirected graphs, connected or
+// Prim and Boruvka against Kruskal, the strategy they are alternatives to: on random undirected graphs, connected or
 // not, with tied weights, both forests have the same edge count and the same total weight (ties may pick
-// different edges), and every edge Prim returns is a real edge of the graph at its real weight, with no
+// different edges), and every edge they return is a real edge of the graph at its real weight, with no
 // cycle among them. The frontier is a dimension of its own (program S, S7): a caller-supplied
 // IndexedHeap, reused across graphs, and a KeyedIndexedHeap over hashed maps each grow a forest that holds
 // to the same, and a frontier already holding a key is refused.
@@ -42,6 +42,24 @@ public sealed class PrimTests
             var kruskal = MinimumSpanningTree.Kruskal<IntGraph, ArrayVertices<int>, int, IntEdges, int>(weighted, universe);
 
             AssertSpansLikeKruskal(adjacency, kruskal, prim);
+        }
+    }
+
+    [Fact]
+    public void Boruvka_RandomUndirectedGraphs_MatchesKruskalsCountAndWeightWithValidAcyclicEdges()
+    {
+        var random = new Random(Seed + 2);
+        var universe = new ArrayVertices<int>([.. Enumerable.Range(0, VertexCount)]);
+
+        for (var graph = 0; graph < GraphCount; graph++)
+        {
+            var adjacency = RandomUndirected(random);
+            var weighted = new IntGraph(adjacency);
+
+            AssertSpansLikeKruskal(
+                adjacency,
+                MinimumSpanningTree.Kruskal<IntGraph, ArrayVertices<int>, int, IntEdges, int>(weighted, universe),
+                MinimumSpanningTree.Boruvka<IntGraph, ArrayVertices<int>, int, IntEdges, int>(weighted, universe));
         }
     }
 

@@ -1,3 +1,5 @@
+using DSAExperimentation.Relations.Graphs.Reachability;
+
 namespace DSAExperimentation.Relations.Spaces.Clusters;
 
 /// <summary>Density-based spatial clustering of applications with noise (DBSCAN).</summary>
@@ -15,55 +17,29 @@ public static class Dbscan
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(minimumPoints);
 
         var labels = Enumerable.Repeat(-1, points.Length).ToArray();
-        var visited = new bool[points.Length];
         var cluster = 0;
 
         for (var index = 0; index < points.Length; index++)
         {
-            if (visited[index])
+            if (labels[index] != -1 || !IsCore(Neighbors(points, index, epsilon)))
             {
                 continue;
             }
 
-            visited[index] = true;
-            var neighbors = Neighbors(points, index, epsilon);
-
-            if (neighbors.Count < minimumPoints)
+            // A cluster goes on from its core points alone. A point at its edge stays with the cluster that came first.
+            foreach (var member in ReachableVertices<int>.From([index], NextFrom).InOrder.Where(member => labels[member] == -1))
             {
-                continue;
-            }
-
-            labels[index] = cluster;
-            var queue = new Queue<int>(neighbors);
-            var inQueue = new HashSet<int>(neighbors);
-
-            while (queue.Count > 0)
-            {
-                var current = queue.Dequeue();
-                if (!visited[current])
-                {
-                    visited[current] = true;
-                    var currentNeighbors = Neighbors(points, current, epsilon);
-
-                    if (currentNeighbors.Count >= minimumPoints)
-                    {
-                        foreach (var neighbor in currentNeighbors.Where(inQueue.Add))
-                        {
-                            queue.Enqueue(neighbor);
-                        }
-                    }
-                }
-
-                if (labels[current] == -1)
-                {
-                    labels[current] = cluster;
-                }
+                labels[member] = cluster;
             }
 
             cluster++;
         }
 
         return labels;
+
+        bool IsCore(List<int> neighbours) => neighbours.Count >= minimumPoints;
+
+        IEnumerable<int> NextFrom(int point) => Neighbors(points, point, epsilon) is var neighbours && IsCore(neighbours) ? neighbours : [];
     }
 
     private static List<int> Neighbors(double[][] points, int index, double epsilon)

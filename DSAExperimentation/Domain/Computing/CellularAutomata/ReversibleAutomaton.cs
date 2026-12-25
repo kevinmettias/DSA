@@ -1,4 +1,5 @@
 using System.Numerics;
+using DSAExperimentation.Relations.Graphs.Reachability;
 
 namespace DSAExperimentation.Domain.Computing.CellularAutomata;
 
@@ -35,23 +36,8 @@ public static class ReversibleAutomaton
     public static bool IsSurjective(int rule)
     {
         var next = PairGraph(rule);
-        var apart = Enumerable.Range(0, PairCount).Where(IsSame).SelectMany(pair => next[pair]).Where(pair => !IsSame(pair)).ToHashSet();
-        var waiting = new Stack<int>(apart);
-
-        while (waiting.TryPop(out var pair))
-        {
-            if (next[pair].Any(IsSame))
-            {
-                return false;
-            }
-
-            foreach (var further in next[pair].Where(apart.Add))
-            {
-                waiting.Push(further);
-            }
-        }
-
-        return true;
+        var apart = Enumerable.Range(0, PairCount).Where(IsSame).SelectMany(pair => next[pair]).Where(pair => !IsSame(pair));
+        return !ReachableVertices<int>.TryFind(apart, pair => next[pair], IsSame, out _);
     }
 
     // Two rows that repeat after n cells and have the same next row are a closed path of n steps. Each row makes one with itself, so

@@ -4156,6 +4156,8 @@ confirmed empty by name in the library before being recorded. The families, in p
     deliberately corrupted product with high probability on a seeded matrix.
   - Must not: change an existing contract to admit a new representation (the representation conforms,
     not the contract); reimplement the grid A* engines.
+  - Corrected 2026-12-25 (Program Y): jump-point search, `Theta*` and `D* Lite` were one breadth-first loop under
+    three names. They are `JumpPointSearch`, `AnyAngleSearch` and `RepairedGridDistances` now.
 
 - **W9. The shortest-path and spanning-tree strategy surfaces — DONE** (`c15e09657`).
   - Change: DSA holds one representative for several graph families, and this item adds the strategy
@@ -4176,6 +4178,8 @@ confirmed empty by name in the library before being recorded. The families, in p
   - Must not: change the existing single-representative contracts to admit the new strategies (the
     strategies conform, not the contract); port the road-network preprocessing as a benchmark-only
     harness (the structure itself is the study).
+  - Corrected 2026-12-25 (Program Y): the contraction hierarchy added its shortcuts and then searched the whole graph from
+    the source. `ContractionHierarchy` climbs from both ends now.
 
 - **W10. Allocation and storage primitives — buddy allocator, segregated free lists, slot map — DONE** (`244410d62`).
   - Change: extend the existing `Transitions/Allocation/` family (which already has first/best/
@@ -5295,6 +5299,25 @@ reason.
 - **What stays apart.** A modulus that is not prime has residues without an inverse, and so do the integers.
   `ResidueRingLinearSystem` and `AbelianInvariants` diagonalize instead, by Bézout's coefficients: another algorithm, still
   written twice.
+
+**Searching a graph, written once 2026-12-25.** Shortest, widest and cheapest paths, the fewest steps, arrival times and
+Prim's tree were ten loops in ten files. Four more were private copies in files of strategies. All of them take an open
+vertex, look along its edges and keep the better ways. `GraphSearch` is that loop, and a search is what it passes in: which
+open vertex comes next, what one more edge does to a way, and what ends it.
+
+- **Everything reached from here, once.** Nineteen loops in fifteen files had a queue or a stack and a set of what was seen: the
+  states of an automaton, the images of a weight, the objects a collector keeps, the resting places of a piece. Eighteen call
+  `ReachableVertices` now, and the rank of a graphic matroid counts the unions of a disjoint set instead.
+- **Five names said more than the code did.** On a board, A*, jump points, any-angle paths and the repaired distances were
+  one breadth-first loop. The contraction hierarchy searched the whole graph. Each is the algorithm it is named for now,
+  checked against flooding, clipping or relaxation written out in its test.
+- **One answer was wrong.** The shortest simple paths were priced by the first of several edges between two vertices, not
+  by the lightest.
+- **What stays apart.** A loop that carries something else along an edge keeps its own: colours and turns that must agree,
+  the residual edge of a flow, a coset that is merged on the way. So do the tree and region walks, whose frames are
+  measured, and the walk engines, which come next.
+- **Timings owed.** Dijkstra, A*, decrease-key, Prim, the semiring search and the arrival times on a grid go through the
+  shared loop unmeasured. An older note put `GridEarliestArrival` at 5 to 11% for a call that is not inlined.
 
 **The computations, the mechanisms and the mathematics, moved 2026-12-25.** `Algorithms/`, `Mechanisms/` and
 `Domain/Mathematics/` are gone, 1,765 files in one step, because the mathematics of space and the computations over it

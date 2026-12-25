@@ -1,3 +1,9 @@
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps;
+using DSAExperimentation.Relations.Graphs.Adjacency;
+using DSAExperimentation.Relations.Graphs.Properties;
+using DSAExperimentation.Relations.Graphs.Searching;
+using DSAExperimentation.Relations.Orders.PriorityQueues;
+
 namespace DSAExperimentation.Relations.Graphs.ShortestPaths;
 
 /// <summary>Weighted bidirectional Dijkstra and A* shortest-path searches.</summary>
@@ -31,6 +37,9 @@ public static class BidirectionalWeightedSearch
     // Either key alone bounds every path its own search has yet to finish. Without a heuristic the keys are distances,
     // and a path neither search has found leaves both frontiers, so it costs at least their sum. With one, the forward
     // key already counts the way to the target, and adding the backward key would count part of it twice.
+    //
+    // A path is found when the second of the two searches takes a vertex on it that the first has reached. Every edge of a
+    // shortest path joins two such vertices once each search has gone past its end of the edge, so none is missed.
     private static int Search(
         int vertexCount,
         IReadOnlyList<(int From, int To, int Weight)> edges,
@@ -47,114 +56,79 @@ public static class BidirectionalWeightedSearch
             throw new ArgumentOutOfRangeException(nameof(source));
         }
 
-        if (source == target)
+        if (edges.Any(edge => edge.Weight < 0))
         {
-            return 0;
+            throw new ArgumentException("Weighted search needs nonnegative edges.", nameof(edges));
         }
 
-        var forward = new List<(int To, int Weight)>[vertexCount];
-        var backward = new List<(int To, int Weight)>[vertexCount];
-        for (var index = 0; index < vertexCount; index++)
-        {
-            forward[index] = [];
-            backward[index] = [];
-        }
-
-        foreach (var (from, to, weight) in edges)
-        {
-            if (weight < 0)
-            {
-                throw new ArgumentException("Weighted search needs nonnegative edges.", nameof(edges));
-            }
-
-            forward[from].Add((to, weight));
-            backward[to].Add((from, weight));
-        }
-
-        var forwardDistance = new int[vertexCount];
-        var backwardDistance = new int[vertexCount];
-        Array.Fill(forwardDistance, int.MaxValue);
-        Array.Fill(backwardDistance, int.MaxValue);
-        var forwardQueue = new PriorityQueue<int, int>();
-        var backwardQueue = new PriorityQueue<int, int>();
-        forwardDistance[source] = 0;
-        backwardDistance[target] = 0;
-        forwardQueue.Enqueue(source, heuristic(source));
-        backwardQueue.Enqueue(target, 0);
+        var forward = new Side(new(vertexCount, edges), source, heuristic);
+        var backward = new Side(new(vertexCount, [.. edges.Select(edge => (edge.To, edge.From, edge.Weight))]), target, static _ => 0);
         var best = int.MaxValue;
 
-        while (forwardQueue.Count > 0 && backwardQueue.Count > 0)
+        while (forward.TryPeekKey(out var forwardKey) && backward.TryPeekKey(out var backwardKey))
         {
-            forwardQueue.TryPeek(out var forwardVertex, out var forwardKey);
-            backwardQueue.TryPeek(out var backwardVertex, out var backwardKey);
             var unfoundPathCost = keysAreDistances ? (long)forwardKey + backwardKey : Math.Max(forwardKey, backwardKey);
             if (unfoundPathCost >= best)
             {
                 break;
             }
 
-            if (forwardKey <= backwardKey)
+            var (side, other) = forwardKey <= backwardKey ? (forward, backward) : (backward, forward);
+            if (side.TryGoOn(out var vertex, out var distance) && other.TryGetDistance(vertex, out var rest))
             {
-                forwardQueue.Dequeue();
-                if (forwardKey != forwardDistance[forwardVertex] + heuristic(forwardVertex))
-                {
-                    continue;
-                }
-
-                if (backwardDistance[forwardVertex] != int.MaxValue)
-                {
-                    best = Math.Min(best, forwardDistance[forwardVertex] + backwardDistance[forwardVertex]);
-                }
-
-                foreach (var (next, weight) in forward[forwardVertex])
-                {
-                    var candidate = forwardDistance[forwardVertex] + weight;
-                    if (candidate >= forwardDistance[next])
-                    {
-                        continue;
-                    }
-
-                    forwardDistance[next] = candidate;
-                    if (backwardDistance[next] != int.MaxValue)
-                    {
-                        best = Math.Min(best, candidate + backwardDistance[next]);
-                    }
-
-                    forwardQueue.Enqueue(next, candidate + heuristic(next));
-                }
-            }
-            else
-            {
-                backwardQueue.Dequeue();
-                if (backwardKey != backwardDistance[backwardVertex])
-                {
-                    continue;
-                }
-
-                if (forwardDistance[backwardVertex] != int.MaxValue)
-                {
-                    best = Math.Min(best, forwardDistance[backwardVertex] + backwardDistance[backwardVertex]);
-                }
-
-                foreach (var (next, weight) in backward[backwardVertex])
-                {
-                    var candidate = backwardDistance[backwardVertex] + weight;
-                    if (candidate >= backwardDistance[next])
-                    {
-                        continue;
-                    }
-
-                    backwardDistance[next] = candidate;
-                    if (forwardDistance[next] != int.MaxValue)
-                    {
-                        best = Math.Min(best, forwardDistance[next] + candidate);
-                    }
-
-                    backwardQueue.Enqueue(next, candidate);
-                }
+                best = Math.Min(best, distance + rest);
             }
         }
 
         return best;
+    }
+
+    // One of the two searches. A heuristic need only never be too large, so a vertex may open again.
+    private sealed class Side
+    {
+        private readonly CompressedWeightedSuccessors<int> _edges;
+        private readonly Heap<(int Node, int Priority), ByPriorityOrder<int, int>> _queue = new();
+        private readonly DenseVertexMap<int, int, DenseRangeVertices> _distances;
+        private ReopenableVertices<
+            int, int, int, WithEstimate, LesserNumber<int>, Heap<(int Node, int Priority), ByPriorityOrder<int, int>>,
+            DenseVertexMap<int, int, DenseRangeVertices>> _open;
+
+        public Side(CompressedWeightedGraph<int> graph, int start, Func<int, int> heuristic)
+        {
+            _edges = new(graph);
+            _distances = new(new(graph.VertexCount));
+            _open = new(_queue, new(heuristic), _distances);
+            _open.Offer(start, 0);
+        }
+
+        public bool TryPeekKey(out int key)
+        {
+            var isAny = _queue.TryPeek(out var entry);
+            key = entry.Priority;
+            return isAny;
+        }
+
+        public bool TryGetDistance(int vertex, out int distance) => _distances.TryGetValue(vertex, out distance);
+
+        public bool TryGoOn(out int vertex, out int distance)
+        {
+            if (!_open.TryTake(out vertex, out distance))
+            {
+                return false;
+            }
+
+            GraphSearch.GoOnFrom<
+                int, CompressedWeightedEdges<int>, int, int, CompressedWeightedSuccessors<int>, WeightSum<int>,
+                ReopenableVertices<
+                    int, int, int, WithEstimate, LesserNumber<int>, Heap<(int Node, int Priority), ByPriorityOrder<int, int>>,
+                    DenseVertexMap<int, int, DenseRangeVertices>>,
+                DiscardingVertexSink<int, int>>(vertex, distance, _edges, default, ref _open, default);
+            return true;
+        }
+    }
+
+    private readonly struct WithEstimate(Func<int, int> heuristic) : ISearchKey<int, int, int>
+    {
+        public int KeyOf(int vertex, int value) => value + heuristic(vertex);
     }
 }

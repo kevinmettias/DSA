@@ -1,4 +1,6 @@
 using System.Numerics;
+using DSAExperimentation.Relations.Equivalences;
+using DSAExperimentation.Relations.Graphs.Reachability;
 
 namespace DSAExperimentation.Operations.Modules.LieAlgebras;
 
@@ -55,23 +57,10 @@ public sealed class RootSystem
     public IReadOnlyList<int[]> Orbit(IReadOnlyList<int> weight)
     {
         RequireWeight(weight);
-        var found = new Dictionary<string, int[]> { [Key(weight)] = [.. weight] };
-        var waiting = new Queue<int[]>(found.Values);
+        return ReachableVertices<int[]>.From([[.. weight]], Reflections, SequenceEquality<int>.Instance).InOrder;
 
-        while (waiting.TryDequeue(out var current))
-        {
-            for (var simple = 0; simple < Rank; simple++)
-            {
-                int[] image = [.. current.Select((value, index) => value - (current[simple] * _cartan[index, simple]))];
-
-                if (found.TryAdd(Key(image), image))
-                {
-                    waiting.Enqueue(image);
-                }
-            }
-        }
-
-        return [.. found.Values];
+        IEnumerable<int[]> Reflections(int[] current) =>
+            Enumerable.Range(0, Rank).Select(simple => (int[])[.. current.Select((value, index) => value - (current[simple] * _cartan[index, simple]))]);
     }
 
     /// <summary>The weight of a root: the numbers 2(β, α_i)/(α_i, α_i).</summary>

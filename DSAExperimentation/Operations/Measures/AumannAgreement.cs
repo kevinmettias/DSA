@@ -1,3 +1,5 @@
+using DSAExperimentation.Relations.Graphs.Reachability;
+
 namespace DSAExperimentation.Operations.Measures;
 
 /// <summary>Finite Aumann agreement and common-knowledge posterior checks.</summary>
@@ -67,33 +69,12 @@ public static class AumannAgreement
             throw new ArgumentOutOfRangeException(nameof(world));
         }
 
-        var visited = new bool[worlds];
-        var queue = new Queue<int>();
-        visited[world] = true;
-        queue.Enqueue(world);
-        while (queue.Count > 0)
-        {
-            var current = queue.Dequeue();
-            for (var target = 0; target < worlds; target++)
-            {
-                if (visited[target])
-                {
-                    continue;
-                }
-
-                foreach (var partition in partitions)
-                {
-                    if (partition[current] == partition[target])
-                    {
-                        visited[target] = true;
-                        queue.Enqueue(target);
-                        break;
-                    }
-                }
-            }
-        }
-
-        return Enumerable.Range(0, worlds).Where(index => visited[index]).ToArray();
+        return
+        [
+            .. ReachableVertices<int>.From(
+                [world],
+                current => Enumerable.Range(0, worlds).Where(other => partitions.Any(partition => partition[current] == partition[other]))).InOrder.Order(),
+        ];
     }
 
     /// <summary>Checks whether an agent's posterior is constant on its information cell.</summary>

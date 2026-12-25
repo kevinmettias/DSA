@@ -19,7 +19,7 @@ namespace DSAExperimentation.Relations.Graphs.ShortestPaths;
 // past either end of the type wraps - past the maximum to a large negative distance, past the
 // minimum to a large positive one - and the comparison then trusts the wrapped value.
 //
-// Doesn't share Dijkstra/AStar's Explore/Traverse/RelaxNeighbors engine - there's no priority
+// Is no caller of GraphSearch, the loop Dijkstra and A* are callers of - there's no priority
 // queue, no settled set, no single shared "one algorithm, one injected axis" shape to close
 // over (contrast ShortestPath.cs's own AStar-is-Dijkstra-closed-over-a-heuristic framing) - so
 // this stays its own file/class rather than a third method on ShortestPath, even though it

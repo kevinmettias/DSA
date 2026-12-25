@@ -2,8 +2,8 @@ using System.Numerics;
 using DSAExperimentation.Relations.Graphs;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps;
 using DSAExperimentation.Relations.Graphs.Properties;
+using DSAExperimentation.Relations.Graphs.Searching;
 using DSAExperimentation.Relations.Orders.PriorityQueues;
-
 
 namespace DSAExperimentation.Relations.Graphs.ShortestPaths;
 
@@ -74,45 +74,16 @@ public static partial class ShortestPath
         QueueWorkspace.RequireEmptyFrontier(frontier.Count, nameof(frontier));
 
         var distances = new DenseVertexMap<TVertex, TWeight, TVertices>(vertices);
-        var settled = new bool[vertices.Count];
-        frontier.Push(vertices.IndexOf(source), TWeight.Zero);
+        var open = new IndexedVertices<TVertex, TWeight, int, DenseKeying<TVertex, TVertices>, MinHeapOrder<TWeight>, TFrontier, DenseVertexMap<TVertex, TWeight, TVertices>>(
+            frontier, new(vertices), distances);
+        var everywhere = default(EveryVertex<TVertex, TWeight>);
+        open.Offer(source, TWeight.Zero);
 
-        while (frontier.TryPop(out var index, out var distance))
-        {
-            settled[index] = true;
-            var vertex = vertices.VertexAt(index);
-            distances.Set(vertex, distance);
-
-            var edges = weighted.Successors(vertex);
-
-            for (var i = 0; i < edges.Count; i++)
-            {
-                var (weight, neighbor) = edges.Get(i);
-                var next = vertices.IndexOf(neighbor);
-
-                if (!settled[next])
-                {
-                    OfferDistance<TWeight, TFrontier>(frontier, next, distance + weight);
-                }
-            }
-        }
+        GraphSearch.Run<
+            TVertex, TEdges, TWeight, TWeight, TWeighted, WeightSum<TWeight>,
+            IndexedVertices<TVertex, TWeight, int, DenseKeying<TVertex, TVertices>, MinHeapOrder<TWeight>, TFrontier, DenseVertexMap<TVertex, TWeight, TVertices>>,
+            EveryVertex<TVertex, TWeight>, DiscardingVertexSink<TVertex, TVertex>>(weighted, default, ref open, ref everywhere, default);
 
         return distances;
-    }
-
-    // An unsettled vertex enters the frontier at the candidate distance, or is lowered to it when the candidate
-    // beats its best known one.
-    private static void OfferDistance<TWeight, TFrontier>(TFrontier frontier, int vertex, TWeight candidate)
-        where TWeight : INumber<TWeight>, IMinMaxValue<TWeight>
-        where TFrontier : class, IIndexedPriorityQueue<int, TWeight, MinHeapOrder<TWeight>>
-    {
-        if (!frontier.Contains(vertex))
-        {
-            frontier.Push(vertex, candidate);
-        }
-        else if (candidate < frontier.PriorityOf(vertex))
-        {
-            frontier.Update(vertex, candidate);
-        }
     }
 }

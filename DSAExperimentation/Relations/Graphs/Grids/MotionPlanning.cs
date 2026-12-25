@@ -1,3 +1,5 @@
+using DSAExperimentation.Relations.Graphs.Reachability;
+
 namespace DSAExperimentation.Relations.Graphs.Grids;
 
 /// <summary>Configuration-space motion planning over a grid: obstacle inflation and shortest-path search.</summary>
@@ -65,33 +67,11 @@ public static class MotionPlanning
             return null;
         }
 
-        var previous = new Dictionary<(int Row, int Column), (int Row, int Column)>();
-        var queue = new Queue<(int Row, int Column)>();
-        queue.Enqueue(start);
-        previous[start] = start;
+        return ReachableVertices<(int Row, int Column)>.TryFind([start], FreeBeside, cell => cell == goal, out var path) ? path : null;
 
-        while (queue.Count > 0)
-        {
-            var current = queue.Dequeue();
-            if (current == goal)
-            {
-                return Reconstruct(previous, start, goal);
-            }
-
-            foreach (var (dr, dc) in Neighbors)
-            {
-                var next = (Row: current.Row + dr, Column: current.Column + dc);
-                if (Inside(next, rows, columns)
-                    && !configurationSpace[next.Row, next.Column]
-                    && !previous.ContainsKey(next))
-                {
-                    previous[next] = current;
-                    queue.Enqueue(next);
-                }
-            }
-        }
-
-        return null;
+        IEnumerable<(int Row, int Column)> FreeBeside((int Row, int Column) cell) =>
+            Neighbors.Select(step => (Row: cell.Row + step.Dr, Column: cell.Column + step.Dc))
+                .Where(next => Inside(next, rows, columns) && !configurationSpace[next.Row, next.Column]);
     }
 
     private static readonly (int Dr, int Dc)[] Neighbors =
@@ -101,24 +81,4 @@ public static class MotionPlanning
 
     private static bool Inside((int Row, int Column) cell, int rows, int columns) =>
         cell.Row >= 0 && cell.Row < rows && cell.Column >= 0 && cell.Column < columns;
-
-    private static IReadOnlyList<(int Row, int Column)> Reconstruct(
-        Dictionary<(int Row, int Column), (int Row, int Column)> previous,
-        (int Row, int Column) start,
-        (int Row, int Column) goal)
-    {
-        var path = new List<(int Row, int Column)>();
-
-        for (var current = goal; ; current = previous[current])
-        {
-            path.Add(current);
-            if (current == start)
-            {
-                break;
-            }
-        }
-
-        path.Reverse();
-        return path;
-    }
 }

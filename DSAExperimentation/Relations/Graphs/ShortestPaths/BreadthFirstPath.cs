@@ -1,4 +1,5 @@
-using DSAExperimentation.Relations.Graphs;
+using DSAExperimentation.Relations.Graphs.Properties;
+using DSAExperimentation.Relations.Graphs.Searching;
 
 namespace DSAExperimentation.Relations.Graphs.ShortestPaths;
 
@@ -22,39 +23,12 @@ public static class BreadthFirstPath
         where TVertex : notnull
         where TChildren : struct, IChildren<TVertex>
     {
-        if (EqualityComparer<TVertex>.Default.Equals(source, target))
-        {
-            return [source];
-        }
+        var steps = new HashVertexMap<TVertex, int>();
+        var predecessors = new HashVertexMap<TVertex, TVertex>();
+        FewestSteps.From<
+            TVertex, TChildren, TSuccessors, HashVertexMap<TVertex, int>, UntilVertex<TVertex, int>, HashVertexMap<TVertex, TVertex>>(
+            successors, [source], steps, new(target), predecessors);
 
-        var reached = new HashSet<TVertex> { source };
-        var predecessors = new Dictionary<TVertex, TVertex>();
-        var frontier = new Queue<TVertex>([source]);
-
-        while (frontier.TryDequeue(out var vertex))
-        {
-            var children = successors.Successors(vertex);
-
-            for (var index = 0; index < children.Count; index++)
-            {
-                var child = children.Get(index);
-
-                if (!reached.Add(child))
-                {
-                    continue;
-                }
-
-                predecessors.Add(child, vertex);
-
-                if (EqualityComparer<TVertex>.Default.Equals(child, target))
-                {
-                    return ShortestPath.Path(predecessors, source, target);
-                }
-
-                frontier.Enqueue(child);
-            }
-        }
-
-        return [];
+        return steps.TryGetValue(target, out _) ? ShortestPath.Path(predecessors.Values, source, target) : [];
     }
 }

@@ -1,8 +1,9 @@
 using System.Numerics;
 using DSAExperimentation.Operations.Semirings;
-using DSAExperimentation.Relations.Graphs;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees;
 using DSAExperimentation.Relations.Graphs.Adjacency;
+using DSAExperimentation.Relations.Graphs.Reachability;
+using DSAExperimentation.Relations.Graphs;
 using DSAExperimentation.Transformations.LinearMaps.Spectra;
 
 namespace DSAExperimentation.Domain.Computing.CellularAutomata;
@@ -69,7 +70,7 @@ public sealed class SubshiftOfFiniteType
     public bool IsEmpty => _blocks.Count == 0;
 
     /// <summary>Whether any two words that occur can occur in one row, the second after the first.</summary>
-    public bool IsIrreducible => !IsEmpty && Enumerable.Range(0, _next.Length).All(start => ReachableFrom(start).Count == _next.Length);
+    public bool IsIrreducible => !IsEmpty && Enumerable.Range(0, _next.Length).All(start => ReachableVertices<int>.From(_next[start], block => _next[block]).Count == _next.Length);
 
     /// <summary>Whether a word contains none of the forbidden ones.</summary>
     /// <param name="word">The symbols.</param>
@@ -171,23 +172,4 @@ public sealed class SubshiftOfFiniteType
             UnitEdges<PlusTimes<BigInteger>, BigInteger, OffsetChildren>,
             UnitWeights<PlusTimes<BigInteger>, BigInteger, OffsetChildren, AdjacencyArraySuccessors>>(
             new(new(_next)), counts, _next.Length);
-
-    private HashSet<int> ReachableFrom(int start)
-    {
-        var reached = new HashSet<int>();
-        var waiting = new Stack<int>(_next[start]);
-
-        while (waiting.TryPop(out var block))
-        {
-            if (reached.Add(block))
-            {
-                foreach (var next in _next[block])
-                {
-                    waiting.Push(next);
-                }
-            }
-        }
-
-        return reached;
-    }
 }

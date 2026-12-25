@@ -1,6 +1,7 @@
 using DSAExperimentation.Domain.Computing.FloatingPoint;
 using DSAExperimentation.Operations.Modules;
 using DSAExperimentation.Operations.Semirings.Rings.Fields;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.DisjointSets;
 using DSAExperimentation.Relations.Graphs;
 using DSAExperimentation.Transformations.LinearMaps.Elimination;
 using System.Numerics;
@@ -545,12 +546,8 @@ public sealed class GraphicMatroid<TVertex> : IMatroid<int>
     public int Rank(IReadOnlyList<int> elements)
     {
         ArgumentNullException.ThrowIfNull(elements);
-        var adjacency = new Dictionary<TVertex, List<TVertex>>();
-
-        foreach (var vertex in _vertices)
-        {
-            adjacency[vertex] = [];
-        }
+        var trees = new KeyedDisjointSet<TVertex>(_vertices);
+        var joined = 0;
 
         foreach (var index in elements.Distinct())
         {
@@ -561,47 +558,18 @@ public sealed class GraphicMatroid<TVertex> : IMatroid<int>
 
             var edge = _edges[index];
 
-            if (!adjacency.TryGetValue(edge.First, out var firstNeighbors)
-                || !adjacency.TryGetValue(edge.Second, out var secondNeighbors))
+            if (!trees.HasKey(edge.First) || !trees.HasKey(edge.Second))
             {
                 throw new ArgumentException("An edge endpoint is not a vertex of the graph.", nameof(elements));
             }
 
-            firstNeighbors.Add(edge.Second);
-            secondNeighbors.Add(edge.First);
-        }
-
-        var visited = new HashSet<TVertex>();
-        var components = 0;
-
-        foreach (var start in _vertices)
-        {
-            if (!visited.Add(start))
+            if (!trees.IsConnected(edge.First, edge.Second))
             {
-                continue;
-            }
-
-            components++;
-            var stack = new Stack<TVertex>();
-            stack.Push(start);
-
-            while (stack.Count > 0)
-            {
-                var current = stack.Pop();
-                var children = new ListChildren<TVertex>(adjacency[current]);
-
-                for (var index = 0; index < children.Count; index++)
-                {
-                    var next = children.Get(index);
-
-                    if (visited.Add(next))
-                    {
-                        stack.Push(next);
-                    }
-                }
+                trees.TryUnion(edge.First, edge.Second);
+                joined++;
             }
         }
 
-        return _vertices.Count - components;
+        return joined;
     }
 }

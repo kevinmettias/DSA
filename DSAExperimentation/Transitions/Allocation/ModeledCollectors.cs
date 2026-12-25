@@ -1,3 +1,5 @@
+using DSAExperimentation.Relations.Graphs.Reachability;
+
 namespace DSAExperimentation.Transitions.Allocation;
 
 /// <summary>A modeled object graph with root references, not CLR memory.</summary>
@@ -50,25 +52,7 @@ public sealed class ModeledObjectGraph
     /// <returns>The reachable object ids.</returns>
     public HashSet<int> Reachable()
     {
-        var visited = new HashSet<int>();
-        var stack = new Stack<int>(_roots);
-
-        while (stack.Count > 0)
-        {
-            var current = stack.Pop();
-
-            if (!visited.Add(current))
-            {
-                continue;
-            }
-
-            foreach (var target in _edges[current])
-            {
-                stack.Push(target);
-            }
-        }
-
-        return visited;
+        return [.. ReachableVertices<int>.From(_roots, id => _edges[id]).InOrder];
     }
 
     /// <summary>Outgoing references of an object.</summary>
@@ -280,46 +264,9 @@ public sealed class GenerationalCollector
     /// <returns>The reclaimed nursery object ids.</returns>
     public IReadOnlyList<int> CollectNursery()
     {
-        var reachable = new HashSet<int>();
-        var stack = new Stack<int>();
-
-        foreach (var root in _roots)
-        {
-            if (_nursery.Contains(root) && reachable.Add(root))
-            {
-                stack.Push(root);
-            }
-        }
-
-        foreach (var targets in _remembered.Values)
-        {
-            foreach (var target in targets)
-            {
-                if (_nursery.Contains(target) && reachable.Add(target))
-                {
-                    stack.Push(target);
-                }
-            }
-        }
-
-        while (stack.Count > 0)
-        {
-            var current = stack.Pop();
-
-            if (!_edges.TryGetValue(current, out var targets))
-            {
-                continue;
-            }
-
-            foreach (var target in targets)
-            {
-                if (_nursery.Contains(target) && reachable.Add(target))
-                {
-                    stack.Push(target);
-                }
-            }
-        }
-
+        var reachable = ReachableVertices<int>.From(
+            _roots.Concat(_remembered.Values.SelectMany(targets => targets)).Where(_nursery.Contains),
+            id => _edges.TryGetValue(id, out var targets) ? targets.Where(_nursery.Contains) : []);
         var reclaimed = _nursery.Where(id => !reachable.Contains(id)).Order().ToList();
 
         foreach (var id in reclaimed)

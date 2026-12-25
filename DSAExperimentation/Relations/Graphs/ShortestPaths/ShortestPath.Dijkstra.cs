@@ -8,7 +8,7 @@ namespace DSAExperimentation.Relations.Graphs.ShortestPaths;
 // The topology-shaped Dijkstra overloads (ARCHITECTURE §13.1): the family's single engine, entered with
 // the exhaustive goal (no target, priority the distance alone) over a static edge topology, with the optional frontier and
 // predecessor map the shape can carry. The weighted-instance shape is in the sibling file, and the
-// engine itself - Explore, Traverse, RelaxNeighbors and the search state - in ShortestPath.cs.
+// call of the shared loop, GraphSearch - in ShortestPath.cs.
 public static partial class ShortestPath
 {
 

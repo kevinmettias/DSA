@@ -1,3 +1,5 @@
+using DSAExperimentation.Relations.Graphs.Reachability;
+
 namespace DSAExperimentation.Relations.Graphs.Metrics;
 
 // Finite centrality measures over small dense/directed inputs, plus transitive closure and
@@ -18,48 +20,26 @@ public static class Centrality
 
         for (var source = 0; source < vertexCount; source++)
         {
-            var distances = Enumerable.Repeat(-1, vertexCount).ToArray();
+            var reached = ReachableVertices<int>.From([source], vertex => adjacency[vertex]);
             var paths = new double[vertexCount];
-            var predecessors = new List<int>[vertexCount];
-            for (var vertex = 0; vertex < vertexCount; vertex++) predecessors[vertex] = [];
-            var stack = new Stack<int>();
-            var queue = new Queue<int>();
-            distances[source] = 0;
-            paths[source] = 1;
-            queue.Enqueue(source);
-
-            while (queue.Count > 0)
-            {
-                var current = queue.Dequeue();
-                stack.Push(current);
-                foreach (var next in adjacency[current])
-                {
-                    if (distances[next] < 0)
-                    {
-                        distances[next] = distances[current] + 1;
-                        queue.Enqueue(next);
-                    }
-                    if (distances[next] == distances[current] + 1)
-                    {
-                        paths[next] += paths[current];
-                        predecessors[next].Add(current);
-                    }
-                }
-            }
-
             var dependency = new double[vertexCount];
-            while (stack.Count > 0)
+            paths[source] = 1;
+
+            foreach (var vertex in reached.InOrder)
             {
-                var vertex = stack.Pop();
-                foreach (var predecessor in predecessors[vertex])
+                foreach (var next in OneStepFarther(vertex))
                 {
-                    dependency[predecessor] += paths[predecessor] / paths[vertex] * (1.0 + dependency[vertex]);
-                }
-                if (vertex != source)
-                {
-                    scores[vertex] += dependency[vertex];
+                    paths[next] += paths[vertex];
                 }
             }
+
+            foreach (var vertex in reached.InOrder.Reverse())
+            {
+                dependency[vertex] = OneStepFarther(vertex).Sum(next => paths[vertex] / paths[next] * (1.0 + dependency[next]));
+                scores[vertex] += vertex == source ? 0 : dependency[vertex];
+            }
+
+            IEnumerable<int> OneStepFarther(int vertex) => adjacency[vertex].Where(next => reached.StepsTo(next) == reached.StepsTo(vertex) + 1);
         }
 
         for (var vertex = 0; vertex < vertexCount; vertex++) scores[vertex] /= 2.0;
@@ -172,26 +152,8 @@ public static class Centrality
 
     private static int[] BfsDistances(List<int>[] adjacency, int source, int vertexCount)
     {
-        var distances = Enumerable.Repeat(int.MaxValue, vertexCount).ToArray();
-        distances[source] = 0;
-        var queue = new Queue<int>();
-        queue.Enqueue(source);
-
-        while (queue.Count > 0)
-        {
-            var current = queue.Dequeue();
-
-            foreach (var next in adjacency[current])
-            {
-                if (distances[next] == int.MaxValue)
-                {
-                    distances[next] = distances[current] + 1;
-                    queue.Enqueue(next);
-                }
-            }
-        }
-
-        return distances;
+        var reached = ReachableVertices<int>.From([source], vertex => adjacency[vertex]);
+        return [.. Enumerable.Range(0, vertexCount).Select(vertex => reached.StepsTo(vertex) ?? int.MaxValue)];
     }
 
     private static List<int>[] BuildPredecessors(

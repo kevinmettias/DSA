@@ -2,6 +2,7 @@ using DSAExperimentation.Operations.Semirings;
 using DSAExperimentation.Relations.Graphs;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps;
 using DSAExperimentation.Relations.Graphs.Properties;
+using DSAExperimentation.Relations.Graphs.Searching;
 using DSAExperimentation.Relations.Orders.PriorityQueues;
 
 namespace DSAExperimentation.Relations.Graphs.Paths;
@@ -175,44 +176,13 @@ public static class SemiringPathSearch
         where TFrontier : class, IIndexedPriorityQueue<TKey, Element, SemiringOrder<TSemiring, Element>>
         where TBest : struct, IVertexMap<TVertex, Element>
     {
-        frontier.Push(keying.KeyOf(source), TSemiring.One);
+        var open = new IndexedVertices<TVertex, Element, TKey, TKeying, SemiringOrder<TSemiring, Element>, TFrontier, TBest>(frontier, keying, best);
+        var everywhere = default(EveryVertex<TVertex, Element>);
+        open.Offer(source, TSemiring.One);
 
-        while (frontier.TryPop(out var key, out var value))
-        {
-            var vertex = keying.VertexOf(key);
-            best.Set(vertex, value);
-
-            var edges = weighted.Successors(vertex);
-
-            for (var i = 0; i < edges.Count; i++)
-            {
-                var (edgeValue, neighbor) = edges.Get(i);
-
-                // A vertex with a best value was popped, so it is settled and never entered again.
-                if (best.TryGetValue(neighbor, out _))
-                {
-                    continue;
-                }
-
-                var next = keying.KeyOf(neighbor);
-                var candidate = TSemiring.Multiply(value, edgeValue);
-
-                // Zero is no path at all - an edge that annihilates, or a min-plus sum past the type - so
-                // it never reaches the vertex.
-                if (EqualityComparer<Element>.Default.Equals(candidate, TSemiring.Zero))
-                {
-                    continue;
-                }
-
-                if (!frontier.Contains(next))
-                {
-                    frontier.Push(next, candidate);
-                }
-                else if (SemiringOrder<TSemiring, Element>.HasPriority(candidate, frontier.PriorityOf(next)))
-                {
-                    frontier.Update(next, candidate);
-                }
-            }
-        }
+        GraphSearch.Run<
+            TVertex, TEdges, Element, Element, TWeighted, SemiringProduct<TSemiring, Element>,
+            IndexedVertices<TVertex, Element, TKey, TKeying, SemiringOrder<TSemiring, Element>, TFrontier, TBest>,
+            EveryVertex<TVertex, Element>, DiscardingVertexSink<TVertex, TVertex>>(weighted, default, ref open, ref everywhere, default);
     }
 }

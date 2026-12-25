@@ -1,6 +1,7 @@
 using DSAExperimentation.Products.Sequences.Deques;
 using DSAExperimentation.Relations.Graphs;
 using DSAExperimentation.Relations.Graphs.Properties;
+using DSAExperimentation.Relations.Graphs.Searching;
 
 namespace DSAExperimentation.Relations.Graphs.ShortestPaths;
 
@@ -24,9 +25,6 @@ namespace DSAExperimentation.Relations.Graphs.ShortestPaths;
 /// <summary>Single-source shortest paths over edges weighted 0 or 1, by a double-ended queue in place of a priority queue.</summary>
 public static class ZeroOneBreadthFirstDistances
 {
-    private const int FreeStep = 0;
-    private const int UnitStep = 1;
-
     /// <summary>Finds the shortest distance from the source to every vertex it reaches over 0- and 1-weighted edges.</summary>
     /// <param name="weighted">The graph's weighted adjacency, every edge weighing 0 or 1.</param>
     /// <param name="source">The vertex every distance is measured from.</param>
@@ -109,54 +107,14 @@ public static class ZeroOneBreadthFirstDistances
         where TDeque : class, IDeque<(TVertex Vertex, int Distance)>
         where TDistances : struct, IVertexMap<TVertex, int>
     {
-        distances.Set(source, 0);
-        frontier.PushFront((source, 0));
+        var open = new DequeVertices<TVertex, TDeque, TDistances>(frontier, distances);
+        var everywhere = default(EveryVertex<TVertex, int>);
+        open.Offer(source, 0);
 
-        while (frontier.TryPopFront(out var entry))
-        {
-            if (distances.TryGetValue(entry.Vertex, out var settled) && entry.Distance == settled)
-            {
-                Relax<TWeighted, TVertex, TEdges, TDeque, TDistances>(weighted, entry, distances, frontier);
-            }
-        }
+        GraphSearch.Run<
+            TVertex, TEdges, int, int, TWeighted, ZeroOneSum, DequeVertices<TVertex, TDeque, TDistances>,
+            EveryVertex<TVertex, int>, DiscardingVertexSink<TVertex, TVertex>>(weighted, default, ref open, ref everywhere, default);
 
         return distances;
     }
-
-    private static void Relax<TWeighted, TVertex, TEdges, TDeque, TDistances>(
-        TWeighted weighted, (TVertex Vertex, int Distance) entry, TDistances distances, TDeque frontier)
-        where TWeighted : struct, IWeightedSuccessors<TVertex, TEdges, int>
-        where TVertex : notnull
-        where TEdges : struct, IEdges<TVertex, int>
-        where TDeque : class, IDeque<(TVertex Vertex, int Distance)>
-        where TDistances : struct, IVertexMap<TVertex, int>
-    {
-        var edges = weighted.Successors(entry.Vertex);
-
-        for (var i = 0; i < edges.Count; i++)
-        {
-            var (weight, neighbor) = edges.Get(i);
-            var candidate = entry.Distance + StepOf(weight);
-
-            if (distances.TryGetValue(neighbor, out var known) && known <= candidate)
-            {
-                continue;
-            }
-
-            distances.Set(neighbor, candidate);
-
-            if (weight == FreeStep)
-            {
-                frontier.PushFront((neighbor, candidate));
-            }
-            else
-            {
-                frontier.PushBack((neighbor, candidate));
-            }
-        }
-    }
-
-    private static int StepOf(int weight) => weight is FreeStep or UnitStep
-        ? weight
-        : throw new InvalidOperationException($"0-1 BFS needs every edge weight to be 0 or 1; found {weight}.");
 }

@@ -1,3 +1,5 @@
+using DSAExperimentation.Relations.Graphs.Reachability;
+
 namespace DSAExperimentation.Relations.Graphs.Automata;
 
 /// <summary>A rule that lets one list of symbols be replaced by another.</summary>
@@ -68,23 +70,11 @@ public sealed class RewritingGrammar
             return _rules.Any(IsEmptyWordRule);
         }
 
-        var seen = new HashSet<string> { _start.ToString() };
-        var waiting = new Queue<string>(seen);
-
-        while (waiting.TryDequeue(out var form))
-        {
-            if (form == word)
-            {
-                return true;
-            }
-
-            foreach (var next in _rules.SelectMany(rule => Rewritings(form, rule)).Where(next => next.Length <= word.Length && seen.Add(next)))
-            {
-                waiting.Enqueue(next);
-            }
-        }
-
-        return false;
+        return ReachableVertices<string>.TryFind(
+            [_start.ToString()],
+            form => _rules.SelectMany(rule => Rewritings(form, rule)).Where(next => next.Length <= word.Length),
+            form => form == word,
+            out _);
     }
 
     // The empty word needs a rule that shortens. It does no harm when it is for the start alone and the start never comes back.

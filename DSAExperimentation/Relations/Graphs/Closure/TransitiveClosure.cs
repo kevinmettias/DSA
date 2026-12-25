@@ -1,3 +1,5 @@
+using DSAExperimentation.Relations.Graphs.Reachability;
+
 namespace DSAExperimentation.Relations.Graphs.Closure;
 
 /// <summary>Transitive closure and reduction of finite directed graphs.</summary>
@@ -52,8 +54,8 @@ public static class TransitiveClosure
 
         foreach (var edge in edges)
         {
-            var without = edges.Where(candidate => candidate != edge).ToList();
-            var reachable = Reachable(vertexCount, without, edge.From, edge.To, edge.From, edge.To);
+            var others = edges.Where(candidate => candidate != edge).ToLookup(other => other.From, other => other.To);
+            var reachable = ReachableVertices<int>.TryFind([edge.From], from => others[from], to => to == edge.To, out _);
 
             if (!reachable)
             {
@@ -62,57 +64,5 @@ public static class TransitiveClosure
         }
 
         return kept;
-    }
-
-    private static bool Reachable(
-        int vertexCount,
-        IReadOnlyList<(int From, int To)> edges,
-        int source,
-        int target,
-        int skipFrom,
-        int skipTo)
-    {
-        var adjacency = new List<int>[vertexCount];
-
-        for (var vertex = 0; vertex < vertexCount; vertex++)
-        {
-            adjacency[vertex] = [];
-        }
-
-        foreach (var (from, to) in edges)
-        {
-            if (from == skipFrom && to == skipTo)
-            {
-                continue;
-            }
-
-            adjacency[from].Add(to);
-        }
-
-        var visited = new bool[vertexCount];
-        var stack = new Stack<int>();
-        stack.Push(source);
-        visited[source] = true;
-
-        while (stack.Count > 0)
-        {
-            var current = stack.Pop();
-
-            if (current == target)
-            {
-                return true;
-            }
-
-            foreach (var next in adjacency[current])
-            {
-                if (!visited[next])
-                {
-                    visited[next] = true;
-                    stack.Push(next);
-                }
-            }
-        }
-
-        return false;
     }
 }

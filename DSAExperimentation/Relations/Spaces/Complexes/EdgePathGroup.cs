@@ -1,4 +1,5 @@
 using DSAExperimentation.Operations.Monoids.Groups.Presentations;
+using DSAExperimentation.Relations.Graphs.Reachability;
 
 namespace DSAExperimentation.Relations.Spaces.Complexes;
 
@@ -24,25 +25,16 @@ public static class EdgePathGroup
 
         var edges = complex.Faces.Where(face => face.Length == 2).Select(face => (face[0], face[1])).ToArray();
         var neighbours = edges.Concat(edges.Select(edge => (edge.Item2, edge.Item1))).ToLookup(edge => edge.Item1, edge => edge.Item2);
-        var reached = new HashSet<int> { baseVertex };
-        var tree = new HashSet<(int, int)>();
-        var waiting = new Queue<int>(reached);
-
-        while (waiting.TryDequeue(out var vertex))
-        {
-            foreach (var next in neighbours[vertex].Where(reached.Add))
-            {
-                tree.Add((Math.Min(vertex, next), Math.Max(vertex, next)));
-                waiting.Enqueue(next);
-            }
-        }
-
-        var letters = edges.Where(edge => reached.Contains(edge.Item1) && !tree.Contains(edge))
+        var reached = ReachableVertices<int>.From([baseVertex], vertex => neighbours[vertex]);
+        var letters = edges.Where(edge => reached.Contains(edge.Item1) && !IsInTree(edge.Item1, edge.Item2))
             .Index().ToDictionary(entry => entry.Item, entry => entry.Index + 1);
         return new(letters.Count, [.. complex.Faces
             .Where(face => face.Length == 3 && reached.Contains(face[0]))
             .Select(face => (int[])[.. Letter(face[0], face[1], 1), .. Letter(face[1], face[2], 1), .. Letter(face[0], face[2], -1)])
             .Where(relator => relator.Length > 0)]);
+
+        bool IsInTree(int one, int other) =>
+            (reached.TryGetBefore(one, out var before) && before == other) || (reached.TryGetBefore(other, out before) && before == one);
 
         int[] Letter(int from, int to, int sign) => letters.TryGetValue((from, to), out var letter) ? [sign * letter] : [];
     }

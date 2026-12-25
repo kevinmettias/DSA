@@ -1,16 +1,16 @@
 using System.Numerics;
 using DSAExperimentation.Relations.Graphs;
 using DSAExperimentation.Relations.Graphs.Properties;
+using DSAExperimentation.Relations.Graphs.Searching;
 using DSAExperimentation.Relations.Orders.PriorityQueues;
-
 
 namespace DSAExperimentation.Relations.Graphs.ShortestPaths;
 
-// Dijkstra and A* are the same priority-queue relaxation loop; the only things that
+// Dijkstra and A* are the same loop, GraphSearch over a priority queue; the only things that
 // vary between them are what a candidate's queue priority is (real distance alone,
 // vs real distance plus a heuristic estimate of what's left) and whether there's a
 // specific target to stop early at. Both are expressed here as a search goal (TGoal,
-// ShortestPath.Goals.cs) on one shared Explore core, rather than as two parallel
+// ShortestPath.Goals.cs) on one shared call of it, Explore, rather than as two parallel
 // implementations: Dijkstra's goal is exhaustive, A*'s is one target under a
 // consistent heuristic - see IPathHeuristic for why that's sound (A* under
 // ZeroHeuristic settles vertices in exactly Dijkstra's order).
@@ -107,7 +107,7 @@ public static partial class ShortestPath
         where TVertex : notnull
         where TEdges : struct, IEdges<TVertex, TWeight>
         where TWeight : INumber<TWeight>, IMinMaxValue<TWeight>
-        where TGoal : struct, ISearchGoal<TVertex, TWeight>
+        where TGoal : struct, ISearchKey<TVertex, TWeight, TWeight>, ISearchVisitor<TVertex, TWeight>
         where TFrontier : class, IPriorityQueue<(TVertex Node, TWeight Priority), ByPriorityOrder<TVertex, TWeight>>
         => Explore<
             TWeighted, TVertex, TEdges, TWeight, TGoal, TFrontier,
@@ -121,7 +121,7 @@ public static partial class ShortestPath
         where TVertex : notnull
         where TEdges : struct, IEdges<TVertex, TWeight>
         where TWeight : INumber<TWeight>, IMinMaxValue<TWeight>
-        where TGoal : struct, ISearchGoal<TVertex, TWeight>
+        where TGoal : struct, ISearchKey<TVertex, TWeight, TWeight>, ISearchVisitor<TVertex, TWeight>
         where TFrontier : class, IPriorityQueue<(TVertex Node, TWeight Priority), ByPriorityOrder<TVertex, TWeight>>
         => Explore<
             TWeighted, TVertex, TEdges, TWeight, TGoal, TFrontier,
@@ -136,74 +136,25 @@ public static partial class ShortestPath
         where TVertex : notnull
         where TEdges : struct, IEdges<TVertex, TWeight>
         where TWeight : INumber<TWeight>, IMinMaxValue<TWeight>
-        where TGoal : struct, ISearchGoal<TVertex, TWeight>
+        where TGoal : struct, ISearchKey<TVertex, TWeight, TWeight>, ISearchVisitor<TVertex, TWeight>
         where TFrontier : class, IPriorityQueue<(TVertex Node, TWeight Priority), ByPriorityOrder<TVertex, TWeight>>
         where TDistances : struct, IVertexMap<TVertex, TWeight>
         where TSettled : struct, IVertexSet<TVertex>
         where TPredecessors : struct, IVertexSink<TVertex, TVertex>
     {
-        maps.Distances.Set(source, TWeight.Zero);
-        frontier.Push((source, goal.Priority(source, TWeight.Zero)));
+        var open = new HeapedVertices<TVertex, TWeight, TWeight, TGoal, LesserNumber<TWeight>, TFrontier, TDistances, TSettled>(
+            frontier, goal, maps.Distances, maps.Settled);
+        open.Offer(source, TWeight.Zero);
 
-        while (frontier.TryPop(out var entry))
-        {
-            var node = entry.Node;
-
-            // A node can be pushed more than once (once per relaxation, since the
-            // priority-queue contract has no decrease-key); the first pop is always the true shortest distance, so
-            // later stale entries just get skipped.
-            if (!maps.Settled.Add(node))
-            {
-                continue;
-            }
-
-            if (goal.IsReached(node))
-            {
-                break;
-            }
-
-            // Every vertex pushed has a distance, so a settled one always answers here.
-            if (maps.Distances.TryGetValue(node, out var distance))
-            {
-                RelaxNeighbors<TWeighted, TVertex, TEdges, TWeight, TGoal, TFrontier, TDistances, TSettled, TPredecessors>(
-                    weighted, node, distance, goal, frontier, maps);
-            }
-        }
+        GraphSearch.Run<
+            TVertex, TEdges, TWeight, TWeight, TWeighted, WeightSum<TWeight>,
+            HeapedVertices<TVertex, TWeight, TWeight, TGoal, LesserNumber<TWeight>, TFrontier, TDistances, TSettled>,
+            TGoal, TPredecessors>(weighted, default, ref open, ref goal, maps.Predecessors);
 
         return maps.Distances;
     }
 
-    private static void RelaxNeighbors<TWeighted, TVertex, TEdges, TWeight, TGoal, TFrontier, TDistances, TSettled, TPredecessors>(
-        TWeighted weighted, TVertex node, TWeight distance, TGoal goal, TFrontier frontier,
-        SearchMaps<TDistances, TSettled, TPredecessors> maps)
-        where TWeighted : struct, IWeightedSuccessors<TVertex, TEdges, TWeight>
-        where TVertex : notnull
-        where TEdges : struct, IEdges<TVertex, TWeight>
-        where TWeight : INumber<TWeight>, IMinMaxValue<TWeight>
-        where TGoal : struct, ISearchGoal<TVertex, TWeight>
-        where TFrontier : class, IPriorityQueue<(TVertex Node, TWeight Priority), ByPriorityOrder<TVertex, TWeight>>
-        where TDistances : struct, IVertexMap<TVertex, TWeight>
-        where TSettled : struct, IVertexSet<TVertex>
-        where TPredecessors : struct, IVertexSink<TVertex, TVertex>
-    {
-        var edges = weighted.Successors(node);
-
-        for (var i = 0; i < edges.Count; i++)
-        {
-            var (weight, neighbor) = edges.Get(i);
-            var candidate = distance + weight;
-
-            if (!maps.Distances.TryGetValue(neighbor, out var known) || candidate < known)
-            {
-                maps.Distances.Set(neighbor, candidate);
-                maps.Predecessors.Set(neighbor, node);
-
-                frontier.Push((neighbor, goal.Priority(neighbor, candidate)));
-            }
-        }
-    }
-
-    // Bundles the search's three property maps so a relaxation step names one state parameter; a
+    // Bundles the search's three property maps so a call names one state parameter; a
     // readonly struct of three structs over shared storage, so passing it by value copies references.
     private readonly record struct SearchMaps<TDistances, TSettled, TPredecessors>(
         TDistances Distances, TSettled Settled, TPredecessors Predecessors);
