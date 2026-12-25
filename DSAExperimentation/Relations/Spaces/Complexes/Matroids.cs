@@ -1,8 +1,9 @@
-using System.Numerics;
 using DSAExperimentation.Domain.Computing.FloatingPoint;
 using DSAExperimentation.Operations.Modules;
 using DSAExperimentation.Operations.Semirings.Rings.Fields;
 using DSAExperimentation.Relations.Graphs;
+using DSAExperimentation.Transformations.LinearMaps.Elimination;
+using System.Numerics;
 
 namespace DSAExperimentation.Relations.Spaces.Complexes;
 
@@ -366,61 +367,11 @@ public sealed class VectorMatroid<TField> : IMatroid<int>
     public int Rank(IReadOnlyList<int> elements)
     {
         ArgumentNullException.ThrowIfNull(elements);
-        var rows = new List<long[]>();
+        int[] distinct = [.. elements.Distinct()];
 
-        foreach (var index in elements.Distinct())
-        {
-            if (index < 0 || index >= _vectors.Length)
-            {
-                throw new ArgumentOutOfRangeException(nameof(elements));
-            }
-
-            rows.Add((long[])_vectors[index].Clone());
-        }
-
-        if (rows.Count == 0 || rows[0].Length == 0)
-        {
-            return 0;
-        }
-
-        var dimension = rows[0].Length;
-        var rank = 0;
-
-        for (var column = 0; column < dimension && rank < rows.Count; column++)
-        {
-            var pivot = rank;
-
-            while (pivot < rows.Count && rows[pivot][column] == TField.Identity)
-            {
-                pivot++;
-            }
-
-            if (pivot == rows.Count)
-            {
-                continue;
-            }
-
-            (rows[rank], rows[pivot]) = (rows[pivot], rows[rank]);
-            var inverse = TField.MultiplicativeInverse(rows[rank][column]);
-            rows[rank] = CoordinateVectorSpace<TField>.Scale(rows[rank], inverse);
-
-            for (var row = rank + 1; row < rows.Count; row++)
-            {
-                var factor = rows[row][column];
-
-                if (factor == TField.Identity)
-                {
-                    continue;
-                }
-
-                var scaled = CoordinateVectorSpace<TField>.Scale(rows[rank], factor);
-                rows[row] = CoordinateVectorSpace<TField>.Combine(rows[row], CoordinateVectorSpace<TField>.Invert(scaled));
-            }
-
-            rank++;
-        }
-
-        return rank;
+        return Array.Exists(distinct, index => index < 0 || index >= _vectors.Length)
+            ? throw new ArgumentOutOfRangeException(nameof(elements))
+            : FieldElimination<long, TField>.Rank([.. distinct.Select(index => _vectors[index])]);
     }
 }
 

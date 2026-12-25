@@ -118,6 +118,30 @@ public sealed class LinearSystemTests
         }
     }
 
+    // The inverse of the Hilbert matrix of order 4 has whole entries.
+    [Fact]
+    public void Inverse_OfAHilbertMatrix_HasTheWholeEntriesItShould()
+    {
+        double[,] expected = { { 16, -120, 240, -140 }, { -120, 1200, -2700, 1680 }, { 240, -2700, 6480, -4200 }, { -140, 1680, -4200, 2800 } };
+        var hilbert = new double[4, 4];
+        foreach (var index in Enumerable.Range(0, 16))
+        {
+            hilbert[index / 4, index % 4] = 1.0 / ((index / 4) + (index % 4) + 1);
+        }
+
+        var inverse = LinearSystem.Inverse(hilbert)!;
+
+        Assert.All(expected.Cast<double>().Zip(inverse.Cast<double>()), pair => Assert.Equal(pair.First, pair.Second, 1e-8));
+    }
+
+    [Fact]
+    public void Inverse_DependsOnNoUnit()
+    {
+        Assert.Null(LinearSystem.Inverse(new double[,] { { 1, 2 }, { 2, 4 } }));
+        Assert.Equal(new[,] { { 1e20, 0.0 }, { 0.0, 1e-20 } }, LinearSystem.Inverse(new[,] { { 1e-20, 0.0 }, { 0.0, 1e20 } }));
+        Assert.Throws<ArgumentException>(() => LinearSystem.Inverse(new double[2, 3]));
+    }
+
     [Fact]
     public void AMissingEquation_IsRefused() =>
         Assert.Throws<ArgumentException>(() => LinearSystem.Solve(new[,] { { 1.0, 2.0 } }, [1.0, 2.0]));

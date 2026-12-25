@@ -20,76 +20,74 @@ public static class LinearSystem
     /// <returns>The solution x, or <see langword="null"/> when, up to rounding, the equations do not have exactly one.</returns>
     public static double[]? Solve(double[,] matrix, IReadOnlyList<double> right)
     {
-        ArgumentNullException.ThrowIfNull(matrix);
         ArgumentNullException.ThrowIfNull(right);
-        var size = right.Count;
+        var size = SideOf(matrix, right.Count);
+
+        return Eliminated(matrix, row => [right[row]]) is { } equations ? SubstituteBack(equations, size) : null;
+    }
+
+    /// <summary>Inverts a matrix, by solving for every column of the identity at once.</summary>
+    /// <param name="matrix">The square matrix.</param>
+    /// <returns>Its inverse, or <see langword="null"/> when it is singular up to rounding.</returns>
+    public static double[,]? Inverse(double[,] matrix)
+    {
+        ArgumentNullException.ThrowIfNull(matrix);
+        var size = SideOf(matrix, matrix.GetLength(0));
+
+        if (Eliminated(matrix, row => Enumerable.Range(0, size).Select(column => column == row ? 1.0 : 0.0)) is not { } equations)
+        {
+            return null;
+        }
+
+        var inverse = new double[size, size];
+        for (var column = 0; column < size; column++)
+        {
+            var solution = SubstituteBack(equations, size + column);
+            for (var row = 0; row < size; row++)
+            {
+                inverse[row, column] = solution[row];
+            }
+        }
+
+        return inverse;
+    }
+
+    private static int SideOf(double[,] matrix, int size)
+    {
+        ArgumentNullException.ThrowIfNull(matrix);
         if (matrix.GetLength(0) != size || matrix.GetLength(1) != size)
         {
             throw new ArgumentException("There must be as many equations as unknowns and right-hand sides.", nameof(matrix));
         }
 
-        var equations = Enumerable.Range(0, size).Select(row => Scaled(matrix, right, row)).ToArray();
-        double[] largest = [.. Enumerable.Range(0, size).Select(column => equations.Max(equation => Math.Abs(equation[column])))];
-        for (var column = 0; column < size; column++)
-        {
-            var pivot = Enumerable.Range(column, size - column).MaxBy(row => Math.Abs(equations[row][column]));
-            if (!(Math.Abs(equations[pivot][column]) > size * NoisePerStep * Weight(equations, largest, column)))
-            {
-                return null;
-            }
-
-            (equations[column], equations[pivot]) = (equations[pivot], equations[column]);
-            foreach (var equation in equations.Skip(column + 1))
-            {
-                Subtract(equations[column], equation, column);
-            }
-        }
-
-        return SubstituteBack(equations);
+        return size;
     }
 
-    private static double[] Scaled(double[,] matrix, IReadOnlyList<double> right, int row)
+    // The equations in echelon form, each with its right-hand sides behind the coefficients, or null for a singular matrix.
+    private static double[][]? Eliminated(double[,] matrix, Func<int, IEnumerable<double>> right)
     {
-        double[] equation = [.. Enumerable.Range(0, right.Count).Select(column => matrix[row, column]), right[row]];
-        var largest = equation.SkipLast(1).Max(Math.Abs);
+        var size = matrix.GetLength(0);
+        var equations = Enumerable.Range(0, size).Select(row => Scaled(matrix, right(row), row)).ToArray();
+        var echelon = GaussianElimination<double, RoundedArithmetic<double>>.Factor(equations, size, PivotAboveNoise.For(equations, size));
+
+        return echelon.Rank == size ? equations : null;
+    }
+
+    private static double[] Scaled(double[,] matrix, IEnumerable<double> right, int row)
+    {
+        double[] coefficients = [.. Enumerable.Range(0, matrix.GetLength(1)).Select(column => matrix[row, column])];
+        var largest = coefficients.Max(Math.Abs);
+        double[] equation = [.. coefficients, .. right];
 
         return largest > 0.0 ? [.. equation.Select(entry => entry / largest)] : equation;
     }
 
-    // Writes the column as nearly as possible as a combination of the earlier ones, and adds up the sizes of its parts.
-    private static double Weight(double[][] equations, double[] largest, int column)
-    {
-        var (shares, weight) = (new double[column], largest[column]);
-        for (var row = column - 1; row >= 0; row--)
-        {
-            var rest = equations[row][column];
-            for (var later = row + 1; later < column; later++)
-            {
-                rest -= equations[row][later] * shares[later];
-            }
-
-            shares[row] = rest / equations[row][row];
-            weight += Math.Abs(shares[row]) * largest[row];
-        }
-
-        return weight;
-    }
-
-    private static void Subtract(double[] pivot, double[] equation, int column)
-    {
-        var factor = equation[column] / pivot[column];
-        for (var index = column; index < equation.Length; index++)
-        {
-            equation[index] -= factor * pivot[index];
-        }
-    }
-
-    private static double[] SubstituteBack(double[][] equations)
+    private static double[] SubstituteBack(double[][] equations, int right)
     {
         var solution = new double[equations.Length];
         for (var row = equations.Length - 1; row >= 0; row--)
         {
-            var rest = equations[row][^1];
+            var rest = equations[row][right];
             for (var column = row + 1; column < solution.Length; column++)
             {
                 rest -= equations[row][column] * solution[column];
@@ -99,5 +97,39 @@ public static class LinearSystem
         }
 
         return solution;
+    }
+
+    // The largest entry of the column, when it is larger than the noise that the column's combination of the earlier ones
+    // can have left. Once a column has no pivot the matrix is singular, and the later ones are not looked at.
+    private readonly struct PivotAboveNoise(double[] largest) : IPivotRule<double>
+    {
+        public static PivotAboveNoise For(double[][] equations, int size) =>
+            new([.. Enumerable.Range(0, size).Select(column => equations.Max(equation => Math.Abs(equation[column])))]);
+
+        public int? RowIn(double[][] rows, int from, int column) =>
+            from == column
+            && default(LargestPivot<double>).RowIn(rows, from, column) is { } pivot
+            && Math.Abs(rows[pivot][column]) > largest.Length * NoisePerStep * Weight(rows, column)
+                ? pivot
+                : null;
+
+        // Writes the column as nearly as possible as a combination of the earlier ones, and adds up the sizes of its parts.
+        private double Weight(double[][] equations, int column)
+        {
+            var (shares, weight) = (new double[column], largest[column]);
+            for (var row = column - 1; row >= 0; row--)
+            {
+                var rest = equations[row][column];
+                for (var later = row + 1; later < column; later++)
+                {
+                    rest -= equations[row][later] * shares[later];
+                }
+
+                shares[row] = rest / equations[row][row];
+                weight += Math.Abs(shares[row]) * largest[row];
+            }
+
+            return weight;
+        }
     }
 }

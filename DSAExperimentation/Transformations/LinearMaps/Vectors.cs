@@ -58,6 +58,18 @@ internal static class Vectors
         }
     }
 
+    public static double[] RowOf(double[,] matrix, int row)
+    {
+        var entries = new double[matrix.GetLength(1)];
+
+        for (var column = 0; column < entries.Length; column++)
+        {
+            entries[column] = matrix[row, column];
+        }
+
+        return entries;
+    }
+
     public static double[] ColumnOf(double[,] matrix, int column)
     {
         var entries = new double[matrix.GetLength(0)];

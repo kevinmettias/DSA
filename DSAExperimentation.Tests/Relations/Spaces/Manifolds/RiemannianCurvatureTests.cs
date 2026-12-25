@@ -60,6 +60,11 @@ public sealed class RiemannianCurvatureTests
         Assert.Equal(2.0 * surface.Curvature, scalar, 4);
     }
 
+    // Lengths in a larger unit are smaller numbers, and a sphere does not become singular by that.
+    [Fact]
+    public void ScalarCurvature_OfASphereMeasuredInALargeUnit_IsStillTwiceOneOverTheSquareOfItsRadius() =>
+        Assert.Equal(1.0, RiemannianCurvature.ScalarCurvature(new RoundSphereMetric(1e-7), Point) / 2e14, 1e-4);
+
     [Fact]
     public void GeodesicEquation_ReducesToStraightLinesAndGreatCircles()
     {

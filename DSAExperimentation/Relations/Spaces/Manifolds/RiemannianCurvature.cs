@@ -1,3 +1,5 @@
+using DSAExperimentation.Transformations.LinearMaps.Elimination;
+
 namespace DSAExperimentation.Relations.Spaces.Manifolds;
 
 /// <summary>Christoffel symbols, curvature tensors and geodesic checks for a metric.</summary>
@@ -503,80 +505,6 @@ public static class RiemannianCurvature
         return raised;
     }
 
-    private static double[,] Invert(double[,] matrix)
-    {
-        var size = matrix.GetLength(0);
-        var augmented = new double[size, size * 2];
-
-        for (var row = 0; row < size; row++)
-        {
-            for (var column = 0; column < size; column++)
-            {
-                augmented[row, column] = matrix[row, column];
-            }
-
-            augmented[row, size + row] = 1.0;
-        }
-
-        for (var pivot = 0; pivot < size; pivot++)
-        {
-            var best = pivot;
-
-            for (var row = pivot + 1; row < size; row++)
-            {
-                if (Math.Abs(augmented[row, pivot]) > Math.Abs(augmented[best, pivot]))
-                {
-                    best = row;
-                }
-            }
-
-            var pivotValue = augmented[best, pivot];
-
-            if (Math.Abs(pivotValue) < 1e-12)
-            {
-                throw new InvalidOperationException("The metric is singular.");
-            }
-
-            if (best != pivot)
-            {
-                for (var column = 0; column < size * 2; column++)
-                {
-                    (augmented[pivot, column], augmented[best, column]) =
-                        (augmented[best, column], augmented[pivot, column]);
-                }
-            }
-
-            for (var column = 0; column < size * 2; column++)
-            {
-                augmented[pivot, column] /= pivotValue;
-            }
-
-            for (var row = 0; row < size; row++)
-            {
-                if (row == pivot)
-                {
-                    continue;
-                }
-
-                var factor = augmented[row, pivot];
-
-                for (var column = 0; column < size * 2; column++)
-                {
-                    augmented[row, column] -= factor * augmented[pivot, column];
-                }
-            }
-        }
-
-        var inverse = new double[size, size];
-
-        for (var row = 0; row < size; row++)
-        {
-            for (var column = 0; column < size; column++)
-            {
-                inverse[row, column] = augmented[row, size + column];
-            }
-        }
-
-        return inverse;
-    }
+    private static double[,] Invert(double[,] matrix) =>
+        LinearSystem.Inverse(matrix) ?? throw new InvalidOperationException("The metric is singular.");
 }

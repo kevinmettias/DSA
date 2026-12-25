@@ -91,6 +91,24 @@ public sealed class LuFactorizationTests
         }
     }
 
+    // The first column has nothing to divide by, and the rows left over must not take its place on the diagonal.
+    [Fact]
+    public void Of_AMatrixWithAZeroColumn_IsSingularWithDeterminantZero()
+    {
+        var factors = LuFactorization.Of(new double[,] { { 0, 2, 1 }, { 0, 3, 5 }, { 0, 4, 7 } });
+
+        Assert.True(factors.IsSingular);
+        Assert.Equal(0.0, factors.Determinant);
+        Assert.Throws<InvalidOperationException>(() => factors.Solve([1, 1, 1], new double[3]));
+    }
+
+    [Fact]
+    public void Determinant_OfAMatrixWithANaN_IsNaN()
+    {
+        Assert.True(double.IsNaN(LuFactorization.Of(new[,] { { 1.0, 2.0 }, { double.NaN, 3.0 } }).Determinant));
+        Assert.True(double.IsNaN(LuFactorization.Of(new[,] { { double.NaN, 2.0 }, { 0.0, 3.0 } }).Determinant));
+    }
+
     [Fact]
     public void Of_RefusesAMatrixThatIsNotSquare() => Assert.Throws<ArgumentException>(() => LuFactorization.Of(new double[2, 3]));
 }

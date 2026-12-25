@@ -1,6 +1,8 @@
+using DSAExperimentation.Transformations.LinearMaps.Elimination;
+
 namespace DSAExperimentation.Transformations.LinearMaps.Factorizations;
 
-// Gaussian elimination kept as its two factors, so that the work of n^3 is done once and each right-hand
+// Gaussian elimination with both its factors kept, so that the work of n^3 is done once and each right-hand
 // side costs n^2. Taking the largest entry left in the column as the pivot keeps every multiplier at most 1,
 // which in practice keeps the factors from growing; the solution then solves exactly a system whose
 // coefficients differ from the given ones by a few units in the last place.
@@ -15,13 +17,13 @@ public sealed class LuFactorization : ILinearSolver
     private const int MostEstimateSteps = 5;
 
     // Below the diagonal the multipliers, on it and above the upper factor.
-    private readonly double[,] _factors;
-    private readonly int[] _rows;
+    private readonly double[][] _factors;
+    private readonly IReadOnlyList<int> _rows;
     private readonly double _oneNorm;
     private readonly int _orderSign;
 
     /// <inheritdoc/>
-    public int Size => _rows.Length;
+    public int Size => _factors.Length;
 
     /// <summary>Whether elimination met a column with nothing left to divide by.</summary>
     public bool IsSingular { get; }
@@ -31,21 +33,26 @@ public sealed class LuFactorization : ILinearSolver
     {
         get
         {
+            if (IsSingular)
+            {
+                return 0;
+            }
+
             var product = (double)_orderSign;
 
             for (var index = 0; index < Size; index++)
             {
-                product *= _factors[index, index];
+                product *= _factors[index][index];
             }
 
             return product;
         }
     }
 
-    private LuFactorization(double[,] factors, int[] rows, int orderSign, double oneNorm)
+    private LuFactorization(double[][] factors, RowEchelon echelon, double oneNorm)
     {
-        (_factors, _rows, _orderSign, _oneNorm) = (factors, rows, orderSign, oneNorm);
-        IsSingular = Enumerable.Range(0, rows.Length).Any(index => factors[index, index] == 0);
+        (_factors, _rows, _orderSign, _oneNorm) = (factors, echelon.RowOrder, echelon.IsOdd ? -1 : 1, oneNorm);
+        IsSingular = echelon.Rank < factors.Length;
     }
 
     /// <summary>Factors a matrix.</summary>
@@ -54,28 +61,10 @@ public sealed class LuFactorization : ILinearSolver
     public static LuFactorization Of(double[,] matrix)
     {
         var size = Vectors.SideOf(matrix);
-        var factors = (double[,])matrix.Clone();
-        int[] rows = [.. Enumerable.Range(0, size)];
-        var orderSign = 1;
+        double[][] factors = [.. Enumerable.Range(0, size).Select(row => Vectors.RowOf(matrix, row))];
+        var echelon = GaussianElimination<double, RoundedArithmetic<double>>.Factor(factors, size, default(LargestPivot<double>));
 
-        for (var column = 0; column < size; column++)
-        {
-            var pivot = PivotRow(factors, column);
-
-            if (pivot != column)
-            {
-                Exchange(factors, pivot, column);
-                (rows[pivot], rows[column]) = (rows[column], rows[pivot]);
-                orderSign = -orderSign;
-            }
-
-            if (factors[column, column] != 0)
-            {
-                Eliminate(factors, column);
-            }
-        }
-
-        return new(factors, rows, orderSign, LargestColumnSum(matrix));
+        return new(factors, echelon, LargestColumnSum(matrix));
     }
 
     /// <inheritdoc/>
@@ -92,7 +81,7 @@ public sealed class LuFactorization : ILinearSolver
 
             for (var column = 0; column < row; column++)
             {
-                value -= _factors[row, column] * ordered[column];
+                value -= _factors[row][column] * ordered[column];
             }
 
             ordered[row] = value;
@@ -102,10 +91,10 @@ public sealed class LuFactorization : ILinearSolver
         {
             for (var column = row + 1; column < Size; column++)
             {
-                ordered[row] -= _factors[row, column] * ordered[column];
+                ordered[row] -= _factors[row][column] * ordered[column];
             }
 
-            ordered[row] /= _factors[row, row];
+            ordered[row] /= _factors[row][row];
         }
 
         ordered.CopyTo(solution);
@@ -168,17 +157,17 @@ public sealed class LuFactorization : ILinearSolver
         {
             for (var earlier = 0; earlier < row; earlier++)
             {
-                right[row] -= _factors[earlier, row] * right[earlier];
+                right[row] -= _factors[earlier][row] * right[earlier];
             }
 
-            right[row] /= _factors[row, row];
+            right[row] /= _factors[row][row];
         }
 
         for (var row = Size - 1; row >= 0; row--)
         {
             for (var later = row + 1; later < Size; later++)
             {
-                right[row] -= _factors[later, row] * right[later];
+                right[row] -= _factors[later][row] * right[later];
             }
         }
 
@@ -190,33 +179,6 @@ public sealed class LuFactorization : ILinearSolver
         }
 
         return solution;
-    }
-
-    private static int PivotRow(double[,] factors, int column) =>
-        Enumerable.Range(column, factors.GetLength(0) - column).MaxBy(row => Math.Abs(factors[row, column]));
-
-    private static void Exchange(double[,] factors, int first, int second)
-    {
-        for (var column = 0; column < factors.GetLength(1); column++)
-        {
-            (factors[first, column], factors[second, column]) = (factors[second, column], factors[first, column]);
-        }
-    }
-
-    private static void Eliminate(double[,] factors, int pivot)
-    {
-        var size = factors.GetLength(0);
-
-        for (var row = pivot + 1; row < size; row++)
-        {
-            var multiplier = factors[row, pivot] / factors[pivot, pivot];
-            factors[row, pivot] = multiplier;
-
-            for (var column = pivot + 1; column < size; column++)
-            {
-                factors[row, column] -= multiplier * factors[pivot, column];
-            }
-        }
     }
 
     private static double LargestColumnSum(double[,] matrix) =>

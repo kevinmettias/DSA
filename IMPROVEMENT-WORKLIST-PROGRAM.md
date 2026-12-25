@@ -5284,7 +5284,17 @@ These were written several times and are written once now:
 | Euclid's algorithm with Bézout's coefficients | 2 | `EuclideanAlgorithm.WithCoefficients` |
 | The inverse modulo a number | 3: one public, two private | `ModularInverse` |
 
-Left for the family of modules and matrices: elimination is still written once for each kind of number it runs over.
+**Gaussian elimination, written once 2026-12-25.** It was written eight times: for any field, for residues, for a system,
+an inverse, a determinant, a rank and a factorization of rounded numbers, and for the rank of a matroid. The loops differed
+in two things, and both are type arguments of `GaussianElimination` now: the arithmetic (`IEliminationArithmetic`) and the rule
+that chooses the next row (`IPivotRule`). Every caller keeps its own rule about what counts as 0, because each has its
+reason.
+
+- **One answer was wrong.** The inverse of a metric tensor called every pivot below 1e-12 a 0, whatever the size of the other
+  entries, and refused a sphere of radius 1e-7 as singular. It calls `LinearSystem.Inverse` now, which compares with the matrix.
+- **What stays apart.** A modulus that is not prime has residues without an inverse, and so do the integers.
+  `ResidueRingLinearSystem` and `AbelianInvariants` diagonalize instead, by Bézout's coefficients: another algorithm, still
+  written twice.
 
 **The computations, the mechanisms and the mathematics, moved 2026-12-25.** `Algorithms/`, `Mechanisms/` and
 `Domain/Mathematics/` are gone, 1,765 files in one step, because the mathematics of space and the computations over it
