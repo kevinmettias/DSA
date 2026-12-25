@@ -1,0 +1,92 @@
+using DSAExperimentation.Experiments.Declarations;
+
+namespace DSAExperimentation.Experiments.Families.PriorityQueues;
+
+/// <summary>What each implementation of the family fixes, what it leaves open, and what each configuration chooses.</summary>
+internal sealed class HeapSiftDimensions() : FamilyDimensions(typeof(HeapSiftConfigurations))
+{
+    /// <inheritdoc/>
+    public override IReadOnlyList<ImplementationTemplate> Templates =>
+    [
+        Template("HandWrittenSift",
+            Rung.FullySpecialized,
+            "Heap's hand-written SiftUp and SiftDown over a growable array.",
+            Bound(StrategyDimension.Topology, "a complete binary heap by index arithmetic", "binary heap"),
+            Bound(StrategyDimension.Arity, "each node has up to two children", "two child slots"),
+            Bound(StrategyDimension.Storage, "a growable array buffer holds the heap", "growable array buffer"),
+            NotApplicable(StrategyDimension.Balance, "a binary heap's shape is complete by index arithmetic; no balancing policy maintains it"),
+            Bound(StrategyDimension.Access, "nodes are read by array index", "array indices"),
+            Bound(StrategyDimension.Algebra, "the min order decides priority", "min order"),
+            Eliminated(StrategyDimension.Workspace, "sifting swaps or moves elements within the buffer; no auxiliary storage"),
+            Bound(StrategyDimension.Execution, "hand-written swap sift", "hand-written swap sift")),
+        Template("GeneralWalkSift",
+            Rung.Closed,
+            "The general top-down walk reading its child table from the heap-array witness.",
+            Bound(StrategyDimension.Topology, "a complete binary heap by index arithmetic", "binary heap"),
+            Bound(StrategyDimension.Arity, "each node has up to two children", "two child slots"),
+            Bound(StrategyDimension.Storage, "a growable array buffer holds the heap", "growable array buffer"),
+            NotApplicable(StrategyDimension.Balance, "a binary heap's shape is complete by index arithmetic; no balancing policy maintains it"),
+            Bound(StrategyDimension.Access, "nodes are read by array index", "array indices"),
+            Bound(StrategyDimension.Algebra, "the min order decides priority", "min order"),
+            Eliminated(StrategyDimension.Workspace, "the walk tracks indices in place; no auxiliary storage"),
+            Bound(StrategyDimension.Execution, "general top-down walk", "general top-down walk")),
+        Template("ComposedHeapSift",
+            Rung.StaticallyComposed,
+            "ComposedHeap closed over binary shape, growable indexed buffer and min order; the maintenance strategy stays open.",
+            Bound(StrategyDimension.Topology, "the binary shape fixes a complete index tree", "binary heap"),
+            Bound(StrategyDimension.Arity, "the binary shape gives two child slots", "two child slots"),
+            Bound(StrategyDimension.Storage, "a growable indexed buffer holds the heap", "growable indexed buffer"),
+            NotApplicable(StrategyDimension.Balance, "a binary heap's shape is complete by index arithmetic; no balancing policy maintains it"),
+            Bound(StrategyDimension.Access, "nodes are read by indexed buffer position", "indexed buffer"),
+            Bound(StrategyDimension.Algebra, "the min order decides priority", "min order"),
+            Eliminated(StrategyDimension.Workspace, "each sift moves within the buffer; no auxiliary collection"),
+            Open(StrategyDimension.Execution, "the maintenance strategy is the one changed choice", "swap sift", "hole sift", "bottom-up sift", "general walk sift")),
+    ];
+
+    /// <inheritdoc/>
+    public override IReadOnlyList<ConfigurationDimensions> Configurations =>
+    [
+        Configure("HandWritten", "HandWrittenSift",
+            Select(StrategyDimension.Topology, "binary heap"),
+            Select(StrategyDimension.Arity, "two child slots"),
+            Select(StrategyDimension.Storage, "growable array buffer"),
+            Select(StrategyDimension.Access, "array indices"),
+            Select(StrategyDimension.Algebra, "min order"),
+            Select(StrategyDimension.Execution, "hand-written swap sift")),
+        Configure("GeneralWalk", "GeneralWalkSift",
+            Select(StrategyDimension.Topology, "binary heap"),
+            Select(StrategyDimension.Arity, "two child slots"),
+            Select(StrategyDimension.Storage, "growable array buffer"),
+            Select(StrategyDimension.Access, "array indices"),
+            Select(StrategyDimension.Algebra, "min order"),
+            Select(StrategyDimension.Execution, "general top-down walk")),
+        Configure("ComposedSwapSift", "ComposedHeapSift",
+            Select(StrategyDimension.Topology, "binary heap"),
+            Select(StrategyDimension.Arity, "two child slots"),
+            Select(StrategyDimension.Storage, "growable indexed buffer"),
+            Select(StrategyDimension.Access, "indexed buffer"),
+            Select(StrategyDimension.Algebra, "min order"),
+            Select(StrategyDimension.Execution, "swap sift")),
+        Configure("ComposedHoleSift", "ComposedHeapSift",
+            Select(StrategyDimension.Topology, "binary heap"),
+            Select(StrategyDimension.Arity, "two child slots"),
+            Select(StrategyDimension.Storage, "growable indexed buffer"),
+            Select(StrategyDimension.Access, "indexed buffer"),
+            Select(StrategyDimension.Algebra, "min order"),
+            Select(StrategyDimension.Execution, "hole sift")),
+        Configure("ComposedBottomUpSift", "ComposedHeapSift",
+            Select(StrategyDimension.Topology, "binary heap"),
+            Select(StrategyDimension.Arity, "two child slots"),
+            Select(StrategyDimension.Storage, "growable indexed buffer"),
+            Select(StrategyDimension.Access, "indexed buffer"),
+            Select(StrategyDimension.Algebra, "min order"),
+            Select(StrategyDimension.Execution, "bottom-up sift")),
+        Configure("ComposedWalkSift", "ComposedHeapSift",
+            Select(StrategyDimension.Topology, "binary heap"),
+            Select(StrategyDimension.Arity, "two child slots"),
+            Select(StrategyDimension.Storage, "growable indexed buffer"),
+            Select(StrategyDimension.Access, "indexed buffer"),
+            Select(StrategyDimension.Algebra, "min order"),
+            Select(StrategyDimension.Execution, "general walk sift")),
+    ];
+}

@@ -1,0 +1,92 @@
+using DSAExperimentation.Experiments.Declarations;
+
+namespace DSAExperimentation.Experiments.Families.SubstringIndexes;
+
+/// <summary>What each implementation of the family fixes, what it leaves open, and what each configuration chooses.</summary>
+internal sealed class SubstringIndexDimensions() : FamilyDimensions(typeof(SubstringIndexConfigurations))
+{
+    /// <inheritdoc/>
+    public override IReadOnlyList<ImplementationTemplate> Templates =>
+    [
+        Template("SuffixArrayIndex",
+            Rung.Closed,
+            "Sorts every suffix of the fixed text and records adjacent common-prefix lengths.",
+            Bound(StrategyDimension.Identity, "text positions are the suffix identities", "fixed text positions"),
+            Bound(StrategyDimension.Topology, "the suffixes form a sorted order, not a tree", "sorted suffix order"),
+            Bound(StrategyDimension.Storage, "suffix order and common-prefix arrays hold the index", "suffix order and lcp arrays"),
+            NotApplicable(StrategyDimension.Balance, "the lexicographic suffix order is fixed by the text; no balancing policy"),
+            Bound(StrategyDimension.Access, "a pattern is located by binary search on the suffix order", "binary search on suffix order"),
+            Bound(StrategyDimension.Algebra, "pattern comparisons read the suffix text", "substring matching over order"),
+            Bound(StrategyDimension.Workspace, "the order and common-prefix arrays are the storage", "order and common-prefix arrays"),
+            Bound(StrategyDimension.Execution, "binary search over the sorted suffixes", "binary search over sorted suffixes")),
+        Template("SuffixTree",
+            Rung.Closed,
+            "A compressed trie of the suffixes whose edges are labelled by text ranges.",
+            Bound(StrategyDimension.Identity, "text positions are the suffix identities", "fixed text positions"),
+            Bound(StrategyDimension.Topology, "a compressed trie of every suffix", "compressed suffix trie"),
+            Bound(StrategyDimension.Storage, "edge labels are text ranges", "text-range edge labels"),
+            NotApplicable(StrategyDimension.Balance, "a suffix tree's shape is fixed by the text; no balancing policy"),
+            Bound(StrategyDimension.Access, "a pattern walks edge labels", "edge-label walk"),
+            Bound(StrategyDimension.Algebra, "pattern characters compare against edge labels", "substring matching over edge labels"),
+            Bound(StrategyDimension.Workspace, "the compressed trie nodes and edges are the storage", "trie nodes and edges"),
+            Bound(StrategyDimension.Execution, "walk edge labels character by character", "walk edge labels")),
+        Template("SuffixAutomaton",
+            Rung.FullySpecialized,
+            "A minimal automaton recognising exactly the text's substrings.",
+            Bound(StrategyDimension.Identity, "states represent end-position equivalence classes", "text positions"),
+            Bound(StrategyDimension.Topology, "states and transitions form the minimal substring automaton", "minimal substring automaton"),
+            Bound(StrategyDimension.Storage, "automaton states hold transitions and end counts", "automaton states and transitions"),
+            NotApplicable(StrategyDimension.Balance, "state minimisation is the automaton's construction, not a balancing policy"),
+            Bound(StrategyDimension.Access, "a pattern follows one transition per character", "transition per character"),
+            Bound(StrategyDimension.Algebra, "state counts answer pattern occurrence counts", "occurrence counts on states"),
+            Bound(StrategyDimension.Workspace, "the states and transitions are the storage", "automaton states"),
+            Bound(StrategyDimension.Execution, "walk transitions one character at a time", "walk transitions")),
+        Template("HashedTextIndex",
+            Rung.Closed,
+            "Rolling polynomial hashes over the text answer substring questions without a suffix structure.",
+            Bound(StrategyDimension.Identity, "text positions are the suffix identities", "fixed text positions"),
+            NotApplicable(StrategyDimension.Topology, "rolling hashes live over text windows; there is no index shape"),
+            Bound(StrategyDimension.Storage, "rolling prefix hash arrays hold the text hashes", "prefix hash arrays"),
+            NotApplicable(StrategyDimension.Balance, "rolling hashes keep no shape to balance"),
+            Bound(StrategyDimension.Access, "a pattern is tested by hash window comparison", "hash window comparison"),
+            Bound(StrategyDimension.Algebra, "polynomial hash equality compares windows", "polynomial hash equality"),
+            Bound(StrategyDimension.Workspace, "the prefix hash arrays are the storage", "prefix hash arrays"),
+            Bound(StrategyDimension.Execution, "slide a hash window per pattern", "slide hash window per pattern")),
+    ];
+
+    /// <inheritdoc/>
+    public override IReadOnlyList<ConfigurationDimensions> Configurations =>
+    [
+        Configure("SortedSuffixArray", "SuffixArrayIndex",
+            Select(StrategyDimension.Identity, "fixed text positions"),
+            Select(StrategyDimension.Topology, "sorted suffix order"),
+            Select(StrategyDimension.Storage, "suffix order and lcp arrays"),
+            Select(StrategyDimension.Access, "binary search on suffix order"),
+            Select(StrategyDimension.Algebra, "substring matching over order"),
+            Select(StrategyDimension.Workspace, "order and common-prefix arrays"),
+            Select(StrategyDimension.Execution, "binary search over sorted suffixes")),
+        Configure("CompressedSuffixTree", "SuffixTree",
+            Select(StrategyDimension.Identity, "fixed text positions"),
+            Select(StrategyDimension.Topology, "compressed suffix trie"),
+            Select(StrategyDimension.Storage, "text-range edge labels"),
+            Select(StrategyDimension.Access, "edge-label walk"),
+            Select(StrategyDimension.Algebra, "substring matching over edge labels"),
+            Select(StrategyDimension.Workspace, "trie nodes and edges"),
+            Select(StrategyDimension.Execution, "walk edge labels")),
+        Configure("MinimalSuffixAutomaton", "SuffixAutomaton",
+            Select(StrategyDimension.Identity, "text positions"),
+            Select(StrategyDimension.Topology, "minimal substring automaton"),
+            Select(StrategyDimension.Storage, "automaton states and transitions"),
+            Select(StrategyDimension.Access, "transition per character"),
+            Select(StrategyDimension.Algebra, "occurrence counts on states"),
+            Select(StrategyDimension.Workspace, "automaton states"),
+            Select(StrategyDimension.Execution, "walk transitions")),
+        Configure("HashedText", "HashedTextIndex",
+            Select(StrategyDimension.Identity, "fixed text positions"),
+            Select(StrategyDimension.Storage, "prefix hash arrays"),
+            Select(StrategyDimension.Access, "hash window comparison"),
+            Select(StrategyDimension.Algebra, "polynomial hash equality"),
+            Select(StrategyDimension.Workspace, "prefix hash arrays"),
+            Select(StrategyDimension.Execution, "slide hash window per pattern")),
+    ];
+}

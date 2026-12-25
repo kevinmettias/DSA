@@ -1,0 +1,92 @@
+using DSAExperimentation.Experiments.Declarations;
+
+namespace DSAExperimentation.Experiments.Families.Spatial;
+
+/// <summary>What each implementation of the family fixes, what it leaves open, and what each configuration chooses.</summary>
+internal sealed class PointRectangleCountsDimensions() : FamilyDimensions(typeof(PointRectangleCountsConfigurations))
+{
+    /// <inheritdoc/>
+    public override IReadOnlyList<ImplementationTemplate> Templates =>
+    [
+        Template("PointRectangleCounts",
+            Rung.Closed,
+            "Point insertion and rectangle counting through a spatial index or scan layout.",
+            Bound(StrategyDimension.Identity, "grid points", "grid points"),
+            Bound(StrategyDimension.Topology, "a two-dimensional point set", "two-dimensional point set"),
+            Open(StrategyDimension.Storage, "the spatial index layout", "k-d tree", "grid buckets", "2-D Fenwick matrix", "fixed row Fenwick trees", "general rows over sum Fenwick trees", "general rows over square-root blocks", "cell scan matrix", "point list"),
+            NotApplicable(StrategyDimension.Balance, "the spatial index shape is fixed and never balanced"),
+            Open(StrategyDimension.Access, "the rectangle query traversal", "k-d range traversal", "bucket scan", "Fenwick prefix query", "row prefix query", "square-root block query", "cell scan", "point list scan"),
+            Bound(StrategyDimension.Algebra, "addition of point counts", "addition of point counts"),
+            Bound(StrategyDimension.Workspace, "counts per cell or node", "counts per cell or node"),
+            Bound(StrategyDimension.Execution, "point insertion and rectangle count", "point insertion and rectangle count")),
+    ];
+
+    /// <inheritdoc/>
+    public override IReadOnlyList<ConfigurationDimensions> Configurations =>
+    [
+        Configure("KdTree", "PointRectangleCounts",
+            Select(StrategyDimension.Identity, "grid points"),
+            Select(StrategyDimension.Topology, "two-dimensional point set"),
+            Select(StrategyDimension.Storage, "k-d tree"),
+            Select(StrategyDimension.Access, "k-d range traversal"),
+            Select(StrategyDimension.Algebra, "addition of point counts"),
+            Select(StrategyDimension.Workspace, "counts per cell or node"),
+            Select(StrategyDimension.Execution, "point insertion and rectangle count")),
+        Configure("Buckets", "PointRectangleCounts",
+            Select(StrategyDimension.Identity, "grid points"),
+            Select(StrategyDimension.Topology, "two-dimensional point set"),
+            Select(StrategyDimension.Storage, "grid buckets"),
+            Select(StrategyDimension.Access, "bucket scan"),
+            Select(StrategyDimension.Algebra, "addition of point counts"),
+            Select(StrategyDimension.Workspace, "counts per cell or node"),
+            Select(StrategyDimension.Execution, "point insertion and rectangle count")),
+        Configure("CountsInMatrixFenwick", "PointRectangleCounts",
+            Select(StrategyDimension.Identity, "grid points"),
+            Select(StrategyDimension.Topology, "two-dimensional point set"),
+            Select(StrategyDimension.Storage, "2-D Fenwick matrix"),
+            Select(StrategyDimension.Access, "Fenwick prefix query"),
+            Select(StrategyDimension.Algebra, "addition of point counts"),
+            Select(StrategyDimension.Workspace, "counts per cell or node"),
+            Select(StrategyDimension.Execution, "point insertion and rectangle count")),
+        Configure("CountsInRowFenwick", "PointRectangleCounts",
+            Select(StrategyDimension.Identity, "grid points"),
+            Select(StrategyDimension.Topology, "two-dimensional point set"),
+            Select(StrategyDimension.Storage, "fixed row Fenwick trees"),
+            Select(StrategyDimension.Access, "row prefix query"),
+            Select(StrategyDimension.Algebra, "addition of point counts"),
+            Select(StrategyDimension.Workspace, "counts per cell or node"),
+            Select(StrategyDimension.Execution, "point insertion and rectangle count")),
+        Configure("CountsInSumFenwickRows", "PointRectangleCounts",
+            Select(StrategyDimension.Identity, "grid points"),
+            Select(StrategyDimension.Topology, "two-dimensional point set"),
+            Select(StrategyDimension.Storage, "general rows over sum Fenwick trees"),
+            Select(StrategyDimension.Access, "row prefix query"),
+            Select(StrategyDimension.Algebra, "addition of point counts"),
+            Select(StrategyDimension.Workspace, "counts per cell or node"),
+            Select(StrategyDimension.Execution, "point insertion and rectangle count")),
+        Configure("CountsInSqrtBlockRows", "PointRectangleCounts",
+            Select(StrategyDimension.Identity, "grid points"),
+            Select(StrategyDimension.Topology, "two-dimensional point set"),
+            Select(StrategyDimension.Storage, "general rows over square-root blocks"),
+            Select(StrategyDimension.Access, "square-root block query"),
+            Select(StrategyDimension.Algebra, "addition of point counts"),
+            Select(StrategyDimension.Workspace, "counts per cell or node"),
+            Select(StrategyDimension.Execution, "point insertion and rectangle count")),
+        Configure("CountsInScan", "PointRectangleCounts",
+            Select(StrategyDimension.Identity, "grid points"),
+            Select(StrategyDimension.Topology, "two-dimensional point set"),
+            Select(StrategyDimension.Storage, "cell scan matrix"),
+            Select(StrategyDimension.Access, "cell scan"),
+            Select(StrategyDimension.Algebra, "addition of point counts"),
+            Select(StrategyDimension.Workspace, "counts per cell or node"),
+            Select(StrategyDimension.Execution, "point insertion and rectangle count")),
+        Configure("Listed", "PointRectangleCounts",
+            Select(StrategyDimension.Identity, "grid points"),
+            Select(StrategyDimension.Topology, "two-dimensional point set"),
+            Select(StrategyDimension.Storage, "point list"),
+            Select(StrategyDimension.Access, "point list scan"),
+            Select(StrategyDimension.Algebra, "addition of point counts"),
+            Select(StrategyDimension.Workspace, "counts per cell or node"),
+            Select(StrategyDimension.Execution, "point insertion and rectangle count")),
+    ];
+}

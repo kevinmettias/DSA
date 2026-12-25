@@ -1,0 +1,92 @@
+using DSAExperimentation.Experiments.Declarations;
+
+namespace DSAExperimentation.Experiments.Families.Allocation;
+
+/// <summary>What each implementation of the family fixes, what it leaves open, and what each configuration chooses.</summary>
+internal sealed class AllocatorDimensions() : FamilyDimensions(typeof(AllocatorConfigurations))
+{
+    /// <inheritdoc/>
+    public override IReadOnlyList<ImplementationTemplate> Templates =>
+    [
+        Template("FreeListAllocator",
+            Rung.FullySpecialized,
+            "Keeps free numbers in an intrusive free list headed at the next free slot.",
+            Bound(StrategyDimension.Identity, "allocations hand out dense numbers", "dense increasing numbers"),
+            Bound(StrategyDimension.Storage, "free slots are linked in place", "intrusive free list"),
+            NotApplicable(StrategyDimension.Balance, "an allocator's free list has no shape to balance"),
+            Bound(StrategyDimension.Access, "the head is the next free number", "free-list head"),
+            Bound(StrategyDimension.Workspace, "the free links live in place", "in-place free links"),
+            Bound(StrategyDimension.Execution, "pop and push the free-list head", "free-list head operations")),
+        Template("BoundedAllocator",
+            Rung.FullySpecialized,
+            "Holds a bounded set of free dense identities and refuses past capacity.",
+            Bound(StrategyDimension.Identity, "allocations hand out dense bounded numbers", "dense bounded numbers"),
+            Bound(StrategyDimension.Storage, "a bounded availability set holds free slots", "bounded availability set"),
+            NotApplicable(StrategyDimension.Balance, "a bounded availability set has no shape to balance"),
+            Bound(StrategyDimension.Access, "any free slot is selected", "free slot selection"),
+            Bound(StrategyDimension.Workspace, "the availability set is the storage", "availability set"),
+            Bound(StrategyDimension.Execution, "bounded allocate and release", "bounded allocate and release")),
+        Template("SmallestFreeAllocator",
+            Rung.FullySpecialized,
+            "Scans free flags from the smallest free number onward.",
+            Bound(StrategyDimension.Identity, "allocations hand out dense increasing numbers", "dense increasing numbers"),
+            Bound(StrategyDimension.Storage, "free flags mark released numbers", "in-place free flags"),
+            NotApplicable(StrategyDimension.Balance, "an allocator's free flags have no shape to balance"),
+            Bound(StrategyDimension.Access, "the smallest free number is found by scanning flags", "smallest free number"),
+            Bound(StrategyDimension.Workspace, "the free flags are the storage", "free flags"),
+            Bound(StrategyDimension.Execution, "scan from the smallest free number on allocate", "scan smallest free")),
+        Template("QueueSmallestFreeAllocator",
+            Rung.StaticallyComposed,
+            "Keeps free numbers in an injected minimum-first priority queue.",
+            Bound(StrategyDimension.Identity, "allocations hand out dense numbers", "dense increasing numbers"),
+            Open(StrategyDimension.Storage, "the free numbers live in the injected priority queue", "int-specialized binary heap"),
+            NotApplicable(StrategyDimension.Balance, "the allocator adds no balancing policy; the injected priority queue owns its shape"),
+            Bound(StrategyDimension.Access, "the minimum free number is popped from the queue", "priority queue top"),
+            Bound(StrategyDimension.Workspace, "the injected priority queue owns the storage", "priority queue storage"),
+            Bound(StrategyDimension.Execution, "allocate pops the minimum and release pushes the number", "queue pop and push")),
+        Template("ScanSmallestFreeAllocator",
+            Rung.ProblemMinimal,
+            "A free-flags array scanned for the first free number.",
+            Bound(StrategyDimension.Identity, "allocations hand out dense increasing numbers", "dense increasing numbers"),
+            Bound(StrategyDimension.Storage, "free flags mark released numbers", "free flags array"),
+            NotApplicable(StrategyDimension.Balance, "a free-flags array has no shape to balance"),
+            Bound(StrategyDimension.Access, "the first free flag is found by scanning", "first free flag scan"),
+            Bound(StrategyDimension.Workspace, "the free flags array is the storage", "free flags array"),
+            Bound(StrategyDimension.Execution, "scan for the first free flag on allocate", "scan for first free")),
+    ];
+
+    /// <inheritdoc/>
+    public override IReadOnlyList<ConfigurationDimensions> Configurations =>
+    [
+        Configure("FreeList", "FreeListAllocator",
+            Select(StrategyDimension.Identity, "dense increasing numbers"),
+            Select(StrategyDimension.Storage, "intrusive free list"),
+            Select(StrategyDimension.Access, "free-list head"),
+            Select(StrategyDimension.Workspace, "in-place free links"),
+            Select(StrategyDimension.Execution, "free-list head operations")),
+        Configure("Bounded", "BoundedAllocator",
+            Select(StrategyDimension.Identity, "dense bounded numbers"),
+            Select(StrategyDimension.Storage, "bounded availability set"),
+            Select(StrategyDimension.Access, "free slot selection"),
+            Select(StrategyDimension.Workspace, "availability set"),
+            Select(StrategyDimension.Execution, "bounded allocate and release")),
+        Configure("SmallestFree", "SmallestFreeAllocator",
+            Select(StrategyDimension.Identity, "dense increasing numbers"),
+            Select(StrategyDimension.Storage, "in-place free flags"),
+            Select(StrategyDimension.Access, "smallest free number"),
+            Select(StrategyDimension.Workspace, "free flags"),
+            Select(StrategyDimension.Execution, "scan smallest free")),
+        Configure("QueueInIntHeap", "QueueSmallestFreeAllocator",
+            Select(StrategyDimension.Identity, "dense increasing numbers"),
+            Select(StrategyDimension.Storage, "int-specialized binary heap"),
+            Select(StrategyDimension.Access, "priority queue top"),
+            Select(StrategyDimension.Workspace, "priority queue storage"),
+            Select(StrategyDimension.Execution, "queue pop and push")),
+        Configure("Scan", "ScanSmallestFreeAllocator",
+            Select(StrategyDimension.Identity, "dense increasing numbers"),
+            Select(StrategyDimension.Storage, "free flags array"),
+            Select(StrategyDimension.Access, "first free flag scan"),
+            Select(StrategyDimension.Workspace, "free flags array"),
+            Select(StrategyDimension.Execution, "scan for first free")),
+    ];
+}
