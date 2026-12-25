@@ -5321,6 +5321,14 @@ What the move showed:
 - **Domains add only their own laws.** Start with quantities and units: adding metres to seconds does not compile,
   and energy and torque stay different although their units agree. Then one flow network shared by electrical,
   thermal and hydraulic models. Assumptions and measured values are kept apart from laws.
+
+  Quantities, units and laws done 2026-12-25 (ARCHITECTURE.md §13.17). A kind of quantity is one line that says how it
+  follows from others, and the second generator of the library writes its arithmetic. The 19 files of formulas over bare
+  numbers became one file for each law. What had stood in several of them is stated once: the share that a decay leaves
+  stood in seven, and the orbital speed, the rest energy and the constants each in two or three. A decay in a
+  compartment and the neuron's voltage are now stepped exactly and not by Euler's rule. Ten functions that only
+  multiplied or divided two kinds are gone, because the operator between the kinds says the same. The flow network is
+  open.
 - **Coordinate systems and identities get types** where two could be confused. A probability gets one too: 29 checks
   that a number lies between 0 and 1 are spread over 17 files.
 - **The formulas of the domains use proof H's description**, starting with those that already have two uses, such as

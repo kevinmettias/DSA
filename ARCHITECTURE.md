@@ -905,6 +905,10 @@ This representation decision is in [ARCHITECTURE-REPRESENTATIONS.md](ARCHITECTUR
 
 This representation decision is in [ARCHITECTURE-REPRESENTATIONS.md](ARCHITECTURE-REPRESENTATIONS.md#1316-places-a-part-of-a-nested-value-is-described-once-and-read-replaced-and-undone-from-that).
 
+### 13.17 Quantities: a kind of quantity says how it follows from others, and its arithmetic is generated
+
+This representation decision is in [ARCHITECTURE-REPRESENTATIONS.md](ARCHITECTURE-REPRESENTATIONS.md#1317-quantities-a-kind-of-quantity-says-how-it-follows-from-others-and-its-arithmetic-is-generated).
+
 ## 14. Worked example: the three Storage/Operations decompositions
 
 This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#14-worked-example-the-three-storageoperations-decompositions).
@@ -1007,7 +1011,7 @@ under the shape it is built from and a computation with its contract:
 | 4. LeetCode solutions | `DSAExperimentation.LeetCode.Solutions/**`, and at its root `DSAExperimentation.LeetCode/**` (own projects) | One folder per problem, every strategy for it; at the root, LeetCode's own notation and answer rules (§17.11) |
 | 5. Harnesses | `DSAExperimentation.Tests/**` (the library's tiers), `DSAExperimentation.LeetCode.Solutions.Tests/**` and `DSAExperimentation.LeetCode.Tests/**` (tier 4), `DSAExperimentation.Benchmarks/**`, `DSAExperimentation.Benchmarks.Generators/**`, which writes the catalog benchmark classes at build time, and `DSAExperimentation.LeetCode.Harness/**`, what both harnesses share to run and judge the catalog's cases and to compare answers (§17.13) | Assertions and measurement, nothing else |
 | LeetCode catalog | `DSAExperimentation.LeetCode.Catalog/**` (own project), written only by `DSAExperimentation.LeetCode.Catalog.Sync` | What LeetCode says about each covered problem, and every case a harness runs on it, as a checked-in snapshot (§17.12). It reads no tier, and only harnesses read it |
-| Generated halves | `DSAExperimentation.Generators/**` (own project) | Reads each family of terms from its declaration in the library and writes the other half of its record: its parts, its names, its fold (§13.14) and its places (§13.16). It runs in the compiler and gives the library no name to use |
+| Generated halves | `DSAExperimentation.Generators/**` (own project) | Reads each family of terms from its declaration in the library and writes the other half of its record: its parts, its names, its fold (§13.14) and its places (§13.16). From the kinds of quantity it writes their arithmetic and their units (§13.17). It runs in the compiler and gives the library no name to use |
 | Experiment declarations | `DSAExperimentation.Experiments/**` (own project) | Each strategy-swap family's configurations, declared once: the contract they state, and for each its closed type, construction, rung, role and status (phase 5, §17.10's decision log). It reads only the library; harnesses read it and hold it to their law suites and benchmark arms, `DSAExperimentation.Experiments.Generators` writes their law configurations and benchmark arms from it, and the Learning index exports their status, rung, role and per-family coverage |
 
 Domain is a peer of the structures and the computations, not a tier above them. The owner ruled it as

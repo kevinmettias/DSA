@@ -1167,3 +1167,40 @@ is a way into any value of a type.
 
 **Cost.** A place holds two delegates, and a change through d levels calls about 2d of them and makes d new
 records. For one level, `with` is shorter and faster and stays the right choice.
+
+### 13.17 Quantities: a kind of quantity says how it follows from others, and its arithmetic is generated
+
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#1317-quantities-a-kind-of-quantity-says-how-it-follows-from-others-and-its-arithmetic-is-generated).
+
+A formula over bare numbers takes a mass where a length belongs, and grams where it wants kilograms. A
+`Quantity<TKind, TNumber>` is a number of the kind's own unit, and `TKind` says what it is an amount of
+(Program Y, batch 5).
+
+**A kind, not a unit, is the type.** Energy and torque have the same unit in the SI, and adding one to the
+other does not compile. A unit is a quantity like any other: `5.0 * Kilometre` is a length, and a length
+divided by `Metre` is a number. Degrees Celsius start somewhere else than kelvin, so a `UnitScale` has a
+zero and a step.
+
+**A kind is one line.** It says which two kinds it is the product or the quotient of, or whose reciprocal it
+is, and a basic kind says its unit. `QuantityKindGenerator` writes the operators between the kinds, the
+units and the dimensions from those lines. More lines give further ways to reach the kind, and the build
+fails when one of them has other units (`DSAQTY002`), or when two kinds claim the same product and nothing
+decides between them (`DSAQTY003`). A product that no kind claims does not compile, so the way a formula is
+bracketed names the quantities it passes through.
+
+**The number is a parameter.** The arithmetic asks for the operators of C# and nothing else, so an
+impedance is over complex numbers and a check can be over `Rational`.
+
+**A law is written once, for its structure.** `ExponentialDecay` is what loses the same share in every equal
+step. Nuclei, a drug, a reaction, organic matter in a river and light in a filter are its uses, and the kind
+of the rate, for a time or for a length, tells them apart. `Saturation`, `RateNetworks`, `HarmonicMotion` and
+the other files of `Domain/Science/Laws/` came about the same way, out of 19 files that were named after
+fields. A formula that is only a product or a quotient of two kinds, such as Hubble's law or Little's, has no
+function: the kinds state it.
+
+**What was fixed, what was measured and what was fitted are apart.** `DefinedConstants` are exact because the
+units are defined by them, and laws may read them. `MeasuredConstants` carry their uncertainty as `Measured`,
+and a law gets them as an argument. `EmpiricalFits` are formulas that hold no law, only a good match in a
+range that each one states.
+
+**Cost.** A quantity is a struct with one field. The JIT keeps it in a register like the number itself.

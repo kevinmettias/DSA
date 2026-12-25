@@ -57,17 +57,4 @@ public sealed class ChemistryModelsTests
             Assert.False(HuckelCycle.IsAromatic(atoms, 2 * atoms));
         }
     }
-
-    [Fact]
-    public void ChemicalKinetics_HalfLifeConcentrationAndArrheniusHold()
-    {
-        var halfLife = ChemicalKinetics.FirstOrderHalfLife(2.0);
-        Assert.Equal(Math.Log(2) / 2, halfLife, 12);
-        Assert.Equal(0.5, ChemicalKinetics.FirstOrderConcentration(1.0, 2.0, halfLife), 12);
-
-        var low = ChemicalKinetics.ArrheniusRate(1e10, 50_000, 300);
-        var high = ChemicalKinetics.ArrheniusRate(1e10, 50_000, 400);
-        Assert.True(high > low);
-        Assert.True(low > 0);
-    }
 }

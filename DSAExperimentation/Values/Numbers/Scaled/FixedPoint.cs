@@ -1,10 +1,15 @@
+using System.Numerics;
+
 namespace DSAExperimentation.Values.Numbers.Scaled;
 
 // A signed fixed-point number: a 64-bit raw integer scaled by a power of two, the third numeric
 // representation beside Binary and FloatingPoint. Multiplication and division truncate toward zero;
 // the binary point is part of the value, so arithmetic requires equal fractional bits.
 /// <summary>A signed Q-format fixed-point value with a stated number of fractional bits.</summary>
-public readonly record struct FixedPoint
+public readonly record struct FixedPoint :
+    IAdditionOperators<FixedPoint, FixedPoint, FixedPoint>, ISubtractionOperators<FixedPoint, FixedPoint, FixedPoint>,
+    IUnaryNegationOperators<FixedPoint, FixedPoint>, IMultiplyOperators<FixedPoint, FixedPoint, FixedPoint>,
+    IDivisionOperators<FixedPoint, FixedPoint, FixedPoint>
 {
     /// <summary>The largest fractional-bit count a 64-bit raw value can scale by.</summary>
     public const int MaxFractionalBits = 62;

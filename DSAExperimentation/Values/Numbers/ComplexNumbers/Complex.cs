@@ -1,3 +1,4 @@
+using System.Numerics;
 using DSAExperimentation.Operations.Semirings;
 
 namespace DSAExperimentation.Values.Numbers.ComplexNumbers;
@@ -15,7 +16,10 @@ namespace DSAExperimentation.Values.Numbers.ComplexNumbers;
 /// <summary>A complex number with real and imaginary double components.</summary>
 /// <param name="Real">The real part.</param>
 /// <param name="Imaginary">The imaginary part.</param>
-public readonly record struct Complex(double Real, double Imaginary) : IRoundedSemiring<Complex>
+public readonly record struct Complex(double Real, double Imaginary) :
+    IRoundedSemiring<Complex>,
+    IAdditionOperators<Complex, Complex, Complex>, ISubtractionOperators<Complex, Complex, Complex>, IUnaryNegationOperators<Complex, Complex>,
+    IMultiplyOperators<Complex, Complex, Complex>, IDivisionOperators<Complex, Complex, Complex>
 {
     // The square of the bound on a product's error, in units of roundoff.
     private const double ProductRoundoffSquared = 5.0;

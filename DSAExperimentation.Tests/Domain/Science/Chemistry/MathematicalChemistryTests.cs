@@ -1,6 +1,8 @@
 using DSAExperimentation.Domain.Science.Chemistry;
+using DSAExperimentation.Domain.Science.Quantities;
 using DSAExperimentation.Operations.Semirings.Rings.Polynomials;
 using DSAExperimentation.Operations.Semirings.Rings.Residues;
+using DSAExperimentation.Values.Quantities;
 
 namespace DSAExperimentation.Tests.Domain.Science.Chemistry;
 
@@ -195,6 +197,30 @@ public sealed partial class MathematicalChemistryTests
         Assert.True(ChiralityModels.LinkingNumberShowsChirality(-1, bothRingsDirected: true));
         Assert.False(ChiralityModels.LinkingNumberShowsChirality(1, bothRingsDirected: false));
         Assert.False(ChiralityModels.LinkingNumberShowsChirality(0, bothRingsDirected: true));
+    }
+
+    [Fact]
+    public void IsMassBalanced_AlongAChain_NeedsTheSameFlowEverywhere()
+    {
+        double[,] chain = { { -1, 1, 0 }, { 0, -1, 1 } };
+
+        Assert.True(ReactionBoundary.IsMassBalanced(chain, [1, 1, 1]));
+        Assert.False(ReactionBoundary.IsMassBalanced(chain, [1, 2, 1]));
+        Assert.False(ReactionBoundary.IsMassBalanced(chain, [1, 1, 2]));
+        Assert.Throws<ArgumentException>(() => ReactionBoundary.IsMassBalanced(chain, [1, 1]));
+    }
+
+    // In a cubic lattice it is the edge over the length of the indices, and in a stretched one only the stretched planes move apart.
+    [Fact]
+    public void PlaneSpacing_OfALattice_IsOneOverTheReciprocalPoint()
+    {
+        double[][] cubic = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
+        double[][] stretched = [[1, 0, 0], [0, 1, 0], [0, 0, 3]];
+
+        Assert.Equal(1.0 / Math.Sqrt(3.0), Crystallography.PlaneSpacing(cubic, 1, 1, 1) / Units.Metre, 12);
+        Assert.Equal(3.0, Crystallography.PlaneSpacing(stretched, 0, 0, 1) / Units.Metre, 12);
+        Assert.Equal(1.0, Crystallography.PlaneSpacing(stretched, 1, 0, 0) / Units.Metre, 12);
+        Assert.Throws<ArgumentException>(() => Crystallography.PlaneSpacing(cubic, 0, 0, 0));
     }
 
     [Fact]

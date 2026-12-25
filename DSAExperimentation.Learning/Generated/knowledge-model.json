@@ -20349,6 +20349,41 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.Domain.Science.Laws.ExponentialDecay",
+      "kind": "requires",
+      "to": "DSAExperimentation.Values.Quantities.IQuantityKind",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Laws.ExponentialDecay",
+      "kind": "requires",
+      "to": "DSAExperimentation.Values.Quantities.IReciprocal\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Laws.Lever",
+      "kind": "requires",
+      "to": "DSAExperimentation.Values.Quantities.IQuantityKind",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Laws.Saturation",
+      "kind": "requires",
+      "to": "DSAExperimentation.Values.Quantities.IQuantityKind",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Laws.SeriesSum",
+      "kind": "requires",
+      "to": "DSAExperimentation.Values.Quantities.IQuantityKind",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
       "from": "DSAExperimentation.Domain.Science.Physics.GaugeFields.StandardModel",
       "kind": "requires",
       "to": "DSAExperimentation.Relations.Graphs.IWeightMatrix\u00601",
@@ -20366,6 +20401,699 @@
       "from": "DSAExperimentation.Domain.Science.Physics.Spacetimes.StaticSphereSpacetimeMetric",
       "kind": "implements",
       "to": "DSAExperimentation.Relations.Spaces.Manifolds.IRiemannianMetric",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.Acceleration",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IProduct\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.Acceleration",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IQuantityKind",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.Action",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IProduct\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.Action",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IQuantityKind",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.Amount",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IProduct\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.Amount",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IQuantityKind",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.Amount",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IReciprocal\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.AmountConcentration",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IQuantityKind",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.AmountFlow",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IProduct\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.AmountFlow",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IQuantityKind",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.Angle",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IProduct\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.Angle",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IQuantityKind",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.AngularVelocity",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IProduct\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.AngularVelocity",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IQuantityKind",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.Area",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IProduct\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.Area",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IQuantityKind",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.Capacitance",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IProduct\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.Capacitance",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IQuantityKind",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.Charge",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IProduct\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.Charge",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IQuantityKind",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.Conductance",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IProduct\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.Conductance",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IQuantityKind",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.Conductance",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IReciprocal\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.Current",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IProduct\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.Current",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IQuantityKind",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.Damping",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IQuantityKind",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.Density",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IQuantityKind",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.Diffusivity",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IProduct\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.Diffusivity",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IQuantityKind",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.Duration",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IQuantityKind",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.Duration",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IReciprocal\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.DurationSquared",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IProduct\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.DurationSquared",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IQuantityKind",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.DurationSquared",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IReciprocal\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.Energy",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IProduct\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.Energy",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IQuantityKind",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.EnergyFlux",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IQuantityKind",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.Force",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IProduct\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.Force",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IQuantityKind",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.GravitationalCoupling",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IQuantityKind",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.GravitationalParameter",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IProduct\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.GravitationalParameter",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IQuantityKind",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.HeatCapacity",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IProduct\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.HeatCapacity",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IQuantityKind",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.Inductance",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IProduct\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.Inductance",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IQuantityKind",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.Length",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IProduct\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.Length",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IQuantityKind",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.Length",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IReciprocal\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.Mass",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IProduct\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.Mass",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IQuantityKind",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.MassFlow",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IProduct\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.MassFlow",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IQuantityKind",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.MassFlux",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IProduct\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.MassFlux",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IQuantityKind",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.MolarEnergy",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IProduct\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.MolarEnergy",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IQuantityKind",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.MolarHeatCapacity",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IProduct\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.MolarHeatCapacity",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IQuantityKind",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.Momentum",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IProduct\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.Momentum",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IQuantityKind",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.ParticlesPerAmount",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IQuantityKind",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.ParticlesPerAmount",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IReciprocal\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.Power",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IProduct\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.Power",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IQuantityKind",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.Pressure",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IProduct\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.Pressure",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IQuantityKind",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.Radius",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IQuantityKind",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.Rate",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IQuantityKind",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.Rate",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IReciprocal\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.RateSquared",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IProduct\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.RateSquared",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IQuantityKind",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.RateSquared",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IReciprocal\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.Resistance",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IProduct\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.Resistance",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IQuantityKind",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.Resistance",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IReciprocal\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.SecondMomentOfArea",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IProduct\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.SecondMomentOfArea",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IQuantityKind",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.SpatialRate",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IQuantityKind",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.SpatialRate",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IReciprocal\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.SpecificEnergy",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IProduct\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.SpecificEnergy",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IQuantityKind",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.Stiffness",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IProduct\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.Stiffness",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IQuantityKind",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.Temperature",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IQuantityKind",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.Torque",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IProduct\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.Torque",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IQuantityKind",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.Velocity",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IProduct\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.Velocity",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IQuantityKind",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.Viscosity",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IProduct\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.Viscosity",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IQuantityKind",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.Voltage",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IProduct\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.Voltage",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IQuantityKind",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.VoltageRate",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IProduct\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.VoltageRate",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IQuantityKind",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.Volume",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IProduct\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.Volume",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IQuantityKind",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.VolumeFlow",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IProduct\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.VolumeFlow",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IQuantityKind",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
     },
@@ -169050,6 +169778,13 @@
       "source": "declaration: generic constraint"
     },
     {
+      "from": "DSAExperimentation.Transitions.VectorFields.MassActionField",
+      "kind": "implements",
+      "to": "DSAExperimentation.Transitions.VectorFields.ITimeVaryingField",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
       "from": "DSAExperimentation.Transitions.VectorFields.MatrixDifferentialOperator",
       "kind": "implements",
       "to": "DSAExperimentation.Transitions.VectorFields.IDifferentialOperator\u00601",
@@ -169783,6 +170518,76 @@
       "to": "DSAExperimentation.Operations.Monoids.IUnitalMagma\u00601",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Values.Quantities.IProduct\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IQuantityKind",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Values.Quantities.IProduct\u00602",
+      "kind": "requires",
+      "to": "DSAExperimentation.Values.Quantities.IQuantityKind",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Values.Quantities.IReciprocal\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IQuantityKind",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Values.Quantities.IReciprocal\u00601",
+      "kind": "requires",
+      "to": "DSAExperimentation.Values.Quantities.IQuantityKind",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Values.Quantities.Measured\u00601",
+      "kind": "requires",
+      "to": "DSAExperimentation.Values.Quantities.IQuantityKind",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Values.Quantities.QuantityArithmetic",
+      "kind": "requires",
+      "to": "DSAExperimentation.Values.Quantities.IProduct\u00602",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Values.Quantities.QuantityArithmetic",
+      "kind": "requires",
+      "to": "DSAExperimentation.Values.Quantities.IQuantityKind",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Values.Quantities.QuantityArithmetic",
+      "kind": "requires",
+      "to": "DSAExperimentation.Values.Quantities.IReciprocal\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Values.Quantities.Quantity\u00602",
+      "kind": "requires",
+      "to": "DSAExperimentation.Values.Quantities.IQuantityKind",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Values.Quantities.UnitScale\u00602",
+      "kind": "requires",
+      "to": "DSAExperimentation.Values.Quantities.IQuantityKind",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
     },
     {
       "from": "DSAExperimentation.Values.Verified\u00602",

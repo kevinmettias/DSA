@@ -683,14 +683,17 @@
           "status": "witnessed",
           "notes": "Finite harmonic/carnot/ideal-gas/wave/spring/beam witnesses exist; continuum mechanics is deferred.",
           "evidence": [
-            "DSAExperimentation/Domain/Science/Physics/ClassicalPhysics.cs",
-            "DSAExperimentation/Domain/Science/Engineering/EngineeringFacts.cs"
+            "DSAExperimentation/Domain/Science/Laws/HarmonicMotion.cs",
+            "DSAExperimentation/Domain/Science/Laws/ThermalEquilibrium.cs",
+            "DSAExperimentation/Domain/Science/Laws/Lever.cs",
+            "DSAExperimentation/Domain/Science/Laws/SeriesSum.cs"
           ],
-          "symbol": "ClassicalPhysics",
+          "symbol": "HarmonicMotion",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Science/Physics/ClassicalPhysicsTests.cs"
+            "DSAExperimentation.Tests/Domain/Science/Laws/HarmonicMotionTests.cs",
+            "DSAExperimentation.Tests/Domain/Science/Laws/ThermalEquilibriumTests.cs"
           ],
-          "testSymbol": "ClassicalPhysicsTests"
+          "testSymbol": "HarmonicMotionTests"
         },
         {
           "id": "optics_and_waves",
@@ -698,14 +701,16 @@
           "status": "witnessed",
           "notes": "Ray optics, interference, diffraction and photon-energy models exist; numerical electromagnetics is deferred.",
           "evidence": [
-            "DSAExperimentation/Domain/Science/Physics/ClassicalPhysics.cs",
-            "DSAExperimentation/Domain/Science/Physics/QuantumModels.cs"
+            "DSAExperimentation/Domain/Science/Laws/WaveAngles.cs",
+            "DSAExperimentation/Domain/Science/Laws/SeriesSum.cs",
+            "DSAExperimentation/Domain/Science/Laws/MatterWaves.cs"
           ],
-          "symbol": "ClassicalPhysics",
+          "symbol": "WaveAngles",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Science/Physics/ClassicalPhysicsTests.cs"
+            "DSAExperimentation.Tests/Domain/Science/Laws/WaveAnglesTests.cs",
+            "DSAExperimentation.Tests/Domain/Science/Laws/SeriesSumTests.cs"
           ],
-          "testSymbol": "ClassicalPhysicsTests"
+          "testSymbol": "WaveAnglesTests"
         },
         {
           "id": "electromagnetism",
@@ -749,13 +754,13 @@
           "status": "witnessed",
           "notes": "Finite state-space, well/hydrogen/de Broglie models exist; continuum QM is deferred.",
           "evidence": [
-            "DSAExperimentation/Domain/Science/Physics/QuantumModels.cs"
+            "DSAExperimentation/Domain/Science/Laws/MatterWaves.cs"
           ],
-          "symbol": "QuantumModels",
+          "symbol": "MatterWaves",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Science/Physics/QuantumModelsTests.cs"
+            "DSAExperimentation.Tests/Domain/Science/Laws/MatterWavesTests.cs"
           ],
-          "testSymbol": "QuantumModelsTests"
+          "testSymbol": "MatterWavesTests"
         },
         {
           "id": "quantum_information_and_computing",
@@ -854,13 +859,17 @@
           "status": "witnessed",
           "notes": "Finite first-order kinetics, half-life and Arrhenius rate relations are implemented and tested; organic/inorganic mechanisms, analytical chemistry and full reaction pathways remain deferred.",
           "evidence": [
-            "DSAExperimentation/Domain/Science/Chemistry/ChemistryModels.cs"
+            "DSAExperimentation/Domain/Science/Chemistry/ChemistryModels.cs",
+            "DSAExperimentation/Domain/Science/Laws/ExponentialDecay.cs",
+            "DSAExperimentation/Domain/Science/Laws/ThermalEquilibrium.cs"
           ],
-          "symbol": "ChemicalKinetics",
+          "symbol": "ExponentialDecay",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Science/Chemistry/ChemistryModelsTests.cs"
+            "DSAExperimentation.Tests/Domain/Science/Laws/ExponentialDecayTests.cs",
+            "DSAExperimentation.Tests/Domain/Science/Chemistry/ChemistryModelsTests.cs",
+            "DSAExperimentation.Tests/Domain/Science/Laws/ThermalEquilibriumTests.cs"
           ],
-          "testSymbol": "ChemistryModelsTests"
+          "testSymbol": "ExponentialDecayTests"
         }
       ]
     },
@@ -871,15 +880,15 @@
           "id": "orbital_mechanics_and_kepler",
           "topic": "Orbital mechanics and Kepler laws",
           "status": "witnessed",
-          "notes": "Kepler/orbital-speed/Hubble/luminosity formulas exist; numerical orbital dynamics is deferred.",
+          "notes": "Periods, speeds and transfers of orbits exist; numerical orbital dynamics is deferred.",
           "evidence": [
-            "DSAExperimentation/Domain/Science/Astronomy/AstronomyFacts.cs"
+            "DSAExperimentation/Domain/Science/Laws/Orbits.cs"
           ],
-          "symbol": "AstronomyFacts",
+          "symbol": "Orbits",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Science/Astronomy/AstronomyTests.cs"
+            "DSAExperimentation.Tests/Domain/Science/Laws/OrbitsTests.cs"
           ],
-          "testSymbol": "AstronomyTests"
+          "testSymbol": "OrbitsTests"
         },
         {
           "id": "astrophysics_cosmology_and_observations",
@@ -887,13 +896,14 @@
           "status": "witnessed",
           "notes": "Finite Stefan-Boltzmann luminosity, Wien peak wavelength and low-redshift Hubble-law witnesses are implemented and tested; full stellar structure, cosmology and observation pipelines remain deferred.",
           "evidence": [
-            "DSAExperimentation/Domain/Science/Astronomy/AstrophysicsModels.cs"
+            "DSAExperimentation/Domain/Science/Laws/ThermalRadiation.cs",
+            "DSAExperimentation/Domain/Science/Quantities/DerivedQuantities.cs"
           ],
-          "symbol": "AstrophysicsModels",
+          "symbol": "ThermalRadiation",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Science/Astronomy/AstrophysicsModelsTests.cs"
+            "DSAExperimentation.Tests/Domain/Science/Laws/ThermalRadiationTests.cs"
           ],
-          "testSymbol": "AstrophysicsModelsTests"
+          "testSymbol": "ThermalRadiationTests"
         }
       ]
     },
@@ -906,13 +916,15 @@
           "status": "witnessed",
           "notes": "Haversine distance and seismic-energy witnesses exist; full geodesy/seismology is deferred.",
           "evidence": [
-            "DSAExperimentation/Domain/Science/Earth/EarthSciences.cs"
+            "DSAExperimentation/Domain/Science/Earth/GeographicPosition.cs",
+            "DSAExperimentation/Domain/Science/Fits/EmpiricalFits.cs"
           ],
-          "symbol": "EarthSciences",
+          "symbol": "GeographicPosition",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Science/Earth/EarthTests.cs"
+            "DSAExperimentation.Tests/Domain/Science/Earth/GeographicPositionTests.cs",
+            "DSAExperimentation.Tests/Domain/Science/Fits/EmpiricalFitsTests.cs"
           ],
-          "testSymbol": "EarthTests"
+          "testSymbol": "GeographicPositionTests"
         },
         {
           "id": "climate_atmosphere_and_geodynamics",
@@ -920,13 +932,15 @@
           "status": "witnessed",
           "notes": "Zero-dimensional energy-balance equilibrium temperature and logarithmic CO2 radiative forcing are implemented and tested; general circulation, atmospheric chemistry and geodynamic models remain deferred.",
           "evidence": [
-            "DSAExperimentation/Domain/Science/Earth/ClimateModels.cs"
+            "DSAExperimentation/Domain/Science/Fits/EmpiricalFits.cs",
+            "DSAExperimentation/Domain/Science/Laws/ThermalRadiation.cs"
           ],
-          "symbol": "EnergyBalanceClimate",
+          "symbol": "EmpiricalFits",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Science/Earth/ClimateModelsTests.cs"
+            "DSAExperimentation.Tests/Domain/Science/Fits/EmpiricalFitsTests.cs",
+            "DSAExperimentation.Tests/Domain/Science/Laws/ThermalRadiationTests.cs"
           ],
-          "testSymbol": "ClimateModelsTests"
+          "testSymbol": "EmpiricalFitsTests"
         }
       ]
     },
@@ -939,18 +953,20 @@
           "status": "witnessed",
           "notes": "Bragg/plane-spacing and tight-binding/Ising/Chern witnesses exist; continuum materials modeling is deferred.",
           "evidence": [
-            "DSAExperimentation/Domain/Science/Materials/Crystallography.cs",
             "DSAExperimentation/Domain/Science/Physics/Solids/TightBinding.cs",
             "DSAExperimentation/Domain/Science/Physics/Solids/BlochBand.cs",
             "DSAExperimentation/Domain/Science/Physics/Solids/IsingModel.cs",
             "DSAExperimentation/Domain/Science/Physics/Solids/ChernNumber.cs",
-            "DSAExperimentation/Transformations/LinearMaps/Unitary/Polarization.cs"
+            "DSAExperimentation/Transformations/LinearMaps/Unitary/Polarization.cs",
+            "DSAExperimentation/Domain/Science/Chemistry/MathematicalChemistry.cs",
+            "DSAExperimentation/Domain/Science/Laws/WaveAngles.cs"
           ],
           "symbol": "Crystallography",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Science/Earth/EarthTests.cs"
+            "DSAExperimentation.Tests/Domain/Science/Chemistry/MathematicalChemistryTests.cs",
+            "DSAExperimentation.Tests/Domain/Science/Laws/WaveAnglesTests.cs"
           ],
-          "testSymbol": "EarthTests"
+          "testSymbol": "MathematicalChemistryTests"
         },
         {
           "id": "materials_thermodynamics_and_microstructure",
@@ -958,13 +974,15 @@
           "status": "witnessed",
           "notes": "Finite explicit Fick diffusion and binary lever-rule phase fractions are implemented and tested; full phase diagrams, microstructure evolution and mechanical-behavior models remain deferred.",
           "evidence": [
-            "DSAExperimentation/Domain/Science/Materials/TransportModels.cs"
+            "DSAExperimentation/Domain/Science/Laws/Diffusion.cs",
+            "DSAExperimentation/Domain/Science/Laws/Lever.cs"
           ],
-          "symbol": "FickDiffusion",
+          "symbol": "Diffusion",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Science/Materials/MaterialsTransportTests.cs"
+            "DSAExperimentation.Tests/Domain/Science/Laws/DiffusionTests.cs",
+            "DSAExperimentation.Tests/Domain/Science/Laws/LeverTests.cs"
           ],
-          "testSymbol": "MaterialsTransportTests"
+          "testSymbol": "DiffusionTests"
         }
       ]
     },
@@ -1004,15 +1022,17 @@
           "id": "cell_physiology_and_developmental_biology",
           "topic": "Cell biology, physiology and developmental biology",
           "status": "witnessed",
-          "notes": "Finite Nernst equilibrium potentials and logistic cell-population steps are implemented and tested; cell cycle, developmental and full physiological models remain deferred.",
+          "notes": "The voltage across a membrane for one ion and for several, and limited growth of a population of cells, are implemented and tested; cell cycle, developmental and full physiological models remain deferred.",
           "evidence": [
-            "DSAExperimentation/Domain/Science/Biology/CellPhysiology.cs"
+            "DSAExperimentation/Domain/Science/Laws/ThermalEquilibrium.cs",
+            "DSAExperimentation/Domain/Science/Laws/RateNetworks.cs"
           ],
-          "symbol": "CellPhysiology",
+          "symbol": "ThermalEquilibrium",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Science/Biology/CellAndGeneModelsTests.cs"
+            "DSAExperimentation.Tests/Domain/Science/Laws/ThermalEquilibriumTests.cs",
+            "DSAExperimentation.Tests/Domain/Science/Laws/RateNetworksTests.cs"
           ],
-          "testSymbol": "CellAndGeneModelsTests"
+          "testSymbol": "ThermalEquilibriumTests"
         }
       ]
     },
@@ -1040,13 +1060,15 @@
           "status": "witnessed",
           "notes": "Finite Boolean repressilator and Hill-repression gene-regulation models are implemented and tested; GWAS, genomic pipelines and large regulatory networks remain deferred.",
           "evidence": [
-            "DSAExperimentation/Domain/Science/Biology/CellPhysiology.cs"
+            "DSAExperimentation/Domain/Science/Biology/Repressilator.cs",
+            "DSAExperimentation/Domain/Science/Laws/Saturation.cs"
           ],
-          "symbol": "GeneRegulation",
+          "symbol": "Repressilator",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Science/Biology/CellAndGeneModelsTests.cs"
+            "DSAExperimentation.Tests/Domain/Science/Biology/RepressilatorTests.cs",
+            "DSAExperimentation.Tests/Domain/Science/Laws/SaturationTests.cs"
           ],
-          "testSymbol": "CellAndGeneModelsTests"
+          "testSymbol": "RepressilatorTests"
         }
       ]
     },
@@ -1059,13 +1081,16 @@
           "status": "witnessed",
           "notes": "Michaelis-Menten, competitive inhibition and first-order pharmacokinetics models exist.",
           "evidence": [
-            "DSAExperimentation/Domain/Science/Biochemistry/EnzymeKinetics.cs"
+            "DSAExperimentation/Domain/Science/Laws/Saturation.cs",
+            "DSAExperimentation/Domain/Science/Laws/ExponentialDecay.cs"
           ],
-          "symbol": "EnzymeKinetics",
+          "symbol": "Saturation",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Science/Biology/BiologyTests.cs"
+            "DSAExperimentation.Tests/Domain/Science/Laws/SaturationTests.cs",
+            "DSAExperimentation.Tests/Domain/Science/Biology/BiologyTests.cs",
+            "DSAExperimentation.Tests/Domain/Science/Laws/ExponentialDecayTests.cs"
           ],
-          "testSymbol": "BiologyTests"
+          "testSymbol": "SaturationTests"
         },
         {
           "id": "metabolism_and_structural_biochemistry",
@@ -1073,13 +1098,15 @@
           "status": "witnessed",
           "notes": "Finite stoichiometric steady-state checks and Goldman-Hodgkin-Katz membrane potential are implemented and tested; full metabolic networks, structural biology and membrane-transport kinetics remain deferred.",
           "evidence": [
-            "DSAExperimentation/Domain/Science/Biochemistry/MetabolicModels.cs"
+            "DSAExperimentation/Domain/Science/Laws/ThermalEquilibrium.cs",
+            "DSAExperimentation/Domain/Science/Chemistry/MathematicalChemistry.cs"
           ],
-          "symbol": "MetabolicModels",
+          "symbol": "ThermalEquilibrium",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Science/Biochemistry/MetabolicModelsTests.cs"
+            "DSAExperimentation.Tests/Domain/Science/Laws/ThermalEquilibriumTests.cs",
+            "DSAExperimentation.Tests/Domain/Science/Chemistry/MathematicalChemistryTests.cs"
           ],
-          "testSymbol": "MetabolicModelsTests"
+          "testSymbol": "ThermalEquilibriumTests"
         }
       ]
     },
@@ -1092,13 +1119,15 @@
           "status": "witnessed",
           "notes": "Logistic, Lotka-Volterra and viability-selection witnesses exist.",
           "evidence": [
-            "DSAExperimentation/Domain/Science/Ecology/EcologyModels.cs"
+            "DSAExperimentation/Domain/Science/Laws/RateNetworks.cs",
+            "DSAExperimentation/Domain/Science/Biology/MolecularBiology.cs"
           ],
-          "symbol": "EcologyModels",
+          "symbol": "RateNetworks",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Science/Ecology/EcologyTests.cs"
+            "DSAExperimentation.Tests/Domain/Science/Laws/RateNetworksTests.cs",
+            "DSAExperimentation.Tests/Domain/Science/Biology/BiologyTests.cs"
           ],
-          "testSymbol": "EcologyTests"
+          "testSymbol": "RateNetworksTests"
         },
         {
           "id": "community_ecosystem_and_biodiversity",
@@ -1125,13 +1154,15 @@
           "status": "witnessed",
           "notes": "Leaky integrate-and-fire and discrete SIR witnesses exist.",
           "evidence": [
-            "DSAExperimentation/Domain/Science/Neuroscience/NeuronModels.cs"
+            "DSAExperimentation/Domain/Science/Neuroscience/LeakyIntegrateAndFire.cs",
+            "DSAExperimentation/Domain/Science/Laws/RateNetworks.cs"
           ],
           "symbol": "LeakyIntegrateAndFire",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Science/Neuroscience/NeuroscienceTests.cs"
+            "DSAExperimentation.Tests/Domain/Science/Neuroscience/LeakyIntegrateAndFireTests.cs",
+            "DSAExperimentation.Tests/Domain/Science/Laws/RateNetworksTests.cs"
           ],
-          "testSymbol": "NeuroscienceTests"
+          "testSymbol": "LeakyIntegrateAndFireTests"
         },
         {
           "id": "network_cognitive_and_computational_neuroscience",
@@ -1156,17 +1187,18 @@
           "id": "pharmacokinetics_physiology_and_epidemiology",
           "topic": "Pharmacokinetics, oxygen physiology and epidemiology",
           "status": "witnessed",
-          "notes": "Half-life/clearance, Fick oxygen and SIR witnesses exist.",
+          "notes": "The half-life of a drug, a compartment and an epidemic exist; clearance and the oxygen that the blood carries are products of two kinds of quantity.",
           "evidence": [
-            "DSAExperimentation/Domain/Science/Biochemistry/EnzymeKinetics.cs",
-            "DSAExperimentation/Domain/Science/Neuroscience/NeuronModels.cs"
+            "DSAExperimentation/Domain/Science/Laws/ExponentialDecay.cs",
+            "DSAExperimentation/Domain/Science/Laws/RateNetworks.cs"
           ],
-          "symbol": "Pharmacokinetics",
+          "symbol": "ExponentialDecay",
           "tests": [
+            "DSAExperimentation.Tests/Domain/Science/Laws/ExponentialDecayTests.cs",
             "DSAExperimentation.Tests/Domain/Science/Biology/BiologyTests.cs",
-            "DSAExperimentation.Tests/Domain/Science/Neuroscience/NeuroscienceTests.cs"
+            "DSAExperimentation.Tests/Domain/Science/Laws/RateNetworksTests.cs"
           ],
-          "testSymbol": "BiologyTests"
+          "testSymbol": "ExponentialDecayTests"
         },
         {
           "id": "clinical_diagnostics_trials_and_pathology",
@@ -1257,13 +1289,13 @@
           "status": "witnessed",
           "notes": "Finite lossless two-bus power transfer and Friis free-space path-loss relations are implemented and tested; full power-flow, RF/antenna and device-level electromagnetics remain deferred.",
           "evidence": [
-            "DSAExperimentation/Domain/Science/Engineering/ElectricalPowerModels.cs"
+            "DSAExperimentation/Domain/Science/Laws/AlternatingCurrents.cs"
           ],
-          "symbol": "ElectricalPowerModels",
+          "symbol": "AlternatingCurrents",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Science/Engineering/ElectricalAndStructuralModelsTests.cs"
+            "DSAExperimentation.Tests/Domain/Science/Laws/AlternatingCurrentsTests.cs"
           ],
-          "testSymbol": "ElectricalAndStructuralModelsTests"
+          "testSymbol": "AlternatingCurrentsTests"
         }
       ]
     },
@@ -1276,14 +1308,16 @@
           "status": "witnessed",
           "notes": "Finite spring/beam/conservative-network witnesses exist.",
           "evidence": [
-            "DSAExperimentation/Domain/Science/Engineering/EngineeringFacts.cs",
-            "DSAExperimentation/Relations/Graphs/Laplacian/ConservativeNetwork.cs"
+            "DSAExperimentation/Relations/Graphs/Laplacian/ConservativeNetwork.cs",
+            "DSAExperimentation/Domain/Science/Laws/Lever.cs",
+            "DSAExperimentation/Domain/Science/Laws/SeriesSum.cs"
           ],
-          "symbol": "MechanicalEngineering",
+          "symbol": "Lever",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Science/Engineering/EngineeringTests.cs"
+            "DSAExperimentation.Tests/Domain/Science/Laws/LeverTests.cs",
+            "DSAExperimentation.Tests/Domain/Science/Laws/SeriesSumTests.cs"
           ],
-          "testSymbol": "EngineeringTests"
+          "testSymbol": "LeverTests"
         },
         {
           "id": "dynamics_thermofluids_fem_and_cfd",
@@ -1291,13 +1325,15 @@
           "status": "witnessed",
           "notes": "Finite damped-oscillator, dynamic-pressure and Reynolds-number witnesses are implemented and tested; full FEM/CFD and continuum thermofluid solvers remain deferred.",
           "evidence": [
-            "DSAExperimentation/Domain/Science/Engineering/ProcessModels.cs"
+            "DSAExperimentation/Domain/Science/Laws/HarmonicMotion.cs",
+            "DSAExperimentation/Domain/Science/Laws/MovingFluids.cs"
           ],
-          "symbol": "MechanicalModels",
+          "symbol": "MovingFluids",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Science/Engineering/AppliedEngineeringModelsTests.cs"
+            "DSAExperimentation.Tests/Domain/Science/Laws/MovingFluidsTests.cs",
+            "DSAExperimentation.Tests/Domain/Science/Laws/HarmonicMotionTests.cs"
           ],
-          "testSymbol": "AppliedEngineeringModelsTests"
+          "testSymbol": "MovingFluidsTests"
         }
       ]
     },
@@ -1310,14 +1346,14 @@
           "status": "witnessed",
           "notes": "Simply-supported beam reactions and conservation-law truss witnesses exist.",
           "evidence": [
-            "DSAExperimentation/Domain/Science/Engineering/EngineeringFacts.cs",
-            "DSAExperimentation/Relations/Graphs/Laplacian/ConservativeNetwork.cs"
+            "DSAExperimentation/Relations/Graphs/Laplacian/ConservativeNetwork.cs",
+            "DSAExperimentation/Domain/Science/Laws/Lever.cs"
           ],
-          "symbol": "MechanicalEngineering",
+          "symbol": "Lever",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Science/Engineering/EngineeringTests.cs"
+            "DSAExperimentation.Tests/Domain/Science/Laws/LeverTests.cs"
           ],
-          "testSymbol": "EngineeringTests"
+          "testSymbol": "LeverTests"
         },
         {
           "id": "structural_analysis_seismic_and_geotechnical",
@@ -1325,13 +1361,13 @@
           "status": "witnessed",
           "notes": "Finite bar-element stiffness and cantilever tip-deflection witnesses are implemented and tested; full structural-matrix analysis, seismic design and geotechnical models remain deferred.",
           "evidence": [
-            "DSAExperimentation/Domain/Science/Engineering/StructuralModels.cs"
+            "DSAExperimentation/Domain/Science/Laws/ElasticBodies.cs"
           ],
-          "symbol": "StructuralModels",
+          "symbol": "ElasticBodies",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Science/Engineering/ElectricalAndStructuralModelsTests.cs"
+            "DSAExperimentation.Tests/Domain/Science/Laws/ElasticBodiesTests.cs"
           ],
-          "testSymbol": "ElectricalAndStructuralModelsTests"
+          "testSymbol": "ElasticBodiesTests"
         }
       ]
     },
@@ -1344,13 +1380,13 @@
           "status": "witnessed",
           "notes": "CSTR/residence-time and conservation-network witnesses exist.",
           "evidence": [
-            "DSAExperimentation/Domain/Science/Engineering/EngineeringFacts.cs"
+            "DSAExperimentation/Domain/Science/Laws/Saturation.cs"
           ],
-          "symbol": "ChemicalEngineering",
+          "symbol": "Saturation",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Science/Engineering/EngineeringTests.cs"
+            "DSAExperimentation.Tests/Domain/Science/Laws/SaturationTests.cs"
           ],
-          "testSymbol": "EngineeringTests"
+          "testSymbol": "SaturationTests"
         },
         {
           "id": "transport_and_process_simulation",
@@ -1358,13 +1394,15 @@
           "status": "witnessed",
           "notes": "Finite plug-flow reactor concentration and CSTR conversion witnesses are implemented and tested; general transport PDEs and process simulation remain deferred.",
           "evidence": [
-            "DSAExperimentation/Domain/Science/Engineering/ProcessModels.cs"
+            "DSAExperimentation/Domain/Science/Laws/ExponentialDecay.cs",
+            "DSAExperimentation/Domain/Science/Laws/Saturation.cs"
           ],
-          "symbol": "ProcessModels",
+          "symbol": "ExponentialDecay",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Science/Engineering/AppliedEngineeringModelsTests.cs"
+            "DSAExperimentation.Tests/Domain/Science/Laws/ExponentialDecayTests.cs",
+            "DSAExperimentation.Tests/Domain/Science/Laws/SaturationTests.cs"
           ],
-          "testSymbol": "AppliedEngineeringModelsTests"
+          "testSymbol": "ExponentialDecayTests"
         }
       ]
     },
@@ -1375,15 +1413,17 @@
           "id": "surface_area_clearance_and_oxygenation",
           "topic": "Body-surface area, clearance and oxygen consumption",
           "status": "witnessed",
-          "notes": "Du Bois, clearance, Fick oxygen and pharmacokinetics witnesses exist.",
+          "notes": "The surface of a body after Du Bois exists; clearance and the oxygen that the blood carries are products of two kinds of quantity.",
           "evidence": [
-            "DSAExperimentation/Domain/Science/Engineering/EngineeringFacts.cs"
+            "DSAExperimentation/Domain/Science/Fits/EmpiricalFits.cs",
+            "DSAExperimentation/Domain/Science/Quantities/DerivedQuantities.cs"
           ],
-          "symbol": "BiomedicalEngineering",
+          "symbol": "EmpiricalFits",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Science/Engineering/EngineeringTests.cs"
+            "DSAExperimentation.Tests/Domain/Science/Fits/EmpiricalFitsTests.cs",
+            "DSAExperimentation.Tests/Domain/Science/Quantities/QuantityKindsTests.cs"
           ],
-          "testSymbol": "EngineeringTests"
+          "testSymbol": "EmpiricalFitsTests"
         },
         {
           "id": "biomedical_imaging_biomaterials_and_physiology",
@@ -1391,13 +1431,15 @@
           "status": "witnessed",
           "notes": "Finite Beer-Lambert attenuation and one-compartment concentration balance witnesses are implemented and tested; full imaging physics, biomaterials and physiological models remain deferred.",
           "evidence": [
-            "DSAExperimentation/Domain/Science/Engineering/ProcessModels.cs"
+            "DSAExperimentation/Domain/Science/Laws/ExponentialDecay.cs",
+            "DSAExperimentation/Domain/Science/Laws/RateNetworks.cs"
           ],
-          "symbol": "BiomedicalModels",
+          "symbol": "ExponentialDecay",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Science/Engineering/AppliedEngineeringModelsTests.cs"
+            "DSAExperimentation.Tests/Domain/Science/Laws/ExponentialDecayTests.cs",
+            "DSAExperimentation.Tests/Domain/Science/Laws/RateNetworksTests.cs"
           ],
-          "testSymbol": "AppliedEngineeringModelsTests"
+          "testSymbol": "ExponentialDecayTests"
         }
       ]
     },
@@ -1410,13 +1452,15 @@
           "status": "witnessed",
           "notes": "Finite rocket/lift/thrust formulas exist.",
           "evidence": [
-            "DSAExperimentation/Domain/Science/Engineering/AerospaceEnvironmentalNuclear.cs"
+            "DSAExperimentation/Domain/Science/Laws/Rockets.cs",
+            "DSAExperimentation/Domain/Science/Laws/MovingFluids.cs"
           ],
-          "symbol": "AerospaceEngineering",
+          "symbol": "Rockets",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Science/Engineering/AerospaceEnvironmentalNuclearTests.cs"
+            "DSAExperimentation.Tests/Domain/Science/Laws/RocketsTests.cs",
+            "DSAExperimentation.Tests/Domain/Science/Laws/MovingFluidsTests.cs"
           ],
-          "testSymbol": "AerospaceEnvironmentalNuclearTests"
+          "testSymbol": "RocketsTests"
         },
         {
           "id": "aerodynamics_structures_and_orbital_dynamics",
@@ -1424,13 +1468,15 @@
           "status": "witnessed",
           "notes": "Finite thin-airfoil lift, circular/vis-viva orbital speed and Hohmann delta-v witnesses are implemented and tested; aerodynamic solvers, structural analysis and orbital propagation numerics remain deferred.",
           "evidence": [
-            "DSAExperimentation/Domain/Science/Engineering/AerospaceModels.cs"
+            "DSAExperimentation/Domain/Science/Laws/MovingFluids.cs",
+            "DSAExperimentation/Domain/Science/Laws/Orbits.cs"
           ],
-          "symbol": "OrbitalMechanics",
+          "symbol": "MovingFluids",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Science/Engineering/AerospaceModelsTests.cs"
+            "DSAExperimentation.Tests/Domain/Science/Laws/MovingFluidsTests.cs",
+            "DSAExperimentation.Tests/Domain/Science/Laws/OrbitsTests.cs"
           ],
-          "testSymbol": "AerospaceModelsTests"
+          "testSymbol": "MovingFluidsTests"
         }
       ]
     },
@@ -1443,13 +1489,15 @@
           "status": "witnessed",
           "notes": "Finite inventory/queue formulas exist.",
           "evidence": [
-            "DSAExperimentation/Domain/Science/Engineering/EngineeringFacts.cs"
+            "DSAExperimentation/Domain/Science/Laws/Queues.cs",
+            "DSAExperimentation/Domain/Science/Economics/OrderQuantity.cs"
           ],
-          "symbol": "OperationsResearch",
+          "symbol": "Queues",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Science/Engineering/EngineeringTests.cs"
+            "DSAExperimentation.Tests/Domain/Science/Laws/QueuesTests.cs",
+            "DSAExperimentation.Tests/Domain/Science/Economics/OrderQuantityTests.cs"
           ],
-          "testSymbol": "EngineeringTests"
+          "testSymbol": "QueuesTests"
         },
         {
           "id": "flow_matching_lp_and_optimization",
@@ -1504,29 +1552,31 @@
           "id": "mixing_bod_and_removal",
           "topic": "Flow mixing, BOD decay and removal efficiency",
           "status": "witnessed",
-          "notes": "Finite mixing/BOD/removal formulas exist.",
+          "notes": "The mixing of two flows and the decay of organic matter exist; the removal efficiency is one less a division of two concentrations and has no function of its own.",
           "evidence": [
-            "DSAExperimentation/Domain/Science/Engineering/AerospaceEnvironmentalNuclear.cs"
+            "DSAExperimentation/Domain/Science/Laws/Lever.cs",
+            "DSAExperimentation/Domain/Science/Laws/ExponentialDecay.cs"
           ],
-          "symbol": "EnvironmentalEngineering",
+          "symbol": "Lever",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Science/Engineering/AerospaceEnvironmentalNuclearTests.cs"
+            "DSAExperimentation.Tests/Domain/Science/Laws/LeverTests.cs",
+            "DSAExperimentation.Tests/Domain/Science/Laws/ExponentialDecayTests.cs"
           ],
-          "testSymbol": "AerospaceEnvironmentalNuclearTests"
+          "testSymbol": "LeverTests"
         },
         {
           "id": "transport_dispersion_and_risk_assessment",
           "topic": "Transport, dispersion and risk assessment",
           "status": "witnessed",
-          "notes": "Finite Gaussian-plume centerline concentration and hazard-quotient witnesses are implemented and tested; full pollutant transport/dispersion and environmental risk models remain deferred.",
+          "notes": "Finite Gaussian-plume centerline density is implemented and tested; the hazard quotient is a division of two quantities of one kind and has no function of its own. Full pollutant transport/dispersion and environmental risk models remain deferred.",
           "evidence": [
-            "DSAExperimentation/Domain/Science/Engineering/ProcessModels.cs"
+            "DSAExperimentation/Domain/Science/Laws/MovingFluids.cs"
           ],
-          "symbol": "EnvironmentalModels",
+          "symbol": "MovingFluids",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Science/Engineering/AppliedEngineeringModelsTests.cs"
+            "DSAExperimentation.Tests/Domain/Science/Laws/MovingFluidsTests.cs"
           ],
-          "testSymbol": "AppliedEngineeringModelsTests"
+          "testSymbol": "MovingFluidsTests"
         }
       ]
     },
@@ -1539,13 +1589,15 @@
           "status": "witnessed",
           "notes": "Finite decay/activity/mass-energy formulas exist.",
           "evidence": [
-            "DSAExperimentation/Domain/Science/Engineering/AerospaceEnvironmentalNuclear.cs"
+            "DSAExperimentation/Domain/Science/Laws/ExponentialDecay.cs",
+            "DSAExperimentation/Domain/Science/Laws/MatterWaves.cs"
           ],
-          "symbol": "NuclearEngineering",
+          "symbol": "ExponentialDecay",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Science/Engineering/AerospaceEnvironmentalNuclearTests.cs"
+            "DSAExperimentation.Tests/Domain/Science/Laws/ExponentialDecayTests.cs",
+            "DSAExperimentation.Tests/Domain/Science/Laws/MatterWavesTests.cs"
           ],
-          "testSymbol": "AerospaceEnvironmentalNuclearTests"
+          "testSymbol": "ExponentialDecayTests"
         },
         {
           "id": "reactor_physics_and_radiation_transport",
@@ -1553,13 +1605,13 @@
           "status": "witnessed",
           "notes": "Finite slab buckling and one-group multiplication-factor witnesses are implemented and tested; full neutronics, reactor physics and radiation-transport models remain deferred.",
           "evidence": [
-            "DSAExperimentation/Domain/Science/Engineering/ProcessModels.cs"
+            "DSAExperimentation/Domain/Science/Laws/Diffusion.cs"
           ],
-          "symbol": "NuclearModels",
+          "symbol": "Diffusion",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Science/Engineering/AppliedEngineeringModelsTests.cs"
+            "DSAExperimentation.Tests/Domain/Science/Laws/DiffusionTests.cs"
           ],
-          "testSymbol": "AppliedEngineeringModelsTests"
+          "testSymbol": "DiffusionTests"
         }
       ]
     },

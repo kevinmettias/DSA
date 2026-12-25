@@ -1,4 +1,4 @@
-using DSAExperimentation.Domain.Science.Biochemistry;
+using DSAExperimentation.Domain.Science.Quantities;
 using DSAExperimentation.Operations.Modules.Representations;
 using DSAExperimentation.Operations.Monoids.Groups;
 using DSAExperimentation.Operations.Semirings;
@@ -7,6 +7,7 @@ using DSAExperimentation.Operations.Semirings.Rings.Residues;
 using DSAExperimentation.Relations.Graphs;
 using DSAExperimentation.Relations.Graphs.Laplacian;
 using DSAExperimentation.Relations.Graphs.ShortestPaths;
+using DSAExperimentation.Relations.Spaces.Forms;
 using DSAExperimentation.Relations.Spaces.LatticeBases;
 using DSAExperimentation.Transformations.LinearMaps;
 using DSAExperimentation.Transformations.LinearMaps.Elimination;
@@ -16,6 +17,7 @@ using DSAExperimentation.Transformations.LinearMaps.Spectra;
 using DSAExperimentation.Transformations.Permutations;
 using DSAExperimentation.Values.Numbers.ComplexNumbers;
 using DSAExperimentation.Values.Numbers.Integers.PrimeNumbers;
+using DSAExperimentation.Values.Quantities;
 using Complex = System.Numerics.Complex;
 
 namespace DSAExperimentation.Domain.Science.Chemistry;
@@ -363,8 +365,20 @@ public static class ReactionBoundary
     /// <param name="tolerance">The numerical tolerance.</param>
     /// <returns>True when every species balance vanishes.</returns>
     public static bool IsMassBalanced(
-        double[,] stoichiometry, IReadOnlyList<double> fluxes, double tolerance = 1e-9) =>
-        MetabolicModels.IsSteadyState(stoichiometry, fluxes, tolerance);
+        double[,] stoichiometry, IReadOnlyList<double> fluxes, double tolerance = 1e-9)
+    {
+        ArgumentNullException.ThrowIfNull(fluxes);
+        var (rows, columns) = (stoichiometry.GetLength(0), stoichiometry.GetLength(1));
+        if (rows == 0 || columns != fluxes.Count)
+        {
+            throw new ArgumentException("There is one flux for each reaction.", nameof(fluxes));
+        }
+
+        // Balanced means that the fluxes are orthogonal to the row of every species.
+        double[] RowOf(int species) => [.. Enumerable.Range(0, columns).Select(column => stoichiometry[species, column])];
+        return columns == 0
+            || Enumerable.Range(0, rows).All(species => Math.Abs(EuclideanInnerProduct.InnerProduct(RowOf(species), fluxes)) <= tolerance);
+    }
 }
 
 // The integral of the product of the two states and the dipole operator is taken over all of space, so a symmetry of the
@@ -546,6 +560,27 @@ public static class Crystallography
     /// <returns>The reciprocal basis, one vector a row.</returns>
     /// <exception cref="ArgumentException">The basis is not square, or its vectors lie in fewer dimensions.</exception>
     public static double[][] ReciprocalBasis(IReadOnlyList<double[]> basis) => DualLattice.Of(basis);
+
+    // The planes stand upright on a point of the reciprocal lattice, and the further out it is the closer they are. A wave
+    // turns once from one plane to the next.
+    /// <summary>The distance between the neighbouring planes of a family.</summary>
+    /// <param name="basis">The basis of the crystal's lattice, one vector a row, in metres.</param>
+    /// <param name="h">First Miller index.</param>
+    /// <param name="k">Second Miller index.</param>
+    /// <param name="l">Third Miller index.</param>
+    /// <returns>The distance.</returns>
+    /// <exception cref="ArgumentException">All of the indices are zero, which names no planes.</exception>
+    public static Quantity<Length, double> PlaneSpacing(IReadOnlyList<double[]> basis, int h, int k, int l)
+    {
+        if ((h, k, l) == (0, 0, 0))
+        {
+            throw new ArgumentException("The Miller indices are not all zero.", nameof(h));
+        }
+
+        var reciprocal = ReciprocalBasis(basis);
+        double[] point = [.. Enumerable.Range(0, 3).Select(axis => (h * reciprocal[0][axis]) + (k * reciprocal[1][axis]) + (l * reciprocal[2][axis]))];
+        return Math.Tau / Math.Sqrt(EuclideanInnerProduct.InnerProduct(point, point)) * Units.Metre;
+    }
 
     /// <summary>Computes the structure factor F(hkl) = Σ occupancy·exp(2πi(hx+ky+lz)).</summary>
     /// <param name="atoms">Atoms as (x, y, z, occupancy).</param>

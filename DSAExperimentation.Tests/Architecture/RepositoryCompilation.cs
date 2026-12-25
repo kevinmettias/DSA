@@ -49,7 +49,7 @@ internal static class RepositoryCompilation
     {
         var root = RepositoryFiles.Root();
         var shared = SharedFrameworkReferences();
-        var framework = WithGeneratedTerms(CompileProject(root, FrameworkProject, [FrameworkProject], shared));
+        var framework = WithGeneratedParts(CompileProject(root, FrameworkProject, [FrameworkProject], shared));
         var conventions = CompileProject(root, ConventionsProject, [ConventionsProject], [.. shared, framework.ToMetadataReference()]);
         var solutions = CompileProject(
             root, SolutionProject, [SolutionProject], [.. shared, framework.ToMetadataReference(), conventions.ToMetadataReference()]);
@@ -70,10 +70,10 @@ internal static class RepositoryCompilation
         return new CompiledProjects(framework, conventions, solutions, benchmarks);
     }
 
-    // The library's own generator writes half of each family of terms, so the source on disk is not the whole library.
-    private static CSharpCompilation WithGeneratedTerms(CSharpCompilation library)
+    // The library's own generators write half of each family of terms and of each kind of quantity, so the source on disk is not all of it.
+    private static CSharpCompilation WithGeneratedParts(CSharpCompilation library)
     {
-        CSharpGeneratorDriver.Create([new TermFamilyGenerator().AsSourceGenerator()], parseOptions: ParseOptions)
+        CSharpGeneratorDriver.Create([new TermFamilyGenerator().AsSourceGenerator(), new QuantityKindGenerator().AsSourceGenerator()], parseOptions: ParseOptions)
             .RunGeneratorsAndUpdateCompilation(library, out var completed, out _);
 
         return (CSharpCompilation)completed;

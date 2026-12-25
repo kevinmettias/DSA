@@ -2260,15 +2260,15 @@
           "status": "witnessed",
           "notes": "Logistic growth, predator and prey, and closed-form orbital relations; no orbit is integrated.",
           "evidence": [
-            "DSAExperimentation/Domain/Science/Ecology/EcologyModels.cs",
-            "DSAExperimentation/Domain/Science/Astronomy/AstronomyFacts.cs"
+            "DSAExperimentation/Domain/Science/Laws/RateNetworks.cs",
+            "DSAExperimentation/Domain/Science/Laws/Orbits.cs"
           ],
-          "symbol": "EcologyModels",
+          "symbol": "RateNetworks",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Science/Ecology/EcologyTests.cs",
-            "DSAExperimentation.Tests/Domain/Science/Astronomy/AstronomyTests.cs"
+            "DSAExperimentation.Tests/Domain/Science/Laws/RateNetworksTests.cs",
+            "DSAExperimentation.Tests/Domain/Science/Laws/OrbitsTests.cs"
           ],
-          "testSymbol": "EcologyTests"
+          "testSymbol": "RateNetworksTests"
         },
         {
           "id": "r166",

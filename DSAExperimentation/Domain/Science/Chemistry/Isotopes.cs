@@ -1,3 +1,7 @@
+using DSAExperimentation.Domain.Science.Laws;
+using DSAExperimentation.Domain.Science.Quantities;
+using DSAExperimentation.Values.Quantities;
+
 namespace DSAExperimentation.Domain.Science.Chemistry;
 
 // The isotope system: one fact table of nuclides plus derived indices, composed over the element
@@ -73,68 +77,42 @@ public readonly struct MassNumber : IEquatable<MassNumber>, IComparable<MassNumb
     public static bool operator !=(MassNumber left, MassNumber right) => !left.Equals(right);
 }
 
-/// <summary>A half-life: a positive duration, stored canonically in seconds.</summary>
+/// <summary>How long it takes until half of a nuclide is left.</summary>
 /// <remarks>
-/// A quantity with units, not a closed-range type (N129): any positive duration is a valid half-life,
-/// and "stable" is <see cref="Stability.Stable"/>, never an infinite value here. The unit factories
-/// keep the data readable ("1.25 billion years") without a unit enum. No duration stands out as the usual one, so the
-/// default value of the type is none, and says so when it is read or compared.
+/// Any positive duration is a valid half-life, and "stable" is <see cref="Stability.Stable"/>, never an infinite value here
+/// (N129). No duration stands out as the usual one, so the default value of the type is none, and says so when it is read
+/// or compared.
 /// </remarks>
-public readonly struct HalfLife : IEquatable<HalfLife>, IComparable<HalfLife>
+public readonly record struct HalfLife : IComparable<HalfLife>
 {
-    /// <summary>The Julian year in seconds (365.25 days) — the standard half-life year.</summary>
-    public const double SecondsPerYear = 31_557_600.0;
+    private readonly Quantity<Duration, double> _duration;
 
-    private const double SecondsPerDay = 86_400.0;
-
-    private readonly double _seconds;
-
-    private HalfLife(double seconds)
+    /// <summary>A half-life.</summary>
+    /// <param name="duration">How long it is, more than 0 and finite.</param>
+    public HalfLife(Quantity<Duration, double> duration)
     {
-        if (seconds <= 0 || double.IsNaN(seconds) || double.IsInfinity(seconds))
+        if (!(duration.Value > 0.0 && double.IsFinite(duration.Value)))
         {
-            throw new ArgumentOutOfRangeException(nameof(seconds), seconds, "A half-life is a positive, finite duration.");
+            throw new ArgumentOutOfRangeException(nameof(duration), duration, "A half-life is a positive, finite duration.");
         }
 
-        _seconds = seconds;
+        _duration = duration;
     }
 
-    /// <summary>The half-life in seconds.</summary>
+    /// <summary>How long it is.</summary>
     /// <exception cref="InvalidOperationException">This is the type's default value, which has no duration.</exception>
-    public double TotalSeconds => _seconds > 0
-        ? _seconds
-        : throw new InvalidOperationException("This half-life has no duration: make one with FromSeconds, FromDays or FromYears.");
+    public Quantity<Duration, double> Duration => _duration.Value > 0.0
+        ? _duration
+        : throw new InvalidOperationException("This half-life has no duration: make one from a duration.");
 
-    /// <summary>The half-life in Julian years.</summary>
-    public double TotalYears => TotalSeconds / SecondsPerYear;
-
-    /// <summary>A half-life given in seconds.</summary>
-    public static HalfLife FromSeconds(double seconds) => new(seconds);
-
-    /// <summary>A half-life given in days.</summary>
-    public static HalfLife FromDays(double days) => new(days * SecondsPerDay);
-
-    /// <summary>A half-life given in Julian years.</summary>
-    public static HalfLife FromYears(double years) => new(years * SecondsPerYear);
+    /// <summary>The share of the nuclide that decays in each small time, divided by that time.</summary>
+    public Quantity<Rate, double> DecayRate => ExponentialDecay.RateOf(Duration);
 
     /// <inheritdoc />
-    public bool Equals(HalfLife other) => _seconds.Equals(other._seconds);
+    public int CompareTo(HalfLife other) => Duration.Value.CompareTo(other.Duration.Value);
 
     /// <inheritdoc />
-    public override bool Equals(object? obj) => obj is HalfLife other && Equals(other);
-
-    /// <inheritdoc />
-    public override int GetHashCode() => _seconds.GetHashCode();
-
-    /// <inheritdoc />
-    public int CompareTo(HalfLife other) => TotalSeconds.CompareTo(other.TotalSeconds);
-
-    /// <inheritdoc />
-    public override string ToString() => _seconds > 0 ? $"{_seconds:g}s" : "none";
-
-    public static bool operator ==(HalfLife left, HalfLife right) => left.Equals(right);
-
-    public static bool operator !=(HalfLife left, HalfLife right) => !left.Equals(right);
+    public override string ToString() => _duration.Value > 0.0 ? _duration.ToString() : "none";
 }
 
 /// <summary>Whether a nuclide is stable or radioactive.</summary>
@@ -196,24 +174,24 @@ public static class Isotopes
         // Hydrogen.
         Isotope(1, 1, Stability.Stable, null, null),
         Isotope(1, 2, Stability.Stable, null, null),
-        Isotope(1, 3, Stability.Radioactive, DecayMode.BetaMinus, HalfLife.FromYears(12.32)),
+        Isotope(1, 3, Stability.Radioactive, DecayMode.BetaMinus, new HalfLife(12.32 * Units.JulianYear)),
         // Carbon.
         Isotope(6, 12, Stability.Stable, null, null),
         Isotope(6, 13, Stability.Stable, null, null),
-        Isotope(6, 14, Stability.Radioactive, DecayMode.BetaMinus, HalfLife.FromYears(5_730)),
+        Isotope(6, 14, Stability.Radioactive, DecayMode.BetaMinus, new HalfLife(5_730 * Units.JulianYear)),
         // Potassium.
         Isotope(19, 39, Stability.Stable, null, null),
-        Isotope(19, 40, Stability.Radioactive, DecayMode.BetaMinus, HalfLife.FromYears(1_250_000_000)),
+        Isotope(19, 40, Stability.Radioactive, DecayMode.BetaMinus, new HalfLife(1_250_000_000 * Units.JulianYear)),
         Isotope(19, 41, Stability.Stable, null, null),
         // Uranium.
-        Isotope(92, 234, Stability.Radioactive, DecayMode.Alpha, HalfLife.FromYears(245_500)),
-        Isotope(92, 235, Stability.Radioactive, DecayMode.Alpha, HalfLife.FromYears(703_800_000)),
-        Isotope(92, 238, Stability.Radioactive, DecayMode.Alpha, HalfLife.FromYears(4_468_000_000)),
+        Isotope(92, 234, Stability.Radioactive, DecayMode.Alpha, new HalfLife(245_500 * Units.JulianYear)),
+        Isotope(92, 235, Stability.Radioactive, DecayMode.Alpha, new HalfLife(703_800_000 * Units.JulianYear)),
+        Isotope(92, 238, Stability.Radioactive, DecayMode.Alpha, new HalfLife(4_468_000_000 * Units.JulianYear)),
         // The thorium and radon decay chain.
-        Isotope(90, 232, Stability.Radioactive, DecayMode.Alpha, HalfLife.FromYears(14_050_000_000)),
-        Isotope(88, 226, Stability.Radioactive, DecayMode.Alpha, HalfLife.FromYears(1_600)),
-        Isotope(86, 222, Stability.Radioactive, DecayMode.Alpha, HalfLife.FromDays(3.8235)),
-        Isotope(84, 210, Stability.Radioactive, DecayMode.Alpha, HalfLife.FromDays(138.376)),
+        Isotope(90, 232, Stability.Radioactive, DecayMode.Alpha, new HalfLife(14_050_000_000 * Units.JulianYear)),
+        Isotope(88, 226, Stability.Radioactive, DecayMode.Alpha, new HalfLife(1_600 * Units.JulianYear)),
+        Isotope(86, 222, Stability.Radioactive, DecayMode.Alpha, new HalfLife(3.8235 * Units.Day)),
+        Isotope(84, 210, Stability.Radioactive, DecayMode.Alpha, new HalfLife(138.376 * Units.Day)),
     ];
 
     /// <summary>All nuclides in the curated subset, ordered by element then mass number.</summary>

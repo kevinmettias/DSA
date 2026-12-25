@@ -814,24 +814,29 @@
         "DSAExperimentation/Transformations/LinearMaps/Channels/DensityMatrixOperations.cs",
         "DSAExperimentation/Transformations/LinearMaps/Unitary/ChshGame.cs",
         "DSAExperimentation/Transformations/LinearMaps/Unitary/BitFlipCode.cs",
-        "DSAExperimentation/Domain/Science/Physics/ClassicalPhysics.cs",
         "DSAExperimentation.Tests/Transformations/LinearMaps/Unitary",
-        "DSAExperimentation.Tests/Domain/Science/Physics"
+        "DSAExperimentation.Tests/Domain/Science/Physics",
+        "DSAExperimentation/Domain/Science/Laws/HarmonicMotion.cs",
+        "DSAExperimentation/Domain/Science/Laws/WaveAngles.cs",
+        "DSAExperimentation/Domain/Science/Laws/MatterWaves.cs",
+        "DSAExperimentation/Domain/Science/Laws/ThermalEquilibrium.cs"
       ],
       "notes": "Finite structural QM/GR/EM/SM, solid-state, quantum-information and classical thermodynamics/optics/waves/mechanics witnesses, with heat and waves followed on grids; fluid dynamics, other whole simulations and empirical physics are not implemented.",
       "tests": [
-        "DSAExperimentation.Tests/Domain/Science/Physics/ClassicalPhysicsTests.cs",
         "DSAExperimentation.Tests/Domain/Science/Physics/GaugeFields/U1FieldStrengthTests.cs",
         "DSAExperimentation.Tests/Domain/Science/Physics/Spacetimes/LorentzTransformationTests.cs",
         "DSAExperimentation.Tests/Domain/Science/Physics/Spacetimes/SchwarzschildGeometryTests.cs",
-        "DSAExperimentation.Tests/Domain/Science/Physics/QuantumModelsTests.cs",
         "DSAExperimentation.Tests/Transformations/LinearMaps/Channels/KrausChannelTests.cs",
         "DSAExperimentation.Tests/Transformations/LinearMaps/Unitary/StateVectorSimulationTests.cs",
         "DSAExperimentation.Tests/Transformations/LinearMaps/Unitary/GateCircuitTests.cs",
         "DSAExperimentation.Tests/Domain/Science/Physics/GaugeFields/StandardModelTests.cs",
         "DSAExperimentation.Tests/Domain/Science/Physics/Solids/IsingModelTests.cs",
         "DSAExperimentation.Tests/Domain/Science/Physics/Solids/ChernNumberTests.cs",
-        "DSAExperimentation.Tests/Relations/Constraints/FiniteNumericalWitnessTests.cs"
+        "DSAExperimentation.Tests/Relations/Constraints/FiniteNumericalWitnessTests.cs",
+        "DSAExperimentation.Tests/Domain/Science/Laws/HarmonicMotionTests.cs",
+        "DSAExperimentation.Tests/Domain/Science/Laws/WaveAnglesTests.cs",
+        "DSAExperimentation.Tests/Domain/Science/Laws/MatterWavesTests.cs",
+        "DSAExperimentation.Tests/Domain/Science/Laws/ThermalEquilibriumTests.cs"
       ]
     },
     {
@@ -853,13 +858,13 @@
       "domain": "Physical sciences",
       "status": "witnessed",
       "evidence": [
-        "DSAExperimentation/Domain/Science/Astronomy/AstronomyFacts.cs",
-        "DSAExperimentation.Tests/Domain/Science/Astronomy/AstronomyTests.cs"
+        "DSAExperimentation/Domain/Science/Laws/Orbits.cs",
+        "DSAExperimentation/Domain/Science/Laws/ThermalRadiation.cs"
       ],
-      "notes": "Kepler third law, circular orbital speed, Hubble recession speed and stellar luminosity.",
+      "notes": "Orbital periods and speeds, transfers between orbits, the light of stars and the expansion of space, over quantities with units.",
       "tests": [
-        "DSAExperimentation.Tests/Domain/Science/Astronomy/AstronomyTests.cs",
-        "DSAExperimentation.Tests/Domain/Science/Astronomy/AstrophysicsModelsTests.cs"
+        "DSAExperimentation.Tests/Domain/Science/Laws/OrbitsTests.cs",
+        "DSAExperimentation.Tests/Domain/Science/Laws/ThermalRadiationTests.cs"
       ]
     },
     {
@@ -867,13 +872,14 @@
       "domain": "Physical sciences",
       "status": "witnessed",
       "evidence": [
-        "DSAExperimentation/Domain/Science/Earth/EarthSciences.cs",
-        "DSAExperimentation.Tests/Domain/Science/Earth/EarthTests.cs"
+        "DSAExperimentation/Domain/Science/Earth/GeographicPosition.cs",
+        "DSAExperimentation/Domain/Science/Fits/EmpiricalFits.cs",
+        "DSAExperimentation/Domain/Science/Laws/ThermalRadiation.cs"
       ],
-      "notes": "Great-circle haversine distance and seismic-energy relations as finite earth-science witnesses.",
+      "notes": "Angles and distances on a sphere, the temperature at which a planet balances its sunlight, and the empirical fits for earthquakes and carbon dioxide.",
       "tests": [
-        "DSAExperimentation.Tests/Domain/Science/Earth/EarthTests.cs",
-        "DSAExperimentation.Tests/Domain/Science/Earth/ClimateModelsTests.cs"
+        "DSAExperimentation.Tests/Domain/Science/Earth/GeographicPositionTests.cs",
+        "DSAExperimentation.Tests/Domain/Science/Fits/EmpiricalFitsTests.cs"
       ]
     },
     {
@@ -886,13 +892,16 @@
         "DSAExperimentation/Domain/Science/Physics/Solids/IsingModel.cs",
         "DSAExperimentation/Domain/Science/Physics/Solids/ChernNumber.cs",
         "DSAExperimentation/Transformations/LinearMaps/Unitary/Polarization.cs",
-        "DSAExperimentation/Domain/Science/Materials/Crystallography.cs",
-        "DSAExperimentation.Tests/Domain/Science/Earth/EarthTests.cs"
+        "DSAExperimentation/Domain/Science/Chemistry/MathematicalChemistry.cs",
+        "DSAExperimentation/Domain/Science/Laws/WaveAngles.cs",
+        "DSAExperimentation/Domain/Science/Laws/Diffusion.cs",
+        "DSAExperimentation/Domain/Science/Laws/Lever.cs"
       ],
-      "notes": "Solid-state tight-binding/Ising/Chern models plus crystallographic Bragg and cubic plane-spacing facts.",
+      "notes": "Solid-state tight-binding/Ising/Chern models, the planes of any lattice and the angles at which they reflect, diffusion and the lever rule.",
       "tests": [
-        "DSAExperimentation.Tests/Domain/Science/Earth/EarthTests.cs",
-        "DSAExperimentation.Tests/Domain/Science/Materials/MaterialsTransportTests.cs"
+        "DSAExperimentation.Tests/Domain/Science/Laws/WaveAnglesTests.cs",
+        "DSAExperimentation.Tests/Domain/Science/Laws/DiffusionTests.cs",
+        "DSAExperimentation.Tests/Domain/Science/Laws/LeverTests.cs"
       ]
     },
     {
@@ -910,7 +919,7 @@
       "tests": [
         "DSAExperimentation.Tests/Domain/Science/Biology/BiologyTests.cs",
         "DSAExperimentation.Tests/Products/Sequences/Text/W18BioinformaticsTests.cs",
-        "DSAExperimentation.Tests/Domain/Science/Biology/CellAndGeneModelsTests.cs"
+        "DSAExperimentation.Tests/Domain/Science/Biology/RepressilatorTests.cs"
       ]
     },
     {
@@ -926,7 +935,7 @@
       "notes": "DNA complement/transcription/translation, Hardy-Weinberg, sequence assembly and indexing; no gene-regulation models.",
       "tests": [
         "DSAExperimentation.Tests/Domain/Science/Biology/BiologyTests.cs",
-        "DSAExperimentation.Tests/Domain/Science/Biology/CellAndGeneModelsTests.cs"
+        "DSAExperimentation.Tests/Domain/Science/Biology/RepressilatorTests.cs"
       ]
     },
     {
@@ -934,13 +943,17 @@
       "domain": "Life sciences",
       "status": "witnessed",
       "evidence": [
-        "DSAExperimentation/Domain/Science/Biochemistry/EnzymeKinetics.cs",
-        "DSAExperimentation.Tests/Domain/Science/Biology/BiologyTests.cs"
+        "DSAExperimentation.Tests/Domain/Science/Biology/BiologyTests.cs",
+        "DSAExperimentation/Domain/Science/Laws/Saturation.cs",
+        "DSAExperimentation/Domain/Science/Laws/ExponentialDecay.cs",
+        "DSAExperimentation/Domain/Science/Laws/ThermalEquilibrium.cs"
       ],
-      "notes": "Michaelis-Menten kinetics, competitive inhibition, first-order pharmacokinetics and Fick oxygen consumption.",
+      "notes": "Enzymes with and without a rival, the decay of a drug, and the voltage across a membrane.",
       "tests": [
         "DSAExperimentation.Tests/Domain/Science/Biology/BiologyTests.cs",
-        "DSAExperimentation.Tests/Domain/Science/Biochemistry/MetabolicModelsTests.cs"
+        "DSAExperimentation.Tests/Domain/Science/Laws/SaturationTests.cs",
+        "DSAExperimentation.Tests/Domain/Science/Laws/ExponentialDecayTests.cs",
+        "DSAExperimentation.Tests/Domain/Science/Laws/ThermalEquilibriumTests.cs"
       ]
     },
     {
@@ -948,13 +961,13 @@
       "domain": "Life sciences",
       "status": "witnessed",
       "evidence": [
-        "DSAExperimentation/Domain/Science/Ecology/EcologyModels.cs",
-        "DSAExperimentation.Tests/Domain/Science/Ecology/EcologyTests.cs"
+        "DSAExperimentation/Domain/Science/Laws/RateNetworks.cs",
+        "DSAExperimentation/Domain/Science/Biology/MolecularBiology.cs"
       ],
-      "notes": "Logistic growth, Lotka-Volterra predator-prey step and viability-selection allele recursion.",
+      "notes": "Limited growth and predator and prey as lists of reactions, and one generation of selection.",
       "tests": [
-        "DSAExperimentation.Tests/Domain/Science/Ecology/EcologyTests.cs",
-        "DSAExperimentation.Tests/Domain/Science/Ecology/BiodiversityModelsTests.cs"
+        "DSAExperimentation.Tests/Domain/Science/Ecology/BiodiversityModelsTests.cs",
+        "DSAExperimentation.Tests/Domain/Science/Laws/RateNetworksTests.cs"
       ]
     },
     {
@@ -962,13 +975,12 @@
       "domain": "Life sciences",
       "status": "witnessed",
       "evidence": [
-        "DSAExperimentation/Domain/Science/Neuroscience/NeuronModels.cs",
-        "DSAExperimentation.Tests/Domain/Science/Neuroscience/NeuroscienceTests.cs"
+        "DSAExperimentation/Domain/Science/Neuroscience/LeakyIntegrateAndFire.cs"
       ],
-      "notes": "Leaky integrate-and-fire neuron and discrete SIR epidemic dynamics as finite models.",
+      "notes": "The leaky integrate-and-fire neuron, stepped exactly, and the learning rules of synapses.",
       "tests": [
-        "DSAExperimentation.Tests/Domain/Science/Neuroscience/NeuroscienceTests.cs",
-        "DSAExperimentation.Tests/Domain/Science/Neuroscience/SynapticModelsTests.cs"
+        "DSAExperimentation.Tests/Domain/Science/Neuroscience/SynapticModelsTests.cs",
+        "DSAExperimentation.Tests/Domain/Science/Neuroscience/LeakyIntegrateAndFireTests.cs"
       ]
     },
     {
@@ -976,15 +988,15 @@
       "domain": "Life sciences",
       "status": "witnessed",
       "evidence": [
-        "DSAExperimentation/Domain/Science/Biochemistry/EnzymeKinetics.cs",
-        "DSAExperimentation/Domain/Science/Neuroscience/NeuronModels.cs",
-        "DSAExperimentation.Tests/Domain/Science/Neuroscience/NeuroscienceTests.cs"
+        "DSAExperimentation/Domain/Science/Laws/ExponentialDecay.cs",
+        "DSAExperimentation/Domain/Science/Laws/RateNetworks.cs"
       ],
-      "notes": "Pharmacokinetic half-life clearance, Fick oxygen consumption and SIR epidemiology; clinical content stays modeled.",
+      "notes": "The half-life of a drug, a compartment that fills and empties, and the spread of a disease; clinical content stays modeled.",
       "tests": [
         "DSAExperimentation.Tests/Domain/Science/Biology/BiologyTests.cs",
-        "DSAExperimentation.Tests/Domain/Science/Neuroscience/NeuroscienceTests.cs",
-        "DSAExperimentation.Tests/Domain/Science/Medicine/ClinicalMetricsTests.cs"
+        "DSAExperimentation.Tests/Domain/Science/Medicine/ClinicalMetricsTests.cs",
+        "DSAExperimentation.Tests/Domain/Science/Laws/ExponentialDecayTests.cs",
+        "DSAExperimentation.Tests/Domain/Science/Laws/RateNetworksTests.cs"
       ]
     },
     {
@@ -1020,12 +1032,11 @@
         "DSAExperimentation/Transitions/LinearSystems/RootLocus.cs",
         "DSAExperimentation/Transitions/LinearSystems/StateSpaceModel.cs",
         "DSAExperimentation/Transitions/LinearSystems/KalmanFilter.cs",
-        "DSAExperimentation/Domain/Science/Engineering/EngineeringFacts.cs",
         "DSAExperimentation.Tests/Relations/Graphs/Acyclic/Circuits/CircuitTests.cs",
         "DSAExperimentation.Tests/Transitions/LinearSystems/TransferFunctionTests.cs",
         "DSAExperimentation.Tests/Transitions/LinearSystems/OpenLoopResponseTests.cs",
         "DSAExperimentation.Tests/Transitions/LinearSystems/RootLocusTests.cs",
-        "DSAExperimentation.Tests/Domain/Science/Engineering/EngineeringTests.cs"
+        "DSAExperimentation/Domain/Science/Laws/AlternatingCurrents.cs"
       ],
       "notes": "Nodal analysis, Mobius/Smith chart, symmetrical components, transfer matrices, AC series-RLC impedance and classical transfer-function/state-space/Kalman control analysis.",
       "tests": [
@@ -1034,7 +1045,7 @@
         "DSAExperimentation.Tests/Transitions/LinearSystems/OpenLoopResponseTests.cs",
         "DSAExperimentation.Tests/Transitions/LinearSystems/RootLocusTests.cs",
         "DSAExperimentation.Tests/Domain/Computing/Circuits/AmplifierNetworkTests.cs",
-        "DSAExperimentation.Tests/Domain/Science/Engineering/ElectricalAndStructuralModelsTests.cs"
+        "DSAExperimentation.Tests/Domain/Science/Laws/AlternatingCurrentsTests.cs"
       ]
     },
     {
@@ -1042,14 +1053,18 @@
       "domain": "Engineering",
       "status": "witnessed",
       "evidence": [
-        "DSAExperimentation/Domain/Science/Engineering/EngineeringFacts.cs",
         "DSAExperimentation/Relations/Graphs/Laplacian/ConservativeNetwork.cs",
-        "DSAExperimentation.Tests/Domain/Science/Engineering/EngineeringTests.cs"
+        "DSAExperimentation/Domain/Science/Laws/HarmonicMotion.cs",
+        "DSAExperimentation/Domain/Science/Laws/SeriesSum.cs",
+        "DSAExperimentation/Domain/Science/Laws/Lever.cs",
+        "DSAExperimentation/Domain/Science/Laws/MovingFluids.cs"
       ],
       "notes": "Spring combinations, beam reactions and conservative-network force balance; finite elements beyond one dimension and fluid dynamics are not implemented.",
       "tests": [
-        "DSAExperimentation.Tests/Domain/Science/Engineering/EngineeringTests.cs",
-        "DSAExperimentation.Tests/Domain/Science/Engineering/AppliedEngineeringModelsTests.cs"
+        "DSAExperimentation.Tests/Domain/Science/Laws/HarmonicMotionTests.cs",
+        "DSAExperimentation.Tests/Domain/Science/Laws/SeriesSumTests.cs",
+        "DSAExperimentation.Tests/Domain/Science/Laws/LeverTests.cs",
+        "DSAExperimentation.Tests/Domain/Science/Laws/MovingFluidsTests.cs"
       ]
     },
     {
@@ -1057,14 +1072,14 @@
       "domain": "Engineering",
       "status": "witnessed",
       "evidence": [
-        "DSAExperimentation/Domain/Science/Engineering/EngineeringFacts.cs",
         "DSAExperimentation/Relations/Graphs/Laplacian/ConservativeNetwork.cs",
-        "DSAExperimentation.Tests/Domain/Science/Engineering/EngineeringTests.cs"
+        "DSAExperimentation/Domain/Science/Laws/Lever.cs",
+        "DSAExperimentation/Domain/Science/Laws/ElasticBodies.cs"
       ],
       "notes": "Simply-supported beam reactions and conservation-law truss/graph modelling; full structural analysis stays modeled.",
       "tests": [
-        "DSAExperimentation.Tests/Domain/Science/Engineering/EngineeringTests.cs",
-        "DSAExperimentation.Tests/Domain/Science/Engineering/ElectricalAndStructuralModelsTests.cs"
+        "DSAExperimentation.Tests/Domain/Science/Laws/LeverTests.cs",
+        "DSAExperimentation.Tests/Domain/Science/Laws/ElasticBodiesTests.cs"
       ]
     },
     {
@@ -1072,14 +1087,14 @@
       "domain": "Engineering",
       "status": "witnessed",
       "evidence": [
-        "DSAExperimentation/Domain/Science/Engineering/EngineeringFacts.cs",
         "DSAExperimentation/Relations/Graphs/Laplacian/ConservativeNetwork.cs",
-        "DSAExperimentation.Tests/Domain/Science/Engineering/EngineeringTests.cs"
+        "DSAExperimentation/Domain/Science/Laws/Saturation.cs",
+        "DSAExperimentation/Domain/Science/Laws/ExponentialDecay.cs"
       ],
       "notes": "CSTR conversion, residence time and conservation-law network structure; transport and process simulation are not implemented.",
       "tests": [
-        "DSAExperimentation.Tests/Domain/Science/Engineering/EngineeringTests.cs",
-        "DSAExperimentation.Tests/Domain/Science/Engineering/AppliedEngineeringModelsTests.cs"
+        "DSAExperimentation.Tests/Domain/Science/Laws/SaturationTests.cs",
+        "DSAExperimentation.Tests/Domain/Science/Laws/ExponentialDecayTests.cs"
       ]
     },
     {
@@ -1087,13 +1102,14 @@
       "domain": "Engineering",
       "status": "witnessed",
       "evidence": [
-        "DSAExperimentation/Domain/Science/Engineering/EngineeringFacts.cs",
-        "DSAExperimentation.Tests/Domain/Science/Engineering/EngineeringTests.cs"
+        "DSAExperimentation/Domain/Science/Fits/EmpiricalFits.cs",
+        "DSAExperimentation/Domain/Science/Laws/ExponentialDecay.cs",
+        "DSAExperimentation/Domain/Science/Laws/RateNetworks.cs"
       ],
-      "notes": "Du Bois body surface area, clearance, Fick oxygen consumption and pharmacokinetics.",
+      "notes": "The surface of a body, the attenuation of light, and the decay of a drug.",
       "tests": [
-        "DSAExperimentation.Tests/Domain/Science/Engineering/EngineeringTests.cs",
-        "DSAExperimentation.Tests/Domain/Science/Engineering/AppliedEngineeringModelsTests.cs"
+        "DSAExperimentation.Tests/Domain/Science/Fits/EmpiricalFitsTests.cs",
+        "DSAExperimentation.Tests/Domain/Science/Laws/ExponentialDecayTests.cs"
       ]
     },
     {
@@ -1101,13 +1117,15 @@
       "domain": "Engineering",
       "status": "witnessed",
       "evidence": [
-        "DSAExperimentation/Domain/Science/Engineering/AerospaceEnvironmentalNuclear.cs",
-        "DSAExperimentation.Tests/Domain/Science/Engineering/AerospaceEnvironmentalNuclearTests.cs"
+        "DSAExperimentation/Domain/Science/Laws/Rockets.cs",
+        "DSAExperimentation/Domain/Science/Laws/MovingFluids.cs",
+        "DSAExperimentation/Domain/Science/Laws/Orbits.cs"
       ],
       "notes": "Rocket equation, lift formula and thrust-to-weight ratio.",
       "tests": [
-        "DSAExperimentation.Tests/Domain/Science/Engineering/AerospaceEnvironmentalNuclearTests.cs",
-        "DSAExperimentation.Tests/Domain/Science/Engineering/AerospaceModelsTests.cs"
+        "DSAExperimentation.Tests/Domain/Science/Laws/RocketsTests.cs",
+        "DSAExperimentation.Tests/Domain/Science/Laws/MovingFluidsTests.cs",
+        "DSAExperimentation.Tests/Domain/Science/Laws/OrbitsTests.cs"
       ]
     },
     {
@@ -1115,18 +1133,19 @@
       "domain": "Engineering",
       "status": "witnessed",
       "evidence": [
-        "DSAExperimentation/Domain/Science/Engineering/EngineeringFacts.cs",
         "DSAExperimentation/Relations/Graphs/Flow",
         "DSAExperimentation/Relations/Graphs/Matching",
         "DSAExperimentation/Relations/Spaces/Classes",
-        "DSAExperimentation.Tests/Domain/Science/Engineering/EngineeringTests.cs"
+        "DSAExperimentation/Domain/Science/Laws/Queues.cs",
+        "DSAExperimentation/Domain/Science/Economics/OrderQuantity.cs"
       ],
       "notes": "EOQ, M/M/1 queue, Little law, flow/matching/LP and optimization/learning engines.",
       "tests": [
-        "DSAExperimentation.Tests/Domain/Science/Engineering/EngineeringTests.cs",
         "DSAExperimentation.Tests/Relations/Graphs/Flow/FlowAndMatchingTests.cs",
         "DSAExperimentation.Tests/Relations/Orders/Schedules/JohnsonFlowShopTests.cs",
-        "DSAExperimentation.Tests/Relations/Constraints/FiniteNumericalWitnessTests.cs"
+        "DSAExperimentation.Tests/Relations/Constraints/FiniteNumericalWitnessTests.cs",
+        "DSAExperimentation.Tests/Domain/Science/Laws/QueuesTests.cs",
+        "DSAExperimentation.Tests/Domain/Science/Economics/OrderQuantityTests.cs"
       ]
     },
     {
@@ -1134,13 +1153,15 @@
       "domain": "Engineering",
       "status": "witnessed",
       "evidence": [
-        "DSAExperimentation/Domain/Science/Engineering/AerospaceEnvironmentalNuclear.cs",
-        "DSAExperimentation.Tests/Domain/Science/Engineering/AerospaceEnvironmentalNuclearTests.cs"
+        "DSAExperimentation/Domain/Science/Laws/Lever.cs",
+        "DSAExperimentation/Domain/Science/Laws/ExponentialDecay.cs",
+        "DSAExperimentation/Domain/Science/Laws/MovingFluids.cs"
       ],
-      "notes": "Flow mixing, BOD decay and removal efficiency.",
+      "notes": "The mixing of two flows, the decay of organic matter and the plume of a chimney.",
       "tests": [
-        "DSAExperimentation.Tests/Domain/Science/Engineering/AerospaceEnvironmentalNuclearTests.cs",
-        "DSAExperimentation.Tests/Domain/Science/Engineering/AppliedEngineeringModelsTests.cs"
+        "DSAExperimentation.Tests/Domain/Science/Laws/LeverTests.cs",
+        "DSAExperimentation.Tests/Domain/Science/Laws/ExponentialDecayTests.cs",
+        "DSAExperimentation.Tests/Domain/Science/Laws/MovingFluidsTests.cs"
       ]
     },
     {
@@ -1148,13 +1169,15 @@
       "domain": "Engineering",
       "status": "witnessed",
       "evidence": [
-        "DSAExperimentation/Domain/Science/Engineering/AerospaceEnvironmentalNuclear.cs",
-        "DSAExperimentation.Tests/Domain/Science/Engineering/AerospaceEnvironmentalNuclearTests.cs"
+        "DSAExperimentation/Domain/Science/Laws/ExponentialDecay.cs",
+        "DSAExperimentation/Domain/Science/Laws/MatterWaves.cs",
+        "DSAExperimentation/Domain/Science/Laws/Diffusion.cs"
       ],
       "notes": "Radioactive decay, activity and mass-energy release.",
       "tests": [
-        "DSAExperimentation.Tests/Domain/Science/Engineering/AerospaceEnvironmentalNuclearTests.cs",
-        "DSAExperimentation.Tests/Domain/Science/Engineering/AppliedEngineeringModelsTests.cs"
+        "DSAExperimentation.Tests/Domain/Science/Laws/ExponentialDecayTests.cs",
+        "DSAExperimentation.Tests/Domain/Science/Laws/MatterWavesTests.cs",
+        "DSAExperimentation.Tests/Domain/Science/Laws/DiffusionTests.cs"
       ]
     },
     {

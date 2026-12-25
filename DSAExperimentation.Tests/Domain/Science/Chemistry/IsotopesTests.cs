@@ -1,4 +1,7 @@
 using DSAExperimentation.Domain.Science.Chemistry;
+using DSAExperimentation.Domain.Science.Laws;
+using DSAExperimentation.Values.Quantities;
+using static DSAExperimentation.Domain.Science.Quantities.Units;
 
 namespace DSAExperimentation.Tests.Domain.Science.Chemistry;
 
@@ -29,7 +32,7 @@ public sealed class IsotopesTests
             {
                 Assert.NotNull(isotope.DecayMode);
                 Assert.NotNull(isotope.HalfLife);
-                Assert.True(isotope.HalfLife.Value.TotalSeconds > 0);
+                Assert.True(isotope.HalfLife.Value.Duration > 0.0 * Second);
             }
         }
     }
@@ -51,7 +54,7 @@ public sealed class IsotopesTests
         Assert.Equal(10, Isotopes.Radioactive().Count);
         Assert.All(Isotopes.Radioactive(), isotope => Assert.Equal(Stability.Radioactive, isotope.Stability));
 
-        var billionYears = HalfLife.FromYears(1_000_000_000);
+        var billionYears = new HalfLife(1e9 * JulianYear);
         var longLived = Isotopes.ByHalfLifeAtLeast(billionYears);
         Assert.All(longLived, isotope =>
             Assert.True(isotope.HalfLife!.Value.CompareTo(billionYears) >= 0));
@@ -85,8 +88,8 @@ public sealed class IsotopesTests
         Assert.Equal(14, new MassNumber(14).Value);
         Assert.Throws<ArgumentOutOfRangeException>(() => new MassNumber(0));
 
-        Assert.True(HalfLife.FromYears(1).TotalSeconds > HalfLife.FromDays(1).TotalSeconds);
-        Assert.Throws<ArgumentOutOfRangeException>(() => HalfLife.FromYears(-1));
+        Assert.True(new HalfLife(JulianYear).CompareTo(new HalfLife(Day)) > 0);
+        Assert.Throws<ArgumentOutOfRangeException>(() => new HalfLife(-1.0 * JulianYear));
     }
 
     // A mass number no one has set is the smallest one. A half-life no one has set is none, and is not taken for a short one.
@@ -97,10 +100,19 @@ public sealed class IsotopesTests
         Assert.Equal(new MassNumber(1), default);
         Assert.Equal("H-1", Isotopes.ByElementAndMass(default, default)?.Notation);
 
-        Assert.Throws<InvalidOperationException>(() => default(HalfLife).TotalSeconds);
-        Assert.Throws<InvalidOperationException>(() => default(HalfLife).TotalYears);
-        Assert.Throws<InvalidOperationException>(() => HalfLife.FromDays(1).CompareTo(default));
+        Assert.Throws<InvalidOperationException>(() => default(HalfLife).Duration);
+        Assert.Throws<InvalidOperationException>(() => default(HalfLife).DecayRate);
+        Assert.Throws<InvalidOperationException>(() => new HalfLife(Day).CompareTo(default));
         Assert.Throws<InvalidOperationException>(() => Isotopes.ByHalfLifeAtLeast(default));
-        Assert.NotEqual(HalfLife.FromDays(1), default);
+        Assert.NotEqual(new HalfLife(Day), default);
+    }
+
+    [Fact]
+    public void DecayRate_OfCarbon14_LeavesHalfAfterItsHalfLifeAndAQuarterAfterTwo()
+    {
+        var halfLife = Isotopes.ByNotation("C-14")!.HalfLife!.Value;
+
+        Assert.Equal(0.5, ExponentialDecay.Remaining(halfLife.DecayRate, halfLife.Duration), 12);
+        Assert.Equal(0.25, ExponentialDecay.Remaining(halfLife.DecayRate, 11_460.0 * JulianYear), 12);
     }
 }

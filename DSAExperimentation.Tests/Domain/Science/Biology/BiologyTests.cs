@@ -1,4 +1,3 @@
-using DSAExperimentation.Domain.Science.Biochemistry;
 using DSAExperimentation.Domain.Science.Biology;
 
 namespace DSAExperimentation.Tests.Domain.Science.Biology;
@@ -27,12 +26,10 @@ public sealed class BiologyTests
     }
 
     [Fact]
-    public void EnzymeKinetics_ReachesHalfMaximumAndCompetitiveInhibition()
+    public void AfterSelection_WhenCarriersDoBetter_RaisesTheFrequency()
     {
-        Assert.Equal(5.0, EnzymeKinetics.Velocity(10.0, 2.0, 2.0), 12);
-        Assert.Equal(4.0, EnzymeKinetics.CompetitiveApparentKm(2.0, 1.0, 1.0), 12);
-        Assert.Equal(6.0, EnzymeKinetics.Velocity(10.0, 2.0, 3.0), 12);
-        Assert.Equal(500.0, Pharmacokinetics.Concentration(1000.0, 2.0, 2.0), 12);
-        Assert.Equal(500.0, Pharmacokinetics.OxygenConsumption(5.0, 200.0, 100.0), 12);
+        Assert.Equal(0.5, PopulationGenetics.AfterSelection(0.5, (1.0, 1.0, 1.0)), 12);
+        Assert.Equal(2.0 / 3.0, PopulationGenetics.AfterSelection(0.5, (1.0, 1.0, 0.0)), 12);
+        Assert.Throws<ArgumentOutOfRangeException>(() => PopulationGenetics.AfterSelection(0.5, (0.0, 0.0, 0.0)));
     }
 }

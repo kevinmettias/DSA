@@ -7,7 +7,10 @@ namespace DSAExperimentation.Values.Numbers.Fractions;
 // The fractions of whole numbers, kept in lowest terms with a positive denominator, so equal numbers have equal parts.
 // The denominator is stored less one: the default value of the type is then 0/1 and not 0/0.
 /// <summary>A rational number, computed with exactly.</summary>
-public readonly record struct Rational : IField<Rational>, IComparable<Rational>
+public readonly record struct Rational :
+    IField<Rational>, IComparable<Rational>, IComparisonOperators<Rational, Rational, bool>,
+    IAdditionOperators<Rational, Rational, Rational>, ISubtractionOperators<Rational, Rational, Rational>, IUnaryNegationOperators<Rational, Rational>,
+    IMultiplyOperators<Rational, Rational, Rational>, IDivisionOperators<Rational, Rational, Rational>
 {
     private readonly BigInteger _denominatorLessOne;
 
