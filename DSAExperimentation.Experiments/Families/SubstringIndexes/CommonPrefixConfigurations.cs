@@ -1,8 +1,8 @@
-using DSAExperimentation.DataStructures.Capabilities.SubstringIndexes;
-using DSAExperimentation.DataStructures.Sequences.Aggregates;
-using DSAExperimentation.DataStructures.Sequences.Text;
 using DSAExperimentation.Domain.Mathematics.Algebra.Monoids;
 using DSAExperimentation.Experiments.Declarations;
+using DSAExperimentation.Products.Sequences.Aggregates;
+using DSAExperimentation.Products.Sequences.Substrings;
+using DSAExperimentation.Products.Sequences.Text;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Segment;
 
 namespace DSAExperimentation.Experiments.Families.SubstringIndexes;

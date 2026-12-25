@@ -1,6 +1,6 @@
-using DSAExperimentation.DataStructures.Capabilities.SubstringIndexes;
-using DSAExperimentation.DataStructures.Sequences.Text;
 using DSAExperimentation.Experiments.Declarations;
+using DSAExperimentation.Products.Sequences.Substrings;
+using DSAExperimentation.Products.Sequences.Text;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries;
 using DSAExperimentation.Relations.Graphs.Automata;
 

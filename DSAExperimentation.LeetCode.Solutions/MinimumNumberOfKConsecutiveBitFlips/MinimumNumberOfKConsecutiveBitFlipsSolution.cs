@@ -1,4 +1,4 @@
-using ActiveFlipsQueue = DSAExperimentation.DataStructures.Sequences.Deques.Queues.Queue<int>;
+using ActiveFlipsQueue = DSAExperimentation.Products.Sequences.Deques.Queues.Queue<int>;
 
 namespace DSAExperimentation.LeetCode.Solutions.MinimumNumberOfKConsecutiveBitFlips;
 

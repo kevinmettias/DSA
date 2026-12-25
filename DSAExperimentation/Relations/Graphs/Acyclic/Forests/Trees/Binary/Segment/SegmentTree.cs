@@ -1,7 +1,7 @@
 using System.Runtime.CompilerServices;
-using DSAExperimentation.DataStructures;
-using DSAExperimentation.DataStructures.Capabilities.RangeQueries;
+using DSAExperimentation.Operations.Aggregation;
 using DSAExperimentation.Operations.Monoids;
+using DSAExperimentation.Products.Sequences;
 
 namespace DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Segment;
 

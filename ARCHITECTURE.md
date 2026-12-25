@@ -58,14 +58,11 @@ Every data structure in this repo is designed along three independent axes:
 - **Operations** — the algorithm/API surface built on top of a Representation constrained by a
   Topology.
 
-The axes are also the physical layout. Representation and Topology files live under
-`DSAExperimentation/DataStructures/`, together with any Operations type hardwired to one of this
-repo's Representations (§5 step 7); every other Operations type lives under
-`DSAExperimentation/Algorithms/`. §13 says where within each. Program Y is moving both into one tree
-whose folders are the shapes themselves, rooted in `DSAExperimentation/Relations/` and its siblings.
-The graphs are there already, with their algorithms: a structure sits under what it is built from,
-and a computation with the contract it establishes, or else with the weakest it requires. New code
-goes there (§17.2).
+The axes say what a type supplies, and not where it lives. A structure lives under the shape it is
+built from, its operations with it, and a computation lives with the contract it establishes, or
+else with the weakest it requires. The folders are those shapes and contracts, in one tree under
+`Products/`, `Relations/`, `Operations/`, `Transformations/` and `Values/` (§13, §17.2, Program Y).
+`DSAExperimentation/Algorithms/` keeps the computations whose families have not moved there yet.
 
 The same rule governs mathematics and the DSA capability layer. A contract is a contract whether it
 is `ISuccessors`, `IMonoid` or `ILinearCode`; what distinguishes them is a declared **role**, never a
@@ -80,11 +77,10 @@ A **sequence is a derived concept, not a sibling of a graph**: it is a rooted fu
 successor relation is unary and partial (at most one successor) with a distinguished start. Unary
 arity is a capability (`ITrySuccessor<TVertex>`), not a topology tier: acyclicity remains a separate
 promise, and a partial functional relation (a linked `Next`, a Fenwick parent step) is distinct from
-a total one (`Permutation.Apply`). The DataStructures/Algorithms split is a tier rule — capabilities,
-witnesses and representation-bound operations against generic engines over capability interfaces —
-not a noun/verb metaphor and not an order of reading (§17.2); §13.5 states that rule and §13.6
-places a linked configuration under
-`Sequences/Linked/` even when it witnesses a graph contract.
+a total one (`Permutation.Apply`). A structure and the computations over it share one tree: each sits
+under the shape it is built from or the weakest contract it needs, not under a noun or a verb (§17.2).
+§13.5 states that rule, and §13.6 places a linked configuration under `Products/Sequences/Linked/`
+even when it witnesses a graph contract.
 
 A fourth axis, "Invariants," was considered and folded into Topology: a topology's
 admissible-relation-set already *is* its invariants (acyclicity, unique ancestry, heap order,
@@ -100,9 +96,8 @@ Topology have to be tracked as separate axes rather than conflated, and §4 is t
 
 ## 3. Worked example: the graph framework
 
-The graph framework's Representation and Topology contracts live in
-`DSAExperimentation/DataStructures/Graph/**`, and the engines and facades built on them in
-`DSAExperimentation/Algorithms/**`.
+The graph framework's Representation and Topology contracts, and the engines and facades built on them,
+live in `DSAExperimentation/Relations/Graphs/**`.
 
 ### 3.1 Representation
 
@@ -402,27 +397,23 @@ algorithm, a new structure, or both, run this in order:
    the *pattern*, not the *type* — a fold's node-list and a heap's backing array are different
    enough shapes that forcing a shared interface between them tends to produce a leaky common
    surface instead of a useful one. Composing another domain's already-public concrete
-   *representation* (as `DynamicArraySequence` does with `DataStructures/Sequences/Arrays`, §9.4) is a
+   *representation* (as `DynamicArraySequence` does with `Products/Sequences/Arrays`, §9.4) is a
    different thing and is fine — what's prohibited is forcing that domain's type to implement
    *your* interface. (§21.9 revises this rule: a contract is shared where the laws are shared.)
-6. **Place the file by axis first, then by the right second-class label for that axis** (§13). On
-   the `DataStructures/` side that second label is the data structure's own name — a data
-   structure's identity *is* its representation/topology, so `DataStructures/<Structure>/` is
-   already correct. On the `Algorithms/` side, the top-level folder is **what the algorithm does**
-   (`Relations/Graphs/ShortestPaths/`, `Relations/Graphs/Folding/`), never what data structure or topology tier
-   it happens to need — that's real, but subordinate, information, expressed only as a nested
-   subfolder, and only once a second tier of the same utility actually exists to justify one (§13.1
-   restates this "don't build structure before it's earned" rule for topology tiers specifically).
-7. **Not everything that composes a Representation and adds checks belongs in `Algorithms/`.**
+6. **Place the file by what it is built from** (§13). A structure goes under the shape that defines
+   it, and a type built from no shape goes with the contract it implements. A computation goes with
+   the contract it establishes, or else with the weakest it requires, in a folder named for **what it
+   finds** (`Relations/Graphs/ShortestPaths/`, `Relations/Graphs/Folding/`). A folder for a stronger
+   guarantee is made once a second tier of the same utility exists, and not before (§13.1 restates
+   this "don't build structure before it's earned" rule for topology tiers specifically).
+7. **Not everything that composes a Representation and adds checks is a computation of its own.**
    When an Operations type is hardwired to exactly one concrete Representation — no interface, no
    second implementation possible — it isn't decoupled from a data structure the way
    `ShortestPath`/`MergeSort`/`Reduce`/`Fold` are (each generic over an interface with genuine
    multiple implementations); it *is* the data structure, with its bounds-checking layer split out
-   for the reasons in step 4. That pairing co-locates under `DataStructures/<Structure>/`
-   (`Heap.cs` over `HeapArray.cs`, `Stack.cs` beside the `DynamicArray.cs` it hardcodes) — never
-   under `Algorithms/`. `Algorithms/<Utility>/` is for Operations that are not hardwired that way:
-   a type generic over a capability interface with real substitutability, or an algorithm over
-   plain inputs that has no Representation of this repo's own to belong to (§13.5).
+   for the reasons in step 4. The pair lives under the structure's shape (`HashMap.cs` over
+   `HashMapStorage.cs`, `DynamicArray.cs` over `DynamicArrayStorage.cs`). An Operations type generic
+   over a capability interface with real substitutability lives with that interface (§13.5).
 
 ## 6. Gate-compliance notes
 
@@ -462,7 +453,7 @@ The library tiers' standing precedents:
 Three rules that every addition keeps:
 
 - **The test tree mirrors the source tree exactly.** `DSAExperimentation.Tests/` repeats
-  `DataStructures/` and `Algorithms/` path for path, so a type's test is found where its source is
+  the library's folders path for path, so a type's test is found where its source is
   (§18.1). A test folder that drops or adds a path segment is a defect, not a style choice.
 - **Library code uses this repository's own structure once one exists.** `ShortestPath`'s
   Dijkstra/A* frontier is `Heap<T,TOrder>`, ordered by `ByPriorityOrder`, not the BCL
@@ -498,7 +489,7 @@ There are three kinds of independence here, in decreasing order of how safely th
   independence is a frequent convenience, not something to assume by default.
 - **Performance independence** — the dangerous one. `Relations/Graphs/Acyclic/Forests/Trees/Complete/Heaps`'s `Heap<T,TOrder>`
   push/pop is O(log n) *only because*
-  [`HeapArray<T>`](DSAExperimentation/DataStructures/Sequences/Arrays/HeapArray.cs)'s `Get`/`Set`/`Swap` are O(1).
+  [`HeapArray<T>`](DSAExperimentation/Products/Sequences/Arrays/HeapArray.cs)'s `Get`/`Set`/`Swap` are O(1).
   A syntactic contract like `Get(index)` says nothing about that cost. Swap `HeapArray<T>`'s backing
   store for something with O(n) indexed access and `Heap`'s complexity claim silently degrades to
   O(n log n) — no compiler error, no test failure, since correctness tests still pass regardless of
@@ -509,7 +500,7 @@ depends on a specific cost from its Representation layer, say so in that type's 
 type system can't enforce Big-O, but a written dependency is what stops a well-intentioned
 representation swap from silently regressing performance instead of failing loudly.
 [`Heap.cs`](DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Complete/Heaps/Heap.cs) and
-[`HeapArray.cs`](DSAExperimentation/DataStructures/Sequences/Arrays/HeapArray.cs) carry exactly this cross-reference
+[`HeapArray.cs`](DSAExperimentation/Products/Sequences/Arrays/HeapArray.cs) carry exactly this cross-reference
 as the worked example.
 
 The same rule, applied to a family of structures that answer overlapping questions at different
@@ -519,9 +510,9 @@ answers well, and none fakes one with a slower walk. The substring indexes are t
 repeat, only the array and the tree list occurrences, and only the array answers the longest common
 prefix of two suffixes, through a composition rather than an interface.
 
-## 9. Worked example: `Algorithms/Sequences/Searching/BinarySearch`
+## 9. Worked example: `Products/Sequences/Searching/BinarySearch`
 
-This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#9-worked-example-algorithmssequencessearchingbinarysearch).
+This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#9-worked-example-productssequencessearchingbinarysearch).
 
 ### 9.1 Why sortedness is a law, not a Topology witness
 
@@ -567,9 +558,9 @@ This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#10
 
 This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#104-dense-int-indexed-with-a-keyed-wrapper-beside-it).
 
-## 11. Worked example: `Algorithms/Sequences/Sorting/MergeSort`
+## 11. Worked example: `Transformations/Sorting/MergeSort`
 
-This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#11-worked-example-algorithmssequencessortingmergesort).
+This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#11-worked-example-transformationssortingmergesort).
 
 ### 11.1 One contract per capability: the sorting domain's refinement was folded
 
@@ -609,30 +600,30 @@ This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#12
 
 ## 13. Physical layout
 
-The three axes (§2) are the physical split. Every file in `DSAExperimentation/` lives under
-`DataStructures/`, `Algorithms/`, `Mechanisms/`, `Domain/`, `Operations/`, `Relations/` or `Values/`, the
-last three of them roots of the tree Program Y is moving the library into (§17.2), and
-`DSAExperimentation.Tests/` mirrors them all (§7). The tiers above the library — the solutions and the harnesses — live in projects of their own
-(§17).
+Every file in `DSAExperimentation/` lives under a root of Program Y's tree — `Values/`,
+`Products/`, `Relations/`, `Operations/` or `Transformations/` — or in `Domain/`, `Mechanisms/` or
+`Algorithms/`, and `DSAExperimentation.Tests/` mirrors them all (§7). The tiers above the library —
+the solutions and the harnesses — live in projects of their own (§17).
 
 - **Every tier is organized by abstraction depth** (owner ruling 2026-12-05). A folder is a
   contract and a subfolder refines it, so the top of each tier holds its most general foundations
-  and each level down adds one guarantee. In `DataStructures/` the foundations are `Sequences/` and
-  `Associative/`; in `Relations/` they are `Orders/`, `Equivalences/` and `Graphs/`, with
-  `Graphs/Acyclic/Forests/Trees/Binary/` one condition a folder: no cycle, at most one parent, one
-  root, two named children. A structure lives under the shape it is defined by, so the segment
-  tree is a binary tree and the Fenwick tree a forest. Each tier's contracts live in its own folder,
-  so the foundations' sit at their roots: `ISuccessors` in `Graphs/`, `IDagSuccessors` in
-  `Graphs/Acyclic/`, `IParentStep` in `Forests/`, `ITreeSuccessors` in `Trees/`, the child slots and
-  `IBinarySplit` in `Trees/Binary/`. A question several shapes answer lives with the question, since
-  no one shape owns it: a priority queue and an ordered set in `Relations/Orders/`, a partition in
-  `Relations/Equivalences/`, and a range query or a substring index still in
-  `DataStructures/Capabilities/`, until its family moves. The structure's Operations type lives with it when that type is
+  and each level down adds one guarantee. In `Products/` the foundation is `Sequences/`, values told
+  apart by position. In `Relations/` they are `Maps/`, `Orders/`, `Equivalences/`, `Spaces/` and
+  `Graphs/`, with `Graphs/Acyclic/Forests/Trees/Binary/` one condition a folder: no cycle, at most one
+  parent, one root, two named children. A structure lives under the shape it is defined by, so the
+  segment tree is a binary tree and the Fenwick tree a forest. Each tier's contracts live in its own
+  folder, so the foundations' sit at their roots: `IRandomAccessSequence` in `Sequences/`,
+  `ISuccessors` in `Graphs/`, `IDagSuccessors` in `Graphs/Acyclic/`, `IParentStep` in `Forests/`,
+  `ITreeSuccessors` in `Trees/`, the child slots and `IBinarySplit` in `Trees/Binary/`. A question
+  several shapes answer lives with the question, since no one shape owns it: a priority queue and an
+  ordered set in `Relations/Orders/`, a partition in `Relations/Equivalences/`, a value kept for a key
+  in `Relations/Maps/`, a range query in `Operations/Aggregation/`, and a substring index in
+  `Products/Sequences/Substrings/`. The structure's Operations type lives with it when that type is
   hardwired to the one Representation (§5 step 7, §13.5). `DepthLayoutTests` holds every tier to the
   rule's sharpest form: no library type implements or extends an interface declared in a folder
   beneath its own, which would make the subfolder hold what its parent refines.
 - **A computation lives with the contract it establishes, or else with the weakest it requires**
-  (Program Y, rule 2), so structures and computations share one tree in `Relations/Graphs/`. An
+  (Program Y, rule 2), so structures and computations share one tree. In `Relations/Graphs/`, an
   algorithm for any graph is directly beneath `Graphs/`, in a folder named for what it finds
   (`ShortestPaths/`, `Connectivity/`), one that needs acyclicity beneath `Acyclic/`, and one that needs
   unique ancestry beneath `Acyclic/Forests/Trees/`. A family whose implementations need different tiers
@@ -649,9 +640,8 @@ last three of them roots of the tree Program Y is moving the library into (§17.
   counting at the depth of the folder that declares it - and taking what no constraint can state,
   such as what a computation establishes, from a table that gives its reason; it judges placement, not
   correctness, and stays apart from `DepthLayoutTests`.
-- **`Algorithms/` keeps the computations whose families have not moved**, by the same depth:
-  `Sequences/` for a sequence, and a folder a subject for the rest. `Search/` holds the searches over a state space. It holds the Operations not hardwired to one of this repo's
-  Representations (§13.5).
+- **`Algorithms/` keeps the computations whose families have not moved**, in a folder a subject.
+  `Search/` holds the searches over a state space.
 - **`Mechanisms/` groups by family** (`Caches/`, `Allocation/`, `Timed/`), the families' own
   refinements beneath (`Allocation/Arenas/`).
 - **`Domain/` groups by subject** (`Mathematics/`, `Games/`, `Language/`, `Computing/`,
@@ -667,7 +657,7 @@ last three of them roots of the tree Program Y is moving the library into (§17.
   (`Games/PositionalGames/InARow/TicTacToe/`). A subject whose contracts do not refine one another
   (`Metrics/`, `Constraints/`, `Games/Chess/`) stays flat.
   `Scan`, a sequence's running combinations under a monoid, stays with the monoids rather than in
-  `Algorithms/Sequences/Scans/`: the monoid is what defines it (N149), and `PrefixSums` builds on
+  `Products/Sequences/Scans/`: the monoid is what defines it (N149), and `PrefixSums` builds on
   it.
 
 **The standing rule (owner, 2026-12-06).** A component's physical depth reflects the guarantees it
@@ -687,7 +677,7 @@ of a type it holds. The seven reorgs before this one are recorded in
 
 ### 13.1 Namespace mapping rule
 
-Namespaces mirror the physical path throughout: insert the tier (`DataStructures.`, `Algorithms.`,
+Namespaces mirror the physical path throughout: insert the family (`Products.`, `Relations.`,
 `Mechanisms.`, `Domain.`) immediately after `DSAExperimentation.`, then follow the rest of the path
 exactly. The test project mirrors the library's paths under `DSAExperimentation.Tests.`, and the
 benchmark categories follow the namespaces, every prefix a category of its own, so a filter can name
@@ -719,34 +709,33 @@ constraint is now the folder, which is what the depth layout is for.
 The linked inventory tables name every folder, and the types a reader comes looking for; a folder's
 remaining files are its own helpers.
 
-**`DataStructures/`** is organized by abstraction depth (owner ruling 2026-12-05): a folder is a
-contract and a subfolder refines it, so the top level holds the most general foundations -
-sequences, associative containers, graphs - and each level down adds one guarantee (a DAG is a
-graph without cycles, a tree a DAG with unique ancestry, a binary tree a tree of arity two). A
-structure lives under the shape it is defined by: a segment tree is a binary tree of halves, a
-Fenwick tree a forest over array positions. A question several
-shapes answer - a range query, a substring index - is a capability, filed in
-`Capabilities/` at the top, since no one shape owns it; which structure answers which question is
-also the concept index's (§21.4). The folder is the primary classification, not the
-whole taxonomy: it holds a type once, at the shape that defines it, and every further relation
-the type takes part in - a heap's priority-queue contract and contiguous array, a Fenwick tree's
-second forest, a trie's labeled transitions - is the concept index's to state, never a second
-copy of the type or a second folder. Folder names are plural families, so no namespace shares a
-type's name. Every Operations type hardwired to one of these Representations (§5 step 7, §13.5)
-co-locates with it:
+**The tree** is organized by abstraction depth (owner ruling 2026-12-05): a folder is a
+contract and a subfolder refines it, so the top level holds the most general foundations and each
+level down adds one guarantee (a DAG is a graph without cycles, a tree a DAG with unique ancestry, a
+binary tree a tree of arity two). A structure lives under the shape it is defined by: a segment tree is
+a binary tree of halves, a Fenwick tree a forest over array positions. A question several shapes
+answer - a range query, a substring index - has a folder of its own, since no one shape owns it; which
+structure answers which question is also the concept index's (§21.4). The folder is the primary
+classification, not the whole taxonomy: it holds a type once, at the shape that defines it, and every
+further relation the type takes part in - a heap's priority-queue contract and contiguous array, a
+Fenwick tree's second forest, a trie's labeled transitions - is the concept index's to state, never a
+second copy of the type or a second folder. Folder names are plural families, so no namespace shares a
+type's name.
 
-The DataStructures folder and type inventory is in [ARCHITECTURE-INVENTORY.md](ARCHITECTURE-INVENTORY.md#133-datastructures-folders-and-types).
+A computation is in the same tree, beside the contract it asks for. `Searching` is beside the
+sequences because `IRandomAccessSequence` has more than one real implementation, so a search belongs to
+the contract and to none of them. `Sorting` is in `Transformations/`, because what it finds is a
+rearrangement. Every Operations type hardwired to one Representation (§5 step 7, §13.5) is with that
+Representation.
+
+The folder and type inventories are in [ARCHITECTURE-INVENTORY.md](ARCHITECTURE-INVENTORY.md#133-products-operations-transformations-and-values)
+and [its table of the relations](ARCHITECTURE-INVENTORY.md#133-relations-folders-and-types).
 
 
-**`Algorithms/`** mirrors `DataStructures/`'s depth (owner ruling 2026-12-05): an algorithm lives
-under the most general shape it needs - `Sequences/` for those over a sequence. The graph algorithms
-followed the same rule here and now follow it in `Relations/Graphs/`, beside the structures. `Search/` holds the
-searches over a state space, and the W-family engines live under the structural shape they compute
-over. Engines over mathematical contracts live beside the weakest contract they compute over in the
-`Domain/Mathematics/` structural tree, not in mirrored `Algorithms/` subject folders. `Algorithms/`
-holds the Operations not hardwired to one of this repo's Representations (§13.5); `Searching` and `Sorting`
-stay here rather than beside a sequence because `IRandomAccessSequence`/`IMutableRandomAccessSequence` each have
-more than one real implementation - the distinguishing question is substitutability:
+**`Algorithms/`** keeps the computations whose families have not moved. `Search/` holds the searches
+over a state space, and the W-family engines live under the structural shape they compute over.
+Engines over mathematical contracts live beside the weakest contract they compute over in the
+`Domain/Mathematics/` structural tree, not in mirrored `Algorithms/` subject folders.
 
 The Algorithms folder and type inventory is in [ARCHITECTURE-INVENTORY.md](ARCHITECTURE-INVENTORY.md#133-algorithms-folders-and-types).
 
@@ -811,11 +800,8 @@ also names its message or anchor.
 
 ### 13.5 Operations rejoins Representation when it is hardwired to one
 
-The split between `DataStructures/` and `Algorithms/` is a tier rule, not a noun/verb metaphor:
-`DataStructures/` holds the capabilities (`IChildren`, `ISuccessors`, `ITrySuccessor`,
-`IRandomAccessSequence`, `IMutableRandomAccessSequence`, `ITreeTopology`/`IDagTopology`/`IGraphTopology`),
-their witnesses, and the operations hardwired 1:1 to one representation; `Algorithms/` holds the
-generic engines over a capability interface with genuine substitutability. `Heap`, `HashMap`,
+A hardwired operation and a generic engine are placed by different things: the operation by the
+structure it belongs to, the engine by the contract it is generic over. `Heap`, `HashMap`,
 `DynamicArray`, `DisjointSet`, `CircularBuffer`, `ContiguousGroupBuffer` — and, one level removed,
 `Stack`, `Deque`, `Queue`, their bounded forms, `Set` and `MonotonicDeque` — are hardwired to exactly
 one concrete type, with no interface and no second implementation possible: `Heap.cs` only ever
@@ -825,32 +811,27 @@ step 7). `ShortestPath`/`MergeSort`/`BinarySearch`/`Reduce`/`Fold` are generic o
 real substitutability — decoupled from any one representation, and free to run over a different one
 tomorrow.
 
-So the hardwired structures live with the structures, never in `Algorithms/`: under the shape they are built from
-(`Heap.cs` under `Relations/Graphs/Acyclic/Forests/Trees/Complete/Heaps/`, over the `HeapArray.cs` buffer in
-`DataStructures/Sequences/Arrays/`), or, for a type composing another structure, in a folder named for itself
-beside the type it composes
-(`DataStructures/Sequences/Deques/Stacks/` beside `Sequences/Arrays/`). The same holds for a
-structure's own walks: `InOrderTraversal` and `FindClosest` sit beside the binary tree they walk, and
-`HammingSearch` beside the Hamming graph, because each depends on nothing above tier 1. A linked list
-is the worked boundary: its node template, its configurations and the witnesses that read them live
-in `DataStructures/Sequences/Linked/` because the node identity is the structure's own, even though
-`LinkedSuccessors` witnesses the graph-tier `ITrySuccessor` capability — the forward link is a unary
-successor relation while the node template is a sequence identity (§13.6).
+So a hardwired structure lives under the shape it is built from (`Heap.cs` under
+`Relations/Graphs/Acyclic/Forests/Trees/Complete/Heaps/`, over the `HeapArray.cs` buffer in
+`Products/Sequences/Arrays/`), or, for a type composing another structure, in a folder named for itself
+beside the type it composes (`Products/Sequences/Deques/Stacks/` beside `Sequences/Arrays/`). The same
+holds for a structure's own walks: `InOrderTraversal` and `FindClosest` sit beside the binary tree
+they walk, and `HammingSearch` beside the Hamming graph. A linked list is the worked boundary: its node
+template, its configurations and the witnesses that read them live in `Products/Sequences/Linked/`
+because the node identity is the structure's own, even though `LinkedSuccessors` witnesses the
+graph-tier `ITrySuccessor` capability — the forward link is a unary successor relation while the node
+template is a sequence identity (§13.6).
 
-Everything else that is Operations lives in `Algorithms/`: the types generic over a capability
-interface with real substitutability, and the algorithms that run over plain inputs with no
-Representation of this repo's own to be hardwired to — `StringMatching` over a `ReadOnlySpan<char>`,
-`NumberTheory` over `IBinaryInteger<T>`, `Backtracking` and `DynamicProgramming` over a
-caller's state. `BinarySearch`/`MergeSort` are the case that looks like a container but isn't: they
-have no *topology* axis either, but `IRandomAccessSequence`/`IMutableRandomAccessSequence` each have more than
-one real implementation, so they stay in `Algorithms/`, decoupled from any one.
+An engine lives with the contract it is generic over: `BinarySearch` in `Products/Sequences/Searching/`,
+beside `IRandomAccessSequence`, and the readings of a range query beside the aggregates. One that runs
+over plain inputs, with no contract of this repo's own, lives with the shape of its input:
+`Products/Sequences/Patterns/` searches a `ReadOnlySpan<char>`.
 
-One thing used to override the hardwired rule: the old tier order, under which `DataStructures/` could
-not read `Algorithms/`, so a structure composing an engine moved up to `Algorithms/`. Any family may
-read any other now, and only a cycle of folders is refused (§17.2), so nothing is moved for that
-reason. `HeapByTopology` (§13.7) is beside the heaps, in `Relations/Graphs/Acyclic/Forests/Trees/Heaps/`,
-and `HammingDistances` (§17.6) in `Relations/Graphs/ShortestPaths/Hamming/`. `CompressedCoordinates`
-(§19.3) is still filed the old way, in `Algorithms/Sequences/Searching/`, until its family moves.
+An older rule moved a structure that composes an engine away from its shape, because the family of
+structures could not read the family of algorithms. Any family may read any other now, and only a cycle of folders is refused
+(§17.2), so nothing is moved for that reason. `HeapByTopology` (§13.7) is beside the heaps,
+`HammingDistances` (§17.6) in `Relations/Graphs/ShortestPaths/Hamming/`, and `CompressedCoordinates`
+(§19.3) in `Products/Sequences/Searching/`.
 
 The mathematics contract/engine boundary follows the same placement rule in its hybrid form. A
 mathematics contract's role — Value witness (composable, zero-cost struct witness) or Reference object (domain
@@ -861,21 +842,21 @@ the weakest contract it computes over rather than in a mirror subject folder; an
 across `Domain/Mathematics/` and `Algorithms/`, and no folder may read itself back through another
 tier (§17.2). The Program V layout guards in `DSAExperimentation.Tests/Architecture` hold these rules.
 
-### 13.6 `DataStructures/` folders are named for identity: `Sequences/`
+### 13.6 A folder is named for what its types are: `Sequences/`
 
-A `DataStructures/` folder is named for what its types *are*, not for the algorithm that consumes
-them (§5 step 6). `IRandomAccessSequence` with its witnesses and `IMutableRandomAccessSequence` with its
-witnesses are both "sequence access contracts," at two different read/write capability levels — not
-"a searching thing" and "a sorting thing" — so both sets co-locate under `DataStructures/Sequences/`,
-the way `MinHeapOrder`/`MaxHeapOrder` sit as sibling witnesses under `Relations/Orders/PriorityQueues/`. They are
-one refinement chain that searching and sorting both read (§11.1), grouped by theme rather than
+A folder is named for what its types *are*, not for the algorithm that consumes them (§5 step 6).
+`IRandomAccessSequence` with its witnesses and `IMutableRandomAccessSequence` with its witnesses are
+both "sequence access contracts," at two different read/write capability levels — not "a searching
+thing" and "a sorting thing" — so both sets co-locate under `Products/Sequences/`, the way
+`MinHeapOrder`/`MaxHeapOrder` sit as sibling witnesses under `Relations/Orders/PriorityQueues/`. They
+are one refinement chain that searching and sorting both read (§11.1), grouped by theme rather than
 split across two algorithm-named folders.
 
 A type that is an algorithm's own cursor or range-grouping state is not a Representation of the
 sequence being searched or sorted, wherever it was first written. `SearchRange` and `SortBounds`
 are Operations-internal (their own doc comments say so), the same bucket §12.2 puts
-`SetVisitGuard` in, and they sit beside their algorithms in `Algorithms/Sequences/Searching/` and
-`Algorithms/Sequences/Sorting/`.
+`SetVisitGuard` in, and they sit beside their algorithms in `Products/Sequences/Searching/` and
+`Transformations/Sorting/`.
 
 A linked configuration is a rooted functional graph: its forward link is a unary successor relation
 and its node template is a sequence identity. The node template and its linked witnesses stay in
@@ -973,10 +954,9 @@ This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#16
 
 ## 17. The tiers above Operations: mechanisms, domain, solutions and harnesses
 
-§1–§16 describe the library's first two tiers inside `DSAExperimentation/`: `DataStructures/`
-(Representation + Topology) and `Algorithms/` (Operations). This section adds what is built on them
-— the `Mechanisms/` and `Domain/` tiers in the same library, the LeetCode solutions, and the
-harnesses that test and measure them — and the rules that keep each tier to its own job.
+§1–§16 describe the library's structures and the computations over them. This section adds what is
+built on them — the `Mechanisms/` and `Domain/` families in the same library, the LeetCode solutions,
+and the harnesses that test and measure them — and the rules that keep each tier to its own job.
 
 ### 17.1 Why a solution is written once, in a tier of its own
 
@@ -1002,16 +982,15 @@ are tier rules rather than naming conventions.
 ### 17.2 The tiers
 
 Bottom to top. The families of the library read one another, by the rule below the table, and every
-project above them reads the library and nothing above itself. `Operations/`, `Relations/` and
-`Values/` are roots of the tree Program Y is moving the library into, where a structure sits under the
-shape it is built from; new code goes straight there, and the first two rows are the roots it will
-leave behind:
+project above them reads the library and nothing above itself. "Tier 1" and "tier 2" are what code
+across the repo calls a structure and a computation. Both are in one tree now, where a structure sits
+under the shape it is built from and a computation with its contract; `Algorithms/` is the root that
+tree has not emptied yet:
 
 | Tier | Location | Holds |
 | --- | --- | --- |
-| 1. Representation + Topology | `DSAExperimentation/DataStructures/**` | §2's first two axes |
-| 2. Operations | `DSAExperimentation/Algorithms/**` | §2's third axis |
-| The new tree | `DSAExperimentation/Operations/**`, `DSAExperimentation/Relations/**`, `DSAExperimentation/Values/**` | Structures by the shape they are built from, one condition at a time: `Graphs/Acyclic/Forests/Trees/Binary/` holds the chain from a directed graph to a right-to-left binary tree (Program Y, proof A), and `Graphs/` the one weighted step a Markov chain, a weighted automaton and a matrix application all take (proof B); `Orders/PriorityQueues/` holds what a priority queue must answer, and the `Heaps/` folders the heaps, each under the shape its elements are kept in (batch 4); `Values/Numbers/` holds the number types and what their arithmetic promises, and `Operations/Monoids/` and `Operations/Semirings/` what a computation can ask of an operation short of an exact law: the operation alone, or its laws up to rounding (proof E). Batch 4 moves the rest of the library into this tree and its sibling roots |
+| 1. Structures, 2. Computations | `DSAExperimentation/{Products,Relations,Operations,Transformations,Values}/**` | Structures by the shape they are built from, one condition at a time, and computations by their contract (Program Y). `Products/Sequences/` holds values told apart by position. `Relations/Maps/` holds values kept for a key, `Relations/Orders/` what an order lets one ask, and `Relations/Graphs/` the graphs, from any graph down to a binary tree: `Graphs/Acyclic/Forests/Trees/Binary/` holds the chain from a directed graph to a right-to-left binary tree (proof A), and `Graphs/` the one weighted step a Markov chain, a weighted automaton and a matrix application all take (proof B). `Operations/` holds what a computation can ask of an operation: a range query's contract, and an operation with its laws exact or up to rounding (proof E). `Transformations/Sorting/` rearranges, and `Values/Numbers/` holds the number types and what their arithmetic promises |
+| 2. Computations not moved yet | `DSAExperimentation/Algorithms/**` | §2's third axis, for the families batch 4 has not reached |
 | 3. Domain | `DSAExperimentation/Domain/**` | What a problem says about its world, pulled out of the problems that say it: models, rules, constants (§17.6) |
 | Mechanisms | `DSAExperimentation/Mechanisms/**` | State run by a rule of its own that the caller observes — dropping what no caller named, or handing out what the caller never stored: the LRU and LFU caches, keys that expire, and an allocator of the smallest free number (§17.6b) |
 | 4. LeetCode solutions | `DSAExperimentation.LeetCode.Solutions/**`, and at its root `DSAExperimentation.LeetCode/**` (own projects) | One folder per problem, every strategy for it; at the root, LeetCode's own notation and answer rules (§17.11) |
@@ -1019,7 +998,7 @@ leave behind:
 | LeetCode catalog | `DSAExperimentation.LeetCode.Catalog/**` (own project), written only by `DSAExperimentation.LeetCode.Catalog.Sync` | What LeetCode says about each covered problem, and every case a harness runs on it, as a checked-in snapshot (§17.12). It reads no tier, and only harnesses read it |
 | Experiment declarations | `DSAExperimentation.Experiments/**` (own project) | Each strategy-swap family's configurations, declared once: the contract they state, and for each its closed type, construction, rung, role and status (phase 5, §17.10's decision log). It reads only the library; harnesses read it and hold it to their law suites and benchmark arms, `DSAExperimentation.Experiments.Generators` writes their law configurations and benchmark arms from it, and the Learning index exports their status, rung, role and per-family coverage |
 
-Domain is a peer of DataStructures and Algorithms, not a tier above them. The owner ruled it as
+Domain is a peer of the structures and the computations, not a tier above them. The owner ruled it as
 fundamental as they are (2026-11-01). A triangle's angles, a die's faces and a keypad's letters
 hold whichever structure represents them and whichever algorithm computes with them (§17.6), so
 nothing about Domain depends on the tiers below it. Within Domain, `Domain/Mathematics/` is the one
@@ -1028,15 +1007,15 @@ its contracts, witnesses and engines follow the declared-role hybrid rule (§13.
 or mirrored subject folder survives there.
 
 **The families read one another, and their folders form no cycle across families** (owner,
-2026-12-24, Program Y). DataStructures, Algorithms, Domain, Mechanisms, Operations, Relations and
-Values are families and not a stack: a structure defined by what sets it apart from its parent uses
+2026-12-24, Program Y). Algorithms, Domain, Mechanisms, Operations, Products, Relations,
+Transformations and Values are families and not a stack: a structure defined by what sets it apart from its parent uses
 that parent, wherever the parent sits. One rule is left to hold them apart. A folder may not read itself back through another
 family, because a folder that does has split one subject in two, and neither half is the family the
 other reads. `LayeringTests` and `FolderCycles` check it (§17.6a).
 
 **Algorithms and domain code may use a mechanism** (owner, 2026-12-24), as a mechanism may compose any
 structure, algorithm or domain fact. The cycle check covers `Mechanisms/` like every other family.
-Whether DataStructures, Operations, Relations and Values may use one is not decided yet, and
+Whether Operations, Products, Relations, Transformations and Values may use one is not decided yet, and
 `LayeringTests` refuses it until it is. Nothing below the harness touches the machine
 (§17.6c). The matrix of permitted reads that came before, its two exceptions, and the one rule that
 briefly outlived it are in [ARCHITECTURE-HISTORY.md](ARCHITECTURE-HISTORY.md) §17.2.
@@ -1247,8 +1226,8 @@ library-against-library comparison each was written for still stands.
 **The rule: §2's three axes decide the tier, not how many problems share the type.**
 
 - If a type's identity is a **Representation** or a **Topology** witness — generic over its
-  contents, usable by anything with that shape — it is `DataStructures/`.
-- If it is an **Operations**/strategy witness, it is `Algorithms/`.
+  contents, usable by anything with that shape — it lives under that shape.
+- If it is an **Operations**/strategy witness, it lives with the contract it states.
 - What a problem statement **fixes about its world** — a model (a lock, a board), a rule, a
   constant, a notation the world itself uses — is `Domain/`, filed by field and subject
   (`Domain/Devices/Locks`, `Domain/Mathematics/Geometry`) and tested once at the mirrored path under
@@ -1271,13 +1250,10 @@ Hamming graph is tier 1 however many problems use it; a weighted grid is the sib
 sits beside it; a heuristic implements `IPathHeuristic`, an `Algorithms/` contract, and sits beside
 `ZeroHeuristic`.
 
-`HammingDistances` is the one piece of the Hamming family that cannot sit in `DataStructures/`: it
-composes `Relations/Graphs/Reducing`'s engine, so it would invert the tiers. It nests as a
-structure-specific tier under `Relations/Graphs/ShortestPaths/Hamming/`, mirroring
-`Relations/Graphs/ShortestPaths/Grids/GridShortestPath.cs` (§13.1's nesting rule). `HammingSearch` stays in
-`Relations/Graphs/Hamming/` because it depends on nothing above tier 1 — the same "Operations
-rejoins Representation when it is hardwired to one" precedent (§13.5) that keeps
-`InOrderTraversal` and `FindClosest` beside the trees they walk.
+`HammingDistances` finds shortest paths, so it is in `Relations/Graphs/ShortestPaths/Hamming/`, as
+`GridShortestPath` is in `Relations/Graphs/ShortestPaths/Grids/` (§13.1's nesting rule), while
+`HammingSearch` stays in `Relations/Graphs/Hamming/`, because it is hardwired to that graph (§13.5) as
+`InOrderTraversal` and `FindClosest` are to the trees they walk.
 
 **What Domain is for.** It isolates a domain's concepts and logic from any one LeetCode problem:
 what a problem says about its world is named, tested once and shared by every problem about the
@@ -1331,9 +1307,8 @@ domain knowledge still written inside individual problem folders moves here prob
 ### 17.6a How the boundaries are enforced
 
 A type lives where what defines it lives (N149): `BinaryCutFold` sits with the binary trees it folds
-and `Scan` with the monoid it runs. A value built from no shape at all has no such home yet —
-`AlgorithmConstants` sits in `DataStructures/` because the structures that read it are there — and
-Program Y's batch 4 decides those. A fact about the world lives in Domain, whichever family reads
+and `Scan` with the monoid it runs. A value built from no shape at all is a value:
+`AlgorithmConstants` sits in `Values/`, whichever structure reads it (Program Y, batch 4). A fact about the world lives in Domain, whichever family reads
 it.
 
 Enforcement comes from the following, chosen deliberately over a project-per-family split:
@@ -1358,12 +1333,11 @@ Enforcement comes from the following, chosen deliberately over a project-per-fam
   `<Problem>SolutionTests` at `DSAExperimentation.LeetCode.Solutions.Tests/<Problem>/`, the seam tests beside
   them, the LeetCode catalog — lives in `DSAExperimentation.LeetCode.Solutions.Tests`. A core test that
   reached for a solution would not compile.
-- **`Tests/Architecture/LayeringTests.cs` polices the rest.** DataStructures, Algorithms,
-  Mechanisms and Domain stay in one assembly and one project, and the test fails on any file of that
-  project outside their four folders, so nothing can grow inside the library as a folder no rule
-  judges.
+- **`Tests/Architecture/LayeringTests.cs` polices the rest.** The families stay in one assembly and
+  one project, and the test fails on any file of that project outside their folders, so nothing can
+  grow inside the library as a folder no rule judges.
 
-Splitting those four apart was considered and rejected for two reasons. First, several designs
+Splitting the families apart was considered and rejected for two reasons. First, several designs
 depend on single-assembly encapsulation: the walk and fold engines, their visit guards and each
 structure's storage stay `internal` behind public entry points. `IVisitGuard`'s own doc comment
 argues that *"nothing outside this assembly (its test projects aside) can reach one…
@@ -1388,8 +1362,8 @@ management is on. A global using may name no family. It would put that family in
 file with nothing in any file's code to show the read, so the cycle check below could not see it. All
 of this reads a family off the namespace a name is written in, so
 every file must also declare its namespace inside its own family: a type an `Algorithms/` file
-declared in a `DataStructures` namespace, in the root namespace or in none would reach
-`DataStructures` files by its simple name, with no family written anywhere for the test to read.
+declared in a `Relations` namespace, in the root namespace or in none would reach `Relations` files by
+its simple name, with no family written anywhere for the test to read.
 
 The families' freedom to read one another is checked as a graph of folders. `FolderGraph` builds it
 from the same references:
@@ -2081,7 +2055,8 @@ by construction (§18.5), and over benchmark size lists.
 
 ### 18.3 What is covered, and how a nested type is named
 
-Every source file under `DataStructures/` and `Algorithms/` that declares behaviour of its own has
+Every source file under `Products/`, `Relations/`, `Operations/`, `Transformations/`, `Values/` and
+`Algorithms/` that declares behaviour of its own has
 its test file at the mirrored path, and no `check-test-coverage` waiver covers either tier. The
 files without one are contracts, node and record types, and constant holders, whose behaviour is
 their implementers' and users' to test. A test file is named after the one type it tests, never
@@ -2093,7 +2068,7 @@ which drives it through the traversal's own entry points.
 
 ### 18.4 The rule for new work
 
-A new type under `DataStructures/` or `Algorithms/` ships with its own `<Name>Tests.cs` at the
+A new structure or computation in the library ships with its own `<Name>Tests.cs` at the
 mirrored path in the same change. A LeetCode coverage entry (§17) does not discharge that
 obligation for any primitive it composes — and if a problem needs a primitive that does not exist,
 §17's own rule still applies: mark it blocked, do not build one ad hoc and untested.
@@ -2113,15 +2088,15 @@ unbound name answers with an error symbol and hides the reference a rule asked a
 
 - **§17.2's families** — `LayeringTests`: the families of `DSAExperimentation` read one another,
   and their folders may form no cycle across families (`FolderGraph`, `FolderCycles`), whether the
-  read is written in a `using` directive or inline in the code. DataStructures, Operations, Relations
-  and Values read no mechanism while that is undecided. A global using may name no family
-  (§17.6a). Every file of the project must sit in a family folder — `DataStructures/`,
-  `Algorithms/`, `Mechanisms/`, `Domain/`, `Operations/`, `Relations/` or `Values/` — so a folder no rule
+  read is written in a `using` directive or inline in the code. Operations, Products, Relations,
+  Transformations and Values read no mechanism while that is undecided. A global using may name no family
+  (§17.6a). Every file of the project must sit in a family folder — `Algorithms/`, `Domain/`,
+  `Mechanisms/`, `Operations/`, `Products/`, `Relations/`, `Transformations/` or `Values/` — so a folder no rule
   judges fails instead of passing unread. Each file must also declare its namespace inside its own family, since every
   reference is read by the family its
   namespace names. The library references no project and no package, so every name it can write is
-  its own. A root of Program Y's tree becomes a family as the first code is written in it, which is
-  how `Operations/`, `Relations/` and `Values/` joined them. The LeetCode solutions have no row: they are a project of their
+  its own. A root of Program Y's tree becomes a family as the first code is written in it, and
+  `DataStructures/` stopped being one when its last file moved. The LeetCode solutions have no row: they are a project of their
   own, so nothing they reference sits in the library beside them, and a row for them could never
   fail.
 - **§17.7's "a harness holds assertions and workload sizing"** — `Tier5WitnessTests`. A type that
@@ -2273,7 +2248,7 @@ of them. The ledger tracks the work as L12 (IMPROVEMENT-WORKLIST.md).
 
 Folders stay organized by family (§13.3). **A concept belongs to the narrowest domain that
 accurately expresses its generality**: the monoid in `Domain/Mathematics/Algebra/Monoids`, geometric growth
-beside the storage it grows (`DataStructures/Sequences/Arrays`, `ArrayGrowth`), the heap ordering in `Relations/Orders/PriorityQueues/`,
+beside the storage it grows (`Products/Sequences/Arrays`, `ArrayGrowth`), the heap ordering in `Relations/Orders/PriorityQueues/`,
 segment-tree propagation in `Relations/Graphs/Acyclic/Forests/Trees/Binary/Segment/` until a second family needs it. There is no generic
 `Shared/` folder. Representation, property, capability and strategy are a conceptual classification,
 expressed by contracts, composition and the concept index (§21.4), not by top-level folders:

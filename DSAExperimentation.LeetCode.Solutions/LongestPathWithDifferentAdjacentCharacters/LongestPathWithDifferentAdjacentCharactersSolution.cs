@@ -6,7 +6,7 @@ namespace DSAExperimentation.LeetCode.Solutions.LongestPathWithDifferentAdjacent
 
 // LeetCode 2246. Longest Path With Different Adjacent Characters: parent[] describes
 // a tree rooted at node 0 (the same prevRoom[] shape LC 1916 uses, so
-// DataStructures' ParentArrayTree/RootedTreeNode materialize it), labels[i] is node
+// the library's ParentArrayTree/RootedTreeNode materialize it), labels[i] is node
 // i's character, and the answer is the longest node-count path whose every adjacent
 // pair has a different character.
 //

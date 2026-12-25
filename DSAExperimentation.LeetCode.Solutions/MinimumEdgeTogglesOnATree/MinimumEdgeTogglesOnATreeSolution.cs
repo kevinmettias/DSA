@@ -76,7 +76,7 @@ internal static class MinimumEdgeTogglesOnATreeSolution
         return needsToggle;
     }
 
-    // Composed: ToggleTree turns edges[] into DataStructures' RootedTreeNode (plus
+    // Composed: ToggleTree turns edges[] into the library's RootedTreeNode (plus
     // the per-node parent-edge index a plain parent array doesn't carry), and the
     // same bottom-up requirement propagation above is exactly TreeFold's
     // catamorphism over it with EdgeToggleAlgebra.

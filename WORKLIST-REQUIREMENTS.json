@@ -460,11 +460,11 @@
           "status": "covered",
           "notes": "Rules W1 to W7, N1, N2, I1, I2, L1 and L2 of UAX #9; embedding controls are not implemented.",
           "evidence": [
-            "DSAExperimentation/Algorithms/Sequences/Text/BidirectionalText.cs"
+            "DSAExperimentation/Products/Sequences/Text/BidirectionalText.cs"
           ],
           "symbol": "BidirectionalText",
           "tests": [
-            "DSAExperimentation.Tests/Algorithms/Sequences/Text/BidirectionalTextTests.cs"
+            "DSAExperimentation.Tests/Products/Sequences/Text/BidirectionalTextTests.cs"
           ],
           "testSymbol": "BidirectionalTextTests"
         },
@@ -516,11 +516,11 @@
           "status": "covered",
           "notes": "Rules W1 to W7, N1, N2, I1, I2, L1 and L2 of UAX #9; embedding controls are not implemented.",
           "evidence": [
-            "DSAExperimentation/Algorithms/Sequences/Text/BidirectionalText.cs"
+            "DSAExperimentation/Products/Sequences/Text/BidirectionalText.cs"
           ],
           "symbol": "BidirectionalText",
           "tests": [
-            "DSAExperimentation.Tests/Algorithms/Sequences/Text/BidirectionalTextTests.cs"
+            "DSAExperimentation.Tests/Products/Sequences/Text/BidirectionalTextTests.cs"
           ],
           "testSymbol": "BidirectionalTextTests"
         },
@@ -992,7 +992,7 @@
           "evidence": [
             "DSAExperimentation/Relations/Graphs/Matching/JonkerVolgenantAssignment.cs",
             "DSAExperimentation/Relations/Graphs/Flow/MinCostFlow.cs",
-            "DSAExperimentation/Algorithms/Sequences/Selection/MedianOfMedians.cs",
+            "DSAExperimentation/Products/Sequences/Selection/MedianOfMedians.cs",
             "DSAExperimentation/Relations/Graphs/ShortestPaths/IdaStar.cs",
             "DSAExperimentation/Relations/Graphs/ShortestPaths/BidirectionalWeightedSearch.cs",
             "DSAExperimentation/Relations/Graphs/Closure/TransitiveClosure.cs"
@@ -1001,7 +1001,7 @@
           "tests": [
             "DSAExperimentation.Tests/Relations/Graphs/Matching/JonkerVolgenantTests.cs",
             "DSAExperimentation.Tests/Relations/Graphs/Flow/MinCostFlowTests.cs",
-            "DSAExperimentation.Tests/Algorithms/Sequences/Selection/MedianOfMediansTests.cs",
+            "DSAExperimentation.Tests/Products/Sequences/Selection/MedianOfMediansTests.cs",
             "DSAExperimentation.Tests/Relations/Graphs/ShortestPaths/IdaStarTests.cs",
             "DSAExperimentation.Tests/Relations/Graphs/ShortestPaths/BidirectionalWeightedSearchTests.cs",
             "DSAExperimentation.Tests/Relations/Graphs/ShortestPaths/ShortestPathGapTests.cs"
@@ -1028,11 +1028,11 @@
           "status": "covered",
           "notes": "Selection by median of medians, tested for every rank.",
           "evidence": [
-            "DSAExperimentation/Algorithms/Sequences/Selection/MedianOfMedians.cs"
+            "DSAExperimentation/Products/Sequences/Selection/MedianOfMedians.cs"
           ],
           "symbol": "MedianOfMedians",
           "tests": [
-            "DSAExperimentation.Tests/Algorithms/Sequences/Selection/MedianOfMediansTests.cs"
+            "DSAExperimentation.Tests/Products/Sequences/Selection/MedianOfMediansTests.cs"
           ],
           "testSymbol": "MedianOfMediansTests"
         },
@@ -1066,7 +1066,7 @@
           "evidence": [
             "DSAExperimentation/Relations/Graphs/Matching/JonkerVolgenantAssignment.cs",
             "DSAExperimentation/Relations/Graphs/Flow/MinCostFlow.cs",
-            "DSAExperimentation/Algorithms/Sequences/Selection/MedianOfMedians.cs",
+            "DSAExperimentation/Products/Sequences/Selection/MedianOfMedians.cs",
             "DSAExperimentation/Relations/Graphs/ShortestPaths/IdaStar.cs",
             "DSAExperimentation/Relations/Graphs/ShortestPaths/BidirectionalWeightedSearch.cs",
             "DSAExperimentation/Relations/Graphs/Closure/TransitiveClosure.cs"
@@ -1075,7 +1075,7 @@
           "tests": [
             "DSAExperimentation.Tests/Relations/Graphs/Matching/JonkerVolgenantTests.cs",
             "DSAExperimentation.Tests/Relations/Graphs/Flow/MinCostFlowTests.cs",
-            "DSAExperimentation.Tests/Algorithms/Sequences/Selection/MedianOfMediansTests.cs",
+            "DSAExperimentation.Tests/Products/Sequences/Selection/MedianOfMediansTests.cs",
             "DSAExperimentation.Tests/Relations/Graphs/ShortestPaths/IdaStarTests.cs",
             "DSAExperimentation.Tests/Relations/Graphs/ShortestPaths/BidirectionalWeightedSearchTests.cs",
             "DSAExperimentation.Tests/Relations/Graphs/ShortestPaths/ShortestPathGapTests.cs"
@@ -5006,11 +5006,11 @@
           "status": "covered",
           "notes": "Implemented real TDigest scale-function centroids, Greenwald-Khanna (v,g,delta) tuples with rank bound, and KLL compactor hierarchy with weighted levels.",
           "evidence": [
-            "DSAExperimentation/DataStructures/Associative/Probabilistic/Quantiles.cs"
+            "DSAExperimentation/Relations/Maps/Probabilistic/Quantiles.cs"
           ],
           "symbol": "TDigestSketch",
           "tests": [
-            "DSAExperimentation.Tests/DataStructures/Associative/Probabilistic/ProbabilisticStructuresTests.cs"
+            "DSAExperimentation.Tests/Relations/Maps/Probabilistic/ProbabilisticStructuresTests.cs"
           ],
           "testSymbol": "ProbabilisticStructuresTests"
         },
@@ -5020,11 +5020,11 @@
           "status": "covered",
           "notes": "Implemented dynamic R-tree with M/m fanout bounds, least-enlargement descent, quadratic node splits and query tests.",
           "evidence": [
-            "DSAExperimentation/DataStructures/Associative/Spatial/BoundingVolumeHierarchy.cs"
+            "DSAExperimentation/Relations/Spaces/BoundingVolumeHierarchy.cs"
           ],
           "symbol": "RTree",
           "tests": [
-            "DSAExperimentation.Tests/DataStructures/Associative/W6RemainingTests.cs"
+            "DSAExperimentation.Tests/Relations/Maps/W6RemainingTests.cs"
           ],
           "testSymbol": "W6RemainingTests"
         },
@@ -5034,7 +5034,7 @@
           "status": "covered",
           "notes": "Implemented CDCL with watched literals, unit propagation, 1-UIP conflict analysis, clause learning, non-chronological backjumping and counters.",
           "evidence": [
-            "DSAExperimentation/Algorithms/Symbolic/Rewriting.cs"
+            "DSAExperimentation/Algorithms/Symbolic/CnfSat.cs"
           ],
           "symbol": "Cdcl",
           "tests": [
@@ -5048,11 +5048,11 @@
           "status": "covered",
           "notes": "Implemented CountSketch with signed buckets, median estimation and tested frequencies.",
           "evidence": [
-            "DSAExperimentation/DataStructures/Associative/Probabilistic/Estimators.cs"
+            "DSAExperimentation/Relations/Maps/Probabilistic/Estimators.cs"
           ],
           "symbol": "CountSketch",
           "tests": [
-            "DSAExperimentation.Tests/DataStructures/Associative/Probabilistic/ProbabilisticStructuresTests.cs"
+            "DSAExperimentation.Tests/Relations/Maps/Probabilistic/ProbabilisticStructuresTests.cs"
           ],
           "testSymbol": "ProbabilisticStructuresTests"
         },
@@ -5062,11 +5062,11 @@
           "status": "covered",
           "notes": "Implemented Smith-Waterman local alignment, unit-cost edit distance and Hirschberg alignment reconstruction with tests.",
           "evidence": [
-            "DSAExperimentation/Algorithms/Sequences/Alignment/SequenceAlignment.cs"
+            "DSAExperimentation/Products/Sequences/Alignment/SequenceAlignment.cs"
           ],
           "symbol": "SequenceAlignment",
           "tests": [
-            "DSAExperimentation.Tests/Algorithms/Sequences/Alignment/W7AlgorithmTests.cs"
+            "DSAExperimentation.Tests/Products/Sequences/Alignment/W7AlgorithmTests.cs"
           ],
           "testSymbol": "W7AlgorithmTests"
         },
@@ -5118,7 +5118,7 @@
           "status": "covered",
           "notes": "Implemented event-time watermark tracking with allowed lateness and late-event detection.",
           "evidence": [
-            "DSAExperimentation/Algorithms/Sequences/StreamWindowing.cs"
+            "DSAExperimentation/Products/Sequences/SlidingWindow/StreamWindowing.cs"
           ],
           "symbol": "EventTimeWatermark",
           "tests": [
@@ -5166,11 +5166,11 @@
           "status": "covered",
           "notes": "Added persistent RrbVector Concat/Prepend with leaf sharing, relaxed chunk sizes and child size tables.",
           "evidence": [
-            "DSAExperimentation/DataStructures/Sequences/RrbVector.cs"
+            "DSAExperimentation/Products/Sequences/RrbVector.cs"
           ],
           "symbol": "RrbVector",
           "tests": [
-            "DSAExperimentation.Tests/DataStructures/Associative/PersistentStructuresTests.cs"
+            "DSAExperimentation.Tests/Relations/Maps/PersistentStructuresTests.cs"
           ],
           "testSymbol": "PersistentStructuresTests"
         },
@@ -5616,11 +5616,11 @@
           "status": "covered",
           "notes": "Global, local and linear-space alignment, and the edit distance.",
           "evidence": [
-            "DSAExperimentation/Algorithms/Sequences/Alignment/SequenceAlignment.cs"
+            "DSAExperimentation/Products/Sequences/Alignment/SequenceAlignment.cs"
           ],
           "symbol": "SequenceAlignment",
           "tests": [
-            "DSAExperimentation.Tests/Algorithms/Sequences/Alignment/W7AlgorithmTests.cs"
+            "DSAExperimentation.Tests/Products/Sequences/Alignment/W7AlgorithmTests.cs"
           ],
           "testSymbol": "W7AlgorithmTests"
         },
@@ -5630,11 +5630,11 @@
           "status": "covered",
           "notes": "Assembly by an Eulerian walk in a de Bruijn graph.",
           "evidence": [
-            "DSAExperimentation/DataStructures/Sequences/Text/BurrowsWheeler.cs"
+            "DSAExperimentation/Products/Sequences/Text/BurrowsWheeler.cs"
           ],
           "symbol": "DeBruijnAssembly",
           "tests": [
-            "DSAExperimentation.Tests/DataStructures/Sequences/Text/W18BioinformaticsTests.cs"
+            "DSAExperimentation.Tests/Products/Sequences/Text/W18BioinformaticsTests.cs"
           ],
           "testSymbol": "W18BioinformaticsTests"
         },

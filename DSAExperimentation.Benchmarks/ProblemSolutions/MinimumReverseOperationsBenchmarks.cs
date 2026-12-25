@@ -1,5 +1,5 @@
 using DSAExperimentation.LeetCode.Solutions.MinimumReverseOperations;
-using DSAExperimentation.DataStructures.Associative;
+using DSAExperimentation.Relations.Maps;
 
 namespace DSAExperimentation.Benchmarks.ProblemSolutions;
 

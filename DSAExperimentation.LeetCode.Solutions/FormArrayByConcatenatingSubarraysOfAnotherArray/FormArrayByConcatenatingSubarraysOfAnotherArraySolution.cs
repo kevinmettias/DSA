@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures.Associative;
-using DSAExperimentation.Algorithms.Sequences.StringMatching;
+using DSAExperimentation.Products.Sequences.Patterns;
+using DSAExperimentation.Relations.Maps;
 
 namespace DSAExperimentation.LeetCode.Solutions.FormArrayByConcatenatingSubarraysOfAnotherArray;
 

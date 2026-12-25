@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures.Associative;
 using DSAExperimentation.Relations.Graphs.Properties;
+using DSAExperimentation.Relations.Maps;
 
 namespace DSAExperimentation.Tests.Relations.Graphs.Properties;
 

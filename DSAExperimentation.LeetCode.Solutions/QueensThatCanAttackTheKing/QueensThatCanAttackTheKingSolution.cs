@@ -1,6 +1,6 @@
 using DSAExperimentation.Domain.Games.Chess;
 using DSAExperimentation.Domain.Mathematics.Topology;
-using DSAExperimentation.DataStructures.Associative;
+using DSAExperimentation.Relations.Maps;
 
 namespace DSAExperimentation.LeetCode.Solutions.QueensThatCanAttackTheKing;
 

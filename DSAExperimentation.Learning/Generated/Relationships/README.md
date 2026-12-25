@@ -9,14 +9,14 @@ with no edge is absent.
 
 ## Refines
 
-- [Answer search over an integer range](../Concepts/AnswerSearch.md) refines [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) — `DSAExperimentation/Algorithms/Sequences/Searching/MonotonePredicateSearch.cs`
+- [Answer search over an integer range](../Concepts/AnswerSearch.md) refines [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) — `DSAExperimentation/Products/Sequences/Searching/MonotonePredicateSearch.cs`
 - [Binary-tree fold](../Concepts/BinaryTreeFold.md) refines [Tree fold](../Concepts/TreeFold.md) — `DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Binary/BinaryTreeTopology.cs`
 - [Connected components](../Concepts/ReachabilityComponents.md) refines [Equivalence partition](../Concepts/PartitionMaintenance.md) — `DSAExperimentation/Relations/Graphs/Connectivity/ConnectedComponents.cs`
 - [DAG fold](../Concepts/DagFold.md) refines [Graph fold](../Concepts/GraphFold.md) — `DSAExperimentation/Relations/Graphs/Acyclic/IDagTopology.cs`
 - [Exact cover search](../Concepts/ExactCoverSearch.md) refines [Backtracking search](../Concepts/BacktrackingSearch.md) — `DSAExperimentation/Algorithms/Search/ExactCover/AlgorithmX.cs`
 - [Impartial game value](../Concepts/ImpartialGameValue.md) refines [Adversarial search](../Concepts/AdversarialSearch.md) — `DSAExperimentation/Algorithms/Search/GameSearch/SpragueGrundy.cs`
-- [Lower bound over a sorted array](../Concepts/LowerBoundSearch.md) refines [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) — `DSAExperimentation/Algorithms/Sequences/Searching/MonotonePredicateSearch.cs`
-- [Prefix difference](../Concepts/PrefixDifference.md) refines [Range aggregation](../Concepts/RangeAggregation.md) — `DSAExperimentation/DataStructures/Sequences/Aggregates/PrefixSums.cs`
+- [Lower bound over a sorted array](../Concepts/LowerBoundSearch.md) refines [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) — `DSAExperimentation/Products/Sequences/Searching/MonotonePredicateSearch.cs`
+- [Prefix difference](../Concepts/PrefixDifference.md) refines [Range aggregation](../Concepts/RangeAggregation.md) — `DSAExperimentation/Products/Sequences/Aggregates/PrefixSums.cs`
 - [Retrograde analysis](../Concepts/RetrogradeAnalysis.md) refines [Adversarial search](../Concepts/AdversarialSearch.md) — `DSAExperimentation/Algorithms/Search/GameSearch/RetrogradeAnalysis.cs`
 - [Shortest-path relaxation](../Concepts/ShortestPathRelaxation.md) refines [Frontier exploration](../Concepts/FrontierExploration.md) — `DSAExperimentation/Relations/Graphs/ShortestPaths/ShortestPath.cs`
 - [Strongly connected components](../Concepts/MutualReachabilityComponents.md) refines [Equivalence partition](../Concepts/PartitionMaintenance.md) — `DSAExperimentation/Relations/Graphs/Connectivity/StronglyConnectedComponents.cs`

@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures.Sequences.Cursors;
 using DSAExperimentation.Experiments.Declarations;
+using DSAExperimentation.Products.Sequences.Cursors;
 
 namespace DSAExperimentation.Experiments.Families.Sequences;
 

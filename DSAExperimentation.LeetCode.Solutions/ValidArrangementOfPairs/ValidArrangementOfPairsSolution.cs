@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures.Associative;
-using PairStack = DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<int>;
+using DSAExperimentation.Relations.Maps;
+using PairStack = DSAExperimentation.Products.Sequences.Deques.Stacks.Stack<int>;
 
 namespace DSAExperimentation.LeetCode.Solutions.ValidArrangementOfPairs;
 

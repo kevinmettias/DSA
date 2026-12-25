@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.Sequences.Deques;
+using DSAExperimentation.Products.Sequences.Deques;
 using DSAExperimentation.Relations.Graphs;
 using DSAExperimentation.Relations.Graphs.Properties;
 using DSAExperimentation.Relations.Graphs.ShortestPaths;

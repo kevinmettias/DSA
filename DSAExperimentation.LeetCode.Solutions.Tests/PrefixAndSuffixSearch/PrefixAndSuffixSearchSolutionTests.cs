@@ -1,5 +1,5 @@
 using DSAExperimentation.LeetCode.Solutions.PrefixAndSuffixSearch;
-using DSAExperimentation.DataStructures.Associative;
+using DSAExperimentation.Relations.Maps;
 
 namespace DSAExperimentation.LeetCode.Solutions.Tests.PrefixAndSuffixSearch;
 

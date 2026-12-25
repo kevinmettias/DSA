@@ -1,4 +1,3 @@
-using DSAExperimentation.DataStructures;
 using DSAExperimentation.Domain.Language.English;
 
 namespace DSAExperimentation.Benchmarks.Fixtures;

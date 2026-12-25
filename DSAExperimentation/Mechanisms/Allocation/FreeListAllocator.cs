@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures;
+using DSAExperimentation.Products.Sequences.Arrays;
 
 namespace DSAExperimentation.Mechanisms.Allocation;
 

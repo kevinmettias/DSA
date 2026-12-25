@@ -1,8 +1,8 @@
+using DSAExperimentation.Algorithms.Search.ExactCover;
 using DSAExperimentation.Domain.Games.Sudoku;
 using DSAExperimentation.Domain.Mathematics.Category.ExactCovers;
+using DSAExperimentation.Relations.Maps.Alphabets;
 using DSAExperimentation.Tests.Domain.Games.Sudoku.Fixtures;
-using DSAExperimentation.DataStructures.Associative.Alphabets;
-using DSAExperimentation.Algorithms.Search.ExactCover;
 
 namespace DSAExperimentation.Tests.Domain.Games.Sudoku;
 

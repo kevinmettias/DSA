@@ -1,9 +1,9 @@
-using DSAExperimentation.Algorithms.Sequences.Decoding;
-using DSAExperimentation.Algorithms.Sequences.Matching;
 using DSAExperimentation.Domain.Mathematics.Algebra.Harmonic;
 using DSAExperimentation.Domain.Mathematics.Algebra.Representations;
 using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 using DSAExperimentation.Domain.Mathematics.Measure;
+using DSAExperimentation.Products.Sequences.Decoding;
+using DSAExperimentation.Products.Sequences.Matching;
 
 namespace DSAExperimentation.Domain.Science.Biology;
 

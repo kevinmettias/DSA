@@ -1,4 +1,4 @@
-using RepoIndexStack = DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<int>;
+using RepoIndexStack = DSAExperimentation.Products.Sequences.Deques.Stacks.Stack<int>;
 
 namespace DSAExperimentation.LeetCode.Solutions.CheckIfAParenthesesStringCanBeValid;
 

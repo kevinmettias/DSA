@@ -6,8 +6,8 @@ namespace DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary;
 // for why a compacted IChildren view can't preserve the left/right positional
 // identity in-order actually needs. Per ARCHITECTURE.md §5 step 7 / §13.5, an
 // Operations type hardwired to exactly one concrete Representation with no
-// substitutable interface co-locates with that Representation under
-// DataStructures/, the same reasoning that keeps Heap.cs with the structures -
+// substitutable interface co-locates with that Representation, the same
+// reasoning that keeps Heap.cs with the complete trees -
 // hence this file lives here, not under Relations/Graphs/Traversal/.
 //
 // No graph-tier counterpart (no WalkGraph, no visited-tracking): in-order has no

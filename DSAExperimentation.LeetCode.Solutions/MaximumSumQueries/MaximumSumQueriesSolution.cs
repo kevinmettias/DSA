@@ -1,5 +1,5 @@
-using DSAExperimentation.Algorithms.Sequences.Searching;
-using DSAExperimentation.Algorithms.Sequences.Sorting;
+using DSAExperimentation.Products.Sequences.Searching;
+using DSAExperimentation.Transformations.Sorting;
 
 using RepoSegmentTree = DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Segment.SegmentTree<long, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Maximum<long>>;
 

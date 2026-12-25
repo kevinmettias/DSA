@@ -113,7 +113,7 @@ boundary rather than a found element; those sentences are the interview's proof 
 
 ### refines
 
-- Declared: [Answer search over an integer range](AnswerSearch.md) refines [Monotone boundary search](MonotoneBoundarySearch.md) — DSAExperimentation/Algorithms/Sequences/Searching/MonotonePredicateSearch.cs
+- Declared: [Answer search over an integer range](AnswerSearch.md) refines [Monotone boundary search](MonotoneBoundarySearch.md) — DSAExperimentation/Products/Sequences/Searching/MonotonePredicateSearch.cs
 
 Every edge between concepts: [the concept graph](../Relationships/README.md).
 
@@ -124,8 +124,8 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 - from: Monotone boundary search
 - to: Answer search over an integer range
 - kind: refinement
-- implementations realizing Monotone boundary search: `DSAExperimentation.Algorithms.Sequences.Searching.BinarySearch`
-- implementations realizing Answer search over an integer range: `DSAExperimentation.Algorithms.Sequences.Searching.MonotonePredicateSearch`
+- implementations realizing Monotone boundary search: `DSAExperimentation.Products.Sequences.Searching.BinarySearch`
+- implementations realizing Answer search over an integer range: `DSAExperimentation.Products.Sequences.Searching.MonotonePredicateSearch`
 - evidence: DSAExperimentation.Benchmarks.ProblemSolutions.KokoEatingBananasBenchmarks
 
 ### The guarantee added
@@ -194,7 +194,7 @@ costly as the caller's rule.
 A type's line names the curation that claims it, the derived count of enrolled
 strategies whose code reaches it, or both.
 
-- `DSAExperimentation.Algorithms.Sequences.Searching.MonotonePredicateSearch` — reached by 33 enrolled strategies (derived)
+- `DSAExperimentation.Products.Sequences.Searching.MonotonePredicateSearch` — reached by 33 enrolled strategies (derived)
 
 ## Experiments
 

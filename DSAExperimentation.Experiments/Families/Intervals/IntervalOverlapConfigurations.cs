@@ -1,12 +1,11 @@
-using DSAExperimentation.DataStructures.Associative.Intervals;
-using DSAExperimentation.DataStructures.Capabilities.Intervals;
-using DSAExperimentation.DataStructures.Sequences.Aggregates;
 using DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups;
 using DSAExperimentation.Experiments.Declarations;
+using DSAExperimentation.Products.Sequences.Aggregates;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Search.Augmented;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Search.Balanced;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Segment;
+using DSAExperimentation.Relations.Orders.Intervals;
 
 namespace DSAExperimentation.Experiments.Families.Intervals;
 

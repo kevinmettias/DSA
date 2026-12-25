@@ -1,5 +1,5 @@
 using System.Text;
-using DSAExperimentation.Algorithms.Sequences.StringMatching;
+using DSAExperimentation.Products.Sequences.Patterns;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary;
 
 namespace DSAExperimentation.LeetCode.Solutions.SubtreeOfAnotherTree;

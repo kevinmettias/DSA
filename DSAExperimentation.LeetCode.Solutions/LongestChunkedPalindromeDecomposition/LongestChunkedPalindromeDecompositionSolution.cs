@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.Sequences.Text;
+using DSAExperimentation.Products.Sequences.Text;
 
 namespace DSAExperimentation.LeetCode.Solutions.LongestChunkedPalindromeDecomposition;
 

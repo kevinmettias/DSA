@@ -1,6 +1,6 @@
-using DSAExperimentation.DataStructures.Associative;
-using DSAExperimentation.DataStructures.Sequences.Deques.Monotonic;
 using DSAExperimentation.Domain.Mathematics.Relation;
+using DSAExperimentation.Products.Sequences.Deques.Monotonic;
+using DSAExperimentation.Relations.Orders.Frontiers;
 using DSAExperimentation.Relations.Orders.OrderedSets;
 using DSAExperimentation.Relations.Orders.PriorityQueues;
 

@@ -16,11 +16,11 @@ internal static class LibraryTiers
     // prefix walk so one spelling of the separator exists in the project.
     internal const char NamespaceSeparator = '.';
 
-    // Whether a type is one of the library's own: DSAExperimentation.DataStructures.Associative -> yes;
+    // Whether a type is one of the library's own: DSAExperimentation.Relations.Maps -> yes;
     // DSAExperimentation.LeetCode.Solutions.X -> no; System.Int32 -> no.
     internal static bool IsLibraryType(Type type) => NamespaceOf(type) is not null;
 
-    // DSAExperimentation.DataStructures.Associative -> DataStructures.Associative; anything outside the library
+    // DSAExperimentation.Relations.Maps -> Relations.Maps; anything outside the library
     // assembly has none.
     internal static string? NamespaceOf(Type type)
     {

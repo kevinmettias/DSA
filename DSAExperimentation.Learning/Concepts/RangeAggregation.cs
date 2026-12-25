@@ -1,6 +1,6 @@
 using DSAExperimentation.Benchmarks.ProblemSolutions;
-using DSAExperimentation.DataStructures.Sequences.Aggregates;
 using DSAExperimentation.Learning.Model;
+using DSAExperimentation.Products.Sequences.Aggregates;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Segment;
 

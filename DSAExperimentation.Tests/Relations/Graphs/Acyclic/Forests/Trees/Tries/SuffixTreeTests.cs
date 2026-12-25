@@ -1,7 +1,7 @@
-using DSAExperimentation.DataStructures.Capabilities.SubstringIndexes;
+using DSAExperimentation.Products.Sequences.Substrings;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries;
-using DSAExperimentation.Tests.DataStructures.Capabilities.SubstringIndexes.Fixtures;
-using SuffixArrayStructure = DSAExperimentation.DataStructures.Sequences.Text.SuffixArray;
+using DSAExperimentation.Tests.Products.Sequences.Substrings.Fixtures;
+using SuffixArrayStructure = DSAExperimentation.Products.Sequences.Text.SuffixArray;
 using SuffixTreeStructure =
     DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.SuffixTree;
 
@@ -179,7 +179,7 @@ public sealed partial class SuffixTreeTests
     public void Constructor_WithExplicitSuffixArray_ProducesTheSameResultAsTheConvenienceOverload()
     {
         var suffixArray =
-            new DSAExperimentation.DataStructures.Sequences.Text.SuffixArray(Fixtures.MississippiText);
+            new DSAExperimentation.Products.Sequences.Text.SuffixArray(Fixtures.MississippiText);
 
         var fromExplicitArray = new SuffixTreeStructure(Fixtures.MississippiText, suffixArray);
         var fromConvenienceOverload = new SuffixTreeStructure(Fixtures.MississippiText);

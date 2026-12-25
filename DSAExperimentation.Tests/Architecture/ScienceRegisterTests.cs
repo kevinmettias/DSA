@@ -122,7 +122,7 @@ public sealed class ScienceRegisterTests
     {
         var probe = CSharpSyntaxTree.ParseText(
             """
-            using DSAExperimentation.DataStructures.Sequences.Deques.Stacks;
+            using DSAExperimentation.Products.Sequences.Deques.Stacks;
 
             namespace DSAExperimentation.Domain.Science.Probe;
 
@@ -132,7 +132,7 @@ public sealed class ScienceRegisterTests
 
                 public static int Witness(int[] values)
                 {
-                    var stack = new DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<int>();
+                    var stack = new DSAExperimentation.Products.Sequences.Deques.Stacks.Stack<int>();
                     foreach (var value in values)
                     {
                         stack.Push(value);

@@ -12,7 +12,7 @@ namespace DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary;
 // unsettled vertices and settles the rest of what it touches, so it makes O(log n) calls where a
 // recursion that calls first and tests second makes twice as many.
 //
-// Filed with the tree helpers in DataStructures, beside ParentChain, because the full binary tree it
+// Filed with the tree helpers, beside ParentChain, because the full binary tree it
 // folds is what defines it, and that shape lives here (N149). The recursion is as deep as the tree;
 // a segment tree's is O(log n).
 /// <summary>Folds a full binary tree bottom-up, stopping at every vertex the algebra can settle alone.</summary>

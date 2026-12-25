@@ -1,6 +1,6 @@
-using DSAExperimentation.DataStructures.Associative;
-using DSAExperimentation.Algorithms.Sequences.Searching;
-using DSAExperimentation.Algorithms.Sequences.Sorting;
+using DSAExperimentation.Products.Sequences.Searching;
+using DSAExperimentation.Relations.Maps;
+using DSAExperimentation.Transformations.Sorting;
 
 namespace DSAExperimentation.LeetCode.Solutions.CountNumberOfRectanglesContainingEachPoint;
 

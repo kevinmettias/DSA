@@ -68,7 +68,7 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 A type's line names the curation that claims it, the derived count of enrolled
 strategies whose code reaches it, or both.
 
-- `DSAExperimentation.Algorithms.Sequences.Scans.ExceptSelf` — named by the curated implementation relationship (DSAExperimentation/Algorithms/Sequences/Scans/ExceptSelf.cs)
+- `DSAExperimentation.Products.Sequences.Scans.ExceptSelf` — named by the curated implementation relationship (DSAExperimentation/Products/Sequences/Scans/ExceptSelf.cs)
 
 ## Experiments
 

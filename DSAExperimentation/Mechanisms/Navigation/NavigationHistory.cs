@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.Sequences.Cursors;
+using DSAExperimentation.Products.Sequences.Cursors;
 
 namespace DSAExperimentation.Mechanisms.Navigation;
 

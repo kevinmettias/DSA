@@ -3,12 +3,12 @@ using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees;
 namespace DSAExperimentation.LeetCode.Solutions.MinimumEdgeTogglesOnATree;
 
 // Materializes LC 3812's undirected edges[] as a RootedTreeNode tree rooted at 0
-// (rooted by DataStructures' EdgeListTree, as ShortestPathInAWeightedTreeSolution's
+// (rooted by the library's EdgeListTree, as ShortestPathInAWeightedTreeSolution's
 // is), plus - the one thing a plain parent array does not carry -
 // ParentEdgeIndex[node.Id]: the original index into edges[] of the edge connecting
 // that node to its parent, which is what the answer has to report. A witness
 // meaningful only to this problem, so it lives here rather than beside EdgeListTree in
-// DataStructures/ (§17.3).
+// the library (§17.3).
 internal sealed record ToggleTree(RootedTreeNode Root, int[] ParentEdgeIndex)
 {
     public static ToggleTree Build(int nodeCount, int[][] edges)

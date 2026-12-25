@@ -1,6 +1,6 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 using DSAExperimentation.Domain.Language.English;
-using DSAExperimentation.Algorithms.Sequences.Sorting;
+using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
+using DSAExperimentation.Transformations.Sorting;
 
 namespace DSAExperimentation.LeetCode.Solutions.CountKSubsequencesOfAStringWithMaximumBeauty;
 

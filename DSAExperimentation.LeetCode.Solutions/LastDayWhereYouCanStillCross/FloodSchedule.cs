@@ -9,7 +9,7 @@ namespace DSAExperimentation.LeetCode.Solutions.LastDayWhereYouCanStillCross;
 // once and for all, while the whole problem here is that passability is a function of
 // the day being probed. It fixes one problem's semantics rather than a shape, and
 // answers nothing else, so it lives beside the solution instead of beside Grid in
-// DataStructures/.
+// the library.
 internal sealed class FloodSchedule(int[,] floodDay)
 {
     public int Rows => floodDay.GetLength(0);

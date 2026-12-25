@@ -1,7 +1,7 @@
 using System.Text;
 using DSAExperimentation.Domain.Mathematics.Algebra.Notation;
-using RepoCountStack = DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<int>;
-using RepoBuilderStack = DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<System.Text.StringBuilder>;
+using RepoCountStack = DSAExperimentation.Products.Sequences.Deques.Stacks.Stack<int>;
+using RepoBuilderStack = DSAExperimentation.Products.Sequences.Deques.Stacks.Stack<System.Text.StringBuilder>;
 
 namespace DSAExperimentation.LeetCode.Solutions.DecodeString;
 

@@ -1,6 +1,6 @@
-using DSAExperimentation.Algorithms.Sequences.Searching;
-using DSAExperimentation.DataStructures.Sequences;
-using DSAExperimentation.DataStructures.Sequences.Arrays;
+using DSAExperimentation.Products.Sequences;
+using DSAExperimentation.Products.Sequences.Arrays;
+using DSAExperimentation.Products.Sequences.Searching;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary;
 
 namespace DSAExperimentation.LeetCode.Solutions.ClosestNodesQueriesInABinarySearchTree;

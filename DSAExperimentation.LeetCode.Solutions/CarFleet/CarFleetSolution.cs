@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures.Sequences.Arrays;
-using RepoTimeStack = DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<double>;
+using DSAExperimentation.Products.Sequences.Arrays;
+using RepoTimeStack = DSAExperimentation.Products.Sequences.Deques.Stacks.Stack<double>;
 
 namespace DSAExperimentation.LeetCode.Solutions.CarFleet;
 

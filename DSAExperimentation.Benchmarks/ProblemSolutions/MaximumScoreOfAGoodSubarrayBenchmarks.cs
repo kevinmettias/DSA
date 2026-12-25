@@ -1,6 +1,6 @@
 using DSAExperimentation.Benchmarks.Fixtures;
-using DSAExperimentation.DataStructures;
 using DSAExperimentation.LeetCode.Solutions.MaximumScoreOfAGoodSubarray;
+using DSAExperimentation.Values;
 
 namespace DSAExperimentation.Benchmarks.ProblemSolutions;
 

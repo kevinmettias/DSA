@@ -1,7 +1,7 @@
 using System.Numerics;
 using DSAExperimentation.Domain.Mathematics.Algebra.Notation;
-using DSAExperimentation.DataStructures.Sequences.Linked;
-using NumberStack = DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<int>;
+using DSAExperimentation.Products.Sequences.Linked;
+using NumberStack = DSAExperimentation.Products.Sequences.Deques.Stacks.Stack<int>;
 
 namespace DSAExperimentation.LeetCode.Solutions.DoubleANumberRepresentedAsALinkedList;
 

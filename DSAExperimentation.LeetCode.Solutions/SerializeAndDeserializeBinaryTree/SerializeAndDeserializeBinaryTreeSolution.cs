@@ -1,4 +1,4 @@
-using RepoQueue = DSAExperimentation.DataStructures.Sequences.Deques.Queues.Queue<string>;
+using RepoQueue = DSAExperimentation.Products.Sequences.Deques.Queues.Queue<string>;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary;
 
 namespace DSAExperimentation.LeetCode.Solutions.SerializeAndDeserializeBinaryTree;

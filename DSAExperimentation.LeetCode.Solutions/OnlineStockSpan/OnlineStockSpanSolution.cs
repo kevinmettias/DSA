@@ -1,5 +1,5 @@
 using System.Runtime.InteropServices;
-using RepoStack = DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<(int Price, int Span)>;
+using RepoStack = DSAExperimentation.Products.Sequences.Deques.Stacks.Stack<(int Price, int Span)>;
 
 namespace DSAExperimentation.LeetCode.Solutions.OnlineStockSpan;
 

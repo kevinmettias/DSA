@@ -1,5 +1,3 @@
-using DSAExperimentation.DataStructures;
-
 namespace DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Quad;
 
 // QuadTreeSuccessors over occurrences: an internal node's occurrence leads to its four quadrants'

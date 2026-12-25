@@ -13,16 +13,16 @@ namespace DSAExperimentation.Tests.Architecture;
 // reference would have to be cut and restored for each edge the families make.
 public sealed partial class LayeringTests
 {
-    // The family folders a framework file may sit in, and the family names a reference can name. Operations, Relations
-    // and Values are roots of the tree Program Y is moving the library into (batch 2 puts new code straight there);
-    // DataStructures and Algorithms are the roots it will leave behind, and both are families meanwhile.
+    // The family folders a framework file may sit in, and the family names a reference can name. Operations, Products,
+    // Relations, Transformations and Values are roots of the tree Program Y is moving the library into. Algorithms
+    // is the root it will leave behind, and is a family meanwhile.
     // The LeetCode solutions are not among them: they are a project of their own, which the library
     // cannot see, and LeetCodeSolutions_LiveInTheirOwnProject keeps them out of these folders.
     private static readonly string[] Families = RepositoryTiers.Families;
 
     // A name in a family namespace, wherever code writes one: in a using directive of any kind, or
     // inline as a qualified name. The root qualifier is optional because inside any
-    // DSAExperimentation namespace `Algorithms.Sequences.Searching.BinarySearch` resolves exactly as the
+    // DSAExperimentation namespace `Products.Sequences.Searching.BinarySearch` resolves exactly as the
     // fully qualified name does, with no using at all.
     private static readonly Regex Reference = new(
         $@"(?<![\w.])(?<qualifier>{RootNamespace}\.)?(?<family>{string.Join('|', Families)})\b(?<rest>(?:\.\w+)*)");
@@ -52,12 +52,12 @@ public sealed partial class LayeringTests
         Assert.True(cycles.Count == 0, report);
     }
 
-    // The owner allowed algorithms and domain code to use a mechanism, and was not asked about these four families yet.
+    // The owner allowed algorithms and domain code to use a mechanism, and was not asked about these five families yet.
     // This goes, or stays, with the answer.
     [Fact]
     public void AFamilyNotYetAllowedTo_ReadsNoMechanism()
     {
-        string[] undecided = ["DataStructures", "Operations", "Relations", "Values"];
+        string[] undecided = ["Operations", "Products", "Relations", "Transformations", "Values"];
         var offences = FamilyFiles()
             .Where(file => undecided.Contains(file.Family))
             .SelectMany(file => ReferencesIn(RepositoryFiles.CodeOf(File.ReadAllText(file.FullPath)))
@@ -110,7 +110,7 @@ public sealed partial class LayeringTests
 
     // The scans above read a family off the namespace a name is written in, so they hold only while
     // every file declares its types inside its own family. A type an Algorithms file declared in a
-    // DataStructures namespace, or in the root one, would reach DataStructures files under a name
+    // Relations namespace, or in the root one, would reach Relations files under a name
     // no scan reads as Algorithms.
     [Fact]
     public void DeclaredNamespaces_StayInsideTheFamilyOfTheirFile()
@@ -123,47 +123,47 @@ public sealed partial class LayeringTests
 
     // The scanner's reach, stated as cases: a sweep that reports nothing proves only that
     // nothing it can see is wrong.
-    public static TheoryData<string> SpellingsOfAnAlgorithmsReference =>
+    public static TheoryData<string> SpellingsOfAFamilyReference =>
         new()
         {
-            "using DSAExperimentation.Algorithms.Sequences.Searching;",
-            "using static DSAExperimentation.Algorithms.Sequences.Searching.BinarySearch;",
-            "using Search = DSAExperimentation.Algorithms.Sequences.Searching.BinarySearch;",
-            "global using DSAExperimentation.Algorithms.Sequences.Searching;",
-            "var at = DSAExperimentation.Algorithms.Sequences.Searching.BinarySearch.LowerBound(keys, key);",
-            "var at = global::DSAExperimentation.Algorithms.Sequences.Searching.BinarySearch.LowerBound(keys, key);",
-            "var at = Algorithms.Sequences.Searching.BinarySearch.LowerBound(keys, key);",
+            "using DSAExperimentation.Products.Sequences.Searching;",
+            "using static DSAExperimentation.Products.Sequences.Searching.BinarySearch;",
+            "using Search = DSAExperimentation.Products.Sequences.Searching.BinarySearch;",
+            "global using DSAExperimentation.Products.Sequences.Searching;",
+            "var at = DSAExperimentation.Products.Sequences.Searching.BinarySearch.LowerBound(keys, key);",
+            "var at = global::DSAExperimentation.Products.Sequences.Searching.BinarySearch.LowerBound(keys, key);",
+            "var at = Products.Sequences.Searching.BinarySearch.LowerBound(keys, key);",
         };
 
     public static TheoryData<string> LookalikesOfAFamilyName =>
         new()
         {
-            "// composes DSAExperimentation.Algorithms.Sequences.Searching.BinarySearch",
-            "var note = \"see Algorithms.Sequences.Searching.BinarySearch\";",
-            "var name = request.Algorithms.Name;",
-            "return Algorithms;",
+            "// composes DSAExperimentation.Products.Sequences.Searching.BinarySearch",
+            "var note = \"see Products.Sequences.Searching.BinarySearch\";",
+            "var name = request.Products.Name;",
+            "return Products;",
         };
 
     public static TheoryData<string, string> GlobalUsingsByFile =>
         new()
         {
-            { "Usings.cs", "global using DSAExperimentation.Algorithms.Sequences.Searching;" },
-            { "Usings.cs", "global using static DSAExperimentation.Algorithms.Sequences.Searching.BinarySearch;" },
-            { "DSAExperimentation.csproj", "<ItemGroup><Using Include=\"DSAExperimentation.Algorithms.Sequences.Searching\" /></ItemGroup>" },
-            { "Directory.Build.props", "<Using Alias=\"Search\" Include=\"DSAExperimentation.Algorithms.Sequences.Searching.BinarySearch\" />" },
+            { "Usings.cs", "global using DSAExperimentation.Products.Sequences.Searching;" },
+            { "Usings.cs", "global using static DSAExperimentation.Products.Sequences.Searching.BinarySearch;" },
+            { "DSAExperimentation.csproj", "<ItemGroup><Using Include=\"DSAExperimentation.Products.Sequences.Searching\" /></ItemGroup>" },
+            { "Directory.Build.props", "<Using Alias=\"Search\" Include=\"DSAExperimentation.Products.Sequences.Searching.BinarySearch\" />" },
         };
 
     public static TheoryData<string, string> ImportsThatAreNotGlobalByFile =>
         new()
         {
-            { "IntervalSet.cs", "using DSAExperimentation.Algorithms.Sequences.Searching;" },
-            { "Directory.Build.props", "<!-- <Using Include=\"DSAExperimentation.Algorithms.Sequences.Searching\" /> -->" },
+            { "IntervalSet.cs", "using DSAExperimentation.Products.Sequences.Searching;" },
+            { "Directory.Build.props", "<!-- <Using Include=\"DSAExperimentation.Products.Sequences.Searching\" /> -->" },
         };
 
     [Theory]
-    [MemberData(nameof(SpellingsOfAnAlgorithmsReference))]
+    [MemberData(nameof(SpellingsOfAFamilyReference))]
     public void ReferencesIn_FindsAFamilyHoweverItIsNamed(string source)
-        => Assert.Contains(ReferencesIn(RepositoryFiles.CodeOf(source)), reference => reference.Family == "Algorithms");
+        => Assert.Contains(ReferencesIn(RepositoryFiles.CodeOf(source)), reference => reference.Family == "Products");
 
     [Theory]
     [MemberData(nameof(LookalikesOfAFamilyName))]
@@ -180,7 +180,7 @@ public sealed partial class LayeringTests
     [Theory]
     [MemberData(nameof(GlobalUsingsByFile))]
     public void GlobalImportsIn_FindsAGlobalUsingInASourceOrBuildFile(string fileName, string text)
-        => Assert.Contains(GlobalImportsIn(fileName, text), reference => reference.Family == "Algorithms");
+        => Assert.Contains(GlobalImportsIn(fileName, text), reference => reference.Family == "Products");
 
     [Theory]
     [MemberData(nameof(ImportsThatAreNotGlobalByFile))]

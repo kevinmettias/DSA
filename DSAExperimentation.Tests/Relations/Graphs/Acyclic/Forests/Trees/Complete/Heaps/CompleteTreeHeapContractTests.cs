@@ -1,4 +1,4 @@
-using DSAExperimentation.Algorithms.Sequences.Selection;
+using DSAExperimentation.Products.Sequences.Selection;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps;
 using DSAExperimentation.Relations.Orders.PriorityQueues;

@@ -1,6 +1,6 @@
-using DSAExperimentation.DataStructures.Sequences.Cursors;
 using DSAExperimentation.Experiments.Declarations;
 using DSAExperimentation.Experiments.Families.Sequences;
+using DSAExperimentation.Products.Sequences.Cursors;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
 

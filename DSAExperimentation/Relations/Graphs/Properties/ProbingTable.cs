@@ -1,6 +1,6 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
-using DSAExperimentation.DataStructures;
+using DSAExperimentation.Products.Sequences.Arrays;
 
 namespace DSAExperimentation.Relations.Graphs.Properties;
 

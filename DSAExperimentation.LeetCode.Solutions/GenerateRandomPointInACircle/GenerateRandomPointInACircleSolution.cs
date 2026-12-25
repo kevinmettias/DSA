@@ -9,7 +9,7 @@ namespace DSAExperimentation.LeetCode.Solutions.GenerateRandomPointInACircle;
 // takes the form of two classes implementing a shared IRandomPointGenerator
 // surface, the same shape RandomPickIndexSolution already uses for its own
 // Design-category problem. IRandomPointGenerator is bespoke to this problem
-// alone, so it stays here rather than in DataStructures/.
+// alone, so it stays here rather than in the library.
 //
 // Neither strategy has a Representation/Topology axis to add a repo data
 // structure on top of - each RandPoint() call is one self-contained draw over

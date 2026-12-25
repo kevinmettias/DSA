@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.Capabilities.PatternSets;
+using DSAExperimentation.Products.Sequences.Patterns;
 using AhoCorasickAutomaton = DSAExperimentation.Relations.Graphs.Automata.AhoCorasick;
 
 namespace DSAExperimentation.Tests.Relations.Graphs.Automata;
@@ -167,7 +167,7 @@ public sealed partial class AhoCorasickTests
     {
         var automaton = new AhoCorasickAutomaton([searchCase.Pattern]);
 
-        var expectedStarts = DSAExperimentation.Algorithms.Sequences.StringMatching.PrefixFunctionSearch.FindAll(searchCase.Text, searchCase.Pattern);
+        var expectedStarts = DSAExperimentation.Products.Sequences.Patterns.PrefixFunctionSearch.FindAll(searchCase.Text, searchCase.Pattern);
         var actualStarts = automaton.FindAll(searchCase.Text).ConvertAll(match => match.Start);
 
         Assert.Equal(expectedStarts, actualStarts);

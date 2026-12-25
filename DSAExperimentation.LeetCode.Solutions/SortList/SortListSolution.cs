@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures.Sequences.Linked;
-using DSAExperimentation.Algorithms.Sequences.Sorting;
+using DSAExperimentation.Products.Sequences.Linked;
+using DSAExperimentation.Transformations.Sorting;
 
 namespace DSAExperimentation.LeetCode.Solutions.SortList;
 

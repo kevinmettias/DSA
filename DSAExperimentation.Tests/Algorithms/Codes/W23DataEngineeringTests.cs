@@ -1,7 +1,7 @@
 using DSAExperimentation.Algorithms.Codes;
-using DSAExperimentation.Algorithms.Sequences;
-using DSAExperimentation.Algorithms.Sequences.Sorting;
-using DSAExperimentation.DataStructures.Associative.Bitwise;
+using DSAExperimentation.Products.Sequences.SlidingWindow;
+using DSAExperimentation.Relations.Maps.Bitwise;
+using DSAExperimentation.Transformations.Sorting;
 
 namespace DSAExperimentation.Tests.Algorithms.Codes;
 

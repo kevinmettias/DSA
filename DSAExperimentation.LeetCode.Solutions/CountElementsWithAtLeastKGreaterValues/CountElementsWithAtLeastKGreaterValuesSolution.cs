@@ -1,6 +1,6 @@
-using DSAExperimentation.DataStructures.Sequences;
-using DSAExperimentation.Algorithms.Sequences.Searching;
-using DSAExperimentation.Algorithms.Sequences.Sorting;
+using DSAExperimentation.Products.Sequences;
+using DSAExperimentation.Products.Sequences.Searching;
+using DSAExperimentation.Transformations.Sorting;
 
 namespace DSAExperimentation.LeetCode.Solutions.CountElementsWithAtLeastKGreaterValues;
 

@@ -80,7 +80,7 @@ public sealed class AlgorithmTierTests
     public void TierOf_IsTheDepthBeneathGraphs(string folder, int tier) => Assert.Equal(tier, TierOf(folder));
 
     [Theory]
-    [InlineData("DataStructures/Sequences")]
+    [InlineData("Products/Sequences")]
     [InlineData("Algorithms/Search/GameSearch")]
     [InlineData("Domain/Mathematics/Algebra")]
     public void TierOf_IsNoneOutsideTheGraphFamilies(string folder) => Assert.Null(TierOf(folder));

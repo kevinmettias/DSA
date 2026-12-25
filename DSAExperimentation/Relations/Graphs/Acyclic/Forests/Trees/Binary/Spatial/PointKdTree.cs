@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.Capabilities.Spatial;
+using DSAExperimentation.Relations.Spaces;
 
 namespace DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Spatial;
 

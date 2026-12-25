@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.Sequences.Deques.Monotonic;
+using DSAExperimentation.Products.Sequences.Deques.Monotonic;
 
 namespace DSAExperimentation.LeetCode.Solutions.ContinuousSubarrays;
 

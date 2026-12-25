@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures.Sequences.Aggregates;
 using DSAExperimentation.Domain.Mathematics.Algebra.Monoids;
+using DSAExperimentation.Products.Sequences.Aggregates;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Ancestry;
 

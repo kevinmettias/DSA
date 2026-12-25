@@ -1,10 +1,10 @@
-using DSAExperimentation.Algorithms.Sequences.Sorting;
 using DSAExperimentation.Experiments.Declarations;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Heaps;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Heaps;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Heaps;
 using DSAExperimentation.Relations.Orders.PriorityQueues;
+using DSAExperimentation.Transformations.Sorting;
 
 namespace DSAExperimentation.Experiments.Families.PriorityQueues;
 

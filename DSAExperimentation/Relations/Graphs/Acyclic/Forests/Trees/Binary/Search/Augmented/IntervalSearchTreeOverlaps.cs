@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.Capabilities.Intervals;
+using DSAExperimentation.Relations.Orders.Intervals;
 
 namespace DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Search.Augmented;
 

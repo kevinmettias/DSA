@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.Sequences.Arrays;
+using DSAExperimentation.Products.Sequences.Arrays;
 using WordTrie = DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.Trie<
     DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.AlphabetSlots<
         DSAExperimentation.Domain.Language.English.EnglishLowercase,

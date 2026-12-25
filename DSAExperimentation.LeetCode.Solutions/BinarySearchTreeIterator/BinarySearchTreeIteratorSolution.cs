@@ -1,5 +1,5 @@
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary;
-using NodeStack = DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.BinaryTreeNode<int>>;
+using NodeStack = DSAExperimentation.Products.Sequences.Deques.Stacks.Stack<DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.BinaryTreeNode<int>>;
 
 namespace DSAExperimentation.LeetCode.Solutions.BinarySearchTreeIterator;
 

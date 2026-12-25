@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures.Associative;
-using DSAExperimentation.Algorithms.Sequences.Sorting;
+using DSAExperimentation.Relations.Maps;
+using DSAExperimentation.Transformations.Sorting;
 
 namespace DSAExperimentation.LeetCode.Solutions.DisplayTableOfFoodOrdersInARestaurant;
 

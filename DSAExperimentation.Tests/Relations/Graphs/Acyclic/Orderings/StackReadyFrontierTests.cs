@@ -1,5 +1,5 @@
 using DSAExperimentation.Relations.Graphs.Acyclic.Orderings;
-using DsaStack = DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<int>;
+using DsaStack = DSAExperimentation.Products.Sequences.Deques.Stacks.Stack<int>;
 
 namespace DSAExperimentation.Tests.Relations.Graphs.Acyclic.Orderings;
 

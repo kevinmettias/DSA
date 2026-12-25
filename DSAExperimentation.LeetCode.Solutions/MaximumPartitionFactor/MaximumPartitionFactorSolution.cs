@@ -1,4 +1,4 @@
-using DSAExperimentation.Algorithms.Sequences.Searching;
+using DSAExperimentation.Products.Sequences.Searching;
 using DSAExperimentation.Relations.Graphs;
 using DSAExperimentation.Relations.Graphs.Bipartiteness;
 

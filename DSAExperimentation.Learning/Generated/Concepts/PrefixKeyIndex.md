@@ -146,7 +146,7 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 - to: Suffix text index
 - kind: refinement
 - implementations realizing Prefix key index: `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.Trie`2`, `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.EdgeMapTrie`1`
-- implementations realizing Suffix text index: `DSAExperimentation.DataStructures.Sequences.Text.SuffixArrayIndex`, `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.SuffixTree`, `DSAExperimentation.Relations.Graphs.Automata.SuffixAutomaton`
+- implementations realizing Suffix text index: `DSAExperimentation.Products.Sequences.Text.SuffixArrayIndex`, `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.SuffixTree`, `DSAExperimentation.Relations.Graphs.Automata.SuffixAutomaton`
 - evidence: DSAExperimentation.Benchmarks.StrategySwaps.SubstringIndexBenchmarks
 
 ### The guarantee added
@@ -235,8 +235,8 @@ The interface that states this concept in code, named by the curated states rela
 what the index derives from the code about it: the library types declaring it among their
 interfaces, and the contracts that refine it.
 
-- `DSAExperimentation.DataStructures.Capabilities.Prefixes.IPrefixSet` — stated in `DSAExperimentation/DataStructures/Capabilities/Prefixes/IPrefixSet.cs`
-  - implemented by `DSAExperimentation.DataStructures.Capabilities.Prefixes.PrefixMapAsPrefixSet`1`
+- `DSAExperimentation.Relations.Orders.Prefixes.IPrefixSet` — stated in `DSAExperimentation/Relations/Orders/Prefixes/IPrefixSet.cs`
+  - implemented by `DSAExperimentation.Relations.Orders.Prefixes.PrefixMapAsPrefixSet`1`
   - refined by none declared
 
 ## Implementations
@@ -244,9 +244,9 @@ interfaces, and the contracts that refine it.
 A type's line names the curation that claims it, the derived count of enrolled
 strategies whose code reaches it, or both.
 
-- `DSAExperimentation.DataStructures.Capabilities.Prefixes.PrefixMapAsPrefixSet`1` — named by the curated implementation relationship (DSAExperimentation/DataStructures/Capabilities/Prefixes/PrefixMapAsPrefixSet.cs); reached by 3 enrolled strategies (derived)
 - `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.EdgeMapTrie`1` — reached by 0 enrolled strategies (derived)
 - `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.Trie`2` — named by the curated implementation relationship (DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Tries/Trie.cs); reached by 24 enrolled strategies (derived)
+- `DSAExperimentation.Relations.Orders.Prefixes.PrefixMapAsPrefixSet`1` — named by the curated implementation relationship (DSAExperimentation/Relations/Orders/Prefixes/PrefixMapAsPrefixSet.cs); reached by 3 enrolled strategies (derived)
 
 ## Experiments
 

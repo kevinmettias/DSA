@@ -32,7 +32,7 @@ internal static class OperationsOnTreeSolution
     public static LockingTree CreateByWholeTreeScan(int[] parent) => new WholeTreeScanLockingTree(parent);
 
     // This repo's own DepthFirstTraversal over RootedTreeTopology, on the
-    // RootedTreeNode tree DataStructures' ParentArrayTree materializes, with a hook
+    // RootedTreeNode tree the library's ParentArrayTree materializes, with a hook
     // that keeps each locked node it enters. It only ever visits the target's actual
     // subtree, so the cost is proportional to that subtree rather than to the whole
     // tree.

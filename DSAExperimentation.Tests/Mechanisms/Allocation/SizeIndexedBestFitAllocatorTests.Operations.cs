@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures.Sequences.Sorted;
 using DSAExperimentation.Mechanisms.Allocation;
+using DSAExperimentation.Products.Sequences.Sorted;
 using Ordered = DSAExperimentation.Relations.Orders.OrderedSets.IOrderedSet<long>;
 using Ranked = DSAExperimentation.Relations.Orders.OrderedSets.IOrderStatisticSet<long>;
 using Removable = DSAExperimentation.Relations.Orders.OrderedSets.IRemovableOrderedSet<long>;

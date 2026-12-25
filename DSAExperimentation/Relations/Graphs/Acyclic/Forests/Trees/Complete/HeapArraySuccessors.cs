@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures;
-using DSAExperimentation.DataStructures.Sequences.Arrays;
+using DSAExperimentation.Products.Sequences.Arrays;
+using DSAExperimentation.Values;
 
 namespace DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete;
 

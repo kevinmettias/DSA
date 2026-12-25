@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures.Sequences.Arrays;
 using DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
+using DSAExperimentation.Products.Sequences.Arrays;
 using DSAExperimentation.Relations.Graphs;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps;
 using DSAExperimentation.Relations.Graphs.Paths;

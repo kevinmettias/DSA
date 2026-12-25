@@ -76,7 +76,7 @@ Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#7-mirrors-self-hosting-and-stated
 
 ## §9 `BinarySearch`
 
-Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#9-worked-example-algorithmssequencessearchingbinarysearch).
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#9-worked-example-productssequencessearchingbinarysearch).
 
 `Searching/BinarySearch` (de17f14f) was the repo's first domain outside Graph and Collections, and
 its first algorithm bound to a Representation contract it defined for itself. The array overloads of

@@ -192,7 +192,7 @@
     {
       "check": "check-responsibility-extraction",
       "path": "DSAExperimentation/Algorithms/Search/ExactCover/AlgorithmX.cs",
-      "reason": "check-responsibility-extraction's own doc (shared-prefix-signals-a-hidden-module.md) calls a prefix cluster a review rather than an automatic defect, and `Try` is the BCL's attempt-returns-success shape (TryParse, TryGetValue), absent from the check's conventional-prefix table only by omission - the same reading as DataStructures/Sequences/Circular/CircularBuffer.cs's own check-responsibility-extraction waiver. TryFindCover and TrySearch are Algorithm X's entry points that can come back empty (no cover, or a visitor that stopped the search), and TrySearchFrom is one level of the same recursion, public only inside the private nested CoverSearch so that AlgorithmX can call it. The three are one algorithm, not a hidden module.",
+      "reason": "check-responsibility-extraction's own doc (shared-prefix-signals-a-hidden-module.md) calls a prefix cluster a review rather than an automatic defect, and `Try` is the BCL's attempt-returns-success shape (TryParse, TryGetValue), absent from the check's conventional-prefix table only by omission - the same reading as Products/Sequences/Circular/CircularBuffer.cs's own check-responsibility-extraction waiver. TryFindCover and TrySearch are Algorithm X's entry points that can come back empty (no cover, or a visitor that stopped the search), and TrySearchFrom is one level of the same recursion, public only inside the private nested CoverSearch so that AlgorithmX can call it. The three are one algorithm, not a hidden module.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
@@ -331,14 +331,14 @@
     {
       "check": "check-responsibility-extraction",
       "path": "DSAExperimentation/Domain/Mathematics/ExtendedReals/AffinelyExtendedReal.cs",
-      "reason": "check-responsibility-extraction's own doc (shared-prefix-signals-a-hidden-module.md) calls a prefix cluster a review rather than an automatic defect, and `Try` is the BCL's attempt-returns-success shape (TryParse, TryGetValue), absent from the check's conventional-prefix table only by omission - the same reading as DataStructures/Sequences/Circular/CircularBuffer.cs's own check-responsibility-extraction waiver. The five Try members (TryAdd, TrySubtract, TryMultiply, TryDivide, TryGetFinite) are this number type's whole arithmetic: each operation is undefined on some operands (infinity minus infinity, zero times infinity, a quotient of infinities), so a Try form answering false there is the only exact signature, and the type's subject is that one arithmetic. Extracting the operations would separate them from the private ends and finite value they read. The ninth public declaration is CompareTo, the order the affine extension keeps and the projective one lacks, so the count past eight is the subject itself, not a second one.",
+      "reason": "check-responsibility-extraction's own doc (shared-prefix-signals-a-hidden-module.md) calls a prefix cluster a review rather than an automatic defect, and `Try` is the BCL's attempt-returns-success shape (TryParse, TryGetValue), absent from the check's conventional-prefix table only by omission - the same reading as Products/Sequences/Circular/CircularBuffer.cs's own check-responsibility-extraction waiver. The five Try members (TryAdd, TrySubtract, TryMultiply, TryDivide, TryGetFinite) are this number type's whole arithmetic: each operation is undefined on some operands (infinity minus infinity, zero times infinity, a quotient of infinities), so a Try form answering false there is the only exact signature, and the type's subject is that one arithmetic. Extracting the operations would separate them from the private ends and finite value they read. The ninth public declaration is CompareTo, the order the affine extension keeps and the projective one lacks, so the count past eight is the subject itself, not a second one.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-responsibility-extraction",
       "path": "DSAExperimentation/Domain/Mathematics/ExtendedReals/ProjectivelyExtendedReal.cs",
-      "reason": "check-responsibility-extraction's own doc (shared-prefix-signals-a-hidden-module.md) calls a prefix cluster a review rather than an automatic defect, and `Try` is the BCL's attempt-returns-success shape (TryParse, TryGetValue), absent from the check's conventional-prefix table only by omission - the same reading as DataStructures/Sequences/Circular/CircularBuffer.cs's own check-responsibility-extraction waiver. The five Try members (TryAdd, TrySubtract, TryMultiply, TryDivide, TryGetFinite) are this number type's whole arithmetic: each operation is undefined on some operands (infinity minus infinity, zero times infinity, a quotient of infinities), so a Try form answering false there is the only exact signature, and the type's subject is that one arithmetic. Extracting the operations would separate them from the private ends and finite value they read.",
+      "reason": "check-responsibility-extraction's own doc (shared-prefix-signals-a-hidden-module.md) calls a prefix cluster a review rather than an automatic defect, and `Try` is the BCL's attempt-returns-success shape (TryParse, TryGetValue), absent from the check's conventional-prefix table only by omission - the same reading as Products/Sequences/Circular/CircularBuffer.cs's own check-responsibility-extraction waiver. The five Try members (TryAdd, TrySubtract, TryMultiply, TryDivide, TryGetFinite) are this number type's whole arithmetic: each operation is undefined on some operands (infinity minus infinity, zero times infinity, a quotient of infinities), so a Try form answering false there is the only exact signature, and the type's subject is that one arithmetic. Extracting the operations would separate them from the private ends and finite value they read.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
@@ -365,7 +365,7 @@
     },
     {
       "check": "check-presumption",
-      "path": "DSAExperimentation/DataStructures/Sequences/Linked/LinkedNode.cs",
+      "path": "DSAExperimentation/Products/Sequences/Linked/LinkedNode.cs",
       "reason": "Value's default! is the starting value of a node built without one: the doubly linked node, filled by its object initializer immediately after construction, and a list's permanent sentinels, whose value nothing reads. It is the same 'not meaningful until set' contract the doubly linked node's own waiver recorded before the value moved into the node template, and the compiler emits no store for a default initializer. Named inline as a `presumption: allow` comment, recorded here too since the default marker policy only honours safety-critical checks.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
@@ -495,7 +495,7 @@
     },
     {
       "check": "check-class-size",
-      "path": "DSAExperimentation/DataStructures/Associative/Intervals/IntervalSet.cs",
+      "path": "DSAExperimentation/Relations/Orders/Intervals/IntervalSet.cs",
       "reason": "the metric's majority-connector filter drops _intervals and _comparer as plumbing, since every member reads both, and then splits the survivors by which bound they search with. Add and HasOverlap find the first interval ending at or after start, through LowerBoundByEnd; HasOverlapHalfOpen finds the first ending after it, through UpperBoundByEnd, because a half-open interval that ends exactly at start does not overlap. That is one overlap question asked under the set's two readings of a pair (this file's header names both), not two responsibilities: both bounds search the same IntervalEndsView over the same intervals, and both rest on the one invariant Add maintains, that the intervals' ends are sorted in the same order as their starts. Moving the half-open query out would carry a reading of the set away from the invariant it depends on.",
       "owner": "@kmettias",
       "expires": "2027-04-01"
@@ -537,42 +537,42 @@
     },
     {
       "check": "check-presumption",
-      "path": "DSAExperimentation/DataStructures/Sequences/Circular/CircularBuffer.cs",
+      "path": "DSAExperimentation/Products/Sequences/Circular/CircularBuffer.cs",
       "reason": "each default! is one of two invariants, both named inline as a `presumption: allow` comment: in TryPeekFront/TryPeekBack it is the standard TryGetValue/TryParse out-parameter contract (only meaningful when the method returns true), and in TryPopFront/TryPopBack it clears a slot the pop has already made unreachable, dropping a stale reference for the GC rather than meeting a correctness need. This check's own default policy only honours that marker for safety-critical checks, so the exception is recorded here too.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-composition-over-inheritance",
-      "path": "DSAExperimentation/DataStructures/Sequences/Deques/Deque.cs",
+      "path": "DSAExperimentation/Products/Sequences/Deques/Deque.cs",
       "reason": "Deque<Element> derives from CircularBuffer<Element, UnboundedCapacity> by design, recorded in ARCHITECTURE.md section 20 ('A configuration that keeps every operation is the buffer') and in CircularBuffer.cs's own header, which gives it as the reason the buffer is not sealed: a configuration that fixes the capacity witness and removes no operation is the buffer itself, not an object wrapping it. Holding the buffer as a named field and delegating is the shape this replaced, and it was measured: every object between a configuration and its array is a load on every operation, one the JIT cannot hoist out of a loop that makes a call, and with the deques facades one object further from their array, LC 641's deque at capacity 8 took 1.29 us where it had taken 1.06 us. The check's other remedy, declaring the base an extension point, means `abstract` in C# (the only modifier the check reads for it), and the buffer cannot be abstract: Queue, BoundedQueue and MonotonicDeque instantiate it directly, as facades that remove operations.",
       "owner": "@kmettias",
       "expires": "2027-04-01"
     },
     {
       "check": "check-composition-over-inheritance",
-      "path": "DSAExperimentation/DataStructures/Sequences/Deques/BoundedDeque.cs",
+      "path": "DSAExperimentation/Products/Sequences/Deques/BoundedDeque.cs",
       "reason": "the same design as Deque.cs's own check-composition-over-inheritance waiver, with the capacity witness fixed bounded rather than unbounded: BoundedDeque<Element> is CircularBuffer<Element, BoundedCapacity> itself (ARCHITECTURE.md section 20), so it reaches its array through one object rather than through a facade's field, and the buffer stays concrete because the queues instantiate it.",
       "owner": "@kmettias",
       "expires": "2027-04-01"
     },
     {
       "check": "check-presumption",
-      "path": "DSAExperimentation/DataStructures/Sequences/Arrays/DynamicArrayStorage.cs",
+      "path": "DSAExperimentation/Products/Sequences/Arrays/DynamicArrayStorage.cs",
       "reason": "default! clears a slot RemoveAt has already made unreachable past the shrunk Count; named inline as a `presumption: allow` comment, recorded here too since the default marker policy only honours safety-critical checks.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-presumption",
-      "path": "DSAExperimentation/DataStructures/Associative/HashMap.cs",
+      "path": "DSAExperimentation/Relations/Maps/HashMap.cs",
       "reason": "TryGetValue's default! is the standard out-parameter contract, and ComputeHashCode's key! exists only because TKey is unconstrained (a literal null key's behavior is the comparer's own contract, not this map's); both are named inline as `presumption: allow` comments, recorded here too since the default marker policy only honours safety-critical checks.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-presumption",
-      "path": "DSAExperimentation/DataStructures/Associative/HashMapStorage.cs",
+      "path": "DSAExperimentation/Relations/Maps/HashMapStorage.cs",
       "reason": "Unlink's default!s clear a slot only reachable through the free list from here on; named inline as a `presumption: allow` comment, recorded here too since the default marker policy only honours safety-critical checks.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
@@ -593,21 +593,21 @@
     },
     {
       "check": "check-presumption",
-      "path": "DSAExperimentation/DataStructures/Sequences/Deques/Stacks/Stack.cs",
+      "path": "DSAExperimentation/Products/Sequences/Deques/Stacks/Stack.cs",
       "reason": "default! is the standard TryGetValue/TryParse out-parameter contract (only meaningful when the method returns true); named inline as a `presumption: allow` comment, recorded here too since the default marker policy only honours safety-critical checks.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-presumption",
-      "path": "DSAExperimentation/DataStructures/Sequences/Arrays/DynamicArray.cs",
+      "path": "DSAExperimentation/Products/Sequences/Arrays/DynamicArray.cs",
       "reason": "TryGet's default! is the standard TryGetValue/TryParse out-parameter contract (only meaningful when the method returns true); named inline as a `presumption: allow` comment, recorded here too since the default marker policy only honours safety-critical checks.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-presumption",
-      "path": "DSAExperimentation/DataStructures/Sequences/Linked/DoublyLinkedList.cs",
+      "path": "DSAExperimentation/Products/Sequences/Linked/DoublyLinkedList.cs",
       "reason": "each ! promises a sentinel-adjacent Previous/Next is present - true by construction, since the permanent dummy head/tail nodes are never removed and every real node's Previous/Next is always set by AddFront before it can be reached by Remove/PopBack; named inline as a `presumption: allow` comment, recorded here too since the default marker policy only honours safety-critical checks.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
@@ -628,7 +628,7 @@
     },
     {
       "check": "check-naming-clarity",
-      "path": "DSAExperimentation.Tests/DataStructures/Sequences/Arrays/DynamicArrayTests.cs",
+      "path": "DSAExperimentation.Tests/Products/Sequences/Arrays/DynamicArrayTests.cs",
       "reason": "check-naming-clarity's Get-promises-a-value/Is-promises-a-boolean rule judges the TEST method's own (void) result kind, not the production method it names - so every MethodUnderTest_Scenario_Expected test named after a Get*-prefixed production member is flagged unconditionally, regardless of what the test actually asserts. This is the same xUnit-naming-convention collision already sanctioned for check-responsibility-extraction.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
@@ -649,56 +649,56 @@
     },
     {
       "check": "check-naming-clarity",
-      "path": "DSAExperimentation.Tests/DataStructures/Sequences/ArraySequenceTests.cs",
+      "path": "DSAExperimentation.Tests/Products/Sequences/ArraySequenceTests.cs",
       "reason": "check-naming-clarity's Get-promises-a-value/Is-promises-a-boolean rule judges the TEST method's own (void) result kind, not the production method it names - so every MethodUnderTest_Scenario_Expected test named after a Get*-prefixed production member is flagged unconditionally, regardless of what the test actually asserts. This is the same xUnit-naming-convention collision already sanctioned for check-responsibility-extraction.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-naming-clarity",
-      "path": "DSAExperimentation.Tests/DataStructures/Sequences/ArrayIndexedSequenceTests.cs",
+      "path": "DSAExperimentation.Tests/Products/Sequences/ArrayIndexedSequenceTests.cs",
       "reason": "check-naming-clarity's Get-promises-a-value/Is-promises-a-boolean rule judges the TEST method's own (void) result kind, not the production method it names - so every MethodUnderTest_Scenario_Expected test named after a Get*-prefixed production member is flagged unconditionally, regardless of what the test actually asserts. This is the same xUnit-naming-convention collision already sanctioned for check-responsibility-extraction.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-naming-clarity",
-      "path": "DSAExperimentation.Tests/DataStructures/Sequences/DynamicArraySequenceTests.cs",
+      "path": "DSAExperimentation.Tests/Products/Sequences/DynamicArraySequenceTests.cs",
       "reason": "check-naming-clarity's Get-promises-a-value/Is-promises-a-boolean rule judges the TEST method's own (void) result kind, not the production method it names - so every MethodUnderTest_Scenario_Expected test named after a Get*-prefixed production member is flagged unconditionally, regardless of what the test actually asserts. This is the same xUnit-naming-convention collision already sanctioned for check-responsibility-extraction.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-naming-clarity",
-      "path": "DSAExperimentation.Tests/DataStructures/Sequences/DynamicArrayIndexedSequenceTests.cs",
+      "path": "DSAExperimentation.Tests/Products/Sequences/DynamicArrayIndexedSequenceTests.cs",
       "reason": "check-naming-clarity's Get-promises-a-value/Is-promises-a-boolean rule judges the TEST method's own (void) result kind, not the production method it names - so every MethodUnderTest_Scenario_Expected test named after a Get*-prefixed production member is flagged unconditionally, regardless of what the test actually asserts. This is the same xUnit-naming-convention collision already sanctioned for check-responsibility-extraction.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation/DataStructures/Sequences/Circular/CircularBuffer.cs",
+      "path": "DSAExperimentation/Products/Sequences/Circular/CircularBuffer.cs",
       "reason": "check-responsibility-extraction's own doc (shared-prefix-signals-a-hidden-module.md) calls a prefix cluster a review rather than an automatic defect - 'a prefix cluster is a strong signal, not proof' - and asks the reader to judge whether the shared prefix names a real responsibility before extracting. `Try` names no responsibility here: it is the attempt-returns-success shape of the BCL itself (TryParse, TryGetValue), and this check's own conventional-prefix table already rules the sibling shapes `Is`, `Has`, `Get`, `Set`, `Must` and `With` to be conventions rather than modules for exactly that reason - `Try` is simply absent from that table, which is why this fires. The six counted declarations (TryPushFront, TryPushBack, TryPeekFront, TryPeekBack, TryPopFront, TryPopBack) are the buffer's entire push/peek/pop surface: this file's own header records that a throwing PeekFront/PopFront is deliberately absent, because whether the buffer is empty, or full, is state an external caller cannot always know in advance, so the TryX forms are the only public way to reach the ends - and the type's whole public surface is 8 declarations (Count, IsFull and those six), all of one subject. Extracting them would carry the only access path to that subject away from the array that implements it.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation/DataStructures/Sequences/Deques/Queues/Queue.cs",
+      "path": "DSAExperimentation/Products/Sequences/Deques/Queues/Queue.cs",
       "reason": "same precedent as CircularBuffer.cs's own check-responsibility-extraction waiver: 'Try' is the attempt-returns-success convention of the BCL (TryParse, TryGetValue), not a hidden module. The three counted declarations (TryPeek, TryPeekRear, TryDequeue) are the queue's whole read and removal surface, each a one-line forward to the CircularBuffer it composes, and this file's own header records that a throwing Peek/Dequeue is deliberately absent, because emptiness is state an external caller cannot always know in advance. Extracting them would leave Queue holding only Count and Enqueue, with the forwards still reaching the same buffer.",
       "owner": "@kmettias",
       "expires": "2027-04-01"
     },
     {
       "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation/DataStructures/Sequences/Deques/Queues/BoundedQueue.cs",
+      "path": "DSAExperimentation/Products/Sequences/Deques/Queues/BoundedQueue.cs",
       "reason": "same precedent as CircularBuffer.cs's own check-responsibility-extraction waiver: 'Try' is the attempt-returns-success convention of the BCL (TryParse, TryGetValue), not a hidden module. The four counted declarations (TryEnqueue, TryPeek, TryPeekRear, TryDequeue) are the bounded queue's whole surface besides Count and IsFull, each a one-line forward to the CircularBuffer it composes: a full queue refuses an enqueue and an empty one refuses a read, state an external caller cannot always know in advance (ARCHITECTURE.md section 20). Extracting them would leave nothing behind but the two properties.",
       "owner": "@kmettias",
       "expires": "2027-04-01"
     },
     {
       "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation/DataStructures/Sequences/Arrays/DynamicArray.cs",
+      "path": "DSAExperimentation/Products/Sequences/Arrays/DynamicArray.cs",
       "reason": "same precedent as CircularBuffer.cs's own check-responsibility-extraction waiver: 'Try' is the attempt-returns-success convention of the BCL (TryParse, TryGetValue), not a hidden module. The nesting runs inward - Get, Set, Insert and RemoveAt each call their own TryX and throw only when it answers false - so each pair is one validity check under two calling conventions, and splitting the TryX into another file would carry the only copy of that check away from the four members that throw on it. This file's own header records why both forms exist here at all: an out-of-range index is an internal-trusted caller's bug rather than state an external caller cannot know in advance, so throwing loudly beats silently discarding a TryGet result at every internal call site. The paired \u003e8-public-members finding is the same fact: minimal indexed-access API is inherently throwing-form/Try-form x get/set/insert/remove, landing at 9 members without accidental sprawl.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
@@ -712,7 +712,7 @@
     },
     {
       "check": "check-function-cohesion",
-      "path": "DSAExperimentation.Tests/DataStructures/Sequences/Deques/DequeTests.cs",
+      "path": "DSAExperimentation.Tests/Products/Sequences/Deques/DequeTests.cs",
       "reason": "check-function-cohesion's own doc calls this rule advisory: 'two clusters over different locals may still be one idea, and extraction has a cost that can outweigh the gain.' Of the 5 tests this entry waives, 4 performs one mutation (an add, a removal, a union, a write) and then asserts several independent postconditions of it (Count, the stored value, a second collection's state); the assertions share no local with each other because each reads a different facet of the same mutation, not because the test does two unrelated things. The remaining test is not that shape: `Count_ReflectsMixedEndOperations` asserts between mutations because the count is the subject rather than the mutations: the name claims Count reflects a *sequence* of operations, so the test has to observe it partway through to show which operation moved it. Splitting one assertion per helper function would fragment a single, small, readable test for no reader benefit.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
@@ -726,14 +726,14 @@
     },
     {
       "check": "check-function-cohesion",
-      "path": "DSAExperimentation.Tests/DataStructures/Sequences/Arrays/DynamicArrayTests.cs",
+      "path": "DSAExperimentation.Tests/Products/Sequences/Arrays/DynamicArrayTests.cs",
       "reason": "check-function-cohesion's own doc calls this rule advisory: 'two clusters over different locals may still be one idea, and extraction has a cost that can outweigh the gain.' Of the 5 tests this entry waives, 4 performs one mutation (an add, a removal, a union, a write) and then asserts several independent postconditions of it (Count, the stored value, a second collection's state); the assertions share no local with each other because each reads a different facet of the same mutation, not because the test does two unrelated things. The remaining test is not that shape: `Count_TracksAddsAndRemovals` asserts between mutations because the count is the subject rather than the mutations: the name claims Count reflects a *sequence* of operations, so the test has to observe it partway through to show which operation moved it. Splitting one assertion per helper function would fragment a single, small, readable test for no reader benefit.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-function-cohesion",
-      "path": "DSAExperimentation.Tests/DataStructures/Associative/HashMapTests.cs",
+      "path": "DSAExperimentation.Tests/Relations/Maps/HashMapTests.cs",
       "reason": "check-function-cohesion's own doc calls this rule advisory: 'two clusters over different locals may still be one idea, and extraction has a cost that can outweigh the gain.' Each of the 5 tests this entry waives performs one mutation (an add, a removal, a union, a write) and then asserts several independent postconditions of it (Count, the stored value, a second collection's state); the assertions share no local with each other because each reads a different facet of the same mutation, not because the test does two unrelated things. Splitting one assertion per helper function would fragment a single, small, readable test for no reader benefit.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
@@ -761,7 +761,7 @@
     },
     {
       "check": "check-function-cohesion",
-      "path": "DSAExperimentation.Tests/DataStructures/Sequences/Linked/DoublyLinkedListTests.cs",
+      "path": "DSAExperimentation.Tests/Products/Sequences/Linked/DoublyLinkedListTests.cs",
       "reason": "check-function-cohesion's own doc calls this rule advisory: 'two clusters over different locals may still be one idea, and extraction has a cost that can outweigh the gain.' Each of the 5 tests this entry waives performs one mutation (an add, a removal, a union, a write) and then asserts several independent postconditions of it (Count, the stored value, a second collection's state); the assertions share no local with each other because each reads a different facet of the same mutation, not because the test does two unrelated things. Splitting one assertion per helper function would fragment a single, small, readable test for no reader benefit.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
@@ -782,28 +782,28 @@
     },
     {
       "check": "check-function-cohesion",
-      "path": "DSAExperimentation.Tests/DataStructures/Sequences/Deques/Queues/QueueTests.cs",
+      "path": "DSAExperimentation.Tests/Products/Sequences/Deques/Queues/QueueTests.cs",
       "reason": "check-function-cohesion's own doc calls this rule advisory: 'two clusters over different locals may still be one idea, and extraction has a cost that can outweigh the gain.' Of the 3 tests this entry waives, 2 performs one mutation (an add, a removal, a union, a write) and then asserts several independent postconditions of it (Count, the stored value, a second collection's state); the assertions share no local with each other because each reads a different facet of the same mutation, not because the test does two unrelated things. The remaining test is not that shape: `Count_ReflectsEnqueuesAndDequeues` asserts between mutations because the count is the subject rather than the mutations: the name claims Count reflects a *sequence* of operations, so the test has to observe it partway through to show which operation moved it. Splitting one assertion per helper function would fragment a single, small, readable test for no reader benefit.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-function-cohesion",
-      "path": "DSAExperimentation.Tests/DataStructures/Sequences/DynamicArrayIndexedSequenceTests.cs",
+      "path": "DSAExperimentation.Tests/Products/Sequences/DynamicArrayIndexedSequenceTests.cs",
       "reason": "check-function-cohesion's own doc calls this rule advisory: 'two clusters over different locals may still be one idea, and extraction has a cost that can outweigh the gain.' Each of the 3 tests this entry waives performs one mutation (an add, a removal, a union, a write) and then asserts several independent postconditions of it (Count, the stored value, a second collection's state); the assertions share no local with each other because each reads a different facet of the same mutation, not because the test does two unrelated things. Splitting one assertion per helper function would fragment a single, small, readable test for no reader benefit.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-function-cohesion",
-      "path": "DSAExperimentation.Tests/DataStructures/Sequences/DynamicArraySequenceTests.cs",
+      "path": "DSAExperimentation.Tests/Products/Sequences/DynamicArraySequenceTests.cs",
       "reason": "check-function-cohesion's own doc calls this rule advisory: 'two clusters over different locals may still be one idea, and extraction has a cost that can outweigh the gain.' Each of the 2 tests this entry waives performs one mutation (an add, a removal, a union, a write) and then asserts several independent postconditions of it (Count, the stored value, a second collection's state); the assertions share no local with each other because each reads a different facet of the same mutation, not because the test does two unrelated things. Splitting one assertion per helper function would fragment a single, small, readable test for no reader benefit.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-function-cohesion",
-      "path": "DSAExperimentation.Tests/DataStructures/Sequences/Deques/Stacks/StackTests.cs",
+      "path": "DSAExperimentation.Tests/Products/Sequences/Deques/Stacks/StackTests.cs",
       "reason": "check-function-cohesion's own doc calls this rule advisory: 'two clusters over different locals may still be one idea, and extraction has a cost that can outweigh the gain.' Of the 3 tests this entry waives, 2 performs one mutation (an add, a removal, a union, a write) and then asserts several independent postconditions of it (Count, the stored value, a second collection's state); the assertions share no local with each other because each reads a different facet of the same mutation, not because the test does two unrelated things. The remaining test is not that shape: `Count_ReflectsPushesAndPops` asserts between mutations because the count is the subject rather than the mutations: the name claims Count reflects a *sequence* of operations, so the test has to observe it partway through to show which operation moved it. Splitting one assertion per helper function would fragment a single, small, readable test for no reader benefit.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
@@ -831,7 +831,7 @@
     },
     {
       "check": "check-function-cohesion",
-      "path": "DSAExperimentation.Tests/DataStructures/Associative/Intervals/IntervalSetTests.cs",
+      "path": "DSAExperimentation.Tests/Relations/Orders/Intervals/IntervalSetTests.cs",
       "reason": "check-function-cohesion's own doc calls this rule advisory: 'two clusters over different locals may still be one idea, and extraction has a cost that can outweigh the gain.' Each of the 7 tests this entry waives performs one mutation (an add, a removal, a union, a write) and then asserts several independent postconditions of it (Count, the stored value, a second collection's state); the assertions share no local with each other because each reads a different facet of the same mutation, not because the test does two unrelated things. Splitting one assertion per helper function would fragment a single, small, readable test for no reader benefit.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
@@ -845,7 +845,7 @@
     },
     {
       "check": "check-presumption",
-      "path": "DSAExperimentation/Algorithms/Sequences/Sampling/PrefixSumSampler.cs",
+      "path": "DSAExperimentation/Products/Sequences/Sampling/PrefixSumSampler.cs",
       "reason": "IndexFor's AsArray(...)! is named inline as a `presumption: allow` comment stating the invariant that makes it true (the constructor always builds the running totals, so they are never the default ImmutableArray, whose array is null) - recorded here too since the default marker policy only honours safety-critical checks.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
@@ -3235,14 +3235,14 @@
     },
     {
       "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation/Algorithms/Sequences/Searching/BinarySearch.cs",
+      "path": "DSAExperimentation/Products/Sequences/Searching/BinarySearch.cs",
       "reason": "check-responsibility-extraction's own doc (shared-prefix-signals-a-hidden-module.md) calls a prefix cluster a review rather than an automatic defect and asks whether the shared prefix names a real responsibility before extracting. It counts 12 public declarations and two clusters, `Lower...` and `Upper...`, and all of them are three searches - Find, LowerBound, UpperBound - each offered over a sequence witness or a plain array, with the default order or a comparer. That is one subject, a sorted sequence's bisection, crossed with two axes the file deliberately keeps together: ARCHITECTURE.md 9.5 records that the Element[] forms pick ArraySequence for the caller the way Reduce's natural-child-order overloads pick NaturalChildOrder, so they belong beside the generic forms they forward to, and 9.2 is why each also takes a comparer. LowerBound and UpperBound share the one private BoundSearch and differ in a single comparison, so splitting the clusters apart would separate each from the sibling it is defined against, the same reason NearestBoundary's entry below gives for its relations.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation/Algorithms/Sequences/Searching/NearestBoundary.cs",
+      "path": "DSAExperimentation/Products/Sequences/Searching/NearestBoundary.cs",
       "reason": "check-responsibility-extraction's own doc (shared-prefix-signals-a-hidden-module.md) calls a prefix cluster a review rather than an automatic defect - a strong signal, not proof - and asks whether the shared prefix names a real responsibility before extracting. Both clusters it counts here are this one file's subject: `Smaller...` and `Greater...` are the boundary VALUE RELATIONS the file is named for, and its header records why all four live together - a problem that needs a tie to belong to one of two equal positions asks for the strict relation on one side and the or-equal one on the other, and that asymmetry (not the scan) is what ApplyOperationsToMaximizeScore's (i - left[i]) * (right[i] - i) is built on; all four are here because that pairing is the reason the sweep is worth writing once, and a caller reaching for a fifth is describing a different algorithm. The four share one private Sweep, so extracting `Smaller` and `Greater` into separate files would separate each relation from the sweep that implements all four and from the sibling it is defined against (strict vs or-equal is the difference between two of these methods and nothing else in the file), and dropping the prefix would take the relation's own name off the method a caller reaches for. Same shape as Manacher.cs's entry above: the prefix names the one algorithm's inseparable halves, not a boundary nobody drew.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
@@ -3797,14 +3797,14 @@
     },
     {
       "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation/DataStructures/Sequences/Aggregates/SumFenwickTree.cs",
+      "path": "DSAExperimentation/Relations/Graphs/Acyclic/Forests/Fenwick/SumFenwickTree.cs",
       "reason": "The declarations sharing the prefix are the class and its constructors, and C# names every constructor after its class, so a class with two constructors always shows the class name three times; the shared prefix is the language's rule for constructors, not a hidden module to extract.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation/DataStructures/Sequences/Aggregates/SumSegmentTree.cs",
+      "path": "DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Binary/Segment/SumSegmentTree.cs",
       "reason": "The declarations sharing the prefix are the class and its constructors, and C# names every constructor after its class, so a class with two constructors always shows the class name three times; the shared prefix is the language's rule for constructors, not a hidden module to extract.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
@@ -3860,35 +3860,35 @@
     },
     {
       "check": "check-test-coverage",
-      "path": "DSAExperimentation/Algorithms/Sequences/Selection/HeapTreeSelection.cs",
+      "path": "DSAExperimentation/Products/Sequences/Selection/HeapTreeSelection.cs",
       "reason": "HasPriority belongs to CandidateOrder, a private struct nested in HeapTreeSelection that only Best's auxiliary queue uses; it implements IHeapOrder, and the binary-heap contract suite exercises it through Best over every heap. The check counts a public member of a private nested type as a public promise (recorded as Nomos issue N6), as FoldIteration.cs's waiver states for Walk.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-presumption",
-      "path": "DSAExperimentation.Tests/Algorithms/Sequences/Selection/HeapTreeSelectionTests.cs",
+      "path": "DSAExperimentation.Tests/Products/Sequences/Selection/HeapTreeSelectionTests.cs",
       "reason": "The null! passes a literal null on purpose: the test shows that Best refuses a null heap with ArgumentNullException. ProcessIndependentStringComparerTests.cs's waiver states the same case.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation.Tests/Algorithms/Sequences/Selection/HeapTreeSelectionTests.cs",
+      "path": "DSAExperimentation.Tests/Products/Sequences/Selection/HeapTreeSelectionTests.cs",
       "reason": "The shared prefix is Best, the one method under test, which the test-naming convention puts first in every test name (Method_Scenario_Expected); the rule's own document names a test prefix as the case not to extract.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-presumption",
-      "path": "DSAExperimentation.Tests/DataStructures/Sequences/Aggregates/BottomUpSegmentTreeTests.cs",
+      "path": "DSAExperimentation.Tests/Relations/Graphs/Acyclic/Forests/Trees/Binary/Segment/BottomUpSegmentTreeTests.cs",
       "reason": "The null! passes a literal null on purpose: the test shows that the constructor refuses a null sequence with ArgumentNullException. ProcessIndependentStringComparerTests.cs's waiver states the same case.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation/DataStructures/Associative/HashMap.cs",
+      "path": "DSAExperimentation/Relations/Maps/HashMap.cs",
       "reason": "The ten public declarations are one map's surface: membership, lookup, store, removal, Clear (which the property-map contract asks of every map, program S, R5), the count, the key and value snapshots, and the live walk and its positions. They share one storage and one comparer; splitting them would fragment one cohesive type, as Deque.cs's waiver states for its surface.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
@@ -3902,7 +3902,7 @@
     },
     {
       "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation/DataStructures/Associative/HashMapStorage.cs",
+      "path": "DSAExperimentation/Relations/Maps/HashMapStorage.cs",
       "reason": "The nine declarations are the chained table's storage mechanics that need no comparer - the count and version, bucket indexing and heads, entry reads and value writes, insertion, unlinking, Clear (added for the property-map contract, program S, R5) and the live walk's step - one internal type HashMap delegates to, split from it by the comparer, not by responsibility.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
@@ -3916,21 +3916,21 @@
     },
     {
       "check": "check-presumption",
-      "path": "DSAExperimentation/DataStructures/Sequences/Linked/SkipList.cs",
+      "path": "DSAExperimentation/Products/Sequences/Linked/SkipList.cs",
       "reason": "Two kinds of default!, each stating its invariant: the head sentinel's value, which no search reads because every comparison is with a node after the head; and TryGetMinimum's and TryGetMaximum's out value, meaningful only when they return true (IOrderedSet), as AvlTree.cs's waiver states.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation/DataStructures/Sequences/Linked/SkipList.cs",
+      "path": "DSAExperimentation/Products/Sequences/Linked/SkipList.cs",
       "reason": "Two shared prefixes, neither a hidden module: Skip, the class and its two constructors, which C# names after the class (recorded as Nomos issue N5, as BinarySearchTree.cs's waiver states); and Try, the TryDelete, TryGetMinimum and TryGetMaximum the ordered-set contracts name, the BCL's Try idiom.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation.Tests/DataStructures/Sequences/Linked/SkipListTests.cs",
+      "path": "DSAExperimentation.Tests/Products/Sequences/Linked/SkipListTests.cs",
       "reason": "The shared prefix is Try, from the members under test - TryDelete, TryGetMinimum, TryGetMaximum, the ordered-set contracts' names - which the test-naming convention puts first (Method_Scenario_Expected); the rule's own document names a test prefix as the case not to extract.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
@@ -4098,14 +4098,14 @@
     },
     {
       "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation.Tests/Algorithms/Partitions/PartitionReadingsTests.cs",
+      "path": "DSAExperimentation.Tests/Relations/Equivalences/PartitionReadingsTests.cs",
       "reason": "The shared prefix FirstRedundantEdge is the reading under test: the test-naming convention (Method_Scenario_Expected) puts the member under test first, and the rule's own document names a test prefix as the case not to extract, as SkipListTests.cs's waiver states.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation/DataStructures/Sequences/Text/LongestCommonPrefixQueries.cs",
+      "path": "DSAExperimentation/Products/Sequences/Text/LongestCommonPrefixQueries.cs",
       "reason": "The shared prefix Longest joins the class, named for the question it answers, its constructor, which C# names after the class (recorded as Nomos issue N5, as BinarySearchTree.cs's waiver states), and LongestCommonPrefix, the member ICommonPrefixQueries names - one subject, the query, spelled three times by the language and the contract.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
@@ -4126,21 +4126,21 @@
     },
     {
       "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation.Tests/DataStructures/Capabilities/RangeQueries/RectangleQueryContractTests.cs",
+      "path": "DSAExperimentation.Tests/Operations/Aggregation/RectangleQueryContractTests.cs",
       "reason": "The shared prefix Query is the contract member under test: the test-naming convention (Method_Scenario_Expected) puts the member under test first, and the rule's own document names a test prefix as the case not to extract, as SkipListTests.cs's waiver states.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation/DataStructures/Associative/Intervals/IntervalList.cs",
+      "path": "DSAExperimentation/Relations/Orders/Intervals/IntervalList.cs",
       "reason": "The declarations sharing the prefix are the class and its constructors, and C# names every constructor after its class, so a class with two constructors always shows the class name three times; the shared prefix is the language's rule for constructors, not a hidden module to extract.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation/DataStructures/Associative/Intervals/IntervalSet.cs",
+      "path": "DSAExperimentation/Relations/Orders/Intervals/IntervalSet.cs",
       "reason": "The declarations sharing the prefix are the class and its constructors, and C# names every constructor after its class, so a class with two constructors always shows the class name three times; the shared prefix is the language's rule for constructors, not a hidden module to extract.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
@@ -4161,7 +4161,7 @@
     },
     {
       "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation/DataStructures/Sequences/Aggregates/RangeAddArray.cs",
+      "path": "DSAExperimentation/Products/Sequences/Aggregates/RangeAddArray.cs",
       "reason": "The declarations sharing the prefix are the class, its constructor and RangeAdd, the member IRangeAddRangeQuery names: C# names a constructor after its class, and the third is the contract's own word, so the prefix is the language's rule and the contract's, not a hidden module to extract.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
@@ -4203,28 +4203,28 @@
     },
     {
       "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation.Tests/DataStructures/Capabilities/RangeQueries/RangeAddRangeQueryContractTests.cs",
+      "path": "DSAExperimentation.Tests/Operations/Aggregation/RangeAddRangeQueryContractTests.cs",
       "reason": "The declarations sharing the prefix are the suite, named for the contract it holds, and the two tests of RangeAdd, the contract member under test: the test-naming convention (Method_Scenario_Expected) puts the member under test first, and the rule's own document names a test prefix as the case not to extract, as SkipListTests.cs's waiver states.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation.Tests/Algorithms/Partitions/KeyedPartitionReadingsTests.cs",
+      "path": "DSAExperimentation.Tests/Relations/Equivalences/KeyedPartitionReadingsTests.cs",
       "reason": "The shared prefix IsSimilar is the reading under test: the test-naming convention (Method_Scenario_Expected) puts the member under test first, and the rule's own document names a test prefix as the case not to extract, as SkipListTests.cs's waiver states.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation.Tests/Algorithms/Sequences/SlidingWindow/WindowReadingsTests.cs",
+      "path": "DSAExperimentation.Tests/Products/Sequences/SlidingWindow/WindowReadingsTests.cs",
       "reason": "The shared prefix AggregatesOf is the reading under test: the test-naming convention (Method_Scenario_Expected) puts the member under test first, and the rule's own document names a test prefix as the case not to extract, as SkipListTests.cs's waiver states.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-class-size",
-      "path": "DSAExperimentation.Tests/Algorithms/Partitions/KeyedPartitionReadingsTests.cs",
+      "path": "DSAExperimentation.Tests/Relations/Equivalences/KeyedPartitionReadingsTests.cs",
       "reason": "As the entry for DSAExperimentation.Benchmarks.Tests states, the metric's premise is that a type's methods and fields cluster around state they share, and an xUnit fixture has none: each test reads its own example's pairs and sentences, LC 737's three examples and a length mismatch, through one helper that runs the reading over every arm. The clusters are the examples, and splitting them would put one reading's cases in several classes.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
@@ -4245,7 +4245,7 @@
     },
     {
       "check": "check-abbreviations",
-      "path": "DSAExperimentation.Tests/DataStructures/Capabilities/Spatial/PointRectangleCountsContracts.cs",
+      "path": "DSAExperimentation.Tests/Relations/Spaces/PointRectangleCountsContracts.cs",
       "reason": "The configuration KdTree runs the contract suite over PointKdTree; k-d is the structure's literature name - see PointKdTree.cs's own waiver.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
@@ -4420,63 +4420,63 @@
     },
     {
       "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation/DataStructures/Sequences/Deques/TwoStackDeque.cs",
+      "path": "DSAExperimentation/Products/Sequences/Deques/TwoStackDeque.cs",
       "reason": "The shared prefix Try is IDeque's own: TryPeekFront, TryPeekBack, TryPopFront and TryPopBack are the contract's members, which Deque and LinkedDeque implement under the same names, so the prefix is the contract's vocabulary, not a hidden module to extract.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation.Tests/DataStructures/Sequences/Deques/TwoStackDequeTests.cs",
+      "path": "DSAExperimentation.Tests/Products/Sequences/Deques/TwoStackDequeTests.cs",
       "reason": "The shared prefix Try is the members under test, IDeque's TryPeekFront, TryPeekBack, TryPopFront and TryPopBack: the test-naming convention (Method_Scenario_Expected) puts the member under test first, and the rule's own document names a test prefix as the case not to extract, as SkipListTests.cs's waiver states.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-presumption",
-      "path": "DSAExperimentation/DataStructures/Sequences/Deques/TwoStackDeque.cs",
+      "path": "DSAExperimentation/Products/Sequences/Deques/TwoStackDeque.cs",
       "reason": "Each default! is the standard TryGetValue/TryParse out-parameter contract (only meaningful when the method returns true), the same member Heap.cs and LinkedDeque have; IDeque declares the out parameter without MaybeNullWhen, so the implementation cannot annotate it, and the presumption is named inline.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation/DataStructures/Sequences/Deques/BlockDeque.cs",
+      "path": "DSAExperimentation/Products/Sequences/Deques/BlockDeque.cs",
       "reason": "The shared prefix Try is IDeque's own: TryPeekFront, TryPeekBack, TryPopFront and TryPopBack are the contract's members, which Deque and LinkedDeque implement under the same names, so the prefix is the contract's vocabulary, not a hidden module to extract.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation.Tests/DataStructures/Sequences/Deques/BlockDequeTests.cs",
+      "path": "DSAExperimentation.Tests/Products/Sequences/Deques/BlockDequeTests.cs",
       "reason": "The shared prefix Try is the members under test, IDeque's TryPeekFront, TryPeekBack, TryPopFront and TryPopBack: the test-naming convention (Method_Scenario_Expected) puts the member under test first, and the rule's own document names a test prefix as the case not to extract, as SkipListTests.cs's waiver states.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-presumption",
-      "path": "DSAExperimentation/DataStructures/Sequences/Deques/BlockDeque.cs",
+      "path": "DSAExperimentation/Products/Sequences/Deques/BlockDeque.cs",
       "reason": "Each default! is the standard TryGetValue/TryParse out-parameter contract (only meaningful when the method returns true), the same member Heap.cs and LinkedDeque have; IDeque declares the out parameter without MaybeNullWhen, so the implementation cannot annotate it, and the presumption is named inline.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation/DataStructures/Sequences/Deques/ShiftingDeque.cs",
+      "path": "DSAExperimentation/Products/Sequences/Deques/ShiftingDeque.cs",
       "reason": "The shared prefix Try is IDeque's own: TryPeekFront, TryPeekBack, TryPopFront and TryPopBack are the contract's members, which Deque and LinkedDeque implement under the same names, so the prefix is the contract's vocabulary, not a hidden module to extract.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation.Tests/DataStructures/Sequences/Deques/ShiftingDequeTests.cs",
+      "path": "DSAExperimentation.Tests/Products/Sequences/Deques/ShiftingDequeTests.cs",
       "reason": "The shared prefix Try is the members under test, IDeque's TryPeekFront, TryPeekBack, TryPopFront and TryPopBack: the test-naming convention (Method_Scenario_Expected) puts the member under test first, and the rule's own document names a test prefix as the case not to extract, as SkipListTests.cs's waiver states.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-presumption",
-      "path": "DSAExperimentation/DataStructures/Sequences/Deques/ShiftingDeque.cs",
+      "path": "DSAExperimentation/Products/Sequences/Deques/ShiftingDeque.cs",
       "reason": "Each default! is the standard TryGetValue/TryParse out-parameter contract (only meaningful when the method returns true), the same member Heap.cs and LinkedDeque have; IDeque declares the out parameter without MaybeNullWhen, so the implementation cannot annotate it, and the presumption is named inline.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
@@ -4511,14 +4511,14 @@
     },
     {
       "check": "check-value-sharing",
-      "path": "DSAExperimentation/DataStructures/Sequences/SegmentedIndexedSequence.cs",
+      "path": "DSAExperimentation/Products/Sequences/SegmentedIndexedSequence.cs",
       "reason": "The segments are shared by every copy on purpose: IMutableRandomAccessSequence's aliasing law asks that a Set through one copy be seen by every other, which ArrayIndexedSequence and DynamicArrayIndexedSequence meet by holding their storage by reference in the same way, and MutableSequenceContractTests holds this one to it.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation.Tests/DataStructures/Sequences/Cursors/GapBufferCursorSequenceTests.cs",
+      "path": "DSAExperimentation.Tests/Products/Sequences/Cursors/GapBufferCursorSequenceTests.cs",
       "reason": "One test per member of ICursorSequence, each named for the member it holds, plus the growth past the first capacity: the nine public declarations are those eight tests and the class, as the indexed priority queues' unit tests are.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
@@ -4686,28 +4686,28 @@
     },
     {
       "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation/DataStructures/Sequences/Deques/CappedDeque.cs",
+      "path": "DSAExperimentation/Products/Sequences/Deques/CappedDeque.cs",
       "reason": "'Try' is the attempt-returns-success convention of the BCL (TryParse, TryGetValue), not a hidden module: these are the members the contract declares, as CircularBuffer.cs's waiver states.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation/DataStructures/Sequences/Deques/Queues/CappedQueue.cs",
+      "path": "DSAExperimentation/Products/Sequences/Deques/Queues/CappedQueue.cs",
       "reason": "'Try' is the attempt-returns-success convention of the BCL (TryParse, TryGetValue), not a hidden module: these are the members the contract declares, as CircularBuffer.cs's waiver states.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation.Tests/DataStructures/Sequences/Deques/CappedDequeTests.cs",
+      "path": "DSAExperimentation.Tests/Products/Sequences/Deques/CappedDequeTests.cs",
       "reason": "The shared prefix Try names the contract members under test, which the test-naming convention (Method_Scenario_Expected) puts first, as SkipListTests.cs's waiver states. The public surface is one test per member the bounded deque declares, as UnionFindForestTests.cs's waiver states.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation.Tests/DataStructures/Sequences/Deques/Queues/CappedQueueTests.cs",
+      "path": "DSAExperimentation.Tests/Products/Sequences/Deques/Queues/CappedQueueTests.cs",
       "reason": "The shared prefix Try names the contract members under test, which the test-naming convention (Method_Scenario_Expected) puts first, as SkipListTests.cs's waiver states.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
@@ -5158,21 +5158,21 @@
     },
     {
       "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation/DataStructures/Sequences/Deques/StackTripleDeque.cs",
+      "path": "DSAExperimentation/Products/Sequences/Deques/StackTripleDeque.cs",
       "reason": "TryPeekFront, TryPeekBack, TryPopFront and TryPopBack are IDeque's members, not this file's to choose: the shared Try prefix is the TryX convention of the contract every deque states, as TwoStackDeque and the other deques carry it (program S, R8).",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-test-coverage",
-      "path": "DSAExperimentation/DataStructures/Sequences/Deques/StackTripleDeque.cs",
+      "path": "DSAExperimentation/Products/Sequences/Deques/StackTripleDeque.cs",
       "reason": "Count, PushFront, PushBack and the four try-forms are IDeque's members, held to its laws by DequeContractTests, the family's one contract suite, which DequeContracts.Composed.cs runs over three stack configurations, and to the queue's and stack's through the restrictions; their test names come from the shared suites, as CountedBitTrie.cs's waiver states. StackTripleDequePopTests names the pops the suite's peeks would otherwise prepare (program S, R8).",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-presumption",
-      "path": "DSAExperimentation.Tests/DataStructures/Sequences/Deques/StackTripleDequeTests.cs",
+      "path": "DSAExperimentation.Tests/Products/Sequences/Deques/StackTripleDequeTests.cs",
       "message": "`null!`",
       "reason": "A deliberate null: StackTripleDeque_RefusesNullHeldAndSharedStacks passes null to the constructor to observe its ArgumentNullException, and the ! only silences the nullable warning for the value under test, as the PriorityBalanceTests waiver records for the same shape.",
       "owner": "@kmettias",
@@ -5180,7 +5180,7 @@
     },
     {
       "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation.Tests/DataStructures/Sequences/Deques/StackTripleDequeTests.cs",
+      "path": "DSAExperimentation.Tests/Products/Sequences/Deques/StackTripleDequeTests.cs",
       "reason": "Each test name begins with the member it covers, here the constructor, which C# names after the type, so the refusals and the move bound share StackTripleDeque as a prefix (ARCHITECTURE 18); the shared prefix is the member under test, not a hidden module (program S, R8).",
       "owner": "@kmettias",
       "expires": "2027-05-01"
@@ -5250,7 +5250,7 @@
     },
     {
       "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation.Tests/Algorithms/Sequences/Decoding/TrellisDecoderTests.cs",
+      "path": "DSAExperimentation.Tests/Products/Sequences/Decoding/TrellisDecoderTests.cs",
       "reason": "The shared prefix is Best, from BestPath, the one method under test, which the test-naming convention puts first in every test name (Method_Scenario_Expected); the rule's own document names a test prefix as the case not to extract.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
@@ -5285,7 +5285,7 @@
     },
     {
       "check": "check-tuple-return",
-      "path": "DSAExperimentation.Tests/Algorithms/Sequences/Matching/NoncrossingMatchingTests.cs",
+      "path": "DSAExperimentation.Tests/Products/Sequences/Matching/NoncrossingMatchingTests.cs",
       "reason": "No tuple is returned. `(earlier, later) is ('A', 'U') or ...` tests two arguments against the pairs a rule allows and returns a bool; the check reads the pattern's left side as the method's result.",
       "owner": "@kmettias",
       "expires": "2027-05-01"

@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures;
-using DSAExperimentation.Algorithms.Sequences.Searching;
+using DSAExperimentation.Products.Sequences.Searching;
+using DSAExperimentation.Values;
 
 namespace DSAExperimentation.LeetCode.Solutions.SplitArrayLargestSum;
 
@@ -66,7 +66,7 @@ internal static class SplitArrayLargestSumSolution
 
     // IsSatisfiedBy(limit) is "nums splits into at most k subarrays, none summing past
     // limit". Meaningless outside this one problem's feasibility check - stays
-    // beside the solution rather than in DataStructures/ or Algorithms/ (§17.3's
+    // beside the solution rather than in the library (§17.3's
     // CountWaysToBuildRoomsInAnAntColony precedent).
     private readonly struct SplitsWithinLimit(int[] nums, int k) : IMonotonePredicate<int>
     {

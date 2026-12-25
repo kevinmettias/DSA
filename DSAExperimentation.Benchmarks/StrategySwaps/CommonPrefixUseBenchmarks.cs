@@ -1,6 +1,6 @@
-using DSAExperimentation.DataStructures.Capabilities.SubstringIndexes;
 using DSAExperimentation.Experiments.Declarations;
 using DSAExperimentation.Experiments.Families.SubstringIndexes;
+using DSAExperimentation.Products.Sequences.Substrings;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
 

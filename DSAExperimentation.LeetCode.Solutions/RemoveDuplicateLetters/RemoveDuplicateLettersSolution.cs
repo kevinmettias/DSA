@@ -1,6 +1,6 @@
 using DSAExperimentation.Domain.Language.English;
-using RepoCharSet = DSAExperimentation.DataStructures.Associative.Set<char>;
-using RepoCharStack = DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<char>;
+using RepoCharSet = DSAExperimentation.Relations.Maps.Set<char>;
+using RepoCharStack = DSAExperimentation.Products.Sequences.Deques.Stacks.Stack<char>;
 
 namespace DSAExperimentation.LeetCode.Solutions.RemoveDuplicateLetters;
 

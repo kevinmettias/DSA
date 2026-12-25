@@ -1,6 +1,6 @@
-using DSAExperimentation.DataStructures.Sequences;
-using DSAExperimentation.DataStructures.Sequences.Arrays;
 using DSAExperimentation.Experiments.Declarations;
+using DSAExperimentation.Products.Sequences;
+using DSAExperimentation.Products.Sequences.Arrays;
 
 namespace DSAExperimentation.Experiments.Families.Sequences;
 

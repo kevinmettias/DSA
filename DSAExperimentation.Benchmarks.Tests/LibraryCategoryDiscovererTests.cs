@@ -24,7 +24,7 @@ public sealed partial class LibraryCategoryDiscovererTests
         Assert.Contains("Relations.Graphs", categories);
         Assert.Contains("Relations", categories);
         Assert.Contains("Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps", categories);
-        Assert.Contains("DataStructures", categories);
+        Assert.Contains("Relations.Maps", categories);
         Assert.Contains(ProblemFolder, categories);
     }
 

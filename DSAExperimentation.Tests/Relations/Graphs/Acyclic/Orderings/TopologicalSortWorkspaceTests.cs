@@ -1,9 +1,9 @@
 using DSAExperimentation.Relations.Graphs;
 using DSAExperimentation.Tests.Relations.Graphs.Fixtures;
 
-using IntQueue = DSAExperimentation.DataStructures.Sequences.Deques.Queues.Queue<int>;
+using IntQueue = DSAExperimentation.Products.Sequences.Deques.Queues.Queue<int>;
 using Frontier = DSAExperimentation.Relations.Graphs.Acyclic.Orderings.QueueReadyFrontier<
-    int, DSAExperimentation.DataStructures.Sequences.Deques.Queues.Queue<int>>;
+    int, DSAExperimentation.Products.Sequences.Deques.Queues.Queue<int>>;
 using StampedInDegree = DSAExperimentation.Relations.Graphs.Properties.StampedDenseVertexMap<
     int, int, DSAExperimentation.Tests.Relations.Graphs.Fixtures.ArrayVertices<int>>;
 using DSAExperimentation.Relations.Graphs.Acyclic.Orderings;

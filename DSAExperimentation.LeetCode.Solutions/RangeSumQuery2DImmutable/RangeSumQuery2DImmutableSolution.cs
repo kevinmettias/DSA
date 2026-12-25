@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures.Sequences.Aggregates;
 using DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups;
+using DSAExperimentation.Products.Sequences.Aggregates;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick;
 
 namespace DSAExperimentation.LeetCode.Solutions.RangeSumQuery2DImmutable;

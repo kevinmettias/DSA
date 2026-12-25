@@ -4,7 +4,7 @@ namespace DSAExperimentation.LeetCode.Solutions.Tests.SequentiallyOrdinalRankTra
 
 // The seam between SequentiallyOrdinalRankTrackerSolution's two trackers.
 // CreateByResortEveryGet re-sorts everything seen so far on each query.
-// CreateByTwoHeaps composes two DataStructures.Heaps - a max-heap whose root is the
+// CreateByTwoHeaps composes two Heaps - a max-heap whose root is the
 // worst of the current best, and a min-heap whose root is the best of the rest -
 // and keeps them balanced so no query ever sorts.
 //

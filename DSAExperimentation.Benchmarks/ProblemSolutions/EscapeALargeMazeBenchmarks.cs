@@ -1,6 +1,6 @@
 using DSAExperimentation.Domain.Computing.Hashing;
 using DSAExperimentation.LeetCode.Solutions.EscapeALargeMaze;
-using DSAExperimentation.DataStructures.Associative;
+using DSAExperimentation.Relations.Maps;
 
 namespace DSAExperimentation.Benchmarks.ProblemSolutions;
 

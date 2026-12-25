@@ -1,7 +1,7 @@
 using System.Globalization;
 using DSAExperimentation.Domain.Language;
 using DSAExperimentation.Domain.Language.English;
-using DSAExperimentation.Tests.DataStructures.Associative.Alphabets.Fixtures;
+using DSAExperimentation.Tests.Relations.Maps.Alphabets.Fixtures;
 
 namespace DSAExperimentation.Tests.Domain.Language;
 

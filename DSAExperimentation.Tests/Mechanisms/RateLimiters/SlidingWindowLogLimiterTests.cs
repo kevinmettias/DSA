@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures.Sequences.Deques.Queues;
 using DSAExperimentation.Mechanisms.RateLimiters;
+using DSAExperimentation.Products.Sequences.Deques.Queues;
 
 namespace DSAExperimentation.Tests.Mechanisms.RateLimiters;
 

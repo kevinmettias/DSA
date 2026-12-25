@@ -10,7 +10,7 @@ namespace DSAExperimentation.LeetCode.Solutions.MinimumReverseOperations;
 // board compare equal.
 //
 // Answers this problem alone, so it lives beside the solution rather than in
-// DataStructures/ (ARCHITECTURE.md #17.3/#17.6). It previously existed as a Tests
+// the library (ARCHITECTURE.md #17.3/#17.6). It previously existed as a Tests
 // fixture and again in Benchmarks/Fixtures; this is the declaration both harnesses
 // now share.
 internal sealed record PositionNode(int Position, ReversalBoard Board);

@@ -13,8 +13,8 @@ namespace DSAExperimentation.Relations.Graphs.Reducing;
 // between the two subtrees, and Exit never, the way breadth-first fires Enter alone, so both refuse an
 // algebra that needs Exit. A done state stops the walk where it stands, so a search for the k-th key enters k nodes and no more.
 //
-// DataStructures' InOrderTraversal walks the same order for BinarySearchTree's own use, and stays
-// there: the layering lets DataStructures read no Reducing type, and its hooks observe a whole walk.
+// InOrderTraversal walks the same order for BinarySearchTree's own use, and stays beside it, because its hooks
+// observe a whole walk.
 // Stopping early belongs to a reduce's state, so an arm that can stop uses this. Each entry point
 // picks the walk's stop check from the algebra's StopsEarly, as DepthFirstReduceOrder does.
 /// <summary>Walks a binary tree in-order - left subtree, node, right subtree - entering each node between its subtrees.</summary>

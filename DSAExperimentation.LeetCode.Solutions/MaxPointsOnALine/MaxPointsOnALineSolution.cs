@@ -1,5 +1,5 @@
 using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
-using DSAExperimentation.DataStructures.Associative;
+using DSAExperimentation.Relations.Maps;
 
 namespace DSAExperimentation.LeetCode.Solutions.MaxPointsOnALine;
 

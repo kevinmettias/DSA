@@ -68,8 +68,8 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 A type's line names the curation that claims it, the derived count of enrolled
 strategies whose code reaches it, or both.
 
-- `DSAExperimentation.Algorithms.Sequences.Sampling.AliasSampler` — named by the curated implementation relationship (DSAExperimentation/Algorithms/Sequences/Sampling/AliasSampler.cs); reached by 1 enrolled strategies (derived)
-- `DSAExperimentation.Algorithms.Sequences.Sampling.PrefixSumSampler` — named by the curated implementation relationship (DSAExperimentation/Algorithms/Sequences/Sampling/PrefixSumSampler.cs); reached by 1 enrolled strategies (derived)
+- `DSAExperimentation.Products.Sequences.Sampling.AliasSampler` — named by the curated implementation relationship (DSAExperimentation/Products/Sequences/Sampling/AliasSampler.cs); reached by 1 enrolled strategies (derived)
+- `DSAExperimentation.Products.Sequences.Sampling.PrefixSumSampler` — named by the curated implementation relationship (DSAExperimentation/Products/Sequences/Sampling/PrefixSumSampler.cs); reached by 1 enrolled strategies (derived)
 
 ## Experiments
 

@@ -1,5 +1,5 @@
-using DSAExperimentation.Algorithms.Sequences.Sorting;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.DisjointSets;
+using DSAExperimentation.Transformations.Sorting;
 
 namespace DSAExperimentation.LeetCode.Solutions.SubarrayWithElementsGreaterThanVaryingThreshold;
 

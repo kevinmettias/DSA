@@ -1,18 +1,18 @@
-using DSAExperimentation.DataStructures.Capabilities.Prefixes;
 using DSAExperimentation.Domain.Language.English;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries;
-using DenseWords = DSAExperimentation.DataStructures.Capabilities.Prefixes.PrefixMapAsPrefixSet<
+using DSAExperimentation.Relations.Orders.Prefixes;
+using DenseWords = DSAExperimentation.Relations.Orders.Prefixes.PrefixMapAsPrefixSet<
     DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.Trie<
         DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.AlphabetSlots<
             DSAExperimentation.Domain.Language.English.EnglishLowercase,
             DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.DenseTrieLayout,
             bool>,
         bool>>;
-using HashedWords = DSAExperimentation.DataStructures.Capabilities.Prefixes.PrefixMapAsPrefixSet<
+using HashedWords = DSAExperimentation.Relations.Orders.Prefixes.PrefixMapAsPrefixSet<
     DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.Trie<
         DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.HashedChildren<bool>,
         bool>>;
-using PackedWords = DSAExperimentation.DataStructures.Capabilities.Prefixes.PrefixMapAsPrefixSet<
+using PackedWords = DSAExperimentation.Relations.Orders.Prefixes.PrefixMapAsPrefixSet<
     DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.Trie<
         DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.AlphabetSlots<
             DSAExperimentation.Domain.Language.English.EnglishLowercase,

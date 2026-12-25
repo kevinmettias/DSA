@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures.Sequences.Circular;
 using DSAExperimentation.Experiments.Declarations;
+using DSAExperimentation.Products.Sequences.Circular;
 
 namespace DSAExperimentation.Experiments.Families.Sequences;
 

@@ -1,7 +1,7 @@
 using System.Numerics;
-using DSAExperimentation.Algorithms.Sequences.Sorting;
-using DSAExperimentation.DataStructures.Sequences;
+using DSAExperimentation.Products.Sequences;
 using DSAExperimentation.Relations.Orders.BitPatternSets;
+using DSAExperimentation.Transformations.Sorting;
 
 namespace DSAExperimentation.LeetCode.Solutions.MaximumStrongPairXORII;
 

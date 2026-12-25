@@ -1,6 +1,6 @@
 using DSAExperimentation.Domain.Games.Zuma;
-using DSAExperimentation.DataStructures.Associative;
-using RepoQueue = DSAExperimentation.DataStructures.Sequences.Deques.Queues.Queue<string>;
+using DSAExperimentation.Relations.Maps;
+using RepoQueue = DSAExperimentation.Products.Sequences.Deques.Queues.Queue<string>;
 
 namespace DSAExperimentation.LeetCode.Solutions.ZumaGame;
 

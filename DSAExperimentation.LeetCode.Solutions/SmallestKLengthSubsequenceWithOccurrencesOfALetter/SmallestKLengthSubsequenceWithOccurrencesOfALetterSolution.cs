@@ -1,4 +1,4 @@
-using RepoCharStack = DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<char>;
+using RepoCharStack = DSAExperimentation.Products.Sequences.Deques.Stacks.Stack<char>;
 
 namespace DSAExperimentation.LeetCode.Solutions.SmallestKLengthSubsequenceWithOccurrencesOfALetter;
 

@@ -1,6 +1,6 @@
 using System.Diagnostics.CodeAnalysis;
-using DSAExperimentation.DataStructures.Capabilities.Properties;
 using DSAExperimentation.Relations.Equivalences;
+using DSAExperimentation.Relations.Maps;
 
 namespace DSAExperimentation.Relations.Graphs.Acyclic.Forests.DisjointSets;
 

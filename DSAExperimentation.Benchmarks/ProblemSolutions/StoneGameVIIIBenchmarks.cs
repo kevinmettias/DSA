@@ -1,6 +1,6 @@
 using DSAExperimentation.Benchmarks.Fixtures;
 using DSAExperimentation.LeetCode.Solutions.StoneGameVIII;
-using DSAExperimentation.DataStructures.Sequences;
+using DSAExperimentation.Products.Sequences;
 
 namespace DSAExperimentation.Benchmarks.ProblemSolutions;
 

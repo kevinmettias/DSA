@@ -1,6 +1,6 @@
-using DSAExperimentation.DataStructures;
 using DSAExperimentation.Learning.Index;
 using DSAExperimentation.Learning.Model;
+using DSAExperimentation.Relations;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick;
 using DSAExperimentation.Relations.Graphs.Reducing;
 

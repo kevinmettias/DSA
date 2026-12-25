@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures.Sequences.Aggregates;
 using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
+using DSAExperimentation.Products.Sequences.Aggregates;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Segment;
 
 namespace DSAExperimentation.Tests.Domain.Mathematics.Algebra.Rings;

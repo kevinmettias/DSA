@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures.Sequences.Arrays;
 using DSAExperimentation.Algorithms.Search.Backtracking;
+using DSAExperimentation.Products.Sequences.Arrays;
 
 namespace DSAExperimentation.LeetCode.Solutions.DistributeRepeatingIntegers;
 

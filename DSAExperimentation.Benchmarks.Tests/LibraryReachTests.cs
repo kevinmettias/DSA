@@ -1,5 +1,5 @@
 using System.Reflection;
-using DSAExperimentation.Algorithms.Sequences.Searching;
+using DSAExperimentation.Products.Sequences.Searching;
 
 
 namespace DSAExperimentation.Benchmarks.Tests;

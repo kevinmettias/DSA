@@ -1,7 +1,7 @@
-using DSAExperimentation.DataStructures.Sequences.Deques.Queues;
-using DSAExperimentation.DataStructures.Sequences.Deques.Stacks;
-using DsaQueue = DSAExperimentation.DataStructures.Sequences.Deques.Queues.Queue<int>;
-using DsaStack = DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<int>;
+using DSAExperimentation.Products.Sequences.Deques.Queues;
+using DSAExperimentation.Products.Sequences.Deques.Stacks;
+using DsaQueue = DSAExperimentation.Products.Sequences.Deques.Queues.Queue<int>;
+using DsaStack = DSAExperimentation.Products.Sequences.Deques.Stacks.Stack<int>;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
 

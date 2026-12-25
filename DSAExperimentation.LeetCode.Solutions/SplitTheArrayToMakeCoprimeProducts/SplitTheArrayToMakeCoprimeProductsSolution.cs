@@ -1,6 +1,6 @@
 using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
+using DSAExperimentation.Relations.Maps;
 using System.Numerics;
-using DSAExperimentation.DataStructures.Associative;
 
 namespace DSAExperimentation.LeetCode.Solutions.SplitTheArrayToMakeCoprimeProducts;
 

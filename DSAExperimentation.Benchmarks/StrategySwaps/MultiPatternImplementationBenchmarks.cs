@@ -1,6 +1,6 @@
-using DSAExperimentation.DataStructures.Capabilities.PatternSets;
 using DSAExperimentation.Experiments.Declarations;
 using DSAExperimentation.Experiments.Families.PatternSets;
+using DSAExperimentation.Products.Sequences.Patterns;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
 

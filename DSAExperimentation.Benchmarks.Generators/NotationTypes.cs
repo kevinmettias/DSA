@@ -42,7 +42,7 @@ internal static class NotationTypes
     private static readonly string[] IntegerNodes =
     [
         "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.BinaryTreeNode`1",
-        "DSAExperimentation.DataStructures.Sequences.Linked.SinglyLinkedListNode`1",
+        "DSAExperimentation.Products.Sequences.Linked.SinglyLinkedListNode`1",
     ];
 
     private static readonly SpecialType[] Scalars =

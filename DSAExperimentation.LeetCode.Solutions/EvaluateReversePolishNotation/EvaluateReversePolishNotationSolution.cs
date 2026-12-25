@@ -1,4 +1,4 @@
-using IntStack = DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<int>;
+using IntStack = DSAExperimentation.Products.Sequences.Deques.Stacks.Stack<int>;
 
 namespace DSAExperimentation.LeetCode.Solutions.EvaluateReversePolishNotation;
 

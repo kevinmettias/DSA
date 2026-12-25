@@ -17,7 +17,7 @@ namespace DSAExperimentation.Benchmarks;
 // that calls a solution that runs Dijkstra is also categorised by the heap Dijkstra uses.
 // Constructing an object of one of those assemblies' types reaches all of that type's methods,
 // because a design problem's arm calls its strategy through an interface the IL cannot see past.
-// Every namespace prefix is a category of its own - DataStructures, DataStructures.Graph,
+// Every namespace prefix is a category of its own - Relations, Relations.Graphs,
 // Relations.Graphs.Grids - so a filter can be as broad or as narrow as the question.
 //
 // Categories BenchmarkDotNet's own discoverer finds, from [BenchmarkCategory], are kept.

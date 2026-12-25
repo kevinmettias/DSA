@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures.Storage;
 using DSAExperimentation.Mechanisms.Storage;
+using DSAExperimentation.Relations.Maps;
 
 namespace DSAExperimentation.Tests.Mechanisms.Storage;
 

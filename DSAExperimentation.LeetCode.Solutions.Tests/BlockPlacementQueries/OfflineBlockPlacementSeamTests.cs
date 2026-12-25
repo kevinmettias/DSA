@@ -6,7 +6,7 @@ namespace DSAExperimentation.LeetCode.Solutions.Tests.BlockPlacementQueries;
 // CanPlaceByLinearScan keeps obstacles in a sorted BCL List and rescans it per
 // query. CanPlaceBySegmentTreeMerge answers the same queries by walking them in
 // REVERSE, so every "place an obstacle" becomes a deactivation, and composes three
-// DataStructures primitives to do it: a point-update SegmentTree<long,
+// library primitives to do it: a point-update SegmentTree<long,
 // Maximum<long>> holding each gap indexed by its right-hand obstacle, plus
 // NearestActiveObstacle, which merges each deactivated coordinate into its
 // neighbour in two DisjointSets and reads the nearest obstacle off Find.

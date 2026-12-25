@@ -1,6 +1,6 @@
-using DSAExperimentation.Algorithms.Sequences.Searching;
-using DSAExperimentation.DataStructures.Associative;
+using DSAExperimentation.Products.Sequences.Searching;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Segment;
+using DSAExperimentation.Relations.Maps;
 
 namespace DSAExperimentation.LeetCode.Solutions.LongestBalancedSubarrayII;
 

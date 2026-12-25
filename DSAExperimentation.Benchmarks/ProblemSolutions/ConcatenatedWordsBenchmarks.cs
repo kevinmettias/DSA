@@ -1,6 +1,6 @@
 using DSAExperimentation.Domain.Computing.Hashing;
 using DSAExperimentation.LeetCode.Solutions.ConcatenatedWords;
-using DSAExperimentation.DataStructures.Associative;
+using DSAExperimentation.Relations.Maps;
 using WordTrie = DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.Trie<
     DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.AlphabetSlots<
         DSAExperimentation.Domain.Language.English.EnglishLowercase,

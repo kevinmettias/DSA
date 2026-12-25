@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures;
+using DSAExperimentation.Values;
 
 namespace DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Segment;
 

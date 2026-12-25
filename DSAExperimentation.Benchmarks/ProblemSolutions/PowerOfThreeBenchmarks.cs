@@ -1,5 +1,5 @@
 using DSAExperimentation.LeetCode.Solutions.PowerOfThree;
-using DSAExperimentation.DataStructures.Sequences;
+using DSAExperimentation.Products.Sequences;
 
 namespace DSAExperimentation.Benchmarks.ProblemSolutions;
 

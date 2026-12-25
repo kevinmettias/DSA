@@ -3,7 +3,7 @@ using System.Collections.Immutable;
 namespace DSAExperimentation.Domain.Mathematics.Topology;
 
 // The square lattice's step tables, each a list of named GridSteps: facts about the grid, read by
-// DataStructures' grid engines, Domain's chess pieces and the solutions alike (the owner's ruling,
+// the library's grid engines, Domain's chess pieces and the solutions alike (the owner's ruling,
 // 2026-11-03). Each neighbour table agrees with the lattice: its steps are a union of orbits under
 // the square's symmetries (LatticeSymmetry), which the tests check.
 //

@@ -2,7 +2,7 @@ namespace DSAExperimentation.Relations.Graphs.Acyclic.Forests;
 
 // The walk from a vertex along a functional successor relation, ITrySuccessor: the starting vertex,
 // then each successor in turn, until a vertex answers that it has no successor. Over IParentStep it
-// is the walk from a vertex to its root. It is filed with the tree helpers in DataStructures, beside
+// is the walk from a vertex to its root. It is filed with the tree helpers, beside
 // InOrderTraversal and PreOrderTour, because the successor step it walks is what defines it, and that
 // contract lives here (N149).
 //

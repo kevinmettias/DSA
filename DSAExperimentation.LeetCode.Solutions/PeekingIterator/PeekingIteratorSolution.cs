@@ -1,4 +1,4 @@
-using RepoIntQueue = DSAExperimentation.DataStructures.Sequences.Deques.Queues.Queue<int>;
+using RepoIntQueue = DSAExperimentation.Products.Sequences.Deques.Queues.Queue<int>;
 
 namespace DSAExperimentation.LeetCode.Solutions.PeekingIterator;
 
@@ -13,7 +13,7 @@ namespace DSAExperimentation.LeetCode.Solutions.PeekingIterator;
 //
 // IPeekingIterator is bespoke to this problem alone - no other LeetCode entry
 // shares a HasNext/Peek/Next contract - so it stays here rather than in
-// DataStructures/.
+// the library.
 [LeetCodeQuestion("peeking-iterator", LeetCodeAnswerOrder.AsWritten)]
 internal static class PeekingIteratorSolution
 {

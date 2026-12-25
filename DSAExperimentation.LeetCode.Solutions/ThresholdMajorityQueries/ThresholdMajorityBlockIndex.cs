@@ -1,7 +1,7 @@
-using DSAExperimentation.DataStructures.Associative;
-using DSAExperimentation.DataStructures.Sequences;
-using DSAExperimentation.DataStructures.Sequences.Arrays;
-using DSAExperimentation.Algorithms.Sequences.Searching;
+using DSAExperimentation.Products.Sequences;
+using DSAExperimentation.Products.Sequences.Arrays;
+using DSAExperimentation.Products.Sequences.Searching;
+using DSAExperimentation.Relations.Maps;
 
 namespace DSAExperimentation.LeetCode.Solutions.ThresholdMajorityQueries;
 
@@ -9,7 +9,7 @@ namespace DSAExperimentation.LeetCode.Solutions.ThresholdMajorityQueries;
 // reduces to "what's the most frequent element of nums[leftIndex..rightIndex], and does it clear
 // threshold" (see ThresholdMajorityQueriesSolution's own comment for why the
 // threshold never changes which element wins). This answers that reduced query,
-// which is why it lives beside the solution rather than in DataStructures/ - the block-
+// which is why it lives beside the solution rather than in the library - the block-
 // mode table and the tie-break rule are this one problem's shape, not a reusable
 // data structure.
 //

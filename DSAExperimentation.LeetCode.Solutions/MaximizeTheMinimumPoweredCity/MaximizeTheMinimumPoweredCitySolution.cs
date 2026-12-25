@@ -1,4 +1,4 @@
-using DSAExperimentation.Algorithms.Sequences.Searching;
+using DSAExperimentation.Products.Sequences.Searching;
 using RepoRangeFenwickTree = DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.RangeFenwickTree<
     long, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<long>>;
 

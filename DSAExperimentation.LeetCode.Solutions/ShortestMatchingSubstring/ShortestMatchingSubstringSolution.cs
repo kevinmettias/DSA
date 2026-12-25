@@ -1,6 +1,6 @@
-using DSAExperimentation.DataStructures.Sequences;
-using DSAExperimentation.Algorithms.Sequences.Searching;
-using DSAExperimentation.Algorithms.Sequences.StringMatching;
+using DSAExperimentation.Products.Sequences;
+using DSAExperimentation.Products.Sequences.Patterns;
+using DSAExperimentation.Products.Sequences.Searching;
 
 namespace DSAExperimentation.LeetCode.Solutions.ShortestMatchingSubstring;
 

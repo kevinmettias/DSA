@@ -1,7 +1,7 @@
-using DSAExperimentation.Algorithms.Sequences.Sorting;
-using DSAExperimentation.DataStructures.Sequences;
-using DSAExperimentation.DataStructures.Sequences.Arrays;
 using DSAExperimentation.Experiments.Declarations;
+using DSAExperimentation.Products.Sequences;
+using DSAExperimentation.Products.Sequences.Arrays;
+using DSAExperimentation.Transformations.Sorting;
 
 namespace DSAExperimentation.Experiments.Families.Sequences;
 

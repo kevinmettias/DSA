@@ -1,5 +1,5 @@
 using DSAExperimentation.Benchmarks.StrategySwaps;
-using DSAExperimentation.DataStructures.Sequences.Sorted;
+using DSAExperimentation.Products.Sequences.Sorted;
 
 namespace DSAExperimentation.Benchmarks.Tests.StrategySwaps;
 

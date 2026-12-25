@@ -1,6 +1,6 @@
 using DSAExperimentation.Domain.Language.English;
 using DSAExperimentation.LeetCode.Solutions.FindSubstringWithGivenHashValue;
-using DSAExperimentation.DataStructures.Sequences.Text;
+using DSAExperimentation.Products.Sequences.Text;
 
 namespace DSAExperimentation.Benchmarks.ProblemSolutions;
 

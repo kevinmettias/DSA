@@ -1,7 +1,7 @@
-using DSAExperimentation.DataStructures;
 using DSAExperimentation.Domain.Mathematics.Topology;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps;
 using DSAExperimentation.Relations.Orders.PriorityQueues;
+using DSAExperimentation.Values;
 
 namespace DSAExperimentation.LeetCode.Solutions.PathWithMinimumEffort;
 

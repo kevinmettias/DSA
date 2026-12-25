@@ -2,7 +2,7 @@ using DSAExperimentation.LeetCode.Solutions.CheckIfDfsStringsArePalindromes;
 
 namespace DSAExperimentation.LeetCode.Solutions.Tests.CheckIfDfsStringsArePalindromes;
 
-// Harness only: the tree is DataStructures' own ParentArrayTree/RootedTreeNode and
+// Harness only: the tree is the library's own ParentArrayTree/RootedTreeNode and
 // both strategies are CheckIfDfsStringsArePalindromesSolution's - this file just
 // pins them to shapes the catalog lacks (TwoSumTests precedent): a root with four
 // leaf children, whose own string is not a palindrome, and a lone root. LeetCode's

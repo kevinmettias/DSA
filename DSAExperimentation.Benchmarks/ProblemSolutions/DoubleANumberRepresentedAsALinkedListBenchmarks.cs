@@ -1,7 +1,7 @@
 using DSAExperimentation.Domain.Mathematics.Algebra.Notation;
 using DSAExperimentation.LeetCode;
 using DSAExperimentation.LeetCode.Solutions.DoubleANumberRepresentedAsALinkedList;
-using DSAExperimentation.DataStructures.Sequences.Linked;
+using DSAExperimentation.Products.Sequences.Linked;
 
 namespace DSAExperimentation.Benchmarks.ProblemSolutions;
 

@@ -9,7 +9,7 @@ namespace DSAExperimentation.LeetCode.Solutions.MinimumCostToReachDestinationInT
 // transitions are discovered.
 //
 // This shape answers LC 1928 and nothing else, so it lives beside the solution
-// rather than in DataStructures/ (ARCHITECTURE.md section 17.3).
+// rather than in the library (ARCHITECTURE.md section 17.3).
 internal sealed class TimeCityNode(int city, int time)
 {
     public int City { get; } = city;

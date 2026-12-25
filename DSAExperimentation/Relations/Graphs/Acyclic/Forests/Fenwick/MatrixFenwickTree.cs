@@ -1,6 +1,6 @@
-using DSAExperimentation.DataStructures.Capabilities.RangeQueries;
-using DSAExperimentation.DataStructures.Sequences.Aggregates;
 using DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups;
+using DSAExperimentation.Operations.Aggregation;
+using DSAExperimentation.Products.Sequences.Aggregates;
 
 namespace DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick;
 

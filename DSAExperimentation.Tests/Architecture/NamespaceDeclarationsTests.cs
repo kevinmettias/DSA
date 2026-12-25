@@ -4,41 +4,41 @@ namespace DSAExperimentation.Tests.Architecture;
 // passes a file only when this finds nothing outside the file's tier.
 public sealed partial class NamespaceDeclarationsTests
 {
-    private const string Algorithms = "DSAExperimentation.Algorithms";
+    private const string Algorithms = "DSAExperimentation.Relations";
 
     // The container itself, a namespace inside it in either form, and a comment, which declares
     // nothing.
-    public static TheoryData<string> SourcesThatStayInsideAlgorithms =>
+    public static TheoryData<string> SourcesThatStayInsideRelations =>
         new()
         {
-            "namespace DSAExperimentation.Algorithms;",
-            "namespace DSAExperimentation.Algorithms.Sequences.Searching;",
-            "namespace DSAExperimentation.Algorithms.Sequences.Searching\n{\n}",
-            "// namespace DSAExperimentation.DataStructures.Sequences;\nnamespace DSAExperimentation.Algorithms.Sequences.Searching;",
+            "namespace DSAExperimentation.Relations;",
+            "namespace DSAExperimentation.Relations.Maps;",
+            "namespace DSAExperimentation.Relations.Maps\n{\n}",
+            "// namespace DSAExperimentation.Products.Sequences;\nnamespace DSAExperimentation.Relations.Maps;",
         };
 
-    // A lower tier's namespace, the root, a sibling that merely shares the prefix, the second of two
+    // Another family's namespace, the root, a sibling that merely shares the prefix, the second of two
     // declarations, and no declaration at all - each with the one namespace found outside.
-    public static TheoryData<string, string> SourcesThatLeaveAlgorithms =>
+    public static TheoryData<string, string> SourcesThatLeaveRelations =>
         new()
         {
-            { "namespace DSAExperimentation.DataStructures.Sequences;", "DSAExperimentation.DataStructures.Sequences" },
+            { "namespace DSAExperimentation.Products.Sequences;", "DSAExperimentation.Products.Sequences" },
             { "namespace DSAExperimentation;", "DSAExperimentation" },
-            { "namespace DSAExperimentation.AlgorithmsExtras;", "DSAExperimentation.AlgorithmsExtras" },
+            { "namespace DSAExperimentation.RelationsExtras;", "DSAExperimentation.RelationsExtras" },
             {
-                "namespace DSAExperimentation.Algorithms.Sequences.Searching { }\nnamespace DSAExperimentation.DataStructures.Sequences { }",
-                "DSAExperimentation.DataStructures.Sequences"
+                "namespace DSAExperimentation.Relations.Maps { }\nnamespace DSAExperimentation.Products.Sequences { }",
+                "DSAExperimentation.Products.Sequences"
             },
             { "internal static class Loose { }", NamespaceDeclarations.Global },
         };
 
     [Theory]
-    [MemberData(nameof(SourcesThatStayInsideAlgorithms))]
+    [MemberData(nameof(SourcesThatStayInsideRelations))]
     public void OutsideOf_FindsNothingInTheContainerOrWithinIt(string source)
         => Assert.Empty(NamespaceDeclarations.OutsideOf(Algorithms, RepositoryFiles.CodeOf(source)));
 
     [Theory]
-    [MemberData(nameof(SourcesThatLeaveAlgorithms))]
+    [MemberData(nameof(SourcesThatLeaveRelations))]
     public void OutsideOf_FindsTheOneDeclarationBeyondTheContainer(string source, string outside)
         => Assert.Equal(outside, Assert.Single(NamespaceDeclarations.OutsideOf(Algorithms, RepositoryFiles.CodeOf(source))));
 }

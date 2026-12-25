@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures;
+using DSAExperimentation.Products.Sequences.Arrays;
 using DSAExperimentation.Relations.Orders.PriorityQueues;
 
 namespace DSAExperimentation.Mechanisms.Allocation;

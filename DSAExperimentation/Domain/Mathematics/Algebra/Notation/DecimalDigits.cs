@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.Associative.Alphabets;
+using DSAExperimentation.Relations.Maps.Alphabets;
 
 namespace DSAExperimentation.Domain.Mathematics.Algebra.Notation;
 

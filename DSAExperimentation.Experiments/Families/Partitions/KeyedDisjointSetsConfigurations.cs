@@ -1,9 +1,9 @@
-using DSAExperimentation.DataStructures.Associative;
 using DSAExperimentation.Experiments.Declarations;
 using DSAExperimentation.Relations.Equivalences;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.DisjointSets;
 using DSAExperimentation.Relations.Graphs.Connectivity;
 using DSAExperimentation.Relations.Graphs.Properties;
+using DSAExperimentation.Relations.Maps;
 
 namespace DSAExperimentation.Experiments.Families.Partitions;
 

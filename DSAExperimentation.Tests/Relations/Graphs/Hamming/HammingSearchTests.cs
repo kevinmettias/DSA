@@ -1,9 +1,9 @@
-using DSAExperimentation.DataStructures.Associative;
-using DSAExperimentation.DataStructures.Associative.Alphabets;
 using DSAExperimentation.Domain.Language.English;
 using DSAExperimentation.Domain.Science.Dna;
 using DSAExperimentation.Relations.Graphs.Hamming;
 using DSAExperimentation.Relations.Graphs.ShortestPaths.Hamming;
+using DSAExperimentation.Relations.Maps;
+using DSAExperimentation.Relations.Maps.Alphabets;
 
 namespace DSAExperimentation.Tests.Relations.Graphs.Hamming;
 

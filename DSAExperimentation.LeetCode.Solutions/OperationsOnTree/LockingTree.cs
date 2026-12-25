@@ -3,7 +3,7 @@ namespace DSAExperimentation.LeetCode.Solutions.OperationsOnTree;
 // LC 1993's own object: a rooted tree over dense ids where every node additionally
 // carries the id of the user currently holding its lock (0 = unlocked, since
 // LeetCode's user ids start at 1). A witness meaningful only to this problem, so it
-// lives beside the solution rather than in DataStructures/ (§17.3).
+// lives beside the solution rather than in the library (§17.3).
 //
 // Lock, Unlock and the ancestor check are the same for every strategy - they only
 // ever read the parent array - so they live here once instead of being written out
@@ -100,6 +100,6 @@ internal abstract class LockingTree
     protected bool IsLocked(int num) => _lockedBy[num] != NoUser;
 
     // A negative entry marks the root, which is where every ancestor walk stops -
-    // the same parent-array encoding DataStructures' ParentArrayTree materializes.
+    // the same parent-array encoding the library's ParentArrayTree materializes.
     protected int ParentOf(int num) => _parent[num];
 }

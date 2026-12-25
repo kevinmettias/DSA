@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures.Associative;
 using DSAExperimentation.Mechanisms.Timed;
+using DSAExperimentation.Relations.Maps;
 
 namespace DSAExperimentation.Mechanisms.Scheduling;
 

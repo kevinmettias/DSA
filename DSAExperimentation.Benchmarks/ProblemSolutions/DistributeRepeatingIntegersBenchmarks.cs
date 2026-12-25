@@ -1,5 +1,5 @@
 using DSAExperimentation.LeetCode.Solutions.DistributeRepeatingIntegers;
-using DSAExperimentation.DataStructures.Sequences.Arrays;
+using DSAExperimentation.Products.Sequences.Arrays;
 
 namespace DSAExperimentation.Benchmarks.ProblemSolutions;
 

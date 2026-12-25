@@ -1,6 +1,6 @@
-using DSAExperimentation.DataStructures.Associative;
 using DSAExperimentation.Relations.Graphs;
 using DSAExperimentation.Relations.Graphs.Acyclic.Orderings;
+using DSAExperimentation.Relations.Maps;
 
 // Edges point ancestor -> descendant, which is the direction both strategies walk: Kahn's
 // algorithm wants in-degree to count unresolved ancestors, and the naive forward walk wants to

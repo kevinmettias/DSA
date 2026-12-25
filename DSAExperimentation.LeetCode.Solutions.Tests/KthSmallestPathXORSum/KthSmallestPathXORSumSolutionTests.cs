@@ -2,7 +2,7 @@ using DSAExperimentation.LeetCode.Solutions.KthSmallestPathXORSum;
 
 namespace DSAExperimentation.LeetCode.Solutions.Tests.KthSmallestPathXORSum;
 
-// Harness only: the tree is DataStructures' own ParentArrayTree/RootedTreeNode
+// Harness only: the tree is the library's own ParentArrayTree/RootedTreeNode
 // and both strategies are KthSmallestPathXORSumSolution's - this file just pins
 // them to LeetCode's published examples (CheckIfDfsStringsArePalindromesTests
 // precedent).

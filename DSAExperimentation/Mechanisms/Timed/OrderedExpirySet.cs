@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.Associative;
+using DSAExperimentation.Relations.Maps;
 using DSAExperimentation.Relations.Orders.OrderedSets;
 
 namespace DSAExperimentation.Mechanisms.Timed;

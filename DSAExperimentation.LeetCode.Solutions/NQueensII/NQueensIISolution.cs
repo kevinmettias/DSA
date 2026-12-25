@@ -109,7 +109,7 @@ internal static class NQueensIISolution
     // Bespoke to this problem: tracks column/diagonal/anti-diagonal
     // occupancy for Backtrack.Search's choose/unchoose contract. Meaningless
     // outside an N-Queens-shaped board, so it stays nested here rather than
-    // moving to DataStructures/ or Algorithms/ (ARCHITECTURE.md §17.3).
+    // moving to the library (ARCHITECTURE.md §17.3).
     private sealed class BoardState(int n)
     {
         private readonly bool[] _columns = new bool[n];

@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures.Sequences.Deques;
 using DSAExperimentation.Experiments.Declarations;
+using DSAExperimentation.Products.Sequences.Deques;
 
 namespace DSAExperimentation.Experiments.Families.Sequences;
 

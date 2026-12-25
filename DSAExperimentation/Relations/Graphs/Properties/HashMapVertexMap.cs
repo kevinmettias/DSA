@@ -1,5 +1,5 @@
 using System.Diagnostics.CodeAnalysis;
-using DSAExperimentation.DataStructures.Associative;
+using DSAExperimentation.Relations.Maps;
 
 namespace DSAExperimentation.Relations.Graphs.Properties;
 

@@ -10,7 +10,7 @@ namespace DSAExperimentation.LeetCode.Solutions.CountWaysToBuildRoomsInAnAntColo
 // room i), and the answer is that tree's count of distinct topological orderings,
 // modulo 1e9+7.
 //
-// The two composed strategies are the same TreeFold over DataStructures' parent-array
+// The two composed strategies are the same TreeFold over the library's parent-array
 // tree - exactly TreeMetrics.Size's composition with a counting algebra instead of
 // SizeAlgebra's plain sum - and differ only in which algebra they close over, so
 // comparing them measures the cost of recomputing factorials per node against

@@ -1,7 +1,7 @@
 using System.Collections;
 using System.Reflection;
 using System.Runtime.CompilerServices;
-using DSAExperimentation.DataStructures.Sequences.Linked;
+using DSAExperimentation.Products.Sequences.Linked;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Quad;
 

@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures.Sequences.Deques.Queues;
-using DSAExperimentation.DataStructures.Sequences.Deques.Stacks;
+using DSAExperimentation.Products.Sequences.Deques.Queues;
+using DSAExperimentation.Products.Sequences.Deques.Stacks;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps;
 using DSAExperimentation.Relations.Graphs.Acyclic.Orderings;
 using DSAExperimentation.Relations.Orders.PriorityQueues;
@@ -11,8 +11,8 @@ using Natural = DSAExperimentation.Relations.Graphs.NaturalChildOrder<
     DSAExperimentation.Tests.Relations.Graphs.Fixtures.TestNode,
     DSAExperimentation.Relations.Graphs.ListChildren<
         DSAExperimentation.Tests.Relations.Graphs.Fixtures.TestNode>>;
-using ArrayQueue = DSAExperimentation.DataStructures.Sequences.Deques.Queues.Queue<DSAExperimentation.Tests.Relations.Graphs.Fixtures.TestNode>;
-using ArrayStack = DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<DSAExperimentation.Tests.Relations.Graphs.Fixtures.TestNode>;
+using ArrayQueue = DSAExperimentation.Products.Sequences.Deques.Queues.Queue<DSAExperimentation.Tests.Relations.Graphs.Fixtures.TestNode>;
+using ArrayStack = DSAExperimentation.Products.Sequences.Deques.Stacks.Stack<DSAExperimentation.Tests.Relations.Graphs.Fixtures.TestNode>;
 
 namespace DSAExperimentation.Tests.Relations.Graphs.Acyclic.Orderings;
 

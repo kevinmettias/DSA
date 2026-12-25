@@ -1,7 +1,7 @@
-using DSAExperimentation.Algorithms.Sequences;
-using DSAExperimentation.DataStructures.Capabilities.RangeQueries;
 using DSAExperimentation.Experiments.Declarations;
 using DSAExperimentation.Experiments.Families.RangeQueries;
+using DSAExperimentation.Operations.Aggregation;
+using DSAExperimentation.Products.Sequences.Aggregates;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
 

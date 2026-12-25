@@ -1,5 +1,5 @@
 using DSAExperimentation.LeetCode.Solutions.SmallestSufficientTeam;
-using DSAExperimentation.DataStructures.Associative;
+using DSAExperimentation.Relations.Maps;
 
 namespace DSAExperimentation.LeetCode.Solutions.Tests.SmallestSufficientTeam;
 

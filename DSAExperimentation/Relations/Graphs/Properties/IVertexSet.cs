@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.Capabilities.Properties;
+using DSAExperimentation.Relations.Maps;
 
 namespace DSAExperimentation.Relations.Graphs.Properties;
 

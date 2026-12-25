@@ -1,5 +1,5 @@
 using DSAExperimentation.LeetCode.Solutions.CountPrefixAndSuffixPairsII;
-using DSAExperimentation.DataStructures.Sequences.Text;
+using DSAExperimentation.Products.Sequences.Text;
 
 namespace DSAExperimentation.LeetCode.Solutions.CountPrefixAndSuffixPairsI;
 

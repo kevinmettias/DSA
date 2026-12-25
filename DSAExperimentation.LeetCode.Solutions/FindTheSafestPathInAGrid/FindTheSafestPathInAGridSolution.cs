@@ -4,7 +4,7 @@ using DSAExperimentation.Relations.Graphs.Grids;
 using DSAExperimentation.Relations.Graphs.ShortestPaths;
 using DSAExperimentation.Relations.Orders.PriorityQueues;
 
-using RepoCellQueue = DSAExperimentation.DataStructures.Sequences.Deques.Queues.Queue<(int Row, int Col)>;
+using RepoCellQueue = DSAExperimentation.Products.Sequences.Deques.Queues.Queue<(int Row, int Col)>;
 
 namespace DSAExperimentation.LeetCode.Solutions.FindTheSafestPathInAGrid;
 

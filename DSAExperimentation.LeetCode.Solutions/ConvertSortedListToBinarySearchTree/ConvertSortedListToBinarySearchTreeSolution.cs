@@ -1,6 +1,6 @@
-using DSAExperimentation.DataStructures;
-using DSAExperimentation.DataStructures.Sequences.Linked;
+using DSAExperimentation.Products.Sequences.Linked;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary;
+using DSAExperimentation.Values;
 
 namespace DSAExperimentation.LeetCode.Solutions.ConvertSortedListToBinarySearchTree;
 

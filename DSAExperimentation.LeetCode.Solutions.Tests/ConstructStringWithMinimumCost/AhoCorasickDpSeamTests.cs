@@ -6,7 +6,7 @@ namespace DSAExperimentation.LeetCode.Solutions.Tests.ConstructStringWithMinimum
 // The seam between ConstructStringWithMinimumCostSolution's two DPs.
 // MinCostByBruteForceDp tries every word at every position by direct character
 // comparison. MinCostByAhoCorasickDp first folds the word list down through a
-// DataStructures.Associative<string,int> so a word spelled twice keeps only its cheapest
+// HashMap<string,int> so a word spelled twice keeps only its cheapest
 // cost, then feeds the distinct words to this repo's own Relations.Graphs.Automata
 // automaton and runs the same DP over the matches FindAll reports.
 //

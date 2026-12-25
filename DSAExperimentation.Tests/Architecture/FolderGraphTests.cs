@@ -6,13 +6,13 @@ namespace DSAExperimentation.Tests.Architecture;
 // checks for cycles from these.
 public sealed partial class FolderGraphTests
 {
-    // A path resolves to the deepest folder it reaches, not the first: Algorithms holding a file of
-    // its own does not make a search's name Algorithms'.
+    // A path resolves to the deepest folder it reaches, not the first: Products holding a file of
+    // its own does not make a search's name Products'.
     [Fact]
     public void DeepestFolderOf_FindsTheDeepestFolderThePathReaches()
         => Assert.Equal(
-            "Algorithms/Sequences/Searching",
-            DeepestFolderOf("Algorithms/Sequences/Searching/BinarySearch/LowerBound", new HashSet<string> { "Algorithms", "Algorithms/Sequences/Searching", "Algorithms/Sequences/Sorting" }));
+            "Products/Sequences/Searching",
+            DeepestFolderOf("Products/Sequences/Searching/BinarySearch/LowerBound", new HashSet<string> { "Products", "Products/Sequences/Searching", "Transformations/Sorting" }));
 
     [Fact]
     public void DeepestFolderOf_IsNullForAPathThatReachesNoFolder()
@@ -27,9 +27,9 @@ public sealed partial class FolderGraphTests
     [Fact]
     public void ReadsFrom_AddsTheEnclosingFoldersAndDropsTheFolderItself()
         => Assert.Equal(
-            [new("Domain/Games/Life", "DataStructures/Graph"), new("Domain/Games/Life", "Domain")],
+            [new("Domain/Games/Life", "Relations/Maps"), new("Domain/Games/Life", "Domain")],
             ReadsFrom(
                 "Domain/Games/Life",
-                ["DataStructures/Graph/GridGraph", "DataStructures/Graph/GridGraph/Neighbors", "Domain/Games/Life/ConwayLife"],
-                new HashSet<string> { "DataStructures/Graph", "Domain/Games/Life", "Domain" }));
+                ["Relations/Maps/GridGraph", "Relations/Maps/GridGraph/Neighbors", "Domain/Games/Life/ConwayLife"],
+                new HashSet<string> { "Relations/Maps", "Domain/Games/Life", "Domain" }));
 }

@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.Sequences.Deques.Queues;
+using DSAExperimentation.Products.Sequences.Deques.Queues;
 
 namespace DSAExperimentation.LeetCode.Solutions.DesignCircularQueue;
 

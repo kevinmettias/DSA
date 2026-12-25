@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures.Sequences.Sorted;
 using DSAExperimentation.Mechanisms.Allocation;
+using DSAExperimentation.Products.Sequences.Sorted;
 
 namespace DSAExperimentation.Tests.Mechanisms.Allocation;
 

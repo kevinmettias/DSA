@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures.Associative;
 using DSAExperimentation.Domain.Computing.TextEncodings;
+using DSAExperimentation.Relations.Maps;
 
 namespace DSAExperimentation.LeetCode.Solutions.LongestNiceSubstring;
 

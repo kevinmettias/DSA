@@ -1,7 +1,7 @@
-using DSAExperimentation.DataStructures;
 using DSAExperimentation.Algorithms.Search.Backtracking;
-using DSAExperimentation.Algorithms.Sequences.Searching;
-using DSAExperimentation.Algorithms.Sequences.Sorting;
+using DSAExperimentation.Products.Sequences.Searching;
+using DSAExperimentation.Transformations.Sorting;
+using DSAExperimentation.Values;
 
 namespace DSAExperimentation.LeetCode.Solutions.ClosestSubsequenceSum;
 

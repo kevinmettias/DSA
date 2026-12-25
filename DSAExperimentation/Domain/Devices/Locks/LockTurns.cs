@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures.Associative.Alphabets;
 using DSAExperimentation.Relations.Graphs.States;
+using DSAExperimentation.Relations.Maps.Alphabets;
 
 namespace DSAExperimentation.Domain.Devices.Locks;
 

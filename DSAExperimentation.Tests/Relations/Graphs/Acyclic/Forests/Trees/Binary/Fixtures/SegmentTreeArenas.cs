@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Segment;
+using DSAExperimentation.Values;
 
 namespace DSAExperimentation.Tests.Relations.Graphs.Acyclic.Forests.Trees.Binary.Fixtures;
 

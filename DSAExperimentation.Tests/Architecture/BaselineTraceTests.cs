@@ -9,7 +9,7 @@ namespace DSAExperimentation.Tests.Architecture;
 // proves only that nothing the trace can see is wrong.
 public sealed partial class BaselineTraceTests
 {
-    private const string Stack = "DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<Element>";
+    private const string Stack = "DSAExperimentation.Products.Sequences.Deques.Stacks.Stack<Element>";
 
     // A constant is a value the library states, from Domain or from an implementation tier alike.
     [Fact]
@@ -18,7 +18,7 @@ public sealed partial class BaselineTraceTests
             """
             public static int Baseline(int[] values)
                 => (values.Length % DSAExperimentation.Domain.Language.English.EnglishLetters.Size)
-                    / DSAExperimentation.DataStructures.AlgorithmConstants.HalvingFactor;
+                    / DSAExperimentation.Values.AlgorithmConstants.HalvingFactor;
             """,
             ArmCalling("ProbeSolution.Baseline(_values)")));
 
@@ -37,10 +37,10 @@ public sealed partial class BaselineTraceTests
             public static int Baseline(int[] values) => Size<Digits>() + values.Length;
 
             private static int Size<TAlphabet>()
-                where TAlphabet : struct, DSAExperimentation.DataStructures.Associative.Alphabets.IAlphabet
+                where TAlphabet : struct, DSAExperimentation.Relations.Maps.Alphabets.IAlphabet
                 => TAlphabet.Size;
 
-            private readonly struct Digits : DSAExperimentation.DataStructures.Associative.Alphabets.IAlphabet
+            private readonly struct Digits : DSAExperimentation.Relations.Maps.Alphabets.IAlphabet
             {
                 public static int Size => 10;
 
@@ -323,7 +323,7 @@ public sealed partial class BaselineTraceTests
             """
             public static int Baseline(int[] values)
             {
-                var head = new DSAExperimentation.DataStructures.Sequences.Linked
+                var head = new DSAExperimentation.Products.Sequences.Linked
                     .SinglyLinkedListNode<int>(1)
                 {
                     Next = new(values.Length),
@@ -339,12 +339,12 @@ public sealed partial class BaselineTraceTests
     [Fact]
     public void From_LibraryMapKeyedByLeetCodesListNode_IsCharged()
         => Assert.Contains(
-            "DSAExperimentation.DataStructures.Associative.HashMap<TKey, TValue>.Count",
+            "DSAExperimentation.Relations.Maps.HashMap<TKey, TValue>.Count",
             ReachedLibraryNames(
                 """
                 public static int Baseline(int[] values)
-                    => new DSAExperimentation.DataStructures.Associative.HashMap<
-                        DSAExperimentation.DataStructures.Sequences.Linked
+                    => new DSAExperimentation.Relations.Maps.HashMap<
+                        DSAExperimentation.Products.Sequences.Linked
                             .SinglyLinkedListNode<int>,
                         int>().Count
                         + values.Length;
@@ -355,11 +355,11 @@ public sealed partial class BaselineTraceTests
     [Fact]
     public void From_DoublyLinkedNodeTheBaselineBuilds_IsCharged()
         => Assert.Contains(
-            "DSAExperimentation.DataStructures.Sequences.Linked.LinkedNode<TNode, TValue>.Value",
+            "DSAExperimentation.Products.Sequences.Linked.LinkedNode<TNode, TValue>.Value",
             ReachedLibraryNames(
                 """
                 public static int Baseline(int[] values)
-                    => new DSAExperimentation.DataStructures.Sequences.Linked
+                    => new DSAExperimentation.Products.Sequences.Linked
                         .DoublyLinkedListNode<int>
                     {
                         Value = values.Length,
@@ -457,7 +457,7 @@ public sealed partial class BaselineTraceTests
             using BenchmarkDotNet.Attributes;
             using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary;
             using DSAExperimentation.LeetCode.Solutions.Probe;
-            using RepoStack = DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<int>;
+            using RepoStack = DSAExperimentation.Products.Sequences.Deques.Stacks.Stack<int>;
 
             namespace DSAExperimentation.LeetCode.Solutions.Probe
             {

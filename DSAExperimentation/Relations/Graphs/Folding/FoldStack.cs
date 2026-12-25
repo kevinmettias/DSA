@@ -1,5 +1,5 @@
 using System.Runtime.CompilerServices;
-using DSAExperimentation.DataStructures;
+using DSAExperimentation.Products.Sequences.Arrays;
 
 namespace DSAExperimentation.Relations.Graphs.Folding;
 

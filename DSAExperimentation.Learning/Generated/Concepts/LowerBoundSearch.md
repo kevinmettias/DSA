@@ -112,7 +112,7 @@ those two sentences are the interview's argument.
 
 ### refines
 
-- Declared: [Lower bound over a sorted array](LowerBoundSearch.md) refines [Monotone boundary search](MonotoneBoundarySearch.md) — DSAExperimentation/Algorithms/Sequences/Searching/MonotonePredicateSearch.cs
+- Declared: [Lower bound over a sorted array](LowerBoundSearch.md) refines [Monotone boundary search](MonotoneBoundarySearch.md) — DSAExperimentation/Products/Sequences/Searching/MonotonePredicateSearch.cs
 
 ### reduces to
 
@@ -127,8 +127,8 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 - from: Monotone boundary search
 - to: Lower bound over a sorted array
 - kind: refinement
-- implementations realizing Monotone boundary search: `DSAExperimentation.Algorithms.Sequences.Searching.MonotonePredicateSearch`
-- implementations realizing Lower bound over a sorted array: `DSAExperimentation.Algorithms.Sequences.Searching.BinarySearch`
+- implementations realizing Monotone boundary search: `DSAExperimentation.Products.Sequences.Searching.MonotonePredicateSearch`
+- implementations realizing Lower bound over a sorted array: `DSAExperimentation.Products.Sequences.Searching.BinarySearch`
 - evidence: DSAExperimentation.Benchmarks.ProblemSolutions.SearchInsertPositionBenchmarks
 
 ### The guarantee added
@@ -195,7 +195,7 @@ probes or the O(1) auxiliary state.
 - to: Lower bound over a sorted array
 - kind: reduction
 - implementations realizing Ordered set: `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Search.Balanced.AvlTree`1`, `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Search.Balanced.Treap`1`, `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Search.Balanced.LeftLeaningRedBlackTree`1`
-- implementations realizing Lower bound over a sorted array: `DSAExperimentation.Algorithms.Sequences.Searching.BinarySearch`
+- implementations realizing Lower bound over a sorted array: `DSAExperimentation.Products.Sequences.Searching.BinarySearch`
 - evidence: DSAExperimentation.Benchmarks.ProblemSolutions.ClosestNodesQueriesInABinarySearchTreeBenchmarks
 
 ### The guarantee added
@@ -262,7 +262,7 @@ per-query tree descent it lacks is the arm the measurement round adds.
 A type's line names the curation that claims it, the derived count of enrolled
 strategies whose code reaches it, or both.
 
-- `DSAExperimentation.Algorithms.Sequences.Searching.BinarySearch` — reached by 81 enrolled strategies (derived)
+- `DSAExperimentation.Products.Sequences.Searching.BinarySearch` — reached by 81 enrolled strategies (derived)
 
 ## Experiments
 

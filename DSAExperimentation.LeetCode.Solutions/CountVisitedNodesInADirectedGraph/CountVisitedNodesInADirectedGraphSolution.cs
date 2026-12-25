@@ -1,6 +1,6 @@
 using DSAExperimentation.Relations.Graphs;
 using DSAExperimentation.Relations.Graphs.Connectivity;
-using RepoQueue = DSAExperimentation.DataStructures.Sequences.Deques.Queues.Queue<int>;
+using RepoQueue = DSAExperimentation.Products.Sequences.Deques.Queues.Queue<int>;
 using FunctionalGraphNode = DSAExperimentation.Relations.Graphs.Adjacency.AdjacencyNode;
 using FunctionalGraphTopology = DSAExperimentation.Relations.Graphs.Adjacency.AdjacencyTopology;
 

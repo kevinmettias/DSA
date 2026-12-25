@@ -1,4 +1,3 @@
-using DSAExperimentation.DataStructures.Sequences.Sorted;
 using DSAExperimentation.Experiments.Declarations;
 using DSAExperimentation.Experiments.Families.Allocation;
 using DSAExperimentation.Mechanisms.Allocation;

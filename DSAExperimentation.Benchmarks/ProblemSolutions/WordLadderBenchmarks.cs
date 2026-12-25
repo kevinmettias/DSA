@@ -1,9 +1,9 @@
 using DSAExperimentation.Benchmarks.Fixtures;
-using DSAExperimentation.DataStructures.Associative;
 using DSAExperimentation.Domain.Computing.Hashing;
 using DSAExperimentation.Domain.Language.English;
 using DSAExperimentation.LeetCode.Solutions.WordLadder;
 using DSAExperimentation.Relations.Graphs.Hamming;
+using DSAExperimentation.Relations.Maps;
 
 namespace DSAExperimentation.Benchmarks.ProblemSolutions;
 

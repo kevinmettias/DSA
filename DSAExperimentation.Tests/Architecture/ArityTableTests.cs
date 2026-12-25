@@ -1,6 +1,6 @@
 using System.Text.RegularExpressions;
 
-using DSAExperimentation.DataStructures;
+using DSAExperimentation.Values;
 
 namespace DSAExperimentation.Tests.Architecture;
 

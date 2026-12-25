@@ -1,13 +1,11 @@
-using DSAExperimentation.DataStructures.Associative.Prefixes;
-using DSAExperimentation.DataStructures.Capabilities.Prefixes;
 using DSAExperimentation.Domain.Language.English;
 using DSAExperimentation.Domain.Mathematics.Algebra.Notation;
 using DSAExperimentation.Domain.Science.Dna;
 using DSAExperimentation.Experiments.Declarations;
 using DSAExperimentation.Experiments.Families.Tries;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries;
-using DSAExperimentation.Tests.DataStructures.Associative.Alphabets.Fixtures;
 using DSAExperimentation.Tests.Relations.Graphs.Acyclic.Forests.Trees.Tries.Fixtures;
+using DSAExperimentation.Tests.Relations.Maps.Alphabets.Fixtures;
 
 namespace DSAExperimentation.Tests.Relations.Graphs.Acyclic.Forests.Trees.Tries;
 

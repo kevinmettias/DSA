@@ -1,6 +1,6 @@
-using DSAExperimentation.DataStructures.Capabilities.Properties;
 using DSAExperimentation.Mechanisms.Allocation.Arenas;
 using DSAExperimentation.Relations.Graphs.Properties;
+using DSAExperimentation.Relations.Maps;
 using SmallestFree = DSAExperimentation.Mechanisms.Allocation.SmallestFreeAllocator;
 
 using StringArena = DSAExperimentation.Mechanisms.Allocation.Arenas.GenerationalArena<

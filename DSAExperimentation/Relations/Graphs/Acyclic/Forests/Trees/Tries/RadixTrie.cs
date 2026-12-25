@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.Capabilities.Prefixes;
+using DSAExperimentation.Relations.Orders.Prefixes;
 
 namespace DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries;
 

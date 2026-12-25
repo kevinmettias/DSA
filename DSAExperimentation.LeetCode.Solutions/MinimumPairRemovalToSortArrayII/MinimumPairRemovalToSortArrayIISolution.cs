@@ -1,8 +1,8 @@
-using DSAExperimentation.DataStructures.Associative;
-using DSAExperimentation.DataStructures.Sequences.Linked;
+using DSAExperimentation.Products.Sequences.Linked;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps;
+using DSAExperimentation.Relations.Maps;
 using DSAExperimentation.Relations.Orders.PriorityQueues;
-using PairNode = DSAExperimentation.DataStructures.Sequences.Linked.DoublyLinkedListNode<(long Sum, int OriginalIndex)>;
+using PairNode = DSAExperimentation.Products.Sequences.Linked.DoublyLinkedListNode<(long Sum, int OriginalIndex)>;
 
 namespace DSAExperimentation.LeetCode.Solutions.MinimumPairRemovalToSortArrayII;
 

@@ -1,9 +1,9 @@
 using DSAExperimentation.Benchmarks.Fixtures;
-using DSAExperimentation.DataStructures.Associative;
 using DSAExperimentation.Domain.Computing.Hashing;
 using DSAExperimentation.Domain.Science.Dna;
 using DSAExperimentation.LeetCode.Solutions.MinimumGeneticMutation;
 using DSAExperimentation.Relations.Graphs.Hamming;
+using DSAExperimentation.Relations.Maps;
 
 namespace DSAExperimentation.Benchmarks.ProblemSolutions;
 

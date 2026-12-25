@@ -1,7 +1,7 @@
-using DSAExperimentation.DataStructures.Associative.Alphabets;
 using DSAExperimentation.Domain.Computing.Hashing;
 using DSAExperimentation.Domain.Science.Dna;
 using DSAExperimentation.Relations.Graphs.Hamming;
+using DSAExperimentation.Relations.Maps.Alphabets;
 
 namespace DSAExperimentation.Tests.Relations.Graphs.Hamming;
 

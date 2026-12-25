@@ -1,5 +1,5 @@
 using DSAExperimentation.LeetCode.Solutions.MergeNodesInBetweenZeros;
-using DSAExperimentation.DataStructures.Sequences.Linked;
+using DSAExperimentation.Products.Sequences.Linked;
 
 namespace DSAExperimentation.Benchmarks.ProblemSolutions;
 

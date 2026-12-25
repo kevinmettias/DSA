@@ -1,6 +1,6 @@
-using DSAExperimentation.DataStructures.Sequences.Sorted;
 using DSAExperimentation.Experiments.Declarations;
 using DSAExperimentation.Mechanisms.Allocation;
+using DSAExperimentation.Products.Sequences.Sorted;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Search.Augmented;
 
 namespace DSAExperimentation.Experiments.Families.Allocation;

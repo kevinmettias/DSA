@@ -2,7 +2,7 @@ using DSAExperimentation.Domain.Mathematics.Topology;
 using DSAExperimentation.Relations.Graphs.Grids;
 using DSAExperimentation.Relations.Graphs.ShortestPaths.Grids;
 using BclQueue = System.Collections.Generic.Queue<(int Row, int Col)>;
-using RepoQueue = DSAExperimentation.DataStructures.Sequences.Deques.Queues.Queue<(int Row, int Col)>;
+using RepoQueue = DSAExperimentation.Products.Sequences.Deques.Queues.Queue<(int Row, int Col)>;
 
 namespace DSAExperimentation.LeetCode.Solutions.ShortestPathInBinaryMatrix;
 

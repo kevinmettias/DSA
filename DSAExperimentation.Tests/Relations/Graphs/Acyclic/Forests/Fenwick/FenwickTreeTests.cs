@@ -1,6 +1,6 @@
 using DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick;
-using DSAExperimentation.Tests.DataStructures.Sequences.Linked.Fixtures;
+using DSAExperimentation.Tests.Products.Sequences.Linked.Fixtures;
 
 namespace DSAExperimentation.Tests.Relations.Graphs.Acyclic.Forests.Fenwick;
 

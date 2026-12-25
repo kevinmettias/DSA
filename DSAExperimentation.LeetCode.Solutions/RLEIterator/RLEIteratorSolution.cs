@@ -1,4 +1,4 @@
-using RepoRunQueue = DSAExperimentation.DataStructures.Sequences.Deques.Queues.Queue<(int Count, int Value)>;
+using RepoRunQueue = DSAExperimentation.Products.Sequences.Deques.Queues.Queue<(int Count, int Value)>;
 
 namespace DSAExperimentation.LeetCode.Solutions.RLEIterator;
 
@@ -12,7 +12,7 @@ namespace DSAExperimentation.LeetCode.Solutions.RLEIterator;
 // which implementation backs it, the same shape PeekingIteratorSolution uses for LC 284.
 //
 // IRleIterator is bespoke to this problem alone, so it stays here rather than in
-// DataStructures/.
+// the library.
 [LeetCodeQuestion("rle-iterator", LeetCodeAnswerOrder.AsWritten)]
 internal static class RLEIteratorSolution
 {

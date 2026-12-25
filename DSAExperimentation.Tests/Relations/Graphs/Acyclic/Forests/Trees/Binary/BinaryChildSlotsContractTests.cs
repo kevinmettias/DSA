@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.Sequences.Arrays;
+using DSAExperimentation.Products.Sequences.Arrays;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Bounded;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete;

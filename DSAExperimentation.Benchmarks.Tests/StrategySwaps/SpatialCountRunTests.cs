@@ -1,5 +1,5 @@
 using DSAExperimentation.Benchmarks.StrategySwaps;
-using DSAExperimentation.DataStructures.Associative.Spatial;
+using DSAExperimentation.Relations.Spaces;
 
 namespace DSAExperimentation.Benchmarks.Tests.StrategySwaps;
 

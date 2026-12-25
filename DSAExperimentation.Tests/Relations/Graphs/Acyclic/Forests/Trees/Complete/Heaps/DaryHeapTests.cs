@@ -1,9 +1,9 @@
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps;
 using DSAExperimentation.Relations.Orders.PriorityQueues;
-using BinaryMinHeap = DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps.DaryHeap<int, DSAExperimentation.Relations.Orders.PriorityQueues.MinHeapOrder<int>, DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.BinaryHeapIndex, DSAExperimentation.DataStructures.Sequences.Arrays.GrowableIndexedBuffer<int>>;
-using QuaternaryMaxHeap = DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps.DaryHeap<int, DSAExperimentation.Relations.Orders.PriorityQueues.MaxHeapOrder<int>, DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.DaryHeapIndex, DSAExperimentation.DataStructures.Sequences.Arrays.GrowableIndexedBuffer<int>>;
-using TernaryMinHeap = DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps.DaryHeap<int, DSAExperimentation.Relations.Orders.PriorityQueues.MinHeapOrder<int>, DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.DaryHeapIndex, DSAExperimentation.DataStructures.Sequences.Arrays.GrowableIndexedBuffer<int>>;
+using BinaryMinHeap = DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps.DaryHeap<int, DSAExperimentation.Relations.Orders.PriorityQueues.MinHeapOrder<int>, DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.BinaryHeapIndex, DSAExperimentation.Products.Sequences.Arrays.GrowableIndexedBuffer<int>>;
+using QuaternaryMaxHeap = DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps.DaryHeap<int, DSAExperimentation.Relations.Orders.PriorityQueues.MaxHeapOrder<int>, DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.DaryHeapIndex, DSAExperimentation.Products.Sequences.Arrays.GrowableIndexedBuffer<int>>;
+using TernaryMinHeap = DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps.DaryHeap<int, DSAExperimentation.Relations.Orders.PriorityQueues.MinHeapOrder<int>, DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.DaryHeapIndex, DSAExperimentation.Products.Sequences.Arrays.GrowableIndexedBuffer<int>>;
 
 namespace DSAExperimentation.Tests.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps;
 

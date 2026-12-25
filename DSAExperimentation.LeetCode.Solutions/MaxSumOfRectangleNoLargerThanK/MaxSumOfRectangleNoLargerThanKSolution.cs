@@ -78,7 +78,7 @@ internal static class MaxSumOfRectangleNoLargerThanKSolution
     // Smallest inserted value >= target - the standard BST ceiling walk, composed
     // directly over BinarySearchTree<int>'s exposed Root and BinaryTreeNode<int>'s
     // Left/Right/Value. A problem-specific traversal, not a general-purpose
-    // capability, so it stays here rather than becoming a new DataStructures/
+    // capability, so it stays here rather than becoming a new library
     // witness (§17.6).
     private static bool TryFindCeiling(BinarySearchTree<int> tree, int target, out int ceiling)
     {

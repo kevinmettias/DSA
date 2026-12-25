@@ -1,6 +1,6 @@
-using DSAExperimentation.Algorithms.Sequences.Sorting;
-using DSAExperimentation.DataStructures.Sequences;
+using DSAExperimentation.Products.Sequences;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries;
+using DSAExperimentation.Transformations.Sorting;
 
 namespace DSAExperimentation.LeetCode.Solutions.MaximumStrongPairXORII;
 

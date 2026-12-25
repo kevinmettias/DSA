@@ -1,8 +1,8 @@
-using DSAExperimentation.DataStructures.Associative;
-using DSAExperimentation.DataStructures.Sequences;
-using DSAExperimentation.DataStructures.Sequences.Arrays;
-using DSAExperimentation.Algorithms.Sequences.Searching;
-using RepoPacketQueue = DSAExperimentation.DataStructures.Sequences.Deques.Queues.Queue<(int Source, int Destination, int Timestamp)>;
+using DSAExperimentation.Products.Sequences;
+using DSAExperimentation.Products.Sequences.Arrays;
+using DSAExperimentation.Products.Sequences.Searching;
+using DSAExperimentation.Relations.Maps;
+using RepoPacketQueue = DSAExperimentation.Products.Sequences.Deques.Queues.Queue<(int Source, int Destination, int Timestamp)>;
 
 namespace DSAExperimentation.LeetCode.Solutions.ImplementRouter;
 
@@ -113,7 +113,7 @@ internal static class ImplementRouterSolution
     // global front, and LC's monotonic-timestamp guarantee means whichever
     // packet that is is also the oldest survivor for its own destination - so
     // advancing that one destination's start index is always correct, never a
-    // rescan. getCount then composes Algorithms.Sequences.Searching.BinarySearch's
+    // rescan. getCount then composes Products.Sequences.Searching.BinarySearch's
     // LowerBound/UpperBound over that destination's own timestamps
     // (DynamicArraySequence-wrapped for IRandomAccessSequence), clipped to the
     // still-live suffix, the same O(log n) range-count shape

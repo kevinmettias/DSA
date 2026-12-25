@@ -1,5 +1,5 @@
 using DSAExperimentation.Domain.Mathematics.Algebra.Notation;
-using BitStack = DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<char>;
+using BitStack = DSAExperimentation.Products.Sequences.Deques.Stacks.Stack<char>;
 
 namespace DSAExperimentation.LeetCode.Solutions.AddBinary;
 

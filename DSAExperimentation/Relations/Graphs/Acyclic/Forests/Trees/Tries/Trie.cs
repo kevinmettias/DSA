@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.Capabilities.Prefixes;
+using DSAExperimentation.Relations.Orders.Prefixes;
 namespace DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries;
 
 // The one trie as a map: a key is a path from the root, one edge per letter, and the value sits at

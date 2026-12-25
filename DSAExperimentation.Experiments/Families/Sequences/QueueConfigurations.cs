@@ -1,9 +1,9 @@
-using DSAExperimentation.DataStructures.Sequences.Deques;
-using DSAExperimentation.DataStructures.Sequences.Deques.Queues;
-using DSAExperimentation.DataStructures.Sequences.Deques.Stacks;
 using DSAExperimentation.Experiments.Declarations;
-using ArrayStack = DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<int>;
-using DsaQueue = DSAExperimentation.DataStructures.Sequences.Deques.Queues.Queue<int>;
+using DSAExperimentation.Products.Sequences.Deques;
+using DSAExperimentation.Products.Sequences.Deques.Queues;
+using DSAExperimentation.Products.Sequences.Deques.Stacks;
+using ArrayStack = DSAExperimentation.Products.Sequences.Deques.Stacks.Stack<int>;
+using DsaQueue = DSAExperimentation.Products.Sequences.Deques.Queues.Queue<int>;
 
 namespace DSAExperimentation.Experiments.Families.Sequences;
 

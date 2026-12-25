@@ -1,6 +1,6 @@
-using DSAExperimentation.DataStructures.Associative;
-using DSAExperimentation.DataStructures.Sequences.Arrays;
-using DSAExperimentation.DataStructures.Sequences.Linked;
+using DSAExperimentation.Products.Sequences.Arrays;
+using DSAExperimentation.Products.Sequences.Linked;
+using DSAExperimentation.Relations.Maps;
 
 namespace DSAExperimentation.LeetCode.Solutions.InsertDeleteGetRandomO1DuplicatesAllowed;
 

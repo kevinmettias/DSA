@@ -1,11 +1,11 @@
-using DSAExperimentation.Algorithms.Sequences.Sorting;
-using DSAExperimentation.DataStructures.Associative;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees;
+using DSAExperimentation.Relations.Maps;
+using DSAExperimentation.Transformations.Sorting;
 
 namespace DSAExperimentation.LeetCode.Solutions.KthSmallestPathXORSum;
 
 // LeetCode 3590. Kth Smallest Path XOR Sum: par[] describes a tree rooted at
-// node 0 (DataStructures' own parent-array encoding), each node carrying a
+// node 0 (the library's own parent-array encoding), each node carrying a
 // value vals[i]. A node's path XOR sum is the XOR of every vals[i] from the
 // root down to it, inclusive. For each query [u, k], report the k-th smallest
 // DISTINCT path XOR sum among the nodes in u's subtree, or -1 if fewer than k
@@ -90,7 +90,7 @@ internal static class KthSmallestPathXORSumSolution
         return values;
     }
 
-    // Composed: DataStructures' PreOrderTour lays the tree out in pre-order, so
+    // Composed: the library's PreOrderTour lays the tree out in pre-order, so
     // subtree u is exactly the contiguous run of positions SubtreeOf(u). One pass
     // over the tour then gives every position its node's path XOR sum - a parent
     // always sits before its children, so its sum is already final when they are

@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures;
 using DSAExperimentation.Domain.Mathematics.Algebra.Monoids;
+using DSAExperimentation.Products.Sequences;
 
 namespace DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick;
 

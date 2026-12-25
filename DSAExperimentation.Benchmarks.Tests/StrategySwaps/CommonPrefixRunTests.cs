@@ -1,5 +1,5 @@
 using DSAExperimentation.Benchmarks.StrategySwaps;
-using DSAExperimentation.DataStructures.Sequences.Text;
+using DSAExperimentation.Products.Sequences.Text;
 
 namespace DSAExperimentation.Benchmarks.Tests.StrategySwaps;
 

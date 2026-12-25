@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures.Sequences.Arrays;
 using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
+using DSAExperimentation.Products.Sequences.Arrays;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.DisjointSets;
 
 namespace DSAExperimentation.LeetCode.Solutions.CountValidPathsInATree;

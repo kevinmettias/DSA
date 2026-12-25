@@ -1,5 +1,5 @@
 using DSAExperimentation.LeetCode.Solutions.CalculateAmountPaidInTaxes;
-using DSAExperimentation.DataStructures.Sequences;
+using DSAExperimentation.Products.Sequences;
 
 namespace DSAExperimentation.Benchmarks.ProblemSolutions;
 

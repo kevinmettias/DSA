@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.Sequences.Deques;
+using DSAExperimentation.Products.Sequences.Deques;
 
 namespace DSAExperimentation.LeetCode.Solutions.FaultyKeyboard;
 

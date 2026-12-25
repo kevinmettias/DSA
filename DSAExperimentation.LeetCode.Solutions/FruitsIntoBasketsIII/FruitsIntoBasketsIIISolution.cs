@@ -1,5 +1,5 @@
-using DSAExperimentation.Algorithms.Sequences.Searching;
 using DSAExperimentation.Domain.Mathematics.Algebra.Monoids;
+using DSAExperimentation.Products.Sequences.Searching;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Segment;
 
 namespace DSAExperimentation.LeetCode.Solutions.FruitsIntoBasketsIII;

@@ -1,5 +1,5 @@
 using DSAExperimentation.Domain.Language.English;
-using DupStack = DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<char>;
+using DupStack = DSAExperimentation.Products.Sequences.Deques.Stacks.Stack<char>;
 
 namespace DSAExperimentation.LeetCode.Solutions.LexicographicallySmallestStringAfterDeletingDuplicateCharacters;
 

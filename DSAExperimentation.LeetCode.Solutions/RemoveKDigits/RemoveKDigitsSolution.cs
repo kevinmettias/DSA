@@ -1,4 +1,4 @@
-using DigitStack = DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<char>;
+using DigitStack = DSAExperimentation.Products.Sequences.Deques.Stacks.Stack<char>;
 
 namespace DSAExperimentation.LeetCode.Solutions.RemoveKDigits;
 

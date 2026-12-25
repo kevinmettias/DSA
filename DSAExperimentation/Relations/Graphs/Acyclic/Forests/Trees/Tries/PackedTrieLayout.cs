@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures;
 using DSAExperimentation.Domain.Computing.Binary;
+using DSAExperimentation.Products.Sequences.Arrays;
 
 namespace DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries;
 

@@ -18,19 +18,19 @@ public sealed partial class FolderCyclesTests
     public void AcrossFamilies_IgnoresReadsAcrossFamiliesThatNeverComeBack()
         => Assert.Empty(AcrossFamilies(
         [
-            new("Domain/Games/Life", "DataStructures/Graph"),
-            new("Algorithms/Sequences/Searching", "DataStructures/Graph"),
-            new("DataStructures/Graph", "Domain/Mathematics/Geometry"),
+            new("Domain/Games/Life", "Relations/Maps"),
+            new("Products/Sequences/Searching", "Relations/Maps"),
+            new("Relations/Maps", "Domain/Mathematics/Geometry"),
         ]));
 
     [Fact]
     public void AcrossFamilies_FindsTwoFoldersReadingEachOtherAcrossFamilies()
         => Assert.Contains(
-            "Domain/Games/Life -> DataStructures/Graph -> Domain/Games/Life",
+            "Domain/Games/Life -> Relations/Maps -> Domain/Games/Life",
             AcrossFamilies(
             [
-                new("Domain/Games/Life", "DataStructures/Graph"),
-                new("DataStructures/Graph", "Domain/Games/Life"),
+                new("Domain/Games/Life", "Relations/Maps"),
+                new("Relations/Maps", "Domain/Games/Life"),
             ]));
 
     // The read a structure is free to make since Program Y, closing a cycle: the cycle check is
@@ -38,11 +38,11 @@ public sealed partial class FolderCyclesTests
     [Fact]
     public void AcrossFamilies_FindsACycleThroughTheReadAStructureIsNowFreeToMake()
         => Assert.Contains(
-            "DataStructures/Associative/Intervals -> Algorithms/Sequences/Searching -> DataStructures/Associative/Intervals",
+            "Relations/Orders/Intervals -> Products/Sequences/Searching -> Relations/Orders/Intervals",
             AcrossFamilies(
             [
-                new("DataStructures/Associative/Intervals", "Algorithms/Sequences/Searching"),
-                new("Algorithms/Sequences/Searching", "DataStructures/Associative/Intervals"),
+                new("Relations/Orders/Intervals", "Products/Sequences/Searching"),
+                new("Products/Sequences/Searching", "Relations/Orders/Intervals"),
             ]));
 
     // An algorithm may use a mechanism, and the mechanism may then not be built from that algorithm.
@@ -61,11 +61,11 @@ public sealed partial class FolderCyclesTests
     [Fact]
     public void AcrossFamilies_FindsACycleThatReturnsThroughAnotherFolder()
         => Assert.Equal(
-            ["Domain/Games/Life -> DataStructures/Graph -> Relations/Graphs/Grids -> Domain/Games/Life"],
+            ["Domain/Games/Life -> Relations/Maps -> Relations/Graphs/Grids -> Domain/Games/Life"],
             AcrossFamilies(
             [
-                new("Domain/Games/Life", "DataStructures/Graph"),
-                new("DataStructures/Graph", "Relations/Graphs/Grids"),
+                new("Domain/Games/Life", "Relations/Maps"),
+                new("Relations/Maps", "Relations/Graphs/Grids"),
                 new("Relations/Graphs/Grids", "Domain/Games/Life"),
             ]).Where(cycle => cycle.StartsWith("Domain/", StringComparison.Ordinal)));
 }

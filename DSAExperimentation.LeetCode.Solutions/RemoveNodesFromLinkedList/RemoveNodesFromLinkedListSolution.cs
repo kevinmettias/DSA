@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures.Sequences.Linked;
-using RepoNodeStack = DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<DSAExperimentation.DataStructures.Sequences.Linked.SinglyLinkedListNode<int>>;
+using DSAExperimentation.Products.Sequences.Linked;
+using RepoNodeStack = DSAExperimentation.Products.Sequences.Deques.Stacks.Stack<DSAExperimentation.Products.Sequences.Linked.SinglyLinkedListNode<int>>;
 
 namespace DSAExperimentation.LeetCode.Solutions.RemoveNodesFromLinkedList;
 

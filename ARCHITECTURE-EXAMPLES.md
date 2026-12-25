@@ -26,7 +26,7 @@ the element type alone — no representation parameter at all, a strictly simple
 | `Relations/Orders/PriorityQueues/IHeapOrder.cs` | Topology | The ordering invariant (min vs. max), generic over `T` only |
 | `Relations/Orders/PriorityQueues/MinHeapOrder.cs`, `MaxHeapOrder.cs` | Topology | Closed-set witnesses of `IHeapOrder<T>` |
 | `Relations/Graphs/Acyclic/Forests/Trees/Complete/HeapArrayIndex.cs` | Representation | Pure `parent`/`left`/`right` index arithmetic — the array *is* a complete binary tree; parallels `GridChildren`'s coordinate arithmetic |
-| `DataStructures/Sequences/Arrays/HeapArray.cs` | Representation | The growable backing store |
+| `Products/Sequences/Arrays/HeapArray.cs` | Representation | The growable backing store |
 | `Relations/Graphs/Acyclic/Forests/Trees/Complete/Heaps/Heap.cs` | Operations | `Push`/`TryPop`/`TryPeek` — the sift walk that combines the arithmetic and the comparison; owns neither on its own |
 | `Relations/Orders/PriorityQueues/IPriorityQueue.cs` | Operations | The priority-queue relation a consumer is written against: insert, read the highest-priority element, remove it |
 | `Relations/Orders/PriorityQueues/IMeldablePriorityQueue.cs` | Operations | Meld, the refinement the linked heaps share: absorb another queue of the same kind, leaving it empty, refusing itself |
@@ -61,7 +61,7 @@ frontier is `Heap<(TNode Node, TWeight Priority), ByPriorityOrder<TNode,TWeight>
 `IHeapOrder<T>` down to "compare `.Priority`, ignore `.Node`" — the same projection move
 `EdgeTopologyAsGraphTopology` makes for `IGraphTopology`, just for a different domain's Topology
 witness. Note this doesn't violate "domain-scoped contracts": `ByPriorityOrder` *implements*
-`DataStructures.Heap`'s public `IHeapOrder<T>` as a client, the same way any consumer of a library
+`Heap`'s public `IHeapOrder<T>` as a client, the same way any consumer of a library
 type would — it isn't Graph reaching in to redefine or reuse Heap's own Representation.
 
 ### 4.1 The other containers
@@ -73,14 +73,14 @@ independently-pluggable Topology witness, because none needed one:
 
 | Structure | Representation | Operations | Notes |
 | --- | --- | --- | --- |
-| `DataStructures/Sequences/Arrays/` | itself (a manually-doubled `T[]`, held by `DynamicArrayStorage`, §14.3) | `Add`/`Insert`/`RemoveAt`/`Get`/`Set`, each with a `Try` form | No Topology axis at all — the only invariant is "how it's stored," which §5 step 2 classifies as Representation, not Topology |
-| `DataStructures/Sequences/Arrays/` | `IIndexedBuffer<Element>` — the neutral indexed-buffer vocabulary `DynamicArrayStorage` and `HeapArray` both meet: read or replace at a validated index, append, remove the last, with no bounds checking (the architecture review of 2026-12-04, its storage discussion); public, with `GrowableIndexedBuffer` and the caller-provided, non-growing `FixedIndexedBuffer` as struct witnesses a structure takes as a type argument |
-| `DataStructures/Sequences/Deques/Stacks/` | `DynamicArray<T>` (composed, not duplicated), or a singly linked store (`LinkedStack`) | `Push`/`TryPop`/`TryPeek` | A stack is a sequence plus a LIFO *access constraint* — an Operations-level restriction over an existing Representation, not a new physical layout. `LinkedStack` is the capability's second witness, proving the relation is representation-independent |
-| `DataStructures/Sequences/Circular/` (`CircularBuffer` + capacity witnesses) | a wraparound array (`_head`/`Count` masked by a power-of-two length, §20) | `TryPushFront`/`TryPushBack`, `TryPopFront`/`TryPopBack`, `TryPeekFront`/`TryPeekBack`, `IsFull` | A second, distinct Representation (wraparound, not flat) — earned by needing O(1) at *both* ends, which `DynamicArray`'s flat layout can't give the front. Its capacity is an injected invariant, unbounded or bounded at k (§20) |
-| `DataStructures/Sequences/Deques/` (`Deque` + `BoundedDeque` meeting `IDeque` and `IBoundedDeque`, and `LinkedDeque`, `IDeque`'s linked witness) | `CircularBuffer<T, …>` (derived, its capacity fixed) | `PushFront`/`PushBack` (`TryPush*` when bounded), `TryPopFront`/`TryPopBack`, `TryPeekFront`/`TryPeekBack` | Both ends of the buffer, unbounded or bounded: the configurations of §20 that keep every operation, so each is the buffer itself |
-| `DataStructures/Sequences/Deques/Queues/` (`Queue` + `BoundedQueue` + `LinkedQueue`) | `CircularBuffer<T, …>` (composed), or a singly linked store (`LinkedQueue`) | `Enqueue` (`TryEnqueue` when bounded), `TryDequeue`, `TryPeek`/`TryPeekRear` | FIFO is the buffer restricted to one end each — the same "sequence + constraint" relationship Stack has with `DynamicArray`, just against the wraparound Representation. `LinkedQueue` is the relation's second witness |
-| `DataStructures/Associative/` (`HashMap` + `HashMapEntry` + `HashMapStorage`) | bucket array + separate-chaining entries array with a free list | `Set`/`TryGetValue`/`TryRemove`/`HasKey` | The associative primitive from §2 in code: no Topology witness, because "at most one value per key" is what a map *is*, not a variable choice the way min-vs-max-heap is |
-| `DataStructures/Associative/` | `HashMap<T,bool>` (composed) | `TryAdd`/`Has`/`TryRemove` | Backed by `HashMap` the way `java.util.HashSet` is backed by `HashMap<E,Object>` — membership is "is this key present," so the value is an unused placeholder |
+| `Products/Sequences/Arrays/` | itself (a manually-doubled `T[]`, held by `DynamicArrayStorage`, §14.3) | `Add`/`Insert`/`RemoveAt`/`Get`/`Set`, each with a `Try` form | No Topology axis at all — the only invariant is "how it's stored," which §5 step 2 classifies as Representation, not Topology |
+| `Products/Sequences/Arrays/` | `IIndexedBuffer<Element>` — the neutral indexed-buffer vocabulary `DynamicArrayStorage` and `HeapArray` both meet: read or replace at a validated index, append, remove the last, with no bounds checking (the architecture review of 2026-12-04, its storage discussion); public, with `GrowableIndexedBuffer` and the caller-provided, non-growing `FixedIndexedBuffer` as struct witnesses a structure takes as a type argument |
+| `Products/Sequences/Deques/Stacks/` | `DynamicArray<T>` (composed, not duplicated), or a singly linked store (`LinkedStack`) | `Push`/`TryPop`/`TryPeek` | A stack is a sequence plus a LIFO *access constraint* — an Operations-level restriction over an existing Representation, not a new physical layout. `LinkedStack` is the capability's second witness, proving the relation is representation-independent |
+| `Products/Sequences/Circular/` (`CircularBuffer` + capacity witnesses) | a wraparound array (`_head`/`Count` masked by a power-of-two length, §20) | `TryPushFront`/`TryPushBack`, `TryPopFront`/`TryPopBack`, `TryPeekFront`/`TryPeekBack`, `IsFull` | A second, distinct Representation (wraparound, not flat) — earned by needing O(1) at *both* ends, which `DynamicArray`'s flat layout can't give the front. Its capacity is an injected invariant, unbounded or bounded at k (§20) |
+| `Products/Sequences/Deques/` (`Deque` + `BoundedDeque` meeting `IDeque` and `IBoundedDeque`, and `LinkedDeque`, `IDeque`'s linked witness) | `CircularBuffer<T, …>` (derived, its capacity fixed) | `PushFront`/`PushBack` (`TryPush*` when bounded), `TryPopFront`/`TryPopBack`, `TryPeekFront`/`TryPeekBack` | Both ends of the buffer, unbounded or bounded: the configurations of §20 that keep every operation, so each is the buffer itself |
+| `Products/Sequences/Deques/Queues/` (`Queue` + `BoundedQueue` + `LinkedQueue`) | `CircularBuffer<T, …>` (composed), or a singly linked store (`LinkedQueue`) | `Enqueue` (`TryEnqueue` when bounded), `TryDequeue`, `TryPeek`/`TryPeekRear` | FIFO is the buffer restricted to one end each — the same "sequence + constraint" relationship Stack has with `DynamicArray`, just against the wraparound Representation. `LinkedQueue` is the relation's second witness |
+| `Relations/Maps/` (`HashMap` + `HashMapEntry` + `HashMapStorage`) | bucket array + separate-chaining entries array with a free list | `Set`/`TryGetValue`/`TryRemove`/`HasKey` | The associative primitive from §2 in code: no Topology witness, because "at most one value per key" is what a map *is*, not a variable choice the way min-vs-max-heap is |
+| `Relations/Maps/` | `HashMap<T,bool>` (composed) | `TryAdd`/`Has`/`TryRemove` | Backed by `HashMap` the way `java.util.HashSet` is backed by `HashMap<E,Object>` — membership is "is this key present," so the value is an unused placeholder |
 
 `Stack`/`Queue` composing `DynamicArray`/`CircularBuffer` rather than each managing their own array
 is the point of this table made concrete: *a stack isn't a unique physical structure — it's a
@@ -98,9 +98,9 @@ now witness both endpoint relations — the array-backed `Stack` and `LinkedStac
 circular-buffer `Queue` and `LinkedQueue` — so each contract is proved
 representation-independent rather than asserted.
 
-## 9. Worked example: `Algorithms/Sequences/Searching/BinarySearch`
+## 9. Worked example: `Products/Sequences/Searching/BinarySearch`
 
-Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#9-worked-example-algorithmssequencessearchingbinarysearch).
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#9-worked-example-productssequencessearchingbinarysearch).
 
 `BinarySearch` is bound to a Representation contract that the searching algorithms define for
 themselves rather than one they are handed. Where `Heap` needed a Topology witness (`IHeapOrder`)
@@ -111,9 +111,9 @@ genuinely open to more than one physical layout.
 
 | File | Axis | Why |
 | --- | --- | --- |
-| [`DataStructures/Sequences/IRandomAccessSequence.cs`](DSAExperimentation/DataStructures/Sequences/IRandomAccessSequence.cs) | Representation | An indexable view over an already-sorted sequence, generic over the element type alone — the search's only physical-layout requirement |
-| [`ArraySequence.cs`](DSAExperimentation/DataStructures/Sequences/ArraySequence.cs), [`DynamicArraySequence.cs`](DSAExperimentation/DataStructures/Sequences/DynamicArraySequence.cs) | Representation | Two witnesses satisfying the O(1)-`Get` obligation above, for two different physical reasons; `OffsetSequence` (a window into an array) and `MatrixSequence` (a row-major matrix read as one run) are two more |
-| [`Algorithms/Sequences/Searching/BinarySearch.cs`](DSAExperimentation/Algorithms/Sequences/Searching/BinarySearch.cs) | Operations | `Find`/`LowerBound`/`UpperBound` — the bisection loop; owns no Representation witness |
+| [`Products/Sequences/IRandomAccessSequence.cs`](DSAExperimentation/Products/Sequences/IRandomAccessSequence.cs) | Representation | An indexable view over an already-sorted sequence, generic over the element type alone — the search's only physical-layout requirement |
+| [`ArraySequence.cs`](DSAExperimentation/Products/Sequences/ArraySequence.cs), [`DynamicArraySequence.cs`](DSAExperimentation/Products/Sequences/DynamicArraySequence.cs) | Representation | Two witnesses satisfying the O(1)-`Get` obligation above, for two different physical reasons; `OffsetSequence` (a window into an array) and `MatrixSequence` (a row-major matrix read as one run) are two more |
+| [`Products/Sequences/Searching/BinarySearch.cs`](DSAExperimentation/Products/Sequences/Searching/BinarySearch.cs) | Operations | `Find`/`LowerBound`/`UpperBound` — the bisection loop; owns no Representation witness |
 
 ### 9.1 Why sortedness is a law, not a Topology witness
 
@@ -177,9 +177,9 @@ Unlike `HeapArray<T>` (§4 — one implementation, so no interface, per §5's re
 `DynamicArraySequence<T>` — the interface's existence was earned from the start rather than deferred
 the way `IChildren` waited for `SparseArrayChildren` to justify it.
 
-`DynamicArraySequence<T>` composes `DataStructures.Sequences.Arrays.DynamicArray<T>` directly,
+`DynamicArraySequence<T>` composes `Products.Sequences.Arrays.DynamicArray<T>` directly,
 unmodified, and that is a distinct kind of cross-domain reuse. It isn't `ByPriorityOrder`
-implementing `DataStructures.Heap`'s public `IHeapOrder<T>` as a client (§4 — one domain implementing
+implementing `Heap`'s public `IHeapOrder<T>` as a client (§4 — one domain implementing
 another's interface without ever touching its Representation). It isn't `Stack`/`Queue` composing
 `DynamicArray<T>`/`Deque<T>` either (§4.1 — one container restricting another container's access).
 It is a contract owned by the search algorithms adapting another structure's own Representation
@@ -325,9 +325,9 @@ forest — composition over redesign, the same relationship `Stack`/`Queue` have
 `DynamicArray`/`Deque` (§4.1), and the same reason it has a folder of its own beside the type it
 composes. `Relations/Graphs/MinimumSpanningTrees/MinimumSpanningTree.Kruskal` is its consumer.
 
-## 11. Worked example: `Algorithms/Sequences/Sorting/MergeSort`
+## 11. Worked example: `Transformations/Sorting/MergeSort`
 
-Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#11-worked-example-algorithmssequencessortingmergesort).
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#11-worked-example-transformationssortingmergesort).
 
 `MergeSort` shows a capability refined by what an algorithm needs rather than by which family owns
 it. Both it and `BinarySearch` need indexed access to a sequence; only one of them needs to write it
@@ -335,10 +335,10 @@ back, so `BinarySearch` names the read level of one chain and `MergeSort` the wr
 
 | File | Axis | Why |
 | --- | --- | --- |
-| [`DataStructures/Sequences/IMutableRandomAccessSequence.cs`](DSAExperimentation/DataStructures/Sequences/IMutableRandomAccessSequence.cs) | Representation | Indexed get/set: the shared read contract `IRandomAccessSequence<T>` plus `Set` and its aliasing law (§11.2), which `MergeSort` names directly |
-| [`DataStructures/Sequences/ArrayIndexedSequence.cs`](DSAExperimentation/DataStructures/Sequences/ArrayIndexedSequence.cs), [`DynamicArrayIndexedSequence.cs`](DSAExperimentation/DataStructures/Sequences/DynamicArrayIndexedSequence.cs) | Representation | Two witnesses satisfying the doubled O(1) obligation, for the same two physical reasons `ArraySequence`/`DynamicArraySequence` already do |
-| [`Algorithms/Sequences/Sorting/SortBounds.cs`](DSAExperimentation/Algorithms/Sequences/Sorting/SortBounds.cs) | Operations-internal state | Groups the `[Low, High]` range being sorted — an immutable value bundle, not a mutable shared cursor, and not a Representation of the sequence (§13.6) |
-| [`Algorithms/Sequences/Sorting/MergeSort.cs`](DSAExperimentation/Algorithms/Sequences/Sorting/MergeSort.cs) | Operations | `Sort` — top-down recursive split/merge; `SortedCopy` runs it on a copy; owns neither witness |
+| [`Products/Sequences/IMutableRandomAccessSequence.cs`](DSAExperimentation/Products/Sequences/IMutableRandomAccessSequence.cs) | Representation | Indexed get/set: the shared read contract `IRandomAccessSequence<T>` plus `Set` and its aliasing law (§11.2), which `MergeSort` names directly |
+| [`Products/Sequences/ArrayIndexedSequence.cs`](DSAExperimentation/Products/Sequences/ArrayIndexedSequence.cs), [`DynamicArrayIndexedSequence.cs`](DSAExperimentation/Products/Sequences/DynamicArrayIndexedSequence.cs) | Representation | Two witnesses satisfying the doubled O(1) obligation, for the same two physical reasons `ArraySequence`/`DynamicArraySequence` already do |
+| [`Transformations/Sorting/SortBounds.cs`](DSAExperimentation/Transformations/Sorting/SortBounds.cs) | Operations-internal state | Groups the `[Low, High]` range being sorted — an immutable value bundle, not a mutable shared cursor, and not a Representation of the sequence (§13.6) |
+| [`Transformations/Sorting/MergeSort.cs`](DSAExperimentation/Transformations/Sorting/MergeSort.cs) | Operations | `Sort` — top-down recursive split/merge; `SortedCopy` runs it on a copy; owns neither witness |
 
 ### 11.1 One contract per capability: the sorting domain's refinement was folded
 
@@ -591,7 +591,7 @@ Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#14-worked-example-the-three-stora
 Three containers — `ContiguousGroupBuffer`, `HashMap`, `DynamicArray` — split their storage from
 their public operations, as `Heap`/`HeapArray` (§4) does. All three follow the same shape:
 **Storage owns raw, unchecked, non-throwing access; Operations owns bounds/precondition checks,
-throwing, and the one composed Storage field.** Both halves live under `DataStructures/<Structure>/`
+throwing, and the one composed Storage field.** Both halves live in the structure's own folder
 (§13.5), since none of the three has a capability interface to be generic over. A decomposition,
 unlike a file move, can change behaviour, so each is held by the full test suite, not only its own
 folder's tests.
@@ -603,8 +603,8 @@ Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#141-contiguousgroupbuffer).
 
 | File | Axis | Why |
 | --- | --- | --- |
-| `DataStructures/Sequences/Arrays/ContiguousGroupBufferStorage.cs` | Representation | the current group and its key; unchecked `HasCurrentKey`/`CurrentKey`/`CurrentGroupCount`/`AppendToCurrentGroup`/`SnapshotCurrentGroup`/`ClearCurrentGroup`/`SetCurrentKey`/`MarkCurrentKeyConsumed`/`ResetAll` |
-| `DataStructures/Sequences/Arrays/ContiguousGroupBuffer.cs` | Operations | `keyComparer`, `GetCurrentKey`/`ThrowMissingCurrentKey`, composes Storage |
+| `Products/Sequences/Arrays/ContiguousGroupBufferStorage.cs` | Representation | the current group and its key; unchecked `HasCurrentKey`/`CurrentKey`/`CurrentGroupCount`/`AppendToCurrentGroup`/`SnapshotCurrentGroup`/`ClearCurrentGroup`/`SetCurrentKey`/`MarkCurrentKeyConsumed`/`ResetAll` |
+| `Products/Sequences/Arrays/ContiguousGroupBuffer.cs` | Operations | `keyComparer`, `GetCurrentKey`/`ThrowMissingCurrentKey`, composes Storage |
 
 `MarkCurrentKeyConsumed` deliberately clears only `HasCurrentKey`, leaving the stale `CurrentKey`
 value in place (only `Reset` clears both) — `Flush`'s behaviour, which has a test of its own.
@@ -615,10 +615,10 @@ Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#142-hashmap).
 
 | File | Axis | Why |
 | --- | --- | --- |
-| `DataStructures/Associative/HashMapStorage.cs` | Representation | bucket array + separate-chaining entries array + free list; owns `Grow`/`RehashEntryInto`/`CreateEmptyBuckets`/`AllocateEntrySlot` (none touch the comparer) and `Insert(hashCode,key,value)` |
-| `DataStructures/Associative/HashMapEntry.cs` | Representation | one chained entry, beside Storage |
-| `DataStructures/Associative/HashMap.cs` | Operations | `_comparer`; `TryUpdateExisting`/`FindEntryIndex`/`TryRemove`'s chain-walk loops, reading each step via raw Storage accessors (`BucketHead`/`Entry`) |
-| `DataStructures/Associative/HashMapLiveEntries.cs`, `HashMapLiveEntriesEnumerator.cs` | Representation (a view) | the live, allocation-free walk beside the `Keys`/`Values` snapshots: ref structs over Storage, the same bucket-chain order, no comparer; Storage's version stamp, moved by `Insert` and `Unlink` but not by a value replaced in place, ends a walk once a key is added or removed |
+| `Relations/Maps/HashMapStorage.cs` | Representation | bucket array + separate-chaining entries array + free list; owns `Grow`/`RehashEntryInto`/`CreateEmptyBuckets`/`AllocateEntrySlot` (none touch the comparer) and `Insert(hashCode,key,value)` |
+| `Relations/Maps/HashMapEntry.cs` | Representation | one chained entry, beside Storage |
+| `Relations/Maps/HashMap.cs` | Operations | `_comparer`; `TryUpdateExisting`/`FindEntryIndex`/`TryRemove`'s chain-walk loops, reading each step via raw Storage accessors (`BucketHead`/`Entry`) |
+| `Relations/Maps/HashMapLiveEntries.cs`, `HashMapLiveEntriesEnumerator.cs` | Representation (a view) | the live, allocation-free walk beside the `Keys`/`Values` snapshots: ref structs over Storage, the same bucket-chain order, no comparer; Storage's version stamp, moved by `Insert` and `Unlink` but not by a value replaced in place, ends a walk once a key is added or removed |
 
 The split point here isn't read/write the way `DynamicArray`'s is (§14.3) — it's "needs the
 comparer" vs. "doesn't." `Storage.Insert` absorbs the whole grow-if-needed → recompute-bucket →
@@ -648,8 +648,8 @@ Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#143-dynamicarray).
 
 | File | Axis | Why |
 | --- | --- | --- |
-| `DataStructures/Sequences/Arrays/DynamicArrayStorage.cs` | Representation | `_items: T[]`; own `Count`; unchecked `Get`/`Set`/`Add`/`InsertAt`/`RemoveAt` (assume the caller already validated the index); private `EnsureCapacity` |
-| `DataStructures/Sequences/Arrays/DynamicArray.cs` | Operations | `IsValidIndex`/`ThrowIndexOutOfRange` and the `IndexOutOfRangeMessage` constant; bounds-checked `Get`/`Set`/`RemoveAt`/`Insert` and their `Try` forms delegate to Storage after validation |
+| `Products/Sequences/Arrays/DynamicArrayStorage.cs` | Representation | `_items: T[]`; own `Count`; unchecked `Get`/`Set`/`Add`/`InsertAt`/`RemoveAt` (assume the caller already validated the index); private `EnsureCapacity` |
+| `Products/Sequences/Arrays/DynamicArray.cs` | Operations | `IsValidIndex`/`ThrowIndexOutOfRange` and the `IndexOutOfRangeMessage` constant; bounds-checked `Get`/`Set`/`RemoveAt`/`Insert` and their `Try` forms delegate to Storage after validation |
 
 The highest fan-out of the three: `Stack`, `Sequence.DynamicArraySequence`, and
 `Sequence.DynamicArrayIndexedSequence` all compose it, and none calls anything beyond
@@ -685,7 +685,7 @@ not merely its sources. A root-seeded walk (`Reduce.Graph`, `ConnectedComponents
 needs one representative per component, because it discovers descendants transitively through
 `GetChildren`. Kahn's algorithm can't work that way — it needs every vertex's true in-degree
 before the first node is ever dequeued, and there is no reverse-adjacency contract anywhere in
-`DataStructures/Graph/Contracts/**` (no way to ask a node for its parents), so nothing here could
+`Relations/Graphs/` (no way to ask a node for its parents), so nothing here could
 discover a missing vertex even if it wanted to.
 
 The two ways to violate this precondition fail differently. Omitting a *descendant* self-detects:
@@ -809,9 +809,9 @@ Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#165-the-index-map-stays-a-plain-d
 
 `KeyedDisjointSet<TKey>` (§10.4) looks like the obvious precedent for translating between `TNode`
 and a dense int index — it composes this repo's own `HashMap<TKey,int>` rather than the BCL
-`Dictionary`, per §7's self-hosting rule. But that precedent is for a `DataStructures/`-tier
+`Dictionary`, per §7's self-hosting rule. But that precedent is for a
 *reusable wrapper type*, meant to be constructed, held, and queried repeatedly by a caller.
-`DenseDistanceMatrix.BuildIndex`'s map is `Algorithms/`-tier *local scratch state*, built and
+`DenseDistanceMatrix.BuildIndex`'s map is *local scratch state*, built and
 discarded inside one call — the same bucket `ShortestPath.Distances` and `TopologicalSort.inDegree`
 occupy, both of which use a plain BCL `Dictionary`. The distinction is lifetime and ownership, not
 "is this a `TKey`-to-`int` map" — two structurally identical maps land in different buckets because

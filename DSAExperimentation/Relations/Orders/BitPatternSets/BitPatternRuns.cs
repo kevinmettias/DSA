@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures;
-using DSAExperimentation.DataStructures.Associative.Bitwise;
+using DSAExperimentation.Relations.Maps.Bitwise;
+using DSAExperimentation.Values;
 
 namespace DSAExperimentation.Relations.Orders.BitPatternSets;
 

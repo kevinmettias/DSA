@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.Associative;
+using DSAExperimentation.Relations.Maps;
 
 namespace DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries;
 

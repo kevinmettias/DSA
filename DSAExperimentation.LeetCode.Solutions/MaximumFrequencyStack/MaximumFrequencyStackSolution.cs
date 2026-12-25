@@ -1,6 +1,6 @@
-using DSAExperimentation.DataStructures.Associative;
+using DSAExperimentation.Relations.Maps;
 
-using RepoStack = DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<int>;
+using RepoStack = DSAExperimentation.Products.Sequences.Deques.Stacks.Stack<int>;
 
 namespace DSAExperimentation.LeetCode.Solutions.MaximumFrequencyStack;
 

@@ -1,8 +1,8 @@
-using DSAExperimentation.DataStructures.Associative;
 using DSAExperimentation.Domain.Language.English;
 using DSAExperimentation.Experiments.Declarations;
 using DSAExperimentation.Relations.Graphs.Hamming;
 using DSAExperimentation.Relations.Graphs.ShortestPaths.Hamming;
+using DSAExperimentation.Relations.Maps;
 
 namespace DSAExperimentation.Experiments.Families.Graphs;
 

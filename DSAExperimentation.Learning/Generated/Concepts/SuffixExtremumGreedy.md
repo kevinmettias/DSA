@@ -68,7 +68,7 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 A type's line names the curation that claims it, the derived count of enrolled
 strategies whose code reaches it, or both.
 
-- `DSAExperimentation.DataStructures.Sequences.Arrays.DynamicArray`1` — named by the curated implementation relationship (DSAExperimentation/DataStructures/Sequences/Arrays/DynamicArray.cs); reached by 163 enrolled strategies (derived)
+- `DSAExperimentation.Products.Sequences.Arrays.DynamicArray`1` — named by the curated implementation relationship (DSAExperimentation/Products/Sequences/Arrays/DynamicArray.cs); reached by 163 enrolled strategies (derived)
 
 ## Experiments
 

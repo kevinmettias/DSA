@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.Capabilities.RangeQueries;
+using DSAExperimentation.Operations.Aggregation;
 
 namespace DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Ancestry;
 

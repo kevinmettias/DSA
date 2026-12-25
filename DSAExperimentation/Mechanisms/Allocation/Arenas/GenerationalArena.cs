@@ -1,6 +1,6 @@
-using DSAExperimentation.DataStructures;
-using DSAExperimentation.DataStructures.Capabilities.Identity;
 using DSAExperimentation.Mechanisms.Allocation;
+using DSAExperimentation.Products.Sequences.Arrays;
+using DSAExperimentation.Values.Identity;
 
 namespace DSAExperimentation.Mechanisms.Allocation.Arenas;
 

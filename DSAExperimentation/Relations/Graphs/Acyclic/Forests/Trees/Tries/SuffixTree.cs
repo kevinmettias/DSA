@@ -1,11 +1,5 @@
-using DSAExperimentation.DataStructures.Capabilities.SubstringIndexes;
-
-// A plain "using DSAExperimentation.DataStructures.Sequences.Text;" plus a bare SuffixArray reference
-// hits CS0118 ("SuffixArray is a namespace but is used like a type") from any file outside that
-// namespace's own folder - the ARCHITECTURE.md §10.3/§15.3 namespace-segment/type-name collision,
-// triggered here by a genuine cross-domain composition rather than same-namespace self-reference
-// (which never collides, see RollingHash.cs referencing RollingHash from within its own namespace).
-using SuffixArrayStructure = DSAExperimentation.DataStructures.Sequences.Text.SuffixArray;
+using DSAExperimentation.Products.Sequences.Substrings;
+using DSAExperimentation.Products.Sequences.Text;
 using SuffixWalk = DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.TrieWalk<
     DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.SuffixTreeNode,
     DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.HashedNodeChildren<
@@ -64,7 +58,7 @@ public sealed class SuffixTree
     private readonly SuffixTreeNode _root;
 
     public SuffixTree(ReadOnlySpan<char> text)
-        : this(text, new SuffixArrayStructure(text))
+        : this(text, new SuffixArray(text))
     {
     }
 
@@ -72,7 +66,7 @@ public sealed class SuffixTree
     // precondition, the same shape as RollingHash's own cross-instance lane/comparer law. The
     // children are keyed by exact character, so a comparer that calls two characters equal would
     // hand this build common prefixes the tree cannot branch on.
-    public SuffixTree(ReadOnlySpan<char> text, SuffixArrayStructure suffixArray)
+    public SuffixTree(ReadOnlySpan<char> text, SuffixArray suffixArray)
     {
         _text = text.ToString();
         _root = BuildFromSuffixArray(_text, suffixArray);
@@ -221,7 +215,7 @@ public sealed class SuffixTree
     /// Reads the suffix array, with its common prefix lengths, off the tree's leaves.
     /// </summary>
     /// <returns>The suffix array of the text, under the default comparer's ordinal order.</returns>
-    public SuffixArrayStructure ToSuffixArray()
+    public SuffixArray ToSuffixArray()
     {
         var walk = new SortedLeafWalk(_text.Length);
         var pending = new Stack<(SuffixTreeNode Node, int Depth)>();
@@ -240,7 +234,7 @@ public sealed class SuffixTree
             PushChildrenInReverseOrder(pending, node, depth);
         }
 
-        return new SuffixArrayStructure(walk.Suffixes, walk.NeighbourPrefixes);
+        return new SuffixArray(walk.Suffixes, walk.NeighbourPrefixes);
     }
 
     // Largest character first, so the smallest is popped first.
@@ -263,7 +257,7 @@ public sealed class SuffixTree
     // internal" case - no special code needed, see SuffixTreeNode's own doc comment) or requires
     // splitting the edge just popped past (see SplitEdge). Each path node carries the rank of the
     // first suffix below it, so a node leaving the path knows how many suffixes it holds.
-    private static SuffixTreeNode BuildFromSuffixArray(string text, SuffixArrayStructure suffixArray)
+    private static SuffixTreeNode BuildFromSuffixArray(string text, SuffixArray suffixArray)
     {
         var context = new BuildContext(
             text, suffixArray.Suffixes, suffixArray.LongestCommonPrefixArray);

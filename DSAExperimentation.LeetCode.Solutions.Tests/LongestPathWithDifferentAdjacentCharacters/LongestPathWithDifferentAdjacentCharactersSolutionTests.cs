@@ -2,7 +2,7 @@ using DSAExperimentation.LeetCode.Solutions.LongestPathWithDifferentAdjacentChar
 
 namespace DSAExperimentation.LeetCode.Solutions.Tests.LongestPathWithDifferentAdjacentCharacters;
 
-// Harness only. The tree is DataStructures' ParentArrayTree/RootedTreeNode and both
+// Harness only. The tree is the library's ParentArrayTree/RootedTreeNode and both
 // strategies are LongestPathWithDifferentAdjacentCharactersSolution's - this file
 // just pins them to the same cases, which is what proves the O(n) fold agrees
 // with the O(n^2) recomputing walk the benchmark measures it against.

@@ -17,7 +17,7 @@ namespace DSAExperimentation.Learning.Relationships;
 internal static class IncrementalAggregationRelationships
 {
     private const string PrefixTotalsSource =
-        "DSAExperimentation/DataStructures/Sequences/Aggregates/PrefixSums.cs";
+        "DSAExperimentation/Products/Sequences/Aggregates/PrefixSums.cs";
 
     private const string SegmentTreeSource =
         "DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Binary/Segment/SegmentTree.cs";

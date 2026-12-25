@@ -1,11 +1,11 @@
-using DSAExperimentation.DataStructures.Associative;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees;
 using DSAExperimentation.Relations.Graphs.Traversal.DepthFirst;
+using DSAExperimentation.Relations.Maps;
 
 namespace DSAExperimentation.LeetCode.Solutions.SmallestMissingGeneticValueInEachSubtree;
 
 // LeetCode 2003. Smallest Missing Genetic Value in Each Subtree: parents[] encodes
-// a rooted family tree (DataStructures' own ParentArrayTree shape) and nums[] gives
+// a rooted family tree (the library's own ParentArrayTree shape) and nums[] gives
 // each node a distinct genetic value in [1, 100000]. For every node, report the
 // smallest genetic value from 1 upwards that its subtree does NOT contain - the mex
 // of the subtree's value set.

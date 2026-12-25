@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures;
 using DSAExperimentation.Mechanisms.Allocation;
+using DSAExperimentation.Products.Sequences.Arrays;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps;
 using DSAExperimentation.Relations.Orders.PriorityQueues;
 

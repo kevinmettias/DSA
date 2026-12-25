@@ -1,7 +1,7 @@
-using DSAExperimentation.DataStructures.Associative;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Traversal.BreadthFirst;
 using DSAExperimentation.Relations.Graphs.Traversal.BreadthFirst;
+using DSAExperimentation.Relations.Maps;
 
 namespace DSAExperimentation.LeetCode.Solutions.PopulatingNextRightPointersInEachNodeII;
 

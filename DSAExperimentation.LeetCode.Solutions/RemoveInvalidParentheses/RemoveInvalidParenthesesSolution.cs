@@ -1,6 +1,6 @@
-using DSAExperimentation.DataStructures.Associative;
-using RepoQueue = DSAExperimentation.DataStructures.Sequences.Deques.Queues.Queue<string>;
-using RepoStack = DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<char>;
+using DSAExperimentation.Relations.Maps;
+using RepoQueue = DSAExperimentation.Products.Sequences.Deques.Queues.Queue<string>;
+using RepoStack = DSAExperimentation.Products.Sequences.Deques.Stacks.Stack<char>;
 
 namespace DSAExperimentation.LeetCode.Solutions.RemoveInvalidParentheses;
 

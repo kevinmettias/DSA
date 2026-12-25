@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.Associative;
+using DSAExperimentation.Relations.Orders.Frontiers;
 
 namespace DSAExperimentation.Domain.Mathematics.Measure;
 

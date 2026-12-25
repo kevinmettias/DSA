@@ -1,5 +1,5 @@
 using DSAExperimentation.LeetCode.Solutions.MaximumSumOfMNonOverlappingSubarraysI;
-using DSAExperimentation.DataStructures.Sequences.Deques;
+using DSAExperimentation.Products.Sequences.Deques;
 
 namespace DSAExperimentation.LeetCode.Solutions.MaximumSumOfMNonOverlappingSubarraysII;
 

@@ -1,7 +1,7 @@
-using DSAExperimentation.Algorithms.Sequences.SlidingWindow;
-using DSAExperimentation.DataStructures.Sequences.Deques;
 using DSAExperimentation.Experiments.Declarations;
 using DSAExperimentation.Experiments.Families.Sequences;
+using DSAExperimentation.Products.Sequences.Deques;
+using DSAExperimentation.Products.Sequences.SlidingWindow;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
 

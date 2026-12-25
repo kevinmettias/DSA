@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures.Sequences;
 using DSAExperimentation.LeetCode.Solutions.MaximumStrongPairXORII;
+using DSAExperimentation.Products.Sequences;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries;
 
 namespace DSAExperimentation.LeetCode.Solutions.MaximumStrongPairXORI;

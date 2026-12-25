@@ -1,8 +1,8 @@
-using DSAExperimentation.DataStructures.Sequences.Arrays;
-using DSAExperimentation.DataStructures.Sequences.Deques;
-using DSAExperimentation.DataStructures.Sequences.Deques.Stacks;
 using DSAExperimentation.Experiments.Declarations;
-using DsaStack = DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<int>;
+using DSAExperimentation.Products.Sequences.Arrays;
+using DSAExperimentation.Products.Sequences.Deques;
+using DSAExperimentation.Products.Sequences.Deques.Stacks;
+using DsaStack = DSAExperimentation.Products.Sequences.Deques.Stacks.Stack<int>;
 
 namespace DSAExperimentation.Experiments.Families.Sequences;
 

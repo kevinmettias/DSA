@@ -88,7 +88,7 @@ what the index derives from the code about it: the library types declaring it am
 interfaces, and the contracts that refine it.
 
 - `DSAExperimentation.Relations.Graphs.ITrySuccessor`1` — stated in `DSAExperimentation/Relations/Graphs/ITrySuccessor.cs`
-  - implemented by `DSAExperimentation.DataStructures.Sequences.Linked.LinkedSuccessors`2`, `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickQueryTreeParent`, `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickUpdateTreeParent`, `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Positional.PositionalForest`, `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.TreeShapeCheck+ArrayParents`
+  - implemented by `DSAExperimentation.Products.Sequences.Linked.LinkedSuccessors`2`, `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickQueryTreeParent`, `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickUpdateTreeParent`, `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Positional.PositionalForest`, `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.TreeShapeCheck+ArrayParents`
   - refined by `DSAExperimentation.Relations.Graphs.Acyclic.Forests.IParentStep`1`
 
 ## Implementations
@@ -96,10 +96,10 @@ interfaces, and the contracts that refine it.
 A type's line names the curation that claims it, the derived count of enrolled
 strategies whose code reaches it, or both.
 
-- `DSAExperimentation.DataStructures.Sequences.Linked.DoublyLinkedPredecessors`1` — named by the curated implementation relationship (DSAExperimentation/DataStructures/Sequences/Linked/DoublyLinkedPredecessors.cs)
-- `DSAExperimentation.DataStructures.Sequences.Linked.LinkedNode`2` — named by the curated implementation relationship (DSAExperimentation/DataStructures/Sequences/Linked/LinkedNode.cs); reached by 91 enrolled strategies (derived)
-- `DSAExperimentation.DataStructures.Sequences.Linked.LinkedSuccessors`2` — named by the curated implementation relationship (DSAExperimentation/DataStructures/Sequences/Linked/LinkedSuccessors.cs); reached by 4 enrolled strategies (derived)
-- `DSAExperimentation.DataStructures.Sequences.Linked.RandomPointerSuccessors`1` — named by the curated implementation relationship (DSAExperimentation/DataStructures/Sequences/Linked/RandomPointerSuccessors.cs)
+- `DSAExperimentation.Products.Sequences.Linked.DoublyLinkedPredecessors`1` — named by the curated implementation relationship (DSAExperimentation/Products/Sequences/Linked/DoublyLinkedPredecessors.cs)
+- `DSAExperimentation.Products.Sequences.Linked.LinkedNode`2` — named by the curated implementation relationship (DSAExperimentation/Products/Sequences/Linked/LinkedNode.cs); reached by 91 enrolled strategies (derived)
+- `DSAExperimentation.Products.Sequences.Linked.LinkedSuccessors`2` — named by the curated implementation relationship (DSAExperimentation/Products/Sequences/Linked/LinkedSuccessors.cs); reached by 4 enrolled strategies (derived)
+- `DSAExperimentation.Products.Sequences.Linked.RandomPointerSuccessors`1` — named by the curated implementation relationship (DSAExperimentation/Products/Sequences/Linked/RandomPointerSuccessors.cs)
 
 ## Experiments
 

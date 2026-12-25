@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures.Associative.Probabilistic;
 using DSAExperimentation.Mechanisms.Caches;
+using DSAExperimentation.Relations.Maps.Probabilistic;
 
 namespace DSAExperimentation.Tests.Mechanisms.Caches;
 

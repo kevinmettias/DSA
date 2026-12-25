@@ -33,8 +33,8 @@ internal static class MaximumPointsAfterCollectingCoinsFromAllNodesSolution
     private static List<int>[] BuildAdjacency(int nodeCount, int[][] edges) =>
         LeetCodeAdjacency.ZeroBased<List<int>, NeighborIdSlots>(nodeCount, edges, new NeighborIdSlots());
 
-    // Composed: edges[] rooted at node 0 by DataStructures' EdgeListTree,
-    // materialized as DataStructures' RootedTreeNode/RootedTreeTopology
+    // Composed: edges[] rooted at node 0 by the library's EdgeListTree,
+    // materialized as the library's RootedTreeNode/RootedTreeTopology
     // (the same parent-array tree CountWaysToBuildRoomsInAnAntColonySolution builds),
     // then folded bottom-up with TreeFold closed over CoinPointsAlgebra - each
     // node's Combine produces its whole per-halving-level table in one pass, so no

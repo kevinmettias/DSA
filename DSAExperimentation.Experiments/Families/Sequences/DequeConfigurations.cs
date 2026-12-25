@@ -1,7 +1,7 @@
-using DSAExperimentation.DataStructures.Sequences.Deques;
-using DSAExperimentation.DataStructures.Sequences.Deques.Stacks;
 using DSAExperimentation.Experiments.Declarations;
-using ArrayStack = DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<int>;
+using DSAExperimentation.Products.Sequences.Deques;
+using DSAExperimentation.Products.Sequences.Deques.Stacks;
+using ArrayStack = DSAExperimentation.Products.Sequences.Deques.Stacks.Stack<int>;
 
 namespace DSAExperimentation.Experiments.Families.Sequences;
 

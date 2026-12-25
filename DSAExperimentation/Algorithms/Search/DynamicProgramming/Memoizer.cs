@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.Capabilities.Properties;
+using DSAExperimentation.Relations.Maps;
 
 namespace DSAExperimentation.Algorithms.Search.DynamicProgramming;
 
@@ -30,9 +30,9 @@ namespace DSAExperimentation.Algorithms.Search.DynamicProgramming;
 // per §16.5's own test ("lifetime and ownership, not 'is this a TKey-to-int map'"),
 // the cache here is built at the top of one Memoize call and discarded when it
 // returns, never constructed by or exposed to the caller across multiple calls, the
-// same Algorithms/-tier scratch-state bucket ShortestPath.Distances and
-// TopologicalSort.inDegree already occupy - not KeyedDisjointSet's DataStructures/-
-// tier reusable wrapper.
+// same scratch-state bucket ShortestPath.Distances and
+// TopologicalSort.inDegree already occupy - not KeyedDisjointSet's
+// reusable wrapper.
 //
 // API shape: the recurrence is a named type, IRecurrence<TState,TResult>, whose single
 // method is the whole of what a recurrence owes this engine - Replay(state, rest)

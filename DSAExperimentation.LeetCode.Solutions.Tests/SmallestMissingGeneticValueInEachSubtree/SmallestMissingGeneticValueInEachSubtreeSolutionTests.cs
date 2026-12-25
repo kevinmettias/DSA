@@ -3,7 +3,7 @@ using DSAExperimentation.LeetCode.Solutions.SmallestMissingGeneticValueInEachSub
 namespace DSAExperimentation.LeetCode.Solutions.Tests.SmallestMissingGeneticValueInEachSubtree;
 
 // Harness only. Both strategies are SmallestMissingGeneticValueInEachSubtreeSolution's
-// and the tree they walk is DataStructures' ParentArrayTree - this file just pins them
+// and the tree they walk is the library's ParentArrayTree - this file just pins them
 // to the two the pre-migration test carried. The
 // subtree-rescan baseline was previously untested scaffolding inlined in the benchmark;
 // it gets the same coverage as the composed walk here for the first time.

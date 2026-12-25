@@ -6,7 +6,7 @@ using DSAExperimentation.Relations.Graphs.Traversal.DepthFirst;
 namespace DSAExperimentation.LeetCode.Solutions.MaximumGeneticDifferenceQuery;
 
 // LeetCode 1938. Maximum Genetic Difference Query: parents[] encodes a rooted tree
-// (DataStructures' own ParentArrayTree shape, except LC lets the -1 root sit at any
+// (the library's own ParentArrayTree shape, except LC lets the -1 root sit at any
 // index, not only 0) and a node's genetic value is its own id. Each query
 // [node, val] asks for the largest val XOR x over every x on the root-to-node path,
 // inclusive.

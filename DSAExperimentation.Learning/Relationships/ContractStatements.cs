@@ -1,14 +1,14 @@
 using DSAExperimentation.Algorithms.Search.Backtracking;
 using DSAExperimentation.Algorithms.Search.BranchAndBound;
 using DSAExperimentation.Algorithms.Search.DynamicProgramming;
-using DSAExperimentation.DataStructures.Capabilities.Prefixes;
-using DSAExperimentation.DataStructures.Capabilities.RangeQueries;
 using DSAExperimentation.Domain.Mathematics.Algebra.Monoids;
 using DSAExperimentation.Learning.Concepts;
 using DSAExperimentation.Learning.Model;
+using DSAExperimentation.Operations.Aggregation;
 using DSAExperimentation.Relations.Graphs;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps;
 using DSAExperimentation.Relations.Orders.OrderedSets;
+using DSAExperimentation.Relations.Orders.Prefixes;
 using DSAExperimentation.Relations.Orders.PriorityQueues;
 using BinaryHeapConcept = DSAExperimentation.Learning.Concepts.BinaryHeap;
 using PriorityQueueConcept = DSAExperimentation.Learning.Concepts.PriorityQueue;
@@ -50,11 +50,11 @@ internal static class ContractStatements
         Relationship.States(
             typeof(IRangeQuery<>),
             typeof(RangeAggregation),
-            "DSAExperimentation/DataStructures/Capabilities/RangeQueries/IRangeQuery.cs"),
+            "DSAExperimentation/Operations/Aggregation/IRangeQuery.cs"),
         Relationship.States(
             typeof(IPrefixSet),
             typeof(PrefixKeyIndex),
-            "DSAExperimentation/DataStructures/Capabilities/Prefixes/IPrefixSet.cs"),
+            "DSAExperimentation/Relations/Orders/Prefixes/IPrefixSet.cs"),
         Relationship.States(
             typeof(IRecurrence<,>),
             typeof(MemoizedRecurrence),

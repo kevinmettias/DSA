@@ -1,5 +1,5 @@
-using DSAExperimentation.Algorithms.Sequences.Searching;
-using RepoDeque = DSAExperimentation.DataStructures.Sequences.Deques.Deque<int>;
+using DSAExperimentation.Products.Sequences.Searching;
+using RepoDeque = DSAExperimentation.Products.Sequences.Deques.Deque<int>;
 
 namespace DSAExperimentation.LeetCode.Solutions.MaximumNumberOfTasksYouCanAssign;
 

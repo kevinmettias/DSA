@@ -1,8 +1,8 @@
-using DSAExperimentation.DataStructures.Associative.Spatial;
 using DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups;
 using DSAExperimentation.Domain.Mathematics.Topology;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Spatial;
+using DSAExperimentation.Relations.Spaces;
 
 namespace DSAExperimentation.Tests.Domain.Mathematics.Topology;
 

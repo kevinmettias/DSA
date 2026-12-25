@@ -1,7 +1,7 @@
-using DSAExperimentation.Algorithms.Sequences.SlidingWindow;
-using DSAExperimentation.DataStructures.Capabilities.Windows;
 using DSAExperimentation.Experiments.Declarations;
 using DSAExperimentation.Experiments.Families.Windows;
+using DSAExperimentation.Operations.Aggregation;
+using DSAExperimentation.Products.Sequences.SlidingWindow;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
 

@@ -1,7 +1,7 @@
-using DSAExperimentation.DataStructures;
-using DSAExperimentation.DataStructures.Sequences;
-using DSAExperimentation.DataStructures.Sequences.Arrays;
-using DSAExperimentation.Algorithms.Sequences.Searching;
+using DSAExperimentation.Products.Sequences;
+using DSAExperimentation.Products.Sequences.Arrays;
+using DSAExperimentation.Products.Sequences.Searching;
+using DSAExperimentation.Values;
 
 namespace DSAExperimentation.LeetCode.Solutions.ExamRoom;
 

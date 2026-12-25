@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures.Capabilities.Prefixes;
 using DSAExperimentation.LeetCode.Solutions.ImplementTrie;
+using DSAExperimentation.Relations.Orders.Prefixes;
 using DSAExperimentation.Tests.Relations.Graphs.Acyclic.Forests.Trees.Tries;
 
 namespace DSAExperimentation.LeetCode.Solutions.Tests.ImplementTrie;

@@ -1,4 +1,4 @@
-using FlipStartQueue = DSAExperimentation.DataStructures.Sequences.Deques.Queues.Queue<int>;
+using FlipStartQueue = DSAExperimentation.Products.Sequences.Deques.Queues.Queue<int>;
 
 namespace DSAExperimentation.LeetCode.Solutions.MinimumOperationsToMakeBinaryArrayElementsEqualToOneI;
 

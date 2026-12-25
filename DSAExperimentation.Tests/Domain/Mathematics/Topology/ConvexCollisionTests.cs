@@ -1,5 +1,5 @@
 using DSAExperimentation.Domain.Mathematics.Topology;
-using DSAExperimentation.DataStructures.Associative.Spatial;
+using DSAExperimentation.Relations.Spaces;
 
 namespace DSAExperimentation.Tests.Domain.Mathematics.Topology;
 

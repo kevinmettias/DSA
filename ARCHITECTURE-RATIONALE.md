@@ -231,7 +231,7 @@ code and reviewed against this document, follow.
 Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#191-monotonicdeque-a-window-order-not-a-heap-order-or-an-element-algebra).
 
 Fifteen solutions kept a `Deque<int>` of indices, popping from the back every entry the new value
-dominated and from the front every index the window had passed. `DataStructures/Sequences/Deques/Monotonic/`
+dominated and from the front every index the window had passed. `Products/Sequences/Deques/Monotonic/`
 does it once, storing each key beside its position so a key computed on the fly (`dp[i]`, `y - x`)
 needs no array to be read back from. Positions must be pushed in non-decreasing order, a
 precondition law. Like Queue and Stack, it sits in a folder of its own beside the structure it
@@ -259,7 +259,7 @@ value, for the reasons §19.8 measured.
 
 Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#192-prefixsums-a-consumer-of-the-group-chain-with-a-view-rather-than-an-interface).
 
-`DataStructures/Sequences/Aggregates/` is the static sibling of `FenwickTree`: running totals under an
+`Products/Sequences/Aggregates/` is the static sibling of `FenwickTree`: running totals under an
 `IAbelianGroup` (§11.4), answering an inclusive range by one `Invert`. It joins the element-algebra
 chain as a consumer and adds no contract to it. It is a sealed class that *exposes* an
 `ArraySequence` view, `Totals`, for `BinarySearch`, rather than implementing
@@ -283,10 +283,8 @@ ragged matrix is refused. It has no `Totals` view, because no caller binary-sear
 Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#193-compressedcoordinates-a-data-structure-by-shape-filed-by-what-it-composes).
 
 The sorted distinct values of an input, ranked so a Fenwick or segment tree can be sized by `Count`
-and indexed by rank. By §5 step 7 it would be a data structure, hardwired to its one array. It
-builds with `MergeSort` and answers with `BinarySearch`, though, so it lives in `Algorithms/Sequences/Searching/`
-for the reason `HammingDistances` lives in `Algorithms/` (§17.6): in `DataStructures/` it would
-invert the tiers. `RankOf` throws for a value the set was not built from. A caller ranking a derived
+and indexed by rank. It builds with `MergeSort` and answers with `BinarySearch`, and lives in
+`Products/Sequences/Searching/`, because after construction all it does is bisect. `RankOf` throws for a value the set was not built from. A caller ranking a derived
 value finds out at once instead of reading a neighbour's slot, and `LowerBound`/`UpperBound` stay
 for thresholds that need not be members.
 
@@ -318,16 +316,16 @@ composite-modulus binomial table belongs in the library before more solutions ha
 Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#196-the-alphabet-one-contract-and-its-presets-by-language).
 
 `LowercaseAlphabet` was declared beside `LowercaseTrieNode`, while twenty-two solutions declared their
-own `AlphabetSize = 26`. It moved to the root of `DataStructures/` and gained `IndexOf`/`LetterAt`,
+own `AlphabetSize = 26`. It moved to a folder every structure could read and gained `IndexOf`/`LetterAt`,
 which throw outside the alphabet rather than return -1, because a wrong slot silently reads another
 letter's count. An uppercase twin followed for LC 424 and LC 621, and `LetterNumbers` and
 `EnglishVowels` each restated part of the same alphabet. The owner asked for one general alphabet,
 covering both cases and usable for other languages, built by composition (2026-11-02):
 
-- **The contract is tier 1.** `DataStructures/Associative/Alphabets/IAlphabet` is an index scheme: `Size`,
+- **The contract is tier 1.** `Relations/Maps/Alphabets/IAlphabet` is an index scheme: `Size`,
   `IndexOf`, `TryIndexOf` and `LetterAt`, each static abstract, so code generic over a preset is
   compiled for that alphabet and a slot folds to arithmetic or a table read. It is a shape any
-  structure can be generic over, so §17.6's first rule files it in `DataStructures/`. `LetterRun`
+  structure can be generic over, so §17.6's first rule files it with the maps. `LetterRun`
   is the layout of an alphabet that is one run of character codes, and `LetterTable` of one spelled
   out in order, with its slots read from a table: most of the world's alphabets are not one run
   (Russian's ё is coded after я), and a test-only Russian alphabet proves the contract beyond English. `ILetterSet` and `LetterSet` are
@@ -560,9 +558,8 @@ already knew the answer:
 - **In-order is a third order.** `InOrderReduceOrder<TValue>` walks a `BinaryTreeNode`'s left
   subtree, the node, then the right subtree, and fires `Enter` between them, the way breadth-first
   fires `Enter` alone. It reads `Left` and `Right` directly, since a compacted `IChildren` view cannot
-  say which side a child was on. DataStructures' `InOrderTraversal` stays as it is:
-  `BinarySearchTree` walks itself with it, and the layering lets DataStructures read no `Reducing`
-  type (§17.6a). DesignMovieRentalSystem stops at the fifth key through it, and
+  say which side a child was on. `InOrderTraversal` stays as it is:
+  `BinarySearchTree` walks itself with it, and its hooks observe a whole walk (§17.6a). DesignMovieRentalSystem stops at the fifth key through it, and
   MinimumDepthOfBinaryTree stops at its first leaf in breadth-first order. KthSmallestElementInABST
   measured slower through it at 500 nodes in two passes (614 to 820 ns) and keeps its
   `InOrderTraversal` hooks.

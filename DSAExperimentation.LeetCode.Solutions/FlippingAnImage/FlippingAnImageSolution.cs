@@ -1,4 +1,4 @@
-using StackOfInt = DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<int>;
+using StackOfInt = DSAExperimentation.Products.Sequences.Deques.Stacks.Stack<int>;
 
 namespace DSAExperimentation.LeetCode.Solutions.FlippingAnImage;
 

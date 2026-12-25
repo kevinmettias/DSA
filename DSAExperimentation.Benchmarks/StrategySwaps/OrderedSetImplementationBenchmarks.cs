@@ -1,4 +1,3 @@
-using DSAExperimentation.Algorithms.Associative;
 using DSAExperimentation.Experiments.Declarations;
 using DSAExperimentation.Experiments.Families.OrderedSets;
 using DSAExperimentation.Relations.Orders.OrderedSets;

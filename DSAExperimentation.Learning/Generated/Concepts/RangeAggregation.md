@@ -143,7 +143,7 @@ drops them and keeps the shape.
 
 ### refines
 
-- Declared: [Prefix difference](PrefixDifference.md) refines [Range aggregation](RangeAggregation.md) — DSAExperimentation/DataStructures/Sequences/Aggregates/PrefixSums.cs
+- Declared: [Prefix difference](PrefixDifference.md) refines [Range aggregation](RangeAggregation.md) — DSAExperimentation/Products/Sequences/Aggregates/PrefixSums.cs
 
 ### composes
 
@@ -162,8 +162,8 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 - from: Range aggregation
 - to: Prefix difference
 - kind: refinement
-- implementations realizing Range aggregation: `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Segment.SegmentTree`2`, `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickTree`2`, `DSAExperimentation.DataStructures.Sequences.Aggregates.SparseTable`2`
-- implementations realizing Prefix difference: `DSAExperimentation.DataStructures.Sequences.Aggregates.PrefixSums`2`
+- implementations realizing Range aggregation: `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Segment.SegmentTree`2`, `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickTree`2`, `DSAExperimentation.Products.Sequences.Aggregates.SparseTable`2`
+- implementations realizing Prefix difference: `DSAExperimentation.Products.Sequences.Aggregates.PrefixSums`2`
 - evidence: DSAExperimentation.Benchmarks.ProblemSolutions.RangeSumQueryImmutableBenchmarks
 
 ### The guarantee added
@@ -317,16 +317,16 @@ The interface that states this concept in code, named by the curated states rela
 what the index derives from the code about it: the library types declaring it among their
 interfaces, and the contracts that refine it.
 
-- `DSAExperimentation.DataStructures.Capabilities.RangeQueries.IRangeQuery`1` — stated in `DSAExperimentation/DataStructures/Capabilities/RangeQueries/IRangeQuery.cs`
-  - implemented by `DSAExperimentation.DataStructures.Sequences.Aggregates.BottomUpSegmentTree`2`, `DSAExperimentation.DataStructures.Sequences.Aggregates.DifferenceTrees`2`, `DSAExperimentation.DataStructures.Sequences.Aggregates.FoldedRange`2`, `DSAExperimentation.DataStructures.Sequences.Aggregates.PointAddArray`2`, `DSAExperimentation.DataStructures.Sequences.Aggregates.PointAssignAsPointAdd`3`, `DSAExperimentation.DataStructures.Sequences.Aggregates.PrefixSums`2`, `DSAExperimentation.DataStructures.Sequences.Aggregates.RangeAddArray`1`, `DSAExperimentation.DataStructures.Sequences.Aggregates.SparseTable`2`, `DSAExperimentation.DataStructures.Sequences.Aggregates.SqrtBlocks`2`, `DSAExperimentation.DataStructures.Sequences.Aggregates.SumFenwickTree`1`, `DSAExperimentation.DataStructures.Sequences.Aggregates.SumRangeFenwickTree`1`, `DSAExperimentation.DataStructures.Sequences.Aggregates.SumSegmentTree`1`, `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickTree`2`, `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.RangeFenwickTree`2`, `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Segment.LazySumSegmentTree`1`, `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Segment.SegmentTree`2`, `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Segment.SegmentTree`3`, `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Segment.SegmentTree`4`
-  - refined by `DSAExperimentation.DataStructures.Capabilities.RangeQueries.IPointAddRangeQuery`1`, `DSAExperimentation.DataStructures.Capabilities.RangeQueries.IPointAssignRangeQuery`1`, `DSAExperimentation.DataStructures.Capabilities.RangeQueries.IRangeAddRangeQuery`1`
+- `DSAExperimentation.Operations.Aggregation.IRangeQuery`1` — stated in `DSAExperimentation/Operations/Aggregation/IRangeQuery.cs`
+  - implemented by `DSAExperimentation.Products.Sequences.Aggregates.DifferenceTrees`2`, `DSAExperimentation.Products.Sequences.Aggregates.FoldedRange`2`, `DSAExperimentation.Products.Sequences.Aggregates.PointAddArray`2`, `DSAExperimentation.Products.Sequences.Aggregates.PointAssignAsPointAdd`3`, `DSAExperimentation.Products.Sequences.Aggregates.PrefixSums`2`, `DSAExperimentation.Products.Sequences.Aggregates.RangeAddArray`1`, `DSAExperimentation.Products.Sequences.Aggregates.SparseTable`2`, `DSAExperimentation.Products.Sequences.Aggregates.SqrtBlocks`2`, `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickTree`2`, `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.RangeFenwickTree`2`, `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.SumFenwickTree`1`, `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.SumRangeFenwickTree`1`, `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Segment.BottomUpSegmentTree`2`, `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Segment.LazySumSegmentTree`1`, `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Segment.SegmentTree`2`, `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Segment.SegmentTree`3`, `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Segment.SegmentTree`4`, `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Segment.SumSegmentTree`1`
+  - refined by `DSAExperimentation.Operations.Aggregation.IPointAddRangeQuery`1`, `DSAExperimentation.Operations.Aggregation.IPointAssignRangeQuery`1`, `DSAExperimentation.Operations.Aggregation.IRangeAddRangeQuery`1`
 
 ## Implementations
 
 A type's line names the curation that claims it, the derived count of enrolled
 strategies whose code reaches it, or both.
 
-- `DSAExperimentation.DataStructures.Sequences.Aggregates.SparseTable`2` — reached by 0 enrolled strategies (derived)
+- `DSAExperimentation.Products.Sequences.Aggregates.SparseTable`2` — reached by 0 enrolled strategies (derived)
 - `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickTree`2` — reached by 38 enrolled strategies (derived); alternative implementation to `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Segment.SegmentTree`2` (`DSAExperimentation/Relations/Graphs/Acyclic/Forests/Fenwick/FenwickTree.cs`)
 - `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Segment.SegmentTree`2` — reached by 23 enrolled strategies (derived); alternative implementation to `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickTree`2` (`DSAExperimentation/Relations/Graphs/Acyclic/Forests/Fenwick/FenwickTree.cs`)
 - `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Segment.SegmentTree`3` — reached by 4 enrolled strategies (derived)

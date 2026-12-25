@@ -111,10 +111,10 @@ internal static class ShortestPathInAWeightedTreeSolution
         }
     }
 
-    // Composed: edges[] is rooted at node 1 by DataStructures' EdgeListTree (as
+    // Composed: edges[] is rooted at node 1 by the library's EdgeListTree (as
     // MaximumPointsAfterCollectingCoinsFromAllNodesSolution's is), materialized as
-    // DataStructures' RootedTreeNode via ParentArrayTree.Build, then laid out by
-    // DataStructures' PreOrderTour: every
+    // the library's RootedTreeNode via ParentArrayTree.Build, then laid out by
+    // the library's PreOrderTour: every
     // subtree is one contiguous run of positions, SubtreeOf(v), and the tour's
     // ParentOf names which endpoint of an edge hangs below the other.
     //

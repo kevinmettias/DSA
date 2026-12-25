@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures.Sequences.Arrays;
-using DSAExperimentation.Algorithms.Sequences.Sorting;
+using DSAExperimentation.Products.Sequences.Arrays;
+using DSAExperimentation.Transformations.Sorting;
 
 namespace DSAExperimentation.LeetCode.Solutions.QueueReconstructionByHeight;
 

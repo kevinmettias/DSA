@@ -5,7 +5,7 @@ namespace DSAExperimentation.LeetCode.Solutions.MinimumNumberOfVisitedCellsInAGr
 // reporting each cell's own jump distance instead of a bool passability flag.
 //
 // Answers this problem alone, so it lives beside the solution rather than in
-// DataStructures/ (ARCHITECTURE.md #17.3/#17.6): Relations.Graphs.Grids' Grid
+// the library (ARCHITECTURE.md #17.3/#17.6): Relations.Graphs.Grids' Grid
 // fixes "edge = the 4 orthogonal neighbours", while this one reads a per-cell jump
 // budget out of LC 2617's own input. It previously existed as a Tests fixture and
 // again in Benchmarks/Fixtures; this is the declaration both harnesses now share.

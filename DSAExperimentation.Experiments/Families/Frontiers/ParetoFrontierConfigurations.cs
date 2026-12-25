@@ -1,6 +1,5 @@
-using DSAExperimentation.DataStructures.Associative;
-using DSAExperimentation.DataStructures.Capabilities.Frontiers;
 using DSAExperimentation.Experiments.Declarations;
+using DSAExperimentation.Relations.Orders.Frontiers;
 
 namespace DSAExperimentation.Experiments.Families.Frontiers;
 

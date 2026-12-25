@@ -1,7 +1,7 @@
-using DSAExperimentation.DataStructures.Associative;
 using DSAExperimentation.Domain.Science.Dna;
 using DSAExperimentation.Relations.Graphs.Hamming;
 using DSAExperimentation.Relations.Graphs.ShortestPaths.Hamming;
+using DSAExperimentation.Relations.Maps;
 
 namespace DSAExperimentation.LeetCode.Solutions.MinimumGeneticMutation;
 

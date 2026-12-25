@@ -3,7 +3,7 @@ using DSAExperimentation.LeetCode.Solutions.LRUCache;
 namespace DSAExperimentation.LeetCode.Solutions.Tests.LRUCache;
 
 // The seam between LRUCacheSolution's two caches. CreateByLruCachePrimitive hands
-// back a live DataStructures.LruCache<int, int> - this repo's own HashMap beside a
+// back a live LruCache<int, int> - this repo's own HashMap beside a
 // DoublyLinkedList - while CreateByDictionaryLinkedList writes the same recency
 // rule against a BCL Dictionary and LinkedList.
 //

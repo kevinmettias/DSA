@@ -1,5 +1,5 @@
 using DSAExperimentation.Domain.Language.English;
-using DSAExperimentation.DataStructures.Associative;
+using DSAExperimentation.Relations.Maps;
 
 namespace DSAExperimentation.LeetCode.Solutions.NumberOfValidWordsForEachPuzzle;
 

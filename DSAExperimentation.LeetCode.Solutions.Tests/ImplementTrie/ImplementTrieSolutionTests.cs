@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures.Capabilities.Prefixes;
 using DSAExperimentation.LeetCode.Solutions.ImplementTrie;
+using DSAExperimentation.Relations.Orders.Prefixes;
 
 namespace DSAExperimentation.LeetCode.Solutions.Tests.ImplementTrie;
 

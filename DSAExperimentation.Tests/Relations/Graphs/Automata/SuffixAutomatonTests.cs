@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.Capabilities.SubstringIndexes;
+using DSAExperimentation.Products.Sequences.Substrings;
 using SuffixAutomatonStructure = DSAExperimentation.Relations.Graphs.Automata.SuffixAutomaton;
 
 namespace DSAExperimentation.Tests.Relations.Graphs.Automata;

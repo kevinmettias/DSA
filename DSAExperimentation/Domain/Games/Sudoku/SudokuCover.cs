@@ -1,5 +1,5 @@
 using DSAExperimentation.Domain.Mathematics.Category.ExactCovers;
-using DSAExperimentation.DataStructures.Associative.Alphabets;
+using DSAExperimentation.Relations.Maps.Alphabets;
 
 namespace DSAExperimentation.Domain.Games.Sudoku;
 

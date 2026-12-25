@@ -1,6 +1,6 @@
-using DSAExperimentation.DataStructures;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps;
 using DSAExperimentation.Relations.Orders.PriorityQueues;
+using DSAExperimentation.Values;
 
 namespace DSAExperimentation.LeetCode.Solutions.MinimizeDeviationInArray;
 

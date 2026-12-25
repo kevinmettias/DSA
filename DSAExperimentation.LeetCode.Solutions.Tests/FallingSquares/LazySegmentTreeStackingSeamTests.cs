@@ -5,7 +5,7 @@ namespace DSAExperimentation.LeetCode.Solutions.Tests.FallingSquares;
 // The seam between FallingSquaresSolution's two stackers.
 // HeightsByBruteForceOverlapScan keeps a height per square and scans every earlier
 // square for footprint overlap. HeightsByLazySegmentTree coordinate-compresses every
-// footprint onto a dense leaf range and composes DataStructures'
+// footprint onto a dense leaf range and composes the library's
 // SegmentTree<int, int?, RangeAssignMaxOperation<int>> over it: one range-max
 // Query asks what is already stacked under the square, one UpdateRange plants the
 // new height across the same footprint.

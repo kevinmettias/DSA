@@ -1,6 +1,6 @@
-using DSAExperimentation.DataStructures.Associative;
-using DSAExperimentation.DataStructures.Sequences.Arrays;
+using DSAExperimentation.Products.Sequences.Arrays;
 using DSAExperimentation.Relations.Equivalences;
+using DSAExperimentation.Relations.Maps;
 using System.Diagnostics.CodeAnalysis;
 
 namespace DSAExperimentation.Relations.Graphs.Acyclic.Forests.DisjointSets;

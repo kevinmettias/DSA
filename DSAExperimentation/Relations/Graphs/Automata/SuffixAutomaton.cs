@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.Capabilities.SubstringIndexes;
+using DSAExperimentation.Products.Sequences.Substrings;
 
 namespace DSAExperimentation.Relations.Graphs.Automata;
 

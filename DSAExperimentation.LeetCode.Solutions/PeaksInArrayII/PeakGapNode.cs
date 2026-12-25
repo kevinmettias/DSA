@@ -9,7 +9,7 @@ namespace DSAExperimentation.LeetCode.Solutions.PeaksInArrayII;
 // everything else into one running total" shape NonAdjacentSumNode/
 // NonAdjacentMergeOperation already use for LC 3165, here tracking peak
 // boundaries and gap-pair counts instead of DP states. Answers LC 4017 alone,
-// which is why it lives beside the solution rather than in DataStructures.
+// which is why it lives beside the solution rather than in the library.
 internal readonly record struct PeakGapNode(bool HasPeak, int MinPeak, int MaxPeak, long InteriorGapPairs)
 {
     public static PeakGapNode None { get; } = new(false, 0, 0, 0);

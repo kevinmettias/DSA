@@ -110,7 +110,7 @@ internal static class PalindromicPathQueriesInATreeSolution
         return mask ^ LetterBit(tree.Letters[deeper]);
     }
 
-    // Composed: DataStructures' PreOrderTour lays the tree out in pre-order, where
+    // Composed: the library's PreOrderTour lays the tree out in pre-order, where
     // every subtree is one contiguous run of positions. A node's root mask - the
     // parity mask of the path from the root down to it - changes, on an update at v,
     // by the same old-letter-XOR-new-letter delta at every position in v's subtree

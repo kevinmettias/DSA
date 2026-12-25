@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees;
+using DSAExperimentation.Values;
 
 namespace DSAExperimentation.Relations.Graphs.Adjacency;
 

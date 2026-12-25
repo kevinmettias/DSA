@@ -1,8 +1,8 @@
-using DSAExperimentation.Domain.Mathematics.Algebra;
-using DSAExperimentation.DataStructures.Sequences;
 using DSAExperimentation.Algorithms.Search.DynamicProgramming;
 using DSAExperimentation.Algorithms.Search.GameSearch;
+using DSAExperimentation.Domain.Mathematics.Algebra;
 using DSAExperimentation.Domain.Mathematics.Algebra.Game;
+using DSAExperimentation.Products.Sequences;
 
 namespace DSAExperimentation.LeetCode.Solutions.StoneGameVIII;
 

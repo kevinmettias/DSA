@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures.Sequences.Linked;
-using IntStack = DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<int>;
+using DSAExperimentation.Products.Sequences.Linked;
+using IntStack = DSAExperimentation.Products.Sequences.Deques.Stacks.Stack<int>;
 
 namespace DSAExperimentation.LeetCode.Solutions.PalindromeLinkedList;
 

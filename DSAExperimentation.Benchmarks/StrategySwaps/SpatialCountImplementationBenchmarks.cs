@@ -1,6 +1,6 @@
-using DSAExperimentation.DataStructures.Capabilities.Spatial;
 using DSAExperimentation.Experiments.Declarations;
 using DSAExperimentation.Experiments.Families.Spatial;
+using DSAExperimentation.Relations.Spaces;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
 

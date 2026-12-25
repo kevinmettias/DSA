@@ -3,7 +3,7 @@ using DSAExperimentation.Operations.Monoids;
 namespace DSAExperimentation.Domain.Mathematics.Algebra.Monoids;
 
 // A monoid over Element: a semigroup's associative Combine plus an Identity that Combine leaves
-// unchanged, both exactly. It belongs to the one chain every range structure in DataStructures draws its element
+// unchanged, both exactly. It belongs to the one chain every range structure in the library draws its element
 // algebra from, each structure demanding exactly the position its own arithmetic needs:
 //
 //   IUnitalMagma             FoldedRange,        combine in one fixed order, no law needed

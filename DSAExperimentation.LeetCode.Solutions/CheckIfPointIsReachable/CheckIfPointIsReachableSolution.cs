@@ -1,5 +1,5 @@
 using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
-using DSAExperimentation.DataStructures;
+using DSAExperimentation.Values;
 namespace DSAExperimentation.LeetCode.Solutions.CheckIfPointIsReachable;
 
 // LeetCode 2543. Check if Point Is Reachable: starting from (1, 1), the allowed

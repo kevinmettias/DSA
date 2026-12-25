@@ -1,6 +1,6 @@
-using DSAExperimentation.Algorithms.Sequences.Searching;
-using DSAExperimentation.DataStructures.Sequences;
 using DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups;
+using DSAExperimentation.Products.Sequences;
+using DSAExperimentation.Products.Sequences.Searching;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick;
 
 namespace DSAExperimentation.LeetCode.Solutions.CountSubarraysWithEvenOddRatioII;

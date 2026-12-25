@@ -1,6 +1,6 @@
 using DSAExperimentation.Learning.Index;
 using DSAExperimentation.Learning.Model;
-using DSAExperimentation.Algorithms.Sequences.Searching;
+using DSAExperimentation.Products.Sequences.Searching;
 
 namespace DSAExperimentation.Learning.Tests;
 

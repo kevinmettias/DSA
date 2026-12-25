@@ -68,7 +68,7 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 A type's line names the curation that claims it, the derived count of enrolled
 strategies whose code reaches it, or both.
 
-- `DSAExperimentation.DataStructures.Sequences.Aggregates.PrefixSums`2` — named by the curated implementation relationship (DSAExperimentation/DataStructures/Sequences/Aggregates/PrefixSums.cs); reached by 9 enrolled strategies (derived)
+- `DSAExperimentation.Products.Sequences.Aggregates.PrefixSums`2` — named by the curated implementation relationship (DSAExperimentation/Products/Sequences/Aggregates/PrefixSums.cs); reached by 9 enrolled strategies (derived)
 
 ## Experiments
 

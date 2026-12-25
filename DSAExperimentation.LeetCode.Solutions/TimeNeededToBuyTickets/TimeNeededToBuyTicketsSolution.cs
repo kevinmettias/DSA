@@ -1,4 +1,4 @@
-using RepoQueue = DSAExperimentation.DataStructures.Sequences.Deques.Queues.Queue<(int Index, int Remaining)>;
+using RepoQueue = DSAExperimentation.Products.Sequences.Deques.Queues.Queue<(int Index, int Remaining)>;
 
 namespace DSAExperimentation.LeetCode.Solutions.TimeNeededToBuyTickets;
 

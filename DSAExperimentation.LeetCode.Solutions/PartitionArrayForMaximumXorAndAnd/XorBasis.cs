@@ -4,7 +4,7 @@ namespace DSAExperimentation.LeetCode.Solutions.PartitionArrayForMaximumXorAndAn
 // classic "maximum XOR subset" structure, specialized here with a masked variant
 // that PartitionArrayForMaximumXorAndAndSolution's subset-basis strategy needs and
 // nothing else does, which is why it lives beside the solution rather than as a
-// DataStructures/ primitive.
+// library primitive.
 //
 // nums[i] <= 1e9 < 2^30, so 30 pivot slots cover every bit this problem can set.
 //

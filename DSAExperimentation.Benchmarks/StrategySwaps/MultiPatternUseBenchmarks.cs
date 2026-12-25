@@ -1,7 +1,7 @@
-using DSAExperimentation.DataStructures.Capabilities.PatternSets;
 using DSAExperimentation.Experiments.Declarations;
 using DSAExperimentation.Experiments.Families.PatternSets;
-using PatternMatch = DSAExperimentation.DataStructures.Capabilities.PatternSets.PatternMatch;
+using DSAExperimentation.Products.Sequences.Patterns;
+using PatternMatch = DSAExperimentation.Products.Sequences.Patterns.PatternMatch;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
 

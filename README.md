@@ -161,7 +161,7 @@ reading an old file rather than something checked.
 
 | Project | Contents |
 |---|---|
-| `DSAExperimentation` | The library: `DataStructures/`, `Algorithms/`, `Mechanisms/` (the LRU and LFU caches) and `Domain/` (what problems say about their world, such as arithmetic modulo LeetCode's 1e9+7) |
+| `DSAExperimentation` | The library, by the shape a thing is built from: `Values/`, `Products/` (sequences), `Relations/` (maps, orders, graphs and trees), `Operations/` and `Transformations/`, with `Algorithms/` still to be divided among them, `Mechanisms/` (the LRU and LFU caches) and `Domain/` (what problems say about their world, such as arithmetic modulo LeetCode's 1e9+7) |
 | `DSAExperimentation.LeetCode` | At the root of the solution tier: LeetCode's own notation (trees, intervals, wiring, quad trees, random lists, neighbour slots) and answer rules, plus the question, reach, domain, input-rewrite and strategy-role attributes every strategy declares |
 | `DSAExperimentation.LeetCode.Tests` | The notation and answer helpers' own tests |
 | `DSAExperimentation.LeetCode.Solutions` | One folder per problem, plus `Conventions/`: LeetCode's array notation for trees and lists, and its answer-equality rules |

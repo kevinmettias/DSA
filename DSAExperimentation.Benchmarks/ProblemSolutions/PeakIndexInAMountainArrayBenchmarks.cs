@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures;
 using DSAExperimentation.LeetCode.Solutions.PeakIndexInAMountainArray;
+using DSAExperimentation.Values;
 
 namespace DSAExperimentation.Benchmarks.ProblemSolutions;
 

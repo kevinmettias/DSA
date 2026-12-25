@@ -7,7 +7,7 @@ namespace DSAExperimentation.Domain.Computing.Binary;
 // bit of a given rank is. They are the compaction a presence mask needs - a present child's slot in a
 // packed array (rank), a child's letter or step from its rank (select) - written once (round 8, H2; the
 // ledger's RQ3). Until then select was the same clear-the-lowest-bit loop in six places across
-// DataStructures and Domain, and rank the same masked popcount in three across all three tiers. It sits
+// the library, and rank the same masked popcount in three. It sits
 // in Domain, beside BitWidths, because it is a fact about machine words that every tier reads, as Scan
 // is a fact about monoids.
 //

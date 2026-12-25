@@ -1,12 +1,12 @@
-using DSAExperimentation.DataStructures.Sequences.Deques.Queues;
-using DSAExperimentation.DataStructures.Sequences.Deques.Stacks;
-using DSAExperimentation.DataStructures.Sequences.Deques;
+using DSAExperimentation.Products.Sequences.Deques;
+using DSAExperimentation.Products.Sequences.Deques.Queues;
+using DSAExperimentation.Products.Sequences.Deques.Stacks;
+using DSAExperimentation.Relations.Graphs;
 using DSAExperimentation.Relations.Graphs.Acyclic.Orderings;
 using DSAExperimentation.Relations.Graphs.Positional;
 using DSAExperimentation.Relations.Graphs.Properties;
-using DSAExperimentation.Relations.Graphs;
-using DsaQueue = DSAExperimentation.DataStructures.Sequences.Deques.Queues.Queue<int>;
-using DsaStack = DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<int>;
+using DsaQueue = DSAExperimentation.Products.Sequences.Deques.Queues.Queue<int>;
+using DsaStack = DSAExperimentation.Products.Sequences.Deques.Stacks.Stack<int>;
 
 namespace DSAExperimentation.Tests.Relations.Graphs.Acyclic.Orderings;
 

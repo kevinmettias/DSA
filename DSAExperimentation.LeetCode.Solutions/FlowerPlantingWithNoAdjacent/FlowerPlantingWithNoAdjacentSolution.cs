@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.Associative;
+using DSAExperimentation.Relations.Maps;
 using GardenNode = DSAExperimentation.Relations.Graphs.Adjacency.AdjacencyNode;
 using GardenTopology = DSAExperimentation.Relations.Graphs.Adjacency.AdjacencyTopology;
 

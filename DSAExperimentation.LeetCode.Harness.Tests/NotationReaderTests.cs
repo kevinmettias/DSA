@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures.Sequences.Linked;
 using DSAExperimentation.LeetCode.Harness.Tests.Probes;
+using DSAExperimentation.Products.Sequences.Linked;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Quad;
 

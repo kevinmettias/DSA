@@ -1,5 +1,5 @@
-using DSAExperimentation.Algorithms.Sequences.Sorting;
-using RepoStack = DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<int>;
+using DSAExperimentation.Transformations.Sorting;
+using RepoStack = DSAExperimentation.Products.Sequences.Deques.Stacks.Stack<int>;
 
 namespace DSAExperimentation.LeetCode.Solutions.RobotCollisions;
 

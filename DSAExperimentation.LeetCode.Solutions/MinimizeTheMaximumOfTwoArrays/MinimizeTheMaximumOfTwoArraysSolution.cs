@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures;
-using DSAExperimentation.Algorithms.Sequences.Searching;
+using DSAExperimentation.Products.Sequences.Searching;
+using DSAExperimentation.Values;
 
 namespace DSAExperimentation.LeetCode.Solutions.MinimizeTheMaximumOfTwoArrays;
 

@@ -1,5 +1,5 @@
 using System.Numerics;
-using DSAExperimentation.DataStructures.Capabilities.Properties;
+using DSAExperimentation.Relations.Maps;
 
 namespace DSAExperimentation.Algorithms.Search.GameSearch;
 

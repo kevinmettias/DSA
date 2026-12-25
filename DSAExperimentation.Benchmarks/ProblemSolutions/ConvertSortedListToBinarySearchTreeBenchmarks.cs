@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures.Sequences.Linked;
 using DSAExperimentation.LeetCode.Solutions.ConvertSortedListToBinarySearchTree;
+using DSAExperimentation.Products.Sequences.Linked;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary;
 
 namespace DSAExperimentation.Benchmarks.ProblemSolutions;

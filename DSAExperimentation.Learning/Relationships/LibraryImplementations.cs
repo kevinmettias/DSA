@@ -3,13 +3,11 @@ using DSAExperimentation.Algorithms.Search.Backtracking;
 using DSAExperimentation.Algorithms.Search.DynamicProgramming;
 using DSAExperimentation.Algorithms.Search.ExactCover;
 using DSAExperimentation.Algorithms.Search.GameSearch;
-using DSAExperimentation.Algorithms.Sequences.SlidingWindow;
-using DSAExperimentation.DataStructures.Associative;
-using DSAExperimentation.DataStructures.Capabilities.Prefixes;
-using DSAExperimentation.DataStructures.Sequences.Deques.Monotonic;
-using DSAExperimentation.DataStructures.Sequences.Text;
 using DSAExperimentation.Learning.Concepts;
 using DSAExperimentation.Learning.Model;
+using DSAExperimentation.Products.Sequences.Deques.Monotonic;
+using DSAExperimentation.Products.Sequences.SlidingWindow;
+using DSAExperimentation.Products.Sequences.Text;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.DisjointSets;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Metrics;
@@ -19,6 +17,8 @@ using DSAExperimentation.Relations.Graphs.Connectivity;
 using DSAExperimentation.Relations.Graphs.ShortestPaths;
 using DSAExperimentation.Relations.Graphs.Traversal.BreadthFirst;
 using DSAExperimentation.Relations.Graphs.Traversal.DepthFirst;
+using DSAExperimentation.Relations.Orders.Frontiers;
+using DSAExperimentation.Relations.Orders.Prefixes;
 using RetrogradeConcept = DSAExperimentation.Learning.Concepts.RetrogradeAnalysis;
 using RetrogradeEngine = DSAExperimentation.Algorithms.Search.GameSearch.RetrogradeAnalysis;
 
@@ -55,7 +55,7 @@ internal static class LibraryImplementations
         Relationship.Implements(
             typeof(SlidingWindowSearch),
             typeof(SlidingWindowMaintenance),
-            "DSAExperimentation/Algorithms/Sequences/SlidingWindow/SlidingWindowSearch.cs"),
+            "DSAExperimentation/Products/Sequences/SlidingWindow/SlidingWindowSearch.cs"),
 
         // Recursive decomposition: the binary-tree fold has no type of its own - it is TreeFold over
         // the positional topology - so its concept page names the configuration's types where no
@@ -77,15 +77,15 @@ internal static class LibraryImplementations
         Relationship.Implements(
             typeof(MonotonicDeque<,>),
             typeof(CandidateDominance),
-            "DSAExperimentation/DataStructures/Sequences/Deques/Monotonic/MonotonicDeque.cs"),
+            "DSAExperimentation/Products/Sequences/Deques/Monotonic/MonotonicDeque.cs"),
         Relationship.Implements(
             typeof(MinMaxWindow<>),
             typeof(CandidateDominance),
-            "DSAExperimentation/DataStructures/Sequences/Deques/Monotonic/MinMaxWindow.cs"),
+            "DSAExperimentation/Products/Sequences/Deques/Monotonic/MinMaxWindow.cs"),
         Relationship.Implements(
             typeof(ParetoFrontier<,>),
             typeof(CandidateDominance),
-            "DSAExperimentation/DataStructures/Associative/ParetoFrontier.cs"),
+            "DSAExperimentation/Relations/Orders/Frontiers/ParetoFrontier.cs"),
 
         // Equivalence relations: the partition and its two graph computations.
         Relationship.Implements(
@@ -123,7 +123,7 @@ internal static class LibraryImplementations
         Relationship.Implements(
             typeof(PrefixMapAsPrefixSet<>),
             typeof(PrefixKeyIndex),
-            "DSAExperimentation/DataStructures/Capabilities/Prefixes/PrefixMapAsPrefixSet.cs"),
+            "DSAExperimentation/Relations/Orders/Prefixes/PrefixMapAsPrefixSet.cs"),
         Relationship.Implements(
             typeof(SuffixTree),
             typeof(SuffixTextIndex),
@@ -131,7 +131,7 @@ internal static class LibraryImplementations
         Relationship.Implements(
             typeof(SuffixArrayIndex),
             typeof(SuffixTextIndex),
-            "DSAExperimentation/DataStructures/Sequences/Text/SuffixArrayIndex.cs"),
+            "DSAExperimentation/Products/Sequences/Text/SuffixArrayIndex.cs"),
         Relationship.Implements(
             typeof(SuffixAutomaton),
             typeof(SuffixTextIndex),

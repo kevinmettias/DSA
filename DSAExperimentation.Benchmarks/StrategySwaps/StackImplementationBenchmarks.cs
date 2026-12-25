@@ -1,7 +1,7 @@
-using DSAExperimentation.DataStructures.Sequences.Deques.Stacks;
 using DSAExperimentation.Experiments.Declarations;
 using DSAExperimentation.Experiments.Families.Sequences;
-using DsaStack = DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<int>;
+using DSAExperimentation.Products.Sequences.Deques.Stacks;
+using DsaStack = DSAExperimentation.Products.Sequences.Deques.Stacks.Stack<int>;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
 

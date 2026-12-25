@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.Associative.Alphabets;
+using DSAExperimentation.Relations.Maps.Alphabets;
 
 namespace DSAExperimentation.Tests.Domain.Games.Sudoku.Fixtures;
 

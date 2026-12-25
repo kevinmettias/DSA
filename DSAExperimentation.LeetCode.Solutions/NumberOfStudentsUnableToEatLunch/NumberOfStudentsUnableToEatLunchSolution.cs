@@ -1,5 +1,5 @@
-using StudentQueue = DSAExperimentation.DataStructures.Sequences.Deques.Queues.Queue<int>;
-using SandwichStack = DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<int>;
+using StudentQueue = DSAExperimentation.Products.Sequences.Deques.Queues.Queue<int>;
+using SandwichStack = DSAExperimentation.Products.Sequences.Deques.Stacks.Stack<int>;
 
 namespace DSAExperimentation.LeetCode.Solutions.NumberOfStudentsUnableToEatLunch;
 

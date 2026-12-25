@@ -1,8 +1,8 @@
-using DSAExperimentation.DataStructures.Associative;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Folding;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries;
 using DSAExperimentation.Relations.Graphs.Cursors;
 using DSAExperimentation.Relations.Graphs.Folding;
+using DSAExperimentation.Relations.Maps;
 
 using Children = DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.HashedTrieChildren<int>;
 using Node = DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.TrieNode<

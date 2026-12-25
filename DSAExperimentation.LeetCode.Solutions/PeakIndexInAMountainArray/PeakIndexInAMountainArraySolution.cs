@@ -1,4 +1,4 @@
-using DSAExperimentation.Algorithms.Sequences.Searching;
+using DSAExperimentation.Products.Sequences.Searching;
 
 namespace DSAExperimentation.LeetCode.Solutions.PeakIndexInAMountainArray;
 

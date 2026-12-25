@@ -1,4 +1,4 @@
-using RepoQueue = DSAExperimentation.DataStructures.Sequences.Deques.Queues.Queue<(int Intersection, int Steps)>;
+using RepoQueue = DSAExperimentation.Products.Sequences.Deques.Queues.Queue<(int Intersection, int Steps)>;
 
 namespace DSAExperimentation.LeetCode.Solutions.SecondMinimumTimeToReachDestination;
 

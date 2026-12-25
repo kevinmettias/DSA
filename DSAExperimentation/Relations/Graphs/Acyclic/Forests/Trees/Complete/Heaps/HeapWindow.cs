@@ -1,5 +1,5 @@
 using System.Diagnostics.CodeAnalysis;
-using DSAExperimentation.DataStructures.Capabilities.Windows;
+using DSAExperimentation.Operations.Aggregation;
 using DSAExperimentation.Relations.Orders.PriorityQueues;
 
 namespace DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps;

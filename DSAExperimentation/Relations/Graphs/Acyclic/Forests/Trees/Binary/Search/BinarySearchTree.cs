@@ -25,8 +25,7 @@ namespace DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Searc
 // InOrderTraversal's own doc comment already gives (a compacted IChildren view
 // throws away exactly the left-vs-right positional identity routing a
 // comparison result into the correct child slot needs). Per ARCHITECTURE.md §5
-// step 7/§13.5 that means these co-locate under DataStructures/BinaryTree/, not
-// Algorithms/ - InOrderTraversal.cs's own placement is the direct precedent.
+// step 7/§13.5 that means these co-locate with the binary tree, as InOrderTraversal does.
 //
 // Plain, non-self-balancing BST: height is O(log n) for balanced insertion order
 // but degrades to O(n) for adversarial order (e.g. ascending input), and

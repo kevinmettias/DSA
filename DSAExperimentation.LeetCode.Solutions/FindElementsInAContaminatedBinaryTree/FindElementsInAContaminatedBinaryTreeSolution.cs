@@ -1,6 +1,6 @@
-using DSAExperimentation.DataStructures.Associative;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary;
 using DSAExperimentation.Relations.Graphs.Traversal.TopDown;
+using DSAExperimentation.Relations.Maps;
 
 namespace DSAExperimentation.LeetCode.Solutions.FindElementsInAContaminatedBinaryTree;
 
@@ -17,7 +17,7 @@ namespace DSAExperimentation.LeetCode.Solutions.FindElementsInAContaminatedBinar
 //
 // IFindElements is bespoke to this problem alone - no other LeetCode entry shares a
 // "recover a contaminated tree, then answer membership" contract - so it stays here
-// rather than in DataStructures/, the same placement CompleteBinaryTreeInserter's
+// rather than in the library, the same placement CompleteBinaryTreeInserter's
 // ICompleteBinaryTreeInserter gets for LC 919.
 [LeetCodeQuestion("find-elements-in-a-contaminated-binary-tree", LeetCodeAnswerOrder.AsWritten)]
 internal static class FindElementsInAContaminatedBinaryTreeSolution

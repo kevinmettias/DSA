@@ -1,5 +1,5 @@
 using DSAExperimentation.Benchmarks.ProblemSolutions;
-using DSAExperimentation.DataStructures;
+using DSAExperimentation.Values;
 
 namespace DSAExperimentation.Benchmarks.Tests.ProblemSolutions;
 

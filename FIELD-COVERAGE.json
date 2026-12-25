@@ -101,7 +101,7 @@
       "evidence": [
         "DSAExperimentation/Relations/Graphs/Matching/JonkerVolgenantAssignment.cs",
         "DSAExperimentation/Relations/Graphs/Flow/MinCostFlow.cs",
-        "DSAExperimentation/Algorithms/Sequences/Selection/MedianOfMedians.cs",
+        "DSAExperimentation/Products/Sequences/Selection/MedianOfMedians.cs",
         "DSAExperimentation/Relations/Graphs/ShortestPaths/IdaStar.cs",
         "DSAExperimentation/Relations/Graphs/ShortestPaths/BidirectionalWeightedSearch.cs",
         "DSAExperimentation/Relations/Graphs/Closure/TransitiveClosure.cs"
@@ -110,7 +110,7 @@
       "tests": [
         "DSAExperimentation.Tests/Relations/Graphs/Matching/JonkerVolgenantTests.cs",
         "DSAExperimentation.Tests/Relations/Graphs/Flow/MinCostFlowTests.cs",
-        "DSAExperimentation.Tests/Algorithms/Sequences/Selection/MedianOfMediansTests.cs",
+        "DSAExperimentation.Tests/Products/Sequences/Selection/MedianOfMediansTests.cs",
         "DSAExperimentation.Tests/Relations/Graphs/ShortestPaths/IdaStarTests.cs",
         "DSAExperimentation.Tests/Relations/Graphs/ShortestPaths/BidirectionalWeightedSearchTests.cs",
         "DSAExperimentation.Tests/Relations/Graphs/ShortestPaths/ShortestPathGapTests.cs"
@@ -542,11 +542,11 @@
       "status": "partial",
       "notes": "Derived from WORKLIST-REQUIREMENTS.json: 21 requirements — 14 covered, 2 witnessed, 0 partial, 0 missing, 0 deferred, 5 context, 0 out of scope. Open: r15, r17b.",
       "evidence": [
-        "DSAExperimentation/DataStructures/Associative/Probabilistic/Quantiles.cs"
+        "DSAExperimentation/Relations/Maps/Probabilistic/Quantiles.cs"
       ],
       "symbol": "TDigestSketch",
       "tests": [
-        "DSAExperimentation.Tests/DataStructures/Associative/Probabilistic/ProbabilisticStructuresTests.cs"
+        "DSAExperimentation.Tests/Relations/Maps/Probabilistic/ProbabilisticStructuresTests.cs"
       ],
       "testSymbol": "ProbabilisticStructuresTests"
     },
@@ -568,11 +568,11 @@
       "status": "partial",
       "notes": "Derived from WORKLIST-REQUIREMENTS.json: 10 requirements — 2 covered, 5 witnessed, 0 partial, 0 missing, 0 deferred, 3 context, 0 out of scope. Open: r3, r4, r5c, r5d, r6.",
       "evidence": [
-        "DSAExperimentation/Algorithms/Sequences/Alignment/SequenceAlignment.cs"
+        "DSAExperimentation/Products/Sequences/Alignment/SequenceAlignment.cs"
       ],
       "symbol": "SequenceAlignment",
       "tests": [
-        "DSAExperimentation.Tests/Algorithms/Sequences/Alignment/W7AlgorithmTests.cs"
+        "DSAExperimentation.Tests/Products/Sequences/Alignment/W7AlgorithmTests.cs"
       ],
       "testSymbol": "W7AlgorithmTests"
     },
@@ -902,14 +902,14 @@
       "evidence": [
         "DSAExperimentation/Domain/Science/Dna",
         "DSAExperimentation/Domain/Science/Biology/MolecularBiology.cs",
-        "DSAExperimentation/DataStructures/Sequences/Text/BurrowsWheeler.cs",
+        "DSAExperimentation/Products/Sequences/Text/BurrowsWheeler.cs",
         "DSAExperimentation.Tests/Domain/Science/Biology",
-        "DSAExperimentation.Tests/DataStructures/Sequences/Text/W18BioinformaticsTests.cs"
+        "DSAExperimentation.Tests/Products/Sequences/Text/W18BioinformaticsTests.cs"
       ],
       "notes": "DNA bases, central dogma, population genetics and W18 bioinformatics; no cell biology or physiology.",
       "tests": [
         "DSAExperimentation.Tests/Domain/Science/Biology/BiologyTests.cs",
-        "DSAExperimentation.Tests/DataStructures/Sequences/Text/W18BioinformaticsTests.cs",
+        "DSAExperimentation.Tests/Products/Sequences/Text/W18BioinformaticsTests.cs",
         "DSAExperimentation.Tests/Domain/Science/Biology/CellAndGeneModelsTests.cs"
       ]
     },
@@ -920,7 +920,7 @@
       "evidence": [
         "DSAExperimentation/Domain/Science/Dna",
         "DSAExperimentation/Domain/Science/Biology/MolecularBiology.cs",
-        "DSAExperimentation/DataStructures/Sequences/Text/BurrowsWheeler.cs",
+        "DSAExperimentation/Products/Sequences/Text/BurrowsWheeler.cs",
         "DSAExperimentation.Tests/Domain/Science/Biology/BiologyTests.cs"
       ],
       "notes": "DNA complement/transcription/translation, Hardy-Weinberg, sequence assembly and indexing; no gene-regulation models.",
@@ -1342,8 +1342,8 @@
       "id": "byte_pair_tokenization",
       "status": "implemented",
       "evidence": [
-        "DSAExperimentation/Algorithms/Sequences/Text/BytePairEncoding.cs",
-        "DSAExperimentation.Tests/Algorithms/Sequences/Text/BytePairEncodingTests.cs"
+        "DSAExperimentation/Products/Sequences/Text/BytePairEncoding.cs",
+        "DSAExperimentation.Tests/Products/Sequences/Text/BytePairEncodingTests.cs"
       ],
       "notes": "Iterative frequent-pair merge training and encoding."
     },

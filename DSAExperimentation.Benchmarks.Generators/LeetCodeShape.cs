@@ -30,7 +30,7 @@ internal static class LeetCodeShape
     private static readonly Dictionary<string, string> Nodes = new(StringComparer.Ordinal)
     {
         ["TreeNode"] = "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.BinaryTreeNode`1",
-        ["ListNode"] = "DSAExperimentation.DataStructures.Sequences.Linked.SinglyLinkedListNode`1",
+        ["ListNode"] = "DSAExperimentation.Products.Sequences.Linked.SinglyLinkedListNode`1",
     };
 
     // The sequences a strategy may read a declared array or list through.

@@ -9,7 +9,7 @@ namespace DSAExperimentation.LeetCode.Solutions.FindMedianFromDataStream;
 // same shape LRUCacheSolution uses for its own design problem (LC 146).
 //
 // IMedianFinder is bespoke to this problem alone - no other LeetCode entry shares
-// an AddNum/FindMedian contract - so it stays here rather than in DataStructures/.
+// an AddNum/FindMedian contract - so it stays here rather than in the library.
 [LeetCodeQuestion("find-median-from-data-stream", LeetCodeAnswerOrder.AsWritten)]
 internal static class FindMedianFromDataStreamSolution
 {

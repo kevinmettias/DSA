@@ -1,6 +1,6 @@
 using DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups;
-using DSAExperimentation.DataStructures.Sequences.Aggregates;
-using DSAExperimentation.DataStructures.Sequences.Deques.Monotonic;
+using DSAExperimentation.Products.Sequences.Aggregates;
+using DSAExperimentation.Products.Sequences.Deques.Monotonic;
 
 namespace DSAExperimentation.LeetCode.Solutions.CountPrimeGapBalancedSubarrays;
 

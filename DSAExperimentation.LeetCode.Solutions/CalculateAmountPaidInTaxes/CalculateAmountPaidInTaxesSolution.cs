@@ -1,5 +1,5 @@
 using DSAExperimentation.Domain.Mathematics.Algebra.Notation;
-using DSAExperimentation.DataStructures.Sequences;
+using DSAExperimentation.Products.Sequences;
 
 namespace DSAExperimentation.LeetCode.Solutions.CalculateAmountPaidInTaxes;
 

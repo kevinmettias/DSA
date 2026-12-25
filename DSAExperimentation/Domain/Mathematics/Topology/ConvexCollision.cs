@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.Associative.Spatial;
+using DSAExperimentation.Relations.Spaces;
 
 namespace DSAExperimentation.Domain.Mathematics.Topology;
 

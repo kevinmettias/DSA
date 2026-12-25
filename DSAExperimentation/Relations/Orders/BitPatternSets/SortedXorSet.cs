@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.Associative.Bitwise;
+using DSAExperimentation.Relations.Maps.Bitwise;
 
 namespace DSAExperimentation.Relations.Orders.BitPatternSets;
 

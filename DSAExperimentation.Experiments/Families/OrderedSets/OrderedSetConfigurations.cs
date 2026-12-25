@@ -1,6 +1,6 @@
-using DSAExperimentation.DataStructures.Sequences.Linked;
-using DSAExperimentation.DataStructures.Sequences.Sorted;
 using DSAExperimentation.Experiments.Declarations;
+using DSAExperimentation.Products.Sequences.Linked;
+using DSAExperimentation.Products.Sequences.Sorted;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Search;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Search.Augmented;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Search.Balanced;

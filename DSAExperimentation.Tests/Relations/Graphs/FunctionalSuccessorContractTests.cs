@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.Sequences.Linked;
+using DSAExperimentation.Products.Sequences.Linked;
 using DSAExperimentation.Relations.Graphs;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick;

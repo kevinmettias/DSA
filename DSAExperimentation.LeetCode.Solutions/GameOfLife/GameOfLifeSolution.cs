@@ -1,5 +1,5 @@
 ﻿using DSAExperimentation.Domain.Games.Life;
-using DSAExperimentation.DataStructures.Associative;
+using DSAExperimentation.Relations.Maps;
 
 namespace DSAExperimentation.LeetCode.Solutions.GameOfLife;
 

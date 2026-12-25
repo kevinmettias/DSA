@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.Sequences.Deques.Stacks;
+using DSAExperimentation.Products.Sequences.Deques.Stacks;
 
 namespace DSAExperimentation.Relations.Graphs.Acyclic.Orderings;
 

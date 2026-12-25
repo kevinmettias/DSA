@@ -8,8 +8,7 @@ namespace DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary;
 // special-case a missing child - they just see whatever children exist. The compaction
 // is ChildSlotCompaction's one implementation, read through BinaryTreeSlots.
 //
-// That compaction is exactly why InOrderTraversal (DataStructures/BinaryTree/
-// InOrderTraversal.cs) does NOT close its generics over this type: compacting away a
+// That compaction is exactly why InOrderTraversal does NOT close its generics over this type: compacting away a
 // missing Left throws away positional identity. A node with Left=null, Right=X has
 // Count=1 and Get(0)=X, indistinguishable from a node whose only child is a Left.
 // A traversal that meant "recurse into child 0, visit, recurse into the rest" would

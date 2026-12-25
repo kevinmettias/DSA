@@ -68,7 +68,7 @@ public static class DepthFirstSearch
     {
         var visited = new HashSet<TNode>(comparer);
         var order = new List<TNode>();
-        var pending = new DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<TNode>();
+        var pending = new DSAExperimentation.Products.Sequences.Deques.Stacks.Stack<TNode>();
 
         pending.Push(start);
 
@@ -89,7 +89,7 @@ public static class DepthFirstSearch
     // Pushed in reverse so popping matches recursive DFS's visit order: the first-listed
     // successor is explored (and fully backtracked) before the second-listed one.
     private static void PushUnvisitedSuccessors<TNode>(
-        DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<TNode> pending, HashSet<TNode> visited, IEnumerable<TNode> successors)
+        DSAExperimentation.Products.Sequences.Deques.Stacks.Stack<TNode> pending, HashSet<TNode> visited, IEnumerable<TNode> successors)
         where TNode : notnull
     {
         foreach (var successor in successors.Reverse())

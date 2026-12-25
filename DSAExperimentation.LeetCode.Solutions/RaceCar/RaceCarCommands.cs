@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures;
 using DSAExperimentation.Relations.Graphs.States;
+using DSAExperimentation.Values;
 using System.Collections.Immutable;
 using CarState = (int Position, int Speed);
 

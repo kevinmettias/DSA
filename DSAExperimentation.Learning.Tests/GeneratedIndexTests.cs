@@ -1,9 +1,9 @@
 using System.Reflection;
 
-using DSAExperimentation.Algorithms.Sequences.Searching;
 using DSAExperimentation.Experiments.Declarations;
 using DSAExperimentation.Learning.Index;
 using DSAExperimentation.Learning.Model;
+using DSAExperimentation.Products.Sequences.Searching;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Folding;
 using DSAExperimentation.Relations.Graphs.Reducing;
 

@@ -1,5 +1,5 @@
 using DSAExperimentation.Algorithms.Search.DynamicProgramming;
-using DSAExperimentation.Algorithms.Sequences.Sorting;
+using DSAExperimentation.Transformations.Sorting;
 
 namespace DSAExperimentation.LeetCode.Solutions.FindTheSumOfSubsequencePowers;
 

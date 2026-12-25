@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.Capabilities.PatternSets;
+using DSAExperimentation.Products.Sequences.Patterns;
 
 namespace DSAExperimentation.Relations.Graphs.Automata;
 

@@ -1,4 +1,4 @@
-using RepoQueue = DSAExperimentation.DataStructures.Sequences.Deques.Queues.Queue<int>;
+using RepoQueue = DSAExperimentation.Products.Sequences.Deques.Queues.Queue<int>;
 using BclQueue = System.Collections.Generic.Queue<int>;
 
 namespace DSAExperimentation.LeetCode.Solutions.ImplementStackUsingQueues;

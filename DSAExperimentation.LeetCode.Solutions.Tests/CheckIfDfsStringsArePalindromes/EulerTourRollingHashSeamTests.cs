@@ -1,11 +1,11 @@
-using DSAExperimentation.DataStructures.Sequences.Text;
 using DSAExperimentation.LeetCode.Solutions.CheckIfDfsStringsArePalindromes;
+using DSAExperimentation.Products.Sequences.Text;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees;
 
 namespace DSAExperimentation.LeetCode.Solutions.Tests.CheckIfDfsStringsArePalindromes;
 
 // The seam between CheckIfDfsStringsArePalindromesSolution's two arms, across
-// DataStructures' parent-array tree and its rolling hash.
+// the library's parent-array tree and its rolling hash.
 //
 // GetPalindromeFlagsByBruteForce rebuilds dfs(i) per node and scans it with two
 // pointers. GetPalindromeFlagsByEulerTourRollingHash instead hands the parent array

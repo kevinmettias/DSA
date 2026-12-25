@@ -1,6 +1,6 @@
 using DSAExperimentation.Benchmarks.ProblemSolutions;
-using DSAExperimentation.DataStructures;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Search;
+using DSAExperimentation.Values;
 
 namespace DSAExperimentation.Benchmarks.Tests.ProblemSolutions;
 

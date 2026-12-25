@@ -11,7 +11,7 @@ namespace DSAExperimentation.LeetCode.Solutions.KthLargestElementInAStream;
 //
 // IKthLargestStream is bespoke to this problem alone - no other LeetCode entry
 // shares an Add-returns-running-order-statistic contract - so it stays here rather
-// than in DataStructures/.
+// than in the library.
 //
 // Each factory takes LeetCode's constructor inputs, k and nums, so the catalog harness
 // makes the object its call scripts run on from them (ARCHITECTURE.md §17.13); the

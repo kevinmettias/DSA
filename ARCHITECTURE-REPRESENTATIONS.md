@@ -11,8 +11,8 @@ Navigation: [DOCUMENTS.md](DOCUMENTS.md) · [ARCHITECTURE-REFERENCE.md](ARCHITEC
 
 Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#137-what-joins-graphs-and-icache).
 
-A structure that implements one of the graph topology contracts lives in `DataStructures/Graph/`,
-beside the contract it witnesses. `BinaryTreeTopology` implements
+A structure that implements one of the graph topology contracts lives under `Relations/Graphs/`,
+in the folder of the shape it is built from. `BinaryTreeTopology` implements
 `ITreeTopology<BinaryTreeNode<TValue>,BinaryTreeChildren<TValue>>`, so the binary tree sits at
 `Relations/Graphs/Acyclic/Forests/Trees/` — the same relationship `Grids/` has with `IGraphTopology`.
 
@@ -95,7 +95,7 @@ generation (record equality, so hashed storage keyed by handles keeps a removed 
 that reuses its slot, where keying by the slot alone leaks it - `ArenaHandleIdentityTests`), and
 `IndexedHeap`'s keys are dense ints the caller assigns, the dense storage's identity. A name is also scoped
 to its issuer (B2): an `ArenaHandle` carries its arena's scope id and a `HashMapPosition` its map's, from
-`ScopeIssuer` (`DataStructures/Capabilities/Identity/`), and an issuer refuses a name carrying another's. Each
+`ScopeIssuer` (`Values/Identity/`), and an issuer refuses a name carrying another's. Each
 witness is a struct whose storage is behind a reference, so copies threaded through a recursion share
 one state and every call is a constrained call. The walks' graph-safe guard is one `SetVisitGuard`
 over the set contract - the hashed and dense guards that each kept their own storage are gone - and
@@ -823,7 +823,7 @@ Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#1312-substring-indexes-one-contra
 a pattern costs time in the pattern rather than the text. They answer some of the same questions at
 different costs, and some questions only one of them answers well, so the contract is split by
 capability (§8) and each structure implements exactly what it answers naturally. The contracts sit
-in `DataStructures/Capabilities/SubstringIndexes/`:
+in `Products/Sequences/Substrings/`:
 
 - `ISubstringIndex`: `HasSubstring`, whether a pattern occurs.
 - `ICountingSubstringIndex : ISubstringIndex`: `CountOccurrences`, how often, without listing where.

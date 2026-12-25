@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures.Capabilities.Prefixes;
 using DSAExperimentation.Domain.Language.English;
+using DSAExperimentation.Relations.Orders.Prefixes;
 
 namespace DSAExperimentation.Tests.Relations.Graphs.Acyclic.Forests.Trees.Tries;
 

@@ -1,4 +1,4 @@
-using MaxDigitsStack = DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<int>;
+using MaxDigitsStack = DSAExperimentation.Products.Sequences.Deques.Stacks.Stack<int>;
 
 namespace DSAExperimentation.LeetCode.Solutions.CreateMaximumNumber;
 

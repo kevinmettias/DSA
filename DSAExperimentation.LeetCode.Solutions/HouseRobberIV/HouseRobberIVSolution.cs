@@ -1,4 +1,4 @@
-using DSAExperimentation.Algorithms.Sequences.Searching;
+using DSAExperimentation.Products.Sequences.Searching;
 
 namespace DSAExperimentation.LeetCode.Solutions.HouseRobberIV;
 
@@ -74,7 +74,7 @@ internal static class HouseRobberIVSolution
 
     // IsSatisfiedBy(cap) is "at least requiredHouseCount non-adjacent houses are affordable
     // under this cap". Meaningless outside this one problem's feasibility check -
-    // stays beside the solution rather than in DataStructures/ or Algorithms/
+    // stays beside the solution rather than in the library
     // (§17.3's CountWaysToBuildRoomsInAnAntColony precedent, and LC 410's own
     // SplitsWithinLimit).
     private readonly struct RobsEnoughWithinCap(int[] nums, int requiredHouseCount) : IMonotonePredicate<int>

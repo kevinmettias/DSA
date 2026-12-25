@@ -1,4 +1,4 @@
-using IdQueue = DSAExperimentation.DataStructures.Sequences.Deques.Queues.Queue<int>;
+using IdQueue = DSAExperimentation.Products.Sequences.Deques.Queues.Queue<int>;
 
 namespace DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees;
 

@@ -125,7 +125,7 @@ internal static class MaximumGoodSubtreeScoreSolution
         return true;
     }
 
-    // A TreeFold over DataStructures' own parent-array tree, closed over
+    // A TreeFold over the library's own parent-array tree, closed over
     // GoodSubtreeScoreAlgebra: each node's Combine merges its children's already-
     // folded digit-mask knapsacks with its own value in O(1) merges of a 1024-entry
     // array, instead of re-enumerating every subtree's subsets from scratch.

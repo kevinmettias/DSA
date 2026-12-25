@@ -1,6 +1,6 @@
-using DSAExperimentation.Algorithms.Sequences.Sorting;
 using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.DisjointSets;
+using DSAExperimentation.Transformations.Sorting;
 
 namespace DSAExperimentation.LeetCode.Solutions.GCDSortOfAnArray;
 

@@ -1539,7 +1539,7 @@ investigations and eventual measurements.
          read as a key set is the nearest.
        - Must not: rename the graph contracts or add a contract with no consumer.
     - **Item 3, general property storage - DONE (2026-12-07), option (a).** `IPropertySink`,
-      `IPropertyMap` and `IPropertySet` in `DataStructures/Capabilities/Properties/` - the vertex
+      `IPropertyMap` and `IPropertySet` in `Relations/Maps/` - the vertex
       contracts' members, moved up and keyed by any `TKey`. `IVertexSink`, `IVertexMap` and `IVertexSet`
       now extend them and declare nothing of their own, so every graph algorithm keeps its names and
       every witness (hashed, dense, stamped, packed, discarding) serves the general contracts unchanged.
@@ -1833,7 +1833,7 @@ program: identity, representation, access and resource ownership. The owner's de
     Recommended: (a), the contract's third witness with a third growth law beside fixed and doubling.
   - Must not: change the existing buffers or what a consumer computes over them.
   - **Built (2026-12-07), option (a).** `SegmentedIndexedBuffer` and its storage in
-    `DataStructures/Sequences/Arrays/`; `SegmentedIndexedBufferTests` (10: a list model at three chunk
+    `Products/Sequences/Arrays/`; `SegmentedIndexedBufferTests` (10: a list model at three chunk
     sizes, growth moving nothing, chunk reuse and a non-allocating refill, `DaryHeap` and `BoundedStack`
     over it, the size bounds); four mutations killed. Left: whether its access cost matters (item M).
 - **B4. General property storage through non-graph consumers (program B, item 04; 2026-12-07).**
@@ -2186,7 +2186,7 @@ and phase 5's experiment infrastructure later discovers, tests and measures them
       `ICompleteTreeHeap<int, MinHeapOrder<int>, BinaryHeapIndex>`: the contract names the order the heap
       realizes without the heap calling it. The rows R5 finds meaningful join later as further arms.
     - The consumer. `HeapTreeSelection.Best<THeap, Element, TOrder>(THeap heap, int k)` (new, beside
-      `HeapSelection` in `Algorithms/Sequences/Selection/`), constrained to the binary instance: the k
+      `HeapSelection` in `Products/Sequences/Selection/`), constrained to the binary instance: the k
       elements the heap would release first, in that order, without changing it, in O(k log k), by a
       best-first walk of the heap's tree from position 0 with an auxiliary queue of (element, position)
       pairs ordered by `TOrder` on the element. It needs exactly what the composite adds - a heap-ordered
@@ -2196,7 +2196,7 @@ and phase 5's experiment infrastructure later discovers, tests and measures them
       `BinaryHeap.cs`, `Heap.cs` (the declaration and `ElementAt` only); new
       `DSAExperimentation.Tests/Relations/Graphs/Acyclic/Forests/Trees/Complete/Heaps/CompleteTreeHeapContractTests.cs`,
       `DSAExperimentation.Tests/Relations/Graphs/Acyclic/Forests/Trees/Complete/Heaps/IntMinBinaryHeapTests.cs`,
-      `DSAExperimentation.Tests/Algorithms/Sequences/Selection/HeapTreeSelectionTests.cs`; the dedicated heap
+      `DSAExperimentation.Tests/Products/Sequences/Selection/HeapTreeSelectionTests.cs`; the dedicated heap
       added to `PriorityQueueCapabilityTests`' configurations; the heap rung table and configuration
       statuses in ARCHITECTURE.md's decision log; a specialization record from `Heap` to the dedicated heap
       (order eliminated) in the decision log, not as a Learning concept, since it varies realization; this
@@ -2605,7 +2605,7 @@ and phase 5's experiment infrastructure later discovers, tests and measures them
     - *Property maps - none beyond what exists.* The hashed, probing and dense maps already share the static identity
       witness `IVertexIdentity`. Their storages are each the map's own algorithm (chaining, open addressing, a direct
       array), so a storage parameter would add configurability without a new alternative.
-    - Territory: `DataStructures/Sequences/Deques/StackTripleDeque.cs`; its configurations in the deque, queue and stack
+    - Territory: `Products/Sequences/Deques/StackTripleDeque.cs`; its configurations in the deque, queue and stack
       contract suites; its arm in `DequeImplementationBenchmarks` and that class's harness; §21.15's sentence, §13's
       row for `Sequences/Deques/` and §17.10's decision log; this item.
     - Done when: the deque passes the three suites over each stack configuration; over a seeded script of pushes and
@@ -2710,7 +2710,7 @@ consequences (T4), and verification and measurement (T5). Each item is a commit.
     a `TryNext` view over the same `Next` field, beside its `IChildren` view.
   - Territory: `Relations/Graphs/` (the new interface), `Relations/Graphs/Acyclic/Forests/IParentStep.cs`,
     `Relations/Graphs/Acyclic/Forests/Fenwick/FenwickUpdateTreeParent.cs` and `FenwickQueryTreeParent.cs`,
-    `DataStructures/Sequences/Linked/LinkedSuccessors.cs`. `LinkedSuccessorsChildren` does not change.
+    `Products/Sequences/Linked/LinkedSuccessors.cs`. `LinkedSuccessorsChildren` does not change.
   - Done when: build green; the Fenwick steps and `LinkedSuccessors`' `TryNext` view satisfy `ITrySuccessor`;
     the existing Fenwick tests and `LinkedSuccessorsCycleTests` still pass; a tier test holds the contract at
     graph tier and `IParentStep` at tree tier.
@@ -4058,9 +4058,9 @@ confirmed empty by name in the library before being recorded. The families, in p
     (t-digest, Greenwald-Khanna, KLL); reservoir sampling as a sampling engine beside `AliasSampler`.
     State each one's accuracy as a numeric bound — the §8 complexity law written as an error/probability
     contract, which is itself the learning payoff.
-  - Territory: `DataStructures/Associative/` for the filters and sketches (a `DataStructures/
+  - Territory: `Relations/Maps/` for the filters and sketches (a `DataStructures/
     Probabilistic/` family only if a second shape joins it, per §13's no-shape-owns rule);
-    `Algorithms/Sequences/Sampling/` for reservoir; `Capabilities/` for the contracts once two shapes
+    `Products/Sequences/Sampling/` for reservoir; `Capabilities/` for the contracts once two shapes
     answer them. `Domain/Computing/Hashing` supplies the hashing.
   - Done when: each filter's one-sided law holds on a small input and a mutation (a false negative, a
     violated bound) is killed; estimates land within the stated bounds on a seeded workload; a
@@ -4073,7 +4073,7 @@ confirmed empty by name in the library before being recorded. The families, in p
   - Change: add a HAMT (hash array-mapped trie) and an RRB (relaxed-radix-balanced) vector, each over
     a path-copying representation whose law is "a prior version remains valid after an update"; an
     update returns a new version that shares unmodified subtrees with the old.
-  - Territory: `DataStructures/Associative/` for the HAMT as a map; `DataStructures/Sequences/` for the
+  - Territory: `Relations/Maps/` for the HAMT as a map; `Products/Sequences/` for the
     RRB vector, with the law suites. Immutability is the representation itself, not a bolted-on flag.
   - Done when: the persistence law holds (update a copy, assert the old version unchanged) and a
     mutation that breaks sharing is killed; the HAMT satisfies the existing map contract on
@@ -4117,9 +4117,9 @@ confirmed empty by name in the library before being recorded. The families, in p
     (§21.4); a rope (a balanced text buffer) and a hypergraph (hyperedges over arbitrary vertex sets)
     as the two structure/topology extensions the graph and text families do not yet have.
   - Territory: `DataStructures/Graphs/Dags/Trees/Heaps/` (Fibonacci); the B-tree under a search-tree
-    family; R-tree/BVH under `DataStructures/Associative/Spatial/` or a spatial family; the succinct
-    vector and wavelet tree under `DataStructures/Associative/Bitwise/` or `Sequences/`; the rope
-    under `DataStructures/Sequences/Text/`; the hypergraph under `Relations/Graphs/`.
+    family; R-tree/BVH under `Relations/Spaces/` or a spatial family; the succinct
+    vector and wavelet tree under `Relations/Maps/Bitwise/` or `Sequences/`; the rope
+    under `Products/Sequences/Text/`; the hypergraph under `Relations/Graphs/`.
   - Done when: Fibonacci's amortized bound is asserted by an operation-count-instrumented test, not a
     timer; each structure passes a law suite and a mutation is killed; the wavelet tree's rank/select
     and the R-tree/BVH queries match a dense baseline on small inputs.
@@ -4131,7 +4131,7 @@ confirmed empty by name in the library before being recorded. The families, in p
     Hirschberg's linear-space variant) plus edit distance/Levenshtein — one DP recurrence specialized
     global, local and unit-cost — and matrix-chain multiplication; centrality (betweenness, closeness,
     PageRank) and transitive closure/reduction over the graph engines.
-  - Territory: `Algorithms/Sequences/` (alignment, matrix-chain) and `Relations/Graphs/` (centrality,
+  - Territory: `Products/Sequences/` (alignment, matrix-chain) and `Relations/Graphs/` (centrality,
     closure), reusing the existing DP machinery and graph representations.
   - Done when: alignment/matrix-chain reproduce known DP answers; centrality and closure match a dense
     baseline on small graphs; a mutation of each recurrence or definition is killed.
@@ -4145,7 +4145,7 @@ confirmed empty by name in the library before being recorded. The families, in p
     schedulers; grid jump-point search, `Theta*` and `D* Lite` extending the existing `Grids/` pathfinding;
     and Freivalds' matrix-product verification (a randomized O(n²) check) as a worked example of a
     probabilistic correctness argument.
-  - Territory: `Algorithms/Sequences/` (majority, Welford, quickselect), `DataStructures/Associative/`
+  - Territory: `Products/Sequences/` (majority, Welford, quickselect), `Relations/Maps/`
     (robin-hood, sparse set as representation variants), a `Mechanisms/Scheduling/` family (a scheduler's
     rule hands out the next task the caller never named, §17.6b), and
     `Relations/Graphs/ShortestPaths/Grids/` (JPS, `Theta*`, `D* Lite`); `Algorithms/LinearAlgebra/`
@@ -4184,7 +4184,7 @@ confirmed empty by name in the library before being recorded. The families, in p
     segregated free lists (per-size-class free lists, the jemalloc/mimalloc pattern) — and add a slot
     map (a flat dense array plus a sparse index plus a free list, giving O(1) swap-remove with
     generation-checked keys), distinct from the existing generational arena.
-  - Territory: `Mechanisms/Allocation/` (buddy, segregated) and `DataStructures/Associative/` (slot
+  - Territory: `Mechanisms/Allocation/` (buddy, segregated) and `Relations/Maps/` (slot
     map), with the law suites.
   - Done when: the buddy allocator allocates and coalesces correctly and a mutation breaking coalescing
     is killed; segregated free lists return each request from the right size class; the slot map's
@@ -4203,7 +4203,7 @@ confirmed empty by name in the library before being recorded. The families, in p
     LRU and CLOCK they build on.
   - Territory: a new `DataStructures/Concurrent/` (or `Mechanisms/`) family and a concurrency test
     policy; unspecified until the owner rules. Eviction: `Mechanisms/Caches/` and
-    `DataStructures/Associative/KeyedSegments.cs`.
+    `Relations/Maps/KeyedSegments.cs`.
   - Done when: the owner decides whether the concurrency wing opens and at what scope; until then that
     half is a placeholder, not work. Eviction, met: each policy gives up what a slow model of its paper
     gives up on every trace, hits no more often than the best possible choice (`CacheReadings.MostHits`),
@@ -4220,7 +4220,7 @@ confirmed empty by name in the library before being recorded. The families, in p
     what ARCHITECTURE §18.6 says they may. The formula-bearing structural half (Riemannian metric/connection/curvature) is
     recorded as U51, not here.
   - Territory: `Algorithms/Matrices/`, `Algorithms/RealFunctions/`, `Algorithms/VectorFields/`,
-    `Algorithms/ComplexFunctions/`, `Algorithms/Sequences/{Filtering,Statistics}/`,
+    `Algorithms/ComplexFunctions/`, `Products/Sequences/{Filtering,Statistics}/`,
     `Domain/Mathematics/Algebra/Harmonic/` and `Domain/Mathematics/Topology/GridLaplacian.cs`. None is
     under `Mechanisms/`: these are computations, with no rule of their own that a caller observes.
   - Done when: every family named above is computed by an engine whose choices are type arguments, held to
@@ -4259,7 +4259,7 @@ confirmed empty by name in the library before being recorded. The families, in p
     existing DSA/math: the log is a sequence, rebuilding is the graph fold, and propagation is
     topological sort (§15) over DAG reachability.
   - Territory: `Mechanisms/Replay/` and `Mechanisms/ChangePropagation/` (or one `Mechanisms/DerivedState/`
-    family if they share a contract), composing `DataStructures/Sequences`, the graph fold engines, and
+    family if they share a contract), composing `Products/Sequences`, the graph fold engines, and
     `Relations/Graphs/Acyclic/Orderings`; determinism as a `Domain/Computing` fact.
   - Done when: replay rebuilds a small deterministic computation from its log and a mutation that breaks
     determinism is caught; change propagation re-evaluates exactly the dirty nodes in a valid topological
@@ -4316,7 +4316,7 @@ confirmed empty by name in the library before being recorded. The families, in p
     objects die young, collecting the nursery first — a performance law, not a correctness law. Each is
     "drops what no caller named" over the repo's own graph/sequence machinery, never the CLR's memory.
   - Territory: `Mechanisms/Reclamation/` (or beside `Mechanisms/Allocation/`), composing
-    `Relations/Graphs/Connectivity`/`Traversal` for reachability and `DataStructures/Sequences` for the
+    `Relations/Graphs/Connectivity`/`Traversal` for reachability and `Products/Sequences` for the
     work lists; a modeled object graph, not real memory (§17.6c).
   - Done when: mark-sweep drops exactly the unreachable and a mutation that keeps a reachable object is
     killed; reference counting frees exactly the acyclic-dead and a cycle leak is asserted as the
@@ -4334,7 +4334,7 @@ confirmed empty by name in the library before being recorded. The families, in p
     (k−1)-mers as nodes, k-mers as edges — with the Eulerian path/cycle algorithm that assembles a
     sequence from it (DSA has no Euler yet). An HMM/Viterbi gene-finder over the existing Markov chains is
     a secondary candidate, noted not itemized.
-  - Territory: `DataStructures/Sequences/Text/` (the BWT and FM-index, beside the suffix structures) and
+  - Territory: `Products/Sequences/Text/` (the BWT and FM-index, beside the suffix structures) and
     `Relations/Graphs/` or `Relations/Graphs/` (the de Bruijn graph and Euler), composing rank/select,
     the suffix array and the graph framework.
   - Done when: the FM-index's LF-mapping reconstructs a small sequence from its BWT and a mutation that
@@ -4443,10 +4443,10 @@ confirmed empty by name in the library before being recorded. The families, in p
     extending W15's columnar storage. Stream windowing — tumbling, sliding, and session windows over
     event-time with watermarks; session windows (a gap defines the boundary) are the distinct piece beside
     the existing `SlidingWindow`. Roaring bitmaps — the compressed runs/arrays/bitmap hybrid for columnar
-    indexes, extending `DataStructures/Associative/Bitwise`.
-  - Territory: `Algorithms/Sequences/Sorting/` (external merge sort), `Algorithms/Codes/` or beside W19
-    (columnar encodings), `Algorithms/Sequences/` (stream windowing), and
-    `DataStructures/Associative/Bitwise/` (roaring bitmaps), composing the merge, columnar, window, and
+    indexes, extending `Relations/Maps/Bitwise`.
+  - Territory: `Transformations/Sorting/` (external merge sort), `Algorithms/Codes/` or beside W19
+    (columnar encodings), `Products/Sequences/` (stream windowing), and
+    `Relations/Maps/Bitwise/` (roaring bitmaps), composing the merge, columnar, window, and
     bitwise machinery.
   - Done when: external merge sort matches an in-memory baseline's order and a mutation that breaks the
     run generation is killed; each columnar encoding round-trips and a mutation that corrupts a run or
@@ -4711,7 +4711,7 @@ Done 2026-12-24 in `07a0d35a6`. The matrix, the allow-list and its companion tes
 one cycle check over the families. The one rule kept beside it, that nothing reads a mechanism, went the same day:
 the owner allowed algorithms and domain code to use `Mechanisms/`, as long as no two parts end up depending on each
 other, and a planted loop through `Mechanisms/Caches` fails like any other. For the other four families the question
-is open, and a test holds them back until it is answered. A planted read from `Algorithms/Sequences/Searching` back into `DataStructures/Associative/Intervals` is
+is open, and a test holds them back until it is answered. A planted read from `Products/Sequences/Searching` back into `Relations/Orders/Intervals` is
 named from both ends and fails. The planted use of the benchmarks turned out to be refused by MSBuild itself, as a
 circular project reference, so the test now holds the boundary it really guards: the library references no project
 and no package, so every name it can write is its own. The matrix and both exceptions are recorded in
@@ -5019,8 +5019,8 @@ searches for one guarantee. Both now take the lower bound from `BinarySearch` ov
 `ListIndexedSequence`, and keep the complement convention their callers read.
 
 The question "is this sorted?" has one answer, `SortedOrder.IsSorted`, and it sits beside the search rather than
-beside the types that carry it. The first placement put it on `SortedRun`, which made `Algorithms/Sequences/Searching`
-and `DataStructures/Sequences/Sorted` each read the other; `Families_FormNoCycleOfFolders` refused it, and the
+beside the types that carry it. The first placement put it on `SortedRun`, which made `Products/Sequences/Searching`
+and `Products/Sequences/Sorted` each read the other; `Families_FormNoCycleOfFolders` refused it, and the
 guard was right. Sortedness is the search's precondition, so it belongs where the search is, and the sorted types
 read it as they already read the search.
 
@@ -5037,7 +5037,7 @@ as a static witness. `BinarySearch.Find` takes one, so the type has a use in the
 and `SortedByTheirOwnOrder` is the property - which is as far as the general type reaches, because `Holds` reads
 the value alone and a comparer arrives at run time. `VerifiedTests` states the other limit rather than hiding it:
 the general type checks and does not copy, so a write through the caller's array outlives the check, where the
-same write cannot reach the run. Both live in families the library may read - `Verified` under `DataStructures/Values/`
+same write cannot reach the run. Both live in families the library may read - `Verified` under `Values/`
 and the property beside the search. When this was placed, `NoFamily_ReadsAMechanism` meant that a type under
 `Mechanisms/` could be reached by the tests alone. Algorithms may use one now (batch 1), so batch 4 decides where
 `Verified` belongs on its own merits.
@@ -5175,6 +5175,31 @@ not measured; that waits for a quiet machine.
 
 **Folds stay with the graphs for now.** `IFoldAlgebra` and its engines are in `Folding/` under the shape they ask for.
 Proof G makes `Recursion/`; if its fold over an arbitrary shape uses these engines, they move there with it.
+
+**Sequences, maps and the questions asked of them, moved 2026-12-25.** `DataStructures/` is gone, and with it
+`Algorithms/Sequences/`, `Algorithms/Ranges/`, `Algorithms/Associative/`, `Algorithms/Partitions/` and
+`Algorithms/Prefixes/`: 506 files.
+
+- **A sequence is a product indexed by its positions.** Everything that holds one is under `Products/Sequences/`: arrays,
+  linked lists, circular buffers, deques with their stacks and queues, cursors, sorted arrays and text, and beside them
+  what is computed over a sequence and changes nothing in it - searching, selection, scans, sliding windows, patterns.
+- **Sorting is a transformation.** It rearranges a sequence, so it is in `Transformations/Sorting/`.
+- **A question about a combined value is an operation's.** The range-query and window contracts are in
+  `Operations/Aggregation/`, and hold no implementation. Each answer is under its shape: prefix sums and square-root
+  blocks with the sequences, Fenwick trees with the forests, segment trees with the binary trees.
+- **A map is a relation with one value for each key.** `Relations/Maps/` has the hash table, the scanned and sorted maps,
+  alphabets and the probabilistic sets. Intervals, prefixes, frontiers and ordered sets are orders and are in
+  `Relations/Orders/`; points and rectangles are in `Relations/Spaces/`.
+- **What is built from no shape is a value:** the shared constants, `Verified` and the scope identities, in `Values/`.
+
+What the move showed:
+
+- **The satisfiability solver was filed inside term rewriting.** `CnfSat` works on clauses and reads no term, but shared
+  a file with `RewriteSystem`. It has its own file now, beside the circuit encoding that calls it.
+- **`CompressedCoordinates` and `SuffixTree` were placed by the old line between structures and algorithms**, and their
+  comments argued for it. Both are with their shape, and the arguments are gone.
+- **An alias in `SuffixTree` worked around a folder named like its type.** The folder has another name now, and the alias
+  is gone.
 
 #### Batch 5: domains, views and measurement
 

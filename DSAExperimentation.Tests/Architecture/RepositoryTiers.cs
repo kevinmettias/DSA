@@ -16,7 +16,7 @@ internal static class RepositoryTiers
 
     // Every family of the framework project, and the one place an architecture test reads them from.
     // LayeringTests refuses a file outside them, so a new family joins every rule here at once.
-    public static readonly string[] Families = ["DataStructures", "Algorithms", "Domain", "Mechanisms", "Operations", "Relations", "Values"];
+    public static readonly string[] Families = ["Algorithms", "Domain", "Mechanisms", "Operations", "Products", "Relations", "Transformations", "Values"];
 
     // The families that state facts every arm reads alike: a problem's world, the operations on its
     // values with their laws, and the values themselves. Every other family implements something a

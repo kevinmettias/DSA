@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures.Associative;
-using DSAExperimentation.DataStructures.Sequences.Text;
+using DSAExperimentation.Products.Sequences.Text;
+using DSAExperimentation.Relations.Maps;
 
 namespace DSAExperimentation.LeetCode.Solutions.DistinctEchoSubstrings;
 

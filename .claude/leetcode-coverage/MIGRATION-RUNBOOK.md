@@ -23,11 +23,11 @@ DSAExperimentation.LeetCode.Solutions.Tests/<Name>/<Name>SolutionTests.cs  harne
 DSAExperimentation.Benchmarks/.../<Name>Benchmarks.cs  harness: 1 one-line [Benchmark] per strategy
 ```
 
-Fixtures the pair carried get re-tiered by §2's axes (Representation/Topology →
-`DataStructures/`, Operations → `Algorithms/`, what a problem says about its world →
+Fixtures the pair carried get re-tiered by §2's axes (a structure, or a computation over one →
+the shape it is built from, under `Products/`, `Relations/` or `Transformations/`; a question about a combined
+value → `Operations/`; what a problem says about its world →
 `Domain/`, filed by subject (§17.6), a witness that serves only one problem's strategies → that
-problem's folder), and anything new landing in `DataStructures/`, `Algorithms/`, `Mechanisms/` or
-`Domain/` owes its own direct unit tests (§18).
+problem's folder), and anything new landing in the library owes its own direct unit tests (§18).
 
 ## Run one batch (any new chat)
 
@@ -78,7 +78,7 @@ Remaining = every entry with `status == "done"` and `architectureTier != "sectio
   the suite passes; it does not prove a strategy was named well or that a
   relocated fixture landed in the right tier. Read a couple of the new
   `<Name>Solution.cs` files each run.
-- **Watch what lands in `DataStructures/` and `Algorithms/`.** The migration is
+- **Watch what lands in the library.** The migration is
   allowed to move types down a tier, and that is where a bad judgment call is
   most expensive. `LayeringTests` catches direction, not taste.
 - **Blocked entries keep their old tag** and are re-selected next run. If one

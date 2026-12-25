@@ -1,6 +1,6 @@
-using DSAExperimentation.DataStructures.Associative;
 using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.DisjointSets;
+using DSAExperimentation.Relations.Maps;
 
 namespace DSAExperimentation.LeetCode.Solutions.LargestComponentSizeByCommonFactor;
 

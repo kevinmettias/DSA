@@ -1,6 +1,6 @@
-using DSAExperimentation.DataStructures.Associative.Alphabets;
 using DSAExperimentation.Relations.Graphs;
 using DSAExperimentation.Relations.Graphs.Hamming;
+using DSAExperimentation.Relations.Maps.Alphabets;
 
 namespace DSAExperimentation.Relations.Graphs.ShortestPaths.Hamming;
 

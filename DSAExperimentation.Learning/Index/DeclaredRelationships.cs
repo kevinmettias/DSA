@@ -2,8 +2,8 @@ using System.Reflection;
 using System.Runtime.CompilerServices;
 
 using DSAExperimentation.Benchmarks;
-using DSAExperimentation.DataStructures;
 using DSAExperimentation.Learning.Model;
+using DSAExperimentation.Relations;
 
 namespace DSAExperimentation.Learning.Index;
 

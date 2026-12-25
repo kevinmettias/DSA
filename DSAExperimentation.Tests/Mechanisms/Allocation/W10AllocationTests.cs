@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures.Associative;
 using DSAExperimentation.Mechanisms.Allocation;
+using DSAExperimentation.Relations.Maps;
 
 namespace DSAExperimentation.Tests.Mechanisms.Allocation;
 

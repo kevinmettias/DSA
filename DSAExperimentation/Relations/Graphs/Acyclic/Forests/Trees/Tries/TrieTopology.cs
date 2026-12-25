@@ -1,5 +1,3 @@
-using DSAExperimentation.DataStructures;
-
 namespace DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries;
 
 // A trie is a tree whose edges are characters: this witness lets every generic tree engine (TreeMetrics,

@@ -1,6 +1,6 @@
 using DSAExperimentation.Domain.Language.English;
 using DSAExperimentation.LeetCode.Solutions.PrintWordsVertically;
-using DSAExperimentation.DataStructures.Sequences.Arrays;
+using DSAExperimentation.Products.Sequences.Arrays;
 
 namespace DSAExperimentation.Benchmarks.ProblemSolutions;
 

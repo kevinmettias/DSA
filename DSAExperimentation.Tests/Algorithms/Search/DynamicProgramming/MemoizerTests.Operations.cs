@@ -1,5 +1,5 @@
 using DSAExperimentation.Algorithms.Search.DynamicProgramming;
-using DSAExperimentation.DataStructures.Capabilities.Properties;
+using DSAExperimentation.Relations.Maps;
 
 namespace DSAExperimentation.Tests.Algorithms.Search.DynamicProgramming;
 

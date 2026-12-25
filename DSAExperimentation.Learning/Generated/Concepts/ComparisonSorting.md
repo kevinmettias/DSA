@@ -68,7 +68,7 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 A type's line names the curation that claims it, the derived count of enrolled
 strategies whose code reaches it, or both.
 
-- `DSAExperimentation.Algorithms.Sequences.Sorting.MergeSort` — named by the curated implementation relationship (DSAExperimentation/Algorithms/Sequences/Sorting/MergeSort.cs); reached by 97 enrolled strategies (derived)
+- `DSAExperimentation.Transformations.Sorting.MergeSort` — named by the curated implementation relationship (DSAExperimentation/Transformations/Sorting/MergeSort.cs); reached by 97 enrolled strategies (derived)
 
 ## Experiments
 

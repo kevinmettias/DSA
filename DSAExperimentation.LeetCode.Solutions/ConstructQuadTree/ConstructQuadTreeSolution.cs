@@ -1,7 +1,7 @@
-using DSAExperimentation.DataStructures;
 using DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Quad;
+using DSAExperimentation.Values;
 
 namespace DSAExperimentation.LeetCode.Solutions.ConstructQuadTree;
 

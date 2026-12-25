@@ -4,7 +4,7 @@ namespace DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees;
 // out as a parent array (prevRoom[], parent[], ...), where edges point parent ->
 // child and index 0 is the root.
 //
-// Distinct from DataStructures' BinaryTreeNode, which fixes arity at two, and from
+// Distinct from the library's BinaryTreeNode, which fixes arity at two, and from
 // the general graph contracts, which promise no ancestry at all.
 /// <summary>A node of a rooted n-ary tree whose nodes are numbered with dense integer ids.</summary>
 /// <param name="id">The node's id, from 0 to n - 1 in a tree of n nodes.</param>

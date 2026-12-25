@@ -1,6 +1,6 @@
-using DSAExperimentation.DataStructures.Associative;
 using DSAExperimentation.Relations.Equivalences;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.DisjointSets;
+using DSAExperimentation.Relations.Maps;
 
 namespace DSAExperimentation.Tests.Relations.Graphs.Acyclic.Forests.DisjointSets;
 

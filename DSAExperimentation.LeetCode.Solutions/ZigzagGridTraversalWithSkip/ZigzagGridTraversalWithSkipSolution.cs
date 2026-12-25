@@ -1,4 +1,4 @@
-using RowStack = DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<int>;
+using RowStack = DSAExperimentation.Products.Sequences.Deques.Stacks.Stack<int>;
 
 namespace DSAExperimentation.LeetCode.Solutions.ZigzagGridTraversalWithSkip;
 

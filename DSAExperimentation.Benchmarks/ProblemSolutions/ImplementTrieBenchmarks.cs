@@ -1,8 +1,8 @@
 using System.Runtime.CompilerServices;
-using DSAExperimentation.DataStructures.Capabilities.Prefixes;
 using DSAExperimentation.Domain.Language.English;
 using DSAExperimentation.LeetCode.Solutions.ImplementTrie;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries;
+using DSAExperimentation.Relations.Orders.Prefixes;
 
 namespace DSAExperimentation.Benchmarks.ProblemSolutions;
 

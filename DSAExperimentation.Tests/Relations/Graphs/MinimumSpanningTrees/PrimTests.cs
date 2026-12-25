@@ -5,7 +5,7 @@ using DSAExperimentation.Tests.Relations.Graphs.Fixtures;
 
 using HashedFrontier = DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps.KeyedIndexedHeap<
     int, int, DSAExperimentation.Relations.Orders.PriorityQueues.MinHeapOrder<int>,
-    DSAExperimentation.DataStructures.Sequences.Arrays.GrowableIndexedBuffer<int>,
+    DSAExperimentation.Products.Sequences.Arrays.GrowableIndexedBuffer<int>,
     DSAExperimentation.Relations.Graphs.Properties.HashVertexMap<int, int>,
     DSAExperimentation.Relations.Graphs.Properties.HashVertexMap<int, int>>;
 using IntEdges = DSAExperimentation.Relations.Graphs.ListEdges<int, int>;

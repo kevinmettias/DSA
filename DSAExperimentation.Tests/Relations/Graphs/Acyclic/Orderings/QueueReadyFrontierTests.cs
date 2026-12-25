@@ -1,5 +1,5 @@
 using DSAExperimentation.Relations.Graphs.Acyclic.Orderings;
-using DsaQueue = DSAExperimentation.DataStructures.Sequences.Deques.Queues.Queue<int>;
+using DsaQueue = DSAExperimentation.Products.Sequences.Deques.Queues.Queue<int>;
 
 namespace DSAExperimentation.Tests.Relations.Graphs.Acyclic.Orderings;
 

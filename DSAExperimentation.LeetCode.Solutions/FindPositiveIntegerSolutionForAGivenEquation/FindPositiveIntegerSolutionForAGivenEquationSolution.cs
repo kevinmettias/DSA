@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures.Sequences;
-using BinarySearch = DSAExperimentation.Algorithms.Sequences.Searching.BinarySearch;
+using DSAExperimentation.Products.Sequences;
+using BinarySearch = DSAExperimentation.Products.Sequences.Searching.BinarySearch;
 
 namespace DSAExperimentation.LeetCode.Solutions.FindPositiveIntegerSolutionForAGivenEquation;
 

@@ -1,7 +1,7 @@
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Traversal.BreadthFirst;
 using DSAExperimentation.Relations.Graphs.Traversal.BreadthFirst;
-using RepoQueue = DSAExperimentation.DataStructures.Sequences.Deques.Queues.Queue<
+using RepoQueue = DSAExperimentation.Products.Sequences.Deques.Queues.Queue<
     DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.BinaryTreeNode<int>>;
 
 namespace DSAExperimentation.LeetCode.Solutions.CompleteBinaryTreeInserter;
@@ -14,7 +14,7 @@ namespace DSAExperimentation.LeetCode.Solutions.CompleteBinaryTreeInserter;
 //
 // ICompleteBinaryTreeInserter is bespoke to this problem alone - no other LeetCode
 // entry shares an "attach into the next open slot, return the parent" contract - so
-// it stays here rather than in DataStructures/.
+// it stays here rather than in the library.
 [LeetCodeQuestion("complete-binary-tree-inserter", LeetCodeAnswerOrder.AsWritten, Calls = typeof(CompleteBinaryTreeInserterCalls))]
 internal static class CompleteBinaryTreeInserterSolution
 {

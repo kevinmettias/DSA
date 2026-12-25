@@ -1,6 +1,6 @@
 using DSAExperimentation.Domain.Language.English;
 using DSAExperimentation.LeetCode.Solutions.GroupsOfStrings;
-using DSAExperimentation.DataStructures.Sequences;
+using DSAExperimentation.Products.Sequences;
 
 namespace DSAExperimentation.Benchmarks.ProblemSolutions;
 

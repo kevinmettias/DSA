@@ -1,5 +1,5 @@
 using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
-using DSAExperimentation.DataStructures.Sequences.Arrays;
+using DSAExperimentation.Products.Sequences.Arrays;
 
 namespace DSAExperimentation.LeetCode.Solutions.PrimeArrangements;
 

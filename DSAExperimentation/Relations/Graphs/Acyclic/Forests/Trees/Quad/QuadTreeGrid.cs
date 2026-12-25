@@ -1,12 +1,12 @@
-using DSAExperimentation.DataStructures;
+using DSAExperimentation.Values;
 
 namespace DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Quad;
 
 // The NxN binary grid a QuadTreeNode denotes, materialized back out of the tree: a leaf paints its
 // own Val across the region it covers, a non-leaf halves the region and recurses into its four
 // quadrants. Hardwired to the concrete QuadTreeNode, so per ARCHITECTURE.md §5 step 7 / §13.5 it
-// co-locates with that Representation under DataStructures/ - the same reasoning InOrderTraversal
-// gives for living beside BinaryTreeNode rather than under Algorithms/.
+// co-locates with that Representation - the same reasoning InOrderTraversal
+// gives for living beside BinaryTreeNode rather than with the traversals.
 //
 // Extracted rather than written per caller: LC 427's and LC 558's harnesses each walked result
 // trees back into grids to assert reconstruction, and LC 558's two grid-materializing strategies

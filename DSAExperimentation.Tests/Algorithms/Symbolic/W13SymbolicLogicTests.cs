@@ -1,5 +1,5 @@
 using DSAExperimentation.Algorithms.Symbolic;
-using DSAExperimentation.DataStructures.Symbolic;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms;
 
 namespace DSAExperimentation.Tests.Algorithms.Symbolic;
 

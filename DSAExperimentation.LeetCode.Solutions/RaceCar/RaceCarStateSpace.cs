@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures;
+using DSAExperimentation.Values;
 namespace DSAExperimentation.LeetCode.Solutions.RaceCar;
 
 // The bound that makes LC 818 finite. The car's (position, speed) states are

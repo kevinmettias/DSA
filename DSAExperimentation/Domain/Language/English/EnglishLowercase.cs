@@ -1,5 +1,5 @@
 using System.Collections.Immutable;
-using DSAExperimentation.DataStructures.Associative.Alphabets;
+using DSAExperimentation.Relations.Maps.Alphabets;
 
 namespace DSAExperimentation.Domain.Language.English;
 

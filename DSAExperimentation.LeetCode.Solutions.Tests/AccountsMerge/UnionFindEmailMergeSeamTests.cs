@@ -7,10 +7,10 @@ namespace DSAExperimentation.LeetCode.Solutions.Tests.AccountsMerge;
 // share an email, then walks a hand-rolled parent array to find each group's root.
 // MergeByUnionFindByEmail composes three of this repo's own structures instead:
 // Relations.Graphs.Acyclic.Forests.DisjointSets collapses groups by first-seen email owner tracked in a
-// DataStructures.Associative<string,int>, emails are deduped into a
+// HashMap<string,int>, emails are deduped into a
 // HashMap<int,HashMap<string,bool>>, and each merged row's emails reach their sorted
-// order through Algorithms.Sequences.Sorting.MergeSort over an
-// DataStructures.Sequences.ArrayIndexedSequence<string>.
+// order through Transformations.Sorting.MergeSort over an
+// Products.Sequences.ArrayIndexedSequence<string>.
 //
 // Two parts of that composition are observable from outside. The union-find decides
 // which accounts land in the same row, and the answer must be identical no matter

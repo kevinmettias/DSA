@@ -1,11 +1,11 @@
-using DSAExperimentation.Algorithms.Sequences.Searching;
+using DSAExperimentation.Products.Sequences.Searching;
 
 namespace DSAExperimentation.LeetCode.Solutions.BinarySearchAlgorithm;
 
 // LeetCode 704. Binary Search: the index of target in a sorted array, or -1 when
 // it is absent. (Folder/namespace named "...BinarySearchAlgorithm" rather than the
 // bare title, because a sibling namespace literally named "BinarySearch" would
-// shadow the production DSAExperimentation.Algorithms.Sequences.Searching.BinarySearch type
+// shadow the production DSAExperimentation.Products.Sequences.Searching.BinarySearch type
 // for every other LeetCode solution class that imports it unqualified.)
 //
 // The two strategies differ in how much of the array they actually inspect: an

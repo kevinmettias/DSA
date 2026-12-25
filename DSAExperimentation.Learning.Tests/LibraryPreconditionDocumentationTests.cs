@@ -15,7 +15,7 @@ public sealed partial class LibraryPreconditionDocumentationTests
             ["Precondition law: the answer must fit in Integer", "wraps silently rather than throwing"],
         ["DSAExperimentation/Algorithms/Search/Backtracking/Backtrack.cs"] =
             ["Precondition law", "Candidates must eventually stop offering legal"],
-        ["DSAExperimentation/Algorithms/Sequences/Sorting/MergeSort.cs"] =
+        ["DSAExperimentation/Transformations/Sorting/MergeSort.cs"] =
             ["No precondition law analogous to BinarySearch's sortedness", "postcondition, not an assumed input"],
         ["DSAExperimentation/Relations/Graphs/Bipartiteness/BipartiteCheck.cs"] =
             ["Two unenforced preconditions", "caller's adjacency is symmetric"],
@@ -27,11 +27,11 @@ public sealed partial class LibraryPreconditionDocumentationTests
             ["incomplete-vertices precondition violation", "same \"unchecked precondition\" treatment"],
         ["DSAExperimentation/Domain/Mathematics/Algebra/Rings/GreatestCommonDivisor.cs"] =
             ["Precondition law, unchecked", "Integer.MinValue has no magnitude"],
-        ["DSAExperimentation/DataStructures/Associative/IParetoOrder.cs"] =
+        ["DSAExperimentation/Relations/Orders/Frontiers/IParetoOrder.cs"] =
             ["Precondition law, unchecked", "strict partial order"],
         ["DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Binary/Segment/SegmentTree.cs"] =
             ["unenforced precondition laws", "TOperation.Combine must be associative"],
-        ["DSAExperimentation/DataStructures/Sequences/Deques/Monotonic/MinMaxWindow.cs"] =
+        ["DSAExperimentation/Products/Sequences/Deques/Monotonic/MinMaxWindow.cs"] =
             ["Precondition law, unchecked", "positions are pushed in non-decreasing order"],
         ["DSAExperimentation/Domain/Mathematics/Algebra/Monoids/IMonoid.cs"] =
             ["Associativity is an unenforced precondition law", "wrong combined value"],
@@ -43,15 +43,15 @@ public sealed partial class LibraryPreconditionDocumentationTests
             ["Trusted precondition: IBinaryChildSlotsSource promises slot access, not a tree", "acyclicity and unique ancestry"],
         ["DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Binary/IBinaryChildSlots.cs"] =
             ["trusted precondition", "cyclic graph"],
-        ["DSAExperimentation/Algorithms/Sequences/Searching/BinarySearch.cs"] =
+        ["DSAExperimentation/Products/Sequences/Searching/BinarySearch.cs"] =
             ["unchecked precondition", "already sorted"],
-        ["DSAExperimentation/Algorithms/Sequences/Searching/SortedOrder.cs"] =
+        ["DSAExperimentation/Products/Sequences/Sorted/SortedOrder.cs"] =
             ["the search's precondition", "answered rather than assumed"],
-        ["DSAExperimentation/Algorithms/Sequences/Searching/IMonotonePredicate.cs"] =
+        ["DSAExperimentation/Products/Sequences/Searching/IMonotonePredicate.cs"] =
             ["Monotonicity is a precondition law", "stated and never checked"],
-        ["DSAExperimentation/DataStructures/Sequences/Deques/Monotonic/MonotonicDeque.cs"] =
+        ["DSAExperimentation/Products/Sequences/Deques/Monotonic/MonotonicDeque.cs"] =
             ["Precondition law, unchecked", "non-decreasing order"],
-        ["DSAExperimentation/DataStructures/Sequences/Aggregates/PrefixSums.cs"] =
+        ["DSAExperimentation/Products/Sequences/Aggregates/PrefixSums.cs"] =
             ["TOperation must be a group", "precondition that is the caller's"],
         ["DSAExperimentation/Relations/Graphs/Acyclic/Forests/Fenwick/FenwickTree.cs"] =
             ["TOperation must be an abelian group", "Unenforced precondition law"],
@@ -67,19 +67,19 @@ public sealed partial class LibraryPreconditionDocumentationTests
             ["unique ancestry", "caller's precondition"],
         ["DSAExperimentation/Relations/Graphs/Acyclic/Forests/DisjointSets/DisjointSet.cs"] =
             ["unchecked-by-this-type precondition", "out-of-range"],
-        ["DSAExperimentation/DataStructures/Sequences/Text/SuffixArrayIndex.cs"] =
+        ["DSAExperimentation/Products/Sequences/Text/SuffixArrayIndex.cs"] =
             ["unenforced precondition", "same one"],
         ["DSAExperimentation/Relations/Graphs/Automata/SuffixAutomaton.cs"] =
             ["precondition like BinarySearch's sortedness", "no public method here mutates state"],
-        ["DSAExperimentation/DataStructures/Sequences/Text/RollingHash.cs"] =
+        ["DSAExperimentation/Products/Sequences/Text/RollingHash.cs"] =
             ["unenforced precondition", "same shape as BinarySearch"],
         ["DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Binary/Reducing/IBinaryOrderStrategy.cs"] =
             ["BinaryTreeForm's slots", "caller's precondition for a"],
         ["DSAExperimentation/Relations/Graphs/ShortestPaths/ShortestPath.DecreaseKey.cs"] =
             ["non-negative weights are the caller's precondition"],
-        ["DSAExperimentation/Algorithms/Sequences/SlidingWindow/SlidingWindowSteps.cs"] =
+        ["DSAExperimentation/Products/Sequences/SlidingWindow/SlidingWindowSteps.cs"] =
             ["states the monotonicity law", "caller's precondition"],
-        ["DSAExperimentation/DataStructures/Capabilities/Windows/IWindowAggregate.cs"] =
+        ["DSAExperimentation/Operations/Aggregation/IWindowAggregate.cs"] =
             ["a precondition, unchecked", "after pushes at non-decreasing positions"],
         ["DSAExperimentation/Relations/Graphs/Acyclic/IDagSuccessors.cs"] =
             ["construction-preserved, validated, or the caller's precondition"],
@@ -159,15 +159,15 @@ public sealed partial class LibraryPreconditionDocumentationTests
             ["which rules out cycles. It is a precondition", "every vertex reachable from it"],
         ["DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Tries/SuffixTree.cs"] =
             ["precondition, the same shape as RollingHash's own cross-instance lane/comparer law"],
-        ["DSAExperimentation/DataStructures/RangeBounds.cs"] =
+        ["DSAExperimentation/Products/Sequences/RangeBounds.cs"] =
             ["Shared index/range precondition checks"],
-        ["DSAExperimentation/DataStructures/Sequences/Arrays/ContiguousGroupBufferStorage.cs"] =
+        ["DSAExperimentation/Products/Sequences/Arrays/ContiguousGroupBufferStorage.cs"] =
             ["no precondition checks, no throwing"],
-        ["DSAExperimentation/DataStructures/Sequences/Arrays/IIndexedBuffer.cs"] =
+        ["DSAExperimentation/Products/Sequences/Arrays/IIndexedBuffer.cs"] =
             ["has stated the bound as a precondition"],
-        ["DSAExperimentation/DataStructures/Sequences/Deques/Stacks/BoundedStack.cs"] =
+        ["DSAExperimentation/Products/Sequences/Deques/Stacks/BoundedStack.cs"] =
             ["for a caller that sized the stack as a precondition"],
-        ["DSAExperimentation/DataStructures/Sequences/Linked/DoublyLinkedList.cs"] =
+        ["DSAExperimentation/Products/Sequences/Linked/DoublyLinkedList.cs"] =
             ["with no precondition checks"],
     };
 

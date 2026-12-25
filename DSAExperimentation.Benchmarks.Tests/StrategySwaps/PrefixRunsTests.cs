@@ -1,5 +1,5 @@
 using DSAExperimentation.Benchmarks.StrategySwaps;
-using DSAExperimentation.DataStructures.Associative.Prefixes;
+using DSAExperimentation.Relations.Orders.Prefixes;
 
 namespace DSAExperimentation.Benchmarks.Tests.StrategySwaps;
 

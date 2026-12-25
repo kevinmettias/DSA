@@ -1,11 +1,11 @@
 using System.Text.RegularExpressions;
 
-using DSAExperimentation.Algorithms.Sequences.Searching;
 using DSAExperimentation.Benchmarks.StrategySwaps;
 using DSAExperimentation.Learning.Concepts;
 using DSAExperimentation.Learning.Index;
 using DSAExperimentation.Learning.Model;
 using DSAExperimentation.Learning.Pages;
+using DSAExperimentation.Products.Sequences.Searching;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Metrics;
 
 namespace DSAExperimentation.Learning.Tests;

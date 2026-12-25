@@ -5,7 +5,7 @@ namespace DSAExperimentation.LeetCode.Solutions.TrafficSignalColor;
 //
 // There is only one strategy here: this is a direct classification over three
 // disjoint, LC-defined ranges, not a search or an optimization - nothing in this
-// repo's DataStructures/Algorithms tiers applies to a single three-way range
+// repo's library applies to a single three-way range
 // check, the same shape TrafficSignalColorSolution shares with
 // BalancedBinaryTreeSolution's own "there is only one strategy here" precedent.
 [LeetCodeQuestion("traffic-signal-color", LeetCodeAnswerOrder.AsWritten)]

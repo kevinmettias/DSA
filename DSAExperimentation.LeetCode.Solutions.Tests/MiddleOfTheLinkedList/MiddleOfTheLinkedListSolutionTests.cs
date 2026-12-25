@@ -1,5 +1,5 @@
 using DSAExperimentation.LeetCode.Solutions.MiddleOfTheLinkedList;
-using DSAExperimentation.DataStructures.Sequences.Linked;
+using DSAExperimentation.Products.Sequences.Linked;
 
 namespace DSAExperimentation.LeetCode.Solutions.Tests.MiddleOfTheLinkedList;
 

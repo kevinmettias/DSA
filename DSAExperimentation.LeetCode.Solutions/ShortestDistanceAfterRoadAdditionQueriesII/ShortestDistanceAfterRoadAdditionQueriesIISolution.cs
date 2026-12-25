@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.Associative.Intervals;
+using DSAExperimentation.Relations.Orders.Intervals;
 
 namespace DSAExperimentation.LeetCode.Solutions.ShortestDistanceAfterRoadAdditionQueriesII;
 

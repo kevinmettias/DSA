@@ -1,7 +1,7 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
-using DSAExperimentation.DataStructures.Associative.Alphabets;
 using DSAExperimentation.Domain.Computing.Binary;
+using DSAExperimentation.Relations.Maps.Alphabets;
 
 namespace DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries;
 

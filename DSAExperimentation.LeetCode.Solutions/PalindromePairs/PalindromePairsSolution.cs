@@ -1,7 +1,7 @@
-using DSAExperimentation.Algorithms.Sequences.StringMatching;
-using DSAExperimentation.DataStructures.Associative;
 using DSAExperimentation.Domain.Language.English;
+using DSAExperimentation.Products.Sequences.Patterns;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries;
+using DSAExperimentation.Relations.Maps;
 
 namespace DSAExperimentation.LeetCode.Solutions.PalindromePairs;
 

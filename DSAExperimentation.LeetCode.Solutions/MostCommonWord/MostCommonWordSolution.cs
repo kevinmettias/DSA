@@ -1,5 +1,5 @@
 using System.Text;
-using DSAExperimentation.DataStructures.Sequences.Arrays;
+using DSAExperimentation.Products.Sequences.Arrays;
 
 namespace DSAExperimentation.LeetCode.Solutions.MostCommonWord;
 

@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures.Sequences.Text;
-using DSAExperimentation.Algorithms.Sequences.Sorting;
+using DSAExperimentation.Products.Sequences.Text;
+using DSAExperimentation.Transformations.Sorting;
 
 namespace DSAExperimentation.LeetCode.Solutions.OrderlyQueue;
 

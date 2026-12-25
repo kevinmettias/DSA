@@ -13,7 +13,7 @@ namespace DSAExperimentation.LeetCode.Solutions.NumberOfIntegersWithPopcountDept
 // This answers LC 3624 alone - the depth bound baked into PopcountDepthBounds.MaxTrackedDepth
 // comes from this problem's own constraint, not a general property of
 // popcount-depth - which is why it lives beside the solution rather than beside
-// FenwickTree in DataStructures/.
+// FenwickTree in the library.
 internal sealed class PopcountDepthFenwickIndex(
     FenwickTree<int, Addition<int>>[] treesByDepth, int[] depthByIndex)
 {

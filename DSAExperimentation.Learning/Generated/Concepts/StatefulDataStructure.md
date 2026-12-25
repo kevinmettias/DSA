@@ -68,8 +68,8 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 A type's line names the curation that claims it, the derived count of enrolled
 strategies whose code reaches it, or both.
 
-- `DSAExperimentation.DataStructures.Associative.HashMap`2` — named by the curated implementation relationship (DSAExperimentation/DataStructures/Associative/HashMap.cs); reached by 213 enrolled strategies (derived)
-- `DSAExperimentation.DataStructures.Sequences.Circular.CircularBuffer`2` — named by the curated implementation relationship (DSAExperimentation/DataStructures/Sequences/Circular/CircularBuffer.cs); reached by 75 enrolled strategies (derived)
+- `DSAExperimentation.Products.Sequences.Circular.CircularBuffer`2` — named by the curated implementation relationship (DSAExperimentation/Products/Sequences/Circular/CircularBuffer.cs); reached by 75 enrolled strategies (derived)
+- `DSAExperimentation.Relations.Maps.HashMap`2` — named by the curated implementation relationship (DSAExperimentation/Relations/Maps/HashMap.cs); reached by 213 enrolled strategies (derived)
 
 ## Experiments
 

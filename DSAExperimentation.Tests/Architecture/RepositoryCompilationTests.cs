@@ -23,7 +23,7 @@ public sealed partial class RepositoryCompilationTests
     public static TheoryData<string> TypesEachCompilationDeclares =>
         new()
         {
-            "DSAExperimentation.DataStructures.AlgorithmConstants",
+            "DSAExperimentation.Values.AlgorithmConstants",
             "DSAExperimentation.LeetCode.LeetCodeWireFormat",
             "DSAExperimentation.LeetCode.Solutions.TwoSum.TwoSumSolution",
             "DSAExperimentation.Benchmarks.ProblemSolutions.TwoSumBenchmarks",

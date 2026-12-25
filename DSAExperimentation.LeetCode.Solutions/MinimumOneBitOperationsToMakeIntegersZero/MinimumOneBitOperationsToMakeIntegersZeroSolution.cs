@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures.Associative;
-using StateQueue = DSAExperimentation.DataStructures.Sequences.Deques.Queues.Queue<int>;
+using DSAExperimentation.Relations.Maps;
+using StateQueue = DSAExperimentation.Products.Sequences.Deques.Queues.Queue<int>;
 
 namespace DSAExperimentation.LeetCode.Solutions.MinimumOneBitOperationsToMakeIntegersZero;
 

@@ -1,4 +1,4 @@
-using OpenerStack = DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<char>;
+using OpenerStack = DSAExperimentation.Products.Sequences.Deques.Stacks.Stack<char>;
 
 namespace DSAExperimentation.LeetCode.Solutions.MaximumNestingDepthOfTwoValidParenthesesStrings;
 

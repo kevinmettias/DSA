@@ -1,6 +1,6 @@
-using DSAExperimentation.Algorithms.Sequences.Sorting;
-using DSAExperimentation.DataStructures.Associative;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees;
+using DSAExperimentation.Relations.Maps;
+using DSAExperimentation.Transformations.Sorting;
 
 namespace DSAExperimentation.LeetCode.Solutions.NumberOfWaysToReconstructATree;
 
@@ -144,9 +144,9 @@ internal static class NumberOfWaysToReconstructATreeSolution
     }
 
     // This repo's own composition: HashMap<int, HashMap<int, bool>>
-    // (DataStructures/Associative/HashMap.cs) is the map-of-set shape this repo's
+    // (Relations/Maps/HashMap.cs) is the map-of-set shape this repo's
     // adjacency-building problems already use, and MergeSort
-    // (Algorithms/Sequences/Sorting/MergeSort.cs) over an ArrayIndexedSequence<int> supplies
+    // (Transformations/Sorting/MergeSort.cs) over an ArrayIndexedSequence<int> supplies
     // the degree ordering in place of LINQ's OrderBy.
     public static int CheckWaysByHashMapAndMergeSort(int[][] pairs)
     {

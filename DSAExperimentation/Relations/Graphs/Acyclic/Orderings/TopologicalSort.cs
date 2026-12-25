@@ -55,8 +55,8 @@ public static class TopologicalSort
         where TOrder : struct, IChildOrder<TNode, TChildren, TOrderedChildren>
         where TOrderedChildren : struct, IChildren<TNode>
         => Sort<TNode, StaticGraphSuccessors<TTopology, TNode, TChildren>, TChildren, TOrder, TOrderedChildren,
-            QueueReadyFrontier<TNode, DataStructures.Sequences.Deques.Queues.Queue<TNode>>, HashVertexMap<TNode, int>>(
-            default, nodes, new(new DataStructures.Sequences.Deques.Queues.Queue<TNode>()), new HashVertexMap<TNode, int>(), out ordering);
+            QueueReadyFrontier<TNode, Products.Sequences.Deques.Queues.Queue<TNode>>, HashVertexMap<TNode, int>>(
+            default, nodes, new(new Products.Sequences.Deques.Queues.Queue<TNode>()), new HashVertexMap<TNode, int>(), out ordering);
 
     /// <summary>
     /// Orders the nodes so each precedes all of its children, taking the next node from the ready ones in the
@@ -172,8 +172,8 @@ public static class TopologicalSort
         where TInDegree : struct, IVertexMap<TNode, int>
         => Sort<
             TNode, StaticGraphSuccessors<TTopology, TNode, TChildren>, TChildren, NaturalChildOrder<TNode, TChildren>,
-            TChildren, QueueReadyFrontier<TNode, DataStructures.Sequences.Deques.Queues.Queue<TNode>>, TInDegree>(
-            default, VertexEnumeration.Of<TNode, TVertices>(vertices), new(new DataStructures.Sequences.Deques.Queues.Queue<TNode>()), inDegree, out ordering);
+            TChildren, QueueReadyFrontier<TNode, Products.Sequences.Deques.Queues.Queue<TNode>>, TInDegree>(
+            default, VertexEnumeration.Of<TNode, TVertices>(vertices), new(new Products.Sequences.Deques.Queues.Queue<TNode>()), inDegree, out ordering);
 
     /// <summary>
     /// Orders a graph's universe so each vertex precedes all of its children, releasing each vertex's children
@@ -194,8 +194,8 @@ public static class TopologicalSort
         where TOrder : struct, IChildOrder<TVertex, TChildren, TOrderedChildren>
         where TOrderedChildren : struct, IChildren<TVertex>
         => Sort<TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren,
-            QueueReadyFrontier<TVertex, DataStructures.Sequences.Deques.Queues.Queue<TVertex>>, HashVertexMap<TVertex, int>>(
-            successors, VertexEnumeration.Of<TVertex, TVertices>(vertices), new(new DataStructures.Sequences.Deques.Queues.Queue<TVertex>()),
+            QueueReadyFrontier<TVertex, Products.Sequences.Deques.Queues.Queue<TVertex>>, HashVertexMap<TVertex, int>>(
+            successors, VertexEnumeration.Of<TVertex, TVertices>(vertices), new(new Products.Sequences.Deques.Queues.Queue<TVertex>()),
             new HashVertexMap<TVertex, int>(), out ordering);
 
     // In the topology's own child order.

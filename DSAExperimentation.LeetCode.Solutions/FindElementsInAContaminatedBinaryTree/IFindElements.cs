@@ -2,7 +2,7 @@ namespace DSAExperimentation.LeetCode.Solutions.FindElementsInAContaminatedBinar
 
 // The Find contract every strategy above implements - LeetCode's own FindElements
 // API, reduced to the one query it exposes. Bespoke to this problem, so it stays
-// beside the solution rather than in DataStructures/.
+// beside the solution rather than in the library.
 internal interface IFindElements
 {
     bool Find(int target);

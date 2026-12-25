@@ -1,5 +1,5 @@
 using DSAExperimentation.Domain.Language.English;
-using PalindromeStack = DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<char>;
+using PalindromeStack = DSAExperimentation.Products.Sequences.Deques.Stacks.Stack<char>;
 
 namespace DSAExperimentation.LeetCode.Solutions.SmallestPalindromicRearrangementII;
 

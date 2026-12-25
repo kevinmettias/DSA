@@ -1,4 +1,4 @@
-using CompetitiveStack = DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<int>;
+using CompetitiveStack = DSAExperimentation.Products.Sequences.Deques.Stacks.Stack<int>;
 
 namespace DSAExperimentation.LeetCode.Solutions.FindTheMostCompetitiveSubsequence;
 

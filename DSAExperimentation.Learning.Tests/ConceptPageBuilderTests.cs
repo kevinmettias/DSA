@@ -32,8 +32,8 @@ public sealed partial class ConceptPageBuilderTests
     {
         var identities = Page.Value.Implementations.Select(implementation => implementation.Identity).ToList();
 
-        Assert.Contains("DSAExperimentation.Algorithms.Sequences.Searching.BinarySearch", identities);
-        Assert.Contains("DSAExperimentation.Algorithms.Sequences.Searching.MonotonePredicateSearch", identities);
+        Assert.Contains("DSAExperimentation.Products.Sequences.Searching.BinarySearch", identities);
+        Assert.Contains("DSAExperimentation.Products.Sequences.Searching.MonotonePredicateSearch", identities);
     }
 
     [Fact]

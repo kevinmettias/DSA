@@ -766,7 +766,7 @@ valid C# as it is; each issue is Nomos's to fix. Observed with Nomos at `8747db1
   assembly is reported. The check's own "tiers are declared, never guessed" design already fits; only the
   unit granularity is missing. Caveat a port to DSA must respect: the rule is not purely path-based — §13.5
   sanctions upward references (a type composing an `Algorithms/` engine moves up to it; `Associative/Intervals`
-  reads `Algorithms/Sequences/Searching`), so a `tiers` block needs the same escape DSA's own tests already
+  reads `Products/Sequences/Searching`), so a `tiers` block needs the same escape DSA's own tests already
   use, `suppressions.json` or a declared sanctioned-upward-edge list.
 
 - **N11. No check ties a C# namespace to its folder path (requested 2026-12-22).** DSA's rule that namespaces
@@ -1773,13 +1773,13 @@ recommendation. The loop works on other items meanwhile.
   P2.8c stands beside P2.8a, P2.8d and P2.8e as landed.
 
 - **Fold `IIndexedSequence` into `IMutableRandomAccessSequence`? — ANSWERED 2026-12-06.** What: `IIndexedSequence<Element>`
-  (`DataStructures/Sequences/`) is an empty refinement of `IMutableRandomAccessSequence<Element>`. It
+  (`Products/Sequences/`) is an empty refinement of `IMutableRandomAccessSequence<Element>`. It
   adds no member, and both laws its comment states - constant-time `Get` and `Set`, and a store
   behind a reference so every copy of a struct witness sees each write - are already stated by
   `IRandomAccessSequence` and `IMutableRandomAccessSequence`, whose own comment names the write half
   as the sorting domain's. Its one stated reason is §5's domain-reuse rule as §11.1 applies it
   (sorting names its own contract), written before the 2026-12-04 sequence refinement and before R1
-  put both contracts in `DataStructures/Sequences/`. Its witnesses are `ArrayIndexedSequence` and
+  put both contracts in `Products/Sequences/`. Its witnesses are `ArrayIndexedSequence` and
   `DynamicArrayIndexedSequence`, its consumers `MergeSort` (six constraints) and LC 912's solution; no
   other type implements `IMutableRandomAccessSequence`, so nothing is shut out of `MergeSort` today.
   Why: the external review of 2f68b5bc asks that it be justified by a distinct law or capability

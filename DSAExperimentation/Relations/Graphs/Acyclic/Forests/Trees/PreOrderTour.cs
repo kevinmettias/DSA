@@ -1,4 +1,4 @@
-using NodeStack = DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<
+using NodeStack = DSAExperimentation.Products.Sequences.Deques.Stacks.Stack<
     DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.RootedTreeNode>;
 
 namespace DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees;

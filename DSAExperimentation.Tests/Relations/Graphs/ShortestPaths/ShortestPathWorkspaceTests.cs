@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.Sequences.Arrays;
+using DSAExperimentation.Products.Sequences.Arrays;
 using DSAExperimentation.Relations.Graphs;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps;
@@ -10,7 +10,7 @@ using IntEdges = DSAExperimentation.Relations.Graphs.ListEdges<int, int>;
 using FixedFrontier = DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps.DaryHeap<
     (int Node, int Priority), DSAExperimentation.Relations.Orders.PriorityQueues.ByPriorityOrder<int, int>,
     DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.BinaryHeapIndex,
-    DSAExperimentation.DataStructures.Sequences.Arrays.FixedIndexedBuffer<(int Node, int Priority)>>;
+    DSAExperimentation.Products.Sequences.Arrays.FixedIndexedBuffer<(int Node, int Priority)>>;
 
 namespace DSAExperimentation.Tests.Relations.Graphs.ShortestPaths;
 

@@ -1,11 +1,11 @@
-using DSAExperimentation.DataStructures.Associative;
-using DSAExperimentation.DataStructures.Sequences.Arrays;
-using DSAExperimentation.DataStructures.Sequences.Deques.Stacks;
+using DSAExperimentation.Products.Sequences.Arrays;
+using DSAExperimentation.Products.Sequences.Deques.Stacks;
 using DSAExperimentation.Relations.Graphs;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries;
 using DSAExperimentation.Relations.Graphs.Cursors;
 using DSAExperimentation.Relations.Graphs.Properties;
 using DSAExperimentation.Relations.Graphs.Reducing;
+using DSAExperimentation.Relations.Maps;
 using Node = DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.TrieNode<DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.HashedChildren<int>, int>;
 
 namespace DSAExperimentation.Tests.Relations.Graphs.Reducing;

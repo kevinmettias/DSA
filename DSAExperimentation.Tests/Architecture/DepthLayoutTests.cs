@@ -54,7 +54,7 @@ public sealed class DepthLayoutTests
     {
         var edges = Sweep.Value.Where(edge => edge.Contract == "ITrySuccessor").ToList();
         var linked = edges.Single(edge =>
-            edge.Type == "LinkedSuccessors" && edge.TypeFolder == "DataStructures/Sequences/Linked");
+            edge.Type == "LinkedSuccessors" && edge.TypeFolder == "Products/Sequences/Linked");
         var parentStep = edges.Single(edge =>
             edge.Type == "IParentStep" && edge.TypeFolder == "Relations/Graphs/Acyclic/Forests");
 

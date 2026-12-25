@@ -1,6 +1,6 @@
-using DSAExperimentation.DataStructures.Sequences.Arrays;
 using DSAExperimentation.Experiments.Declarations;
 using DSAExperimentation.Experiments.Families.PriorityQueues;
+using DSAExperimentation.Products.Sequences.Arrays;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Heaps;

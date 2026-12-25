@@ -1,10 +1,10 @@
-using DSAExperimentation.DataStructures.Capabilities.Properties;
-using DSAExperimentation.DataStructures.Sequences.Arrays;
-using DSAExperimentation.DataStructures.Sequences.Deques.Stacks;
+using DSAExperimentation.Products.Sequences.Arrays;
+using DSAExperimentation.Products.Sequences.Deques.Stacks;
 using DSAExperimentation.Relations.Graphs;
 using DSAExperimentation.Relations.Graphs.Cursors;
 using DSAExperimentation.Relations.Graphs.Properties;
 using DSAExperimentation.Relations.Graphs.Reducing;
+using DSAExperimentation.Relations.Maps;
 
 namespace DSAExperimentation.Relations.Graphs.Connectivity;
 

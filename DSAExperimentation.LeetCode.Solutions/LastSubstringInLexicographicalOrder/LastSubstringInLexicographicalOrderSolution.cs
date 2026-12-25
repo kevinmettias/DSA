@@ -1,4 +1,4 @@
-using SuffixArrayStructure = DSAExperimentation.DataStructures.Sequences.Text.SuffixArray;
+using SuffixArrayStructure = DSAExperimentation.Products.Sequences.Text.SuffixArray;
 
 namespace DSAExperimentation.LeetCode.Solutions.LastSubstringInLexicographicalOrder;
 

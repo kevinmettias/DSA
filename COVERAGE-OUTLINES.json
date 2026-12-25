@@ -57,8 +57,8 @@
           "notes": "Finite measures, concentration, sampling and statistical facts are implemented, and estimates from samples: moments, quantiles, the bootstrap and kernel densities; measures on a continuum are not.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Measure/Concentration.cs",
-            "DSAExperimentation/Algorithms/Sequences/Statistics/KernelDensity.cs",
-            "DSAExperimentation/Algorithms/Sequences/Statistics/Bootstrap.cs"
+            "DSAExperimentation/Products/Sequences/Statistics/KernelDensity.cs",
+            "DSAExperimentation/Products/Sequences/Statistics/Bootstrap.cs"
           ],
           "symbol": "Concentration",
           "tests": [
@@ -991,12 +991,12 @@
           "status": "witnessed",
           "notes": "BWT/FM-index/de Bruijn witnesses exist; no read mapper or assembler host.",
           "evidence": [
-            "DSAExperimentation/DataStructures/Sequences/Text/BurrowsWheeler.cs",
+            "DSAExperimentation/Products/Sequences/Text/BurrowsWheeler.cs",
             "DSAExperimentation/Domain/Science/Biology/MolecularBiology.cs"
           ],
           "symbol": "BurrowsWheeler",
           "tests": [
-            "DSAExperimentation.Tests/DataStructures/Sequences/Text/W18BioinformaticsTests.cs"
+            "DSAExperimentation.Tests/Products/Sequences/Text/W18BioinformaticsTests.cs"
           ],
           "testSymbol": "W18BioinformaticsTests"
         },

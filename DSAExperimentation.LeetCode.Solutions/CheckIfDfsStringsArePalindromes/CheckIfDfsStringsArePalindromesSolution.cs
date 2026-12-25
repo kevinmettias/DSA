@@ -1,15 +1,15 @@
 using System.Text;
-using DSAExperimentation.DataStructures.Sequences.Text;
+using DSAExperimentation.Products.Sequences.Text;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees;
 
 namespace DSAExperimentation.LeetCode.Solutions.CheckIfDfsStringsArePalindromes;
 
 // LeetCode 3327. Check if DFS Strings Are Palindromes: parent[] describes a tree
-// rooted at 0 (DataStructures' own parent-array encoding), and dfs(x) visits x's
+// rooted at 0 (the library's own parent-array encoding), and dfs(x) visits x's
 // children in increasing order before appending nodeCharacters[x] - exactly the post-order walk
 // ParentArrayTree.Build already sets up, since it appends child i to its parent's
 // list in increasing index order as it scans the array once (CountWaysToBuild
-// RoomsInAnAntColony precedent for reusing this DataStructures type as-is).
+// RoomsInAnAntColony precedent for reusing this library type as-is).
 //
 // The key structural fact both strategies share: dfs(0)'s string contains dfs(i)'s
 // string as one CONTIGUOUS run for every node i, because a subtree's own walk
@@ -17,7 +17,7 @@ namespace DSAExperimentation.LeetCode.Solutions.CheckIfDfsStringsArePalindromes;
 // and rebuilds dfs(i) from scratch per node - O(subtree size) each, O(n^2) worst
 // case on a deep tree. The composed arm walks the whole tree exactly ONCE to
 // record every node's [start, end) run inside that single global string, then
-// answers each node's palindrome query in O(1) with DataStructures.Sequences.Text:
+// answers each node's palindrome query in O(1) with the library's text hashes:
 // the forward hash of the run against the same run read off a second RollingHash
 // built over the reversed string - RollingHashSearch's own "screen with an O(1)
 // hash comparison" use of the primitive, aimed at a palindrome check instead of a

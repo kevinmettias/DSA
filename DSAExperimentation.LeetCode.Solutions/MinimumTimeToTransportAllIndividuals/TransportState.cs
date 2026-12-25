@@ -4,7 +4,7 @@ namespace DSAExperimentation.LeetCode.Solutions.MinimumTimeToTransportAllIndivid
 // environmental stage) pair. Edges hold every reachable combined round -
 // "send a group across, then, unless that finished everyone, send one of
 // them back" - weighted by the total minutes the round takes. Answers LC
-// 3594 alone; a fully generic weighted node belongs in DataStructures, not
+// 3594 alone; a fully generic weighted node belongs in the library, not
 // here, but nothing that generic exists in DSAExperimentation yet
 // (DigitStepNode's own doc comment makes the same call for LC 3377's
 // identical shape).
