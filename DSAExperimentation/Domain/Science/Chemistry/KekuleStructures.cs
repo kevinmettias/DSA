@@ -1,4 +1,4 @@
-using DSAExperimentation.Algorithms.Graphs.Matching;
+using DSAExperimentation.Relations.Graphs.Matching;
 
 namespace DSAExperimentation.Domain.Science.Chemistry;
 

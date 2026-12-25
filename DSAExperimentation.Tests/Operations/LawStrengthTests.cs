@@ -1,9 +1,6 @@
 using System.Numerics;
 using System.Reflection;
-using DSAExperimentation.Algorithms.Graphs.Paths;
 using DSAExperimentation.Algorithms.Sequences.Scans;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests;
 using DSAExperimentation.DataStructures.Sequences.Aggregates;
 using DSAExperimentation.Domain.Mathematics.Algebra.Monoids;
 using DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups;
@@ -14,6 +11,9 @@ using DSAExperimentation.Domain.Mathematics.Topology;
 using DSAExperimentation.Operations.Monoids;
 using DSAExperimentation.Operations.Semirings;
 using DSAExperimentation.Relations.Graphs;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Segment;
+using DSAExperimentation.Relations.Graphs.Paths;
 using DSAExperimentation.Tests.Operations.Fixtures;
 
 namespace DSAExperimentation.Tests.Operations;

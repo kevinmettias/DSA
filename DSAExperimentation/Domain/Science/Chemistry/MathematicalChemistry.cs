@@ -1,6 +1,4 @@
 using DSAExperimentation.Algorithms.Matrices.Spectra;
-using DSAExperimentation.Algorithms.Graphs.ShortestPaths;
-using DSAExperimentation.DataStructures.Graphs;
 using DSAExperimentation.Domain.Mathematics.Algebra.Harmonic;
 using DSAExperimentation.Domain.Mathematics.Algebra.Lie;
 using DSAExperimentation.Domain.Mathematics.Algebra.Modulus;
@@ -8,11 +6,12 @@ using DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups;
 using DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Permutations;
 using DSAExperimentation.Domain.Mathematics.Algebra.Polynomials;
 using DSAExperimentation.Domain.Mathematics.Algebra.Representations;
-using DSAExperimentation.Operations.Semirings;
 using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 using DSAExperimentation.Domain.Mathematics.Topology;
 using DSAExperimentation.Domain.Science.Biochemistry;
+using DSAExperimentation.Operations.Semirings;
 using DSAExperimentation.Relations.Graphs;
+using DSAExperimentation.Relations.Graphs.ShortestPaths;
 using Complex = System.Numerics.Complex;
 
 namespace DSAExperimentation.Domain.Science.Chemistry;

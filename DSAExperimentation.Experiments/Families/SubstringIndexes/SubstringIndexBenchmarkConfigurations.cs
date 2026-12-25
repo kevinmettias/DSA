@@ -1,8 +1,8 @@
 using DSAExperimentation.Experiments.Declarations;
 using HashedTextIndex = DSAExperimentation.DataStructures.Sequences.Text.HashedTextIndex;
 using SuffixArrayIndex = DSAExperimentation.DataStructures.Sequences.Text.SuffixArrayIndex;
-using SuffixAutomatonStructure = DSAExperimentation.DataStructures.Graphs.Automata.SuffixAutomaton;
-using SuffixTreeStructure = DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.SuffixTree;
+using SuffixAutomatonStructure = DSAExperimentation.Relations.Graphs.Automata.SuffixAutomaton;
+using SuffixTreeStructure = DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.SuffixTree;
 
 namespace DSAExperimentation.Experiments.Families.SubstringIndexes;
 

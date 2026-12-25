@@ -1,7 +1,7 @@
-using DSAExperimentation.DataStructures.Graphs;
-using DSAExperimentation.Algorithms.Graphs.ShortestPaths;
-using DigitStepNode = DSAExperimentation.DataStructures.Graphs.Adjacency.WeightedAdjacencyNode<int>;
-using DigitStepTopology = DSAExperimentation.DataStructures.Graphs.Adjacency.WeightedAdjacencyTopology<int>;
+using DSAExperimentation.Relations.Graphs;
+using DSAExperimentation.Relations.Graphs.ShortestPaths;
+using DigitStepNode = DSAExperimentation.Relations.Graphs.Adjacency.WeightedAdjacencyNode<int>;
+using DigitStepTopology = DSAExperimentation.Relations.Graphs.Adjacency.WeightedAdjacencyTopology<int>;
 
 namespace DSAExperimentation.LeetCode.Solutions.DigitOperationsToMakeTwoIntegersEqual;
 

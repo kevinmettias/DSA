@@ -1,8 +1,8 @@
 using DSAExperimentation.DataStructures.Associative.Prefixes;
 using DSAExperimentation.DataStructures.Capabilities.Prefixes;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries;
 using DSAExperimentation.Domain.Language.English;
 using DSAExperimentation.Experiments.Declarations;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries;
 
 namespace DSAExperimentation.Experiments.Families.Tries;
 

@@ -1,6 +1,6 @@
 using DSAExperimentation.Benchmarks.Fixtures;
 using DSAExperimentation.LeetCode.Solutions.ConstructBinaryTreeFromPreorderAndInorderTraversal;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary;
 
 namespace DSAExperimentation.Benchmarks.ProblemSolutions;
 

@@ -1,8 +1,8 @@
 using DSAExperimentation.Benchmarks.StrategySwaps;
-using DSAExperimentation.DataStructures.Graphs.Automata;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries;
 using DSAExperimentation.DataStructures.Sequences.Text;
 using DSAExperimentation.Learning.Model;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries;
+using DSAExperimentation.Relations.Graphs.Automata;
 
 namespace DSAExperimentation.Learning.Concepts;
 

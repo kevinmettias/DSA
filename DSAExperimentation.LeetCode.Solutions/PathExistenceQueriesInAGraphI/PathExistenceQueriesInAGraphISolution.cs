@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.DisjointSets;
 
 namespace DSAExperimentation.LeetCode.Solutions.PathExistenceQueriesInAGraphI;
 
@@ -91,7 +91,7 @@ internal static class PathExistenceQueriesInAGraphISolution
     }
 
     // Composed: ProximityGroups unions every adjacent pair once via
-    // DataStructures.Graphs.Dags.Trees.Forests; every query after that is a single
+    // Relations.Graphs.Acyclic.Forests.DisjointSets; every query after that is a single
     // IsConnected check.
     public static bool[] PathExistenceQueriesByDisjointSet(int nodeCount, int[] nums, int maxDiff, int[][] queries)
     {

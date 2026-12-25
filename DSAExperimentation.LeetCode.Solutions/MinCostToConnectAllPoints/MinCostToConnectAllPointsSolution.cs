@@ -1,12 +1,12 @@
-using DSAExperimentation.DataStructures.Graphs;
-using DSAExperimentation.Algorithms.Graphs.MinimumSpanningTrees;
+using DSAExperimentation.Relations.Graphs;
+using DSAExperimentation.Relations.Graphs.MinimumSpanningTrees;
 
 // LC 1584's own vertex in the complete graph over the given points: one node per input index,
 // carrying the undirected Manhattan-distance edges to every other point as a symmetric
 // adjacency list (MinimumSpanningTree.Kruskal's own doc comment explains why discovering each
 // edge twice costs a little and changes nothing).
-using PointNode = DSAExperimentation.DataStructures.Graphs.Adjacency.WeightedAdjacencyNode<int>;
-using PointTopology = DSAExperimentation.DataStructures.Graphs.Adjacency.WeightedAdjacencyTopology<int>;
+using PointNode = DSAExperimentation.Relations.Graphs.Adjacency.WeightedAdjacencyNode<int>;
+using PointTopology = DSAExperimentation.Relations.Graphs.Adjacency.WeightedAdjacencyTopology<int>;
 
 namespace DSAExperimentation.LeetCode.Solutions.MinCostToConnectAllPoints;
 
@@ -25,7 +25,7 @@ namespace DSAExperimentation.LeetCode.Solutions.MinCostToConnectAllPoints;
 //     Deliberately written with nothing but BCL arrays - it is the arm the
 //     composed solution has to justify itself against.
 //   - MinCostConnectPointsByKruskalMst materializes all n(n-1)/2 edges and hands
-//     them to this repo's own Algorithms.Graphs.MinimumSpanningTrees.MinimumSpanningTree
+//     them to this repo's own Relations.Graphs.MinimumSpanningTrees.MinimumSpanningTree
 //     .Kruskal, which sorts them and unions endpoints through a KeyedDisjointSet.
 //     Asymptotically O(n^2 log n) here precisely because the graph is dense, which
 //     is the comparison MinCostToConnectAllPointsBenchmarks exists to measure.

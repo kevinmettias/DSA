@@ -1,6 +1,6 @@
-using DSAExperimentation.Algorithms.Graphs.Reducing;
 using DSAExperimentation.Operations.Monoids;
 using DSAExperimentation.Relations.Graphs;
+using DSAExperimentation.Relations.Graphs.Reducing;
 using DSAExperimentation.Values.Numbers;
 
 namespace DSAExperimentation.Benchmarks.Tests;
@@ -27,7 +27,7 @@ public sealed partial class LibraryTiersTests
 
     [Fact]
     public void NamespaceOf_OfALibraryType_IsItsTierRelativeNamespace() =>
-        Assert.Equal("Algorithms.Graphs.Reducing", LibraryTiers.NamespaceOf(typeof(Reduce)));
+        Assert.Equal("Relations.Graphs.Reducing", LibraryTiers.NamespaceOf(typeof(Reduce)));
 
     [Fact]
     public void NamespaceOf_OfABclType_IsNull() => Assert.Null(LibraryTiers.NamespaceOf(typeof(string)));

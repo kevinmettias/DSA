@@ -1,27 +1,27 @@
 using DSAExperimentation.Domain.Language.English;
-using DSAExperimentation.Algorithms.Graphs.Reducing;
-using PrefixNode = DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.TrieNode<
-    DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.AlphabetSlots<
+using DSAExperimentation.Relations.Graphs.Reducing;
+using PrefixNode = DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.TrieNode<
+    DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.AlphabetSlots<
         DSAExperimentation.Domain.Language.English.EnglishLowercase,
-        DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.PackedTrieLayout,
+        DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.PackedTrieLayout,
         int>,
     int>;
-using PrefixTrie = DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.Trie<
-    DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.AlphabetSlots<
+using PrefixTrie = DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.Trie<
+    DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.AlphabetSlots<
         DSAExperimentation.Domain.Language.English.EnglishLowercase,
-        DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.PackedTrieLayout,
+        DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.PackedTrieLayout,
         int>,
     int>;
-using PrefixTopology = DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.TrieTopology<
-    DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.AlphabetSlots<
+using PrefixTopology = DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.TrieTopology<
+    DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.AlphabetSlots<
         DSAExperimentation.Domain.Language.English.EnglishLowercase,
-        DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.PackedTrieLayout,
+        DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.PackedTrieLayout,
         int>,
     int>;
-using PrefixChildren = DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.TrieChildren<
-    DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.AlphabetSlots<
+using PrefixChildren = DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.TrieChildren<
+    DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.AlphabetSlots<
         DSAExperimentation.Domain.Language.English.EnglishLowercase,
-        DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.PackedTrieLayout,
+        DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.PackedTrieLayout,
         int>,
     int>;
 

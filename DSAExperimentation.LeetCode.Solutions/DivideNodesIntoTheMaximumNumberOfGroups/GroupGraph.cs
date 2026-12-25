@@ -1,14 +1,14 @@
 
 // One node of LC 2493's undirected graph, with Neighbors holding every node it shares an edge
 // with.
-using GroupNode = DSAExperimentation.DataStructures.Graphs.Adjacency.AdjacencyNode;
+using GroupNode = DSAExperimentation.Relations.Graphs.Adjacency.AdjacencyNode;
 
 namespace DSAExperimentation.LeetCode.Solutions.DivideNodesIntoTheMaximumNumberOfGroups;
 
 // LC 2493's (n, edges) input materialized as GroupNode objects. The edges are
 // undirected, so every listed pair is wired in both directions - which is
 // exactly the symmetric-adjacency precondition
-// Algorithms.Graphs.Bipartiteness.BipartiteCheck documents.
+// Relations.Graphs.Bipartiteness.BipartiteCheck documents.
 //
 // This exists as a type rather than a bare node list so a benchmark can hoist
 // construction into [GlobalSetup] and hand the prepared graph to the strategy's

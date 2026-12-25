@@ -1,21 +1,20 @@
-using DSAExperimentation.Algorithms.Graphs.Dags.Folding;
-using DSAExperimentation.Algorithms.Graphs.Dags.Trees.Metrics;
-using DSAExperimentation.Algorithms.Graphs.Dags.Trees.Reducing;
-using DSAExperimentation.Algorithms.Graphs.Folding;
-using DSAExperimentation.Algorithms.Graphs.Reducing;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
-using DSAExperimentation.DataStructures.Graphs.Properties;
 using DSAExperimentation.Experiments.Declarations;
-using Dedicated = DSAExperimentation.DataStructures.Graphs.Dags.Trees.SlotTreeSuccessors<
-    DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryTreeNode<int>,
-    DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryTreeSlots<int>,
-    DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryTreeSlotsSource<int>>;
-using DedicatedChildren = DSAExperimentation.DataStructures.Graphs.Dags.Trees.ChildSlotsChildren<
-    DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryTreeNode<int>,
-    DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryTreeSlots<int>>;
-using FormChildren = DSAExperimentation.DataStructures.Graphs.Dags.Trees.ChildSlotsChildren<
-    int, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryTreeFormSlots<int>>;
+using DSAExperimentation.Relations.Graphs.Acyclic.Folding;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Reducing;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Metrics;
+using DSAExperimentation.Relations.Graphs.Folding;
+using DSAExperimentation.Relations.Graphs.Properties;
+using DSAExperimentation.Relations.Graphs.Reducing;
+using Dedicated = DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.SlotTreeSuccessors<
+    DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.BinaryTreeNode<int>,
+    DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.BinaryTreeSlots<int>,
+    DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.BinaryTreeSlotsSource<int>>;
+using DedicatedChildren = DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.ChildSlotsChildren<
+    DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.BinaryTreeNode<int>,
+    DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.BinaryTreeSlots<int>>;
+using FormChildren = DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.ChildSlotsChildren<
+    int, DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.BinaryTreeFormSlots<int>>;
 
 namespace DSAExperimentation.Experiments.Families.Trees;
 

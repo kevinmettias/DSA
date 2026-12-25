@@ -1,10 +1,10 @@
-using DSAExperimentation.Algorithms.Graphs.ShortestPaths;
 using DSAExperimentation.Algorithms.Search.BranchAndBound;
 using DSAExperimentation.Algorithms.Search.DynamicProgramming;
 using DSAExperimentation.Algorithms.Search.GameSearch;
 using DSAExperimentation.Benchmarks.ProblemSolutions;
 using DSAExperimentation.Benchmarks.StrategySwaps;
 using DSAExperimentation.Learning.Model;
+using DSAExperimentation.Relations.Graphs.ShortestPaths;
 
 namespace DSAExperimentation.Learning.Concepts;
 

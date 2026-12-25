@@ -1,7 +1,7 @@
 using System.Reflection;
 using System.Text.Json.Nodes;
 using DSAExperimentation.LeetCode.Harness.Tests.Probes;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary;
 
 namespace DSAExperimentation.LeetCode.Harness.Tests;
 

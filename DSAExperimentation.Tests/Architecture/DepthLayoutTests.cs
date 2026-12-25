@@ -43,8 +43,8 @@ public sealed class DepthLayoutTests
     [Theory]
     [InlineData("Domain/Games/Sudoku/Regions", "Domain/Games/Sudoku", true)]
     [InlineData("Domain/Games/Sudoku", "Domain/Games/Sudoku", false)]
-    [InlineData("DataStructures/Graphs", "DataStructures/Graphs/Dags/Trees", false)]
-    [InlineData("DataStructures/Graphs/Automata", "DataStructures/Graphs/Dags/Trees/Tries", false)]
+    [InlineData("Relations/Graphs", "Relations/Graphs/Acyclic/Forests/Trees", false)]
+    [InlineData("Relations/Graphs/Automata", "Relations/Graphs/Acyclic/Forests/Trees/Tries", false)]
     [InlineData("Domain/Games/SudokuVariants", "Domain/Games/Sudoku", false)]
     public void IsBeneath_MeansAStrictSubfolder(string contractFolder, string typeFolder, bool beneath)
         => Assert.Equal(beneath, IsBeneath(contractFolder, typeFolder));
@@ -56,10 +56,10 @@ public sealed class DepthLayoutTests
         var linked = edges.Single(edge =>
             edge.Type == "LinkedSuccessors" && edge.TypeFolder == "DataStructures/Sequences/Linked");
         var parentStep = edges.Single(edge =>
-            edge.Type == "IParentStep" && edge.TypeFolder == "DataStructures/Graphs/Dags/Trees");
+            edge.Type == "IParentStep" && edge.TypeFolder == "Relations/Graphs/Acyclic/Forests");
 
-        Assert.Equal("DataStructures/Graphs", linked.ContractFolder);
-        Assert.Equal("DataStructures/Graphs", parentStep.ContractFolder);
+        Assert.Equal("Relations/Graphs", linked.ContractFolder);
+        Assert.Equal("Relations/Graphs", parentStep.ContractFolder);
         Assert.All(edges, edge => Assert.False(IsBeneath(edge.ContractFolder, edge.TypeFolder)));
     }
 

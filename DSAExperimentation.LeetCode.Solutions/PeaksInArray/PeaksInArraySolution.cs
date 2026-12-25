@@ -1,5 +1,5 @@
 using DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick;
 
 namespace DSAExperimentation.LeetCode.Solutions.PeaksInArray;
 
@@ -55,7 +55,7 @@ internal static class PeaksInArraySolution
     }
 
     // Composed: a point-update/range-query FenwickTree<int, Addition<int>>
-    // (DataStructures/Graphs/Dags/Trees/Forests) stores a 1 at every peak index and 0
+    // (Relations/Graphs/Acyclic/Forests) stores a 1 at every peak index and 0
     // elsewhere, so a type-1 query is one Query(l+1, r-1) instead of a rescan. A
     // type-2 update can only change peak status at index-1, index and index+1,
     // so it removes the stale indicators there, writes the value, and re-adds

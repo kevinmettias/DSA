@@ -1,7 +1,7 @@
-using DSAExperimentation.Algorithms.Graphs.Laplacian;
-using DSAExperimentation.Operations.Semirings;
-using DSAExperimentation.Domain.Mathematics.Topology;
 using DSAExperimentation.Domain.Mathematics.Measure;
+using DSAExperimentation.Domain.Mathematics.Topology;
+using DSAExperimentation.Operations.Semirings;
+using DSAExperimentation.Relations.Graphs.Laplacian;
 
 namespace DSAExperimentation.Tests.Domain.Mathematics.Topology;
 

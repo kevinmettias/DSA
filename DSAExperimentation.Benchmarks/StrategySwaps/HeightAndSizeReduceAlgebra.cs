@@ -1,4 +1,4 @@
-using DSAExperimentation.Algorithms.Graphs.Reducing;
+using DSAExperimentation.Relations.Graphs.Reducing;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
 

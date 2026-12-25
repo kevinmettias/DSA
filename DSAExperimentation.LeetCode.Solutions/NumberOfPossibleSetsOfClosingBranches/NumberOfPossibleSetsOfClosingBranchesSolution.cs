@@ -1,7 +1,7 @@
-using DSAExperimentation.DataStructures.Graphs;
-using DSAExperimentation.Algorithms.Graphs.ShortestPaths;
-using BranchNode = DSAExperimentation.DataStructures.Graphs.Adjacency.WeightedAdjacencyNode<int>;
-using BranchTopology = DSAExperimentation.DataStructures.Graphs.Adjacency.WeightedAdjacencyTopology<int>;
+using DSAExperimentation.Relations.Graphs;
+using DSAExperimentation.Relations.Graphs.ShortestPaths;
+using BranchNode = DSAExperimentation.Relations.Graphs.Adjacency.WeightedAdjacencyNode<int>;
+using BranchTopology = DSAExperimentation.Relations.Graphs.Adjacency.WeightedAdjacencyTopology<int>;
 
 namespace DSAExperimentation.LeetCode.Solutions.NumberOfPossibleSetsOfClosingBranches;
 
@@ -157,7 +157,7 @@ internal static class NumberOfPossibleSetsOfClosingBranchesSolution
     }
 
     // Reduce.Graph has no all-pairs shape, so this composes
-    // Algorithms.Graphs.ShortestPaths.AllPairsShortestPaths directly instead: for each
+    // Relations.Graphs.ShortestPaths.AllPairsShortestPaths directly instead: for each
     // candidate open set, restricting the vertex list handed to Floyd-Warshall
     // both drops the closed branches as endpoints and - because Refine only ever
     // uses vertices from that same list as an intermediate - as a routing hop,

@@ -1,22 +1,22 @@
-using DSAExperimentation.Domain.Language.English;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries;
 using DSAExperimentation.DataStructures.Capabilities.Prefixes;
+using DSAExperimentation.Domain.Language.English;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries;
 using DenseWords = DSAExperimentation.DataStructures.Capabilities.Prefixes.PrefixMapAsPrefixSet<
-    DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.Trie<
-        DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.AlphabetSlots<
+    DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.Trie<
+        DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.AlphabetSlots<
             DSAExperimentation.Domain.Language.English.EnglishLowercase,
-            DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.DenseTrieLayout,
+            DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.DenseTrieLayout,
             bool>,
         bool>>;
 using HashedWords = DSAExperimentation.DataStructures.Capabilities.Prefixes.PrefixMapAsPrefixSet<
-    DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.Trie<
-        DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.HashedChildren<bool>,
+    DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.Trie<
+        DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.HashedChildren<bool>,
         bool>>;
 using PackedWords = DSAExperimentation.DataStructures.Capabilities.Prefixes.PrefixMapAsPrefixSet<
-    DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.Trie<
-        DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.AlphabetSlots<
+    DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.Trie<
+        DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.AlphabetSlots<
             DSAExperimentation.Domain.Language.English.EnglishLowercase,
-            DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.PackedTrieLayout,
+            DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.PackedTrieLayout,
             bool>,
         bool>>;
 

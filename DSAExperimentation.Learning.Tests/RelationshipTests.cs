@@ -1,9 +1,9 @@
 using PriorityQueueConcept = DSAExperimentation.Learning.Concepts.PriorityQueue;
-using DSAExperimentation.Algorithms.Graphs.Reducing;
 using DSAExperimentation.Domain.Mathematics.Algebra.Monoids;
 using DSAExperimentation.Learning.Concepts;
 using DSAExperimentation.Learning.Model;
 using DSAExperimentation.Learning.Tests.Concepts;
+using DSAExperimentation.Relations.Graphs.Reducing;
 using DSAExperimentation.Relations.Orders.PriorityQueues;
 
 namespace DSAExperimentation.Learning.Tests;
@@ -204,8 +204,8 @@ public sealed partial class RelationshipTests
     public void AlternativeImplementation_TwoLibraryTypes_StatesThemAsAlternativeTo()
     {
         var relationship = Relationship.AlternativeImplementation(
-            typeof(DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.FenwickTree<,>),
-            typeof(DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment.SegmentTree<,>),
+            typeof(DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickTree<,>),
+            typeof(DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Segment.SegmentTree<,>),
             Source);
 
         Assert.Equal(RelationshipEndKind.LibraryType, relationship.From.Kind);

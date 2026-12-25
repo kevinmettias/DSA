@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures.Graphs.Automata;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.DisjointSets;
+using DSAExperimentation.Relations.Graphs.Automata;
 
 namespace DSAExperimentation.Algorithms.Automata;
 

@@ -1,6 +1,6 @@
-using DSAExperimentation.Algorithms.Graphs.Reducing;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
 using DSAExperimentation.Experiments.Declarations;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary;
+using DSAExperimentation.Relations.Graphs.Reducing;
 
 namespace DSAExperimentation.Experiments.Families.Traversal;
 

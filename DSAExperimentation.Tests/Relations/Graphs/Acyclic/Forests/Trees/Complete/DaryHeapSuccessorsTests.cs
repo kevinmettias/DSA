@@ -1,10 +1,10 @@
-using DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding;
-using DSAExperimentation.Algorithms.Graphs.Dags.Trees.Metrics;
-using DSAExperimentation.Algorithms.Graphs.Reducing;
-using DSAExperimentation.DataStructures.Graphs;
 using DSAExperimentation.DataStructures.Sequences.Arrays;
+using DSAExperimentation.Relations.Graphs;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Folding;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Metrics;
+using DSAExperimentation.Relations.Graphs.Reducing;
 using DSAExperimentation.Relations.Orders.PriorityQueues;
 
 namespace DSAExperimentation.Tests.Relations.Graphs.Acyclic.Forests.Trees.Complete;

@@ -1,15 +1,15 @@
 using DSAExperimentation.Domain.Language.English;
 using DSAExperimentation.DataStructures.Associative;
-using ReversedWordNode = DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.TrieNode<
-    DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.AlphabetSlots<
+using ReversedWordNode = DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.TrieNode<
+    DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.AlphabetSlots<
         DSAExperimentation.Domain.Language.English.EnglishLowercase,
-        DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.PackedTrieLayout,
+        DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.PackedTrieLayout,
         bool>,
     bool>;
-using ReversedWordTrie = DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.Trie<
-    DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.AlphabetSlots<
+using ReversedWordTrie = DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.Trie<
+    DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.AlphabetSlots<
         DSAExperimentation.Domain.Language.English.EnglishLowercase,
-        DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.PackedTrieLayout,
+        DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.PackedTrieLayout,
         bool>,
     bool>;
 

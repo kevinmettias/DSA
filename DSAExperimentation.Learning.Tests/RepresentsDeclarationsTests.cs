@@ -1,8 +1,8 @@
 using DSAExperimentation.DataStructures;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests;
 using DSAExperimentation.Learning.Index;
 using DSAExperimentation.Learning.Model;
-using DSAExperimentation.Algorithms.Graphs.Reducing;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick;
+using DSAExperimentation.Relations.Graphs.Reducing;
 
 namespace DSAExperimentation.Learning.Tests;
 
@@ -13,7 +13,7 @@ namespace DSAExperimentation.Learning.Tests;
 // indexed. A row states the claimed relationship, not its mathematical correctness.
 public sealed class RepresentsDeclarationsTests
 {
-    private const string FenwickTree = "DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.FenwickTree`2";
+    private const string FenwickTree = "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickTree`2";
     private const string QueryForest = "query forest";
     private const string UpdateForest = "update forest";
 
@@ -21,7 +21,7 @@ public sealed class RepresentsDeclarationsTests
     public void OfLibrary_StatesARepresentationFromTheWitnessToTheStructure()
     {
         var expected = new IndexRow(
-            new IndexEnds("DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.FenwickQueryTreeSuccessors", FenwickTree),
+            new IndexEnds("DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickQueryTreeSuccessors", FenwickTree),
             RelationshipKind.Represents,
             EvidenceClass.Declared,
             DeclaredRelationships.RepresentsSourcePrefix + QueryForest);
@@ -58,8 +58,8 @@ public sealed class RepresentsDeclarationsTests
 
         Assert.Equal(
             [
-                "DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.FenwickTree`2",
-                "DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.PrefixFenwickTree`2",
+                "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickTree`2",
+                "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.PrefixFenwickTree`2",
             ],
             rows.Select(row => row.To).Order());
     }

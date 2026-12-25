@@ -1,6 +1,6 @@
-using DSAExperimentation.DataStructures.Graphs;
-using DSAExperimentation.Algorithms.Graphs.Bipartiteness;
 using DSAExperimentation.Algorithms.Sequences.Searching;
+using DSAExperimentation.Relations.Graphs;
+using DSAExperimentation.Relations.Graphs.Bipartiteness;
 
 namespace DSAExperimentation.LeetCode.Solutions.MaximumPartitionFactor;
 
@@ -49,7 +49,7 @@ internal static class MaximumPartitionFactorSolution
     }
 
     // Binary search over the sorted distinct pairwise distances for the largest
-    // feasible one, composing this repo's own Algorithms.Graphs.Bipartiteness.BipartiteCheck
+    // feasible one, composing this repo's own Relations.Graphs.Bipartiteness.BipartiteCheck
     // over a PartitionNode/PartitionTopology graph rebuilt for each candidate -
     // the same "problem graph + repo traversal algorithm" composition
     // OpenTheLockSolution.MinTurnsByReduceGraph uses for LC 752.

@@ -1,6 +1,6 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests;
 using DSAExperimentation.Algorithms.Sequences.Searching;
+using DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick;
 
 namespace DSAExperimentation.LeetCode.Solutions.SumOfBeautifulSubsequences;
 
@@ -16,7 +16,7 @@ namespace DSAExperimentation.LeetCode.Solutions.SumOfBeautifulSubsequences;
 // overcount subsequences whose true GCD is a proper multiple of g, and those are
 // exactly the ones already peeled off. f(g) itself is "count every non-empty
 // strictly increasing subsequence" over the multiples-of-g elements in their
-// original order, which is DataStructures.Graphs.Dags.Trees.Forests's classic role: dp[i] = 1 +
+// original order, which is Relations.Graphs.Acyclic.Forests.Fenwick's classic role: dp[i] = 1 +
 // (sum of dp[j] for earlier j with a strictly smaller value), and the Fenwick tree
 // over coordinate-compressed values turns that sum into one prefix query -
 // Algorithms.Sequences.Searching.CompressedCoordinates supplies each value's compressed

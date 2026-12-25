@@ -1,7 +1,7 @@
-using DSAExperimentation.DataStructures.Graphs.Grids;
-using DSAExperimentation.DataStructures.Graphs.ShortestPaths;
 using DSAExperimentation.Domain.Mathematics.Topology;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps;
+using DSAExperimentation.Relations.Graphs.Grids;
+using DSAExperimentation.Relations.Orders.PriorityQueues;
 
 namespace DSAExperimentation.LeetCode.Solutions.TrappingRainWaterII;
 

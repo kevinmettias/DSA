@@ -167,745 +167,745 @@
         },
         {
           "text": "3. Worked example: the graph framework",
-          "line": 99,
+          "line": 101,
           "anchor": "3-worked-example-the-graph-framework",
           "section": "3"
         },
         {
           "text": "3.1 Representation",
-          "line": 105,
+          "line": 107,
           "anchor": "31-representation",
           "section": "3.1"
         },
         {
           "text": "3.2 Topology",
-          "line": 129,
+          "line": 131,
           "anchor": "32-topology",
           "section": "3.2"
         },
         {
           "text": "3.3 Operations",
-          "line": 268,
+          "line": 270,
           "anchor": "33-operations",
           "section": "3.3"
         },
         {
           "text": "3.4 Arity: the properties a branching relation carries (AR1)",
-          "line": 283,
+          "line": 286,
           "anchor": "34-arity-the-properties-a-branching-relation-carries-ar1",
           "section": "3.4"
         },
         {
           "text": "3.5 Access: how a branching relation is read (C1)",
-          "line": 334,
+          "line": 337,
           "anchor": "35-access-how-a-branching-relation-is-read-c1",
           "section": "3.5"
         },
         {
           "text": "4. Worked example: \u0060Relations/Graphs/Acyclic/Forests/Trees/Complete/Heaps\u0060",
-          "line": 357,
+          "line": 360,
           "anchor": "4-worked-example-relationsgraphsacyclicforeststreescompleteheaps",
           "section": "4"
         },
         {
           "text": "4.1 The other containers",
-          "line": 361,
+          "line": 364,
           "anchor": "41-the-other-containers",
           "section": "4.1"
         },
         {
           "text": "5. How to add anything here \u2014 a capability-first checklist",
-          "line": 365,
+          "line": 368,
           "anchor": "5-how-to-add-anything-here--a-capability-first-checklist",
           "section": "5"
         },
         {
           "text": "6. Gate-compliance notes",
-          "line": 424,
+          "line": 427,
           "anchor": "6-gate-compliance-notes",
           "section": "6"
         },
         {
           "text": "7. Mirrors, self-hosting and stated preconditions",
-          "line": 457,
+          "line": 460,
           "anchor": "7-mirrors-self-hosting-and-stated-preconditions",
           "section": "7"
         },
         {
           "text": "8. Capability contracts: binding algorithms to what they need, not what they\u0027re given",
-          "line": 476,
+          "line": 479,
           "anchor": "8-capability-contracts-binding-algorithms-to-what-they-need-not-what-theyre-given",
           "section": "8"
         },
         {
           "text": "9. Worked example: \u0060Algorithms/Sequences/Searching/BinarySearch\u0060",
-          "line": 519,
+          "line": 522,
           "anchor": "9-worked-example-algorithmssequencessearchingbinarysearch",
           "section": "9"
         },
         {
           "text": "9.1 Why sortedness is a law, not a Topology witness",
-          "line": 523,
+          "line": 526,
           "anchor": "91-why-sortedness-is-a-law-not-a-topology-witness",
           "section": "9.1"
         },
         {
           "text": "9.2 Why the comparer stays a runtime object, not a witness",
-          "line": 527,
+          "line": 530,
           "anchor": "92-why-the-comparer-stays-a-runtime-object-not-a-witness",
           "section": "9.2"
         },
         {
           "text": "9.3 Stating the O(1) assumption three times, not once",
-          "line": 531,
+          "line": 534,
           "anchor": "93-stating-the-o1-assumption-three-times-not-once",
           "section": "9.3"
         },
         {
           "text": "9.4 A second Representation, earned on day one",
-          "line": 535,
+          "line": 538,
           "anchor": "94-a-second-representation-earned-on-day-one",
           "section": "9.4"
         },
         {
           "text": "9.5 Array overloads: the witness picked for the caller",
-          "line": 539,
+          "line": 542,
           "anchor": "95-array-overloads-the-witness-picked-for-the-caller",
           "section": "9.5"
         },
         {
           "text": "9.6 Binary search on the answer is a rule over an interval, not a sequence",
-          "line": 543,
+          "line": 546,
           "anchor": "96-binary-search-on-the-answer-is-a-rule-over-an-interval-not-a-sequence",
           "section": "9.6"
         },
         {
-          "text": "10. Worked example: \u0060DataStructures/Graphs/Dags/Trees/Forests\u0060",
-          "line": 547,
-          "anchor": "10-worked-example-datastructuresgraphsdagstreesforests",
+          "text": "10. Worked example: \u0060Relations/Graphs/Acyclic/Forests\u0060",
+          "line": 550,
+          "anchor": "10-worked-example-relationsgraphsacyclicforests",
           "section": "10"
         },
         {
           "text": "10.1 Why the linking policy is a Complexity law, not a Topology witness",
-          "line": 551,
+          "line": 554,
           "anchor": "101-why-the-linking-policy-is-a-complexity-law-not-a-topology-witness",
           "section": "10.1"
         },
         {
           "text": "10.2 Why the partition itself needs no Topology witness at all",
-          "line": 555,
+          "line": 558,
           "anchor": "102-why-the-partition-itself-needs-no-topology-witness-at-all",
           "section": "10.2"
         },
         {
           "text": "10.3 A non-generic type named like its folder, and the C# wrinkle that comes with it",
-          "line": 559,
+          "line": 562,
           "anchor": "103-a-non-generic-type-named-like-its-folder-and-the-c-wrinkle-that-comes-with-it",
           "section": "10.3"
         },
         {
           "text": "10.4 Dense-int-indexed, with a keyed wrapper beside it",
-          "line": 563,
+          "line": 566,
           "anchor": "104-dense-int-indexed-with-a-keyed-wrapper-beside-it",
           "section": "10.4"
         },
         {
           "text": "11. Worked example: \u0060Algorithms/Sequences/Sorting/MergeSort\u0060",
-          "line": 567,
+          "line": 570,
           "anchor": "11-worked-example-algorithmssequencessortingmergesort",
           "section": "11"
         },
         {
           "text": "11.1 One contract per capability: the sorting domain\u0027s refinement was folded",
-          "line": 571,
+          "line": 574,
           "anchor": "111-one-contract-per-capability-the-sorting-domains-refinement-was-folded",
           "section": "11.1"
         },
         {
           "text": "11.2 A law a read-only contract never had to state",
-          "line": 575,
+          "line": 578,
           "anchor": "112-a-law-a-read-only-contract-never-had-to-state",
           "section": "11.2"
         },
         {
           "text": "11.3 No \u0060SearchRange\u0060-style mutable cursor, and no witness for the comparer",
-          "line": 579,
+          "line": 582,
           "anchor": "113-no-searchrange-style-mutable-cursor-and-no-witness-for-the-comparer",
           "section": "11.3"
         },
         {
           "text": "11.4 Element algebras: one chain across three structures, and why \u00A711.1 does not split it",
-          "line": 583,
+          "line": 586,
           "anchor": "114-element-algebras-one-chain-across-three-structures-and-why-111-does-not-split-it",
           "section": "11.4"
         },
         {
-          "text": "12. Worked example: \u0060Algorithms/Graphs/Traversal/DepthFirst/DepthFirstSearch\u0060",
-          "line": 587,
-          "anchor": "12-worked-example-algorithmsgraphstraversaldepthfirstdepthfirstsearch",
+          "text": "12. Worked example: \u0060Relations/Graphs/Traversal/DepthFirst/DepthFirstSearch\u0060",
+          "line": 590,
+          "anchor": "12-worked-example-relationsgraphstraversaldepthfirstdepthfirstsearch",
           "section": "12"
         },
         {
           "text": "12.1 Why the successor relation is a runtime object, not a witness",
-          "line": 591,
+          "line": 594,
           "anchor": "121-why-the-successor-relation-is-a-runtime-object-not-a-witness",
           "section": "12.1"
         },
         {
           "text": "12.2 No Representation axis at all \u2014 the mirror image of \u0060DynamicArray\u0060",
-          "line": 595,
+          "line": 598,
           "anchor": "122-no-representation-axis-at-all--the-mirror-image-of-dynamicarray",
           "section": "12.2"
         },
         {
           "text": "12.3 \u0060notnull\u0060, deliberately not \u0060class\u0060 \u2014 and the precondition this algorithm can\u0027t check",
-          "line": 599,
+          "line": 602,
           "anchor": "123-notnull-deliberately-not-class--and-the-precondition-this-algorithm-cant-check",
           "section": "12.3"
         },
         {
           "text": "12.4 A third answer: instance members on a struct type parameter",
-          "line": 603,
+          "line": 606,
           "anchor": "124-a-third-answer-instance-members-on-a-struct-type-parameter",
           "section": "12.4"
         },
         {
           "text": "13. Physical layout",
-          "line": 607,
+          "line": 610,
           "anchor": "13-physical-layout",
           "section": "13"
         },
         {
           "text": "13.1 Namespace mapping rule",
-          "line": 681,
+          "line": 688,
           "anchor": "131-namespace-mapping-rule",
           "section": "13.1"
         },
         {
           "text": "13.2 Two axis-classification judgment calls",
-          "line": 693,
+          "line": 700,
           "anchor": "132-two-axis-classification-judgment-calls",
           "section": "13.2"
         },
         {
           "text": "13.3 Where everything lives now",
-          "line": 710,
+          "line": 717,
           "anchor": "133-where-everything-lives-now",
           "section": "13.3"
         },
         {
           "text": "13.4 \u0060suppressions.json\u0060",
-          "line": 785,
+          "line": 792,
           "anchor": "134-suppressionsjson",
           "section": "13.4"
         },
         {
           "text": "13.5 Operations rejoins Representation when it is hardwired to one",
-          "line": 805,
+          "line": 812,
           "anchor": "135-operations-rejoins-representation-when-it-is-hardwired-to-one",
           "section": "13.5"
         },
         {
           "text": "13.6 \u0060DataStructures/\u0060 folders are named for identity: \u0060Sequences/\u0060",
-          "line": 855,
+          "line": 864,
           "anchor": "136-datastructures-folders-are-named-for-identity-sequences",
           "section": "13.6"
         },
         {
           "text": "13.7 What joins \u0060Graphs/\u0060, and \u0060ICache\u0060",
-          "line": 877,
+          "line": 886,
           "anchor": "137-what-joins-graphs-and-icache",
           "section": "13.7"
         },
         {
           "text": "13.8 Whether a trie gets a witness is a Representation question",
-          "line": 881,
+          "line": 890,
           "anchor": "138-whether-a-trie-gets-a-witness-is-a-representation-question",
           "section": "13.8"
         },
         {
           "text": "13.9 The two-part witness test, and \u0060BitTrie\u0060",
-          "line": 885,
+          "line": 894,
           "anchor": "139-the-two-part-witness-test-and-bittrie",
           "section": "13.9"
         },
         {
           "text": "13.10 One segment tree: the range action is a witness",
-          "line": 889,
+          "line": 898,
           "anchor": "1310-one-segment-tree-the-range-action-is-a-witness",
           "section": "13.10"
         },
         {
           "text": "13.11 One linked node: the forward link is the template\u0027s, a configuration adds its own",
-          "line": 893,
+          "line": 902,
           "anchor": "1311-one-linked-node-the-forward-link-is-the-templates-a-configuration-adds-its-own",
           "section": "13.11"
         },
         {
           "text": "13.12 Substring indexes: one contract, split by what each structure answers",
-          "line": 897,
+          "line": 906,
           "anchor": "1312-substring-indexes-one-contract-split-by-what-each-structure-answers",
           "section": "13.12"
         },
         {
           "text": "13.13 One Fenwick tree: range updates are the point tree over a product group",
-          "line": 901,
+          "line": 910,
           "anchor": "1313-one-fenwick-tree-range-updates-are-the-point-tree-over-a-product-group",
           "section": "13.13"
         },
         {
           "text": "14. Worked example: the three Storage/Operations decompositions",
-          "line": 905,
+          "line": 914,
           "anchor": "14-worked-example-the-three-storageoperations-decompositions",
           "section": "14"
         },
         {
           "text": "14.1 \u0060ContiguousGroupBuffer\u0060",
-          "line": 909,
+          "line": 918,
           "anchor": "141-contiguousgroupbuffer",
           "section": "14.1"
         },
         {
           "text": "14.2 \u0060HashMap\u0060",
-          "line": 913,
+          "line": 922,
           "anchor": "142-hashmap",
           "section": "14.2"
         },
         {
           "text": "14.3 \u0060DynamicArray\u0060",
-          "line": 917,
+          "line": 926,
           "anchor": "143-dynamicarray",
           "section": "14.3"
         },
         {
-          "text": "15. Worked example: \u0060Algorithms/Graphs/TopologicalSort\u0060",
-          "line": 921,
-          "anchor": "15-worked-example-algorithmsgraphstopologicalsort",
+          "text": "15. Worked example: \u0060Relations/Graphs/Acyclic/Orderings\u0060",
+          "line": 930,
+          "anchor": "15-worked-example-relationsgraphsacyclicorderings",
           "section": "15"
         },
         {
           "text": "15.1 A precondition on the input\u0027s completeness, and its asymmetric failure",
-          "line": 925,
+          "line": 934,
           "anchor": "151-a-precondition-on-the-inputs-completeness-and-its-asymmetric-failure",
           "section": "15.1"
         },
         {
           "text": "15.2 Free cycle detection, unlike \u0060CheckedFold\u0060\u0027s recursion-path set",
-          "line": 929,
+          "line": 938,
           "anchor": "152-free-cycle-detection-unlike-checkedfolds-recursion-path-set",
           "section": "15.2"
         },
         {
           "text": "15.3 When an \u0060Algorithms/\u0060 folder and its class share a name",
-          "line": 933,
+          "line": 942,
           "anchor": "153-when-an-algorithms-folder-and-its-class-share-a-name",
           "section": "15.3"
         },
         {
           "text": "16. Worked example: \u0060BellmanFord\u0060 and \u0060AllPairsShortestPaths\u0060",
-          "line": 937,
+          "line": 946,
           "anchor": "16-worked-example-bellmanford-and-allpairsshortestpaths",
           "section": "16"
         },
         {
           "text": "16.1 Same contracts, no shared engine \u2014 why \u0060BellmanFord\u0060 isn\u0027t a third \u0060ShortestPath\u0060 method",
-          "line": 941,
+          "line": 950,
           "anchor": "161-same-contracts-no-shared-engine--why-bellmanford-isnt-a-third-shortestpath-method",
           "section": "16.1"
         },
         {
           "text": "16.2 \u0060BellmanFord\u0060: eponymous where \u00A715.3\u0027s principle runs out of a better answer",
-          "line": 945,
+          "line": 954,
           "anchor": "162-bellmanford-eponymous-where-153s-principle-runs-out-of-a-better-answer",
           "section": "16.2"
         },
         {
           "text": "16.3 \u0060AllPairsShortestPaths.FloydWarshall\u0060... except the method isn\u0027t eponymous either",
-          "line": 949,
+          "line": 958,
           "anchor": "163-allpairsshortestpathsfloydwarshall-except-the-method-isnt-eponymous-either",
           "section": "16.3"
         },
         {
           "text": "16.4 The dense matrix is Operations-internal scratch state, not a second Representation",
-          "line": 953,
+          "line": 962,
           "anchor": "164-the-dense-matrix-is-operations-internal-scratch-state-not-a-second-representation",
           "section": "16.4"
         },
         {
           "text": "16.5 The index map stays a plain \u0060Dictionary\u0060, not \u0060KeyedDisjointSet\u0060\u0027s \u0060HashMap\u0060",
-          "line": 957,
+          "line": 966,
           "anchor": "165-the-index-map-stays-a-plain-dictionary-not-keyeddisjointsets-hashmap",
           "section": "16.5"
         },
         {
           "text": "16.6 The \u0060MaxValue\u0060 sentinel: an overflow guard inside, a reserved weight outside",
-          "line": 961,
+          "line": 970,
           "anchor": "166-the-maxvalue-sentinel-an-overflow-guard-inside-a-reserved-weight-outside",
           "section": "16.6"
         },
         {
           "text": "17. The tiers above Operations: mechanisms, domain, solutions and harnesses",
-          "line": 965,
+          "line": 974,
           "anchor": "17-the-tiers-above-operations-mechanisms-domain-solutions-and-harnesses",
           "section": "17"
         },
         {
           "text": "17.1 Why a solution is written once, in a tier of its own",
-          "line": 972,
+          "line": 981,
           "anchor": "171-why-a-solution-is-written-once-in-a-tier-of-its-own",
           "section": "17.1"
         },
         {
           "text": "17.2 The tiers",
-          "line": 993,
+          "line": 1002,
           "anchor": "172-the-tiers",
           "section": "17.2"
         },
         {
           "text": "17.3 Tier 4: a solution class holds *every* strategy, not just the good one",
-          "line": 1043,
+          "line": 1052,
           "anchor": "173-tier-4-a-solution-class-holds-every-strategy-not-just-the-good-one",
           "section": "17.3"
         },
         {
           "text": "17.4 The hoisted-overload rule",
-          "line": 1095,
+          "line": 1104,
           "anchor": "174-the-hoisted-overload-rule",
           "section": "17.4"
         },
         {
           "text": "17.5 What a baseline arm may use",
-          "line": 1121,
+          "line": 1130,
           "anchor": "175-what-a-baseline-arm-may-use",
           "section": "17.5"
         },
         {
           "text": "17.6 Tier 3: what a problem says about its world",
-          "line": 1236,
+          "line": 1245,
           "anchor": "176-tier-3-what-a-problem-says-about-its-world",
           "section": "17.6"
         },
         {
           "text": "17.6a How the boundaries are enforced",
-          "line": 1322,
+          "line": 1331,
           "anchor": "176a-how-the-boundaries-are-enforced",
           "section": "17.6a"
         },
         {
           "text": "17.6b Mechanisms: a rule of their own that the caller observes",
-          "line": 1396,
+          "line": 1405,
           "anchor": "176b-mechanisms-a-rule-of-their-own-that-the-caller-observes",
           "section": "17.6b"
         },
         {
           "text": "17.6c Nothing below the harness touches the machine",
-          "line": 1454,
+          "line": 1463,
           "anchor": "176c-nothing-below-the-harness-touches-the-machine",
           "section": "17.6c"
         },
         {
           "text": "17.7 Tier 5: what stays in a harness",
-          "line": 1471,
+          "line": 1480,
           "anchor": "177-tier-5-what-stays-in-a-harness",
           "section": "17.7"
         },
         {
           "text": "17.8 Every arm returns the whole answer",
-          "line": 1534,
+          "line": 1543,
           "anchor": "178-every-arm-returns-the-whole-answer",
           "section": "17.8"
         },
         {
           "text": "17.9 Gate-compliance notes for the new tiers",
-          "line": 1550,
+          "line": 1559,
           "anchor": "179-gate-compliance-notes-for-the-new-tiers",
           "section": "17.9"
         },
         {
           "text": "17.10 Migration status",
-          "line": 1553,
+          "line": 1562,
           "anchor": "1710-migration-status",
           "section": "17.10"
         },
         {
           "text": "17.11 What every harness shares: LeetCode\u0027s conventions, a project of their own",
-          "line": 1556,
+          "line": 1565,
           "anchor": "1711-what-every-harness-shares-leetcodes-conventions-a-project-of-their-own",
           "section": "17.11"
         },
         {
           "text": "17.12 The LeetCode catalog: what LeetCode says, and the cases a harness runs",
-          "line": 1593,
+          "line": 1602,
           "anchor": "1712-the-leetcode-catalog-what-leetcode-says-and-the-cases-a-harness-runs",
           "section": "17.12"
         },
         {
           "text": "17.13 The catalog harness: generated benchmarks and one test, not a class per problem",
-          "line": 1675,
+          "line": 1684,
           "anchor": "1713-the-catalog-harness-generated-benchmarks-and-one-test-not-a-class-per-problem",
           "section": "17.13"
         },
         {
           "text": "18. Testing policy: every tier tests itself",
-          "line": 2037,
+          "line": 2046,
           "anchor": "18-testing-policy-every-tier-tests-itself",
           "section": "18"
         },
         {
           "text": "18.1 What \u0022direct unit test\u0022 means here",
-          "line": 2047,
+          "line": 2056,
           "anchor": "181-what-direct-unit-test-means-here",
           "section": "18.1"
         },
         {
           "text": "18.2 Why the naming rule is load-bearing, not cosmetic",
-          "line": 2061,
+          "line": 2070,
           "anchor": "182-why-the-naming-rule-is-load-bearing-not-cosmetic",
           "section": "18.2"
         },
         {
           "text": "18.3 What is covered, and how a nested type is named",
-          "line": 2073,
+          "line": 2082,
           "anchor": "183-what-is-covered-and-how-a-nested-type-is-named",
           "section": "18.3"
         },
         {
           "text": "18.4 The rule for new work",
-          "line": 2085,
+          "line": 2094,
           "anchor": "184-the-rule-for-new-work",
           "section": "18.4"
         },
         {
           "text": "18.5 The layering rules are tests, not prose",
-          "line": 2092,
+          "line": 2101,
           "anchor": "185-the-layering-rules-are-tests-not-prose",
           "section": "18.5"
         },
         {
           "text": "18.6 Rounded arithmetic: what a test may claim",
-          "line": 2178,
+          "line": 2187,
           "anchor": "186-rounded-arithmetic-what-a-test-may-claim",
           "section": "18.6"
         },
         {
           "text": "19. The pieces the solutions kept writing",
-          "line": 2217,
+          "line": 2226,
           "anchor": "19-the-pieces-the-solutions-kept-writing",
           "section": "19"
         },
         {
           "text": "19.1 \u0060MonotonicDeque\u0060: a window order, not a heap order or an element algebra",
-          "line": 2220,
+          "line": 2229,
           "anchor": "191-monotonicdeque-a-window-order-not-a-heap-order-or-an-element-algebra",
           "section": "19.1"
         },
         {
           "text": "19.2 \u0060PrefixSums\u0060: a consumer of the group chain, with a view rather than an interface",
-          "line": 2223,
+          "line": 2232,
           "anchor": "192-prefixsums-a-consumer-of-the-group-chain-with-a-view-rather-than-an-interface",
           "section": "19.2"
         },
         {
           "text": "19.3 \u0060CompressedCoordinates\u0060: a data structure by shape, filed by what it composes",
-          "line": 2226,
+          "line": 2235,
           "anchor": "193-compressedcoordinates-a-data-structure-by-shape-filed-by-what-it-composes",
           "section": "19.3"
         },
         {
           "text": "19.4 \u0060BreadthFirstDistances\u0060: naming an engine call, not a new mechanism",
-          "line": 2229,
+          "line": 2238,
           "anchor": "194-breadthfirstdistances-naming-an-engine-call-not-a-new-mechanism",
           "section": "19.4"
         },
         {
           "text": "19.5 \u0060PascalTriangle\u0060: the general form of \u0060FactorialTable\u0060",
-          "line": 2232,
+          "line": 2241,
           "anchor": "195-pascaltriangle-the-general-form-of-factorialtable",
           "section": "19.5"
         },
         {
           "text": "19.6 The alphabet: one contract, and its presets by language",
-          "line": 2235,
+          "line": 2244,
           "anchor": "196-the-alphabet-one-contract-and-its-presets-by-language",
           "section": "19.6"
         },
         {
           "text": "19.7 \u0060NearestBoundary\u0060 dispatches statically",
-          "line": 2238,
+          "line": 2247,
           "anchor": "197-nearestboundary-dispatches-statically",
           "section": "19.7"
         },
         {
           "text": "19.8 What adoption was measured to cost",
-          "line": 2241,
+          "line": 2250,
           "anchor": "198-what-adoption-was-measured-to-cost",
           "section": "19.8"
         },
         {
           "text": "19.9 Moving composed arms onto the engines",
-          "line": 2244,
+          "line": 2253,
           "anchor": "199-moving-composed-arms-onto-the-engines",
           "section": "19.9"
         },
         {
           "text": "19.10 Stopping early, several roots, in-order, and a fold without an array per node",
-          "line": 2247,
+          "line": 2256,
           "anchor": "1910-stopping-early-several-roots-in-order-and-a-fold-without-an-array-per-node",
           "section": "19.10"
         },
         {
           "text": "20. Worked example: the queue family, configurations of one buffer",
-          "line": 2250,
+          "line": 2259,
           "anchor": "20-worked-example-the-queue-family-configurations-of-one-buffer",
           "section": "20"
         },
         {
           "text": "21. Generality, specialization and experiments: the decisions of 2026-12-02",
-          "line": 2254,
+          "line": 2263,
           "anchor": "21-generality-specialization-and-experiments-the-decisions-of-2026-12-02",
           "section": "21"
         },
         {
           "text": "21.1 The layout keeps each family together",
-          "line": 2263,
+          "line": 2272,
           "anchor": "211-the-layout-keeps-each-family-together",
           "section": "21.1"
         },
         {
           "text": "21.2 Implementation families, configurations, strategies and experiments",
-          "line": 2289,
+          "line": 2298,
           "anchor": "212-implementation-families-configurations-strategies-and-experiments",
           "section": "21.2"
         },
         {
           "text": "21.3 Roles are labels, not a kind",
-          "line": 2338,
+          "line": 2347,
           "anchor": "213-roles-are-labels-not-a-kind",
           "section": "21.3"
         },
         {
           "text": "21.4 The concept index",
-          "line": 2355,
+          "line": 2364,
           "anchor": "214-the-concept-index",
           "section": "21.4"
         },
         {
           "text": "21.5 Correctness and measurement integrity",
-          "line": 2498,
+          "line": 2507,
           "anchor": "215-correctness-and-measurement-integrity",
           "section": "21.5"
         },
         {
           "text": "21.6 The order of work",
-          "line": 2590,
+          "line": 2599,
           "anchor": "216-the-order-of-work",
           "section": "21.6"
         },
         {
           "text": "21.7 Studying with the repository",
-          "line": 2628,
+          "line": 2637,
           "anchor": "217-studying-with-the-repository",
           "section": "21.7"
         },
         {
           "text": "21.8 Purpose beyond LeetCode: languages and replacement",
-          "line": 2761,
+          "line": 2770,
           "anchor": "218-purpose-beyond-leetcode-languages-and-replacement",
           "section": "21.8"
         },
         {
           "text": "21.9 Standing rules revised for the redesign",
-          "line": 2874,
+          "line": 2883,
           "anchor": "219-standing-rules-revised-for-the-redesign",
           "section": "21.9"
         },
         {
           "text": "21.10 Strategy surfaces and the specialization frontier (owner, 2026-12-08)",
-          "line": 2917,
+          "line": 2926,
           "anchor": "2110-strategy-surfaces-and-the-specialization-frontier-owner-2026-12-08",
           "section": "21.10"
         },
         {
           "text": "21.11 What the repository knows, and in what form (owner, 2026-12-08)",
-          "line": 3047,
+          "line": 3056,
           "anchor": "2111-what-the-repository-knows-and-in-what-form-owner-2026-12-08",
           "section": "21.11"
         },
         {
           "text": "21.12 What the frontier measurements say (2026-12-08)",
-          "line": 3072,
+          "line": 3081,
           "anchor": "2112-what-the-frontier-measurements-say-2026-12-08",
           "section": "21.12"
         },
         {
           "text": "21.13 What the later measurements add (runs 9 to 18, 2026-12-09)",
-          "line": 3076,
+          "line": 3085,
           "anchor": "2113-what-the-later-measurements-add-runs-9-to-18-2026-12-09",
           "section": "21.13"
         },
         {
           "text": "21.14 Exact contracts, valid compositions and the standing of the measurements (the review of 2026-12-09)",
-          "line": 3080,
+          "line": 3089,
           "anchor": "2114-exact-contracts-valid-compositions-and-the-standing-of-the-measurements-the-review-of-2026-12-09",
           "section": "21.14"
         },
         {
           "text": "21.15 Coverage, lifecycle stages and the intermediate rungs (the review of 2026-12-09)",
-          "line": 3108,
+          "line": 3117,
           "anchor": "2115-coverage-lifecycle-stages-and-the-intermediate-rungs-the-review-of-2026-12-09",
           "section": "21.15"
         },
         {
           "text": "21.16 What reproduction says (run 30, 2026-12-10)",
-          "line": 3177,
+          "line": 3186,
           "anchor": "2116-what-reproduction-says-run-30-2026-12-10",
           "section": "21.16"
         },
         {
           "text": "21.17 What the rungs and the use-only twins say (run 31, 2026-12-10)",
-          "line": 3181,
+          "line": 3190,
           "anchor": "2117-what-the-rungs-and-the-use-only-twins-say-run-31-2026-12-10",
           "section": "21.17"
         },
         {
           "text": "21.18 What the border twins say (run 32, 2026-12-10)",
-          "line": 3185,
+          "line": 3194,
           "anchor": "2118-what-the-border-twins-say-run-32-2026-12-10",
           "section": "21.18"
         },
         {
           "text": "21.19 What the structures hold (retained size, 2026-12-10)",
-          "line": 3189,
+          "line": 3198,
           "anchor": "2119-what-the-structures-hold-retained-size-2026-12-10",
           "section": "21.19"
         },
         {
           "text": "21.20 Where a bound lives, and the open rows read again (runs 33 and 34, 2026-12-10)",
-          "line": 3193,
+          "line": 3202,
           "anchor": "2120-where-a-bound-lives-and-the-open-rows-read-again-runs-33-and-34-2026-12-10",
           "section": "21.20"
         },
         {
           "text": "21.21 The window over stacks, and what one call reaches (run 35 and the first peak readings, 2026-12-14)",
-          "line": 3197,
+          "line": 3206,
           "anchor": "2121-the-window-over-stacks-and-what-one-call-reaches-run-35-and-the-first-peak-readings-2026-12-14",
           "section": "21.21"
         },
         {
           "text": "21.22 The open rows in a third session (run 36, 2026-12-15)",
-          "line": 3201,
+          "line": 3210,
           "anchor": "2122-the-open-rows-in-a-third-session-run-36-2026-12-15",
           "section": "21.22"
         },
         {
           "text": "21.23 Generated-code inspection of the right-to-left readings and the representation matrix (2026-12-19)",
-          "line": 3205,
+          "line": 3214,
           "anchor": "2123-generated-code-inspection-of-the-right-to-left-readings-and-the-representation-matrix-2026-12-19",
           "section": "21.23"
         },
         {
           "text": "21.24 Generated-code inspection of the right-to-left construction arms, the window storages and the composed caches (2026-12-19)",
-          "line": 3209,
+          "line": 3218,
           "anchor": "2124-generated-code-inspection-of-the-right-to-left-construction-arms-the-window-storages-and-the-composed-caches-2026-12-19",
           "section": "21.24"
         }
@@ -1335,9 +1335,9 @@
           "section": "9.6"
         },
         {
-          "text": "10. Worked example: \u0060DataStructures/Graphs/Dags/Trees/Forests\u0060",
+          "text": "10. Worked example: \u0060Relations/Graphs/Acyclic/Forests\u0060",
           "line": 232,
-          "anchor": "10-worked-example-datastructuresgraphsdagstreesforests",
+          "anchor": "10-worked-example-relationsgraphsacyclicforests",
           "section": "10"
         },
         {
@@ -1395,9 +1395,9 @@
           "section": "11.4"
         },
         {
-          "text": "12. Worked example: \u0060Algorithms/Graphs/Traversal/DepthFirst/DepthFirstSearch\u0060",
+          "text": "12. Worked example: \u0060Relations/Graphs/Traversal/DepthFirst/DepthFirstSearch\u0060",
           "line": 484,
-          "anchor": "12-worked-example-algorithmsgraphstraversaldepthfirstdepthfirstsearch",
+          "anchor": "12-worked-example-relationsgraphstraversaldepthfirstdepthfirstsearch",
           "section": "12"
         },
         {
@@ -1449,9 +1449,9 @@
           "section": "14.3"
         },
         {
-          "text": "15. Worked example: \u0060Algorithms/Graphs/TopologicalSort\u0060",
+          "text": "15. Worked example: \u0060Relations/Graphs/Acyclic/Orderings\u0060",
           "line": 658,
-          "anchor": "15-worked-example-algorithmsgraphstopologicalsort",
+          "anchor": "15-worked-example-relationsgraphsacyclicorderings",
           "section": "15"
         },
         {
@@ -1474,49 +1474,49 @@
         },
         {
           "text": "16. Worked example: \u0060BellmanFord\u0060 and \u0060AllPairsShortestPaths\u0060",
-          "line": 734,
+          "line": 731,
           "anchor": "16-worked-example-bellmanford-and-allpairsshortestpaths",
           "section": "16"
         },
         {
           "text": "16.1 Same contracts, no shared engine \u2014 why \u0060BellmanFord\u0060 isn\u0027t a third \u0060ShortestPath\u0060 method",
-          "line": 752,
+          "line": 749,
           "anchor": "161-same-contracts-no-shared-engine--why-bellmanford-isnt-a-third-shortestpath-method",
           "section": "16.1"
         },
         {
           "text": "16.2 \u0060BellmanFord\u0060: eponymous where \u00A715.3\u0027s principle runs out of a better answer",
-          "line": 766,
+          "line": 763,
           "anchor": "162-bellmanford-eponymous-where-153s-principle-runs-out-of-a-better-answer",
           "section": "16.2"
         },
         {
           "text": "16.3 \u0060AllPairsShortestPaths.FloydWarshall\u0060... except the method isn\u0027t eponymous either",
-          "line": 780,
+          "line": 777,
           "anchor": "163-allpairsshortestpathsfloydwarshall-except-the-method-isnt-eponymous-either",
           "section": "16.3"
         },
         {
           "text": "16.4 The dense matrix is Operations-internal scratch state, not a second Representation",
-          "line": 796,
+          "line": 793,
           "anchor": "164-the-dense-matrix-is-operations-internal-scratch-state-not-a-second-representation",
           "section": "16.4"
         },
         {
           "text": "16.5 The index map stays a plain \u0060Dictionary\u0060, not \u0060KeyedDisjointSet\u0060\u0027s \u0060HashMap\u0060",
-          "line": 809,
+          "line": 806,
           "anchor": "165-the-index-map-stays-a-plain-dictionary-not-keyeddisjointsets-hashmap",
           "section": "16.5"
         },
         {
           "text": "16.6 The \u0060MaxValue\u0060 sentinel: an overflow guard inside, a reserved weight outside",
-          "line": 823,
+          "line": 820,
           "anchor": "166-the-maxvalue-sentinel-an-overflow-guard-inside-a-reserved-weight-outside",
           "section": "16.6"
         },
         {
           "text": "20. Worked example: the queue family, configurations of one buffer",
-          "line": 842,
+          "line": 839,
           "anchor": "20-worked-example-the-queue-family-configurations-of-one-buffer",
           "section": "20"
         }
@@ -1535,31 +1535,31 @@
         },
         {
           "text": "13.3 Algorithms folders and types",
-          "line": 68,
+          "line": 43,
           "anchor": "133-algorithms-folders-and-types",
           "section": "13.3"
         },
         {
           "text": "13.3 Relations folders and types",
-          "line": 134,
+          "line": 88,
           "anchor": "133-relations-folders-and-types",
           "section": "13.3"
         },
         {
           "text": "13.3 Mechanisms folders and types",
-          "line": 150,
+          "line": 167,
           "anchor": "133-mechanisms-folders-and-types",
           "section": "13.3"
         },
         {
           "text": "13.3 Domain folders and types",
-          "line": 164,
+          "line": 181,
           "anchor": "133-domain-folders-and-types",
           "section": "13.3"
         },
         {
           "text": "17.6 Domain models",
-          "line": 234,
+          "line": 251,
           "anchor": "176-domain-models",
           "section": "17.6"
         }
@@ -2000,31 +2000,31 @@
         },
         {
           "text": "Batch 5: domains, views and measurement",
-          "line": 5145,
+          "line": 5179,
           "anchor": "batch-5-domains-views-and-measurement",
           "section": null
         },
         {
           "text": "How progress is counted",
-          "line": 5160,
+          "line": 5194,
           "anchor": "how-progress-is-counted",
           "section": null
         },
         {
           "text": "Where AI fits",
-          "line": 5165,
+          "line": 5199,
           "anchor": "where-ai-fits",
           "section": null
         },
         {
           "text": "Where each proposed rule went",
-          "line": 5187,
+          "line": 5221,
           "anchor": "where-each-proposed-rule-went",
           "section": null
         },
         {
           "text": "What the owner decided about the large changes",
-          "line": 5306,
+          "line": 5340,
           "anchor": "what-the-owner-decided-about-the-large-changes",
           "section": null
         }
@@ -2964,271 +2964,271 @@
         },
         {
           "text": "IntervalOverlapUseBenchmarks",
-          "line": 790,
+          "line": 792,
           "anchor": "intervaloverlapusebenchmarks",
           "section": null
         },
         {
           "text": "KeyedDisjointSetsBenchmarks",
-          "line": 811,
+          "line": 815,
           "anchor": "keyeddisjointsetsbenchmarks",
           "section": null
         },
         {
           "text": "KruskalPartitionBenchmarks",
-          "line": 833,
+          "line": 837,
           "anchor": "kruskalpartitionbenchmarks",
           "section": null
         },
         {
           "text": "LabeledTransitionTreeBenchmarks",
-          "line": 851,
+          "line": 855,
           "anchor": "labeledtransitiontreebenchmarks",
           "section": null
         },
         {
           "text": "LfuCacheImplementationBenchmarks",
-          "line": 865,
+          "line": 869,
           "anchor": "lfucacheimplementationbenchmarks",
           "section": null
         },
         {
           "text": "LowestCommonAncestorBenchmarks",
-          "line": 883,
+          "line": 887,
           "anchor": "lowestcommonancestorbenchmarks",
           "section": null
         },
         {
           "text": "LowestCommonAncestorUseBenchmarks",
-          "line": 901,
+          "line": 905,
           "anchor": "lowestcommonancestorusebenchmarks",
           "section": null
         },
         {
           "text": "LruCacheImplementationBenchmarks",
-          "line": 919,
+          "line": 923,
           "anchor": "lrucacheimplementationbenchmarks",
           "section": null
         },
         {
           "text": "MaxXorSetInsertBenchmarks",
-          "line": 938,
+          "line": 942,
           "anchor": "maxxorsetinsertbenchmarks",
           "section": null
         },
         {
           "text": "MaxXorSetQueryBenchmarks",
-          "line": 954,
+          "line": 958,
           "anchor": "maxxorsetquerybenchmarks",
           "section": null
         },
         {
           "text": "MeldImplementationBenchmarks",
-          "line": 970,
+          "line": 974,
           "anchor": "meldimplementationbenchmarks",
           "section": null
         },
         {
           "text": "MergeSortSequenceBenchmarks",
-          "line": 990,
+          "line": 994,
           "anchor": "mergesortsequencebenchmarks",
           "section": null
         },
         {
           "text": "MultiPatternImplementationBenchmarks",
-          "line": 1007,
+          "line": 1011,
           "anchor": "multipatternimplementationbenchmarks",
           "section": null
         },
         {
           "text": "MultiPatternUseBenchmarks",
-          "line": 1025,
+          "line": 1029,
           "anchor": "multipatternusebenchmarks",
           "section": null
         },
         {
           "text": "OrderStatisticImplementationBenchmarks",
-          "line": 1043,
+          "line": 1047,
           "anchor": "orderstatisticimplementationbenchmarks",
           "section": null
         },
         {
           "text": "OrderedSetImplementationBenchmarks",
-          "line": 1062,
+          "line": 1066,
           "anchor": "orderedsetimplementationbenchmarks",
           "section": null
         },
         {
           "text": "ParetoFrontierImplementationBenchmarks",
-          "line": 1089,
+          "line": 1093,
           "anchor": "paretofrontierimplementationbenchmarks",
           "section": null
         },
         {
           "text": "PointAddImplementationBenchmarks",
-          "line": 1103,
+          "line": 1107,
           "anchor": "pointaddimplementationbenchmarks",
           "section": null
         },
         {
           "text": "PointAddRectangleQueryBenchmarks",
-          "line": 1122,
+          "line": 1126,
           "anchor": "pointaddrectanglequerybenchmarks",
           "section": null
         },
         {
           "text": "PredecessorImplementationBenchmarks",
-          "line": 1141,
+          "line": 1145,
           "anchor": "predecessorimplementationbenchmarks",
           "section": null
         },
         {
           "text": "PredecessorUseBenchmarks",
-          "line": 1157,
+          "line": 1161,
           "anchor": "predecessorusebenchmarks",
           "section": null
         },
         {
           "text": "PrefixAccumulationBenchmarks",
-          "line": 1173,
+          "line": 1177,
           "anchor": "prefixaccumulationbenchmarks",
           "section": null
         },
         {
           "text": "PrefixMapImplementationBenchmarks",
-          "line": 1189,
+          "line": 1193,
           "anchor": "prefixmapimplementationbenchmarks",
           "section": null
         },
         {
           "text": "PropertyMapImplementationBenchmarks",
-          "line": 1208,
+          "line": 1212,
           "anchor": "propertymapimplementationbenchmarks",
           "section": null
         },
         {
           "text": "QueueImplementationBenchmarks",
-          "line": 1226,
+          "line": 1230,
           "anchor": "queueimplementationbenchmarks",
           "section": null
         },
         {
           "text": "RangeAddImplementationBenchmarks",
-          "line": 1249,
+          "line": 1253,
           "anchor": "rangeaddimplementationbenchmarks",
           "section": null
         },
         {
           "text": "RateLimitPolicyBenchmarks",
-          "line": 1268,
+          "line": 1272,
           "anchor": "ratelimitpolicybenchmarks",
           "section": null
         },
         {
           "text": "RectangleQueryImplementationBenchmarks",
-          "line": 1283,
+          "line": 1287,
           "anchor": "rectanglequeryimplementationbenchmarks",
           "section": null
         },
         {
           "text": "RectangleQueryUseBenchmarks",
-          "line": 1305,
+          "line": 1309,
           "anchor": "rectanglequeryusebenchmarks",
           "section": null
         },
         {
           "text": "ReduceOrderBenchmarks",
-          "line": 1327,
+          "line": 1331,
           "anchor": "reduceorderbenchmarks",
           "section": null
         },
         {
           "text": "RightToLeftBinaryTreeConstructionBenchmarks",
-          "line": 1345,
+          "line": 1349,
           "anchor": "righttoleftbinarytreeconstructionbenchmarks",
           "section": null
         },
         {
           "text": "RightToLeftBinaryTreeReverseInOrderBenchmarks",
-          "line": 1364,
+          "line": 1368,
           "anchor": "righttoleftbinarytreereverseinorderbenchmarks",
           "section": null
         },
         {
           "text": "RightToLeftBinaryTreeRightSideBenchmarks",
-          "line": 1383,
+          "line": 1387,
           "anchor": "righttoleftbinarytreerightsidebenchmarks",
           "section": null
         },
         {
           "text": "SkewedTreeFoldBenchmarks",
-          "line": 1403,
+          "line": 1407,
           "anchor": "skewedtreefoldbenchmarks",
           "section": null
         },
         {
           "text": "SlidingWindowLimiterBenchmarks",
-          "line": 1421,
+          "line": 1425,
           "anchor": "slidingwindowlimiterbenchmarks",
           "section": null
         },
         {
           "text": "SmallestFreeAllocatorBenchmarks",
-          "line": 1438,
+          "line": 1442,
           "anchor": "smallestfreeallocatorbenchmarks",
           "section": null
         },
         {
           "text": "SpatialCountImplementationBenchmarks",
-          "line": 1465,
+          "line": 1469,
           "anchor": "spatialcountimplementationbenchmarks",
           "section": null
         },
         {
           "text": "SpatialCountUseBenchmarks",
-          "line": 1485,
+          "line": 1489,
           "anchor": "spatialcountusebenchmarks",
           "section": null
         },
         {
           "text": "StackImplementationBenchmarks",
-          "line": 1505,
+          "line": 1509,
           "anchor": "stackimplementationbenchmarks",
           "section": null
         },
         {
           "text": "StateSpaceWalkBenchmarks",
-          "line": 1527,
+          "line": 1531,
           "anchor": "statespacewalkbenchmarks",
           "section": null
         },
         {
           "text": "VisitGuardBenchmarks",
-          "line": 1542,
+          "line": 1546,
           "anchor": "visitguardbenchmarks",
           "section": null
         },
         {
           "text": "WeightedRepresentationBenchmarks",
-          "line": 1560,
+          "line": 1564,
           "anchor": "weightedrepresentationbenchmarks",
           "section": null
         },
         {
           "text": "WindowAggregateImplementationBenchmarks",
-          "line": 1576,
+          "line": 1580,
           "anchor": "windowaggregateimplementationbenchmarks",
           "section": null
         },
         {
           "text": "XorMultisetBenchmarks",
-          "line": 1599,
+          "line": 1603,
           "anchor": "xormultisetbenchmarks",
           "section": null
         },
         {
           "text": "Declared measured configurations",
-          "line": 1615,
+          "line": 1619,
           "anchor": "declared-measured-configurations",
           "section": null
         }
@@ -3625,589 +3625,589 @@
         },
         {
           "text": "KeyedDisjointSetsConfigurations",
-          "line": 710,
+          "line": 712,
           "anchor": "keyeddisjointsetsconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 722,
+          "line": 724,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "KruskalPartitionConfigurations",
-          "line": 737,
+          "line": 739,
           "anchor": "kruskalpartitionconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 749,
+          "line": 751,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "LabeledTransitionTreeConfigurations",
-          "line": 760,
+          "line": 762,
           "anchor": "labeledtransitiontreeconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 772,
+          "line": 774,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "LfuCacheConfigurations",
-          "line": 779,
+          "line": 781,
           "anchor": "lfucacheconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 791,
+          "line": 793,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "LowestCommonAncestorConfigurations",
-          "line": 801,
+          "line": 803,
           "anchor": "lowestcommonancestorconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 813,
+          "line": 815,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "LruCacheConfigurations",
-          "line": 824,
+          "line": 826,
           "anchor": "lrucacheconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 836,
+          "line": 838,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "MaxXorSetConfigurations",
-          "line": 847,
+          "line": 849,
           "anchor": "maxxorsetconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 859,
+          "line": 861,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "MeldImplementationConfigurations",
-          "line": 868,
+          "line": 870,
           "anchor": "meldimplementationconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 880,
+          "line": 882,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "MeldablePriorityQueueConfigurations",
-          "line": 893,
+          "line": 895,
           "anchor": "meldablepriorityqueueconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 905,
+          "line": 907,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "MergeSortSequenceConfigurations",
-          "line": 926,
+          "line": 928,
           "anchor": "mergesortsequenceconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 938,
+          "line": 940,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "MultiPatternMatcherConfigurations",
-          "line": 948,
+          "line": 950,
           "anchor": "multipatternmatcherconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 960,
+          "line": 962,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "MutableSequenceConfigurations",
-          "line": 971,
+          "line": 973,
           "anchor": "mutablesequenceconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 983,
+          "line": 985,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "OrderStatisticSetConfigurations",
-          "line": 992,
+          "line": 994,
           "anchor": "orderstatisticsetconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1004,
+          "line": 1006,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "Not built",
-          "line": 1016,
+          "line": 1018,
           "anchor": "not-built",
           "section": null
         },
         {
           "text": "OrderedSetConfigurations",
-          "line": 1022,
+          "line": 1024,
           "anchor": "orderedsetconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1034,
+          "line": 1036,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "Not built",
-          "line": 1053,
+          "line": 1055,
           "anchor": "not-built",
           "section": null
         },
         {
           "text": "ParetoFrontierConfigurations",
-          "line": 1061,
+          "line": 1063,
           "anchor": "paretofrontierconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1073,
+          "line": 1075,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "PointAddRangeQueryConfigurations",
-          "line": 1080,
+          "line": 1082,
           "anchor": "pointaddrangequeryconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1092,
+          "line": 1094,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "PointAddRectangleQueryConfigurations",
-          "line": 1104,
+          "line": 1106,
           "anchor": "pointaddrectanglequeryconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1116,
+          "line": 1118,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "PointRectangleCountsConfigurations",
-          "line": 1128,
+          "line": 1130,
           "anchor": "pointrectanglecountsconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1140,
+          "line": 1142,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "PredecessorsConfigurations",
-          "line": 1153,
+          "line": 1155,
           "anchor": "predecessorsconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1165,
+          "line": 1167,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "PrefixAccumulationConfigurations",
-          "line": 1174,
+          "line": 1176,
           "anchor": "prefixaccumulationconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1186,
+          "line": 1188,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "PrefixMapConfigurations",
-          "line": 1195,
+          "line": 1197,
           "anchor": "prefixmapconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1207,
+          "line": 1209,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "PriorityQueueConfigurations",
-          "line": 1219,
+          "line": 1221,
           "anchor": "priorityqueueconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1231,
+          "line": 1233,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "PropertyMapConfigurations",
-          "line": 1261,
+          "line": 1263,
           "anchor": "propertymapconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1273,
+          "line": 1275,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "QueueConfigurations",
-          "line": 1284,
+          "line": 1286,
           "anchor": "queueconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1296,
+          "line": 1298,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "RangeAddRangeQueryConfigurations",
-          "line": 1312,
+          "line": 1314,
           "anchor": "rangeaddrangequeryconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1324,
+          "line": 1326,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "RateLimitPolicyConfigurations",
-          "line": 1336,
+          "line": 1338,
           "anchor": "ratelimitpolicyconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1348,
+          "line": 1350,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "RectangleQueryConfigurations",
-          "line": 1356,
+          "line": 1358,
           "anchor": "rectanglequeryconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1368,
+          "line": 1370,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "ReduceOrderConfigurations",
-          "line": 1383,
+          "line": 1385,
           "anchor": "reduceorderconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1395,
+          "line": 1397,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "RetrogradeAnalysisConfigurations",
-          "line": 1402,
+          "line": 1404,
           "anchor": "retrogradeanalysisconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1414,
+          "line": 1416,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "RightToLeftBinaryTreeConstructionConfigurations",
-          "line": 1421,
+          "line": 1423,
           "anchor": "righttoleftbinarytreeconstructionconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1433,
+          "line": 1435,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "RightToLeftBinaryTreeContractsConfigurations",
-          "line": 1444,
+          "line": 1446,
           "anchor": "righttoleftbinarytreecontractsconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1456,
+          "line": 1458,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "RightToLeftBinaryTreeReadingsConfigurations",
-          "line": 1467,
+          "line": 1469,
           "anchor": "righttoleftbinarytreereadingsconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1479,
+          "line": 1481,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "ShortestPathHeuristicConfigurations",
-          "line": 1491,
+          "line": 1493,
           "anchor": "shortestpathheuristicconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1503,
+          "line": 1505,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "SlidingWindowLimiterConfigurations",
-          "line": 1510,
+          "line": 1512,
           "anchor": "slidingwindowlimiterconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1522,
+          "line": 1524,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "SmallestFreeAllocatorConfigurations",
-          "line": 1532,
+          "line": 1534,
           "anchor": "smallestfreeallocatorconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1544,
+          "line": 1546,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "StackConfigurations",
-          "line": 1563,
+          "line": 1565,
           "anchor": "stackconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1575,
+          "line": 1577,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "StateSpaceWalkConfigurations",
-          "line": 1590,
+          "line": 1592,
           "anchor": "statespacewalkconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1602,
+          "line": 1604,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "SubstringIndexBenchmarkConfigurations",
-          "line": 1611,
+          "line": 1613,
           "anchor": "substringindexbenchmarkconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1623,
+          "line": 1625,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "SubstringIndexConfigurations",
-          "line": 1632,
+          "line": 1634,
           "anchor": "substringindexconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1644,
+          "line": 1646,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "TreeFoldEvaluationConfigurations",
-          "line": 1653,
+          "line": 1655,
           "anchor": "treefoldevaluationconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1665,
+          "line": 1667,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "TreeSuccessorContractsConfigurations",
-          "line": 1672,
+          "line": 1674,
           "anchor": "treesuccessorcontractsconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1684,
+          "line": 1686,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "TrieKeyConfigurations",
-          "line": 1700,
+          "line": 1702,
           "anchor": "triekeyconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1712,
+          "line": 1714,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "UnweightedRepresentationConfigurations",
-          "line": 1723,
+          "line": 1725,
           "anchor": "unweightedrepresentationconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1735,
+          "line": 1737,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "VisitGuardConfigurations",
-          "line": 1745,
+          "line": 1747,
           "anchor": "visitguardconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1757,
+          "line": 1759,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "WeightedRepresentationConfigurations",
-          "line": 1764,
+          "line": 1766,
           "anchor": "weightedrepresentationconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1776,
+          "line": 1778,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "WeightedSuccessorsConfigurations",
-          "line": 1785,
+          "line": 1787,
           "anchor": "weightedsuccessorsconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1797,
+          "line": 1799,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "WindowAggregateConfigurations",
-          "line": 1804,
+          "line": 1806,
           "anchor": "windowaggregateconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1816,
+          "line": 1818,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "XorMultisetConfigurations",
-          "line": 1829,
+          "line": 1831,
           "anchor": "xormultisetconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1841,
+          "line": 1843,
           "anchor": "configurations",
           "section": null
         }
@@ -4379,7 +4379,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "3. Worked example: the graph framework",
-      "line": 99,
+      "line": 101,
       "anchor": "3-worked-example-the-graph-framework"
     },
     {
@@ -4387,7 +4387,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "3.1 Representation",
-      "line": 105,
+      "line": 107,
       "anchor": "31-representation"
     },
     {
@@ -4395,7 +4395,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "3.2 Topology",
-      "line": 129,
+      "line": 131,
       "anchor": "32-topology"
     },
     {
@@ -4403,7 +4403,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "3.3 Operations",
-      "line": 268,
+      "line": 270,
       "anchor": "33-operations"
     },
     {
@@ -4411,7 +4411,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "3.4 Arity: the properties a branching relation carries (AR1)",
-      "line": 283,
+      "line": 286,
       "anchor": "34-arity-the-properties-a-branching-relation-carries-ar1"
     },
     {
@@ -4419,7 +4419,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "3.5 Access: how a branching relation is read (C1)",
-      "line": 334,
+      "line": 337,
       "anchor": "35-access-how-a-branching-relation-is-read-c1"
     },
     {
@@ -4435,7 +4435,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "4. Worked example: \u0060Relations/Graphs/Acyclic/Forests/Trees/Complete/Heaps\u0060",
-      "line": 357,
+      "line": 360,
       "anchor": "4-worked-example-relationsgraphsacyclicforeststreescompleteheaps"
     },
     {
@@ -4451,7 +4451,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "4.1 The other containers",
-      "line": 361,
+      "line": 364,
       "anchor": "41-the-other-containers"
     },
     {
@@ -4467,7 +4467,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "5. How to add anything here \u2014 a capability-first checklist",
-      "line": 365,
+      "line": 368,
       "anchor": "5-how-to-add-anything-here--a-capability-first-checklist"
     },
     {
@@ -4483,7 +4483,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "6. Gate-compliance notes",
-      "line": 424,
+      "line": 427,
       "anchor": "6-gate-compliance-notes"
     },
     {
@@ -4499,7 +4499,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "7. Mirrors, self-hosting and stated preconditions",
-      "line": 457,
+      "line": 460,
       "anchor": "7-mirrors-self-hosting-and-stated-preconditions"
     },
     {
@@ -4507,7 +4507,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "8. Capability contracts: binding algorithms to what they need, not what they\u0027re given",
-      "line": 476,
+      "line": 479,
       "anchor": "8-capability-contracts-binding-algorithms-to-what-they-need-not-what-theyre-given"
     },
     {
@@ -4531,7 +4531,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "9. Worked example: \u0060Algorithms/Sequences/Searching/BinarySearch\u0060",
-      "line": 519,
+      "line": 522,
       "anchor": "9-worked-example-algorithmssequencessearchingbinarysearch"
     },
     {
@@ -4547,7 +4547,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "9.1 Why sortedness is a law, not a Topology witness",
-      "line": 523,
+      "line": 526,
       "anchor": "91-why-sortedness-is-a-law-not-a-topology-witness"
     },
     {
@@ -4563,7 +4563,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "9.2 Why the comparer stays a runtime object, not a witness",
-      "line": 527,
+      "line": 530,
       "anchor": "92-why-the-comparer-stays-a-runtime-object-not-a-witness"
     },
     {
@@ -4579,7 +4579,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "9.3 Stating the O(1) assumption three times, not once",
-      "line": 531,
+      "line": 534,
       "anchor": "93-stating-the-o1-assumption-three-times-not-once"
     },
     {
@@ -4595,7 +4595,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "9.4 A second Representation, earned on day one",
-      "line": 535,
+      "line": 538,
       "anchor": "94-a-second-representation-earned-on-day-one"
     },
     {
@@ -4611,7 +4611,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "9.5 Array overloads: the witness picked for the caller",
-      "line": 539,
+      "line": 542,
       "anchor": "95-array-overloads-the-witness-picked-for-the-caller"
     },
     {
@@ -4627,16 +4627,16 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "9.6 Binary search on the answer is a rule over an interval, not a sequence",
-      "line": 543,
+      "line": 546,
       "anchor": "96-binary-search-on-the-answer-is-a-rule-over-an-interval-not-a-sequence"
     },
     {
       "section": "10",
       "path": "ARCHITECTURE-EXAMPLES.md",
       "role": "Worked examples",
-      "text": "10. Worked example: \u0060DataStructures/Graphs/Dags/Trees/Forests\u0060",
+      "text": "10. Worked example: \u0060Relations/Graphs/Acyclic/Forests\u0060",
       "line": 232,
-      "anchor": "10-worked-example-datastructuresgraphsdagstreesforests"
+      "anchor": "10-worked-example-relationsgraphsacyclicforests"
     },
     {
       "section": "10",
@@ -4650,9 +4650,9 @@
       "section": "10",
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
-      "text": "10. Worked example: \u0060DataStructures/Graphs/Dags/Trees/Forests\u0060",
-      "line": 547,
-      "anchor": "10-worked-example-datastructuresgraphsdagstreesforests"
+      "text": "10. Worked example: \u0060Relations/Graphs/Acyclic/Forests\u0060",
+      "line": 550,
+      "anchor": "10-worked-example-relationsgraphsacyclicforests"
     },
     {
       "section": "10.1",
@@ -4667,7 +4667,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "10.1 Why the linking policy is a Complexity law, not a Topology witness",
-      "line": 551,
+      "line": 554,
       "anchor": "101-why-the-linking-policy-is-a-complexity-law-not-a-topology-witness"
     },
     {
@@ -4683,7 +4683,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "10.2 Why the partition itself needs no Topology witness at all",
-      "line": 555,
+      "line": 558,
       "anchor": "102-why-the-partition-itself-needs-no-topology-witness-at-all"
     },
     {
@@ -4699,7 +4699,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "10.3 A non-generic type named like its folder, and the C# wrinkle that comes with it",
-      "line": 559,
+      "line": 562,
       "anchor": "103-a-non-generic-type-named-like-its-folder-and-the-c-wrinkle-that-comes-with-it"
     },
     {
@@ -4715,7 +4715,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "10.4 Dense-int-indexed, with a keyed wrapper beside it",
-      "line": 563,
+      "line": 566,
       "anchor": "104-dense-int-indexed-with-a-keyed-wrapper-beside-it"
     },
     {
@@ -4731,7 +4731,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "11. Worked example: \u0060Algorithms/Sequences/Sorting/MergeSort\u0060",
-      "line": 567,
+      "line": 570,
       "anchor": "11-worked-example-algorithmssequencessortingmergesort"
     },
     {
@@ -4755,7 +4755,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "11.1 One contract per capability: the sorting domain\u0027s refinement was folded",
-      "line": 571,
+      "line": 574,
       "anchor": "111-one-contract-per-capability-the-sorting-domains-refinement-was-folded"
     },
     {
@@ -4771,7 +4771,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "11.2 A law a read-only contract never had to state",
-      "line": 575,
+      "line": 578,
       "anchor": "112-a-law-a-read-only-contract-never-had-to-state"
     },
     {
@@ -4787,7 +4787,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "11.3 No \u0060SearchRange\u0060-style mutable cursor, and no witness for the comparer",
-      "line": 579,
+      "line": 582,
       "anchor": "113-no-searchrange-style-mutable-cursor-and-no-witness-for-the-comparer"
     },
     {
@@ -4811,16 +4811,16 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "11.4 Element algebras: one chain across three structures, and why \u00A711.1 does not split it",
-      "line": 583,
+      "line": 586,
       "anchor": "114-element-algebras-one-chain-across-three-structures-and-why-111-does-not-split-it"
     },
     {
       "section": "12",
       "path": "ARCHITECTURE-EXAMPLES.md",
       "role": "Worked examples",
-      "text": "12. Worked example: \u0060Algorithms/Graphs/Traversal/DepthFirst/DepthFirstSearch\u0060",
+      "text": "12. Worked example: \u0060Relations/Graphs/Traversal/DepthFirst/DepthFirstSearch\u0060",
       "line": 484,
-      "anchor": "12-worked-example-algorithmsgraphstraversaldepthfirstdepthfirstsearch"
+      "anchor": "12-worked-example-relationsgraphstraversaldepthfirstdepthfirstsearch"
     },
     {
       "section": "12",
@@ -4834,9 +4834,9 @@
       "section": "12",
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
-      "text": "12. Worked example: \u0060Algorithms/Graphs/Traversal/DepthFirst/DepthFirstSearch\u0060",
-      "line": 587,
-      "anchor": "12-worked-example-algorithmsgraphstraversaldepthfirstdepthfirstsearch"
+      "text": "12. Worked example: \u0060Relations/Graphs/Traversal/DepthFirst/DepthFirstSearch\u0060",
+      "line": 590,
+      "anchor": "12-worked-example-relationsgraphstraversaldepthfirstdepthfirstsearch"
     },
     {
       "section": "12.1",
@@ -4851,7 +4851,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "12.1 Why the successor relation is a runtime object, not a witness",
-      "line": 591,
+      "line": 594,
       "anchor": "121-why-the-successor-relation-is-a-runtime-object-not-a-witness"
     },
     {
@@ -4867,7 +4867,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "12.2 No Representation axis at all \u2014 the mirror image of \u0060DynamicArray\u0060",
-      "line": 595,
+      "line": 598,
       "anchor": "122-no-representation-axis-at-all--the-mirror-image-of-dynamicarray"
     },
     {
@@ -4883,7 +4883,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "12.3 \u0060notnull\u0060, deliberately not \u0060class\u0060 \u2014 and the precondition this algorithm can\u0027t check",
-      "line": 599,
+      "line": 602,
       "anchor": "123-notnull-deliberately-not-class--and-the-precondition-this-algorithm-cant-check"
     },
     {
@@ -4899,7 +4899,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "12.4 A third answer: instance members on a struct type parameter",
-      "line": 603,
+      "line": 606,
       "anchor": "124-a-third-answer-instance-members-on-a-struct-type-parameter"
     },
     {
@@ -4915,7 +4915,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "13. Physical layout",
-      "line": 607,
+      "line": 610,
       "anchor": "13-physical-layout"
     },
     {
@@ -4923,7 +4923,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "13.1 Namespace mapping rule",
-      "line": 681,
+      "line": 688,
       "anchor": "131-namespace-mapping-rule"
     },
     {
@@ -4931,7 +4931,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "13.2 Two axis-classification judgment calls",
-      "line": 693,
+      "line": 700,
       "anchor": "132-two-axis-classification-judgment-calls"
     },
     {
@@ -4947,7 +4947,7 @@
       "path": "ARCHITECTURE-INVENTORY.md",
       "role": "Inventory",
       "text": "13.3 Algorithms folders and types",
-      "line": 68,
+      "line": 43,
       "anchor": "133-algorithms-folders-and-types"
     },
     {
@@ -4955,7 +4955,7 @@
       "path": "ARCHITECTURE-INVENTORY.md",
       "role": "Inventory",
       "text": "13.3 Relations folders and types",
-      "line": 134,
+      "line": 88,
       "anchor": "133-relations-folders-and-types"
     },
     {
@@ -4963,7 +4963,7 @@
       "path": "ARCHITECTURE-INVENTORY.md",
       "role": "Inventory",
       "text": "13.3 Mechanisms folders and types",
-      "line": 150,
+      "line": 167,
       "anchor": "133-mechanisms-folders-and-types"
     },
     {
@@ -4971,7 +4971,7 @@
       "path": "ARCHITECTURE-INVENTORY.md",
       "role": "Inventory",
       "text": "13.3 Domain folders and types",
-      "line": 164,
+      "line": 181,
       "anchor": "133-domain-folders-and-types"
     },
     {
@@ -4979,7 +4979,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "13.3 Where everything lives now",
-      "line": 710,
+      "line": 717,
       "anchor": "133-where-everything-lives-now"
     },
     {
@@ -4995,7 +4995,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "13.4 \u0060suppressions.json\u0060",
-      "line": 785,
+      "line": 792,
       "anchor": "134-suppressionsjson"
     },
     {
@@ -5003,7 +5003,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "13.5 Operations rejoins Representation when it is hardwired to one",
-      "line": 805,
+      "line": 812,
       "anchor": "135-operations-rejoins-representation-when-it-is-hardwired-to-one"
     },
     {
@@ -5011,7 +5011,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "13.6 \u0060DataStructures/\u0060 folders are named for identity: \u0060Sequences/\u0060",
-      "line": 855,
+      "line": 864,
       "anchor": "136-datastructures-folders-are-named-for-identity-sequences"
     },
     {
@@ -5027,7 +5027,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "13.7 What joins \u0060Graphs/\u0060, and \u0060ICache\u0060",
-      "line": 877,
+      "line": 886,
       "anchor": "137-what-joins-graphs-and-icache"
     },
     {
@@ -5043,7 +5043,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "13.8 Whether a trie gets a witness is a Representation question",
-      "line": 881,
+      "line": 890,
       "anchor": "138-whether-a-trie-gets-a-witness-is-a-representation-question"
     },
     {
@@ -5059,7 +5059,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "13.9 The two-part witness test, and \u0060BitTrie\u0060",
-      "line": 885,
+      "line": 894,
       "anchor": "139-the-two-part-witness-test-and-bittrie"
     },
     {
@@ -5075,7 +5075,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "13.10 One segment tree: the range action is a witness",
-      "line": 889,
+      "line": 898,
       "anchor": "1310-one-segment-tree-the-range-action-is-a-witness"
     },
     {
@@ -5091,7 +5091,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "13.11 One linked node: the forward link is the template\u0027s, a configuration adds its own",
-      "line": 893,
+      "line": 902,
       "anchor": "1311-one-linked-node-the-forward-link-is-the-templates-a-configuration-adds-its-own"
     },
     {
@@ -5107,7 +5107,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "13.12 Substring indexes: one contract, split by what each structure answers",
-      "line": 897,
+      "line": 906,
       "anchor": "1312-substring-indexes-one-contract-split-by-what-each-structure-answers"
     },
     {
@@ -5123,7 +5123,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "13.13 One Fenwick tree: range updates are the point tree over a product group",
-      "line": 901,
+      "line": 910,
       "anchor": "1313-one-fenwick-tree-range-updates-are-the-point-tree-over-a-product-group"
     },
     {
@@ -5147,7 +5147,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "14. Worked example: the three Storage/Operations decompositions",
-      "line": 905,
+      "line": 914,
       "anchor": "14-worked-example-the-three-storageoperations-decompositions"
     },
     {
@@ -5163,7 +5163,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "14.1 \u0060ContiguousGroupBuffer\u0060",
-      "line": 909,
+      "line": 918,
       "anchor": "141-contiguousgroupbuffer"
     },
     {
@@ -5179,7 +5179,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "14.2 \u0060HashMap\u0060",
-      "line": 913,
+      "line": 922,
       "anchor": "142-hashmap"
     },
     {
@@ -5195,16 +5195,16 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "14.3 \u0060DynamicArray\u0060",
-      "line": 917,
+      "line": 926,
       "anchor": "143-dynamicarray"
     },
     {
       "section": "15",
       "path": "ARCHITECTURE-EXAMPLES.md",
       "role": "Worked examples",
-      "text": "15. Worked example: \u0060Algorithms/Graphs/TopologicalSort\u0060",
+      "text": "15. Worked example: \u0060Relations/Graphs/Acyclic/Orderings\u0060",
       "line": 658,
-      "anchor": "15-worked-example-algorithmsgraphstopologicalsort"
+      "anchor": "15-worked-example-relationsgraphsacyclicorderings"
     },
     {
       "section": "15",
@@ -5218,9 +5218,9 @@
       "section": "15",
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
-      "text": "15. Worked example: \u0060Algorithms/Graphs/TopologicalSort\u0060",
-      "line": 921,
-      "anchor": "15-worked-example-algorithmsgraphstopologicalsort"
+      "text": "15. Worked example: \u0060Relations/Graphs/Acyclic/Orderings\u0060",
+      "line": 930,
+      "anchor": "15-worked-example-relationsgraphsacyclicorderings"
     },
     {
       "section": "15.1",
@@ -5235,7 +5235,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "15.1 A precondition on the input\u0027s completeness, and its asymmetric failure",
-      "line": 925,
+      "line": 934,
       "anchor": "151-a-precondition-on-the-inputs-completeness-and-its-asymmetric-failure"
     },
     {
@@ -5251,7 +5251,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "15.2 Free cycle detection, unlike \u0060CheckedFold\u0060\u0027s recursion-path set",
-      "line": 929,
+      "line": 938,
       "anchor": "152-free-cycle-detection-unlike-checkedfolds-recursion-path-set"
     },
     {
@@ -5267,7 +5267,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "15.3 When an \u0060Algorithms/\u0060 folder and its class share a name",
-      "line": 933,
+      "line": 942,
       "anchor": "153-when-an-algorithms-folder-and-its-class-share-a-name"
     },
     {
@@ -5275,7 +5275,7 @@
       "path": "ARCHITECTURE-EXAMPLES.md",
       "role": "Worked examples",
       "text": "16. Worked example: \u0060BellmanFord\u0060 and \u0060AllPairsShortestPaths\u0060",
-      "line": 734,
+      "line": 731,
       "anchor": "16-worked-example-bellmanford-and-allpairsshortestpaths"
     },
     {
@@ -5283,7 +5283,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "16. Worked example: \u0060BellmanFord\u0060 and \u0060AllPairsShortestPaths\u0060",
-      "line": 937,
+      "line": 946,
       "anchor": "16-worked-example-bellmanford-and-allpairsshortestpaths"
     },
     {
@@ -5291,7 +5291,7 @@
       "path": "ARCHITECTURE-EXAMPLES.md",
       "role": "Worked examples",
       "text": "16.1 Same contracts, no shared engine \u2014 why \u0060BellmanFord\u0060 isn\u0027t a third \u0060ShortestPath\u0060 method",
-      "line": 752,
+      "line": 749,
       "anchor": "161-same-contracts-no-shared-engine--why-bellmanford-isnt-a-third-shortestpath-method"
     },
     {
@@ -5299,7 +5299,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "16.1 Same contracts, no shared engine \u2014 why \u0060BellmanFord\u0060 isn\u0027t a third \u0060ShortestPath\u0060 method",
-      "line": 941,
+      "line": 950,
       "anchor": "161-same-contracts-no-shared-engine--why-bellmanford-isnt-a-third-shortestpath-method"
     },
     {
@@ -5307,7 +5307,7 @@
       "path": "ARCHITECTURE-EXAMPLES.md",
       "role": "Worked examples",
       "text": "16.2 \u0060BellmanFord\u0060: eponymous where \u00A715.3\u0027s principle runs out of a better answer",
-      "line": 766,
+      "line": 763,
       "anchor": "162-bellmanford-eponymous-where-153s-principle-runs-out-of-a-better-answer"
     },
     {
@@ -5315,7 +5315,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "16.2 \u0060BellmanFord\u0060: eponymous where \u00A715.3\u0027s principle runs out of a better answer",
-      "line": 945,
+      "line": 954,
       "anchor": "162-bellmanford-eponymous-where-153s-principle-runs-out-of-a-better-answer"
     },
     {
@@ -5323,7 +5323,7 @@
       "path": "ARCHITECTURE-EXAMPLES.md",
       "role": "Worked examples",
       "text": "16.3 \u0060AllPairsShortestPaths.FloydWarshall\u0060... except the method isn\u0027t eponymous either",
-      "line": 780,
+      "line": 777,
       "anchor": "163-allpairsshortestpathsfloydwarshall-except-the-method-isnt-eponymous-either"
     },
     {
@@ -5331,7 +5331,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "16.3 \u0060AllPairsShortestPaths.FloydWarshall\u0060... except the method isn\u0027t eponymous either",
-      "line": 949,
+      "line": 958,
       "anchor": "163-allpairsshortestpathsfloydwarshall-except-the-method-isnt-eponymous-either"
     },
     {
@@ -5339,7 +5339,7 @@
       "path": "ARCHITECTURE-EXAMPLES.md",
       "role": "Worked examples",
       "text": "16.4 The dense matrix is Operations-internal scratch state, not a second Representation",
-      "line": 796,
+      "line": 793,
       "anchor": "164-the-dense-matrix-is-operations-internal-scratch-state-not-a-second-representation"
     },
     {
@@ -5347,7 +5347,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "16.4 The dense matrix is Operations-internal scratch state, not a second Representation",
-      "line": 953,
+      "line": 962,
       "anchor": "164-the-dense-matrix-is-operations-internal-scratch-state-not-a-second-representation"
     },
     {
@@ -5355,7 +5355,7 @@
       "path": "ARCHITECTURE-EXAMPLES.md",
       "role": "Worked examples",
       "text": "16.5 The index map stays a plain \u0060Dictionary\u0060, not \u0060KeyedDisjointSet\u0060\u0027s \u0060HashMap\u0060",
-      "line": 809,
+      "line": 806,
       "anchor": "165-the-index-map-stays-a-plain-dictionary-not-keyeddisjointsets-hashmap"
     },
     {
@@ -5363,7 +5363,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "16.5 The index map stays a plain \u0060Dictionary\u0060, not \u0060KeyedDisjointSet\u0060\u0027s \u0060HashMap\u0060",
-      "line": 957,
+      "line": 966,
       "anchor": "165-the-index-map-stays-a-plain-dictionary-not-keyeddisjointsets-hashmap"
     },
     {
@@ -5371,7 +5371,7 @@
       "path": "ARCHITECTURE-EXAMPLES.md",
       "role": "Worked examples",
       "text": "16.6 The \u0060MaxValue\u0060 sentinel: an overflow guard inside, a reserved weight outside",
-      "line": 823,
+      "line": 820,
       "anchor": "166-the-maxvalue-sentinel-an-overflow-guard-inside-a-reserved-weight-outside"
     },
     {
@@ -5379,7 +5379,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "16.6 The \u0060MaxValue\u0060 sentinel: an overflow guard inside, a reserved weight outside",
-      "line": 961,
+      "line": 970,
       "anchor": "166-the-maxvalue-sentinel-an-overflow-guard-inside-a-reserved-weight-outside"
     },
     {
@@ -5395,7 +5395,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "17. The tiers above Operations: mechanisms, domain, solutions and harnesses",
-      "line": 965,
+      "line": 974,
       "anchor": "17-the-tiers-above-operations-mechanisms-domain-solutions-and-harnesses"
     },
     {
@@ -5411,7 +5411,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "17.1 Why a solution is written once, in a tier of its own",
-      "line": 972,
+      "line": 981,
       "anchor": "171-why-a-solution-is-written-once-in-a-tier-of-its-own"
     },
     {
@@ -5427,7 +5427,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "17.2 The tiers",
-      "line": 993,
+      "line": 1002,
       "anchor": "172-the-tiers"
     },
     {
@@ -5435,7 +5435,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "17.3 Tier 4: a solution class holds *every* strategy, not just the good one",
-      "line": 1043,
+      "line": 1052,
       "anchor": "173-tier-4-a-solution-class-holds-every-strategy-not-just-the-good-one"
     },
     {
@@ -5443,7 +5443,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "17.4 The hoisted-overload rule",
-      "line": 1095,
+      "line": 1104,
       "anchor": "174-the-hoisted-overload-rule"
     },
     {
@@ -5451,7 +5451,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "17.5 What a baseline arm may use",
-      "line": 1121,
+      "line": 1130,
       "anchor": "175-what-a-baseline-arm-may-use"
     },
     {
@@ -5467,7 +5467,7 @@
       "path": "ARCHITECTURE-INVENTORY.md",
       "role": "Inventory",
       "text": "17.6 Domain models",
-      "line": 234,
+      "line": 251,
       "anchor": "176-domain-models"
     },
     {
@@ -5475,7 +5475,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "17.6 Tier 3: what a problem says about its world",
-      "line": 1236,
+      "line": 1245,
       "anchor": "176-tier-3-what-a-problem-says-about-its-world"
     },
     {
@@ -5491,7 +5491,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "17.6a How the boundaries are enforced",
-      "line": 1322,
+      "line": 1331,
       "anchor": "176a-how-the-boundaries-are-enforced"
     },
     {
@@ -5499,7 +5499,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "17.6b Mechanisms: a rule of their own that the caller observes",
-      "line": 1396,
+      "line": 1405,
       "anchor": "176b-mechanisms-a-rule-of-their-own-that-the-caller-observes"
     },
     {
@@ -5507,7 +5507,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "17.6c Nothing below the harness touches the machine",
-      "line": 1454,
+      "line": 1463,
       "anchor": "176c-nothing-below-the-harness-touches-the-machine"
     },
     {
@@ -5515,7 +5515,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "17.7 Tier 5: what stays in a harness",
-      "line": 1471,
+      "line": 1480,
       "anchor": "177-tier-5-what-stays-in-a-harness"
     },
     {
@@ -5531,7 +5531,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "17.8 Every arm returns the whole answer",
-      "line": 1534,
+      "line": 1543,
       "anchor": "178-every-arm-returns-the-whole-answer"
     },
     {
@@ -5555,7 +5555,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "17.9 Gate-compliance notes for the new tiers",
-      "line": 1550,
+      "line": 1559,
       "anchor": "179-gate-compliance-notes-for-the-new-tiers"
     },
     {
@@ -5579,7 +5579,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "17.10 Migration status",
-      "line": 1553,
+      "line": 1562,
       "anchor": "1710-migration-status"
     },
     {
@@ -5595,7 +5595,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "17.11 What every harness shares: LeetCode\u0027s conventions, a project of their own",
-      "line": 1556,
+      "line": 1565,
       "anchor": "1711-what-every-harness-shares-leetcodes-conventions-a-project-of-their-own"
     },
     {
@@ -5603,7 +5603,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "17.12 The LeetCode catalog: what LeetCode says, and the cases a harness runs",
-      "line": 1593,
+      "line": 1602,
       "anchor": "1712-the-leetcode-catalog-what-leetcode-says-and-the-cases-a-harness-runs"
     },
     {
@@ -5619,7 +5619,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "17.13 The catalog harness: generated benchmarks and one test, not a class per problem",
-      "line": 1675,
+      "line": 1684,
       "anchor": "1713-the-catalog-harness-generated-benchmarks-and-one-test-not-a-class-per-problem"
     },
     {
@@ -5635,7 +5635,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "18. Testing policy: every tier tests itself",
-      "line": 2037,
+      "line": 2046,
       "anchor": "18-testing-policy-every-tier-tests-itself"
     },
     {
@@ -5643,7 +5643,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "18.1 What \u0022direct unit test\u0022 means here",
-      "line": 2047,
+      "line": 2056,
       "anchor": "181-what-direct-unit-test-means-here"
     },
     {
@@ -5651,7 +5651,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "18.2 Why the naming rule is load-bearing, not cosmetic",
-      "line": 2061,
+      "line": 2070,
       "anchor": "182-why-the-naming-rule-is-load-bearing-not-cosmetic"
     },
     {
@@ -5659,7 +5659,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "18.3 What is covered, and how a nested type is named",
-      "line": 2073,
+      "line": 2082,
       "anchor": "183-what-is-covered-and-how-a-nested-type-is-named"
     },
     {
@@ -5667,7 +5667,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "18.4 The rule for new work",
-      "line": 2085,
+      "line": 2094,
       "anchor": "184-the-rule-for-new-work"
     },
     {
@@ -5675,7 +5675,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "18.5 The layering rules are tests, not prose",
-      "line": 2092,
+      "line": 2101,
       "anchor": "185-the-layering-rules-are-tests-not-prose"
     },
     {
@@ -5683,7 +5683,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "18.6 Rounded arithmetic: what a test may claim",
-      "line": 2178,
+      "line": 2187,
       "anchor": "186-rounded-arithmetic-what-a-test-may-claim"
     },
     {
@@ -5699,7 +5699,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "19. The pieces the solutions kept writing",
-      "line": 2217,
+      "line": 2226,
       "anchor": "19-the-pieces-the-solutions-kept-writing"
     },
     {
@@ -5715,7 +5715,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "19.1 \u0060MonotonicDeque\u0060: a window order, not a heap order or an element algebra",
-      "line": 2220,
+      "line": 2229,
       "anchor": "191-monotonicdeque-a-window-order-not-a-heap-order-or-an-element-algebra"
     },
     {
@@ -5731,7 +5731,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "19.2 \u0060PrefixSums\u0060: a consumer of the group chain, with a view rather than an interface",
-      "line": 2223,
+      "line": 2232,
       "anchor": "192-prefixsums-a-consumer-of-the-group-chain-with-a-view-rather-than-an-interface"
     },
     {
@@ -5747,7 +5747,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "19.3 \u0060CompressedCoordinates\u0060: a data structure by shape, filed by what it composes",
-      "line": 2226,
+      "line": 2235,
       "anchor": "193-compressedcoordinates-a-data-structure-by-shape-filed-by-what-it-composes"
     },
     {
@@ -5763,7 +5763,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "19.4 \u0060BreadthFirstDistances\u0060: naming an engine call, not a new mechanism",
-      "line": 2229,
+      "line": 2238,
       "anchor": "194-breadthfirstdistances-naming-an-engine-call-not-a-new-mechanism"
     },
     {
@@ -5779,7 +5779,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "19.5 \u0060PascalTriangle\u0060: the general form of \u0060FactorialTable\u0060",
-      "line": 2232,
+      "line": 2241,
       "anchor": "195-pascaltriangle-the-general-form-of-factorialtable"
     },
     {
@@ -5795,7 +5795,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "19.6 The alphabet: one contract, and its presets by language",
-      "line": 2235,
+      "line": 2244,
       "anchor": "196-the-alphabet-one-contract-and-its-presets-by-language"
     },
     {
@@ -5811,7 +5811,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "19.7 \u0060NearestBoundary\u0060 dispatches statically",
-      "line": 2238,
+      "line": 2247,
       "anchor": "197-nearestboundary-dispatches-statically"
     },
     {
@@ -5827,7 +5827,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "19.8 What adoption was measured to cost",
-      "line": 2241,
+      "line": 2250,
       "anchor": "198-what-adoption-was-measured-to-cost"
     },
     {
@@ -5843,7 +5843,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "19.9 Moving composed arms onto the engines",
-      "line": 2244,
+      "line": 2253,
       "anchor": "199-moving-composed-arms-onto-the-engines"
     },
     {
@@ -5859,7 +5859,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "19.10 Stopping early, several roots, in-order, and a fold without an array per node",
-      "line": 2247,
+      "line": 2256,
       "anchor": "1910-stopping-early-several-roots-in-order-and-a-fold-without-an-array-per-node"
     },
     {
@@ -5867,7 +5867,7 @@
       "path": "ARCHITECTURE-EXAMPLES.md",
       "role": "Worked examples",
       "text": "20. Worked example: the queue family, configurations of one buffer",
-      "line": 842,
+      "line": 839,
       "anchor": "20-worked-example-the-queue-family-configurations-of-one-buffer"
     },
     {
@@ -5875,7 +5875,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "20. Worked example: the queue family, configurations of one buffer",
-      "line": 2250,
+      "line": 2259,
       "anchor": "20-worked-example-the-queue-family-configurations-of-one-buffer"
     },
     {
@@ -5883,7 +5883,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "21. Generality, specialization and experiments: the decisions of 2026-12-02",
-      "line": 2254,
+      "line": 2263,
       "anchor": "21-generality-specialization-and-experiments-the-decisions-of-2026-12-02"
     },
     {
@@ -5891,7 +5891,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "21.1 The layout keeps each family together",
-      "line": 2263,
+      "line": 2272,
       "anchor": "211-the-layout-keeps-each-family-together"
     },
     {
@@ -5899,7 +5899,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "21.2 Implementation families, configurations, strategies and experiments",
-      "line": 2289,
+      "line": 2298,
       "anchor": "212-implementation-families-configurations-strategies-and-experiments"
     },
     {
@@ -5907,7 +5907,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "21.3 Roles are labels, not a kind",
-      "line": 2338,
+      "line": 2347,
       "anchor": "213-roles-are-labels-not-a-kind"
     },
     {
@@ -5915,7 +5915,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "21.4 The concept index",
-      "line": 2355,
+      "line": 2364,
       "anchor": "214-the-concept-index"
     },
     {
@@ -5923,7 +5923,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "21.5 Correctness and measurement integrity",
-      "line": 2498,
+      "line": 2507,
       "anchor": "215-correctness-and-measurement-integrity"
     },
     {
@@ -5931,7 +5931,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "21.6 The order of work",
-      "line": 2590,
+      "line": 2599,
       "anchor": "216-the-order-of-work"
     },
     {
@@ -5939,7 +5939,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "21.7 Studying with the repository",
-      "line": 2628,
+      "line": 2637,
       "anchor": "217-studying-with-the-repository"
     },
     {
@@ -5947,7 +5947,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "21.8 Purpose beyond LeetCode: languages and replacement",
-      "line": 2761,
+      "line": 2770,
       "anchor": "218-purpose-beyond-leetcode-languages-and-replacement"
     },
     {
@@ -5955,7 +5955,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "21.9 Standing rules revised for the redesign",
-      "line": 2874,
+      "line": 2883,
       "anchor": "219-standing-rules-revised-for-the-redesign"
     },
     {
@@ -5963,7 +5963,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "21.10 Strategy surfaces and the specialization frontier (owner, 2026-12-08)",
-      "line": 2917,
+      "line": 2926,
       "anchor": "2110-strategy-surfaces-and-the-specialization-frontier-owner-2026-12-08"
     },
     {
@@ -5971,7 +5971,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "21.11 What the repository knows, and in what form (owner, 2026-12-08)",
-      "line": 3047,
+      "line": 3056,
       "anchor": "2111-what-the-repository-knows-and-in-what-form-owner-2026-12-08"
     },
     {
@@ -5987,7 +5987,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "21.12 What the frontier measurements say (2026-12-08)",
-      "line": 3072,
+      "line": 3081,
       "anchor": "2112-what-the-frontier-measurements-say-2026-12-08"
     },
     {
@@ -6003,7 +6003,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "21.13 What the later measurements add (runs 9 to 18, 2026-12-09)",
-      "line": 3076,
+      "line": 3085,
       "anchor": "2113-what-the-later-measurements-add-runs-9-to-18-2026-12-09"
     },
     {
@@ -6019,7 +6019,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "21.14 Exact contracts, valid compositions and the standing of the measurements (the review of 2026-12-09)",
-      "line": 3080,
+      "line": 3089,
       "anchor": "2114-exact-contracts-valid-compositions-and-the-standing-of-the-measurements-the-review-of-2026-12-09"
     },
     {
@@ -6027,7 +6027,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "21.15 Coverage, lifecycle stages and the intermediate rungs (the review of 2026-12-09)",
-      "line": 3108,
+      "line": 3117,
       "anchor": "2115-coverage-lifecycle-stages-and-the-intermediate-rungs-the-review-of-2026-12-09"
     },
     {
@@ -6043,7 +6043,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "21.16 What reproduction says (run 30, 2026-12-10)",
-      "line": 3177,
+      "line": 3186,
       "anchor": "2116-what-reproduction-says-run-30-2026-12-10"
     },
     {
@@ -6059,7 +6059,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "21.17 What the rungs and the use-only twins say (run 31, 2026-12-10)",
-      "line": 3181,
+      "line": 3190,
       "anchor": "2117-what-the-rungs-and-the-use-only-twins-say-run-31-2026-12-10"
     },
     {
@@ -6075,7 +6075,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "21.18 What the border twins say (run 32, 2026-12-10)",
-      "line": 3185,
+      "line": 3194,
       "anchor": "2118-what-the-border-twins-say-run-32-2026-12-10"
     },
     {
@@ -6091,7 +6091,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "21.19 What the structures hold (retained size, 2026-12-10)",
-      "line": 3189,
+      "line": 3198,
       "anchor": "2119-what-the-structures-hold-retained-size-2026-12-10"
     },
     {
@@ -6107,7 +6107,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "21.20 Where a bound lives, and the open rows read again (runs 33 and 34, 2026-12-10)",
-      "line": 3193,
+      "line": 3202,
       "anchor": "2120-where-a-bound-lives-and-the-open-rows-read-again-runs-33-and-34-2026-12-10"
     },
     {
@@ -6123,7 +6123,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "21.21 The window over stacks, and what one call reaches (run 35 and the first peak readings, 2026-12-14)",
-      "line": 3197,
+      "line": 3206,
       "anchor": "2121-the-window-over-stacks-and-what-one-call-reaches-run-35-and-the-first-peak-readings-2026-12-14"
     },
     {
@@ -6139,7 +6139,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "21.22 The open rows in a third session (run 36, 2026-12-15)",
-      "line": 3201,
+      "line": 3210,
       "anchor": "2122-the-open-rows-in-a-third-session-run-36-2026-12-15"
     },
     {
@@ -6155,7 +6155,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "21.23 Generated-code inspection of the right-to-left readings and the representation matrix (2026-12-19)",
-      "line": 3205,
+      "line": 3214,
       "anchor": "2123-generated-code-inspection-of-the-right-to-left-readings-and-the-representation-matrix-2026-12-19"
     },
     {
@@ -6171,7 +6171,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "21.24 Generated-code inspection of the right-to-left construction arms, the window storages and the composed caches (2026-12-19)",
-      "line": 3209,
+      "line": 3218,
       "anchor": "2124-generated-code-inspection-of-the-right-to-left-construction-arms-the-window-storages-and-the-composed-caches-2026-12-19"
     }
   ],

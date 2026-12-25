@@ -1,6 +1,6 @@
-using DSAExperimentation.DataStructures.Capabilities.Partitions;
 using DSAExperimentation.Experiments.Declarations;
 using DSAExperimentation.Experiments.Families.Partitions;
+using DSAExperimentation.Relations.Equivalences;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
 

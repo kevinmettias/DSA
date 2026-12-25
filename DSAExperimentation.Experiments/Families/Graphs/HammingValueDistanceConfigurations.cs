@@ -1,6 +1,6 @@
-using DSAExperimentation.Algorithms.Graphs.ShortestPaths.Hamming;
-using DSAExperimentation.DataStructures.Graphs.Hamming;
 using DSAExperimentation.Experiments.Declarations;
+using DSAExperimentation.Relations.Graphs.Hamming;
+using DSAExperimentation.Relations.Graphs.ShortestPaths.Hamming;
 
 namespace DSAExperimentation.Experiments.Families.Graphs;
 

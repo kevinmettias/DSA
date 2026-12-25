@@ -1,5 +1,5 @@
 using DSAExperimentation.LeetCode.Solutions.KthSmallestPathXORSum;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees;
 
 namespace DSAExperimentation.Benchmarks.ProblemSolutions;
 

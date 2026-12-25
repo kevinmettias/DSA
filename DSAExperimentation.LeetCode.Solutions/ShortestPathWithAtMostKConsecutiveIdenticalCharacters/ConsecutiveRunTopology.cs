@@ -1,8 +1,8 @@
-using DSAExperimentation.DataStructures.Graphs;
+using DSAExperimentation.Relations.Graphs;
 
 namespace DSAExperimentation.LeetCode.Solutions.ShortestPathWithAtMostKConsecutiveIdenticalCharacters;
 
-// The IEdgeTopology witness Algorithms.Graphs.ShortestPaths.ShortestPath.Dijkstra needs
+// The IEdgeTopology witness Relations.Graphs.ShortestPaths.ShortestPath.Dijkstra needs
 // to run over ConsecutiveRunNode - the same one-line shape RecoveryTopology
 // already uses for its own weighted, eagerly-wired nodes.
 internal readonly struct ConsecutiveRunTopology

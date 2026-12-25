@@ -775,6 +775,8 @@ Declared experiment families:
 - `DSAExperimentation.Experiments.Families.Intervals.IntervalOverlapConfigurations` — benchmark `IntervalOverlapImplementationBenchmarks`, second benchmark `IntervalOverlapUseBenchmarks`
   - `Merged`: Dedicated, FullySpecialized, Measured; measured run 32 (Established; ExecutionTime, AllocatedBytes); baseline
   - `Tree`: General, Closed, Measured; measured run 32 (Established; ExecutionTime, AllocatedBytes)
+  - `ComposedTree`: General, Closed, Verified; not benchmarked
+  - `ComposedAvlTree`: General, Closed, Verified; not benchmarked
   - `CoverageInRangeFenwick`: General, Closed, Measured; measured run 32 (Established; ExecutionTime, AllocatedBytes)
   - `CoverageInSumRangeFenwick`: Dedicated, FullySpecialized, Measured; measured run 32 (Established; ExecutionTime, AllocatedBytes)
   - `CoverageInLazySegment`: Dedicated, FullySpecialized, Measured; measured run 32 (Established; ExecutionTime, AllocatedBytes)
@@ -795,6 +797,8 @@ Declared experiment families:
 - `DSAExperimentation.Experiments.Families.Intervals.IntervalOverlapConfigurations` — benchmark `IntervalOverlapImplementationBenchmarks`, second benchmark `IntervalOverlapUseBenchmarks`
   - `Merged`: Dedicated, FullySpecialized, Measured; measured run 32 (Established; ExecutionTime, AllocatedBytes); baseline
   - `Tree`: General, Closed, Measured; measured run 32 (Established; ExecutionTime, AllocatedBytes)
+  - `ComposedTree`: General, Closed, Verified; not benchmarked
+  - `ComposedAvlTree`: General, Closed, Verified; not benchmarked
   - `CoverageInRangeFenwick`: General, Closed, Measured; measured run 32 (Established; ExecutionTime, AllocatedBytes)
   - `CoverageInSumRangeFenwick`: Dedicated, FullySpecialized, Measured; measured run 32 (Established; ExecutionTime, AllocatedBytes)
   - `CoverageInLazySegment`: Dedicated, FullySpecialized, Measured; measured run 32 (Established; ExecutionTime, AllocatedBytes)

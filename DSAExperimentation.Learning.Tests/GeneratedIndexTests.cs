@@ -1,11 +1,11 @@
 using System.Reflection;
 
+using DSAExperimentation.Algorithms.Sequences.Searching;
 using DSAExperimentation.Experiments.Declarations;
 using DSAExperimentation.Learning.Index;
 using DSAExperimentation.Learning.Model;
-using DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding;
-using DSAExperimentation.Algorithms.Graphs.Reducing;
-using DSAExperimentation.Algorithms.Sequences.Searching;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Folding;
+using DSAExperimentation.Relations.Graphs.Reducing;
 
 namespace DSAExperimentation.Learning.Tests;
 

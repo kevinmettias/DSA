@@ -1,13 +1,13 @@
-using SuffixTrie = DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.Trie<
-    DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.AlphabetSlots<
+using SuffixTrie = DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.Trie<
+    DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.AlphabetSlots<
         DSAExperimentation.Domain.Language.English.EnglishLowercase,
-        DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.DenseTrieLayout,
+        DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.DenseTrieLayout,
         int>,
     int>;
-using SuffixNode = DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.TrieNode<
-    DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.AlphabetSlots<
+using SuffixNode = DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.TrieNode<
+    DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.AlphabetSlots<
         DSAExperimentation.Domain.Language.English.EnglishLowercase,
-        DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.DenseTrieLayout,
+        DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.DenseTrieLayout,
         int>,
     int>;
 

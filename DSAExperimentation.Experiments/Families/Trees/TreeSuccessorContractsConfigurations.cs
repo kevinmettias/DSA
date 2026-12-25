@@ -1,52 +1,52 @@
-using DSAExperimentation.DataStructures.Graphs;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries;
 using DSAExperimentation.Domain.Language.English;
 using DSAExperimentation.Experiments.Declarations;
-using BitTrieChildren = DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.TrieNodeChildren<
-    DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.BitTrieNode,
-    DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.BinarySlots<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.BitTrieNode>>;
-using BitTrieSuccessors = DSAExperimentation.DataStructures.Graphs.Dags.Trees.StaticTreeSuccessors<
-    DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.TrieNodeTopology<
-        DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.BitTrieNode,
-        DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.BinarySlots<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.BitTrieNode>>,
-    DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.BitTrieNode,
-    DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.TrieNodeChildren<
-        DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.BitTrieNode,
-        DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.BinarySlots<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.BitTrieNode>>>;
-using WordTrieChildren = DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.TrieChildren<
-    DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.AlphabetSlots<
+using DSAExperimentation.Relations.Graphs;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Search;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Segment;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries;
+using BitTrieChildren = DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.TrieNodeChildren<
+    DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.BitTrieNode,
+    DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.BinarySlots<DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.BitTrieNode>>;
+using BitTrieSuccessors = DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.StaticTreeSuccessors<
+    DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.TrieNodeTopology<
+        DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.BitTrieNode,
+        DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.BinarySlots<DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.BitTrieNode>>,
+    DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.BitTrieNode,
+    DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.TrieNodeChildren<
+        DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.BitTrieNode,
+        DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.BinarySlots<DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.BitTrieNode>>>;
+using WordTrieChildren = DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.TrieChildren<
+    DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.AlphabetSlots<
         DSAExperimentation.Domain.Language.English.EnglishLowercase,
-        DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.DenseTrieLayout,
+        DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.DenseTrieLayout,
         int>,
     int>;
-using WordTrieNode = DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.TrieNode<
-    DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.AlphabetSlots<
+using WordTrieNode = DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.TrieNode<
+    DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.AlphabetSlots<
         DSAExperimentation.Domain.Language.English.EnglishLowercase,
-        DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.DenseTrieLayout,
+        DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.DenseTrieLayout,
         int>,
     int>;
-using WordTrieSuccessors = DSAExperimentation.DataStructures.Graphs.Dags.Trees.StaticTreeSuccessors<
-    DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.TrieTopology<
-        DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.AlphabetSlots<
+using WordTrieSuccessors = DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.StaticTreeSuccessors<
+    DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.TrieTopology<
+        DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.AlphabetSlots<
             DSAExperimentation.Domain.Language.English.EnglishLowercase,
-            DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.DenseTrieLayout,
+            DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.DenseTrieLayout,
             int>,
         int>,
-    DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.TrieNode<
-        DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.AlphabetSlots<
+    DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.TrieNode<
+        DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.AlphabetSlots<
             DSAExperimentation.Domain.Language.English.EnglishLowercase,
-            DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.DenseTrieLayout,
+            DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.DenseTrieLayout,
             int>,
         int>,
-    DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.TrieChildren<
-        DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.AlphabetSlots<
+    DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.TrieChildren<
+        DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.AlphabetSlots<
             DSAExperimentation.Domain.Language.English.EnglishLowercase,
-            DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.DenseTrieLayout,
+            DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.DenseTrieLayout,
             int>,
         int>>;
 

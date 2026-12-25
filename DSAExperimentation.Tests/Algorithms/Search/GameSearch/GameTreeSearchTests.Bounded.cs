@@ -1,8 +1,7 @@
 using DSAExperimentation.Algorithms.Search.GameSearch;
-using DSAExperimentation.DataStructures.Graphs.Properties;
 using DSAExperimentation.Tests.Algorithms.Search.GameSearch.Fixtures;
-using BoundedAlways = DSAExperimentation.Algorithms.Search.GameSearch.BoundedTranspositionTable<(int, int), int, DSAExperimentation.DataStructures.Graphs.Properties.StructuralIdentity<(int, int)>, DSAExperimentation.Algorithms.Search.GameSearch.AlwaysReplace>;
-using BoundedDeeper = DSAExperimentation.Algorithms.Search.GameSearch.BoundedTranspositionTable<(int, int), int, DSAExperimentation.DataStructures.Graphs.Properties.StructuralIdentity<(int, int)>, DSAExperimentation.Algorithms.Search.GameSearch.DeeperReplaces>;
+using BoundedAlways = DSAExperimentation.Algorithms.Search.GameSearch.BoundedTranspositionTable<(int, int), int, DSAExperimentation.Relations.Graphs.Properties.StructuralIdentity<(int, int)>, DSAExperimentation.Algorithms.Search.GameSearch.AlwaysReplace>;
+using BoundedDeeper = DSAExperimentation.Algorithms.Search.GameSearch.BoundedTranspositionTable<(int, int), int, DSAExperimentation.Relations.Graphs.Properties.StructuralIdentity<(int, int)>, DSAExperimentation.Algorithms.Search.GameSearch.DeeperReplaces>;
 
 namespace DSAExperimentation.Tests.Algorithms.Search.GameSearch;
 

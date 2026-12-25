@@ -1,6 +1,6 @@
 using DSAExperimentation.Algorithms.Associative;
 using DSAExperimentation.DataStructures.Associative;
-using DSAExperimentation.DataStructures.Graphs.Properties;
+using DSAExperimentation.Relations.Graphs.Properties;
 
 namespace DSAExperimentation.Tests.Algorithms.Associative;
 

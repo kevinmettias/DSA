@@ -1,7 +1,7 @@
-using DSAExperimentation.Algorithms.Graphs.Reducing;
-using DSAExperimentation.DataStructures.Graphs;
 using DSAExperimentation.Domain.Mathematics.Topology;
-using DSAExperimentation.Tests.DataStructures.Graphs.Fixtures;
+using DSAExperimentation.Relations.Graphs;
+using DSAExperimentation.Relations.Graphs.Reducing;
+using DSAExperimentation.Tests.Relations.Graphs.Fixtures;
 
 namespace DSAExperimentation.Tests.Domain.Mathematics.Topology;
 

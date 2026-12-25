@@ -1,8 +1,8 @@
-using DSAExperimentation.Algorithms.Graphs.Connectivity;
 using DSAExperimentation.Benchmarks.ProblemSolutions;
 using DSAExperimentation.Benchmarks.StrategySwaps;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests;
 using DSAExperimentation.Learning.Model;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.DisjointSets;
+using DSAExperimentation.Relations.Graphs.Connectivity;
 
 namespace DSAExperimentation.Learning.Concepts;
 

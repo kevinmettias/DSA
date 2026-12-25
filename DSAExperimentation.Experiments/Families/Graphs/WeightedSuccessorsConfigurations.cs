@@ -1,6 +1,6 @@
-using DSAExperimentation.DataStructures.Graphs;
-using DSAExperimentation.DataStructures.Graphs.Adjacency;
 using DSAExperimentation.Experiments.Declarations;
+using DSAExperimentation.Relations.Graphs;
+using DSAExperimentation.Relations.Graphs.Adjacency;
 
 namespace DSAExperimentation.Experiments.Families.Graphs;
 

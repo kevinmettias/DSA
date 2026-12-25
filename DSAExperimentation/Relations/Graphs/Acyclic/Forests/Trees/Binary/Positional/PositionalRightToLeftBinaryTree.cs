@@ -1,8 +1,6 @@
-using DSAExperimentation.DataStructures.Graphs;
-using DSAExperimentation.DataStructures.Graphs.Dags.Positional;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
-using DSAExperimentation.DataStructures.Graphs.Positional;
-using ReversedPositionalChildren = DSAExperimentation.DataStructures.Graphs.ReversedChildren<int, DSAExperimentation.DataStructures.Graphs.Positional.PositionalChildren>;
+using DSAExperimentation.Relations.Graphs.Acyclic.Positional;
+using DSAExperimentation.Relations.Graphs.Positional;
+using ReversedPositionalChildren = DSAExperimentation.Relations.Graphs.ReversedChildren<int, DSAExperimentation.Relations.Graphs.Positional.PositionalChildren>;
 
 namespace DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Positional;
 

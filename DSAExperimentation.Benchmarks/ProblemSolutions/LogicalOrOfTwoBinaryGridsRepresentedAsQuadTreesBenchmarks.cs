@@ -1,7 +1,7 @@
 using DSAExperimentation.DataStructures;
 using DSAExperimentation.LeetCode.Solutions.ConstructQuadTree;
 using DSAExperimentation.LeetCode.Solutions.LogicalOrOfTwoBinaryGridsRepresentedAsQuadTrees;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Quad;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Quad;
 
 namespace DSAExperimentation.Benchmarks.ProblemSolutions;
 

@@ -55,9 +55,9 @@ pushes and pops (P2.17). The order is a type parameter of the contract, `IPriori
 so two witnesses are the same queue only when they rank by the same order and a min-queue cannot
 stand in for a max-queue; tie-breaking among equal priorities stays each implementation's choice.
 
-`Algorithms/Graphs/ShortestPaths/ShortestPath.cs` is `Heap`'s consumer: Dijkstra/A*'s
+`Relations/Graphs/ShortestPaths/ShortestPath.cs` is `Heap`'s consumer: Dijkstra/A*'s
 frontier is `Heap<(TNode Node, TWeight Priority), ByPriorityOrder<TNode,TWeight>>`, where
-[`ByPriorityOrder.cs`](DSAExperimentation/DataStructures/Graphs/ShortestPaths/ByPriorityOrder.cs) projects
+[`ByPriorityOrder.cs`](DSAExperimentation/Relations/Orders/PriorityQueues/ByPriorityOrder.cs) projects
 `IHeapOrder<T>` down to "compare `.Priority`, ignore `.Node`" — the same projection move
 `EdgeTopologyAsGraphTopology` makes for `IGraphTopology`, just for a different domain's Topology
 witness. Note this doesn't violate "domain-scoped contracts": `ByPriorityOrder` *implements*
@@ -229,9 +229,9 @@ precondition law, like sortedness (§9.1). It stays a separate class rather than
 method, and `LowerBound` is not re-expressed through it: for a reference-type element the rule would
 be shared generic code, and every probe would pay the runtime lookup §12.4 measured.
 
-## 10. Worked example: `DataStructures/Graphs/Dags/Trees/Forests`
+## 10. Worked example: `Relations/Graphs/Acyclic/Forests`
 
-Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#10-worked-example-datastructuresgraphsdagstreesforests).
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#10-worked-example-relationsgraphsacyclicforests).
 
 `DisjointSet` is the equivalence-class structure, and it shows that a choice which *looks* exactly
 like Heap's Min-vs-Max axis can still fail to earn a Topology witness. Where `Heap` needed a
@@ -241,8 +241,8 @@ two-array forest, and the one axis that looks variable turns out to be a Complex
 
 | File | Axis | Why |
 | --- | --- | --- |
-| [`DataStructures/Graphs/Dags/Trees/Forests/DisjointSetForest.cs`](DSAExperimentation/DataStructures/Graphs/Dags/Trees/Forests/DisjointSetForest.cs) | Representation | Parallel `parent`/`rank` `int[]` fields, fixed-size at construction — concrete, not an interface, since exactly one physical layout exists (§5 step 3) |
-| [`DataStructures/Graphs/Dags/Trees/Forests/DisjointSet.cs`](DSAExperimentation/DataStructures/Graphs/Dags/Trees/Forests/DisjointSet.cs) | Operations | `Find`/`Union`/`IsConnected`/`MergeInto` — path compression and union-by-rank, both hardcoded, not swappable |
+| [`Relations/Graphs/Acyclic/Forests/DisjointSets/DisjointSetForest.cs`](DSAExperimentation/Relations/Graphs/Acyclic/Forests/DisjointSets/DisjointSetForest.cs) | Representation | Parallel `parent`/`rank` `int[]` fields, fixed-size at construction — concrete, not an interface, since exactly one physical layout exists (§5 step 3) |
+| [`Relations/Graphs/Acyclic/Forests/DisjointSets/DisjointSet.cs`](DSAExperimentation/Relations/Graphs/Acyclic/Forests/DisjointSets/DisjointSet.cs) | Operations | `Find`/`Union`/`IsConnected`/`MergeInto` — path compression and union-by-rank, both hardcoded, not swappable |
 
 ### 10.1 Why the linking policy is a Complexity law, not a Topology witness
 
@@ -297,16 +297,16 @@ Every other multi-file container (`Heap<T,TOrder>`, `Stack<T>`, `Deque<T>`,
 `HashMap<TKey,TValue>`) is generic, so a bare reference to its own name is never ambiguous: a
 type-argument list (`Heap<int, MinHeapOrder<int>>`) is something no namespace can have, so the
 compiler always resolves it as the type. `DisjointSet` is dense-int-indexed by design (§10.4), not
-generic over an element type, so a bare `new DisjointSet(3)` reference from
-`DSAExperimentation.Tests.DataStructures.Graphs.Dags.Trees.Forests` has no such disambiguator — namespace-member
-lookup finds the test file's own enclosing namespace (a nested member of
-`DSAExperimentation.Tests.DataStructures`) before any `using` directive is ever consulted, and fails
-with "`DisjointSet` is a namespace but is used like a type." A same-named `using` alias doesn't
-help, since that lookup order is unaffected by which names a `using` brings in; only a
-*differently*-named alias (`DisjointSetOperations` in `DisjointSetTests.cs` and in
-`KeyedDisjointSet.cs`) resolves it. This is a consequence of keeping the Representation
-dense-int-indexed rather than generic, not a naming mistake to fix. §15.3 meets it again, and the
-LeetCode tier avoids it by construction with a `Solution` suffix (§17.3).
+generic over an element type, so it has no such disambiguator. While its folder was also named
+`DisjointSet`, a bare `new DisjointSet(3)` in that folder's own tests failed with "`DisjointSet` is a
+namespace but is used like a type": namespace-member lookup finds the file's enclosing namespace
+before any `using` directive is consulted, so a same-named `using` alias does not help, and only a
+*differently* named one resolves it.
+
+The folder is `Relations/Graphs/Acyclic/Forests/DisjointSets/` now, named for the structures it
+holds, and every alias that worked around the clash is gone. So the rule is about the folder: name
+it for the shape or the question its types share, never for one non-generic type in it. §15.3 met
+the same clash, and the LeetCode tier avoids it by construction with a `Solution` suffix (§17.3).
 
 ### 10.4 Dense-int-indexed, with a keyed wrapper beside it
 
@@ -319,11 +319,11 @@ same way CLRS's own "disjoint-set forest" is presented. It is not generic over a
 either: ids are plain `int`s in `[0, Count)`, assigned by the caller before any `Find`/`Union`
 call — an unchecked precondition the same shape as `BinarySearch`'s sortedness (§9.1).
 
-A caller whose elements are not dense ints uses `DataStructures/Graphs/Dags/Trees/Forests/KeyedDisjointSet<TKey>`,
+A caller whose elements are not dense ints uses `Relations/Graphs/Acyclic/Forests/DisjointSets/KeyedDisjointSet<TKey>`,
 which *composes* `DisjointSet` with a `HashMap<TKey,int>` id map rather than generalizing the
 forest — composition over redesign, the same relationship `Stack`/`Queue` have with
 `DynamicArray`/`Deque` (§4.1), and the same reason it has a folder of its own beside the type it
-composes. `Algorithms/Graphs/MinimumSpanningTrees/MinimumSpanningTree.Kruskal` is its consumer.
+composes. `Relations/Graphs/MinimumSpanningTrees/MinimumSpanningTree.Kruskal` is its consumer.
 
 ## 11. Worked example: `Algorithms/Sequences/Sorting/MergeSort`
 
@@ -406,7 +406,7 @@ their elements, and they share one chain in `Domain/Mathematics/Algebra/Monoids/
 (+ `Invert`), with `IAbelianGroup` deriving from both (+ the inverse with commutativity) ←
 `IIntegerModule` (+ `Scale`) — with `Addition` at the
 deepest position its arithmetic reaches, plus `Minimum`, `Maximum` and `BitwiseXor`. `DirectProduct` makes one abelian group of two, which is how the range Fenwick tree keeps two values in a node (§13.13). `IRangeUpdateOperation` refines `IMonoid` with a range action, `IRangeAction`, but stays in
-`Graphs/Dags/Trees/Binary/Segment/`. `PrefixFenwickTree` takes `ICommutativeMonoid`, the weaker contract its
+`Relations/Graphs/Acyclic/Forests/Trees/Binary/Segment/`. `PrefixFenwickTree` takes `ICommutativeMonoid`, the weaker contract its
 point-combine/prefix-query pair actually uses, so `Minimum` and `Maximum` back it without an inverse
 (the architecture review of 2026-12-04, its range-query discussion).
 
@@ -481,9 +481,9 @@ The structures' own constraints say which link each needs — a Fenwick tree ove
 compile error, because it needs `Invert` — and the reason is stated once, on `IAbelianGroup`.
 Dispatch is unaffected: every operation is a static-abstract witness on a struct type parameter.
 
-## 12. Worked example: `Algorithms/Graphs/Traversal/DepthFirst/DepthFirstSearch`
+## 12. Worked example: `Relations/Graphs/Traversal/DepthFirst/DepthFirstSearch`
 
-Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#12-worked-example-algorithmsgraphstraversaldepthfirstdepthfirstsearch).
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#12-worked-example-relationsgraphstraversaldepthfirstdepthfirstsearch).
 
 `DepthFirstSearch` is an algorithm with no Representation axis at all, and it shows that a
 capability which looks exactly like a Graph `Topology` contract can still resolve to a plain runtime
@@ -492,7 +492,7 @@ over nothing but a bare successor function.
 
 | File | Axis | Why |
 | --- | --- | --- |
-| [`Algorithms/Graphs/Traversal/DepthFirst/DepthFirstSearch.cs`](DSAExperimentation/Algorithms/Graphs/Traversal/DepthFirst/DepthFirstSearch.cs) | Operations | `Traverse` — the only file this algorithm needs; there is no Representation to write |
+| [`Relations/Graphs/Traversal/DepthFirst/DepthFirstSearch.cs`](DSAExperimentation/Relations/Graphs/Traversal/DepthFirst/DepthFirstSearch.cs) | Operations | `Traverse` — the only file this algorithm needs; there is no Representation to write |
 
 ### 12.1 Why the successor relation is a runtime object, not a witness
 
@@ -655,11 +655,11 @@ The highest fan-out of the three: `Stack`, `Sequence.DynamicArraySequence`, and
 `Sequence.DynamicArrayIndexedSequence` all compose it, and none calls anything beyond
 `Add`/`Get`/`Set`/`RemoveAt`/`Count`, so the split is invisible to them.
 
-## 15. Worked example: `Algorithms/Graphs/TopologicalSort`
+## 15. Worked example: `Relations/Graphs/Acyclic/Orderings`
 
-Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#15-worked-example-algorithmsgraphstopologicalsort).
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#15-worked-example-relationsgraphsacyclicorderings).
 
-`Algorithms/Graphs/TopologicalSort` fills a gap `Folding/CheckedFold.cs` named explicitly in its own
+`Relations/Graphs/Acyclic/Orderings` fills a gap `Folding/CheckedFold.cs` named explicitly in its own
 doc comment: "an iterative, stack-safe DAG fold needs a real topological sort." (S10 retired that
 comment: the iterative fold replays the depth-first post-order with an explicit frame stack and needs
 no separate sort; the topological sort stands on its own uses.) It sits at the
@@ -672,7 +672,7 @@ namespace collision.
 
 | File | Axis | Why |
 | --- | --- | --- |
-| [`Algorithms/Graphs/TopologicalSort/TopologicalSort.cs`](DSAExperimentation/Algorithms/Graphs/TopologicalSort/TopologicalSort.cs) | Operations | `TrySort` — Kahn's algorithm; composes `ISuccessors`/`IChildren`/`IChildOrder` from `DataStructures/Graphs/` (a static `IGraphTopology` witness forwards through `StaticGraphSuccessors`), owns none of them, needs no new Representation or Topology contract |
+| [`Relations/Graphs/Acyclic/Orderings/TopologicalSort.cs`](DSAExperimentation/Relations/Graphs/Acyclic/Orderings/TopologicalSort.cs) | Operations | `TrySort` — Kahn's algorithm; composes `ISuccessors`/`IChildren`/`IChildOrder` from `Relations/Graphs/` (a static `IGraphTopology` witness forwards through `StaticGraphSuccessors`), owns none of them, needs no new Representation or Topology contract |
 
 ### 15.1 A precondition on the input's completeness, and its asymmetric failure
 
@@ -712,30 +712,27 @@ faster sibling for this utility to skip down to, because there's nothing left to
 
 Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#153-when-an-algorithms-folder-and-its-class-share-a-name).
 
-`Algorithms/Graphs/TopologicalSort/TopologicalSort.cs` names its folder and its class identically — the
-same shape §10.3 documents for `DataStructures/Graphs/Dags/Trees/Forests/DisjointSet.cs`, and the same C# wrinkle
-results: `TopologicalSortTests.cs` at namespace `DSAExperimentation.Tests.Algorithms.Graphs.TopologicalSort`
-can't reference a bare `TopologicalSort` without it resolving to the enclosing namespace segment
-instead of the type, since namespace-member lookup wins over `using` directives. The fix is §10.3's,
-a differently-named alias:
-`using TopologicalSortOperations = DSAExperimentation.Algorithms.Graphs.TopologicalSort.TopologicalSort;`
+The topological sort was the one case: its folder and its class were both named `TopologicalSort`,
+with the clash §10.3 describes, and its tests reached the class through a differently named alias.
+It lives in `Relations/Graphs/Acyclic/Orderings/` now, with its ready frontiers, because an ordering
+is what it establishes (Program Y), and the alias is gone.
 
-The rule behind keeping the name: an `Algorithms/` folder is named for *what the algorithm does*
-(§5 step 6), which usually reads as a broader category than any one class
-(`Connectivity`/`ConnectedComponents`, `Ancestry`/`LowestCommonAncestor`, `Paths`/
-`AllRootToLeafPaths`, `Searching`/`BinarySearch`, `Sorting`/`MergeSort`). When the category and the
-sole technique's name coincide exactly, keep the descriptive name and alias around the collision.
-Renaming the class to something eponymous (`KahnsAlgorithm`) would dodge the collision but breaks
-this repo's preference for descriptive over eponymous names for a sole/primary technique
-(`MergeSort`, `BinarySearch`); `ShortestPath.Dijkstra`/`.AStar` are eponymous, but as *methods*
-distinguishing several techniques inside one shared category class, which doesn't apply when only
-one technique exists.
+The rule: a folder is named for *what its computations do or establish* (§5 step 6), which reads as
+a broader category than any one class (`Connectivity`/`ConnectedComponents`,
+`Ancestry`/`LowestCommonAncestor`, `Paths`/`AllRootToLeafPaths`, `Searching`/`BinarySearch`,
+`Sorting`/`MergeSort`). When the category and the sole technique's name coincide exactly, find the
+folder's name in what the technique establishes and keep the class's descriptive name. Renaming the
+class to something eponymous (`KahnsAlgorithm`) would dodge the clash but breaks this repo's
+preference for descriptive over eponymous names for a sole or primary technique (`MergeSort`,
+`BinarySearch`); `ShortestPath.Dijkstra`/`.AStar` are eponymous, but as *methods* distinguishing
+several techniques inside one shared category class, which does not apply when only one technique
+exists.
 
 ## 16. Worked example: `BellmanFord` and `AllPairsShortestPaths`
 
 Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#16-worked-example-bellmanford-and-allpairsshortestpaths).
 
-`Algorithms/Graphs/ShortestPaths/` holds two siblings of `ShortestPath.cs` that relax its
+`Relations/Graphs/ShortestPaths/` holds two siblings of `ShortestPath.cs` that relax its
 non-negative-edge-weight law (§7) rather than assume it, and report a negative cycle rather than
 silently mis-answer. Both take integer weights only, because that report rests on exact sums: with
 rounded ones a cycle worth nothing can pass for a negative one, so a floating weight goes through
@@ -746,8 +743,8 @@ neither `ShortestPath.cs` nor `TopologicalSort` needs on its own.
 
 | File | Axis | Why |
 | --- | --- | --- |
-| [`BellmanFord.cs`](DSAExperimentation/Algorithms/Graphs/ShortestPaths/BellmanFord.cs) | Operations | Single-source, negative-weight-tolerant relaxation with cycle detection; composes `IEdgeTopology`/`IEdges`, owns neither |
-| [`AllPairsShortestPaths.cs`](DSAExperimentation/Algorithms/Graphs/ShortestPaths/AllPairsShortestPaths.cs), [`DenseDistanceMatrix.cs`](DSAExperimentation/Algorithms/Graphs/ShortestPaths/DenseDistanceMatrix.cs) | Operations | All-pairs refinement over a dense matrix; `DenseDistanceMatrix` builds the index map and the seeded starting matrix from the same contracts, and `AllPairsShortestPaths` refines it in place |
+| [`BellmanFord.cs`](DSAExperimentation/Relations/Graphs/ShortestPaths/BellmanFord.cs) | Operations | Single-source, negative-weight-tolerant relaxation with cycle detection; composes `IEdgeTopology`/`IEdges`, owns neither |
+| [`AllPairsShortestPaths.cs`](DSAExperimentation/Relations/Graphs/ShortestPaths/AllPairsShortestPaths.cs), [`DenseDistanceMatrix.cs`](DSAExperimentation/Relations/Graphs/ShortestPaths/DenseDistanceMatrix.cs) | Operations | All-pairs refinement over a dense matrix; `DenseDistanceMatrix` builds the index map and the seeded starting matrix from the same contracts, and `AllPairsShortestPaths` refines it in place |
 
 ### 16.1 Same contracts, no shared engine — why `BellmanFord` isn't a third `ShortestPath` method
 

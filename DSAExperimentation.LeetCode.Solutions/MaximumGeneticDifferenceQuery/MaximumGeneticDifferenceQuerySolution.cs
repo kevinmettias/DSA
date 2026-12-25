@@ -1,7 +1,7 @@
-using DSAExperimentation.DataStructures.Graphs;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries;
-using DSAExperimentation.Algorithms.Graphs.Traversal.DepthFirst;
+using DSAExperimentation.Relations.Graphs;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries;
+using DSAExperimentation.Relations.Graphs.Traversal.DepthFirst;
 
 namespace DSAExperimentation.LeetCode.Solutions.MaximumGeneticDifferenceQuery;
 

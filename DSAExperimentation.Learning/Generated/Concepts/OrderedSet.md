@@ -141,7 +141,7 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 - from: Ordered set
 - to: Lower bound over a sorted array
 - kind: reduction
-- implementations realizing Ordered set: `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.AvlTree`1`, `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.Treap`1`, `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.LeftLeaningRedBlackTree`1`
+- implementations realizing Ordered set: `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Search.Balanced.AvlTree`1`, `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Search.Balanced.Treap`1`, `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Search.Balanced.LeftLeaningRedBlackTree`1`
 - implementations realizing Lower bound over a sorted array: `DSAExperimentation.Algorithms.Sequences.Searching.BinarySearch`
 - evidence: DSAExperimentation.Benchmarks.ProblemSolutions.ClosestNodesQueriesInABinarySearchTreeBenchmarks
 
@@ -210,18 +210,18 @@ The interface that states this concept in code, named by the curated states rela
 what the index derives from the code about it: the library types declaring it among their
 interfaces, and the contracts that refine it.
 
-- `DSAExperimentation.DataStructures.Capabilities.OrderedSets.IOrderedSet`1` — stated in `DSAExperimentation/DataStructures/Capabilities/OrderedSets/IOrderedSet.cs`
-  - implemented by `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.AvlTree`1`, `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.AvlTree`2`, `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.BinarySearchTree`1`, `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.Composed.ComposedOrderStatisticTree`5`, `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.Composed.ComposedSearchTree`5`, `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.LeftLeaningRedBlackTree`1`, `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.OrderStatisticLeftLeaningRedBlackTree`1`, `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.OrderStatisticTreap`1`, `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.Treap`1`, `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.FenwickOrderStatisticSet`, `DSAExperimentation.DataStructures.Sequences.Linked.SkipList`1`, `DSAExperimentation.DataStructures.Sequences.Sorted.SortedArraySet`1`
-  - refined by `DSAExperimentation.DataStructures.Capabilities.OrderedSets.IOrderStatisticSet`1`, `DSAExperimentation.DataStructures.Capabilities.OrderedSets.IRemovableOrderedSet`1`
+- `DSAExperimentation.Relations.Orders.OrderedSets.IOrderedSet`1` — stated in `DSAExperimentation/Relations/Orders/OrderedSets/IOrderedSet.cs`
+  - implemented by `DSAExperimentation.DataStructures.Sequences.Linked.SkipList`1`, `DSAExperimentation.DataStructures.Sequences.Sorted.SortedArraySet`1`, `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickOrderStatisticSet`, `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Search.Augmented.ComposedOrderStatisticTree`5`, `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Search.Augmented.OrderStatisticLeftLeaningRedBlackTree`1`, `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Search.Augmented.OrderStatisticTreap`1`, `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Search.Balanced.AvlTree`1`, `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Search.Balanced.AvlTree`2`, `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Search.Balanced.LeftLeaningRedBlackTree`1`, `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Search.Balanced.Treap`1`, `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Search.BinarySearchTree`1`, `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Search.ComposedSearchTree`5`
+  - refined by `DSAExperimentation.Relations.Orders.OrderedSets.IOrderStatisticSet`1`, `DSAExperimentation.Relations.Orders.OrderedSets.IRemovableOrderedSet`1`
 
 ## Implementations
 
 A type's line names the curation that claims it, the derived count of enrolled
 strategies whose code reaches it, or both.
 
-- `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.AvlTree`1` — reached by 0 enrolled strategies (derived)
-- `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.LeftLeaningRedBlackTree`1` — reached by 0 enrolled strategies (derived)
-- `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.Treap`1` — reached by 0 enrolled strategies (derived)
+- `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Search.Balanced.AvlTree`1` — reached by 0 enrolled strategies (derived)
+- `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Search.Balanced.LeftLeaningRedBlackTree`1` — reached by 0 enrolled strategies (derived)
+- `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Search.Balanced.Treap`1` — reached by 0 enrolled strategies (derived)
 
 ## Experiments
 

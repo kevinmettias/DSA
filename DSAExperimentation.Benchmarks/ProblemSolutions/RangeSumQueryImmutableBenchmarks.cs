@@ -1,7 +1,7 @@
+using DSAExperimentation.DataStructures.Sequences.Aggregates;
 using DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups;
 using DSAExperimentation.LeetCode.Solutions.RangeSumQueryImmutable;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests;
-using DSAExperimentation.DataStructures.Sequences.Aggregates;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick;
 
 namespace DSAExperimentation.Benchmarks.ProblemSolutions;
 

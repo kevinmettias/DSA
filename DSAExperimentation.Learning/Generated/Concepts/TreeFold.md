@@ -145,12 +145,12 @@ drops the generic algebra for a function returning the report directly.
 
 ### refines
 
-- Declared: [Binary-tree fold](BinaryTreeFold.md) refines [Tree fold](TreeFold.md) — DSAExperimentation/DataStructures/Graphs/Dags/Trees/Binary/BinaryTreeTopology.cs
-- Declared: [Tree fold](TreeFold.md) refines [DAG fold](DagFold.md) — DSAExperimentation/DataStructures/Graphs/Dags/Trees/ITreeTopology.cs
+- Declared: [Binary-tree fold](BinaryTreeFold.md) refines [Tree fold](TreeFold.md) — DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Binary/BinaryTreeTopology.cs
+- Declared: [Tree fold](TreeFold.md) refines [DAG fold](DagFold.md) — DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/ITreeTopology.cs
 
 ### composes
 
-- Declared: [Range aggregation](RangeAggregation.md) composes [Tree fold](TreeFold.md) — DSAExperimentation/DataStructures/Graphs/Dags/Trees/Binary/Segment/SegmentTree.cs — variation: Hierarchical halving
+- Declared: [Range aggregation](RangeAggregation.md) composes [Tree fold](TreeFold.md) — DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Binary/Segment/SegmentTree.cs — variation: Hierarchical halving
 
 Every edge between concepts: [the concept graph](../Relationships/README.md).
 
@@ -161,8 +161,8 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 - from: DAG fold
 - to: Tree fold
 - kind: refinement
-- implementations realizing DAG fold: `DSAExperimentation.Algorithms.Graphs.Dags.Folding.DagFold`
-- implementations realizing Tree fold: `DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding.TreeFold`
+- implementations realizing DAG fold: `DSAExperimentation.Relations.Graphs.Acyclic.Folding.DagFold`
+- implementations realizing Tree fold: `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Folding.TreeFold`
 - evidence: DSAExperimentation.Benchmarks.StrategySwaps.SkewedFoldTierBenchmarks
 
 ### The guarantee added
@@ -231,8 +231,8 @@ child results.
 - from: Tree fold
 - to: Binary-tree fold
 - kind: refinement
-- implementations realizing Tree fold: `DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding.TreeFold`
-- implementations realizing Binary-tree fold: `DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding.BinarySlotFold`
+- implementations realizing Tree fold: `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Folding.TreeFold`
+- implementations realizing Binary-tree fold: `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Folding.BinarySlotFold`
 - evidence: DSAExperimentation.Benchmarks.StrategySwaps.BinaryTreeFoldFormBenchmarks
 
 ### The guarantee added
@@ -299,8 +299,8 @@ fold.
 - from: Tree fold
 - to: Range aggregation
 - kind: composition
-- implementations realizing Tree fold: `DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding.TreeFold`, `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryCutFold`
-- implementations realizing Range aggregation: `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment.SegmentTree`2`, `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment.SegmentTree`3`
+- implementations realizing Tree fold: `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Folding.TreeFold`, `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.BinaryCutFold`
+- implementations realizing Range aggregation: `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Segment.SegmentTree`2`, `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Segment.SegmentTree`3`
 - evidence: DSAExperimentation.Benchmarks.ProblemSolutions.RangeSumQueryMutableBenchmarks
 
 ### The guarantee added
@@ -377,8 +377,8 @@ where a fold per query would cost O(n).
 A type's line names the curation that claims it, the derived count of enrolled
 strategies whose code reaches it, or both.
 
-- `DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding.TreeFold` — reached by 13 enrolled strategies (derived)
-- `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryCutFold` — reached by 27 enrolled strategies (derived)
+- `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.BinaryCutFold` — reached by 27 enrolled strategies (derived)
+- `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Folding.TreeFold` — reached by 13 enrolled strategies (derived)
 
 ## Experiments
 

@@ -1,7 +1,7 @@
-using DSAExperimentation.Domain.Science.Dna;
 using DSAExperimentation.DataStructures.Associative;
-using DSAExperimentation.DataStructures.Graphs.Hamming;
-using DSAExperimentation.Algorithms.Graphs.ShortestPaths.Hamming;
+using DSAExperimentation.Domain.Science.Dna;
+using DSAExperimentation.Relations.Graphs.Hamming;
+using DSAExperimentation.Relations.Graphs.ShortestPaths.Hamming;
 
 namespace DSAExperimentation.LeetCode.Solutions.MinimumGeneticMutation;
 
@@ -10,7 +10,7 @@ namespace DSAExperimentation.LeetCode.Solutions.MinimumGeneticMutation;
 //
 // Structurally identical to Word Ladder (127) over the 4-letter DNA alphabet
 // instead of 26 letters, and answered in edges walked rather than nodes visited -
-// so its composed arm shares DataStructures.Graphs.Hamming outright with WordLadder's,
+// so its composed arm shares Relations.Graphs.Hamming outright with WordLadder's,
 // and the two differ only in the "+1" WordLadder applies and the alphabet they
 // mutate over.
 [LeetCodeQuestion("minimum-genetic-mutation", LeetCodeAnswerOrder.AsWritten)]

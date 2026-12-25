@@ -1,8 +1,8 @@
-using DSAExperimentation.DataStructures.Graphs;
+using DSAExperimentation.Relations.Graphs;
 
 namespace DSAExperimentation.LeetCode.Solutions.MinimumCostToConvertStringII;
 
-// The IEdgeTopology witness Algorithms.Graphs.ShortestPaths.AllPairsShortestPaths
+// The IEdgeTopology witness Relations.Graphs.ShortestPaths.AllPairsShortestPaths
 // needs to run Floyd-Warshall over StringNode - the same one-line shape
 // LetterTopology already uses for a different weighted node.
 internal readonly struct StringTopology : IEdgeTopology<StringNode, ListEdges<StringNode, int>, int>

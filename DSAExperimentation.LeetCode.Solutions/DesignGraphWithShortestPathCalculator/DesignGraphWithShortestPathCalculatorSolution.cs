@@ -1,11 +1,11 @@
-using DSAExperimentation.DataStructures.Graphs;
-using DSAExperimentation.Algorithms.Graphs.ShortestPaths;
+using DSAExperimentation.Relations.Graphs;
+using DSAExperimentation.Relations.Graphs.ShortestPaths;
 
 // LC 2642's own directed, non-negative-weight vertex. Edges is mutable because AddEdge is part
 // of LeetCode's own API here - the graph grows between queries, which is exactly why no query
 // result may be cached.
-using ShortestPathCalculatorNode = DSAExperimentation.DataStructures.Graphs.Adjacency.WeightedAdjacencyNode<int>;
-using ShortestPathCalculatorTopology = DSAExperimentation.DataStructures.Graphs.Adjacency.WeightedAdjacencyTopology<int>;
+using ShortestPathCalculatorNode = DSAExperimentation.Relations.Graphs.Adjacency.WeightedAdjacencyNode<int>;
+using ShortestPathCalculatorTopology = DSAExperimentation.Relations.Graphs.Adjacency.WeightedAdjacencyTopology<int>;
 
 namespace DSAExperimentation.LeetCode.Solutions.DesignGraphWithShortestPathCalculator;
 
@@ -26,7 +26,7 @@ namespace DSAExperimentation.LeetCode.Solutions.DesignGraphWithShortestPathCalcu
 // DesignBrowserHistorySolution uses for its own instance-API problem (LC 1472).
 //
 // The query member is named ShortestPathBetween rather than LeetCode's literal
-// shortestPath so it does not shadow the imported Algorithms.Graphs.ShortestPaths.
+// shortestPath so it does not shadow the imported Relations.Graphs.ShortestPaths.
 // ShortestPath static class from inside its own body - an instance member and an
 // imported type sharing one bare name in the same class is the C# name-resolution
 // wrinkle ARCHITECTURE.md 10.3 documents for DisjointSet, avoided here by naming

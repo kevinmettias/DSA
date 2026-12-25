@@ -1,10 +1,9 @@
-using DSAExperimentation.Algorithms.Graphs.Dags.Folding;
-using DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding;
-using DSAExperimentation.Algorithms.Graphs.Dags.Trees.Metrics;
-using DSAExperimentation.Algorithms.Graphs.Folding;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
 using DSAExperimentation.Experiments.Declarations;
+using DSAExperimentation.Relations.Graphs.Acyclic.Folding;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Folding;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Metrics;
+using DSAExperimentation.Relations.Graphs.Folding;
 
 namespace DSAExperimentation.Experiments.Families.Folding;
 

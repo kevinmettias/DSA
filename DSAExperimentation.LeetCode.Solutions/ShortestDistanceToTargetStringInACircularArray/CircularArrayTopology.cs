@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.Graphs;
+using DSAExperimentation.Relations.Graphs;
 
 namespace DSAExperimentation.LeetCode.Solutions.ShortestDistanceToTargetStringInACircularArray;
 

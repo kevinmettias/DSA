@@ -1,8 +1,8 @@
 using DSAExperimentation.Benchmarks.ProblemSolutions;
-using DSAExperimentation.Learning.Model;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests;
 using DSAExperimentation.DataStructures.Sequences.Aggregates;
+using DSAExperimentation.Learning.Model;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Segment;
 
 namespace DSAExperimentation.Learning.Concepts;
 

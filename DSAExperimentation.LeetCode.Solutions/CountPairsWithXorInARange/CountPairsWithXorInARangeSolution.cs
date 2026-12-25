@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries;
 
 namespace DSAExperimentation.LeetCode.Solutions.CountPairsWithXorInARange;
 

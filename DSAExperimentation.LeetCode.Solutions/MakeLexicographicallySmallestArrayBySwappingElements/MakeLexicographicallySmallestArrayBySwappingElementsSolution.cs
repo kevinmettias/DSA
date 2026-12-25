@@ -1,4 +1,4 @@
-using DisjointSetOperations = DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.DisjointSet;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.DisjointSets;
 
 namespace DSAExperimentation.LeetCode.Solutions.MakeLexicographicallySmallestArrayBySwappingElements;
 
@@ -47,7 +47,7 @@ internal static class MakeLexicographicallySmallestArrayBySwappingElementsSoluti
     public static int[] LexicographicallySmallestArrayByDisjointSet(int[] nums, int limit)
     {
         var order = SortIndicesByValue(nums);
-        var groups = new DisjointSetOperations(nums.Length);
+        var groups = new DisjointSet(nums.Length);
 
         for (var k = 0; k < order.Length - 1; k++)
         {
@@ -67,7 +67,7 @@ internal static class MakeLexicographicallySmallestArrayBySwappingElementsSoluti
     // group ends where two sorted-order neighbours fall in different components of
     // the union-find built above, or where the sorted order itself runs out.
     private static void AssignGroupsByComponent(
-        int[] nums, int[] order, DisjointSetOperations groups, int[] result)
+        int[] nums, int[] order, DisjointSet groups, int[] result)
     {
         var groupStart = 0;
 

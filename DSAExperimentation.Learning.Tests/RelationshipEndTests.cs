@@ -1,9 +1,9 @@
 using DSAExperimentation.Domain.Devices.Compass;
 using DSAExperimentation.Learning.Model;
 using DSAExperimentation.Learning.Tests.Concepts;
-using DSAExperimentation.Algorithms.Graphs.Reducing;
 using DSAExperimentation.Operations.Monoids;
 using DSAExperimentation.Relations.Graphs;
+using DSAExperimentation.Relations.Graphs.Reducing;
 using DSAExperimentation.Values.Numbers;
 
 namespace DSAExperimentation.Learning.Tests;

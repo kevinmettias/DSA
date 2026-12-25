@@ -1,8 +1,8 @@
-using DSAExperimentation.Algorithms.Graphs.Connectivity;
-using DSAExperimentation.DataStructures.Graphs;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests;
 using DSAExperimentation.Domain.Mathematics.Algebra.Representations;
 using DSAExperimentation.Domain.Mathematics.Topology;
+using DSAExperimentation.Relations.Graphs;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.DisjointSets;
+using DSAExperimentation.Relations.Graphs.Connectivity;
 
 namespace DSAExperimentation.Domain.Science.Chemistry;
 

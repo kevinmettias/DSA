@@ -1,6 +1,6 @@
 using DSAExperimentation.Algorithms.Sequences.StringMatching;
-using DSAExperimentation.DataStructures.Graphs.Automata;
 using DSAExperimentation.DataStructures.Sequences.Text;
+using DSAExperimentation.Relations.Graphs.Automata;
 
 namespace DSAExperimentation.Tests.Algorithms.Sequences.StringMatching;
 

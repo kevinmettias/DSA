@@ -22,8 +22,8 @@ internal sealed record DagFold : Concept
         RelationshipEnd.Concept(typeof(DagFold)),
         RelationshipEnd.Concept(typeof(TreeFold)),
         new SpecializationImplementations(
-            [RelationshipEnd.LibraryType(typeof(DSAExperimentation.Algorithms.Graphs.Dags.Folding.DagFold))],
-            [RelationshipEnd.LibraryType(typeof(DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding.TreeFold))]),
+            [RelationshipEnd.LibraryType(typeof(DSAExperimentation.Relations.Graphs.Acyclic.Folding.DagFold))],
+            [RelationshipEnd.LibraryType(typeof(DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Folding.TreeFold))]),
         typeof(SkewedFoldTierBenchmarks),
         SpecializationKind.Refinement);
 
@@ -38,7 +38,7 @@ internal sealed record DagFold : Concept
         RelationshipEnd.Concept(typeof(DagFold)),
         RelationshipEnd.Concept(typeof(MemoizedRecurrence)),
         new SpecializationImplementations(
-            [RelationshipEnd.LibraryType(typeof(DSAExperimentation.Algorithms.Graphs.Dags.Folding.DagFold))],
+            [RelationshipEnd.LibraryType(typeof(DSAExperimentation.Relations.Graphs.Acyclic.Folding.DagFold))],
             [
                 RelationshipEnd.LibraryType(typeof(Memoizer)),
                 RelationshipEnd.LibraryType(typeof(DenseMemoizer)),

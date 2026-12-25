@@ -1,6 +1,6 @@
 using DSAExperimentation.LeetCode.Solutions.ClosestNodesQueriesInABinarySearchTree;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Search;
 
 namespace DSAExperimentation.LeetCode.Solutions.Tests.ClosestNodesQueriesInABinarySearchTree;
 

@@ -362,11 +362,11 @@ recorded, not authorized ("L12 recorded objectives").
   the index and pages are regenerated.
   - Why: the owner's placement answer; §13's rule.
   - Change: `IFoldEvaluationStrategy`, `RecursiveFoldEvaluation`, `IterativeFoldEvaluation` and
-    `TreeFoldRecursion` to `Algorithms/Graphs/Dags/Trees/Folding/` beside `TreeFold`;
-    `IBinaryOrderStrategy` and `InOrderSlotReduceOrder` to `Algorithms/Graphs/Dags/Trees/Reducing/`;
-    `LevelGroupedBreadthFirstTraversal` to `Algorithms/Graphs/Dags/Trees/Traversal/BreadthFirst/`;
+    `TreeFoldRecursion` to `Relations/Graphs/Acyclic/Forests/Trees/Folding/` beside `TreeFold`;
+    `IBinaryOrderStrategy` and `InOrderSlotReduceOrder` to `Relations/Graphs/Acyclic/Forests/Trees/Reducing/`;
+    `LevelGroupedBreadthFirstTraversal` to `Relations/Graphs/Acyclic/Forests/Trees/Traversal/BreadthFirst/`;
     `Algorithms/Graphs/Dags/TopologicalSort/` (the sort and its ready frontiers) to
-    `Algorithms/Graphs/TopologicalSort/`. Namespaces follow the folders (§13.1); the moved types'
+    `Relations/Graphs/Acyclic/Orderings/`. Namespaces follow the folders (§13.1); the moved types'
     own tests move with them; callers gain the `using` they need; `suppressions.json`, §13.3's rows
     and every current path in ARCHITECTURE.md follow, while history and ledger records keep the
     paths they were written with. Types that require nothing of a topology stay where they are
@@ -377,7 +377,7 @@ recorded, not authorized ("L12 recorded objectives").
   - Must not: split `Reduce` or a traversal, move a type that requires no topology, or rewrite a
     history record's paths.
 - **O7 The constraint-placement test — DONE (2026-12-06).** Verified: `AlgorithmTierTests` in
-  `DSAExperimentation.Tests/Architecture/` judges the 48 types under `Algorithms/Graphs/` whose
+  `DSAExperimentation.Tests/Architecture/` judges the 48 types under `Relations/Graphs/` whose
   constraints name a graph contract (floor 40), with no semantic precondition declared yet, and
   passes after O6. Moving `LevelGroupedBreadthFirstTraversal.cs` back to `Graphs/Traversal/BreadthFirst/`
   failed it with "sits at the graph tier but requires the tree tier", and moving `TopologicalSort.cs`
@@ -489,7 +489,7 @@ recorded, not authorized ("L12 recorded objectives").
     read them, and a re-import against the pinned revision reproduces them.
   - Must not: widen the typed case representation, or import an excluded case as a judged one.
   - Why: the owner's placement answer authorizes it, apart from `DepthLayoutTests`.
-  - Change: a test over every type under `Algorithms/Graphs/` that reads the topology tier each
+  - Change: a test over every type under `Relations/Graphs/` that reads the topology tier each
     entry point's constraints require - type-level and method-level, a contract's tier being the
     depth of the folder that declares it, so a refined or inherited contract counts at its own
     depth - takes an entry point's requirement as the strongest tier among its constraints and the
@@ -643,7 +643,7 @@ investigations and eventual measurements.
 - **AR2.1 The d-ary heap's implicit successor topology — DONE (2026-12-06), approved by the owner
   the same day with further tests.** Verified: `DaryHeapSuccessors` computes a position's children
   from `TTree.FirstChild` and `BranchingFactor`, cut at the buffer's live count, as an
-  `IndexRangeChildren` (`DataStructures/Graphs/`, a computed run - no existing view served: `OffsetChildren`
+  `IndexRangeChildren` (`Relations/Graphs/`, a computed run - no existing view served: `OffsetChildren`
   slices a stored table); `DaryHeapVertices` is the dense universe; both are internal and `DaryHeap`
   hands them out through `Successors` and `Vertices`; the witness declares that it represents
   `DaryHeap` as a complete d-ary tree. Its lifetime is stated: live, so right after a push or a pop,
@@ -675,7 +675,7 @@ investigations and eventual measurements.
       fill cell), so the witness agrees with the heap after every push and pop with no rebuild.
     - The children it returns: a contiguous run of positions, `[first, first + count)`, as an
       `IChildren<int>` that computes `Get(k) = first + k` - a general graph view that requires no
-      topology, so it lives in `DataStructures/Graphs/` by the standing rule (§13), unless one of the
+      topology, so it lives in `Relations/Graphs/` by the standing rule (§13), unless one of the
       existing views already serves; the item records which.
     - A dense vertex universe over `[0, Count)`, so whole-graph engines reach the heap as they reach
       the binary heap array (`HeapArrayVertices`).
@@ -1358,7 +1358,7 @@ investigations and eventual measurements.
   - Answer: both keep their weight type's own operators, with the unchecked limit stated and pinned.
     The semiring reaches the same two problems through their algebraic forms instead.
     `SemiringPathSearch` was already Dijkstra over any selective semiring. The new
-    `SemiringRelaxation.TryFromSource` (`Algorithms/Graphs/Paths/`) is Bellman-Ford over one: rounds
+    `SemiringRelaxation.TryFromSource` (`Relations/Graphs/Paths/`) is Bellman-Ford over one: rounds
     of relaxation by Add and Multiply, the universe's count less one of them, ending early when a round
     improves nothing, then one more round whose improvement reports a cycle that improves a path
     (under min-plus, a negative cycle). So `CheckedMinPlus` and `ExtendedMinPlus` refuse the sums
@@ -1512,7 +1512,7 @@ investigations and eventual measurements.
       struct over the map's live view (adding or removing a child mid-sweep ends it), and
       `HashedTrieSuccessors` - the hashed trie's first successor witness - gives
       `HashedTrieChildren`, which answers both `Get` (the O(k) rank walk) and `Sweep` (one pass). One
-      engine reads the cursor: `SweepReduce.BreadthFirst` (`Algorithms/Graphs/Dags/Trees/Reducing/`, tree
+      engine reads the cursor: `SweepReduce.BreadthFirst` (`Relations/Graphs/Acyclic/Forests/Trees/Reducing/`, tree
       tier, `Enter` with the early stop), entering the same nodes at the same depths in the same order
       as `Reduce.Tree`'s breadth-first order over the indexes, with k cursor steps per node where the
       indexed walk makes k fetches of O(k) each.
@@ -1743,7 +1743,7 @@ program: identity, representation, access and resource ownership. The owner's de
     `HashMap.TryAdvance` (the live walk's state as a value, the enumerator now sharing the step);
     `IResumableChildren`, offered by `HashedTrieChildren`; `IFrameCursor` with `IndexedFrameCursor`,
     `ResumedFrameCursor` (b), `CarriedFrameCursor` (a) and `MaterializedFrameCursor` (c), in
-    `DataStructures/Graphs/Cursors/`. The engine is C2's `BoundedReduce`. Every strategy enters and
+    `Relations/Graphs/Cursors/`. The engine is C2's `BoundedReduce`. Every strategy enters and
     exits as the recursive walk over 40 random hashed tries; over a fixed buffer (b) and (a) allocate
     nothing per node and (c) does. Left: resumable views beyond the hashed trie (linked successors,
     computed neighbourhoods), bidirectional access (no consumer), and the speed comparison (item M).
@@ -2010,7 +2010,7 @@ and phase 5's experiment infrastructure later discovers, tests and measures them
     against the general one, argument refusals). Left: rungs 1, 5 and 8; `GcdOperation`'s under-declared
     laws; an update contract across assignment and accumulation; measurement.
   - **S4 built (2026-12-08): the ordered sets' contracts (B6 reopened).** `IOrderedSet`,
-    `IRemovableOrderedSet`, `IOrderStatisticSet` in `DataStructures/Capabilities/OrderedSets/`; each tree
+    `IRemovableOrderedSet`, `IOrderStatisticSet` in `Relations/Orders/OrderedSets/`; each tree
     declares its level and answers minimum and maximum through `SearchTreeExtremes`;
     `OrderedSetContractTests` replaces the delegate law test (renamed from `OrderedSetLawTests`). Left: a
     static order witness beside the runtime comparer, a general balanced-tree composition with balance and
@@ -2018,7 +2018,7 @@ and phase 5's experiment infrastructure later discovers, tests and measures them
   - **S5 built (2026-12-08): the fold family's records and binary rung.** Every Learning specialization
     record now carries three more required aspects (the replaced contract, the dimensions bound and left
     open, the resource change), all six existing records updated; `BinarySlotFold` and
-    `IBinarySlotFoldAlgebra` in `Algorithms/Graphs/Dags/Trees/Folding/`, the fold-form benchmark's slot arm
+    `IBinarySlotFoldAlgebra` in `Relations/Graphs/Acyclic/Forests/Trees/Folding/`, the fold-form benchmark's slot arm
     running it, and the tree fold's record to the binary-tree fold (`TreeFold.ToBinaryTreeFold`).
     `BinarySlotFoldTests` (2). Left: an iterative DAG fold, caller-supplied fold workspace, cursor access
     in the folds, the missing records (S1's fold findings), and state-space search's frontier (S6).
@@ -2046,7 +2046,7 @@ and phase 5's experiment infrastructure later discovers, tests and measures them
     range-gcd test hold it; two mutations killed. The range-gcd solutions are not migrated (LeetCode tier
     deferred).
   - **S9 built (2026-12-08): the general walk as a maintenance, finishing S2 (b).** `WalkSift` in
-    `Algorithms/Graphs/Dags/Trees/Sifting/`, swapped through `ComposedHeap` over any shape and storage;
+    `Relations/Graphs/Acyclic/Forests/Trees/Heaps/`, swapped through `ComposedHeap` over any shape and storage;
     in `HeapMaintenanceTests` (the fourth sift, and `HeapByTopology` among the rungs) and the
     priority-queue suite (quaternary, by maximum); four mutations killed. Left of the follow-ons: rungs 1
     and 8, a static order witness for the trees, meld, the folds' remaining records (an iterative DAG
@@ -2070,7 +2070,7 @@ and phase 5's experiment infrastructure later discovers, tests and measures them
     caller-supplied fold workspace, cursor access in the folds, the folds' remaining records.
   - **S12 built (2026-12-08): the search trees' order as a dimension.** `AvlTree<TValue, TComparer>`
     (`TComparer : struct, IComparer<TValue>`) is the engine; `NaturalOrderComparer` (static) and
-    `RuntimeComparer` (any comparer object) in `DataStructures/Capabilities/OrderedSets/`; the one-argument
+    `RuntimeComparer` (any comparer object) in `Relations/Orders/OrderedSets/`; the one-argument
     `AvlTree` is the engine over `RuntimeComparer`, unchanged for callers. The AVL tree represents the
     family; the other four keep their comparers until item M. Verified in the ordered-set suite and
     `AvlTreeTests`; five mutations killed. Left of the follow-ons: caller-supplied fold workspace, cursor
@@ -2471,9 +2471,9 @@ and phase 5's experiment infrastructure later discovers, tests and measures them
       nothing asks for it); the interval tree (duplicate starts and a payload per interval make it no ordered set, and
       `IIntervalOverlaps` already holds it). Possible, not built: a product summary such as a size with a sum (no
       consumer). Measurement deferred.
-    - Territory: the new types in `DataStructures/Graphs/Dags/Trees/Binary/Search/Composed/` (the two trees, the node,
+    - Territory: the new types in `Relations/Graphs/Acyclic/Forests/Trees/Binary/Search/` (the two trees, the node,
       the rotator, the balance contract and its three policies, the two augmentation contracts and their two
-      witnesses); new `DSAExperimentation.Tests/DataStructures/Graphs/Dags/Trees/Binary/Search/Composed/ComposedSearchTreeTests.cs`;
+      witnesses); new `DSAExperimentation.Tests/Relations/Graphs/Acyclic/Forests/Trees/Binary/Search/ComposedSearchTreeTests.cs`;
       the configurations added to `OrderedSetContractTests`' and `OrderStatisticSetContracts`' lists; the arms added to
       `OrderedSetImplementationBenchmarks` and `OrderStatisticImplementationBenchmarks` with their harness tests,
       verified and not run; the generated `relationships.tsv`; §13's row for `Binary/Search/`, the family's rung table
@@ -2703,13 +2703,13 @@ consequences (T4), and verification and measurement (T5). Each item is a commit.
     to folders, not the axes themselves.
 
 - **T2. `ITrySuccessor`, the functional-successor capability.**
-  - Change: introduce `ITrySuccessor<TVertex>` at `DataStructures/Graphs/` with
+  - Change: introduce `ITrySuccessor<TVertex>` at `Relations/Graphs/` with
     `bool TryNext(TVertex vertex, out TVertex next)`, the at-most-one-successor capability, its termination
     law stated as a comment only. `IParentStep<TVertex>` (tree tier) refines it, adding the acyclicity law and
     no member. `FenwickUpdateTreeParent` and `FenwickQueryTreeParent` re-witness it. `LinkedSuccessors` gains
     a `TryNext` view over the same `Next` field, beside its `IChildren` view.
-  - Territory: `DataStructures/Graphs/` (the new interface), `DataStructures/Graphs/Dags/Trees/IParentStep.cs`,
-    `DataStructures/Graphs/Dags/Trees/Forests/FenwickUpdateTreeParent.cs` and `FenwickQueryTreeParent.cs`,
+  - Territory: `Relations/Graphs/` (the new interface), `Relations/Graphs/Acyclic/Forests/IParentStep.cs`,
+    `Relations/Graphs/Acyclic/Forests/Fenwick/FenwickUpdateTreeParent.cs` and `FenwickQueryTreeParent.cs`,
     `DataStructures/Sequences/Linked/LinkedSuccessors.cs`. `LinkedSuccessorsChildren` does not change.
   - Done when: build green; the Fenwick steps and `LinkedSuccessors`' `TryNext` view satisfy `ITrySuccessor`;
     the existing Fenwick tests and `LinkedSuccessorsCycleTests` still pass; a tier test holds the contract at
@@ -2721,9 +2721,9 @@ consequences (T4), and verification and measurement (T5). Each item is a commit.
 - **T3. The walk family on `ITrySuccessor`.**
   - Change: generalize `ParentChain.Reduce` to run over any `ITrySuccessor`, staying where tier-1 Fenwick can
     read it; generalize `CycleDetection` (Floyd) off `LinkedNode` and onto `ITrySuccessor`, moving it to
-    `Algorithms/Graphs/` as a tier-2 engine — its "no branch off the path" reasoning becomes the type
+    `Relations/Graphs/` as a tier-2 engine — its "no branch off the path" reasoning becomes the type
     guarantee, and the `LinkedNode` constraint goes.
-  - Territory: `DataStructures/Graphs/Dags/Trees/ParentChain.cs`, `Algorithms/Graphs/` (the generalized
+  - Territory: `Relations/Graphs/Acyclic/Forests/ParentChain.cs`, `Relations/Graphs/` (the generalized
     `CycleDetection`), and the call sites that named `LinkedNode`.
   - Done when: `CycleDetection` has no `LinkedNode` constraint and runs over `LinkedSuccessors`' `TryNext` view;
     a cyclic linked list walked by Floyd reaches each node once (the existing cycle tests re-pointed and green);
@@ -2806,13 +2806,13 @@ contract (§21.10), never as scaffolding.
     laws). Provide the owner's bridges: a monoid is a one-object category (so `IMonoid` is already the
     one-object case), and a category's underlying relation is `ISuccessors` — the graph framework is
     the skeleton, and the category contracts sit over it.
-  - Territory: a new `Domain/Mathematics/Categories/`, and the law suites. `DataStructures/Graphs/`
+  - Territory: a new `Domain/Mathematics/Categories/`, and the law suites. `Relations/Graphs/`
     does not change; the graph-to-category bridge is a witness in the new folder.
   - Done when: the interfaces state their laws; a one-object witness (a monoid as a category) satisfies
     `ICategory`; a law suite holds associativity, unit, functoriality and the adjunction triangle
     laws, each mutation killed.
   - Must not: make `ICategory` extend or re-wire `ISuccessors`; build limit, colimit or topos machinery
-    here; rename `DataStructures/Graphs/`.
+    here; rename `Relations/Graphs/`.
 
 - **U4. Homological algebra over the module lattice.**
   - Change: add `IChainComplex<TModule>` (a sequence of boundary maps with the law
@@ -2939,7 +2939,7 @@ contract (§21.10), never as scaffolding.
   - Change: add the graph Laplacian (degree minus adjacency) over any `ISuccessors` graph, its spectrum
     (eigenvalues), and the discrete heat/Poisson equation on a graph — the discrete shadow of PDE and
     harmonic analysis; the heat semigroup `e^(−tΔ)` and the diffusion equilibrium as a fixed point (U9).
-  - Territory: `Algorithms/Graphs/` (the Laplacian is a graph operator) and the law suite.
+  - Territory: `Relations/Graphs/` (the Laplacian is a graph operator) and the law suite.
   - Done when: the Laplacian of a small known graph (a path, a cycle) has the known eigenvalues; the
     discrete heat equation converges to the expected equilibrium; a mutation killed.
   - Must not: build continuous PDE or numerical methods (finite elements, finite differences — numerical
@@ -2983,7 +2983,7 @@ contract (§21.10), never as scaffolding.
   - Change: add the Cayley graph of a finitely presented group (vertices are group elements, edges
     right-multiplication by generators) as a graph over `ISuccessors`; the word problem as shortest path
     in it; the growth series; δ-hyperbolicity as a finite check.
-  - Territory: `Algorithms/Graphs/` (the Cayley graph is a graph over a group) and the law suite.
+  - Territory: `Relations/Graphs/` (the Cayley graph is a graph over a group) and the law suite.
   - Done when: the Cayley graph of a small group (S₃, a free group on two generators) has the expected
     structure; the word problem answers correctly; a mutation killed.
   - Must not: build quasi-isometry, CAT(0) or the ends of groups (modeled, not computed); reimplement the
@@ -3066,7 +3066,7 @@ contract (§21.10), never as scaffolding.
     contract, determinization (subset construction) and minimization (partition refinement) engines, and
     the syntactic monoid (Myhill–Nerode). The existing string automata are witnesses; pushdown automata
     and CFL parsing follow; the Chomsky hierarchy stays a documented relationship.
-  - Territory: `DataStructures/Graphs/Automata/` (the contracts, beside the existing suffix and
+  - Territory: `Relations/Graphs/Automata/` (the contracts, beside the existing suffix and
     Aho-Corasick automata) and the law suite.
   - Done when: a regular expression, its equivalent DFA and its minimized DFA agree on a small language;
     Kleene's theorem holds (regex = DFA = regular language); the syntactic monoid of a regular language
@@ -3994,7 +3994,7 @@ shape/computation, and need no re-route):
 | `Combinatorics/` (U40, U53) | **Category** — species | Algebra (cycle index); matroid → Topology |
 | `Computability/` (U26) | **Category** — machine (transitions = arrows) | — |
 | `Complexity/` (U27) | **Category** — reduction (arrow between problems) | Relation (the hierarchy) |
-| `Algorithms/Graphs/` (U14, U18), `DataStructures/Graphs/Automata/` (U25) | stay — DSA-capability engines / the existing automata | — |
+| `Relations/Graphs/` (U14, U18), `Relations/Graphs/Automata/` (U25) | stay — DSA-capability engines / the existing automata | — |
 
 Two notes the table forces:
 
@@ -4041,7 +4041,7 @@ confirmed empty by name in the library before being recorded. The families, in p
     `MinCut` witness that *reduces to* max-flow (a §21.4 relationship, not a new contract). Add
     `IMatching` (bipartite Kuhn/Hopcroft-Karp, weighted Hungarian/Jonker-Volgenant, general blossom)
     and stable marriage (Gale-Shapley) with its own stability law.
-  - Territory: `Algorithms/Graphs/Flow/` and `Algorithms/Graphs/Matching/` as engines over a
+  - Territory: `Relations/Graphs/Flow/` and `Relations/Graphs/Matching/` as engines over a
     capability; the residual graph reuses the existing adjacency/compressed representations, no new
     graph representation. The Fibonacci heap (W6) is this item's decrease-key dependency, delivered
     there, not here.
@@ -4119,7 +4119,7 @@ confirmed empty by name in the library before being recorded. The families, in p
   - Territory: `DataStructures/Graphs/Dags/Trees/Heaps/` (Fibonacci); the B-tree under a search-tree
     family; R-tree/BVH under `DataStructures/Associative/Spatial/` or a spatial family; the succinct
     vector and wavelet tree under `DataStructures/Associative/Bitwise/` or `Sequences/`; the rope
-    under `DataStructures/Sequences/Text/`; the hypergraph under `DataStructures/Graphs/`.
+    under `DataStructures/Sequences/Text/`; the hypergraph under `Relations/Graphs/`.
   - Done when: Fibonacci's amortized bound is asserted by an operation-count-instrumented test, not a
     timer; each structure passes a law suite and a mutation is killed; the wavelet tree's rank/select
     and the R-tree/BVH queries match a dense baseline on small inputs.
@@ -4131,7 +4131,7 @@ confirmed empty by name in the library before being recorded. The families, in p
     Hirschberg's linear-space variant) plus edit distance/Levenshtein — one DP recurrence specialized
     global, local and unit-cost — and matrix-chain multiplication; centrality (betweenness, closeness,
     PageRank) and transitive closure/reduction over the graph engines.
-  - Territory: `Algorithms/Sequences/` (alignment, matrix-chain) and `Algorithms/Graphs/` (centrality,
+  - Territory: `Algorithms/Sequences/` (alignment, matrix-chain) and `Relations/Graphs/` (centrality,
     closure), reusing the existing DP machinery and graph representations.
   - Done when: alignment/matrix-chain reproduce known DP answers; centrality and closure match a dense
     baseline on small graphs; a mutation of each recurrence or definition is killed.
@@ -4148,7 +4148,7 @@ confirmed empty by name in the library before being recorded. The families, in p
   - Territory: `Algorithms/Sequences/` (majority, Welford, quickselect), `DataStructures/Associative/`
     (robin-hood, sparse set as representation variants), a `Mechanisms/Scheduling/` family (a scheduler's
     rule hands out the next task the caller never named, §17.6b), and
-    `Algorithms/Graphs/ShortestPaths/Grids/` (JPS, `Theta*`, `D* Lite`); `Algorithms/LinearAlgebra/`
+    `Relations/Graphs/ShortestPaths/Grids/` (JPS, `Theta*`, `D* Lite`); `Algorithms/LinearAlgebra/`
     (Freivalds).
   - Done when: each new representation satisfies the existing contract suite unchanged; majority/
     Welford/quickselect match the reference on seeded data; JPS and `Theta*` agree with the existing grid
@@ -4166,8 +4166,8 @@ confirmed empty by name in the library before being recorded. The families, in p
     `DepthLimitedSearch` and heuristic pieces); bidirectional `A*`/Dijkstra (weighted, beside the
     existing unweighted `BidirectionalDistance`); and Prim's and Boruvka's minimum spanning trees
     (beside the existing Kruskal `MinimumSpanningTree`).
-  - Territory: `Algorithms/Graphs/ShortestPaths/` (contraction hierarchies, Johnson, Yen, bidirectional,
-    `IDA*`) and `Algorithms/Graphs/MinimumSpanningTrees/` (Prim, Boruvka), reusing the existing
+  - Territory: `Relations/Graphs/ShortestPaths/` (contraction hierarchies, Johnson, Yen, bidirectional,
+    `IDA*`) and `Relations/Graphs/MinimumSpanningTrees/` (Prim, Boruvka), reusing the existing
     `IEdges`/`IEdgeTopology`/heuristic contracts and the priority-queue and disjoint-set primitives.
   - Done when: each strategy agrees with its existing representative on shared cases; contraction
     hierarchies return the same distances as Dijkstra on a road-like graph and the asserted shortcut
@@ -4260,7 +4260,7 @@ confirmed empty by name in the library before being recorded. The families, in p
     topological sort (§15) over DAG reachability.
   - Territory: `Mechanisms/Replay/` and `Mechanisms/ChangePropagation/` (or one `Mechanisms/DerivedState/`
     family if they share a contract), composing `DataStructures/Sequences`, the graph fold engines, and
-    `Algorithms/Graphs/TopologicalSort`; determinism as a `Domain/Computing` fact.
+    `Relations/Graphs/Acyclic/Orderings`; determinism as a `Domain/Computing` fact.
   - Done when: replay rebuilds a small deterministic computation from its log and a mutation that breaks
     determinism is caught; change propagation re-evaluates exactly the dirty nodes in a valid topological
     order and a mutation that skips a dependent or re-runs an unaffected node is killed.
@@ -4316,7 +4316,7 @@ confirmed empty by name in the library before being recorded. The families, in p
     objects die young, collecting the nursery first — a performance law, not a correctness law. Each is
     "drops what no caller named" over the repo's own graph/sequence machinery, never the CLR's memory.
   - Territory: `Mechanisms/Reclamation/` (or beside `Mechanisms/Allocation/`), composing
-    `Algorithms/Graphs/Connectivity`/`Traversal` for reachability and `DataStructures/Sequences` for the
+    `Relations/Graphs/Connectivity`/`Traversal` for reachability and `DataStructures/Sequences` for the
     work lists; a modeled object graph, not real memory (§17.6c).
   - Done when: mark-sweep drops exactly the unreachable and a mutation that keeps a reachable object is
     killed; reference counting frees exactly the acyclic-dead and a cycle leak is asserted as the
@@ -4335,7 +4335,7 @@ confirmed empty by name in the library before being recorded. The families, in p
     sequence from it (DSA has no Euler yet). An HMM/Viterbi gene-finder over the existing Markov chains is
     a secondary candidate, noted not itemized.
   - Territory: `DataStructures/Sequences/Text/` (the BWT and FM-index, beside the suffix structures) and
-    `DataStructures/Graphs/` or `Algorithms/Graphs/` (the de Bruijn graph and Euler), composing rank/select,
+    `Relations/Graphs/` or `Relations/Graphs/` (the de Bruijn graph and Euler), composing rank/select,
     the suffix array and the graph framework.
   - Done when: the FM-index's LF-mapping reconstructs a small sequence from its BWT and a mutation that
     breaks back-search is killed; the de Bruijn graph of a small read set carries the expected Eulerian
@@ -4382,8 +4382,8 @@ confirmed empty by name in the library before being recorded. The families, in p
     queue run by a scan rule (a `Mechanisms/Scheduling/` policy, distinct from process scheduling).
     Deadlock detection — a cycle in a resource-allocation graph means deadlock, reducing to the existing
     `CycleDetection`.
-  - Territory: `Algorithms/Graphs/` (dominators, SSA, and dataflow over the CFG), `Mechanisms/Scheduling/`
-    (disk scheduling), and `Algorithms/Graphs/` (deadlock as a cycle-detection witness); all composing the
+  - Territory: `Relations/Graphs/` (dominators, SSA, and dataflow over the CFG), `Mechanisms/Scheduling/`
+    (disk scheduling), and `Relations/Graphs/` (deadlock as a cycle-detection witness); all composing the
     graph framework, `AscendingFixedPoint`, and the lattice content.
   - Done when: the dominator tree and dominance frontiers agree with a hand-computed CFG and a mutation
     that misses a dominator is killed; a dataflow solution is the least fixed point on a small program and
@@ -4423,7 +4423,7 @@ confirmed empty by name in the library before being recorded. The families, in p
     `CycleDetection` (the same witness as W20's deadlock), with two-phase locking as the sibling mechanism.
     Join ordering — the choice of join order is a DP over relations (join associativity, memoized),
     composing `Search/DynamicProgramming`.
-  - Territory: `Algorithms/` (joins, join ordering), `Mechanisms/` (MVCC), and `Algorithms/Graphs/`
+  - Territory: `Algorithms/` (joins, join ordering), `Mechanisms/` (MVCC), and `Relations/Graphs/`
     (serializability as a cycle-detection witness), composing the sort, hash, DP, and cycle-detection
     machinery.
   - Done when: each join produces the same relation as a nested-loop baseline and a mutation that drops a
@@ -5141,6 +5141,40 @@ heaps with it, so each step is in a `Positional/` folder under its shape now.
 
 The composed heaps were there before the move: `ComposedHeap` over order, shape, storage and maintenance, and
 `MeldableHeap` over a node and a meld choice (proof D). The heaps written by hand stay beside them.
+
+**Graphs, trees and the orders kept in them, moved 2026-12-25.** `DataStructures/Graphs/`, `Algorithms/Graphs/`, the
+capability folders `OrderedSets`, `Ancestry`, `Partitions`, `Flow` and `Matching`, and the xor sets of
+`DataStructures/Associative/Bitwise/` are gone: about 980 files, two thirds of them structures and a third computations.
+
+- **A structure is under the shape it is built from.** `Relations/Graphs/` is any graph, `Acyclic/` adds that there is no
+  cycle, `Acyclic/Forests/` adds one parent at most, and `Acyclic/Forests/Trees/` adds the one root. So `Dags/Trees/`
+  became three steps. Fenwick trees and disjoint sets are forests, because they hold a parent step and no single root.
+  Under `Trees/` are `Binary/`, `Bounded/`, `Quad/`, `Complete/` and `Tries/`, and under `Binary/` the search trees with
+  their balanced and augmented refinements and the segment trees.
+- **A computation is with the contract it establishes, or else the weakest it asks for.** Traversals, shortest paths,
+  reductions and flow ask for a graph; one fold asks for an acyclic one; metrics and paths ask for a tree. Topological
+  sorting takes any graph and is under `Acyclic/`, because an order of all the vertices is what shows there is no cycle.
+  `TreeShapeCheck` is under `Trees/` for the same reason. `AlgorithmTierTests` holds every static class here to this and
+  lists those two with their reasons.
+- **Contracts that several shapes answer** are in `Relations/Orders/` (ordered sets, bit-pattern sets, priority queues)
+  and `Relations/Equivalences/`.
+
+What the move showed:
+
+- **Deadlock detection searched for a cycle by itself.** It asks `TopologicalSort.TrySort` now. It was one of four
+  unrelated analyses in `CompilerAnalyses.cs`, named after the course they came from; each is with its contract now.
+- **Two pairs of files were split only by the old line between structures and algorithms:** the heaps that sift by a walk
+  (`HeapByTopology`, `WalkSift`) and the right-to-left views of a binary tree. They are with their structures.
+- **`IHeapOrder` read the heaps** for the sake of one link in a comment, which closed a cycle of folders. A question
+  names no answer.
+
+The composed version this family was missing is the interval tree: `ComposedIntervalOverlaps` is the composed search tree
+ordered by start, with the largest end as its summary and any balance. Under the priority balance it is the hand-written
+`IntervalSearchTree` node for node, which a test checks, and both pass the same law suite. How the two compare in time is
+not measured; that waits for a quiet machine.
+
+**Folds stay with the graphs for now.** `IFoldAlgebra` and its engines are in `Folding/` under the shape they ask for.
+Proof G makes `Recursion/`; if its fold over an arbitrary shape uses these engines, they move there with it.
 
 #### Batch 5: domains, views and measurement
 

@@ -1,7 +1,7 @@
 using DSAExperimentation.Domain.Games.SlidingPuzzle;
-using DSAExperimentation.DataStructures.Graphs;
-using DSAExperimentation.DataStructures.Graphs.States;
-using DSAExperimentation.Algorithms.Graphs.ShortestPaths;
+using DSAExperimentation.Relations.Graphs;
+using DSAExperimentation.Relations.Graphs.ShortestPaths;
+using DSAExperimentation.Relations.Graphs.States;
 
 namespace DSAExperimentation.LeetCode.Solutions.SlidingPuzzle;
 

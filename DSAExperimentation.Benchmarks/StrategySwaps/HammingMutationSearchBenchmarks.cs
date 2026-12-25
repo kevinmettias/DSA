@@ -1,11 +1,10 @@
-using DSAExperimentation.Algorithms.Graphs.ShortestPaths.Hamming;
 using DSAExperimentation.Benchmarks.Fixtures;
 using DSAExperimentation.DataStructures.Associative;
-using DSAExperimentation.DataStructures.Graphs.Hamming;
 using DSAExperimentation.Domain.Computing.Hashing;
 using DSAExperimentation.Domain.Language.English;
 using DSAExperimentation.Experiments.Declarations;
 using DSAExperimentation.Experiments.Families.Graphs;
+using DSAExperimentation.Relations.Graphs.Hamming;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
 

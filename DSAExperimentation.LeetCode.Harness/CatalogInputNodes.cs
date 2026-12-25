@@ -1,8 +1,8 @@
 using System.Collections;
 using System.Runtime.CompilerServices;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Quad;
 using DSAExperimentation.DataStructures.Sequences.Linked;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Quad;
 
 namespace DSAExperimentation.LeetCode.Harness;
 

@@ -1,7 +1,7 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests;
-using DSAExperimentation.DataStructures.Sequences;
 using DSAExperimentation.Algorithms.Sequences.Searching;
+using DSAExperimentation.DataStructures.Sequences;
+using DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick;
 using RepoQueue = DSAExperimentation.DataStructures.Sequences.Deques.Queues.Queue<int>;
 
 namespace DSAExperimentation.LeetCode.Solutions.FindingMKAverage;

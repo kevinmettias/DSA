@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures.Graphs;
-using DSAExperimentation.Algorithms.Graphs.ShortestPaths;
+using DSAExperimentation.Relations.Graphs;
+using DSAExperimentation.Relations.Graphs.ShortestPaths;
 
 namespace DSAExperimentation.LeetCode.Solutions.MinimumCostToBuyApplesII;
 
@@ -99,7 +99,7 @@ internal static class MinimumCostToBuyApplesIISolution
         }
     }
 
-    // This repo's own Dijkstra (Algorithms.Graphs.ShortestPaths.ShortestPath), run twice
+    // This repo's own Dijkstra (Relations.Graphs.ShortestPaths.ShortestPath), run twice
     // per source over AppleNetwork's two IEdgeTopology witnesses in place of the
     // baseline's hand-rolled BCL priority queue - the same swap
     // NetworkRecoveryPathwaysSolution's two arms make around RecoveryNode/

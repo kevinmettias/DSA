@@ -1,8 +1,8 @@
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search;
-using DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding;
-using DSAExperimentation.Algorithms.Graphs.Folding;
 using DSAExperimentation.Algorithms.Search.DynamicProgramming;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Search;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Folding;
+using DSAExperimentation.Relations.Graphs.Folding;
 
 namespace DSAExperimentation.LeetCode.Solutions.NumberOfWaysToReorderArrayToGetSameBST;
 

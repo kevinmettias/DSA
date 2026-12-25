@@ -1,6 +1,6 @@
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries;
-using DSAExperimentation.DataStructures.Sequences;
 using DSAExperimentation.Algorithms.Sequences.Sorting;
+using DSAExperimentation.DataStructures.Sequences;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries;
 
 namespace DSAExperimentation.LeetCode.Solutions.MaximumStrongPairXORII;
 
@@ -21,7 +21,7 @@ namespace DSAExperimentation.LeetCode.Solutions.MaximumStrongPairXORII;
 // Sorting turns each bucket into one contiguous slice:
 //   - Within a bucket, every pair already qualifies, so that slice is exactly
 //     LC 421's Maximum XOR of Two Numbers - insert the whole slice into one
-//     BitTrie (DataStructures/Graphs/Dags/Trees/Tries/BitTrie.cs) and query
+//     BitTrie (Relations/Graphs/Acyclic/Forests/Trees/Tries/BitTrie.cs) and query
 //     every element against it, the same composition
 //     MaximumXOROfTwoNumbersInAnArraySolutionTests uses.
 //   - Between adjacent buckets, only y <= 2x qualifies; because x only grows

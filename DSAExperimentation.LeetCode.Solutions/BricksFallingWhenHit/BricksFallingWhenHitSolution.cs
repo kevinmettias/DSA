@@ -1,6 +1,6 @@
 using DSAExperimentation.Domain.Mathematics.Topology;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests;
-using DSAExperimentation.DataStructures.Graphs.Grids;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.DisjointSets;
+using DSAExperimentation.Relations.Graphs.Grids;
 
 namespace DSAExperimentation.LeetCode.Solutions.BricksFallingWhenHit;
 

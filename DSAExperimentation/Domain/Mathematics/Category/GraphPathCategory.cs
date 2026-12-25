@@ -1,11 +1,11 @@
-using DSAExperimentation.DataStructures.Graphs;
+using DSAExperimentation.Relations.Graphs;
 
 namespace DSAExperimentation.Domain.Mathematics.Category;
 
 // The graph-to-category bridge: a graph given by an ISuccessors witness is read as a category whose
 // objects are vertices and whose morphisms are nonempty paths, with vertex concatenation as
 // composition and the one-vertex path as identity. The witness is filed here, not in
-// DataStructures/Graphs, and ICategory is not an ISuccessors; the bridge sits over the graph contract
+// Relations/Graphs, and ICategory is not an ISuccessors; the bridge sits over the graph contract
 // and never rewires it.
 /// <summary>A graph's path category: vertices are objects and nonempty paths are morphisms.</summary>
 /// <typeparam name="TVertex">The graph's vertex type.</typeparam>

@@ -134,7 +134,7 @@ library adds only the injected store and key types that compile each configurati
 
 ### refines
 
-- Declared: [Suffix text index](SuffixTextIndex.md) refines [Prefix key index](PrefixKeyIndex.md) — DSAExperimentation/DataStructures/Graphs/Dags/Trees/Tries/SuffixTree.cs
+- Declared: [Suffix text index](SuffixTextIndex.md) refines [Prefix key index](PrefixKeyIndex.md) — DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Tries/SuffixTree.cs
 
 Every edge between concepts: [the concept graph](../Relationships/README.md).
 
@@ -145,8 +145,8 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 - from: Prefix key index
 - to: Suffix text index
 - kind: refinement
-- implementations realizing Prefix key index: `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.Trie`2`, `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.EdgeMapTrie`1`
-- implementations realizing Suffix text index: `DSAExperimentation.DataStructures.Sequences.Text.SuffixArrayIndex`, `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.SuffixTree`, `DSAExperimentation.DataStructures.Graphs.Automata.SuffixAutomaton`
+- implementations realizing Prefix key index: `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.Trie`2`, `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.EdgeMapTrie`1`
+- implementations realizing Suffix text index: `DSAExperimentation.DataStructures.Sequences.Text.SuffixArrayIndex`, `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.SuffixTree`, `DSAExperimentation.Relations.Graphs.Automata.SuffixAutomaton`
 - evidence: DSAExperimentation.Benchmarks.StrategySwaps.SubstringIndexBenchmarks
 
 ### The guarantee added
@@ -245,8 +245,8 @@ A type's line names the curation that claims it, the derived count of enrolled
 strategies whose code reaches it, or both.
 
 - `DSAExperimentation.DataStructures.Capabilities.Prefixes.PrefixMapAsPrefixSet`1` — named by the curated implementation relationship (DSAExperimentation/DataStructures/Capabilities/Prefixes/PrefixMapAsPrefixSet.cs); reached by 3 enrolled strategies (derived)
-- `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.EdgeMapTrie`1` — reached by 0 enrolled strategies (derived)
-- `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.Trie`2` — named by the curated implementation relationship (DSAExperimentation/DataStructures/Graphs/Dags/Trees/Tries/Trie.cs); reached by 24 enrolled strategies (derived)
+- `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.EdgeMapTrie`1` — reached by 0 enrolled strategies (derived)
+- `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.Trie`2` — named by the curated implementation relationship (DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Tries/Trie.cs); reached by 24 enrolled strategies (derived)
 
 ## Experiments
 

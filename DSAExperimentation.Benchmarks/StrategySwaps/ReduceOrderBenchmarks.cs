@@ -1,8 +1,8 @@
 using DSAExperimentation.Benchmarks.Fixtures;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
-using DSAExperimentation.Algorithms.Graphs.Reducing;
 using DSAExperimentation.Experiments.Declarations;
 using DSAExperimentation.Experiments.Families.Traversal;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary;
+using DSAExperimentation.Relations.Graphs.Reducing;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
 

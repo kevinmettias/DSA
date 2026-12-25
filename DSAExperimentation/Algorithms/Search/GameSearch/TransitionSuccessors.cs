@@ -1,6 +1,6 @@
 using DSAExperimentation.Domain.Mathematics.Algebra;
-using DSAExperimentation.DataStructures.Graphs;
 using DSAExperimentation.Domain.Mathematics.Algebra.Game;
+using DSAExperimentation.Relations.Graphs;
 
 namespace DSAExperimentation.Algorithms.Search.GameSearch;
 

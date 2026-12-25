@@ -1,8 +1,8 @@
-using DSAExperimentation.DataStructures.Graphs.Grids;
+using DSAExperimentation.Relations.Graphs.Grids;
 
 namespace DSAExperimentation.Benchmarks.Fixtures;
 
-// Benchmark workload sizing over DataStructures.Graphs.Grids' weighted grid - the grid itself is a
+// Benchmark workload sizing over Relations.Graphs.Grids' weighted grid - the grid itself is a
 // data structure, only the choice of how large to make it lives here.
 internal static class WeightedGridWorkloads
 {

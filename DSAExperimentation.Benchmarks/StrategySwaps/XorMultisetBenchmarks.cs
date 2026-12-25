@@ -1,7 +1,7 @@
 using DSAExperimentation.Benchmarks.Fixtures;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries;
 using DSAExperimentation.Experiments.Declarations;
 using DSAExperimentation.Experiments.Families.Tries;
+using DSAExperimentation.Relations.Orders.BitPatternSets;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
 

@@ -1,7 +1,7 @@
 using DSAExperimentation.Algorithms.Sequences.StringMatching;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment;
 using DSAExperimentation.DataStructures.Sequences.Text;
 using DSAExperimentation.Domain.Mathematics.Algebra.Monoids;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Segment;
 
 namespace DSAExperimentation.Tests.Algorithms.Sequences.StringMatching;
 

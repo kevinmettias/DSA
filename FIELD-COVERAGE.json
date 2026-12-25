@@ -99,21 +99,21 @@
       "status": "implemented",
       "notes": "All 7 worklist requirements are closed (5 covered, 2 context, 0 out of scope).",
       "evidence": [
-        "DSAExperimentation/Algorithms/Graphs/Matching/JonkerVolgenantAssignment.cs",
-        "DSAExperimentation/Algorithms/Graphs/Flow/MinCostFlow.cs",
+        "DSAExperimentation/Relations/Graphs/Matching/JonkerVolgenantAssignment.cs",
+        "DSAExperimentation/Relations/Graphs/Flow/MinCostFlow.cs",
         "DSAExperimentation/Algorithms/Sequences/Selection/MedianOfMedians.cs",
-        "DSAExperimentation/Algorithms/Graphs/ShortestPaths/IdaStar.cs",
-        "DSAExperimentation/Algorithms/Graphs/ShortestPaths/BidirectionalWeightedSearch.cs",
-        "DSAExperimentation/Algorithms/Graphs/Closure/TransitiveClosure.cs"
+        "DSAExperimentation/Relations/Graphs/ShortestPaths/IdaStar.cs",
+        "DSAExperimentation/Relations/Graphs/ShortestPaths/BidirectionalWeightedSearch.cs",
+        "DSAExperimentation/Relations/Graphs/Closure/TransitiveClosure.cs"
       ],
       "symbol": "JonkerVolgenantAssignment",
       "tests": [
-        "DSAExperimentation.Tests/Algorithms/Graphs/Matching/JonkerVolgenantTests.cs",
-        "DSAExperimentation.Tests/Algorithms/Graphs/Flow/MinCostFlowTests.cs",
+        "DSAExperimentation.Tests/Relations/Graphs/Matching/JonkerVolgenantTests.cs",
+        "DSAExperimentation.Tests/Relations/Graphs/Flow/MinCostFlowTests.cs",
         "DSAExperimentation.Tests/Algorithms/Sequences/Selection/MedianOfMediansTests.cs",
-        "DSAExperimentation.Tests/Algorithms/Graphs/ShortestPaths/IdaStarTests.cs",
-        "DSAExperimentation.Tests/Algorithms/Graphs/ShortestPaths/BidirectionalWeightedSearchTests.cs",
-        "DSAExperimentation.Tests/Algorithms/Graphs/ShortestPaths/ShortestPathGapTests.cs"
+        "DSAExperimentation.Tests/Relations/Graphs/ShortestPaths/IdaStarTests.cs",
+        "DSAExperimentation.Tests/Relations/Graphs/ShortestPaths/BidirectionalWeightedSearchTests.cs",
+        "DSAExperimentation.Tests/Relations/Graphs/ShortestPaths/ShortestPathGapTests.cs"
       ],
       "testSymbol": "JonkerVolgenantTests"
     },
@@ -533,7 +533,7 @@
       ],
       "symbol": "SyntacticMonoid",
       "tests": [
-        "DSAExperimentation.Tests/DataStructures/Graphs/Automata/AutomataLawTests.cs"
+        "DSAExperimentation.Tests/Relations/Graphs/Automata/AutomataLawTests.cs"
       ],
       "testSymbol": "AutomataLawTests"
     },
@@ -735,7 +735,7 @@
         "DSAExperimentation.Tests/Domain/Mathematics/Category/RandomizedDeciderTests.cs",
         "DSAExperimentation.Tests/Algorithms/Symbolic/WeightedSatisfiabilityTests.cs",
         "DSAExperimentation.Tests/Domain/Mathematics/Topology/Approximation/ApproximationTests.cs",
-        "DSAExperimentation.Tests/Algorithms/Graphs/Cuts/KargerMinCutTests.cs",
+        "DSAExperimentation.Tests/Relations/Graphs/Cuts/KargerMinCutTests.cs",
         "DSAExperimentation.Tests/Domain/Mathematics/Category/QuantifierPrefixTests.cs",
         "DSAExperimentation.Tests/Domain/Mathematics/Category/UndecidabilityModelsTests.cs",
         "DSAExperimentation.Tests/Domain/Mathematics/Category/PumpingLemmasTests.cs"
@@ -1001,9 +1001,9 @@
       "tests": [
         "DSAExperimentation.Tests/Domain/Computing/Circuits/CircuitTests.cs",
         "DSAExperimentation.Tests/Algorithms/EDA/AtpgAndFloorplanTests.cs",
-        "DSAExperimentation.Tests/Algorithms/Graphs/Cuts/HypergraphBisectionTests.cs",
-        "DSAExperimentation.Tests/Algorithms/Graphs/Cuts/MinCutPlacementTests.cs",
-        "DSAExperimentation.Tests/Algorithms/Graphs/Laplacian/QuadraticPlacementTests.cs",
+        "DSAExperimentation.Tests/Relations/Graphs/Cuts/HypergraphBisectionTests.cs",
+        "DSAExperimentation.Tests/Relations/Graphs/Cuts/MinCutPlacementTests.cs",
+        "DSAExperimentation.Tests/Relations/Graphs/Laplacian/QuadraticPlacementTests.cs",
         "DSAExperimentation.Tests/Algorithms/EDA/PathOrientedTestGenerationTests.cs",
         "DSAExperimentation.Tests/Domain/Computing/Circuits/ScanChainTests.cs",
         "DSAExperimentation.Tests/Algorithms/Symbolic/BoundedModelCheckingTests.cs"
@@ -1116,15 +1116,15 @@
       "status": "witnessed",
       "evidence": [
         "DSAExperimentation/Domain/Science/Engineering/EngineeringFacts.cs",
-        "DSAExperimentation/Algorithms/Graphs/Flow",
-        "DSAExperimentation/Algorithms/Graphs/Matching",
+        "DSAExperimentation/Relations/Graphs/Flow",
+        "DSAExperimentation/Relations/Graphs/Matching",
         "DSAExperimentation/Algorithms/Learning",
         "DSAExperimentation.Tests/Domain/Science/Engineering/EngineeringTests.cs"
       ],
       "notes": "EOQ, M/M/1 queue, Little law, flow/matching/LP and optimization/learning engines.",
       "tests": [
         "DSAExperimentation.Tests/Domain/Science/Engineering/EngineeringTests.cs",
-        "DSAExperimentation.Tests/Algorithms/Graphs/Flow/FlowAndMatchingTests.cs",
+        "DSAExperimentation.Tests/Relations/Graphs/Flow/FlowAndMatchingTests.cs",
         "DSAExperimentation.Tests/Algorithms/Scheduling/JohnsonFlowShopTests.cs",
         "DSAExperimentation.Tests/Domain/Mathematics/Topology/Approximation/FiniteNumericalWitnessTests.cs"
       ]
@@ -1315,8 +1315,8 @@
       "id": "graph_coloring_and_register_allocation",
       "status": "implemented",
       "evidence": [
-        "DSAExperimentation/Algorithms/Graphs/Coloring/GraphColoring.cs",
-        "DSAExperimentation.Tests/Algorithms/Graphs/Coloring/GraphColoringTests.cs"
+        "DSAExperimentation/Relations/Graphs/Coloring/GraphColoring.cs",
+        "DSAExperimentation.Tests/Relations/Graphs/Coloring/GraphColoringTests.cs"
       ],
       "notes": "Greedy colouring and Chaitin-style simplify/select register allocation."
     },

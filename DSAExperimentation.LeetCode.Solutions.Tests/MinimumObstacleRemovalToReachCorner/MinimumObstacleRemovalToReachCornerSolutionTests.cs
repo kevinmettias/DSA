@@ -1,5 +1,5 @@
 using DSAExperimentation.LeetCode.Solutions.MinimumObstacleRemovalToReachCorner;
-using DSAExperimentation.DataStructures.Graphs.Grids;
+using DSAExperimentation.Relations.Graphs.Grids;
 
 namespace DSAExperimentation.LeetCode.Solutions.Tests.MinimumObstacleRemovalToReachCorner;
 

@@ -1,14 +1,14 @@
 
 // One person in LC 886's dislikes graph, with Neighbors holding every other person they refuse
 // to share a group with.
-using PersonNode = DSAExperimentation.DataStructures.Graphs.Adjacency.AdjacencyNode;
+using PersonNode = DSAExperimentation.Relations.Graphs.Adjacency.AdjacencyNode;
 
 namespace DSAExperimentation.LeetCode.Solutions.PossibleBipartition;
 
 // LC 886's (personCount, dislikes) input materialized as PersonNode objects.
 // Dislike is mutual, so every listed pair is wired in both directions - which is
 // exactly the symmetric-adjacency precondition
-// Algorithms.Graphs.Bipartiteness.BipartiteCheck documents.
+// Relations.Graphs.Bipartiteness.BipartiteCheck documents.
 //
 // This exists as a type rather than a bare node list so a benchmark can hoist
 // construction into [GlobalSetup] and hand the prepared graph to the strategy's

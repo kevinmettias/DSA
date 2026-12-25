@@ -1,6 +1,6 @@
-using DSAExperimentation.Domain.Mathematics.Topology;
 using DSAExperimentation.DataStructures.Associative;
-using DSAExperimentation.Algorithms.Graphs.Traversal.DepthFirst;
+using DSAExperimentation.Domain.Mathematics.Topology;
+using DSAExperimentation.Relations.Graphs.Traversal.DepthFirst;
 
 namespace DSAExperimentation.LeetCode.Solutions.EscapeALargeMaze;
 

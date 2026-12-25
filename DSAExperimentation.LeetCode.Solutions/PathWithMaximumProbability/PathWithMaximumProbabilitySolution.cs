@@ -1,7 +1,7 @@
-using DSAExperimentation.DataStructures.Graphs;
-using DSAExperimentation.Algorithms.Graphs.ShortestPaths;
-using ProbabilityNode = DSAExperimentation.DataStructures.Graphs.Adjacency.WeightedAdjacencyNode<double>;
-using ProbabilityTopology = DSAExperimentation.DataStructures.Graphs.Adjacency.WeightedAdjacencyTopology<double>;
+using DSAExperimentation.Relations.Graphs;
+using DSAExperimentation.Relations.Graphs.ShortestPaths;
+using ProbabilityNode = DSAExperimentation.Relations.Graphs.Adjacency.WeightedAdjacencyNode<double>;
+using ProbabilityTopology = DSAExperimentation.Relations.Graphs.Adjacency.WeightedAdjacencyTopology<double>;
 
 namespace DSAExperimentation.LeetCode.Solutions.PathWithMaximumProbability;
 

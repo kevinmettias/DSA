@@ -148,7 +148,7 @@ that specializes the loop to the topology and inlines the weight operations.
 
 ### refines
 
-- Declared: [Shortest-path relaxation](ShortestPathRelaxation.md) refines [Frontier exploration](FrontierExploration.md) — DSAExperimentation/Algorithms/Graphs/ShortestPaths/ShortestPath.cs
+- Declared: [Shortest-path relaxation](ShortestPathRelaxation.md) refines [Frontier exploration](FrontierExploration.md) — DSAExperimentation/Relations/Graphs/ShortestPaths/ShortestPath.cs
 
 ### alternative to
 
@@ -163,8 +163,8 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 - from: Frontier exploration
 - to: Shortest-path relaxation
 - kind: refinement
-- implementations realizing Frontier exploration: `DSAExperimentation.Algorithms.Graphs.Traversal.BreadthFirst.BreadthFirstTraversal`, `DSAExperimentation.Algorithms.Graphs.Traversal.DepthFirst.DepthFirstTraversal`, `DSAExperimentation.Algorithms.Graphs.Traversal.DepthFirst.DepthFirstSearch`
-- implementations realizing Shortest-path relaxation: `DSAExperimentation.Algorithms.Graphs.ShortestPaths.ShortestPath`
+- implementations realizing Frontier exploration: `DSAExperimentation.Relations.Graphs.Traversal.BreadthFirst.BreadthFirstTraversal`, `DSAExperimentation.Relations.Graphs.Traversal.DepthFirst.DepthFirstTraversal`, `DSAExperimentation.Relations.Graphs.Traversal.DepthFirst.DepthFirstSearch`
+- implementations realizing Shortest-path relaxation: `DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath`
 - evidence: DSAExperimentation.Benchmarks.StrategySwaps.ShortestPathHeuristicBenchmarks
 
 ### The guarantee added
@@ -249,7 +249,7 @@ instead of O(1). A* can save states explored, and the predecessor map for a path
 - to: Shortest-path relaxation
 - kind: alternative implementation
 - implementations realizing Memoized recurrence: `DSAExperimentation.Algorithms.Search.DynamicProgramming.Memoizer`, `DSAExperimentation.Algorithms.Search.DynamicProgramming.DenseMemoizer`, `DSAExperimentation.Algorithms.Search.DynamicProgramming.Tabulation`, `DSAExperimentation.Algorithms.Search.DynamicProgramming.RollingTabulation`
-- implementations realizing Shortest-path relaxation: `DSAExperimentation.Algorithms.Graphs.ShortestPaths.ShortestPath`
+- implementations realizing Shortest-path relaxation: `DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath`
 - evidence: DSAExperimentation.Benchmarks.StrategySwaps.ShortestPathHeuristicBenchmarks
 
 ### The guarantee added
@@ -340,7 +340,7 @@ frontier and distance map over the same optimization.
 A type's line names the curation that claims it, the derived count of enrolled
 strategies whose code reaches it, or both.
 
-- `DSAExperimentation.Algorithms.Graphs.ShortestPaths.ShortestPath` — named by the curated implementation relationship (DSAExperimentation/Algorithms/Graphs/ShortestPaths/ShortestPath.cs); reached by 26 enrolled strategies (derived)
+- `DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath` — named by the curated implementation relationship (DSAExperimentation/Relations/Graphs/ShortestPaths/ShortestPath.cs); reached by 26 enrolled strategies (derived)
 
 ## Experiments
 

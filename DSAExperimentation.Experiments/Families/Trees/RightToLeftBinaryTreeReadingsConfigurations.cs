@@ -1,11 +1,9 @@
-using DSAExperimentation.Algorithms.Graphs.Dags.Trees;
-using DSAExperimentation.DataStructures.Graphs;
-using DSAExperimentation.DataStructures.Graphs.Dags.Positional;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Bounded;
-using DSAExperimentation.DataStructures.Graphs.Positional;
 using DSAExperimentation.Experiments.Declarations;
+using DSAExperimentation.Relations.Graphs;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Bounded;
+using DSAExperimentation.Relations.Graphs.Acyclic.Positional;
+using DSAExperimentation.Relations.Graphs.Positional;
 
 namespace DSAExperimentation.Experiments.Families.Trees;
 

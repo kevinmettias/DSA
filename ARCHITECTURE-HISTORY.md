@@ -89,7 +89,7 @@ threw on ranges LeetCode's own limits allow.
 
 ## §10 `DisjointSet`
 
-Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#10-worked-example-datastructuresgraphsdagstreesforests).
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#10-worked-example-relationsgraphsacyclicforests).
 
 `Collections/DisjointSet` (60007b0f) was the first equivalence-class structure, and §10.3's
 namespace collision was the first time a non-generic type shared its folder's name. §10.4 predicted
@@ -135,7 +135,7 @@ own constraints read exactly as before.
 
 ## §12 `DepthFirstSearch`, and the third answer
 
-Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#12-worked-example-algorithmsgraphstraversaldepthfirstdepthfirstsearch).
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#12-worked-example-relationsgraphstraversaldepthfirstdepthfirstsearch).
 
 `Traversal/DepthFirstSearch` (60007b0f) was the first algorithm with no Representation axis, built
 entirely outside `Graph/**`. §12.3 first attributed its value-typed example to "the essay's own
@@ -223,7 +223,7 @@ one, and `DynamicArray`'s consumers needed only a `using`-line repoint.
 
 ## §15 and §16 Naming and failure reporting
 
-Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#15-worked-example-algorithmsgraphstopologicalsort).
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#15-worked-example-relationsgraphsacyclicorderings).
 
 §15.3 (5cebd437) recorded `TopologicalSort` as the first `Algorithms/` folder whose category and sole
 technique share a name. §16.3's first design (8b77a925) leaned on `ShortestPath.Dijkstra`/`.AStar`

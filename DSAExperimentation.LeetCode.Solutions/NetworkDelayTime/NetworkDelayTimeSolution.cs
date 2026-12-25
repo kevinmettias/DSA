@@ -1,10 +1,10 @@
-using DSAExperimentation.DataStructures.Graphs;
-using DSAExperimentation.Algorithms.Graphs.ShortestPaths;
+using DSAExperimentation.Relations.Graphs;
+using DSAExperimentation.Relations.Graphs.ShortestPaths;
 
 // LC 743's own directed, non-negative-weight edge list: Edges holds each node's out-edges as
 // (Weight, Target).
-using NetworkNode = DSAExperimentation.DataStructures.Graphs.Adjacency.WeightedAdjacencyNode<int>;
-using NetworkTopology = DSAExperimentation.DataStructures.Graphs.Adjacency.WeightedAdjacencyTopology<int>;
+using NetworkNode = DSAExperimentation.Relations.Graphs.Adjacency.WeightedAdjacencyNode<int>;
+using NetworkTopology = DSAExperimentation.Relations.Graphs.Adjacency.WeightedAdjacencyTopology<int>;
 
 namespace DSAExperimentation.LeetCode.Solutions.NetworkDelayTime;
 
@@ -150,7 +150,7 @@ internal static class NetworkDelayTimeSolution
         where TNode : class
         where TTopology : struct, IEdgeTopology<TNode, ListEdges<TNode, int>, int>
     {
-        DSAExperimentation.Algorithms.Graphs.ShortestPaths.BellmanFord.TryComputeDistances<
+        DSAExperimentation.Relations.Graphs.ShortestPaths.BellmanFord.TryComputeDistances<
             TNode, TTopology, ListEdges<TNode, int>, int>(vertices, source, out var distances);
 
         return DistancesToAnswer(vertices, distances);

@@ -1,6 +1,6 @@
 using DSAExperimentation.Domain.Mathematics.Topology;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.DisjointSets;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees;
 
 namespace DSAExperimentation.LeetCode.Solutions.DetectCyclesIn2DGrid;
 

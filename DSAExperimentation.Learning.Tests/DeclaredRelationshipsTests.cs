@@ -1,6 +1,6 @@
 using DSAExperimentation.Learning.Index;
 using DSAExperimentation.Learning.Model;
-using DSAExperimentation.Algorithms.Graphs.Reducing;
+using DSAExperimentation.Relations.Graphs.Reducing;
 
 namespace DSAExperimentation.Learning.Tests;
 
@@ -27,8 +27,8 @@ public sealed partial class DeclaredRelationshipsTests
         var rows = DeclaredRelationships.OfLibrary(typeof(Reduce).Assembly).ToList();
         var expected = new IndexRow(
             new IndexEnds(
-                "DSAExperimentation.Algorithms.Graphs.Dags.Trees.Ancestry.LowestCommonAncestor",
-                "DSAExperimentation.DataStructures.Graphs.Dags.Trees.ITreeTopology`2"),
+                "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Ancestry.LowestCommonAncestor",
+                "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.ITreeTopology`2"),
             RelationshipKind.Requires,
             EvidenceClass.Declared,
             DeclaredRelationships.ConstraintSource);

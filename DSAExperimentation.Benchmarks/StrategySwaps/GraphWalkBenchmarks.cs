@@ -1,7 +1,7 @@
-using DSAExperimentation.Algorithms.Graphs.Walking;
-using DSAExperimentation.DataStructures.Graphs;
 using DSAExperimentation.Experiments.Declarations;
 using DSAExperimentation.Experiments.Families.Graphs;
+using DSAExperimentation.Relations.Graphs;
+using DSAExperimentation.Relations.Graphs.Walking;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
 

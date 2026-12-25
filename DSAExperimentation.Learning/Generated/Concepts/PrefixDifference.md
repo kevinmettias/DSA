@@ -125,7 +125,7 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 - from: Range aggregation
 - to: Prefix difference
 - kind: refinement
-- implementations realizing Range aggregation: `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment.SegmentTree`2`, `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.FenwickTree`2`, `DSAExperimentation.DataStructures.Sequences.Aggregates.SparseTable`2`
+- implementations realizing Range aggregation: `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Segment.SegmentTree`2`, `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickTree`2`, `DSAExperimentation.DataStructures.Sequences.Aggregates.SparseTable`2`
 - implementations realizing Prefix difference: `DSAExperimentation.DataStructures.Sequences.Aggregates.PrefixSums`2`
 - evidence: DSAExperimentation.Benchmarks.ProblemSolutions.RangeSumQueryImmutableBenchmarks
 

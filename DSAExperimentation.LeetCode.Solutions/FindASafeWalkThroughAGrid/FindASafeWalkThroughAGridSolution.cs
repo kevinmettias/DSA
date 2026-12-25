@@ -1,7 +1,7 @@
 using DSAExperimentation.Domain.Mathematics.Topology;
-using DSAExperimentation.DataStructures.Graphs;
-using DSAExperimentation.DataStructures.Graphs.Grids;
-using DSAExperimentation.Algorithms.Graphs.ShortestPaths;
+using DSAExperimentation.Relations.Graphs;
+using DSAExperimentation.Relations.Graphs.Grids;
+using DSAExperimentation.Relations.Graphs.ShortestPaths;
 
 namespace DSAExperimentation.LeetCode.Solutions.FindASafeWalkThroughAGrid;
 

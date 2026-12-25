@@ -1,7 +1,7 @@
 using DSAExperimentation.DataStructures.Associative;
-using DSAExperimentation.DataStructures.Capabilities.OrderedSets;
 using DSAExperimentation.DataStructures.Sequences.Deques.Monotonic;
 using DSAExperimentation.Domain.Mathematics.Relation;
+using DSAExperimentation.Relations.Orders.OrderedSets;
 using DSAExperimentation.Relations.Orders.PriorityQueues;
 
 namespace DSAExperimentation.Tests.Domain.Mathematics.Relation;

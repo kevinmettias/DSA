@@ -1,6 +1,6 @@
-using DSAExperimentation.DataStructures.Graphs;
-using DSAExperimentation.Operations.Semirings;
 using DSAExperimentation.Domain.Mathematics.Measure;
+using DSAExperimentation.Operations.Semirings;
+using DSAExperimentation.Relations.Graphs;
 
 namespace DSAExperimentation.Tests.Domain.Mathematics.Measure;
 

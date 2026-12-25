@@ -1,6 +1,6 @@
-using DSAExperimentation.DataStructures.Capabilities.OrderedSets;
 using DSAExperimentation.Experiments.Declarations;
 using DSAExperimentation.Experiments.Families.OrderedSets;
+using DSAExperimentation.Relations.Orders.OrderedSets;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
 

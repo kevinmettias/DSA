@@ -1,6 +1,6 @@
 using DSAExperimentation.Benchmarks.Fixtures;
 using DSAExperimentation.LeetCode.Solutions.MinimumObstacleRemovalToReachCorner;
-using DSAExperimentation.DataStructures.Graphs.Grids;
+using DSAExperimentation.Relations.Graphs.Grids;
 
 namespace DSAExperimentation.Benchmarks.ProblemSolutions;
 

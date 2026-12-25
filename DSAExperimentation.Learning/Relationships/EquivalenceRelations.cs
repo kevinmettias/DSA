@@ -9,10 +9,10 @@ namespace DSAExperimentation.Learning.Relationships;
 internal static class EquivalenceRelationsRelationships
 {
     private const string ComponentsSource =
-        "DSAExperimentation/Algorithms/Graphs/Connectivity/ConnectedComponents.cs";
+        "DSAExperimentation/Relations/Graphs/Connectivity/ConnectedComponents.cs";
 
     private const string MutualReachabilitySource =
-        "DSAExperimentation/Algorithms/Graphs/Connectivity/StronglyConnectedComponents.cs";
+        "DSAExperimentation/Relations/Graphs/Connectivity/StronglyConnectedComponents.cs";
 
     internal static IReadOnlyList<Relationship> All { get; } =
     [

@@ -1,8 +1,7 @@
-using DSAExperimentation.Algorithms.Graphs.Dags.Trees.Ancestry;
-using DSAExperimentation.DataStructures.Capabilities.Ancestry;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees;
 using DSAExperimentation.Experiments.Declarations;
 using DSAExperimentation.Experiments.Families.Ancestry;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Ancestry;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
 

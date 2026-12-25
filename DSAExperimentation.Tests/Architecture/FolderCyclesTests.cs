@@ -10,8 +10,8 @@ public sealed partial class FolderCyclesTests
     public void AcrossFamilies_IgnoresACycleInsideOneFamily()
         => Assert.Empty(AcrossFamilies(
         [
-            new("Algorithms/Graphs/Walking", "Algorithms/Graphs/Reducing"),
-            new("Algorithms/Graphs/Reducing", "Algorithms/Graphs/Walking"),
+            new("Relations/Graphs/Walking", "Relations/Graphs/Reducing"),
+            new("Relations/Graphs/Reducing", "Relations/Graphs/Walking"),
         ]));
 
     [Fact]
@@ -49,11 +49,11 @@ public sealed partial class FolderCyclesTests
     [Fact]
     public void AcrossFamilies_FindsACycleThroughAMechanism()
         => Assert.Contains(
-            "Algorithms/Graphs/Reducing -> Mechanisms/Scheduling -> Algorithms/Graphs/Reducing",
+            "Relations/Graphs/Reducing -> Mechanisms/Scheduling -> Relations/Graphs/Reducing",
             AcrossFamilies(
             [
-                new("Algorithms/Graphs/Reducing", "Mechanisms/Scheduling"),
-                new("Mechanisms/Scheduling", "Algorithms/Graphs/Reducing"),
+                new("Relations/Graphs/Reducing", "Mechanisms/Scheduling"),
+                new("Mechanisms/Scheduling", "Relations/Graphs/Reducing"),
             ]));
 
     // The way back runs through a second folder of the read family, so no single pair of folders
@@ -61,11 +61,11 @@ public sealed partial class FolderCyclesTests
     [Fact]
     public void AcrossFamilies_FindsACycleThatReturnsThroughAnotherFolder()
         => Assert.Equal(
-            ["Domain/Games/Life -> DataStructures/Graph -> DataStructures/Graphs/Grids -> Domain/Games/Life"],
+            ["Domain/Games/Life -> DataStructures/Graph -> Relations/Graphs/Grids -> Domain/Games/Life"],
             AcrossFamilies(
             [
                 new("Domain/Games/Life", "DataStructures/Graph"),
-                new("DataStructures/Graph", "DataStructures/Graphs/Grids"),
-                new("DataStructures/Graphs/Grids", "Domain/Games/Life"),
+                new("DataStructures/Graph", "Relations/Graphs/Grids"),
+                new("Relations/Graphs/Grids", "Domain/Games/Life"),
             ]).Where(cycle => cycle.StartsWith("Domain/", StringComparison.Ordinal)));
 }

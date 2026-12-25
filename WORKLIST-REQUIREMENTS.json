@@ -990,21 +990,21 @@
           "status": "covered",
           "notes": "All six variants, each tested against an independent or exhaustive answer.",
           "evidence": [
-            "DSAExperimentation/Algorithms/Graphs/Matching/JonkerVolgenantAssignment.cs",
-            "DSAExperimentation/Algorithms/Graphs/Flow/MinCostFlow.cs",
+            "DSAExperimentation/Relations/Graphs/Matching/JonkerVolgenantAssignment.cs",
+            "DSAExperimentation/Relations/Graphs/Flow/MinCostFlow.cs",
             "DSAExperimentation/Algorithms/Sequences/Selection/MedianOfMedians.cs",
-            "DSAExperimentation/Algorithms/Graphs/ShortestPaths/IdaStar.cs",
-            "DSAExperimentation/Algorithms/Graphs/ShortestPaths/BidirectionalWeightedSearch.cs",
-            "DSAExperimentation/Algorithms/Graphs/Closure/TransitiveClosure.cs"
+            "DSAExperimentation/Relations/Graphs/ShortestPaths/IdaStar.cs",
+            "DSAExperimentation/Relations/Graphs/ShortestPaths/BidirectionalWeightedSearch.cs",
+            "DSAExperimentation/Relations/Graphs/Closure/TransitiveClosure.cs"
           ],
           "symbol": "JonkerVolgenantAssignment",
           "tests": [
-            "DSAExperimentation.Tests/Algorithms/Graphs/Matching/JonkerVolgenantTests.cs",
-            "DSAExperimentation.Tests/Algorithms/Graphs/Flow/MinCostFlowTests.cs",
+            "DSAExperimentation.Tests/Relations/Graphs/Matching/JonkerVolgenantTests.cs",
+            "DSAExperimentation.Tests/Relations/Graphs/Flow/MinCostFlowTests.cs",
             "DSAExperimentation.Tests/Algorithms/Sequences/Selection/MedianOfMediansTests.cs",
-            "DSAExperimentation.Tests/Algorithms/Graphs/ShortestPaths/IdaStarTests.cs",
-            "DSAExperimentation.Tests/Algorithms/Graphs/ShortestPaths/BidirectionalWeightedSearchTests.cs",
-            "DSAExperimentation.Tests/Algorithms/Graphs/ShortestPaths/ShortestPathGapTests.cs"
+            "DSAExperimentation.Tests/Relations/Graphs/ShortestPaths/IdaStarTests.cs",
+            "DSAExperimentation.Tests/Relations/Graphs/ShortestPaths/BidirectionalWeightedSearchTests.cs",
+            "DSAExperimentation.Tests/Relations/Graphs/ShortestPaths/ShortestPathGapTests.cs"
           ],
           "testSymbol": "JonkerVolgenantTests"
         },
@@ -1014,11 +1014,11 @@
           "status": "covered",
           "notes": "Transitive reduction, tested to preserve reachability.",
           "evidence": [
-            "DSAExperimentation/Algorithms/Graphs/Closure/TransitiveClosure.cs"
+            "DSAExperimentation/Relations/Graphs/Closure/TransitiveClosure.cs"
           ],
           "symbol": "TransitiveClosure",
           "tests": [
-            "DSAExperimentation.Tests/Algorithms/Graphs/ShortestPaths/ShortestPathGapTests.cs"
+            "DSAExperimentation.Tests/Relations/Graphs/ShortestPaths/ShortestPathGapTests.cs"
           ],
           "testSymbol": "ShortestPathGapTests"
         },
@@ -1042,13 +1042,13 @@
           "status": "covered",
           "notes": "IDA* and bidirectional weighted A*, tested against relaxation on random graphs.",
           "evidence": [
-            "DSAExperimentation/Algorithms/Graphs/ShortestPaths/IdaStar.cs",
-            "DSAExperimentation/Algorithms/Graphs/ShortestPaths/BidirectionalWeightedSearch.cs"
+            "DSAExperimentation/Relations/Graphs/ShortestPaths/IdaStar.cs",
+            "DSAExperimentation/Relations/Graphs/ShortestPaths/BidirectionalWeightedSearch.cs"
           ],
           "symbol": "IdaStar",
           "tests": [
-            "DSAExperimentation.Tests/Algorithms/Graphs/ShortestPaths/IdaStarTests.cs",
-            "DSAExperimentation.Tests/Algorithms/Graphs/ShortestPaths/BidirectionalWeightedSearchTests.cs"
+            "DSAExperimentation.Tests/Relations/Graphs/ShortestPaths/IdaStarTests.cs",
+            "DSAExperimentation.Tests/Relations/Graphs/ShortestPaths/BidirectionalWeightedSearchTests.cs"
           ],
           "testSymbol": "IdaStarTests"
         },
@@ -1064,21 +1064,21 @@
           "status": "covered",
           "notes": "All six variants, each tested against an independent or exhaustive answer.",
           "evidence": [
-            "DSAExperimentation/Algorithms/Graphs/Matching/JonkerVolgenantAssignment.cs",
-            "DSAExperimentation/Algorithms/Graphs/Flow/MinCostFlow.cs",
+            "DSAExperimentation/Relations/Graphs/Matching/JonkerVolgenantAssignment.cs",
+            "DSAExperimentation/Relations/Graphs/Flow/MinCostFlow.cs",
             "DSAExperimentation/Algorithms/Sequences/Selection/MedianOfMedians.cs",
-            "DSAExperimentation/Algorithms/Graphs/ShortestPaths/IdaStar.cs",
-            "DSAExperimentation/Algorithms/Graphs/ShortestPaths/BidirectionalWeightedSearch.cs",
-            "DSAExperimentation/Algorithms/Graphs/Closure/TransitiveClosure.cs"
+            "DSAExperimentation/Relations/Graphs/ShortestPaths/IdaStar.cs",
+            "DSAExperimentation/Relations/Graphs/ShortestPaths/BidirectionalWeightedSearch.cs",
+            "DSAExperimentation/Relations/Graphs/Closure/TransitiveClosure.cs"
           ],
           "symbol": "JonkerVolgenantAssignment",
           "tests": [
-            "DSAExperimentation.Tests/Algorithms/Graphs/Matching/JonkerVolgenantTests.cs",
-            "DSAExperimentation.Tests/Algorithms/Graphs/Flow/MinCostFlowTests.cs",
+            "DSAExperimentation.Tests/Relations/Graphs/Matching/JonkerVolgenantTests.cs",
+            "DSAExperimentation.Tests/Relations/Graphs/Flow/MinCostFlowTests.cs",
             "DSAExperimentation.Tests/Algorithms/Sequences/Selection/MedianOfMediansTests.cs",
-            "DSAExperimentation.Tests/Algorithms/Graphs/ShortestPaths/IdaStarTests.cs",
-            "DSAExperimentation.Tests/Algorithms/Graphs/ShortestPaths/BidirectionalWeightedSearchTests.cs",
-            "DSAExperimentation.Tests/Algorithms/Graphs/ShortestPaths/ShortestPathGapTests.cs"
+            "DSAExperimentation.Tests/Relations/Graphs/ShortestPaths/IdaStarTests.cs",
+            "DSAExperimentation.Tests/Relations/Graphs/ShortestPaths/BidirectionalWeightedSearchTests.cs",
+            "DSAExperimentation.Tests/Relations/Graphs/ShortestPaths/ShortestPathGapTests.cs"
           ],
           "testSymbol": "JonkerVolgenantTests"
         }
@@ -2030,9 +2030,9 @@
           "status": "covered",
           "notes": "Every named algorithm is computed: slicing trees, sequence pairs and annealing over them, force-directed, quadratic and min-cut placement, maze and channel routing, Kernighan-Lin and Fiduccia-Mattheyses, and Quine-McCluskey.",
           "evidence": [
-            "DSAExperimentation/Algorithms/Graphs/Cuts/HypergraphBisection.cs",
-            "DSAExperimentation/Algorithms/Graphs/Cuts/MinCutPlacement.cs",
-            "DSAExperimentation/Algorithms/Graphs/Laplacian/QuadraticPlacement.cs",
+            "DSAExperimentation/Relations/Graphs/Cuts/HypergraphBisection.cs",
+            "DSAExperimentation/Relations/Graphs/Cuts/MinCutPlacement.cs",
+            "DSAExperimentation/Relations/Graphs/Laplacian/QuadraticPlacement.cs",
             "DSAExperimentation/Algorithms/Search/LocalSearch/SimulatedAnnealing.cs",
             "DSAExperimentation/Algorithms/EDA/FloorplanAnnealing.cs",
             "DSAExperimentation/Algorithms/EDA/PlacementAndRouting.cs",
@@ -2043,9 +2043,9 @@
           ],
           "symbol": "HypergraphBisection",
           "tests": [
-            "DSAExperimentation.Tests/Algorithms/Graphs/Cuts/HypergraphBisectionTests.cs",
-            "DSAExperimentation.Tests/Algorithms/Graphs/Cuts/MinCutPlacementTests.cs",
-            "DSAExperimentation.Tests/Algorithms/Graphs/Laplacian/QuadraticPlacementTests.cs",
+            "DSAExperimentation.Tests/Relations/Graphs/Cuts/HypergraphBisectionTests.cs",
+            "DSAExperimentation.Tests/Relations/Graphs/Cuts/MinCutPlacementTests.cs",
+            "DSAExperimentation.Tests/Relations/Graphs/Laplacian/QuadraticPlacementTests.cs",
             "DSAExperimentation.Tests/Algorithms/Search/LocalSearch/SimulatedAnnealingTests.cs",
             "DSAExperimentation.Tests/Algorithms/EDA/FloorplanAnnealingTests.cs"
           ],
@@ -2107,7 +2107,7 @@
         },
         {
           "id": "r154",
-          "sourceText": "Homes: `Domain/Computing/Circuits` for the facts, the circuit DAG in `DataStructures/Graphs`, `Algorithms/EDA` for the placement/routing/partitioning engines, and HLS as a lowering mechanism.",
+          "sourceText": "Homes: `Domain/Computing/Circuits` for the facts, the circuit DAG in `Relations/Graphs`, `Algorithms/EDA` for the placement/routing/partitioning engines, and HLS as a lowering mechanism.",
           "status": "context",
           "notes": "Says what kind of circuits belong here and where the files go; the other requirements of this objective carry the content."
         },
@@ -4841,7 +4841,7 @@
           ],
           "symbol": "AutomataAlgorithms",
           "tests": [
-            "DSAExperimentation.Tests/DataStructures/Graphs/Automata/AutomataLawTests.cs",
+            "DSAExperimentation.Tests/Relations/Graphs/Automata/AutomataLawTests.cs",
             "DSAExperimentation.Tests/Domain/Mathematics/Category/TreeAutomatonTests.cs"
           ],
           "testSymbol": "AutomataLawTests"
@@ -4863,7 +4863,7 @@
           ],
           "symbol": "SyntacticMonoid",
           "tests": [
-            "DSAExperimentation.Tests/DataStructures/Graphs/Automata/AutomataLawTests.cs"
+            "DSAExperimentation.Tests/Relations/Graphs/Automata/AutomataLawTests.cs"
           ],
           "testSymbol": "AutomataLawTests"
         },
@@ -4926,7 +4926,7 @@
           ],
           "symbol": "SyntacticMonoid",
           "tests": [
-            "DSAExperimentation.Tests/DataStructures/Graphs/Automata/AutomataLawTests.cs"
+            "DSAExperimentation.Tests/Relations/Graphs/Automata/AutomataLawTests.cs"
           ],
           "testSymbol": "AutomataLawTests"
         },
@@ -5076,11 +5076,11 @@
           "status": "covered",
           "notes": "Implemented Lengauer-Tarjan immediate dominators and verified against iterative dominators.",
           "evidence": [
-            "DSAExperimentation/Algorithms/Graphs/Compilers/CompilerAnalyses.cs"
+            "DSAExperimentation/Relations/Graphs/Dominance/LengauerTarjan.cs"
           ],
           "symbol": "LengauerTarjan",
           "tests": [
-            "DSAExperimentation.Tests/Algorithms/Graphs/Compilers/W20CompilerOsTests.cs"
+            "DSAExperimentation.Tests/Relations/Graphs/Dominance/W20CompilerOsTests.cs"
           ],
           "testSymbol": "W20CompilerOsTests"
         },
@@ -5482,13 +5482,13 @@
           "notes": "A Kekulé structure is a perfect matching of the molecular graph: the structures of any molecule are counted and each bond's Pauling order is the share of the structures using it, checked against benzene, naphthalene, the ladders and the carbon cage of sixty atoms.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Category/CountingComplexity.cs",
-            "DSAExperimentation/Algorithms/Graphs/Matching/PerfectMatchings.cs",
+            "DSAExperimentation/Relations/Graphs/Matching/PerfectMatchings.cs",
             "DSAExperimentation/Domain/Science/Chemistry/KekuleStructures.cs"
           ],
           "symbol": "PerfectMatchings",
           "tests": [
             "DSAExperimentation.Tests/Domain/Mathematics/Category/CountingComplexityTests.cs",
-            "DSAExperimentation.Tests/Algorithms/Graphs/Matching/PerfectMatchingsTests.cs",
+            "DSAExperimentation.Tests/Relations/Graphs/Matching/PerfectMatchingsTests.cs",
             "DSAExperimentation.Tests/Domain/Science/Chemistry/KekuleStructuresTests.cs"
           ],
           "testSymbol": "KekuleStructuresTests"

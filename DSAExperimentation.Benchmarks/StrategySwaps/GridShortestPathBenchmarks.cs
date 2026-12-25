@@ -1,7 +1,6 @@
-using DSAExperimentation.Algorithms.Graphs.ShortestPaths.Grids;
-using DSAExperimentation.DataStructures.Graphs.Grids;
 using DSAExperimentation.Experiments.Declarations;
 using DSAExperimentation.Experiments.Families.Graphs;
+using DSAExperimentation.Relations.Graphs.Grids;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
 

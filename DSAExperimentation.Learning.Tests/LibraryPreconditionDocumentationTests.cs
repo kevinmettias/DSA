@@ -9,7 +9,7 @@ public sealed partial class LibraryPreconditionDocumentationTests
 {
     private static readonly Dictionary<string, string[]> ExpectedPreconditions = new(StringComparer.Ordinal)
     {
-        ["DSAExperimentation/Algorithms/Graphs/Traversal/DepthFirst/DepthFirstSearch.cs"] =
+        ["DSAExperimentation/Relations/Graphs/Traversal/DepthFirst/DepthFirstSearch.cs"] =
             ["Precondition law: successors must produce a finite reachable set from start", "unchecked-precondition shape"],
         ["DSAExperimentation/Domain/Mathematics/Algebra/Rings/LeastCommonMultiple.cs"] =
             ["Precondition law: the answer must fit in Integer", "wraps silently rather than throwing"],
@@ -17,19 +17,19 @@ public sealed partial class LibraryPreconditionDocumentationTests
             ["Precondition law", "Candidates must eventually stop offering legal"],
         ["DSAExperimentation/Algorithms/Sequences/Sorting/MergeSort.cs"] =
             ["No precondition law analogous to BinarySearch's sortedness", "postcondition, not an assumed input"],
-        ["DSAExperimentation/Algorithms/Graphs/Bipartiteness/BipartiteCheck.cs"] =
+        ["DSAExperimentation/Relations/Graphs/Bipartiteness/BipartiteCheck.cs"] =
             ["Two unenforced preconditions", "caller's adjacency is symmetric"],
-        ["DSAExperimentation/Algorithms/Graphs/Connectivity/BridgesAndArticulationPoints.cs"] =
+        ["DSAExperimentation/Relations/Graphs/Connectivity/BridgesAndArticulationPoints.cs"] =
             ["documented away as an unenforced precondition", "symmetric edge back to the immediate parent"],
-        ["DSAExperimentation/Algorithms/Graphs/Connectivity/StronglyConnectedComponents.cs"] =
+        ["DSAExperimentation/Relations/Graphs/Connectivity/StronglyConnectedComponents.cs"] =
             ["Unenforced precondition", "nodes must include a representative from"],
-        ["DSAExperimentation/Algorithms/Graphs/MinimumSpanningTrees/MinimumSpanningTree.cs"] =
+        ["DSAExperimentation/Relations/Graphs/MinimumSpanningTrees/MinimumSpanningTree.cs"] =
             ["incomplete-vertices precondition violation", "same \"unchecked precondition\" treatment"],
         ["DSAExperimentation/Domain/Mathematics/Algebra/Rings/GreatestCommonDivisor.cs"] =
             ["Precondition law, unchecked", "Integer.MinValue has no magnitude"],
         ["DSAExperimentation/DataStructures/Associative/IParetoOrder.cs"] =
             ["Precondition law, unchecked", "strict partial order"],
-        ["DSAExperimentation/DataStructures/Graphs/Dags/Trees/Binary/Segment/SegmentTree.cs"] =
+        ["DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Binary/Segment/SegmentTree.cs"] =
             ["unenforced precondition laws", "TOperation.Combine must be associative"],
         ["DSAExperimentation/DataStructures/Sequences/Deques/Monotonic/MinMaxWindow.cs"] =
             ["Precondition law, unchecked", "positions are pushed in non-decreasing order"],
@@ -39,9 +39,9 @@ public sealed partial class LibraryPreconditionDocumentationTests
             ["IBucketKey's precondition law", "Memory is one bucket per key"],
         ["DSAExperimentation/Relations/Orders/PriorityQueues/IBucketKey.cs"] =
             ["both are precondition laws", "every key must be non-negative"],
-        ["DSAExperimentation/Algorithms/Graphs/Dags/Trees/Folding/BinarySlotFold.cs"] =
+        ["DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Binary/Folding/BinarySlotFold.cs"] =
             ["Trusted precondition: IBinaryChildSlotsSource promises slot access, not a tree", "acyclicity and unique ancestry"],
-        ["DSAExperimentation/DataStructures/Graphs/Dags/Trees/IBinaryChildSlots.cs"] =
+        ["DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Binary/IBinaryChildSlots.cs"] =
             ["trusted precondition", "cyclic graph"],
         ["DSAExperimentation/Algorithms/Sequences/Searching/BinarySearch.cs"] =
             ["unchecked precondition", "already sorted"],
@@ -53,83 +53,83 @@ public sealed partial class LibraryPreconditionDocumentationTests
             ["Precondition law, unchecked", "non-decreasing order"],
         ["DSAExperimentation/DataStructures/Sequences/Aggregates/PrefixSums.cs"] =
             ["TOperation must be a group", "precondition that is the caller's"],
-        ["DSAExperimentation/DataStructures/Graphs/Dags/Trees/Forests/FenwickTree.cs"] =
+        ["DSAExperimentation/Relations/Graphs/Acyclic/Forests/Fenwick/FenwickTree.cs"] =
             ["TOperation must be an abelian group", "Unenforced precondition law"],
-        ["DSAExperimentation/Algorithms/Graphs/TopologicalSort/TopologicalSort.cs"] =
+        ["DSAExperimentation/Relations/Graphs/Acyclic/Orderings/TopologicalSort.cs"] =
             ["precondition is unenforced", "missing ancestor"],
         ["DSAExperimentation/Algorithms/Search/DynamicProgramming/Memoizer.cs"] =
             ["Unchecked precondition", "well-founded"],
         ["DSAExperimentation/Algorithms/Search/DynamicProgramming/DenseMemoizer.cs"] =
             ["states must be well-founded", "IndexOutOfRangeException"],
-        ["DSAExperimentation/DataStructures/Graphs/Dags/Trees/Binary/BinaryTreeTopology.cs"] =
+        ["DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Binary/BinaryTreeTopology.cs"] =
             ["claim is the caller's precondition", "unique ancestry"],
-        ["DSAExperimentation/DataStructures/Graphs/Dags/Trees/ITreeTopology.cs"] =
+        ["DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/ITreeTopology.cs"] =
             ["unique ancestry", "caller's precondition"],
-        ["DSAExperimentation/DataStructures/Graphs/Dags/Trees/Forests/DisjointSet.cs"] =
+        ["DSAExperimentation/Relations/Graphs/Acyclic/Forests/DisjointSets/DisjointSet.cs"] =
             ["unchecked-by-this-type precondition", "out-of-range"],
         ["DSAExperimentation/DataStructures/Sequences/Text/SuffixArrayIndex.cs"] =
             ["unenforced precondition", "same one"],
-        ["DSAExperimentation/DataStructures/Graphs/Automata/SuffixAutomaton.cs"] =
+        ["DSAExperimentation/Relations/Graphs/Automata/SuffixAutomaton.cs"] =
             ["precondition like BinarySearch's sortedness", "no public method here mutates state"],
         ["DSAExperimentation/DataStructures/Sequences/Text/RollingHash.cs"] =
             ["unenforced precondition", "same shape as BinarySearch"],
-        ["DSAExperimentation/Algorithms/Graphs/Dags/Trees/Reducing/IBinaryOrderStrategy.cs"] =
+        ["DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Binary/Reducing/IBinaryOrderStrategy.cs"] =
             ["BinaryTreeForm's slots", "caller's precondition for a"],
-        ["DSAExperimentation/Algorithms/Graphs/ShortestPaths/ShortestPath.DecreaseKey.cs"] =
+        ["DSAExperimentation/Relations/Graphs/ShortestPaths/ShortestPath.DecreaseKey.cs"] =
             ["non-negative weights are the caller's precondition"],
         ["DSAExperimentation/Algorithms/Sequences/SlidingWindow/SlidingWindowSteps.cs"] =
             ["states the monotonicity law", "caller's precondition"],
         ["DSAExperimentation/DataStructures/Capabilities/Windows/IWindowAggregate.cs"] =
             ["a precondition, unchecked", "after pushes at non-decreasing positions"],
-        ["DSAExperimentation/DataStructures/Graphs/Dags/IDagSuccessors.cs"] =
+        ["DSAExperimentation/Relations/Graphs/Acyclic/IDagSuccessors.cs"] =
             ["construction-preserved, validated, or the caller's precondition"],
-        ["DSAExperimentation/DataStructures/Graphs/Dags/IDagTopology.cs"] =
+        ["DSAExperimentation/Relations/Graphs/Acyclic/IDagTopology.cs"] =
             ["caller's precondition"],
-        ["DSAExperimentation/DataStructures/Graphs/Dags/Trees/Binary/Search/FindClosest.cs"] =
+        ["DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Binary/Search/FindClosest.cs"] =
             ["Precondition: root, if non-null, roots a validly BST-ordered tree"],
-        ["DSAExperimentation/DataStructures/Graphs/Dags/Trees/Binary/Search/Treap.cs"] =
+        ["DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Binary/Search/Balanced/Treap.cs"] =
             ["adversarial priority stream could degrade it", "caller's precondition"],
-        ["DSAExperimentation/DataStructures/Graphs/Dags/Trees/Binary/SlotTreeAsRightToLeftBinaryTree.cs"] =
+        ["DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Binary/SlotTreeAsRightToLeftBinaryTree.cs"] =
             ["validated at construction", "caller's precondition for BinaryTreeNode nodes"],
-        ["DSAExperimentation/DataStructures/Graphs/ITrySuccessor.cs"] =
+        ["DSAExperimentation/Relations/Graphs/ITrySuccessor.cs"] =
             ["Termination is the caller's precondition", "Nothing", "requires false ever to be reached"],
-        ["DSAExperimentation/DataStructures/Graphs/Dags/Trees/IParentStep.cs"] =
+        ["DSAExperimentation/Relations/Graphs/Acyclic/Forests/IParentStep.cs"] =
             ["this interface itself states only the caller's precondition"],
-        ["DSAExperimentation/DataStructures/Graphs/Dags/Trees/ParentChain.cs"] =
+        ["DSAExperimentation/Relations/Graphs/Acyclic/Forests/ParentChain.cs"] =
             ["acyclicity is the caller's precondition", "realize construction-preserved by arithmetic"],
-        ["DSAExperimentation/DataStructures/Graphs/Dags/Trees/ITreeSuccessors.cs"] =
+        ["DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/ITreeSuccessors.cs"] =
             ["construction-preserved, validated, or the caller's precondition"],
-        ["DSAExperimentation/DataStructures/Graphs/Dags/Trees/Quad/QuadTreeGrid.cs"] =
+        ["DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Quad/QuadTreeGrid.cs"] =
             ["Presumes what QuadTreeNode's own invariant promises", "caller's precondition"],
-        ["DSAExperimentation/DataStructures/Graphs/Dags/Trees/Quad/QuadTreeNode.cs"] =
+        ["DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Quad/QuadTreeNode.cs"] =
             ["by the caller's precondition, QuadTreeGrid presumes it"],
-        ["DSAExperimentation/DataStructures/Graphs/Dags/Trees/Quad/QuadTreeSuccessors.cs"] =
+        ["DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Quad/QuadTreeSuccessors.cs"] =
             ["tree promise is trusted", "caller's precondition"],
-        ["DSAExperimentation/DataStructures/Graphs/Dags/Trees/RootedTreeTopology.cs"] =
+        ["DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/RootedTreeTopology.cs"] =
             ["claim is the caller's precondition"],
-        ["DSAExperimentation/DataStructures/Graphs/Dags/Trees/SlotTreeSuccessors.cs"] =
+        ["DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Binary/SlotTreeSuccessors.cs"] =
             ["BinaryTreeForm's slots", "caller's precondition"],
-        ["DSAExperimentation/DataStructures/Graphs/Dags/Trees/StaticTreeSuccessors.cs"] =
+        ["DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/StaticTreeSuccessors.cs"] =
             ["validated, or the caller's precondition"],
-        ["DSAExperimentation/DataStructures/Graphs/Dags/Trees/Tries/BinarySlots.cs"] =
+        ["DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Tries/BinarySlots.cs"] =
             ["any other is the caller's precondition broken"],
-        ["DSAExperimentation/DataStructures/Graphs/Dags/Trees/Tries/BitTrie.cs"] =
+        ["DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Tries/BitTrie.cs"] =
             ["Precondition: Count > 0", "shared with CountedBitTrie"],
-        ["DSAExperimentation/DataStructures/Graphs/Dags/Trees/Tries/CountedBitTrie.cs"] =
+        ["DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Tries/CountedBitTrie.cs"] =
             ["Precondition: Count > 0", "shared with BitTrie"],
-        ["DSAExperimentation/DataStructures/Graphs/Dags/Trees/Tries/ILetteredTrieChildStore.cs"] =
+        ["DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Tries/ILetteredTrieChildStore.cs"] =
             ["caller's precondition to keep"],
-        ["DSAExperimentation/DataStructures/Graphs/Dags/Trees/Tries/MaxXorWalk.cs"] =
+        ["DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Tries/MaxXorWalk.cs"] =
             ["Precondition: the root holds a value", "walk holds one (see the precondition)"],
-        ["DSAExperimentation/DataStructures/Graphs/Dags/Trees/Tries/PooledCountedBitTrie.cs"] =
+        ["DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Tries/PooledCountedBitTrie.cs"] =
             ["Precondition: Count > 0", "node's count is the sum of its children's"],
-        ["DSAExperimentation/DataStructures/Graphs/Dags/Trees/Tries/TwoFieldBitTrie.cs"] =
+        ["DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Tries/TwoFieldBitTrie.cs"] =
             ["Precondition: Count > 0", "Every Insert walks all 32 levels"],
-        ["DSAExperimentation/DataStructures/Graphs/IDenseVertices.cs"] =
+        ["DSAExperimentation/Relations/Graphs/IDenseVertices.cs"] =
             ["a vertex outside the universe is the caller's precondition"],
-        ["DSAExperimentation/DataStructures/Graphs/Properties/DenseVertexMap.cs"] =
+        ["DSAExperimentation/Relations/Graphs/Properties/DenseVertexMap.cs"] =
             ["A vertex outside the universe is the caller's precondition"],
-        ["DSAExperimentation/DataStructures/Graphs/Properties/DenseVertexSet.cs"] =
+        ["DSAExperimentation/Relations/Graphs/Properties/DenseVertexSet.cs"] =
             ["the universe is the caller's precondition"],
         ["DSAExperimentation/Domain/Mathematics/Relation/ProgramSemantics.cs"] =
             ["weakest precondition for postcondition", "Weakest preconditions for while need a loop invariant"],
@@ -139,25 +139,25 @@ public sealed partial class LibraryPreconditionDocumentationTests
             ["outside that range is the caller's precondition violation"],
         ["DSAExperimentation/Algorithms/Geometry/ConvexHull.cs"] =
             ["range precondition", "chain is built in one array"],
-        ["DSAExperimentation/Algorithms/Graphs/Reducing/Reduce.Binary.cs"] =
+        ["DSAExperimentation/Relations/Graphs/Reducing/Reduce.Binary.cs"] =
             ["caller's trusted tree precondition", "cyclic graph satisfying the slot interface"],
-        ["DSAExperimentation/Algorithms/Graphs/ShortestPaths/BellmanFord.cs"] =
+        ["DSAExperimentation/Relations/Graphs/ShortestPaths/BellmanFord.cs"] =
             ["same precondition shape TopologicalSort.TrySort has"],
-        ["DSAExperimentation/Algorithms/Graphs/ShortestPaths/DenseDistanceMatrix.cs"] =
+        ["DSAExperimentation/Relations/Graphs/ShortestPaths/DenseDistanceMatrix.cs"] =
             ["A dense universe answers a negative index for a vertex it does not have"],
         ["DSAExperimentation/Algorithms/Search/BranchAndBound/BranchAndBoundSteps.cs"] =
             ["unchecked-precondition shape as BinarySearch's sortedness"],
         ["DSAExperimentation/Algorithms/Search/GameSearch/SymmetricTranspositionTable.cs"] =
             ["a precondition the witness's per-game laws check, not this table"],
-        ["DSAExperimentation/DataStructures/Graphs/Dags/Trees/Binary/Search/BinarySearchTree.cs"] =
+        ["DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Binary/Search/BinarySearchTree.cs"] =
             ["precondition", "Self-balancing is out of scope here"],
-        ["DSAExperimentation/DataStructures/Graphs/Dags/Trees/Binary/SlotTreeAsBinaryTree.cs"] =
+        ["DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Binary/SlotTreeAsBinaryTree.cs"] =
             ["precondition for BinaryTreeNode nodes", "hand-wired or built by"],
-        ["DSAExperimentation/DataStructures/Graphs/Dags/Trees/IBinaryChildSlotsSource.cs"] =
+        ["DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Binary/IBinaryChildSlotsSource.cs"] =
             ["caller's tree precondition", "validated tree capability (IBinaryTree or ITreeTopology)"],
-        ["DSAExperimentation/DataStructures/Graphs/Dags/Trees/TreeShapeCheck.cs"] =
+        ["DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/TreeShapeCheck.cs"] =
             ["which rules out cycles. It is a precondition", "every vertex reachable from it"],
-        ["DSAExperimentation/DataStructures/Graphs/Dags/Trees/Tries/SuffixTree.cs"] =
+        ["DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Tries/SuffixTree.cs"] =
             ["precondition, the same shape as RollingHash's own cross-instance lane/comparer law"],
         ["DSAExperimentation/DataStructures/RangeBounds.cs"] =
             ["Shared index/range precondition checks"],

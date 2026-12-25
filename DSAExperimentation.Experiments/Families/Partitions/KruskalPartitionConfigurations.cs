@@ -1,9 +1,10 @@
-using DSAExperimentation.Algorithms.Graphs.Connectivity;
-using DSAExperimentation.Algorithms.Graphs.MinimumSpanningTrees;
-using DSAExperimentation.DataStructures.Graphs;
-using DSAExperimentation.DataStructures.Graphs.Adjacency;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests;
 using DSAExperimentation.Experiments.Declarations;
+using DSAExperimentation.Relations.Equivalences;
+using DSAExperimentation.Relations.Graphs;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.DisjointSets;
+using DSAExperimentation.Relations.Graphs.Adjacency;
+using DSAExperimentation.Relations.Graphs.Connectivity;
+using DSAExperimentation.Relations.Graphs.MinimumSpanningTrees;
 
 namespace DSAExperimentation.Experiments.Families.Partitions;
 

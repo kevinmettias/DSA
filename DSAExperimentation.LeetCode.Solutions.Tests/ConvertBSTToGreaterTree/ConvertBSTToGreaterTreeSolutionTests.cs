@@ -1,5 +1,5 @@
 using DSAExperimentation.LeetCode.Solutions.ConvertBSTToGreaterTree;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary;
 
 namespace DSAExperimentation.LeetCode.Solutions.Tests.ConvertBSTToGreaterTree;
 

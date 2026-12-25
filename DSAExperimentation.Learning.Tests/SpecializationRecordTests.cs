@@ -1,6 +1,6 @@
 using DSAExperimentation.Learning.Model;
 using DSAExperimentation.Learning.Tests.Concepts;
-using DSAExperimentation.Algorithms.Graphs.Reducing;
+using DSAExperimentation.Relations.Graphs.Reducing;
 
 namespace DSAExperimentation.Learning.Tests;
 

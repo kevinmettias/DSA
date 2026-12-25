@@ -1,7 +1,7 @@
 using DSAExperimentation.DataStructures.Associative;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search;
-using DSAExperimentation.Algorithms.Graphs.Reducing;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Search;
+using DSAExperimentation.Relations.Graphs.Reducing;
 
 namespace DSAExperimentation.LeetCode.Solutions.DesignMovieRentalSystem;
 

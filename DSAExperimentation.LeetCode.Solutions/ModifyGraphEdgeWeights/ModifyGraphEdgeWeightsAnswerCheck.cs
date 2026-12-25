@@ -1,7 +1,7 @@
-using DSAExperimentation.DataStructures.Graphs;
-using DSAExperimentation.Algorithms.Graphs.ShortestPaths;
-using CheckedNode = DSAExperimentation.DataStructures.Graphs.Adjacency.WeightedAdjacencyNode<long>;
-using CheckedTopology = DSAExperimentation.DataStructures.Graphs.Adjacency.WeightedAdjacencyTopology<long>;
+using DSAExperimentation.Relations.Graphs;
+using DSAExperimentation.Relations.Graphs.ShortestPaths;
+using CheckedNode = DSAExperimentation.Relations.Graphs.Adjacency.WeightedAdjacencyNode<long>;
+using CheckedTopology = DSAExperimentation.Relations.Graphs.Adjacency.WeightedAdjacencyTopology<long>;
 
 namespace DSAExperimentation.LeetCode.Solutions.ModifyGraphEdgeWeights;
 

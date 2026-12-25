@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
-using DSAExperimentation.Algorithms.Graphs.Traversal.TopDown;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary;
+using DSAExperimentation.Relations.Graphs.Traversal.TopDown;
 
 namespace DSAExperimentation.LeetCode.Solutions.CountGoodNodesInBinaryTree;
 

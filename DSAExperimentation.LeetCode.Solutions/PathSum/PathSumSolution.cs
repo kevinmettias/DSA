@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
-using DSAExperimentation.Algorithms.Graphs.Dags.Trees.Paths;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Paths;
 
 namespace DSAExperimentation.LeetCode.Solutions.PathSum;
 
@@ -19,7 +19,7 @@ internal static class PathSumSolution
             : HasPathSumByRecursion(node.Left, targetSum - node.Value) ||
               HasPathSumByRecursion(node.Right, targetSum - node.Value));
 
-    // This repo's own root-to-leaf path enumerator - Algorithms/Graphs/Paths'
+    // This repo's own root-to-leaf path enumerator - Relations/Graphs/Paths'
     // AllRootToLeafPaths, already exactly "every path from root to a leaf" - so the
     // puzzle reduces to "does any of them sum to target".
     public static bool HasPathSumByPathEnumeration(BinaryTreeNode<int>? root, int targetSum) =>

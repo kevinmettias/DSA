@@ -1,10 +1,10 @@
+using DSAExperimentation.Algorithms.Ranges;
 using DSAExperimentation.DataStructures.Capabilities.RangeQueries;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests;
 using DSAExperimentation.DataStructures.Sequences.Aggregates;
 using DSAExperimentation.Domain.Mathematics.Algebra.Monoids;
 using DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups;
-using DSAExperimentation.Algorithms.Ranges;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Segment;
 
 namespace DSAExperimentation.Tests.Algorithms.Ranges;
 

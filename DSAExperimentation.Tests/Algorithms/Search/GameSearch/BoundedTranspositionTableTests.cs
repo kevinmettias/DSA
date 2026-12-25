@@ -1,5 +1,5 @@
 using DSAExperimentation.Algorithms.Search.GameSearch;
-using DSAExperimentation.DataStructures.Graphs.Properties;
+using DSAExperimentation.Relations.Graphs.Properties;
 
 namespace DSAExperimentation.Tests.Algorithms.Search.GameSearch;
 

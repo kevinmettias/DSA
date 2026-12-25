@@ -1,6 +1,6 @@
-using DSAExperimentation.DataStructures.Associative;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees;
 using DSAExperimentation.Algorithms.Sequences.Sorting;
+using DSAExperimentation.DataStructures.Associative;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees;
 
 namespace DSAExperimentation.LeetCode.Solutions.KthSmallestPathXORSum;
 

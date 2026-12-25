@@ -1,10 +1,10 @@
 using DSAExperimentation.Algorithms.Sequences.Scans;
 using DSAExperimentation.DataStructures.Capabilities.RangeQueries;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment;
 using DSAExperimentation.DataStructures.Sequences.Aggregates;
 using DSAExperimentation.Domain.Mathematics.Algebra.Monoids;
 using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 using DSAExperimentation.Operations.Monoids;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Segment;
 using DSAExperimentation.Tests.Operations.Fixtures;
 using DSAExperimentation.Values.Numbers;
 

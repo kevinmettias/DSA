@@ -1,9 +1,9 @@
-using DSAExperimentation.DataStructures.Graphs;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests;
-using DSAExperimentation.Algorithms.Graphs.Bipartiteness;
-using DSAExperimentation.Algorithms.Graphs.Reducing;
-using GroupNode = DSAExperimentation.DataStructures.Graphs.Adjacency.AdjacencyNode;
-using GroupTopology = DSAExperimentation.DataStructures.Graphs.Adjacency.AdjacencyTopology;
+using DSAExperimentation.Relations.Graphs;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.DisjointSets;
+using DSAExperimentation.Relations.Graphs.Bipartiteness;
+using DSAExperimentation.Relations.Graphs.Reducing;
+using GroupNode = DSAExperimentation.Relations.Graphs.Adjacency.AdjacencyNode;
+using GroupTopology = DSAExperimentation.Relations.Graphs.Adjacency.AdjacencyTopology;
 
 namespace DSAExperimentation.LeetCode.Solutions.DivideNodesIntoTheMaximumNumberOfGroups;
 
@@ -220,7 +220,7 @@ internal static class DivideNodesIntoTheMaximumNumberOfGroupsSolution
     }
 
     // This repo's own answer, one primitive per part of the shape:
-    // Algorithms.Graphs.Bipartiteness.BipartiteCheck is already the multi-root
+    // Relations.Graphs.Bipartiteness.BipartiteCheck is already the multi-root
     // 2-coloring (the same composition PossibleBipartitionSolution uses for LC
     // 886), KeyedDisjointSet<int> groups nodes into components by union over the
     // edges, and Reduce.Graph in BreadthFirstReduceOrder with

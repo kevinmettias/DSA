@@ -1,8 +1,8 @@
 using DSAExperimentation.DataStructures.Capabilities.SubstringIndexes;
-using DSAExperimentation.DataStructures.Graphs.Automata;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries;
 using DSAExperimentation.DataStructures.Sequences.Text;
 using DSAExperimentation.Experiments.Declarations;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries;
+using DSAExperimentation.Relations.Graphs.Automata;
 
 namespace DSAExperimentation.Experiments.Families.SubstringIndexes;
 

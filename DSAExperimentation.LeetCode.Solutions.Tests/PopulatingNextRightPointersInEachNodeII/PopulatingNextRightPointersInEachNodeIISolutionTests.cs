@@ -1,6 +1,6 @@
-using DSAExperimentation.LeetCode.Solutions.PopulatingNextRightPointersInEachNodeII;
 using DSAExperimentation.DataStructures.Associative;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
+using DSAExperimentation.LeetCode.Solutions.PopulatingNextRightPointersInEachNodeII;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary;
 
 namespace DSAExperimentation.LeetCode.Solutions.Tests.PopulatingNextRightPointersInEachNodeII;
 

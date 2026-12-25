@@ -9,7 +9,7 @@ namespace DSAExperimentation.Learning.Relationships;
 internal static class PrefixAndSuffixIndexingRelationships
 {
     private const string SuffixTreeSource =
-        "DSAExperimentation/DataStructures/Graphs/Dags/Trees/Tries/SuffixTree.cs";
+        "DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Tries/SuffixTree.cs";
 
     internal static IReadOnlyList<Relationship> All { get; } =
     [

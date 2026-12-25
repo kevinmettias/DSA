@@ -1,8 +1,8 @@
-using DSAExperimentation.Algorithms.Graphs.ShortestPaths;
-using DSAExperimentation.DataStructures.Graphs.Grids;
-using DSAExperimentation.DataStructures.Graphs.ShortestPaths;
 using DSAExperimentation.Domain.Mathematics.Topology;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps;
+using DSAExperimentation.Relations.Graphs.Grids;
+using DSAExperimentation.Relations.Graphs.ShortestPaths;
+using DSAExperimentation.Relations.Orders.PriorityQueues;
 
 using RepoCellQueue = DSAExperimentation.DataStructures.Sequences.Deques.Queues.Queue<(int Row, int Col)>;
 

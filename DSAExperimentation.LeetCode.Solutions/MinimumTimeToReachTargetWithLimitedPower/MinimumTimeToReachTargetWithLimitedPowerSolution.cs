@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures.Graphs;
-using DSAExperimentation.Algorithms.Graphs.ShortestPaths;
+using DSAExperimentation.Relations.Graphs;
+using DSAExperimentation.Relations.Graphs.ShortestPaths;
 
 namespace DSAExperimentation.LeetCode.Solutions.MinimumTimeToReachTargetWithLimitedPower;
 
@@ -117,7 +117,7 @@ internal static class MinimumTimeToReachTargetWithLimitedPowerSolution
         return adjacency;
     }
 
-    // Composed: this repo's own Dijkstra (Algorithms.Graphs.ShortestPaths.ShortestPath)
+    // Composed: this repo's own Dijkstra (Relations.Graphs.ShortestPaths.ShortestPath)
     // over PowerStateGraph's eagerly-wired state nodes, in place of the
     // baseline's hand-rolled BCL priority queue - the same swap
     // NetworkRecoveryPathwaysSolution's two arms make around

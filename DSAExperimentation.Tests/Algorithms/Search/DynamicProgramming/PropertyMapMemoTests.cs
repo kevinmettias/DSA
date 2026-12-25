@@ -1,6 +1,6 @@
 using DSAExperimentation.Algorithms.Search.DynamicProgramming;
-using DSAExperimentation.DataStructures.Graphs.Properties;
-using DSAExperimentation.Tests.DataStructures.Graphs.Fixtures;
+using DSAExperimentation.Relations.Graphs.Properties;
+using DSAExperimentation.Tests.Relations.Graphs.Fixtures;
 
 namespace DSAExperimentation.Tests.Algorithms.Search.DynamicProgramming;
 

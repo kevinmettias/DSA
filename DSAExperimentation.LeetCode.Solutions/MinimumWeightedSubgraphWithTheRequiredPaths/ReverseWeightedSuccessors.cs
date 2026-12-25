@@ -1,21 +1,21 @@
-using DSAExperimentation.DataStructures.Graphs;
-using Node = DSAExperimentation.DataStructures.Graphs.Adjacency.WeightedAdjacencyNode<long>;
-using Forward = DSAExperimentation.DataStructures.Graphs.StaticWeightedSuccessors<
-    DSAExperimentation.DataStructures.Graphs.Adjacency.WeightedAdjacencyTopology<long>,
-    DSAExperimentation.DataStructures.Graphs.Adjacency.WeightedAdjacencyNode<long>,
-    DSAExperimentation.DataStructures.Graphs.ListEdges<
-        DSAExperimentation.DataStructures.Graphs.Adjacency.WeightedAdjacencyNode<long>, long>,
+using DSAExperimentation.Relations.Graphs;
+using Node = DSAExperimentation.Relations.Graphs.Adjacency.WeightedAdjacencyNode<long>;
+using Forward = DSAExperimentation.Relations.Graphs.StaticWeightedSuccessors<
+    DSAExperimentation.Relations.Graphs.Adjacency.WeightedAdjacencyTopology<long>,
+    DSAExperimentation.Relations.Graphs.Adjacency.WeightedAdjacencyNode<long>,
+    DSAExperimentation.Relations.Graphs.ListEdges<
+        DSAExperimentation.Relations.Graphs.Adjacency.WeightedAdjacencyNode<long>, long>,
     long>;
-using Projection = DSAExperimentation.DataStructures.Graphs.WeightedSuccessorsAsSuccessors<
-    DSAExperimentation.DataStructures.Graphs.Adjacency.WeightedAdjacencyNode<long>,
-    DSAExperimentation.DataStructures.Graphs.StaticWeightedSuccessors<
-        DSAExperimentation.DataStructures.Graphs.Adjacency.WeightedAdjacencyTopology<long>,
-        DSAExperimentation.DataStructures.Graphs.Adjacency.WeightedAdjacencyNode<long>,
-        DSAExperimentation.DataStructures.Graphs.ListEdges<
-            DSAExperimentation.DataStructures.Graphs.Adjacency.WeightedAdjacencyNode<long>, long>,
+using Projection = DSAExperimentation.Relations.Graphs.WeightedSuccessorsAsSuccessors<
+    DSAExperimentation.Relations.Graphs.Adjacency.WeightedAdjacencyNode<long>,
+    DSAExperimentation.Relations.Graphs.StaticWeightedSuccessors<
+        DSAExperimentation.Relations.Graphs.Adjacency.WeightedAdjacencyTopology<long>,
+        DSAExperimentation.Relations.Graphs.Adjacency.WeightedAdjacencyNode<long>,
+        DSAExperimentation.Relations.Graphs.ListEdges<
+            DSAExperimentation.Relations.Graphs.Adjacency.WeightedAdjacencyNode<long>, long>,
         long>,
-    DSAExperimentation.DataStructures.Graphs.ListEdges<
-        DSAExperimentation.DataStructures.Graphs.Adjacency.WeightedAdjacencyNode<long>, long>,
+    DSAExperimentation.Relations.Graphs.ListEdges<
+        DSAExperimentation.Relations.Graphs.Adjacency.WeightedAdjacencyNode<long>, long>,
     long>;
 
 namespace DSAExperimentation.LeetCode.Solutions.MinimumWeightedSubgraphWithTheRequiredPaths;

@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Segment;
 
 namespace DSAExperimentation.LeetCode.Solutions.MinimumOperationsToEqualizeSubarrays;
 
@@ -15,7 +15,7 @@ namespace DSAExperimentation.LeetCode.Solutions.MinimumOperationsToEqualizeSubar
 // range's own elements, so it automatically sits on the shared remainder) -
 // the classic "sum of absolute deviations is minimized at the median" fact.
 // Answering that per query is a range order-statistic query, composed here
-// as a merge-sort tree: DataStructures.Graphs.Dags.Trees.Binary.Segment.SegmentTree generic over
+// as a merge-sort tree: Relations.Graphs.Acyclic.Forests.Trees.Binary.Segment.SegmentTree generic over
 // SortedMergeOperation (this folder's own IMonoid<int[]> witness),
 // so Query(l, r) returns the queried range already sorted and the median /
 // deviation sum falls out directly.

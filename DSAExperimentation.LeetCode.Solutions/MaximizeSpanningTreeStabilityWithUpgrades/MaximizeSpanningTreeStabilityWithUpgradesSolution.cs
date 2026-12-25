@@ -1,4 +1,4 @@
-using DisjointSetOperations = DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.DisjointSet;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.DisjointSets;
 
 namespace DSAExperimentation.LeetCode.Solutions.MaximizeSpanningTreeStabilityWithUpgrades;
 
@@ -171,7 +171,7 @@ internal static class MaximizeSpanningTreeStabilityWithUpgradesSolution
         return true;
     }
 
-    // Composed: DataStructures.Graphs.Dags.Trees.Forests.DisjointSet (path compression AND
+    // Composed: Relations.Graphs.Acyclic.Forests.DisjointSets.DisjointSet (path compression AND
     // union-by-rank) fronting the identical binary search - LC's vertices are
     // already the dense [0, n) ids this repo's DisjointSet expects, the same
     // direct-use shape WalkCostComponents documents for LC 3108.
@@ -188,7 +188,7 @@ internal static class MaximizeSpanningTreeStabilityWithUpgradesSolution
 
     private static bool HasMustEdgeCycleByDisjointSet(StabilityGraph graph)
     {
-        var components = new DisjointSetOperations(graph.NodeCount);
+        var components = new DisjointSet(graph.NodeCount);
 
         foreach (var (u, v, _) in graph.MustEdges)
         {
@@ -210,7 +210,7 @@ internal static class MaximizeSpanningTreeStabilityWithUpgradesSolution
             return false;
         }
 
-        var components = new DisjointSetOperations(graph.NodeCount);
+        var components = new DisjointSet(graph.NodeCount);
         UnionThresholdEdgesByDisjointSet(components, graph, threshold);
 
         if (UpgradesNeededByDisjointSet(components, graph, threshold) > upgrades)
@@ -223,7 +223,7 @@ internal static class MaximizeSpanningTreeStabilityWithUpgradesSolution
 
     // The same free-edge union as the array arm, over this repo's own DisjointSet.
     private static void UnionThresholdEdgesByDisjointSet(
-        DisjointSetOperations components, StabilityGraph graph, int threshold)
+        DisjointSet components, StabilityGraph graph, int threshold)
     {
         foreach (var (u, v, _) in graph.MustEdges)
         {
@@ -240,7 +240,7 @@ internal static class MaximizeSpanningTreeStabilityWithUpgradesSolution
     }
 
     private static int UpgradesNeededByDisjointSet(
-        DisjointSetOperations components, StabilityGraph graph, int threshold)
+        DisjointSet components, StabilityGraph graph, int threshold)
     {
         var upgradesUsed = 0;
 
@@ -256,7 +256,7 @@ internal static class MaximizeSpanningTreeStabilityWithUpgradesSolution
         return upgradesUsed;
     }
 
-    private static bool IsFullyConnectedByDisjointSet(DisjointSetOperations components, int nodeCount)
+    private static bool IsFullyConnectedByDisjointSet(DisjointSet components, int nodeCount)
     {
         for (var node = 1; node < nodeCount; node++)
         {

@@ -1,10 +1,9 @@
-using DSAExperimentation.DataStructures.Graphs;
-using DSAExperimentation.DataStructures.Graphs.Adjacency;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees;
 using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 using DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
 using DSAExperimentation.Operations.Semirings;
 using DSAExperimentation.Relations.Graphs;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees;
+using DSAExperimentation.Relations.Graphs.Adjacency;
 
 namespace DSAExperimentation.Tests.Relations.Graphs;
 

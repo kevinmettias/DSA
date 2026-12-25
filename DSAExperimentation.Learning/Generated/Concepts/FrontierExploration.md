@@ -149,7 +149,7 @@ machinery that specializes the loop to the topology.
 
 ### refines
 
-- Declared: [Shortest-path relaxation](ShortestPathRelaxation.md) refines [Frontier exploration](FrontierExploration.md) — DSAExperimentation/Algorithms/Graphs/ShortestPaths/ShortestPath.cs
+- Declared: [Shortest-path relaxation](ShortestPathRelaxation.md) refines [Frontier exploration](FrontierExploration.md) — DSAExperimentation/Relations/Graphs/ShortestPaths/ShortestPath.cs
 
 Every edge between concepts: [the concept graph](../Relationships/README.md).
 
@@ -160,8 +160,8 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 - from: Frontier exploration
 - to: Shortest-path relaxation
 - kind: refinement
-- implementations realizing Frontier exploration: `DSAExperimentation.Algorithms.Graphs.Traversal.BreadthFirst.BreadthFirstTraversal`, `DSAExperimentation.Algorithms.Graphs.Traversal.DepthFirst.DepthFirstTraversal`, `DSAExperimentation.Algorithms.Graphs.Traversal.DepthFirst.DepthFirstSearch`
-- implementations realizing Shortest-path relaxation: `DSAExperimentation.Algorithms.Graphs.ShortestPaths.ShortestPath`
+- implementations realizing Frontier exploration: `DSAExperimentation.Relations.Graphs.Traversal.BreadthFirst.BreadthFirstTraversal`, `DSAExperimentation.Relations.Graphs.Traversal.DepthFirst.DepthFirstTraversal`, `DSAExperimentation.Relations.Graphs.Traversal.DepthFirst.DepthFirstSearch`
+- implementations realizing Shortest-path relaxation: `DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath`
 - evidence: DSAExperimentation.Benchmarks.StrategySwaps.ShortestPathHeuristicBenchmarks
 
 ### The guarantee added
@@ -245,9 +245,9 @@ instead of O(1). A* can save states explored, and the predecessor map for a path
 A type's line names the curation that claims it, the derived count of enrolled
 strategies whose code reaches it, or both.
 
-- `DSAExperimentation.Algorithms.Graphs.Traversal.BreadthFirst.BreadthFirstTraversal` — named by the curated implementation relationship (DSAExperimentation/Algorithms/Graphs/Traversal/BreadthFirst/BreadthFirstTraversal.cs)
-- `DSAExperimentation.Algorithms.Graphs.Traversal.DepthFirst.DepthFirstSearch` — named by the curated implementation relationship (DSAExperimentation/Algorithms/Graphs/Traversal/DepthFirst/DepthFirstSearch.cs); reached by 16 enrolled strategies (derived)
-- `DSAExperimentation.Algorithms.Graphs.Traversal.DepthFirst.DepthFirstTraversal` — named by the curated implementation relationship (DSAExperimentation/Algorithms/Graphs/Traversal/DepthFirst/DepthFirstTraversal.cs); reached by 3 enrolled strategies (derived)
+- `DSAExperimentation.Relations.Graphs.Traversal.BreadthFirst.BreadthFirstTraversal` — named by the curated implementation relationship (DSAExperimentation/Relations/Graphs/Traversal/BreadthFirst/BreadthFirstTraversal.cs)
+- `DSAExperimentation.Relations.Graphs.Traversal.DepthFirst.DepthFirstSearch` — named by the curated implementation relationship (DSAExperimentation/Relations/Graphs/Traversal/DepthFirst/DepthFirstSearch.cs); reached by 16 enrolled strategies (derived)
+- `DSAExperimentation.Relations.Graphs.Traversal.DepthFirst.DepthFirstTraversal` — named by the curated implementation relationship (DSAExperimentation/Relations/Graphs/Traversal/DepthFirst/DepthFirstTraversal.cs); reached by 3 enrolled strategies (derived)
 
 ## Experiments
 

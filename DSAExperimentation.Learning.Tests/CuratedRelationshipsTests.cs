@@ -135,8 +135,8 @@ public sealed partial class CuratedRelationshipsTests
             relationship => relationship.Kind == RelationshipKind.AlternativeTo
                 && relationship.From.Kind == RelationshipEndKind.LibraryType
                 && relationship.To.Kind == RelationshipEndKind.LibraryType
-                && relationship.From.Type == typeof(DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.FenwickTree<,>)
-                && relationship.To.Type == typeof(DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment.SegmentTree<,>));
+                && relationship.From.Type == typeof(DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickTree<,>)
+                && relationship.To.Type == typeof(DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Segment.SegmentTree<,>));
 
     [Fact]
     public void EverySliceStrategy_HasAReductionAndAtLeastOneRole()

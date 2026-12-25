@@ -1,5 +1,5 @@
 using DSAExperimentation.LeetCode.Solutions.MinimumOperationsToEqualizeSubarrays;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Segment;
 
 namespace DSAExperimentation.Benchmarks.ProblemSolutions;
 

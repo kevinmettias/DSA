@@ -1,6 +1,6 @@
-using DSAExperimentation.Algorithms.Graphs.ShortestPaths.Grids;
-using DSAExperimentation.DataStructures.Graphs.Grids;
 using DSAExperimentation.Experiments.Declarations;
+using DSAExperimentation.Relations.Graphs.Grids;
+using DSAExperimentation.Relations.Graphs.ShortestPaths.Grids;
 
 namespace DSAExperimentation.Experiments.Families.Graphs;
 

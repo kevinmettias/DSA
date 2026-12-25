@@ -14,7 +14,7 @@ Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#137-what-joins-graphs-and-icache)
 A structure that implements one of the graph topology contracts lives in `DataStructures/Graph/`,
 beside the contract it witnesses. `BinaryTreeTopology` implements
 `ITreeTopology<BinaryTreeNode<TValue>,BinaryTreeChildren<TValue>>`, so the binary tree sits at
-`Graphs/Dags/Trees/` — the same relationship `Grids/` has with `IGraphTopology`.
+`Relations/Graphs/Acyclic/Forests/Trees/` — the same relationship `Grids/` has with `IGraphTopology`.
 
 A tree-*named* structure is not thereby a static tree witness. `SegmentTree` (both configurations,
 §13.10), `FenwickTree`, `RangeFenwickTree`, and `Heap` (§4) are all array + index-arithmetic
@@ -23,7 +23,7 @@ cannot carry: how many children a position has depends on the array's length or 
 take `ITreeSuccessors<TVertex, TChildren>` with a successor *value*, though, and §21.9 revises the
 identity test: an index under a topology that carries its storage is a node identity distinct from
 that storage. So each is a tree witness through a struct that holds the storage or the layout its
-indices are identities under, each beside the structure it describes under `Graphs/Dags/Trees/`:
+indices are identities under, each beside the structure it describes under `Relations/Graphs/Acyclic/Forests/Trees/`:
 
 - `SegmentTreeSuccessors` and `SegmentTreeVertices` carry the leaf count and the arena layout the
   split recursion visits, so `TreeFold` over the arena yields every live node's combined value.
@@ -81,7 +81,7 @@ drain terminates, while a class vertex keeps reference identity unless it overri
 
 Per-vertex state is a property map, in the Boost Graph Library's sense: `IVertexSet` (membership)
 and `IVertexMap` (a value per vertex, with "never set" distinct from "set to the default") in
-`DataStructures/Graphs/Properties/` state what an algorithm keeps beside a graph apart from
+`Relations/Graphs/Properties/` state what an algorithm keeps beside a graph apart from
 how it is stored. `HashVertexSet`/`HashVertexMap` serve any vertex type; `DenseVertexSet`/
 `DenseVertexMap` serve an `IDenseVertices` universe with one array slot per vertex and no hash. Which
 vertices are the same vertex is a witness too (`IVertexIdentity`): the hashed forms with an identity type
@@ -240,7 +240,7 @@ but the interface's own doc comment still states an O(1)-*per-call* obligation, 
 children kept in a `HashMap<char,·>` (`HashedChildren`, `HashedNodeChildren`) cannot honestly
 promise indexed O(1) `Get` the way a fixed slot array can. That is a §8 Representation/
 Complexity-law mismatch — and it is fixable, by bounding the alphabet:
-the one trie, `Graph/Dags/Trees/Tries/Trie<TStore, TValue>`, takes where a node keeps its
+the one trie, `Relations/Graphs/Acyclic/Forests/Trees/Tries/Trie<TStore, TValue>`, takes where a node keeps its
 children as a type argument, and `AlphabetSlots<TAlphabet, TLayout, TValue>` keeps them in slots over
 any `IAlphabet` of at most 64 letters (§19.6). The store keeps a mask with a bit per letter that has a
 child, so `TrieChildren.Count` is a popcount and `Get` finds a child by its rank without scanning empty
@@ -450,7 +450,7 @@ structure stays domain-local, correctly, for a stated reason — not a default.
 §21.9 revises the first test: an index under a topology that carries its storage is a node identity
 distinct from that storage. On that reading the segment tree's arena, the Fenwick array's two
 implicit trees and the heap array pass it, through the struct witnesses in
-`Graphs/Dags/Trees/` (§13.7); a parent array passes it trivially, its id already its own
+`Relations/Graphs/Acyclic/Forests/Trees/` (§13.7); a parent array passes it trivially, its id already its own
 index. Their own recursions stay beside the witnesses, and the heap array's sift is also derived on
 the general walk in `HeapByTopology` (§13.7).
 
@@ -959,7 +959,7 @@ and differ in how an update acts. Here the elements differ: the range tree's are
 point tree as a field and exposes only its own operations (§20's rule for an operation a
 configuration lacks). That is one object more than deriving would make, and the point tree pays
 nothing for it: its code is what it was. The `RangeFenwickTree/` folder is gone; the type sits
-beside the tree in `Graphs/Dags/Trees/Forests/`.
+beside the tree in `Relations/Graphs/Acyclic/Forests/Fenwick/`.
 
 **Two implicit trees, now witnesses beside their steps.** A Fenwick array holds two trees over its
 1-based positions. Node i covers the elements (i - (i & -i), i]. An update climbs the update tree,
@@ -995,7 +995,7 @@ its storage (`HeapArraySuccessors`, internal as the storage is), building the co
 from `Count` at construction, with `HeapArrayVertices` its universe. `HeapArrayIndex` still names
 its steps (§4), and `Heap`'s own sift is unchanged.
 
-**The sift, derived.** `HeapByTopology<Element, TOrder>`, filed in `Algorithms/Graphs/Dags/Trees/Sifting/` because it
+**The sift, derived.** `HeapByTopology<Element, TOrder>`, filed in `Relations/Graphs/Acyclic/Forests/Trees/Heaps/` because it
 composes an engine (§13.5), has `Heap`'s public surface, and its `Push` and `TryPop` sift on
 `TopDownTraversal.Walk` over a one-step path: sifting up, the successor is the parent
 `HeapArrayIndex.Parent` names while the moved element outranks it; sifting down, it is the

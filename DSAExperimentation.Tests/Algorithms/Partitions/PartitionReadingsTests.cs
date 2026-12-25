@@ -1,5 +1,5 @@
 using DSAExperimentation.Algorithms.Partitions;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.DisjointSets;
 
 namespace DSAExperimentation.Tests.Algorithms.Partitions;
 

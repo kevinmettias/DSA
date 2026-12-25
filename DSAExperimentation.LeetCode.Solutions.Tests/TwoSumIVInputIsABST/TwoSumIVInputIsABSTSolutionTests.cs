@@ -1,5 +1,5 @@
 using DSAExperimentation.LeetCode.Solutions.TwoSumIVInputIsABST;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Search;
 
 namespace DSAExperimentation.LeetCode.Solutions.Tests.TwoSumIVInputIsABST;
 

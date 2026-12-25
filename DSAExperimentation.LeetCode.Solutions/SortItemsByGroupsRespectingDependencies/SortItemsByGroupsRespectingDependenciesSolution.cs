@@ -1,10 +1,10 @@
-using DSAExperimentation.DataStructures.Graphs;
-using DSAExperimentation.Algorithms.Graphs.TopologicalSort;
+using DSAExperimentation.Relations.Graphs;
+using DSAExperimentation.Relations.Graphs.Acyclic.Orderings;
 
 // Edges point prerequisite-group -> dependent-group, derived from any item edge whose two
 // endpoints sit in different groups - ItemNode's own edge direction, one level up.
-using GroupNode = DSAExperimentation.DataStructures.Graphs.Adjacency.AdjacencyNode;
-using GroupTopology = DSAExperimentation.DataStructures.Graphs.Adjacency.AdjacencyTopology;
+using GroupNode = DSAExperimentation.Relations.Graphs.Adjacency.AdjacencyNode;
+using GroupTopology = DSAExperimentation.Relations.Graphs.Adjacency.AdjacencyTopology;
 
 namespace DSAExperimentation.LeetCode.Solutions.SortItemsByGroupsRespectingDependencies;
 

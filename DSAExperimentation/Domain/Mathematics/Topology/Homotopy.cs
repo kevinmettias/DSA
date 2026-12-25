@@ -1,7 +1,6 @@
-using DSAExperimentation.Algorithms.Graphs.Connectivity;
-using DSAExperimentation.Algorithms.Graphs.Reducing;
-using DSAExperimentation.DataStructures.Graphs;
-using DSAExperimentation.DataStructures.Graphs.Properties;
+using DSAExperimentation.Relations.Graphs;
+using DSAExperimentation.Relations.Graphs.Connectivity;
+using DSAExperimentation.Relations.Graphs.Reducing;
 
 namespace DSAExperimentation.Domain.Mathematics.Topology;
 

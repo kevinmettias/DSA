@@ -1,10 +1,10 @@
 using DSAExperimentation.DataStructures.Associative.Spatial;
 using DSAExperimentation.DataStructures.Capabilities.Spatial;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Spatial;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests;
 using DSAExperimentation.DataStructures.Sequences.Aggregates;
 using DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups;
 using DSAExperimentation.Experiments.Declarations;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Spatial;
 
 namespace DSAExperimentation.Experiments.Families.Spatial;
 

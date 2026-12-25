@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures.Graphs;
-using RequiredPathsNode = DSAExperimentation.DataStructures.Graphs.Adjacency.WeightedAdjacencyNode<long>;
+using DSAExperimentation.Relations.Graphs;
+using RequiredPathsNode = DSAExperimentation.Relations.Graphs.Adjacency.WeightedAdjacencyNode<long>;
 
 namespace DSAExperimentation.LeetCode.Solutions.MinimumWeightedSubgraphWithTheRequiredPaths;
 

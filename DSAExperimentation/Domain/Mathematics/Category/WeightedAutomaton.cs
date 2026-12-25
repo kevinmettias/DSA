@@ -1,7 +1,6 @@
-using DSAExperimentation.DataStructures.Graphs;
-using DSAExperimentation.DataStructures.Graphs.Adjacency;
 using DSAExperimentation.Operations.Semirings;
 using DSAExperimentation.Relations.Graphs;
+using DSAExperimentation.Relations.Graphs.Adjacency;
 
 namespace DSAExperimentation.Domain.Mathematics.Category;
 

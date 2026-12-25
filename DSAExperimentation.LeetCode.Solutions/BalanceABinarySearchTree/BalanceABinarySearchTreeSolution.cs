@@ -1,6 +1,6 @@
 using DSAExperimentation.DataStructures;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
 using DSAExperimentation.DataStructures.Sequences.Arrays;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary;
 
 namespace DSAExperimentation.LeetCode.Solutions.BalanceABinarySearchTree;
 

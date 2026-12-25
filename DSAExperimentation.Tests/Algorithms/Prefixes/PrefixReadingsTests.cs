@@ -1,7 +1,7 @@
 using DSAExperimentation.Algorithms.Prefixes;
 using DSAExperimentation.DataStructures.Associative.Prefixes;
 using DSAExperimentation.DataStructures.Capabilities.Prefixes;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries;
 
 namespace DSAExperimentation.Tests.Algorithms.Prefixes;
 

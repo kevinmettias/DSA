@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search;
 using DSAExperimentation.Mechanisms.Allocation;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Search.Balanced;
 
 namespace DSAExperimentation.Tests.Mechanisms.Allocation;
 

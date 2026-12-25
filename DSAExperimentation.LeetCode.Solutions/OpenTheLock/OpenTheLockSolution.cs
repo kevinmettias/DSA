@@ -1,9 +1,9 @@
+using DSAExperimentation.DataStructures.Associative;
 using DSAExperimentation.Domain.Devices.Locks;
 using DSAExperimentation.Domain.Mathematics.Algebra.Notation;
-using DSAExperimentation.DataStructures.Associative;
-using DSAExperimentation.DataStructures.Graphs;
-using DSAExperimentation.DataStructures.Graphs.States;
-using DSAExperimentation.Algorithms.Graphs.ShortestPaths;
+using DSAExperimentation.Relations.Graphs;
+using DSAExperimentation.Relations.Graphs.ShortestPaths;
+using DSAExperimentation.Relations.Graphs.States;
 
 namespace DSAExperimentation.LeetCode.Solutions.OpenTheLock;
 

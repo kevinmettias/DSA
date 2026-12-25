@@ -1,8 +1,8 @@
 using DSAExperimentation.DataStructures.Sequences.Sorted;
 using DSAExperimentation.Mechanisms.Allocation;
-using Ordered = DSAExperimentation.DataStructures.Capabilities.OrderedSets.IOrderedSet<long>;
-using Ranked = DSAExperimentation.DataStructures.Capabilities.OrderedSets.IOrderStatisticSet<long>;
-using Removable = DSAExperimentation.DataStructures.Capabilities.OrderedSets.IRemovableOrderedSet<long>;
+using Ordered = DSAExperimentation.Relations.Orders.OrderedSets.IOrderedSet<long>;
+using Ranked = DSAExperimentation.Relations.Orders.OrderedSets.IOrderStatisticSet<long>;
+using Removable = DSAExperimentation.Relations.Orders.OrderedSets.IRemovableOrderedSet<long>;
 
 namespace DSAExperimentation.Tests.Mechanisms.Allocation;
 

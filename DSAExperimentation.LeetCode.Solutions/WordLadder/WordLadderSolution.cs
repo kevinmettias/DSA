@@ -1,8 +1,7 @@
-using DSAExperimentation.Domain.Language.English;
 using DSAExperimentation.DataStructures.Associative;
-using DSAExperimentation.DataStructures.Graphs.Hamming;
-using DSAExperimentation.Algorithms.Graphs.Reducing;
-using DSAExperimentation.Algorithms.Graphs.ShortestPaths.Hamming;
+using DSAExperimentation.Domain.Language.English;
+using DSAExperimentation.Relations.Graphs.Hamming;
+using DSAExperimentation.Relations.Graphs.ShortestPaths.Hamming;
 
 namespace DSAExperimentation.LeetCode.Solutions.WordLadder;
 
@@ -133,7 +132,7 @@ internal static class WordLadderSolution
         Queue<(string Word, int Distance)> Queue)
         where TWords : struct, IWordSet;
 
-    // This repo's own BFS over DataStructures.Graphs.Hamming's materialized graph: Reduce.Graph in
+    // This repo's own BFS over Relations.Graphs.Hamming's materialized graph: Reduce.Graph in
     // BreadthFirstReduceOrder with DistanceMapReduceAlgebra is already "distance
     // from a root to every node", so the puzzle is one lookup in the result.
     public static int LadderLengthByReduceGraph(BeginWord beginWord, EndWord endWord, IEnumerable<string> wordList)

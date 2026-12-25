@@ -1,5 +1,5 @@
 using DSAExperimentation.DataStructures.Associative;
-using DSAExperimentation.Algorithms.Graphs.ShortestPaths;
+using DSAExperimentation.Relations.Graphs.ShortestPaths;
 
 namespace DSAExperimentation.LeetCode.Solutions.MinimumReverseOperations;
 

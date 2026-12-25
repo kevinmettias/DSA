@@ -1,7 +1,7 @@
 using DSAExperimentation.Algorithms.Associative;
 using DSAExperimentation.DataStructures.Associative.Intervals;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search;
 using DSAExperimentation.DataStructures.Sequences.Aggregates;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Search.Augmented;
 
 namespace DSAExperimentation.Tests.Algorithms.Associative;
 

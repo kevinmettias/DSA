@@ -1,5 +1,5 @@
 using DSAExperimentation.Algorithms.Automata;
-using DSAExperimentation.DataStructures.Graphs.Automata;
+using DSAExperimentation.Relations.Graphs.Automata;
 
 namespace DSAExperimentation.Tests.Algorithms.Automata;
 

@@ -1,6 +1,6 @@
 using DSAExperimentation.Domain.Mathematics.Topology;
-using DSAExperimentation.DataStructures.Graphs.Grids;
-using DSAExperimentation.Algorithms.Graphs.Traversal.DepthFirst;
+using DSAExperimentation.Relations.Graphs.Grids;
+using DSAExperimentation.Relations.Graphs.Traversal.DepthFirst;
 
 namespace DSAExperimentation.LeetCode.Solutions.CountSubIslands;
 
@@ -60,12 +60,12 @@ internal static class CountSubIslandsSolution
         return coverage == Coverage.Covered;
     }
 
-    // DepthFirstSearch.Traverse (Algorithms.Graphs.Traversal.DepthFirst) is already
+    // DepthFirstSearch.Traverse (Relations.Graphs.Traversal.DepthFirst) is already
     // "collect every node reachable from a root through an arbitrary successor
     // function", and "this land cell's land neighbours" is exactly that relation,
     // so one call collects a whole island and the grid1 coverage test becomes a
     // pass over the returned cells. The successor is GridNeighbors.Of, with a filter
-    // that reads the working copy. Grid/GridTopology (DataStructures.Graphs.Grids)
+    // that reads the working copy. Grid/GridTopology (Relations.Graphs.Grids)
     // is not the fit: IGraphTopology.GetChildren is static-abstract, so it cannot
     // close over the runtime pair of grids one walk has to consult - the
     // "arbitrary successor relation" case DepthFirstSearch's own doc comment

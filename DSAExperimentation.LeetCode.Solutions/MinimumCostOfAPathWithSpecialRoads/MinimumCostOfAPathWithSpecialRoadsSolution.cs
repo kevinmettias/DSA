@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures.Graphs;
-using DSAExperimentation.Algorithms.Graphs.ShortestPaths;
+using DSAExperimentation.Relations.Graphs;
+using DSAExperimentation.Relations.Graphs.ShortestPaths;
 
 // LC 2662's own vertex: one of the finitely many points a route ever needs to turn at - the
 // start, the target, and each special road's two endpoints - carrying the outgoing weighted
@@ -7,8 +7,8 @@ using DSAExperimentation.Algorithms.Graphs.ShortestPaths;
 // every other point, plus each special road's own one-way discounted edge). The coordinates
 // themselves stay in the solution's point-to-node map; a node only needs an identity, the same
 // way LC 1584's PointNode carries just its input index.
-using SpecialRoadNode = DSAExperimentation.DataStructures.Graphs.Adjacency.WeightedAdjacencyNode<int>;
-using SpecialRoadTopology = DSAExperimentation.DataStructures.Graphs.Adjacency.WeightedAdjacencyTopology<int>;
+using SpecialRoadNode = DSAExperimentation.Relations.Graphs.Adjacency.WeightedAdjacencyNode<int>;
+using SpecialRoadTopology = DSAExperimentation.Relations.Graphs.Adjacency.WeightedAdjacencyTopology<int>;
 
 namespace DSAExperimentation.LeetCode.Solutions.MinimumCostOfAPathWithSpecialRoads;
 

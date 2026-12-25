@@ -1,6 +1,6 @@
 using DSAExperimentation.Domain.Mathematics.Algebra.Notation;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees;
-using DSAExperimentation.Algorithms.Graphs.Folding;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees;
+using DSAExperimentation.Relations.Graphs.Folding;
 
 namespace DSAExperimentation.LeetCode.Solutions.MaximumGoodSubtreeScore;
 

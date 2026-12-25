@@ -1,6 +1,6 @@
 using DSAExperimentation.Domain.Mathematics.Topology;
 using DSAExperimentation.Domain.Mathematics.Topology.Gluings;
-using DSAExperimentation.DataStructures.Graphs.Grids;
+using DSAExperimentation.Relations.Graphs.Grids;
 
 namespace DSAExperimentation.Tests.Domain.Mathematics.Topology;
 

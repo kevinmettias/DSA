@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
-using DSAExperimentation.Algorithms.Graphs.Dags.Trees.Paths;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Paths;
 
 namespace DSAExperimentation.LeetCode.Solutions.PathSumII;
 
@@ -20,7 +20,7 @@ internal static class PathSumIISolution
         return results;
     }
 
-    // Compose Algorithms.Graphs.Dags.Trees.Paths' AllRootToLeafPaths (every root-to-leaf path, already
+    // Compose Relations.Graphs.Acyclic.Forests.Trees.Paths' AllRootToLeafPaths (every root-to-leaf path, already
     // proven for LC 112's single-sum question) and filter to the ones matching the
     // target - the same reduction LC 112's own coverage uses, just keeping every
     // match instead of asking whether one exists.

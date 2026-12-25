@@ -1,9 +1,9 @@
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests;
 using DSAExperimentation.Domain.Mathematics.Algebra.Monoids;
 using DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups;
 using DSAExperimentation.Learning.Concepts;
 using DSAExperimentation.Learning.Model;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Segment;
 
 namespace DSAExperimentation.Learning.Relationships;
 
@@ -20,10 +20,10 @@ internal static class IncrementalAggregationRelationships
         "DSAExperimentation/DataStructures/Sequences/Aggregates/PrefixSums.cs";
 
     private const string SegmentTreeSource =
-        "DSAExperimentation/DataStructures/Graphs/Dags/Trees/Binary/Segment/SegmentTree.cs";
+        "DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Binary/Segment/SegmentTree.cs";
 
     private const string FenwickTreeSource =
-        "DSAExperimentation/DataStructures/Graphs/Dags/Trees/Forests/FenwickTree.cs";
+        "DSAExperimentation/Relations/Graphs/Acyclic/Forests/Fenwick/FenwickTree.cs";
 
     private const string MonoidsFolder = "DSAExperimentation/Domain/Mathematics/Algebra/Monoids/";
     private const string GroupsFolder = $"{MonoidsFolder}Groups/";

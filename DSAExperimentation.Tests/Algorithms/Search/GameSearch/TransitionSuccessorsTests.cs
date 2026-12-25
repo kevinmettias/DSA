@@ -1,13 +1,13 @@
-using DSAExperimentation.Domain.Mathematics.Algebra;
-using DSAExperimentation.DataStructures.Graphs;
-using DSAExperimentation.DataStructures.Graphs.Properties;
-using DSAExperimentation.Tests.DataStructures.Graphs.Fixtures;
-using DSAExperimentation.Algorithms.Graphs.Connectivity;
-using DSAExperimentation.Algorithms.Graphs.Reducing;
 using DSAExperimentation.Algorithms.Search.GameSearch;
+using DSAExperimentation.Domain.Mathematics.Algebra;
+using DSAExperimentation.Domain.Mathematics.Algebra.Game;
+using DSAExperimentation.Relations.Graphs;
+using DSAExperimentation.Relations.Graphs.Connectivity;
+using DSAExperimentation.Relations.Graphs.Properties;
+using DSAExperimentation.Relations.Graphs.Reducing;
+using DSAExperimentation.Tests.Relations.Graphs.Fixtures;
 
 using Moves = DSAExperimentation.Algorithms.Search.GameSearch.TransitionChildren<int, DSAExperimentation.Tests.Algorithms.Search.GameSearch.TransitionSuccessorsTests.StepOrDouble>;
-using DSAExperimentation.Domain.Mathematics.Algebra.Game;
 
 namespace DSAExperimentation.Tests.Algorithms.Search.GameSearch;
 

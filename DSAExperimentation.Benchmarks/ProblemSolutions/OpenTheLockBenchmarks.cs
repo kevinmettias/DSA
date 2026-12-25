@@ -1,8 +1,8 @@
-using DSAExperimentation.Domain.Computing.Hashing;
 using DSAExperimentation.Benchmarks.Fixtures;
-using DSAExperimentation.LeetCode.Solutions.OpenTheLock;
 using DSAExperimentation.DataStructures.Associative;
-using DSAExperimentation.DataStructures.Graphs.States;
+using DSAExperimentation.Domain.Computing.Hashing;
+using DSAExperimentation.LeetCode.Solutions.OpenTheLock;
+using DSAExperimentation.Relations.Graphs.States;
 
 namespace DSAExperimentation.Benchmarks.ProblemSolutions;
 

@@ -87,9 +87,9 @@ The interface that states this concept in code, named by the curated states rela
 what the index derives from the code about it: the library types declaring it among their
 interfaces, and the contracts that refine it.
 
-- `DSAExperimentation.DataStructures.Graphs.ITrySuccessor`1` — stated in `DSAExperimentation/DataStructures/Graphs/ITrySuccessor.cs`
-  - implemented by `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.FenwickQueryTreeParent`, `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.FenwickUpdateTreeParent`, `DSAExperimentation.DataStructures.Graphs.Dags.Trees.TreeShapeCheck+ArrayParents`, `DSAExperimentation.DataStructures.Sequences.Linked.LinkedSuccessors`2`, `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Positional.PositionalForest`
-  - refined by `DSAExperimentation.DataStructures.Graphs.Dags.Trees.IParentStep`1`
+- `DSAExperimentation.Relations.Graphs.ITrySuccessor`1` — stated in `DSAExperimentation/Relations/Graphs/ITrySuccessor.cs`
+  - implemented by `DSAExperimentation.DataStructures.Sequences.Linked.LinkedSuccessors`2`, `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickQueryTreeParent`, `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickUpdateTreeParent`, `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Positional.PositionalForest`, `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.TreeShapeCheck+ArrayParents`
+  - refined by `DSAExperimentation.Relations.Graphs.Acyclic.Forests.IParentStep`1`
 
 ## Implementations
 

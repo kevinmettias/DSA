@@ -1,5 +1,5 @@
 using DSAExperimentation.DataStructures.Associative;
-using DSAExperimentation.DataStructures.Graphs.States;
+using DSAExperimentation.Relations.Graphs.States;
 
 namespace DSAExperimentation.LeetCode.Solutions.OpenTheLock;
 

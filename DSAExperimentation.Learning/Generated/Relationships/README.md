@@ -10,23 +10,23 @@ with no edge is absent.
 ## Refines
 
 - [Answer search over an integer range](../Concepts/AnswerSearch.md) refines [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) — `DSAExperimentation/Algorithms/Sequences/Searching/MonotonePredicateSearch.cs`
-- [Binary-tree fold](../Concepts/BinaryTreeFold.md) refines [Tree fold](../Concepts/TreeFold.md) — `DSAExperimentation/DataStructures/Graphs/Dags/Trees/Binary/BinaryTreeTopology.cs`
-- [Connected components](../Concepts/ReachabilityComponents.md) refines [Equivalence partition](../Concepts/PartitionMaintenance.md) — `DSAExperimentation/Algorithms/Graphs/Connectivity/ConnectedComponents.cs`
-- [DAG fold](../Concepts/DagFold.md) refines [Graph fold](../Concepts/GraphFold.md) — `DSAExperimentation/DataStructures/Graphs/Dags/IDagTopology.cs`
+- [Binary-tree fold](../Concepts/BinaryTreeFold.md) refines [Tree fold](../Concepts/TreeFold.md) — `DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Binary/BinaryTreeTopology.cs`
+- [Connected components](../Concepts/ReachabilityComponents.md) refines [Equivalence partition](../Concepts/PartitionMaintenance.md) — `DSAExperimentation/Relations/Graphs/Connectivity/ConnectedComponents.cs`
+- [DAG fold](../Concepts/DagFold.md) refines [Graph fold](../Concepts/GraphFold.md) — `DSAExperimentation/Relations/Graphs/Acyclic/IDagTopology.cs`
 - [Exact cover search](../Concepts/ExactCoverSearch.md) refines [Backtracking search](../Concepts/BacktrackingSearch.md) — `DSAExperimentation/Algorithms/Search/ExactCover/AlgorithmX.cs`
 - [Impartial game value](../Concepts/ImpartialGameValue.md) refines [Adversarial search](../Concepts/AdversarialSearch.md) — `DSAExperimentation/Algorithms/Search/GameSearch/SpragueGrundy.cs`
 - [Lower bound over a sorted array](../Concepts/LowerBoundSearch.md) refines [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) — `DSAExperimentation/Algorithms/Sequences/Searching/MonotonePredicateSearch.cs`
 - [Prefix difference](../Concepts/PrefixDifference.md) refines [Range aggregation](../Concepts/RangeAggregation.md) — `DSAExperimentation/DataStructures/Sequences/Aggregates/PrefixSums.cs`
 - [Retrograde analysis](../Concepts/RetrogradeAnalysis.md) refines [Adversarial search](../Concepts/AdversarialSearch.md) — `DSAExperimentation/Algorithms/Search/GameSearch/RetrogradeAnalysis.cs`
-- [Shortest-path relaxation](../Concepts/ShortestPathRelaxation.md) refines [Frontier exploration](../Concepts/FrontierExploration.md) — `DSAExperimentation/Algorithms/Graphs/ShortestPaths/ShortestPath.cs`
-- [Strongly connected components](../Concepts/MutualReachabilityComponents.md) refines [Equivalence partition](../Concepts/PartitionMaintenance.md) — `DSAExperimentation/Algorithms/Graphs/Connectivity/StronglyConnectedComponents.cs`
-- [Suffix text index](../Concepts/SuffixTextIndex.md) refines [Prefix key index](../Concepts/PrefixKeyIndex.md) — `DSAExperimentation/DataStructures/Graphs/Dags/Trees/Tries/SuffixTree.cs`
-- [Tree fold](../Concepts/TreeFold.md) refines [DAG fold](../Concepts/DagFold.md) — `DSAExperimentation/DataStructures/Graphs/Dags/Trees/ITreeTopology.cs`
+- [Shortest-path relaxation](../Concepts/ShortestPathRelaxation.md) refines [Frontier exploration](../Concepts/FrontierExploration.md) — `DSAExperimentation/Relations/Graphs/ShortestPaths/ShortestPath.cs`
+- [Strongly connected components](../Concepts/MutualReachabilityComponents.md) refines [Equivalence partition](../Concepts/PartitionMaintenance.md) — `DSAExperimentation/Relations/Graphs/Connectivity/StronglyConnectedComponents.cs`
+- [Suffix text index](../Concepts/SuffixTextIndex.md) refines [Prefix key index](../Concepts/PrefixKeyIndex.md) — `DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Tries/SuffixTree.cs`
+- [Tree fold](../Concepts/TreeFold.md) refines [DAG fold](../Concepts/DagFold.md) — `DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/ITreeTopology.cs`
 
 ## Composes
 
 - [Adversarial search](../Concepts/AdversarialSearch.md) composes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) — `DSAExperimentation/Algorithms/Search/GameSearch/Negamax.cs`
-- [Range aggregation](../Concepts/RangeAggregation.md) composes [Tree fold](../Concepts/TreeFold.md) — `DSAExperimentation/DataStructures/Graphs/Dags/Trees/Binary/Segment/SegmentTree.cs` — variation: Hierarchical halving
+- [Range aggregation](../Concepts/RangeAggregation.md) composes [Tree fold](../Concepts/TreeFold.md) — `DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Binary/Segment/SegmentTree.cs` — variation: Hierarchical halving
 
 ## Representations
 

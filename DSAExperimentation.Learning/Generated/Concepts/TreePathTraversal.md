@@ -68,7 +68,7 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 A type's line names the curation that claims it, the derived count of enrolled
 strategies whose code reaches it, or both.
 
-- `DSAExperimentation.Algorithms.Graphs.Dags.Trees.Paths.AllRootToLeafPaths` — named by the curated implementation relationship (DSAExperimentation/Algorithms/Graphs/Dags/Trees/Paths/AllRootToLeafPaths.cs); reached by 3 enrolled strategies (derived)
+- `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Paths.AllRootToLeafPaths` — named by the curated implementation relationship (DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Paths/AllRootToLeafPaths.cs); reached by 3 enrolled strategies (derived)
 
 ## Experiments
 

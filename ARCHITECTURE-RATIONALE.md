@@ -295,7 +295,7 @@ for thresholds that need not be members.
 Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#194-breadthfirstdistances-naming-an-engine-call-not-a-new-mechanism).
 
 `Reduce.Graph` in breadth-first order with `DistanceMapReduceAlgebra` was written out with all six
-type arguments at a dozen call sites. `Algorithms/Graphs/ShortestPaths/BreadthFirstDistances.From` names
+type arguments at a dozen call sites. `Relations/Graphs/ShortestPaths/BreadthFirstDistances.From` names
 it once with the three that vary. `GridShortestPath` and `HammingDistances` now forward to it and
 stay, because each still fixes those three types for its own family. It is its own file rather than
 a `ShortestPath` method for §16.1's reason: same output shape, no shared mechanism.

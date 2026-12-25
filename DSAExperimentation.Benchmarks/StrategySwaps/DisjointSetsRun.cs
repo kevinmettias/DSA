@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures.Capabilities.Partitions;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests;
+using DSAExperimentation.Relations.Equivalences;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.DisjointSets;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
 

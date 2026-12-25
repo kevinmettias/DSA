@@ -1,6 +1,6 @@
-using DSAExperimentation.DataStructures.Associative.Bitwise;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries;
 using DSAExperimentation.Experiments.Declarations;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries;
+using DSAExperimentation.Relations.Orders.BitPatternSets;
 
 namespace DSAExperimentation.Experiments.Families.Tries;
 

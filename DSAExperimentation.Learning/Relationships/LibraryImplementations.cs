@@ -1,24 +1,24 @@
 using BranchAndBoundSearch = DSAExperimentation.Algorithms.Search.BranchAndBound.BranchAndBound;
-using DSAExperimentation.Learning.Concepts;
-using DSAExperimentation.Learning.Model;
-using DSAExperimentation.DataStructures.Associative;
-using DSAExperimentation.DataStructures.Graphs.Automata;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries;
-using DSAExperimentation.DataStructures.Sequences.Deques.Monotonic;
-using DSAExperimentation.DataStructures.Sequences.Text;
-using DSAExperimentation.Algorithms.Graphs.Connectivity;
-using DSAExperimentation.Algorithms.Graphs.Dags.Trees.Metrics;
-using DSAExperimentation.Algorithms.Graphs.ShortestPaths;
-using DSAExperimentation.Algorithms.Graphs.Traversal.BreadthFirst;
-using DSAExperimentation.Algorithms.Graphs.Traversal.DepthFirst;
 using DSAExperimentation.Algorithms.Search.Backtracking;
 using DSAExperimentation.Algorithms.Search.DynamicProgramming;
 using DSAExperimentation.Algorithms.Search.ExactCover;
 using DSAExperimentation.Algorithms.Search.GameSearch;
 using DSAExperimentation.Algorithms.Sequences.SlidingWindow;
+using DSAExperimentation.DataStructures.Associative;
 using DSAExperimentation.DataStructures.Capabilities.Prefixes;
+using DSAExperimentation.DataStructures.Sequences.Deques.Monotonic;
+using DSAExperimentation.DataStructures.Sequences.Text;
+using DSAExperimentation.Learning.Concepts;
+using DSAExperimentation.Learning.Model;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.DisjointSets;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Metrics;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries;
+using DSAExperimentation.Relations.Graphs.Automata;
+using DSAExperimentation.Relations.Graphs.Connectivity;
+using DSAExperimentation.Relations.Graphs.ShortestPaths;
+using DSAExperimentation.Relations.Graphs.Traversal.BreadthFirst;
+using DSAExperimentation.Relations.Graphs.Traversal.DepthFirst;
 using RetrogradeConcept = DSAExperimentation.Learning.Concepts.RetrogradeAnalysis;
 using RetrogradeEngine = DSAExperimentation.Algorithms.Search.GameSearch.RetrogradeAnalysis;
 
@@ -37,21 +37,21 @@ internal static class LibraryImplementations
         Relationship.Implements(
             typeof(BreadthFirstTraversal),
             typeof(FrontierExploration),
-            "DSAExperimentation/Algorithms/Graphs/Traversal/BreadthFirst/BreadthFirstTraversal.cs"),
+            "DSAExperimentation/Relations/Graphs/Traversal/BreadthFirst/BreadthFirstTraversal.cs"),
         Relationship.Implements(
             typeof(DepthFirstTraversal),
             typeof(FrontierExploration),
-            "DSAExperimentation/Algorithms/Graphs/Traversal/DepthFirst/DepthFirstTraversal.cs"),
+            "DSAExperimentation/Relations/Graphs/Traversal/DepthFirst/DepthFirstTraversal.cs"),
         Relationship.Implements(
             typeof(DepthFirstSearch),
             typeof(FrontierExploration),
-            "DSAExperimentation/Algorithms/Graphs/Traversal/DepthFirst/DepthFirstSearch.cs"),
+            "DSAExperimentation/Relations/Graphs/Traversal/DepthFirst/DepthFirstSearch.cs"),
 
         // The weighted search is the same loop over a priority frontier.
         Relationship.Implements(
             typeof(ShortestPath),
             typeof(ShortestPathRelaxation),
-            "DSAExperimentation/Algorithms/Graphs/ShortestPaths/ShortestPath.cs"),
+            "DSAExperimentation/Relations/Graphs/ShortestPaths/ShortestPath.cs"),
         Relationship.Implements(
             typeof(SlidingWindowSearch),
             typeof(SlidingWindowMaintenance),
@@ -63,15 +63,15 @@ internal static class LibraryImplementations
         Relationship.Implements(
             typeof(BinaryTreeTopology<>),
             typeof(BinaryTreeFold),
-            "DSAExperimentation/DataStructures/Graphs/Dags/Trees/Binary/BinaryTreeTopology.cs"),
+            "DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Binary/BinaryTreeTopology.cs"),
         Relationship.Implements(
             typeof(BinaryTreeChildren<>),
             typeof(BinaryTreeFold),
-            "DSAExperimentation/DataStructures/Graphs/Dags/Trees/Binary/BinaryTreeChildren.cs"),
+            "DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Binary/BinaryTreeChildren.cs"),
         Relationship.Implements(
             typeof(TreeMetrics),
             typeof(BinaryTreeFold),
-            "DSAExperimentation/Algorithms/Graphs/Dags/Trees/Metrics/TreeMetrics.cs"),
+            "DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Metrics/TreeMetrics.cs"),
 
         // Candidate dominance: the monotone deque and the paired-extrema window.
         Relationship.Implements(
@@ -91,19 +91,19 @@ internal static class LibraryImplementations
         Relationship.Implements(
             typeof(DisjointSet),
             typeof(PartitionMaintenance),
-            "DSAExperimentation/DataStructures/Graphs/Dags/Trees/Forests/DisjointSet.cs"),
+            "DSAExperimentation/Relations/Graphs/Acyclic/Forests/DisjointSets/DisjointSet.cs"),
         Relationship.Implements(
             typeof(KeyedDisjointSet<>),
             typeof(PartitionMaintenance),
-            "DSAExperimentation/DataStructures/Graphs/Dags/Trees/Forests/KeyedDisjointSet.cs"),
+            "DSAExperimentation/Relations/Graphs/Acyclic/Forests/DisjointSets/KeyedDisjointSet.cs"),
         Relationship.Implements(
             typeof(ConnectedComponents),
             typeof(ReachabilityComponents),
-            "DSAExperimentation/Algorithms/Graphs/Connectivity/ConnectedComponents.cs"),
+            "DSAExperimentation/Relations/Graphs/Connectivity/ConnectedComponents.cs"),
         Relationship.Implements(
             typeof(StronglyConnectedComponents),
             typeof(MutualReachabilityComponents),
-            "DSAExperimentation/Algorithms/Graphs/Connectivity/StronglyConnectedComponents.cs"),
+            "DSAExperimentation/Relations/Graphs/Connectivity/StronglyConnectedComponents.cs"),
 
         // Constraint satisfaction: the shared-state search and its exact-cover specialization.
         Relationship.Implements(
@@ -119,7 +119,7 @@ internal static class LibraryImplementations
         Relationship.Implements(
             typeof(Trie<,>),
             typeof(PrefixKeyIndex),
-            "DSAExperimentation/DataStructures/Graphs/Dags/Trees/Tries/Trie.cs"),
+            "DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Tries/Trie.cs"),
         Relationship.Implements(
             typeof(PrefixMapAsPrefixSet<>),
             typeof(PrefixKeyIndex),
@@ -127,7 +127,7 @@ internal static class LibraryImplementations
         Relationship.Implements(
             typeof(SuffixTree),
             typeof(SuffixTextIndex),
-            "DSAExperimentation/DataStructures/Graphs/Dags/Trees/Tries/SuffixTree.cs"),
+            "DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Tries/SuffixTree.cs"),
         Relationship.Implements(
             typeof(SuffixArrayIndex),
             typeof(SuffixTextIndex),
@@ -135,7 +135,7 @@ internal static class LibraryImplementations
         Relationship.Implements(
             typeof(SuffixAutomaton),
             typeof(SuffixTextIndex),
-            "DSAExperimentation/DataStructures/Graphs/Automata/SuffixAutomaton.cs"),
+            "DSAExperimentation/Relations/Graphs/Automata/SuffixAutomaton.cs"),
 
         // State-space optimization: the dictionary and dense caches.
         Relationship.Implements(

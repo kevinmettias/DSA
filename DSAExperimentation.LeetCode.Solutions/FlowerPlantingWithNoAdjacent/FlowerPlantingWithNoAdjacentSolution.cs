@@ -1,6 +1,6 @@
 using DSAExperimentation.DataStructures.Associative;
-using GardenNode = DSAExperimentation.DataStructures.Graphs.Adjacency.AdjacencyNode;
-using GardenTopology = DSAExperimentation.DataStructures.Graphs.Adjacency.AdjacencyTopology;
+using GardenNode = DSAExperimentation.Relations.Graphs.Adjacency.AdjacencyNode;
+using GardenTopology = DSAExperimentation.Relations.Graphs.Adjacency.AdjacencyTopology;
 
 namespace DSAExperimentation.LeetCode.Solutions.FlowerPlantingWithNoAdjacent;
 

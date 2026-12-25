@@ -162,7 +162,7 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 - from: DAG fold
 - to: Memoized recurrence
 - kind: representation
-- implementations realizing DAG fold: `DSAExperimentation.Algorithms.Graphs.Dags.Folding.DagFold`
+- implementations realizing DAG fold: `DSAExperimentation.Relations.Graphs.Acyclic.Folding.DagFold`
 - implementations realizing Memoized recurrence: `DSAExperimentation.Algorithms.Search.DynamicProgramming.Memoizer`, `DSAExperimentation.Algorithms.Search.DynamicProgramming.DenseMemoizer`, `DSAExperimentation.Algorithms.Search.DynamicProgramming.Tabulation`, `DSAExperimentation.Algorithms.Search.DynamicProgramming.RollingTabulation`
 - evidence: DSAExperimentation.Benchmarks.ProblemSolutions.ClimbingStairsBenchmarks
 
@@ -449,7 +449,7 @@ and an incumbent over the same optimization.
 - to: Shortest-path relaxation
 - kind: alternative implementation
 - implementations realizing Memoized recurrence: `DSAExperimentation.Algorithms.Search.DynamicProgramming.Memoizer`, `DSAExperimentation.Algorithms.Search.DynamicProgramming.DenseMemoizer`, `DSAExperimentation.Algorithms.Search.DynamicProgramming.Tabulation`, `DSAExperimentation.Algorithms.Search.DynamicProgramming.RollingTabulation`
-- implementations realizing Shortest-path relaxation: `DSAExperimentation.Algorithms.Graphs.ShortestPaths.ShortestPath`
+- implementations realizing Shortest-path relaxation: `DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath`
 - evidence: DSAExperimentation.Benchmarks.StrategySwaps.ShortestPathHeuristicBenchmarks
 
 ### The guarantee added

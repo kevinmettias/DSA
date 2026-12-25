@@ -3,7 +3,7 @@ using DSAExperimentation.DataStructures.Associative.Alphabets;
 namespace DSAExperimentation.Benchmarks.Fixtures;
 
 // Benchmark workload sizing for the one-character-mutation family (LC 126/127/433)
-// - everything about the graph itself now lives in DataStructures.Graphs.Hamming, so what stays
+// - everything about the graph itself now lives in Relations.Graphs.Hamming, so what stays
 // here is only how the input set is generated.
 internal static class HammingWorkloads
 {

@@ -1,7 +1,7 @@
 using DSAExperimentation.Algorithms.Sequences.Searching;
 using DSAExperimentation.Benchmarks.ProblemSolutions;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search;
 using DSAExperimentation.Learning.Model;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Search.Balanced;
 
 namespace DSAExperimentation.Learning.Concepts;
 

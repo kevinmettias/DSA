@@ -1,7 +1,7 @@
-using DSAExperimentation.Algorithms.Graphs.ShortestPaths;
-using DSAExperimentation.DataStructures.Graphs;
-using DSAExperimentation.DataStructures.Graphs.Grids;
 using DSAExperimentation.Experiments.Declarations;
+using DSAExperimentation.Relations.Graphs;
+using DSAExperimentation.Relations.Graphs.Grids;
+using DSAExperimentation.Relations.Graphs.ShortestPaths;
 
 namespace DSAExperimentation.Experiments.Families.Graphs;
 

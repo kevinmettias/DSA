@@ -1,7 +1,7 @@
 using DSAExperimentation.Benchmarks.Fixtures;
-using DSAExperimentation.DataStructures.Graphs.Grids;
 using DSAExperimentation.Experiments.Declarations;
 using DSAExperimentation.Experiments.Families.Graphs;
+using DSAExperimentation.Relations.Graphs.Grids;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
 

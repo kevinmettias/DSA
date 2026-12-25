@@ -1,5 +1,3 @@
-using DSAExperimentation.DataStructures.Graphs;
-
 namespace DSAExperimentation.Relations.Graphs;
 
 // A weight matrix seen as weighted successors, so that a computation written for the edges of a graph can

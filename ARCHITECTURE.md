@@ -62,8 +62,10 @@ The axes are also the physical layout. Representation and Topology files live un
 `DSAExperimentation/DataStructures/`, together with any Operations type hardwired to one of this
 repo's Representations (§5 step 7); every other Operations type lives under
 `DSAExperimentation/Algorithms/`. §13 says where within each. Program Y is moving both into one tree
-whose folders are the shapes themselves, rooted in `DSAExperimentation/Relations/` and its siblings,
-where a structure sits under what it is built from; new code goes there (§17.2).
+whose folders are the shapes themselves, rooted in `DSAExperimentation/Relations/` and its siblings.
+The graphs are there already, with their algorithms: a structure sits under what it is built from,
+and a computation with the contract it establishes, or else with the weakest it requires. New code
+goes there (§17.2).
 
 The same rule governs mathematics and the DSA capability layer. A contract is a contract whether it
 is `ISuccessors`, `IMonoid` or `ILinearCode`; what distinguishes them is a declared **role**, never a
@@ -104,15 +106,15 @@ The graph framework's Representation and Topology contracts live in
 
 ### 3.1 Representation
 
-- [`DataStructures/Graphs/IChildren.cs`](DSAExperimentation/DataStructures/Graphs/IChildren.cs) —
+- [`Relations/Graphs/IChildren.cs`](DSAExperimentation/Relations/Graphs/IChildren.cs) —
   an indexable view over a node's children. Deliberately *not* `IReadOnlyList<TNode>`: `Get` is a
   named method, not an indexer, specifically so implementations stay thin structs that JIT-specialize
   to direct, non-virtual calls with no boxing.
-- [`ListChildren.cs`](DSAExperimentation/DataStructures/Graphs/ListChildren.cs) — pointer/`List`-backed.
-- [`SparseArrayChildren.cs`](DSAExperimentation/DataStructures/Graphs/SparseArrayChildren.cs) —
+- [`ListChildren.cs`](DSAExperimentation/Relations/Graphs/ListChildren.cs) — pointer/`List`-backed.
+- [`SparseArrayChildren.cs`](DSAExperimentation/Relations/Graphs/SparseArrayChildren.cs) —
   fixed slot-array backed (e.g. a slot per letter of a small alphabet), scans past nulls instead of
   storing a materialized list.
-- [`DataStructures/Graphs/Grids/GridChildren.cs`](DSAExperimentation/DataStructures/Graphs/Grids/GridChildren.cs) —
+- [`Relations/Graphs/Grids/GridChildren.cs`](DSAExperimentation/Relations/Graphs/Grids/GridChildren.cs) —
   a third representation: children aren't stored at all, they're computed on demand from geometry
   (row/col offsets filtered by what the grid says is in bounds and passable). `Relations/Graphs/Acyclic/Forests/Trees/Complete`'s
   index arithmetic (§4) is the same move.
@@ -138,21 +140,21 @@ IDagTopology<TNode,TChildren>     + acyclicity (shared descendants OK, cycles ar
 ITreeTopology<TNode,TChildren>    + unique ancestry (no sharing at all)
 ```
 
-- [`IGraphTopology.cs`](DSAExperimentation/DataStructures/Graphs/IGraphTopology.cs) — the
+- [`IGraphTopology.cs`](DSAExperimentation/Relations/Graphs/IGraphTopology.cs) — the
   general contract every walker/fold/reduce actually needs: given a node, what's adjacent to it.
   Algorithms constrained on this bare interface can't assume acyclicity and must defend against
   cycles/sharing themselves.
-- [`IDagTopology.cs`](DSAExperimentation/DataStructures/Graphs/Dags/IDagTopology.cs) — promises acyclicity.
+- [`IDagTopology.cs`](DSAExperimentation/Relations/Graphs/Acyclic/IDagTopology.cs) — promises acyclicity.
   This is exactly what a fold needs and exactly what bare `IGraphTopology` doesn't promise, which is
   why `CheckedFold` has to accept any `IGraphTopology` and defend itself at runtime while `DagFold`,
   constrained on this tier, skips that defense entirely.
-- [`ITreeTopology.cs`](DSAExperimentation/DataStructures/Graphs/Dags/Trees/ITreeTopology.cs) — additionally
+- [`ITreeTopology.cs`](DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/ITreeTopology.cs) — additionally
   promises unique ancestry, which is what lets the tree-only walkers skip visited-tracking/memoization
   and stay zero-cost.
 
-The payoff is concrete, not just documentation: [`UnguardedVisit.cs`](DSAExperimentation/Algorithms/Graphs/Walking/UnguardedVisit.cs)
+The payoff is concrete, not just documentation: [`UnguardedVisit.cs`](DSAExperimentation/Relations/Graphs/Walking/UnguardedVisit.cs)
 (stateless, tree tier) vs. `SetVisitGuard.cs` (visited-set-backed, graph tier); `TreeFold.cs` vs.
-`DagFold.cs` vs. `CheckedFold.cs` in `Algorithms/Graphs/Folding/` — three tiers of the same catamorphism,
+`DagFold.cs` vs. `CheckedFold.cs` in `Relations/Graphs/Folding/` — three tiers of the same catamorphism,
 each paying only the defense its topology tier doesn't already rule out.
 `IEdgeTopology.cs`/`EdgeTopologyAsGraphTopology.cs` show topology-to-topology *composition*
 (projection, not inheritance); `Grids/GridTopology.cs` shows a topology witness sitting over an
@@ -169,24 +171,24 @@ IDagSuccessors<TVertex,TChildren> + the IDagTopology promise, for the instance s
 ITreeSuccessors<TVertex,TChildren> + the ITreeTopology promise, for the instance shape
 ```
 
-- [`ISuccessors.cs`](DSAExperimentation/DataStructures/Graphs/ISuccessors.cs) —
+- [`ISuccessors.cs`](DSAExperimentation/Relations/Graphs/ISuccessors.cs) —
   one instance member, `TChildren Successors(TVertex vertex)`, over `TVertex : notnull`. A struct
   type argument's instance member is a constrained direct call exactly as a static abstract one is.
-- [`IDagSuccessors.cs`](DSAExperimentation/DataStructures/Graphs/Dags/IDagSuccessors.cs)
-  and [`ITreeSuccessors.cs`](DSAExperimentation/DataStructures/Graphs/Dags/Trees/ITreeSuccessors.cs) —
+- [`IDagSuccessors.cs`](DSAExperimentation/Relations/Graphs/Acyclic/IDagSuccessors.cs)
+  and [`ITreeSuccessors.cs`](DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/ITreeSuccessors.cs) —
   the two refinements, each adding no member and only its promise, mirroring the static chain.
 - `StaticGraphSuccessors`/`StaticDagSuccessors`/`StaticTreeSuccessors` in the same folder carry any
   static witness onto the instance path by forwarding `Successors` to `GetChildren`. They hold
   nothing, and the engines' struct constraint on the successor value lets the JIT inline the
   forward, so the retarget is expected to cost no adapter frame (§21.6 phase 2) - an expectation
   the measurement pass checks, not a premise (owner, 2026-12-06).
-- [`IVertices.cs`](DSAExperimentation/DataStructures/Graphs/IVertices.cs) —
+- [`IVertices.cs`](DSAExperimentation/Relations/Graphs/IVertices.cs) —
   every vertex a topology has, as a value carrying its own context, and
-  [`IDenseVertices.cs`](DSAExperimentation/DataStructures/Graphs/IDenseVertices.cs) —
+  [`IDenseVertices.cs`](DSAExperimentation/Relations/Graphs/IDenseVertices.cs) —
   the bijection `VertexAt`/`IndexOf` that makes an index the vertex's own identity, so a visited
   set or a distance table is an array with no entry per vertex. The universe is what a whole-graph
   algorithm needs and cannot get wrong, where a root-seeded walk discovers its vertex set by walking.
-- [`Grids/GridSuccessors.cs`](DSAExperimentation/DataStructures/Graphs/Grids/GridSuccessors.cs) is
+- [`Grids/GridSuccessors.cs`](DSAExperimentation/Relations/Graphs/Grids/GridSuccessors.cs) is
   the first witness of the successor shape: it holds the board, and its vertex `GridCell` is a
   value, so a grid walk needs no node object at all (§13.3).
 
@@ -213,14 +215,14 @@ IBinaryChildSlots<TVertex> -> IMutableBinaryChildSlots<...>    positional childr
 IBinarySplit<TVertex>                              a full binary tree's two children or none
 ```
 
-- [`ITrySuccessor.cs`](DSAExperimentation/DataStructures/Graphs/ITrySuccessor.cs) —
+- [`ITrySuccessor.cs`](DSAExperimentation/Relations/Graphs/ITrySuccessor.cs) —
   the unary partial successor capability at the graph tier: `TryNext` names at most one successor or
   answers false at the end of the relation, and termination is its stated precondition rather than
-  an enforced law. [`IParentStep.cs`](DSAExperimentation/DataStructures/Graphs/Dags/Trees/IParentStep.cs)
+  an enforced law. [`IParentStep.cs`](DSAExperimentation/Relations/Graphs/Acyclic/Forests/IParentStep.cs)
   is its tree-tier refinement, adding acyclicity with no member of its own.
-- [`IPredecessors.cs`](DSAExperimentation/DataStructures/Graphs/IPredecessors.cs) —
+- [`IPredecessors.cs`](DSAExperimentation/Relations/Graphs/IPredecessors.cs) —
   the reverse of `ISuccessors`, promising the view holds exactly the vertices whose successors
-  include the vertex. [`ReversedSuccessors.cs`](DSAExperimentation/DataStructures/Graphs/ReversedSuccessors.cs)
+  include the vertex. [`ReversedSuccessors.cs`](DSAExperimentation/Relations/Graphs/ReversedSuccessors.cs)
   is its witness: built once from a forward successor value and a dense `IDenseVertices`, each
   predecessor list laid out by the vertices' own indices. Three consumers read it in phase 2's
   experiment arms beside their hand-built inversions (§21.6): `RetrogradeAnalysis.SolveByPredecessors`
@@ -229,50 +231,51 @@ IBinarySplit<TVertex>                              a full binary tree's two chil
   `MinimumWeightByReversedSuccessors`, whose `ReverseWeightedSuccessors` reads each backward edge's
   weight from the predecessor's own forward edges because the reverse view carries none. Each arm is
   held to its consumer's answers, and the hand-built paths stay the control.
-- [`IParentStep.cs`](DSAExperimentation/DataStructures/Graphs/Dags/Trees/IParentStep.cs) —
+- [`IParentStep.cs`](DSAExperimentation/Relations/Graphs/Acyclic/Forests/IParentStep.cs) —
   the tree-tier refinement of `ITrySuccessor`: in a forest a vertex has at most one predecessor, its
   parent, so the inherited `TryNext` answers it with one vertex or none and a walk toward a root needs
   no view, no visited set and no stack. Acyclicity is its added unenforced law. `ParentChain.Reduce`
-  (`Graphs/Dags/Trees/`) walks any `ITrySuccessor` and threads an `IChainAlgebra` accumulator from a
+  (`Relations/Graphs/Acyclic/Forests/`) walks any `ITrySuccessor` and threads an `IChainAlgebra` accumulator from a
   vertex to the relation's end, and the Fenwick tree's two operations are that walk over the array's
-  two parent steps (§13.13). `CycleDetection` (`Algorithms/Graphs/`) runs Floyd's two-speed walk over
+  two parent steps (§13.13). `CycleDetection` (`Relations/Graphs/`) runs Floyd's two-speed walk over
   any `ITrySuccessor` without a visited set.
-- [`IBinarySplit.cs`](DSAExperimentation/DataStructures/Graphs/Dags/Trees/Binary/IBinarySplit.cs) —
+- [`IBinarySplit.cs`](DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Binary/IBinarySplit.cs) —
   the successor question of a full binary tree, where every vertex has two children or none:
   `TrySplit` returns the pair, left before right, with no view to loop over, so a fold over it is two
-  straight-line calls per vertex. `BinaryCutFold` (`Graphs/Dags/Trees/Binary/`) folds such a tree and stops
+  straight-line calls per vertex. `BinaryCutFold` (`Relations/Graphs/Acyclic/Forests/Trees/Binary/`) folds such a tree and stops
   at every vertex its `IBinaryCutAlgebra` settles alone; the segment tree's build, point update,
   query and range update are four algebras over it, its arena the witness `SegmentRangeSplit`
   (§13.10).
-- [`IWeightedSuccessors.cs`](DSAExperimentation/DataStructures/Graphs/IWeightedSuccessors.cs) —
+- [`IWeightedSuccessors.cs`](DSAExperimentation/Relations/Graphs/IWeightedSuccessors.cs) —
   the instance restatement of `IEdgeTopology`, over `TEdges : struct, IEdges<TVertex, TEdgeData>`.
-  [`WeightedSuccessorsAsSuccessors.cs`](DSAExperimentation/DataStructures/Graphs/WeightedSuccessorsAsSuccessors.cs)
+  [`WeightedSuccessorsAsSuccessors.cs`](DSAExperimentation/Relations/Graphs/WeightedSuccessorsAsSuccessors.cs)
   projects it onto plain successors through `EdgeTargets`, and
-  [`StaticWeightedSuccessors.cs`](DSAExperimentation/DataStructures/Graphs/StaticWeightedSuccessors.cs)
+  [`StaticWeightedSuccessors.cs`](DSAExperimentation/Relations/Graphs/StaticWeightedSuccessors.cs)
   is the adapter every existing weighted witness reaches the instance shape by.
-- [`IBinaryChildSlots.cs`](DSAExperimentation/DataStructures/Graphs/Dags/Trees/IBinaryChildSlots.cs) and
-  [`IMutableBinaryChildSlots.cs`](DSAExperimentation/DataStructures/Graphs/Dags/Trees/IMutableBinaryChildSlots.cs) —
+- [`IBinaryChildSlots.cs`](DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Binary/IBinaryChildSlots.cs) and
+  [`IMutableBinaryChildSlots.cs`](DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Binary/IMutableBinaryChildSlots.cs) —
   children by slot 0 and slot 1 rather than by rank, presence stated by `HasChildIn` beside
   `ChildIn`'s value (a dense value vertex has no null to return), so a right-only node keeps its
   position where `BinaryTreeChildren`'s compaction loses it; the writer adds `SetChildIn`, so a
   reader never depends on the structure being writable.
-  [`ChildSlotsChildren.cs`](DSAExperimentation/DataStructures/Graphs/Dags/Trees/ChildSlotsChildren.cs)
+  [`ChildSlotsChildren.cs`](DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Binary/ChildSlotsChildren.cs)
   is the compacting bridge to every n-ary engine, slot 0 before slot 1. `BinaryTreeSlots` and
   `BinaryTrieSlots` are its two views (§13.9).
-  [`SlotTreeSuccessors.cs`](DSAExperimentation/DataStructures/Graphs/Dags/Trees/SlotTreeSuccessors.cs) lifts a slots witness to the tree tier
-  through that view, and [`IBinaryChildSlotsSource.cs`](DSAExperimentation/DataStructures/Graphs/Dags/Trees/IBinaryChildSlotsSource.cs) makes each vertex's
+  [`SlotTreeSuccessors.cs`](DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Binary/SlotTreeSuccessors.cs) lifts a slots witness to the tree tier
+  through that view, and [`IBinaryChildSlotsSource.cs`](DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Binary/IBinaryChildSlotsSource.cs) makes each vertex's
   slot view, so the bridge stays a constrained direct call with no delegate. Over
   `BinaryTreeSlotsSource` it is the dedicated binary tree's successor value in phase 3's comparison
   (P3.1-W1).
 
 ### 3.3 Operations
 
-Two layers: generic **engines** (`Algorithms/Graphs/Reducing/Reduce.cs`'s `Tree`/`Graph` entry points,
-`Algorithms/Graphs/Traversal/{BreadthFirst,DepthFirst,TopDown}/**`, `Algorithms/Graphs/Walking/**`,
-`Algorithms/Graphs/Folding/**`) and user-facing **facades** built by closing those generics over concrete
-node/topology types (`Algorithms/{Ancestry,Connectivity,Metrics,Paths,ShortestPaths}/**`).
+Two layers: generic **engines** (`Relations/Graphs/Reducing/Reduce.cs`'s `Tree`/`Graph` entry points,
+`Relations/Graphs/Traversal/{BreadthFirst,DepthFirst,TopDown}/**`, `Relations/Graphs/Walking/**`,
+`Relations/Graphs/Folding/**`) and user-facing **facades** built by closing those generics over concrete
+node/topology types (`Connectivity`, `Metrics`, `Paths` and `ShortestPaths` beside the engines, `Ancestry`,
+`Metrics` and `Paths` under `Acyclic/Forests/Trees/`).
 
-[`IPathHeuristic.cs`](DSAExperimentation/Algorithms/Graphs/ShortestPaths/IPathHeuristic.cs)/`ZeroHeuristic.cs`
+[`IPathHeuristic.cs`](DSAExperimentation/Relations/Graphs/ShortestPaths/IPathHeuristic.cs)/`ZeroHeuristic.cs`
 is the template for "one algorithm, one injected axis, not two parallel implementations" —
 `ShortestPath.Dijkstra` and `ShortestPath.AStar` are one relaxation core under two search goals
 (`ShortestPath.Goals.cs`): exhaustive, or one target under an `IPathHeuristic`, and A* under
@@ -406,7 +409,7 @@ algorithm, a new structure, or both, run this in order:
    the `DataStructures/` side that second label is the data structure's own name — a data
    structure's identity *is* its representation/topology, so `DataStructures/<Structure>/` is
    already correct. On the `Algorithms/` side, the top-level folder is **what the algorithm does**
-   (`Algorithms/Graphs/ShortestPaths/`, `Algorithms/Graphs/Folding/`), never what data structure or topology tier
+   (`Relations/Graphs/ShortestPaths/`, `Relations/Graphs/Folding/`), never what data structure or topology tier
    it happens to need — that's real, but subordinate, information, expressed only as a nested
    subfolder, and only once a second tier of the same utility actually exists to justify one (§13.1
    restates this "don't build structure before it's earned" rule for topology tiers specifically).
@@ -544,9 +547,9 @@ This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#95
 
 This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#96-binary-search-on-the-answer-is-a-rule-over-an-interval-not-a-sequence).
 
-## 10. Worked example: `DataStructures/Graphs/Dags/Trees/Forests`
+## 10. Worked example: `Relations/Graphs/Acyclic/Forests`
 
-This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#10-worked-example-datastructuresgraphsdagstreesforests).
+This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#10-worked-example-relationsgraphsacyclicforests).
 
 ### 10.1 Why the linking policy is a Complexity law, not a Topology witness
 
@@ -584,9 +587,9 @@ This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#11
 
 This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#114-element-algebras-one-chain-across-three-structures-and-why-111-does-not-split-it).
 
-## 12. Worked example: `Algorithms/Graphs/Traversal/DepthFirst/DepthFirstSearch`
+## 12. Worked example: `Relations/Graphs/Traversal/DepthFirst/DepthFirstSearch`
 
-This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#12-worked-example-algorithmsgraphstraversaldepthfirstdepthfirstsearch).
+This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#12-worked-example-relationsgraphstraversaldepthfirstdepthfirstsearch).
 
 ### 12.1 Why the successor relation is a runtime object, not a witness
 
@@ -614,36 +617,40 @@ last three of them roots of the tree Program Y is moving the library into (§17.
 
 - **Every tier is organized by abstraction depth** (owner ruling 2026-12-05). A folder is a
   contract and a subfolder refines it, so the top of each tier holds its most general foundations
-  and each level down adds one guarantee. In `DataStructures/` the foundations are `Sequences/`,
-  `Associative/` and `Graphs/`, with `Graphs/Dags/Trees/` beneath and the binary trees, forests,
-  heaps and tries beneath that; a structure lives under the shape it is defined by, so the segment
+  and each level down adds one guarantee. In `DataStructures/` the foundations are `Sequences/` and
+  `Associative/`; in `Relations/` they are `Orders/`, `Equivalences/` and `Graphs/`, with
+  `Graphs/Acyclic/Forests/Trees/Binary/` one condition a folder: no cycle, at most one parent, one
+  root, two named children. A structure lives under the shape it is defined by, so the segment
   tree is a binary tree and the Fenwick tree a forest. Each tier's contracts live in its own folder,
   so the foundations' sit at their roots: `ISuccessors` in `Graphs/`, `IDagSuccessors` in
-  `Graphs/Dags/`, `ITreeSuccessors` and the child slots in `Graphs/Dags/Trees/`, `IBinarySplit` in
-  `Graphs/Dags/Trees/Binary/`. A question several shapes answer - a range
-  query, a priority queue, a substring index - is a capability in `DataStructures/Capabilities/`,
-  since no one shape owns it. The structure's Operations type lives with it when that type is
+  `Graphs/Acyclic/`, `IParentStep` in `Forests/`, `ITreeSuccessors` in `Trees/`, the child slots and
+  `IBinarySplit` in `Trees/Binary/`. A question several shapes answer lives with the question, since
+  no one shape owns it: a priority queue and an ordered set in `Relations/Orders/`, a partition in
+  `Relations/Equivalences/`, and a range query or a substring index still in
+  `DataStructures/Capabilities/`, until its family moves. The structure's Operations type lives with it when that type is
   hardwired to the one Representation (§5 step 7, §13.5). `DepthLayoutTests` holds every tier to the
   rule's sharpest form: no library type implements or extends an interface declared in a folder
   beneath its own, which would make the subfolder hold what its parent refines.
-- **`Algorithms/` mirrors that depth**: an algorithm lives under the most general shape it needs -
-  `Sequences/` for a sequence, `Graphs/` for any graph, `Graphs/Dags/` when it needs acyclicity,
-  `Graphs/Dags/Trees/` when it needs unique ancestry - and what it does is the folder beneath
-  (`Graphs/ShortestPaths/`, `Graphs/Dags/Trees/Folding/`). A family whose implementations need
-  different tiers splits along them, as the folds do (`Graphs/Folding/`, `Graphs/Dags/Folding/`,
-  `Graphs/Dags/Trees/Folding/`), so the tier an algorithm needs is read off its path. The tier is
-  the guarantee its computation requires, not a property it establishes (owner, 2026-12-06):
-  `TopologicalSort` takes any graph and reports whether an ordering exists, so it lives in
-  `Graphs/` although only a DAG has one. A type whose entry points at several tiers run one engine -
+- **A computation lives with the contract it establishes, or else with the weakest it requires**
+  (Program Y, rule 2), so structures and computations share one tree in `Relations/Graphs/`. An
+  algorithm for any graph is directly beneath `Graphs/`, in a folder named for what it finds
+  (`ShortestPaths/`, `Connectivity/`), one that needs acyclicity beneath `Acyclic/`, and one that needs
+  unique ancestry beneath `Acyclic/Forests/Trees/`. A family whose implementations need different tiers
+  splits along them, as the folds do (`Graphs/Folding/`, `Graphs/Acyclic/Folding/`,
+  `Graphs/Acyclic/Forests/Trees/Folding/`), so the tier an algorithm needs is read off its path.
+  `TopologicalSort` takes any graph and establishes that it has no cycle, so it lives in
+  `Graphs/Acyclic/Orderings/`. A type whose entry points at several tiers run one engine -
   `Reduce` and the traversals, whose tree entry points only choose an unguarded visit - lives at
   its weakest; independent implementations that exploit different guarantees each live at their own
   tier; a convenience overload or forwarding adapter does not decide placement; and a coherent API
   is not split for the folders' sake, since the concept index states the specialization
-  relationships between its entry points. `AlgorithmTierTests` holds every type under
-  `Algorithms/Graphs/` to this, reading each entry point's tier off its constraints - a contract
-  counting at the depth of the folder that declares it - and taking a precondition no constraint
-  can state from a table that gives its reason; it judges placement, not correctness, and stays
-  apart from `DepthLayoutTests`. `Search/` holds the searches over a state space. It holds the Operations not hardwired to one of this repo's
+  relationships between its entry points. `AlgorithmTierTests` holds every static class under
+  `Relations/Graphs/` to this, reading each entry point's tier off its constraints - a contract
+  counting at the depth of the folder that declares it - and taking what no constraint can state,
+  such as what a computation establishes, from a table that gives its reason; it judges placement, not
+  correctness, and stays apart from `DepthLayoutTests`.
+- **`Algorithms/` keeps the computations whose families have not moved**, by the same depth:
+  `Sequences/` for a sequence, and a folder a subject for the rest. `Search/` holds the searches over a state space. It holds the Operations not hardwired to one of this repo's
   Representations (§13.5).
 - **`Mechanisms/` groups by family** (`Caches/`, `Allocation/`, `Timed/`), the families' own
   refinements beneath (`Allocation/Arenas/`).
@@ -684,7 +691,7 @@ Namespaces mirror the physical path throughout: insert the tier (`DataStructures
 `Mechanisms.`, `Domain.`) immediately after `DSAExperimentation.`, then follow the rest of the path
 exactly. The test project mirrors the library's paths under `DSAExperimentation.Tests.`, and the
 benchmark categories follow the namespaces, every prefix a category of its own, so a filter can name
-any depth (`DataStructures.Graphs.Dags.Trees` selects every tree benchmark).
+any depth (`Relations.Graphs.Acyclic.Forests.Trees` selects every tree benchmark).
 
 The earlier rule - nest an algorithm by tier only once a second tiered implementation exists, and
 keep a single tree-only algorithm flat with its constraint in its doc comment - is retired: the
@@ -694,8 +701,8 @@ constraint is now the folder, which is what the depth layout is for.
 
 - **`ByPriorityOrder`** implements `Heap`'s `IHeapOrder<T>` (§4) — the same contract
   `MinHeapOrder`/`MaxHeapOrder` implement, classified as Topology. For consistency with its own
-  contract's classification, it lives at `DataStructures/Graphs/ShortestPaths/`, not alongside
-  `ShortestPath.cs` in `Algorithms/` — even though `ShortestPath.cs` is its only consumer. Locality
+  contract's classification, it lives at `Relations/Orders/PriorityQueues/`, not alongside
+  `ShortestPath.cs` in `Relations/Graphs/ShortestPaths/` — even though `ShortestPath.cs` is its only consumer. Locality
   is real but secondary to axis-purity here, since axis-purity is what the layout exists to show.
 - **`IVisitGuard`/`UnguardedVisit`/`SetVisitGuard`** superficially resemble a closed-set
   Topology witness — the same two-variant, struct-witness shape as `IHeapOrder`, though its member is
@@ -703,7 +710,7 @@ constraint is now the folder, which is what the depth layout is for.
   discriminator is *what the closed choice is about*, not its shape (§9.1, §12.1): `IHeapOrder`
   decides a relation on stored data, while `IVisitGuard` decides how the *algorithm executes*
   (whether to track revisits) — the same execution-strategy axis as `IFoldEvaluationStrategy`/
-  `IReduceOrderStrategy`, uncontroversially Operations. This tier lives at `Algorithms/Graphs/Walking/`,
+  `IReduceOrderStrategy`, uncontroversially Operations. This tier lives at `Relations/Graphs/Walking/`,
   alongside `BreadthFirstWalk`/`DepthFirstWalk`/`TopDownWalk` — a utility folder, not a topology or
   domain one, exactly where §13's depth rule puts it: any graph's walk.
 
@@ -732,9 +739,8 @@ The DataStructures folder and type inventory is in [ARCHITECTURE-INVENTORY.md](A
 
 
 **`Algorithms/`** mirrors `DataStructures/`'s depth (owner ruling 2026-12-05): an algorithm lives
-under the most general shape it needs - `Sequences/` for those over a sequence, `Graphs/` for any
-graph, `Graphs/Dags/` for those that need acyclicity, `Graphs/Dags/Trees/` for those that need unique
-ancestry - and a family that spans the tiers splits along them, as the folds do. `Search/` holds the
+under the most general shape it needs - `Sequences/` for those over a sequence. The graph algorithms
+followed the same rule here and now follow it in `Relations/Graphs/`, beside the structures. `Search/` holds the
 searches over a state space, and the W-family engines live under the structural shape they compute
 over. Engines over mathematical contracts live beside the weakest contract they compute over in the
 `Domain/Mathematics/` structural tree, not in mirrored `Algorithms/` subject folders. `Algorithms/`
@@ -754,10 +760,11 @@ beneath for generational handles), `Timed/` (entries that lapse: deadlines, expi
 The Mechanisms folder and type inventory is in [ARCHITECTURE-INVENTORY.md](ARCHITECTURE-INVENTORY.md#133-mechanisms-folders-and-types).
 
 
-**`Relations/`** is the first root of the new tree to take a whole family from the folders above (Program Y,
-batch 4). A heap lives under the shape its elements are kept in - several trees, one tree, a binary tree, a
-complete tree packed into an array - and what every one of them answers lives in `Orders/PriorityQueues/`,
-because no shape owns it.
+**`Relations/`** holds the graphs, every kind of tree, and the orders and partitions they answer for (Program Y,
+batch 4). A structure lives under the shape it is built from, one condition a folder: `Graphs/`, `Acyclic/`,
+`Forests/`, `Trees/`, `Binary/`. A heap is under the shape its elements are kept in, a search tree under the binary
+trees, with what balance and what a subtree summary add in folders of their own. `Positional/` beside a shape holds
+the positional graph proved to have it. What several shapes answer lives in `Orders/` and `Equivalences/`.
 
 The Relations folder and type inventory is in [ARCHITECTURE-INVENTORY.md](ARCHITECTURE-INVENTORY.md#133-relations-folders-and-types).
 
@@ -774,13 +781,13 @@ The Domain folder and type inventory is in [ARCHITECTURE-INVENTORY.md](ARCHITECT
 `DSAExperimentation.Tests/` mirrors every tree one level deeper (§7, §18.1). Fixture files go to the
 utility folder matching the interface they implement, not a shared grab-bag: the `Recording*Hooks`
 and `Counting*Hooks` fixtures sit under
-`DSAExperimentation.Tests/Algorithms/Graphs/Traversal/{BreadthFirst,DepthFirst,TopDown}/Fixtures/` by which
+`DSAExperimentation.Tests/Relations/Graphs/Traversal/{BreadthFirst,DepthFirst,TopDown}/Fixtures/` by which
 hook interface each implements. The graph fixtures `TestNode`, `TestTopology`, `TestTrees` and
-`TestGraphs` sit at `DSAExperimentation.Tests/DataStructures/Graphs/Fixtures/` (`TestTopology` is
-itself a Topology fixture) and are referenced from `Algorithms/`-side test classes too — harmless for
+`TestGraphs` sit at `DSAExperimentation.Tests/Relations/Graphs/Fixtures/` (`TestTopology` is
+itself a Topology fixture) and are referenced from other families' test classes too — harmless for
 test-only code. A test that exercises more than one utility together sits at the root they share
-rather than being forced into one utility's folder: `Tests/Algorithms/ZipTests.cs` (Fold and Reduce
-in one file), `Tests/Algorithms/Folding/SharedDescendantFoldTests.cs` (the fold tiers compared).
+rather than being forced into one utility's folder: `Tests/Relations/Graphs/ZipTests.cs` (Fold and
+Reduce in one file), `Tests/Relations/Graphs/Folding/SharedDescendantFoldTests.cs` (the fold tiers compared).
 
 ### 13.4 `suppressions.json`
 
@@ -838,10 +845,12 @@ caller's state. `BinarySearch`/`MergeSort` are the case that looks like a contai
 have no *topology* axis either, but `IRandomAccessSequence`/`IMutableRandomAccessSequence` each have more than
 one real implementation, so they stay in `Algorithms/`, decoupled from any one.
 
-The one thing that overrides the hardwired rule is the tier order (§17.2): a type that would belong
-in `DataStructures/` by this section but composes an `Algorithms/` engine moves up to `Algorithms/`,
-because tier 1 may not depend on tier 2. `HammingDistances` (§17.6), `CompressedCoordinates`
-(§19.3) and `HeapByTopology` (§13.7) are filed this way.
+One thing used to override the hardwired rule: the old tier order, under which `DataStructures/` could
+not read `Algorithms/`, so a structure composing an engine moved up to `Algorithms/`. Any family may
+read any other now, and only a cycle of folders is refused (§17.2), so nothing is moved for that
+reason. `HeapByTopology` (§13.7) is beside the heaps, in `Relations/Graphs/Acyclic/Forests/Trees/Heaps/`,
+and `HammingDistances` (§17.6) in `Relations/Graphs/ShortestPaths/Hamming/`. `CompressedCoordinates`
+(§19.3) is still filed the old way, in `Algorithms/Sequences/Searching/`, until its family moves.
 
 The mathematics contract/engine boundary follows the same placement rule in its hybrid form. A
 mathematics contract's role — Value witness (composable, zero-cost struct witness) or Reference object (domain
@@ -918,9 +927,9 @@ This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#14
 
 This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#143-dynamicarray).
 
-## 15. Worked example: `Algorithms/Graphs/TopologicalSort`
+## 15. Worked example: `Relations/Graphs/Acyclic/Orderings`
 
-This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#15-worked-example-algorithmsgraphstopologicalsort).
+This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#15-worked-example-relationsgraphsacyclicorderings).
 
 ### 15.1 A precondition on the input's completeness, and its asymmetric failure
 
@@ -1085,7 +1094,7 @@ wider bound. Where two problems share only a baseline, the problem it was writte
 Anything else two folders would share is general, and it goes below the problems rather than into
 whichever folder needed it first: a structure or an algorithm to tiers 1–2 by §17.6's axes
 (Andrew's monotone chain is `Algorithms/Geometry/ConvexHull`, and the time-dependent grid search
-LC 2577 and LC 3341 share is `Algorithms/Graphs/ShortestPaths/Grids/GridEarliestArrival`), a fact about
+LC 2577 and LC 3341 share is `Relations/Graphs/ShortestPaths/Grids/GridEarliestArrival`), a fact about
 the world both problems describe to Domain (§17.6), and a LeetCode convention to this tier's root
 (`LeetCodeIntervals.SortedByEnd` is the end order LC 435 and LC 452 both sweep). Two kinds of likeness stay where they are. When two problems share an algorithm that
 is neither one's own answer, their composed arms share it from tiers 1–2 and their baselines each
@@ -1263,10 +1272,10 @@ sits beside it; a heuristic implements `IPathHeuristic`, an `Algorithms/` contra
 `ZeroHeuristic`.
 
 `HammingDistances` is the one piece of the Hamming family that cannot sit in `DataStructures/`: it
-composes `Algorithms/Graphs/Reducing`'s engine, so it would invert the tiers. It nests as a
-structure-specific tier under `Algorithms/Graphs/ShortestPaths/Hamming/`, mirroring
-`Algorithms/Graphs/ShortestPaths/Grids/GridShortestPath.cs` (§13.1's nesting rule). `HammingSearch` stays in
-`DataStructures/Graphs/Hamming/` because it depends on nothing above tier 1 — the same "Operations
+composes `Relations/Graphs/Reducing`'s engine, so it would invert the tiers. It nests as a
+structure-specific tier under `Relations/Graphs/ShortestPaths/Hamming/`, mirroring
+`Relations/Graphs/ShortestPaths/Grids/GridShortestPath.cs` (§13.1's nesting rule). `HammingSearch` stays in
+`Relations/Graphs/Hamming/` because it depends on nothing above tier 1 — the same "Operations
 rejoins Representation when it is hardwired to one" precedent (§13.5) that keeps
 `InOrderTraversal` and `FindClosest` beside the trees they walk.
 
@@ -2265,7 +2274,7 @@ of them. The ledger tracks the work as L12 (IMPROVEMENT-WORKLIST.md).
 Folders stay organized by family (§13.3). **A concept belongs to the narrowest domain that
 accurately expresses its generality**: the monoid in `Domain/Mathematics/Algebra/Monoids`, geometric growth
 beside the storage it grows (`DataStructures/Sequences/Arrays`, `ArrayGrowth`), the heap ordering in `Relations/Orders/PriorityQueues/`,
-segment-tree propagation in `Graphs/Dags/Trees/Binary/Segment/` until a second family needs it. There is no generic
+segment-tree propagation in `Relations/Graphs/Acyclic/Forests/Trees/Binary/Segment/` until a second family needs it. There is no generic
 `Shared/` folder. Representation, property, capability and strategy are a conceptual classification,
 expressed by contracts, composition and the concept index (§21.4), not by top-level folders:
 scattering a segment tree's aggregation, propagation, decomposition and storage across five folders
@@ -2910,7 +2919,7 @@ history, and each points here.
   Re-deriving their recursions on the general engines becomes an objective (L12's Graphs and Range
   indexes rows). The hand-written recursion stays beside it as a specialization with its own
   record, and the A/B decides nothing about which one exists. P2.6's first pass lands them: the
-  five witnesses sit beside their structures under `Graphs/Dags/Trees/` (§13.7), sharing the one `OffsetChildren` view,
+  five witnesses sit beside their structures under `Relations/Graphs/Acyclic/Forests/` (§13.7), sharing the one `OffsetChildren` view,
   and the structures and their recursions are unchanged; P2.6-W2 derived the heap's sift on the
   general walk beside the hand-written one (`HeapByTopology`, §13.7).
 

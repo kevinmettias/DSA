@@ -1,14 +1,14 @@
 using DSAExperimentation.Domain.Language.English;
-using PairNode = DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.TrieNode<
-    DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.AlphabetSlots<
+using PairNode = DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.TrieNode<
+    DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.AlphabetSlots<
         DSAExperimentation.Domain.Language.English.EnglishLowercase,
-        DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.PackedTrieLayout,
+        DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.PackedTrieLayout,
         int>,
     int>;
-using PairTrie = DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.Trie<
-    DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.AlphabetSlots<
+using PairTrie = DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.Trie<
+    DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.AlphabetSlots<
         DSAExperimentation.Domain.Language.English.EnglishLowercase,
-        DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.PackedTrieLayout,
+        DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.PackedTrieLayout,
         int>,
     int>;
 
@@ -69,7 +69,7 @@ internal static class CountPrefixAndSuffixPairsIISolution
                word.Text.AsSpan(word.Text.Length - candidate.Text.Length).SequenceEqual(candidate.Text);
     }
 
-    // This repo's own trie (Graph/Dags/Trees/Tries), AlphabetSlots over the lowercase letters, keyed
+    // This repo's own trie (Relations/Graphs/Acyclic/Forests/Trees/Tries), AlphabetSlots over the lowercase letters, keyed
     // one interleaved character at a time via its public Root/Children.GetOrAddChild/Value - the same direct
     // node-walking TrieTests already relies on for its own longest-common-prefix composition.
     // Value doubles as a per-node counter (how many words' encoded sequence ends exactly here) rather

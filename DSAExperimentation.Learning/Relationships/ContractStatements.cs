@@ -1,15 +1,14 @@
 using DSAExperimentation.Algorithms.Search.Backtracking;
 using DSAExperimentation.Algorithms.Search.BranchAndBound;
 using DSAExperimentation.Algorithms.Search.DynamicProgramming;
-using DSAExperimentation.DataStructures.Capabilities.OrderedSets;
 using DSAExperimentation.DataStructures.Capabilities.Prefixes;
 using DSAExperimentation.DataStructures.Capabilities.RangeQueries;
-using DSAExperimentation.DataStructures.Graphs;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries;
 using DSAExperimentation.Domain.Mathematics.Algebra.Monoids;
 using DSAExperimentation.Learning.Concepts;
 using DSAExperimentation.Learning.Model;
+using DSAExperimentation.Relations.Graphs;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps;
+using DSAExperimentation.Relations.Orders.OrderedSets;
 using DSAExperimentation.Relations.Orders.PriorityQueues;
 using BinaryHeapConcept = DSAExperimentation.Learning.Concepts.BinaryHeap;
 using PriorityQueueConcept = DSAExperimentation.Learning.Concepts.PriorityQueue;
@@ -31,7 +30,7 @@ internal static class ContractStatements
         Relationship.States(
             typeof(ITrySuccessor<>),
             typeof(LinkedListTraversal),
-            "DSAExperimentation/DataStructures/Graphs/ITrySuccessor.cs"),
+            "DSAExperimentation/Relations/Graphs/ITrySuccessor.cs"),
 
         Relationship.States(
             typeof(IPriorityQueue<,>),
@@ -47,7 +46,7 @@ internal static class ContractStatements
         Relationship.States(
             typeof(IOrderedSet<>),
             typeof(OrderedSet),
-            "DSAExperimentation/DataStructures/Capabilities/OrderedSets/IOrderedSet.cs"),
+            "DSAExperimentation/Relations/Orders/OrderedSets/IOrderedSet.cs"),
         Relationship.States(
             typeof(IRangeQuery<>),
             typeof(RangeAggregation),

@@ -1,5 +1,5 @@
 using DSAExperimentation.Domain.Mathematics.Topology;
-using DSAExperimentation.Algorithms.Graphs.ShortestPaths.Grids;
+using DSAExperimentation.Relations.Graphs.ShortestPaths.Grids;
 
 namespace DSAExperimentation.LeetCode.Solutions.FindMinimumTimeToReachLastRoomI;
 
@@ -10,7 +10,7 @@ namespace DSAExperimentation.LeetCode.Solutions.FindMinimumTimeToReachLastRoomI;
 // is max(currentTime, moveTime[neighbor]) + 1 - a non-negative-weight relaxation
 // with a per-edge cost that depends on the caller's current time rather than a
 // fixed weight: the time-dependent grid search
-// Algorithms.Graphs.ShortestPaths.Grids.GridEarliestArrival runs, priced here by
+// Relations.Graphs.ShortestPaths.Grids.GridEarliestArrival runs, priced here by
 // WaitInPlaceArrival. Unlike LC 2577 there is no parity bounce and every room is
 // always reachable eventually (waiting is always enough), so there is no
 // "no first move exists" precondition to check.

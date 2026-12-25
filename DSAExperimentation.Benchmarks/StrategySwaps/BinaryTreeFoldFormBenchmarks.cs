@@ -1,6 +1,6 @@
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
 using DSAExperimentation.Experiments.Declarations;
 using DSAExperimentation.Experiments.Families.Folding;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
 

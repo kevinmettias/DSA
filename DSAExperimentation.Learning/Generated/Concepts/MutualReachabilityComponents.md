@@ -136,7 +136,7 @@ type-parameter machinery that lets the same body serve any topology and vertex k
 
 ### refines
 
-- Declared: [Strongly connected components](MutualReachabilityComponents.md) refines [Equivalence partition](PartitionMaintenance.md) — DSAExperimentation/Algorithms/Graphs/Connectivity/StronglyConnectedComponents.cs
+- Declared: [Strongly connected components](MutualReachabilityComponents.md) refines [Equivalence partition](PartitionMaintenance.md) — DSAExperimentation/Relations/Graphs/Connectivity/StronglyConnectedComponents.cs
 
 Every edge between concepts: [the concept graph](../Relationships/README.md).
 
@@ -147,8 +147,8 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 - from: Equivalence partition
 - to: Strongly connected components
 - kind: refinement
-- implementations realizing Equivalence partition: `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.DisjointSet`, `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.KeyedDisjointSet`1`
-- implementations realizing Strongly connected components: `DSAExperimentation.Algorithms.Graphs.Connectivity.StronglyConnectedComponents`
+- implementations realizing Equivalence partition: `DSAExperimentation.Relations.Graphs.Acyclic.Forests.DisjointSets.DisjointSet`, `DSAExperimentation.Relations.Graphs.Acyclic.Forests.DisjointSets.KeyedDisjointSet`1`
+- implementations realizing Strongly connected components: `DSAExperimentation.Relations.Graphs.Connectivity.StronglyConnectedComponents`
 - evidence: DSAExperimentation.Benchmarks.ProblemSolutions.LongestCycleInAGraphBenchmarks
 
 ### The guarantee added
@@ -234,7 +234,7 @@ keyed map, and no copy of the reversed adjacency.
 A type's line names the curation that claims it, the derived count of enrolled
 strategies whose code reaches it, or both.
 
-- `DSAExperimentation.Algorithms.Graphs.Connectivity.StronglyConnectedComponents` — named by the curated implementation relationship (DSAExperimentation/Algorithms/Graphs/Connectivity/StronglyConnectedComponents.cs); reached by 4 enrolled strategies (derived)
+- `DSAExperimentation.Relations.Graphs.Connectivity.StronglyConnectedComponents` — named by the curated implementation relationship (DSAExperimentation/Relations/Graphs/Connectivity/StronglyConnectedComponents.cs); reached by 4 enrolled strategies (derived)
 
 ## Experiments
 

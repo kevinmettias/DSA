@@ -1,5 +1,5 @@
 using DSAExperimentation.Algorithms.Sequences.Searching;
-using DSAExperimentation.DataStructures.Capabilities.OrderedSets;
+using DSAExperimentation.Relations.Orders.OrderedSets;
 
 namespace DSAExperimentation.DataStructures.Sequences.Sorted;
 

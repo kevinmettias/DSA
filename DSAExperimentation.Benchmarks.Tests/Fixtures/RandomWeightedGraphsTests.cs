@@ -1,6 +1,6 @@
 using DSAExperimentation.Benchmarks.Fixtures;
 using DSAExperimentation.LeetCode.Harness;
-using DSAExperimentation.DataStructures.Graphs.Adjacency;
+using DSAExperimentation.Relations.Graphs.Adjacency;
 
 namespace DSAExperimentation.Benchmarks.Tests.Fixtures;
 

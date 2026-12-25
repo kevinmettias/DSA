@@ -1,6 +1,6 @@
-using DSAExperimentation.Algorithms.Graphs.Closure;
-using DSAExperimentation.Algorithms.Graphs.Metrics;
 using DSAExperimentation.Algorithms.Sequences.Alignment;
+using DSAExperimentation.Relations.Graphs.Closure;
+using DSAExperimentation.Relations.Graphs.Metrics;
 
 namespace DSAExperimentation.Tests.Algorithms.Sequences.Alignment;
 

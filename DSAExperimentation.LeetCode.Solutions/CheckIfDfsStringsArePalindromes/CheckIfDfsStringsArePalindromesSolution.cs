@@ -1,6 +1,6 @@
 using System.Text;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees;
 using DSAExperimentation.DataStructures.Sequences.Text;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees;
 
 namespace DSAExperimentation.LeetCode.Solutions.CheckIfDfsStringsArePalindromes;
 

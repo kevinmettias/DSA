@@ -1,6 +1,6 @@
 using DSAExperimentation.Benchmarks.ProblemSolutions;
 using DSAExperimentation.LeetCode.Harness;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Quad;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Quad;
 
 namespace DSAExperimentation.Benchmarks.Tests.ProblemSolutions;
 

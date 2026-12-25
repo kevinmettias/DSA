@@ -29,7 +29,7 @@ internal static class LeetCodeShape
 
     private static readonly Dictionary<string, string> Nodes = new(StringComparer.Ordinal)
     {
-        ["TreeNode"] = "DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryTreeNode`1",
+        ["TreeNode"] = "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.BinaryTreeNode`1",
         ["ListNode"] = "DSAExperimentation.DataStructures.Sequences.Linked.SinglyLinkedListNode`1",
     };
 

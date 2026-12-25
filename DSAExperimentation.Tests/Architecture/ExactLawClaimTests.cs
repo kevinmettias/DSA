@@ -1,6 +1,5 @@
 using System.Numerics;
 using System.Reflection;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment;
 using DSAExperimentation.Domain.Mathematics.Algebra.CStar;
 using DSAExperimentation.Domain.Mathematics.Algebra.Dirichlet;
 using DSAExperimentation.Domain.Mathematics.Algebra.Grothendieck;
@@ -9,6 +8,7 @@ using DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups;
 using DSAExperimentation.Domain.Mathematics.Algebra.Representations;
 using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 using DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Segment;
 
 namespace DSAExperimentation.Tests.Architecture;
 

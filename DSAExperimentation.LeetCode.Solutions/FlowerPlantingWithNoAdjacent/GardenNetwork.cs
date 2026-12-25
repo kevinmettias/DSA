@@ -1,7 +1,7 @@
 
 // One garden in LC 1042's path graph, with Neighbors holding every garden reachable by a direct
 // path. Paths are bidirectional, so every listed pair is wired both ways.
-using GardenNode = DSAExperimentation.DataStructures.Graphs.Adjacency.AdjacencyNode;
+using GardenNode = DSAExperimentation.Relations.Graphs.Adjacency.AdjacencyNode;
 
 namespace DSAExperimentation.LeetCode.Solutions.FlowerPlantingWithNoAdjacent;
 

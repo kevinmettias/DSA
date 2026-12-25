@@ -1,12 +1,12 @@
 using System.Text.RegularExpressions;
 
+using DSAExperimentation.Algorithms.Sequences.Searching;
 using DSAExperimentation.Benchmarks.StrategySwaps;
 using DSAExperimentation.Learning.Concepts;
 using DSAExperimentation.Learning.Index;
 using DSAExperimentation.Learning.Model;
 using DSAExperimentation.Learning.Pages;
-using DSAExperimentation.Algorithms.Graphs.Dags.Trees.Metrics;
-using DSAExperimentation.Algorithms.Sequences.Searching;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Metrics;
 
 namespace DSAExperimentation.Learning.Tests;
 
@@ -184,7 +184,7 @@ public sealed partial class SliceWalkTests
     // the five slice problems under their variations.
     private static void AssertFoldSlice()
     {
-        var treeFold = typeof(DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding.TreeFold);
+        var treeFold = typeof(DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Folding.TreeFold);
         var reaching = ReachingReductions(typeof(TreeFold), TreeFold.HeightMeasure, typeof(TreeMetrics));
         var maxDepthStrategy = RelationshipEnd.Strategy(Problem(MaxDepthSolutionName), MaxDepthStrategyName);
 
@@ -234,7 +234,7 @@ public sealed partial class SliceWalkTests
         AssertSpecializationHeading(typeof(GraphFold), typeof(DagFold), graphToDag);
         Assert.Contains(
             graphToDag.ToImplementations,
-            end => end.Identity == TypeIdentity.Of(typeof(DSAExperimentation.Algorithms.Graphs.Dags.Folding.DagFold)));
+            end => end.Identity == TypeIdentity.Of(typeof(DSAExperimentation.Relations.Graphs.Acyclic.Folding.DagFold)));
 
         Assert.Contains(
             Index.Value,

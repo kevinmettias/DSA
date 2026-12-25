@@ -1,5 +1,5 @@
 using DSAExperimentation.LeetCode.Solutions.AllAncestorsOfANodeInADirectedAcyclicGraph;
-using AncestorNode = DSAExperimentation.DataStructures.Graphs.Adjacency.AdjacencyNode;
+using AncestorNode = DSAExperimentation.Relations.Graphs.Adjacency.AdjacencyNode;
 
 namespace DSAExperimentation.Benchmarks.ProblemSolutions;
 

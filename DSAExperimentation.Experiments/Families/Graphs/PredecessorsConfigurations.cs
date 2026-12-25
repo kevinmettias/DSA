@@ -1,12 +1,12 @@
-using DSAExperimentation.DataStructures.Graphs;
-using DSAExperimentation.DataStructures.Graphs.Adjacency;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees;
 using DSAExperimentation.Experiments.Declarations;
-using Plain = DSAExperimentation.DataStructures.Graphs.WeightedSuccessorsAsSuccessors<
-    int, DSAExperimentation.DataStructures.Graphs.Adjacency.CompressedWeightedSuccessors<int>,
-    DSAExperimentation.DataStructures.Graphs.Adjacency.CompressedWeightedEdges<int>, int>;
-using PlainChildren = DSAExperimentation.DataStructures.Graphs.EdgeTargets<
-    int, int, DSAExperimentation.DataStructures.Graphs.Adjacency.CompressedWeightedEdges<int>>;
+using DSAExperimentation.Relations.Graphs;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees;
+using DSAExperimentation.Relations.Graphs.Adjacency;
+using Plain = DSAExperimentation.Relations.Graphs.WeightedSuccessorsAsSuccessors<
+    int, DSAExperimentation.Relations.Graphs.Adjacency.CompressedWeightedSuccessors<int>,
+    DSAExperimentation.Relations.Graphs.Adjacency.CompressedWeightedEdges<int>, int>;
+using PlainChildren = DSAExperimentation.Relations.Graphs.EdgeTargets<
+    int, int, DSAExperimentation.Relations.Graphs.Adjacency.CompressedWeightedEdges<int>>;
 
 namespace DSAExperimentation.Experiments.Families.Graphs;
 

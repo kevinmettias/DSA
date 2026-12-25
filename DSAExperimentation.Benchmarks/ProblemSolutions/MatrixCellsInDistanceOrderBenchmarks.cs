@@ -1,6 +1,6 @@
 using DSAExperimentation.DataStructures;
 using DSAExperimentation.LeetCode.Solutions.MatrixCellsInDistanceOrder;
-using DSAExperimentation.DataStructures.Graphs.Grids;
+using DSAExperimentation.Relations.Graphs.Grids;
 
 namespace DSAExperimentation.Benchmarks.ProblemSolutions;
 

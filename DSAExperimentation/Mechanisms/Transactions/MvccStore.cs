@@ -1,4 +1,4 @@
-using DSAExperimentation.Algorithms.Graphs.Compilers;
+using DSAExperimentation.Relations.Graphs.Acyclic.Orderings;
 
 namespace DSAExperimentation.Mechanisms.Transactions;
 

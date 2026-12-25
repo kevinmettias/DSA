@@ -1,11 +1,11 @@
 using DSAExperimentation.Domain.Mathematics.Topology;
-using DSAExperimentation.DataStructures.Graphs.Grids;
-using DSAExperimentation.Algorithms.Graphs.ShortestPaths;
+using DSAExperimentation.Relations.Graphs.Grids;
+using DSAExperimentation.Relations.Graphs.ShortestPaths;
 
 using CellFrontier = DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps.Heap<
-    (DSAExperimentation.DataStructures.Graphs.Grids.GridNode Node, int Priority),
-    DSAExperimentation.DataStructures.Graphs.ShortestPaths.ByPriorityOrder<
-        DSAExperimentation.DataStructures.Graphs.Grids.GridNode, int>>;
+    (DSAExperimentation.Relations.Graphs.Grids.GridNode Node, int Priority),
+    DSAExperimentation.Relations.Orders.PriorityQueues.ByPriorityOrder<
+        DSAExperimentation.Relations.Graphs.Grids.GridNode, int>>;
 
 namespace DSAExperimentation.LeetCode.Solutions.MaximumNumberOfPointsFromGridQueries;
 

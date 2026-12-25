@@ -9,9 +9,9 @@ namespace DSAExperimentation.Learning.Tests;
 // distinct on the witnesses whose contracts depend on them.
 public sealed class InvariantAssuranceTests
 {
-    private const string SuccessorsInterface = "DSAExperimentation.DataStructures.Graphs.Dags.IDagSuccessors`2";
-    private const string TopologyInterface = "DSAExperimentation.DataStructures.Graphs.Dags.IDagTopology`2";
-    private const string ParentStepInterface = "DSAExperimentation.DataStructures.Graphs.Dags.Trees.IParentStep`1";
+    private const string SuccessorsInterface = "DSAExperimentation.Relations.Graphs.Acyclic.IDagSuccessors`2";
+    private const string TopologyInterface = "DSAExperimentation.Relations.Graphs.Acyclic.IDagTopology`2";
+    private const string ParentStepInterface = "DSAExperimentation.Relations.Graphs.Acyclic.Forests.IParentStep`1";
 
     [Fact]
     public void EveryConcreteTierWitness_HasARecordedRealization()
@@ -56,7 +56,7 @@ public sealed class InvariantAssuranceTests
 
     private static IEnumerable<Assembly> WitnessAssemblies() =>
         [
-            typeof(DSAExperimentation.Algorithms.Graphs.Reducing.Reduce).Assembly,
+            typeof(DSAExperimentation.Relations.Graphs.Reducing.Reduce).Assembly,
             Assembly.Load("DSAExperimentation.LeetCode.Solutions"),
         ];
 

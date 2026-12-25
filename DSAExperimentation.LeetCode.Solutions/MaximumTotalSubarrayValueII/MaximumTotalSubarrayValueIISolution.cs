@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment;
 using DSAExperimentation.Domain.Mathematics.Algebra.Monoids;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Segment;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps;
 using DSAExperimentation.Relations.Orders.PriorityQueues;
 
@@ -18,7 +18,7 @@ namespace DSAExperimentation.LeetCode.Solutions.MaximumTotalSubarrayValueII;
 // monotonicity is only known in that one direction. Popping topCount times greedily
 // recovers the true top-k SET this way, the same lazy-heap correctness argument
 // LC 373 relies on. Range max/min per candidate is exactly
-// DataStructures.Graphs.Dags.Trees.Binary.Segment's role, and Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps.Heap already exists
+// Relations.Graphs.Acyclic.Forests.Trees.Binary.Segment's role, and Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps.Heap already exists
 // for the priority-queue side.
 [LeetCodeQuestion("maximum-total-subarray-value-ii", LeetCodeAnswerOrder.AsWritten)]
 internal static class MaximumTotalSubarrayValueIISolution

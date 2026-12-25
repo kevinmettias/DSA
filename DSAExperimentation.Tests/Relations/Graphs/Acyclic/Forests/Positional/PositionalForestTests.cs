@@ -1,6 +1,6 @@
-using DSAExperimentation.DataStructures.Graphs.Dags.Positional;
-using DSAExperimentation.DataStructures.Graphs.Positional;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Positional;
+using DSAExperimentation.Relations.Graphs.Acyclic.Positional;
+using DSAExperimentation.Relations.Graphs.Positional;
 
 namespace DSAExperimentation.Tests.Relations.Graphs.Acyclic.Forests.Positional;
 

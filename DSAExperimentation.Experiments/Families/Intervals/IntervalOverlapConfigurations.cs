@@ -1,15 +1,17 @@
 using DSAExperimentation.DataStructures.Associative.Intervals;
 using DSAExperimentation.DataStructures.Capabilities.Intervals;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests;
 using DSAExperimentation.DataStructures.Sequences.Aggregates;
 using DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups;
 using DSAExperimentation.Experiments.Declarations;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Search.Augmented;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Search.Balanced;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Segment;
 
 namespace DSAExperimentation.Experiments.Families.Intervals;
 
-// The interval collections (program S; phase 5): the merged interval set, the interval search tree, coverage counts in
+// The interval collections (program S; phase 5): the merged interval set, the interval search tree, by hand and from
+// parts, coverage counts in
 // the range Fenwick tree, the dedicated sum range tree, the lazy segment tree, difference trees and the plain array,
 // and the scanned list, each running IntervalOverlapsContractTests.
 /// <summary>The interval overlap family's configurations.</summary>
@@ -28,6 +30,17 @@ public static class IntervalOverlapConfigurations
     [Configuration("Tree", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Measured, Benchmarked = true,
         MeasuredRun = "run 32", MeasuredStanding = MeasurementStanding.Established, MeasuredMetrics = MeasurementMetric.ExecutionTime | MeasurementMetric.AllocatedBytes)]
     public static IntervalSearchTreeOverlaps Tree(int treeSeed) => new(new Random(treeSeed));
+
+    /// <summary>The interval tree from parts: the composed search tree, a priority balance and the largest end.</summary>
+    /// <param name="treeSeed">The seed the tree's priorities are drawn from.</param>
+    /// <returns>An empty interval collection.</returns>
+    [Configuration("ComposedTree", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Verified)]
+    public static ComposedIntervalOverlaps<PriorityBalance> ComposedTree(int treeSeed) => new(new(new Random(treeSeed)));
+
+    /// <summary>The interval tree from parts, balanced by height, so that it needs no seed.</summary>
+    /// <returns>An empty interval collection.</returns>
+    [Configuration("ComposedAvlTree", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Verified)]
+    public static ComposedIntervalOverlaps<HeightBalance> ComposedAvlTree() => new(default);
 
     /// <summary>Coverage counts in the range Fenwick tree.</summary>
     /// <param name="universe">How many points the universe holds.</param>

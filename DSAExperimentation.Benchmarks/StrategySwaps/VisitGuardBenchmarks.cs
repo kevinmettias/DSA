@@ -1,7 +1,7 @@
 using DSAExperimentation.Benchmarks.Fixtures;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
 using DSAExperimentation.Experiments.Declarations;
 using DSAExperimentation.Experiments.Families.Traversal;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
 
@@ -28,4 +28,3 @@ public partial class VisitGuardBenchmarks
         where TTier : struct, VisitGuardConfigurations.IVisitGuardTier<TTier> =>
         TTier.Count(configuration, _root);
 }
-

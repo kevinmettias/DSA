@@ -1,5 +1,5 @@
-using DSAExperimentation.Algorithms.Graphs;
 using DSAExperimentation.DataStructures.Sequences.Linked;
+using DSAExperimentation.Relations.Graphs;
 using DSAExperimentation.Tests.DataStructures.Sequences.Linked.Fixtures;
 
 namespace DSAExperimentation.Tests.DataStructures.Sequences.Linked;

@@ -1,12 +1,12 @@
-using DSAExperimentation.DataStructures.Graphs;
-using DSAExperimentation.Algorithms.Graphs.TopologicalSort;
+using DSAExperimentation.Relations.Graphs;
+using DSAExperimentation.Relations.Graphs.Acyclic.Orderings;
 
 // Edges point i -> j only for indices actually reachable by a single valid jump (arr[i]
 // strictly greater than arr[j] and every value strictly between them) - every edge therefore
 // drops in value, which is exactly what rules out cycles and lets TopologicalSort.TrySort
 // always succeed on this graph.
-using JumpNode = DSAExperimentation.DataStructures.Graphs.Adjacency.AdjacencyNode;
-using JumpTopology = DSAExperimentation.DataStructures.Graphs.Adjacency.AdjacencyTopology;
+using JumpNode = DSAExperimentation.Relations.Graphs.Adjacency.AdjacencyNode;
+using JumpTopology = DSAExperimentation.Relations.Graphs.Adjacency.AdjacencyTopology;
 
 namespace DSAExperimentation.LeetCode.Solutions.JumpGameV;
 

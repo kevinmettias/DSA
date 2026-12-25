@@ -1,4 +1,4 @@
-using DisjointSetOperations = DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.DisjointSet;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.DisjointSets;
 
 namespace DSAExperimentation.LeetCode.Solutions.MinimumCostWalkInWeightedGraph;
 
@@ -12,18 +12,15 @@ namespace DSAExperimentation.LeetCode.Solutions.MinimumCostWalkInWeightedGraph;
 // possibly leaving a clearable bit set. This precomputes that once instead of
 // re-deriving it per query.
 //
-// Composes DataStructures.Graphs.Dags.Trees.Forests.DisjointSet - the dense-int Operations layer,
+// Composes Relations.Graphs.Acyclic.Forests.DisjointSets.DisjointSet - the dense-int Operations layer,
 // not KeyedDisjointSet<TKey>'s key-to-id wrapper - directly: LC's vertices already
 // are the dense [0, vertexCount) ids DisjointSet expects, so there is no key to map, unlike
 // MinimumSpanningTree's KeyedDisjointSet<TNode> use over arbitrary TNode vertices.
-// Aliased to DisjointSetOperations for the same reason KeyedDisjointSet.cs needs
-// it: DataStructures.Graphs.Dags.Trees.Forests is both this file's namespace segment and the
-// type's own name.
-internal sealed class WalkCostComponents(DisjointSetOperations components, int[] andByRoot)
+internal sealed class WalkCostComponents(DisjointSet components, int[] andByRoot)
 {
     public static WalkCostComponents Build(int vertexCount, int[][] edges)
     {
-        var components = new DisjointSetOperations(vertexCount);
+        var components = new DisjointSet(vertexCount);
 
         foreach (var edge in edges)
         {

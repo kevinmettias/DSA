@@ -1,6 +1,6 @@
 using DSAExperimentation.DataStructures.Associative.Bitwise;
-using DSAExperimentation.DataStructures.Graphs;
 using DSAExperimentation.DataStructures.Sequences.Text;
+using DSAExperimentation.Relations.Graphs;
 
 namespace DSAExperimentation.Tests.DataStructures.Associative;
 

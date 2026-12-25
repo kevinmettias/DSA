@@ -1,8 +1,8 @@
-using DSAExperimentation.DataStructures.Graphs;
-using DSAExperimentation.Algorithms.Graphs.TopologicalSort;
+using DSAExperimentation.Relations.Graphs;
+using DSAExperimentation.Relations.Graphs.Acyclic.Orderings;
 
-using AncestorNode = DSAExperimentation.DataStructures.Graphs.Adjacency.AdjacencyNode;
-using AncestorTopology = DSAExperimentation.DataStructures.Graphs.Adjacency.AdjacencyTopology;
+using AncestorNode = DSAExperimentation.Relations.Graphs.Adjacency.AdjacencyNode;
+using AncestorTopology = DSAExperimentation.Relations.Graphs.Adjacency.AdjacencyTopology;
 
 namespace DSAExperimentation.LeetCode.Solutions.AllAncestorsOfANodeInADirectedAcyclicGraph;
 

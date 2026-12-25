@@ -1,7 +1,7 @@
-using DSAExperimentation.DataStructures.Graphs;
 using DSAExperimentation.Domain.Mathematics.Algebra.Monoids;
 using DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups;
 using DSAExperimentation.Domain.Mathematics.Category;
+using DSAExperimentation.Relations.Graphs;
 
 namespace DSAExperimentation.Tests.Domain.Mathematics.Category;
 

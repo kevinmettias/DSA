@@ -1,7 +1,7 @@
-using DSAExperimentation.DataStructures.Graphs;
-using DSAExperimentation.Algorithms.Graphs.Bipartiteness;
-using PersonNode = DSAExperimentation.DataStructures.Graphs.Adjacency.AdjacencyNode;
-using PersonTopology = DSAExperimentation.DataStructures.Graphs.Adjacency.AdjacencyTopology;
+using DSAExperimentation.Relations.Graphs;
+using DSAExperimentation.Relations.Graphs.Bipartiteness;
+using PersonNode = DSAExperimentation.Relations.Graphs.Adjacency.AdjacencyNode;
+using PersonTopology = DSAExperimentation.Relations.Graphs.Adjacency.AdjacencyTopology;
 
 namespace DSAExperimentation.LeetCode.Solutions.PossibleBipartition;
 
@@ -89,7 +89,7 @@ internal static class PossibleBipartitionSolution
         return true;
     }
 
-    // This repo's own answer: Algorithms.Graphs.Bipartiteness.BipartiteCheck is already a
+    // This repo's own answer: Relations.Graphs.Bipartiteness.BipartiteCheck is already a
     // multi-root BFS 2-coloring over any IGraphTopology, so the problem reduces to
     // materializing the dislikes as a PersonNode graph and asking it - the same
     // composition IsGraphBipartiteSolution uses for LC 785, just fed from

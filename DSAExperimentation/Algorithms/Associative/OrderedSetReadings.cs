@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.Capabilities.OrderedSets;
+using DSAExperimentation.Relations.Orders.OrderedSets;
 
 namespace DSAExperimentation.Algorithms.Associative;
 

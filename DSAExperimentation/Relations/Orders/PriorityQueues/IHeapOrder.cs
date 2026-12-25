@@ -1,5 +1,3 @@
-using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps;
-
 namespace DSAExperimentation.Relations.Orders.PriorityQueues;
 
 // The single axis Heap<Element,TOrder> varies on: whether a candidate outranks the value it would
@@ -7,7 +5,7 @@ namespace DSAExperimentation.Relations.Orders.PriorityQueues;
 // type parameter - a heap's "children" are index arithmetic over its own backing array (see
 // HeapArrayIndex), not an independently-pluggable collection, so there's nothing for a second
 // type parameter to vary independently of.
-/// <summary>The priority rule a <see cref="Heap{Element, TOrder}"/> orders its elements by.</summary>
+/// <summary>The priority rule a heap or a priority queue orders its elements by.</summary>
 public interface IHeapOrder<Element>
 {
     /// <summary>Reports whether a candidate outranks an incumbent and so belongs nearer the root.</summary>

@@ -128,7 +128,7 @@ lets the same body serve any topology and vertex kind.
 
 ### refines
 
-- Declared: [Connected components](ReachabilityComponents.md) refines [Equivalence partition](PartitionMaintenance.md) — DSAExperimentation/Algorithms/Graphs/Connectivity/ConnectedComponents.cs
+- Declared: [Connected components](ReachabilityComponents.md) refines [Equivalence partition](PartitionMaintenance.md) — DSAExperimentation/Relations/Graphs/Connectivity/ConnectedComponents.cs
 
 Every edge between concepts: [the concept graph](../Relationships/README.md).
 
@@ -139,8 +139,8 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 - from: Equivalence partition
 - to: Connected components
 - kind: refinement
-- implementations realizing Equivalence partition: `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.DisjointSet`, `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.KeyedDisjointSet`1`
-- implementations realizing Connected components: `DSAExperimentation.Algorithms.Graphs.Connectivity.ConnectedComponents`
+- implementations realizing Equivalence partition: `DSAExperimentation.Relations.Graphs.Acyclic.Forests.DisjointSets.DisjointSet`, `DSAExperimentation.Relations.Graphs.Acyclic.Forests.DisjointSets.KeyedDisjointSet`1`
+- implementations realizing Connected components: `DSAExperimentation.Relations.Graphs.Connectivity.ConnectedComponents`
 - evidence: DSAExperimentation.Benchmarks.StrategySwaps.ConnectedComponentsOrderBenchmarks
 
 ### The guarantee added
@@ -225,7 +225,7 @@ discovers them.
 A type's line names the curation that claims it, the derived count of enrolled
 strategies whose code reaches it, or both.
 
-- `DSAExperimentation.Algorithms.Graphs.Connectivity.ConnectedComponents` — named by the curated implementation relationship (DSAExperimentation/Algorithms/Graphs/Connectivity/ConnectedComponents.cs); reached by 5 enrolled strategies (derived)
+- `DSAExperimentation.Relations.Graphs.Connectivity.ConnectedComponents` — named by the curated implementation relationship (DSAExperimentation/Relations/Graphs/Connectivity/ConnectedComponents.cs); reached by 5 enrolled strategies (derived)
 
 ## Experiments
 

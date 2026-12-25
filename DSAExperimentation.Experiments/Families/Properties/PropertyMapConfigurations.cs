@@ -1,8 +1,8 @@
 using DSAExperimentation.DataStructures.Associative;
 using DSAExperimentation.DataStructures.Capabilities.Properties;
-using DSAExperimentation.DataStructures.Graphs;
-using DSAExperimentation.DataStructures.Graphs.Properties;
 using DSAExperimentation.Experiments.Declarations;
+using DSAExperimentation.Relations.Graphs;
+using DSAExperimentation.Relations.Graphs.Properties;
 
 namespace DSAExperimentation.Experiments.Families.Properties;
 

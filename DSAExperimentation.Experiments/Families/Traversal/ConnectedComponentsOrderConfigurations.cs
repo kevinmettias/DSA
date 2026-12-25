@@ -1,6 +1,6 @@
-using DSAExperimentation.Algorithms.Graphs.Reducing;
-using DSAExperimentation.DataStructures.Graphs.Grids;
 using DSAExperimentation.Experiments.Declarations;
+using DSAExperimentation.Relations.Graphs.Grids;
+using DSAExperimentation.Relations.Graphs.Reducing;
 
 namespace DSAExperimentation.Experiments.Families.Traversal;
 

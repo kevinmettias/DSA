@@ -1,7 +1,7 @@
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search;
 using DSAExperimentation.Mechanisms.Allocation;
-using Ordered = DSAExperimentation.DataStructures.Capabilities.OrderedSets.IOrderedSet<int>;
-using Removable = DSAExperimentation.DataStructures.Capabilities.OrderedSets.IRemovableOrderedSet<int>;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Search.Balanced;
+using Ordered = DSAExperimentation.Relations.Orders.OrderedSets.IOrderedSet<int>;
+using Removable = DSAExperimentation.Relations.Orders.OrderedSets.IRemovableOrderedSet<int>;
 
 namespace DSAExperimentation.Tests.Mechanisms.Allocation;
 

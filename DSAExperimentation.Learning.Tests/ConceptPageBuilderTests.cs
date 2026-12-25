@@ -51,7 +51,7 @@ public sealed partial class ConceptPageBuilderTests
         var entry = Assert.Single(
             page.Implementations,
             implementation => implementation.Identity
-                == "DSAExperimentation.Algorithms.Graphs.Traversal.BreadthFirst.BreadthFirstTraversal");
+                == "DSAExperimentation.Relations.Graphs.Traversal.BreadthFirst.BreadthFirstTraversal");
 
         Assert.NotNull(entry.CuratedSource);
         Assert.Equal(0, entry.ReachingStrategies);
@@ -67,9 +67,9 @@ public sealed partial class ConceptPageBuilderTests
             BaselineMeasurements.Read(GeneratedIndex.BaselinePathIn(TestRepository.Root())));
         var fenwick = page.Implementations.Single(
             implementation => implementation.Identity.StartsWith(
-                "DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.FenwickTree", StringComparison.Ordinal));
+                "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickTree", StringComparison.Ordinal));
         var segment = page.Implementations.Single(
-            implementation => implementation.Identity == "DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment.SegmentTree`2");
+            implementation => implementation.Identity == "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Segment.SegmentTree`2");
 
         Assert.Contains(fenwick.Alternatives ?? [], alternative => alternative.Identity == segment.Identity);
         Assert.Contains(segment.Alternatives ?? [], alternative => alternative.Identity == fenwick.Identity);

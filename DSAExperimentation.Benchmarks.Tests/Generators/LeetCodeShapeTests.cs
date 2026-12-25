@@ -31,7 +31,7 @@ public sealed partial class LeetCodeShapeTests
     private const string Holder = """
         using System.Collections.Generic;
         using System.Text.Json.Nodes;
-        using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
+        using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary;
 
         internal static class Holder
         {

@@ -1,7 +1,7 @@
 using DSAExperimentation.Benchmarks.ProblemSolutions;
 using DSAExperimentation.Learning.Model;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Segment;
 
 namespace DSAExperimentation.Learning.Concepts;
 
@@ -25,7 +25,7 @@ internal sealed record TreeFold : Concept
         RelationshipEnd.Concept(typeof(RangeAggregation)),
         new SpecializationImplementations(
             [
-                RelationshipEnd.LibraryType(typeof(DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding.TreeFold)),
+                RelationshipEnd.LibraryType(typeof(DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Folding.TreeFold)),
                 RelationshipEnd.LibraryType(typeof(BinaryCutFold)),
             ],
             [
@@ -41,8 +41,8 @@ internal sealed record TreeFold : Concept
         RelationshipEnd.Concept(typeof(TreeFold)),
         RelationshipEnd.Concept(typeof(BinaryTreeFold)),
         new SpecializationImplementations(
-            [RelationshipEnd.LibraryType(typeof(DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding.TreeFold))],
-            [RelationshipEnd.LibraryType(typeof(DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding.BinarySlotFold))]),
+            [RelationshipEnd.LibraryType(typeof(DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Folding.TreeFold))],
+            [RelationshipEnd.LibraryType(typeof(DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Folding.BinarySlotFold))]),
         typeof(DSAExperimentation.Benchmarks.StrategySwaps.BinaryTreeFoldFormBenchmarks),
         SpecializationKind.Refinement);
 

@@ -1,6 +1,7 @@
 using DSAExperimentation.Benchmarks.Fixtures;
 using DSAExperimentation.LeetCode.Solutions.PalindromicPathQueriesInATree;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Ancestry;
 
 namespace DSAExperimentation.Benchmarks.ProblemSolutions;
 

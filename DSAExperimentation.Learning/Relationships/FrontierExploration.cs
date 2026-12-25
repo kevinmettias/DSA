@@ -10,7 +10,7 @@ namespace DSAExperimentation.Learning.Relationships;
 internal static class FrontierExplorationRelationships
 {
     private const string WeightedSearchSource =
-        "DSAExperimentation/Algorithms/Graphs/ShortestPaths/ShortestPath.cs";
+        "DSAExperimentation/Relations/Graphs/ShortestPaths/ShortestPath.cs";
 
     private const string CompleteTreeHeapSource =
         "DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Complete/Heaps/ICompleteTreeHeap.cs";

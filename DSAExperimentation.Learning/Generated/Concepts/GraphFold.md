@@ -156,7 +156,7 @@ form adds only the generic algebra and the shared recursion that keeps it alloca
 
 ### refines
 
-- Declared: [DAG fold](DagFold.md) refines [Graph fold](GraphFold.md) — DSAExperimentation/DataStructures/Graphs/Dags/IDagTopology.cs
+- Declared: [DAG fold](DagFold.md) refines [Graph fold](GraphFold.md) — DSAExperimentation/Relations/Graphs/Acyclic/IDagTopology.cs
 
 Every edge between concepts: [the concept graph](../Relationships/README.md).
 
@@ -167,8 +167,8 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 - from: Graph fold
 - to: DAG fold
 - kind: refinement
-- implementations realizing Graph fold: `DSAExperimentation.Algorithms.Graphs.Folding.CheckedFold`
-- implementations realizing DAG fold: `DSAExperimentation.Algorithms.Graphs.Dags.Folding.DagFold`
+- implementations realizing Graph fold: `DSAExperimentation.Relations.Graphs.Folding.CheckedFold`
+- implementations realizing DAG fold: `DSAExperimentation.Relations.Graphs.Acyclic.Folding.DagFold`
 - evidence: DSAExperimentation.Benchmarks.StrategySwaps.FoldTierBenchmarks
 
 ### The guarantee added
@@ -236,7 +236,7 @@ the success-or-failure channel; the memo of completed results, O(V), stays.
 A type's line names the curation that claims it, the derived count of enrolled
 strategies whose code reaches it, or both.
 
-- `DSAExperimentation.Algorithms.Graphs.Folding.CheckedFold` — reached by 0 enrolled strategies (derived)
+- `DSAExperimentation.Relations.Graphs.Folding.CheckedFold` — reached by 0 enrolled strategies (derived)
 
 ## Experiments
 

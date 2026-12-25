@@ -1,10 +1,10 @@
+using DSAExperimentation.Algorithms.Sequences.Searching;
 using DSAExperimentation.DataStructures;
 using DSAExperimentation.Domain.Mathematics.Topology;
-using DSAExperimentation.DataStructures.Graphs;
-using DSAExperimentation.DataStructures.Graphs.Grids;
-using DSAExperimentation.Algorithms.Graphs.Connectivity;
-using DSAExperimentation.Algorithms.Graphs.Reducing;
-using DSAExperimentation.Algorithms.Sequences.Searching;
+using DSAExperimentation.Relations.Graphs;
+using DSAExperimentation.Relations.Graphs.Connectivity;
+using DSAExperimentation.Relations.Graphs.Grids;
+using DSAExperimentation.Relations.Graphs.Reducing;
 
 namespace DSAExperimentation.LeetCode.Solutions.LastDayWhereYouCanStillCross;
 

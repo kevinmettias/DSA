@@ -1,8 +1,8 @@
-using DSAExperimentation.DataStructures.Graphs;
-using DSAExperimentation.Algorithms.Graphs.Connectivity;
+using DSAExperimentation.Relations.Graphs;
+using DSAExperimentation.Relations.Graphs.Connectivity;
 using RepoQueue = DSAExperimentation.DataStructures.Sequences.Deques.Queues.Queue<int>;
-using FunctionalGraphNode = DSAExperimentation.DataStructures.Graphs.Adjacency.AdjacencyNode;
-using FunctionalGraphTopology = DSAExperimentation.DataStructures.Graphs.Adjacency.AdjacencyTopology;
+using FunctionalGraphNode = DSAExperimentation.Relations.Graphs.Adjacency.AdjacencyNode;
+using FunctionalGraphTopology = DSAExperimentation.Relations.Graphs.Adjacency.AdjacencyTopology;
 
 namespace DSAExperimentation.LeetCode.Solutions.CountVisitedNodesInADirectedGraph;
 
@@ -20,7 +20,7 @@ namespace DSAExperimentation.LeetCode.Solutions.CountVisitedNodesInADirectedGrap
 // instead, in two O(V+E) passes. Every strongly connected component with more than
 // one member is a simple cycle (out-degree is exactly one, so nothing richer can
 // fit), and each of its members visits exactly component.Count distinct nodes - so
-// this repo's own Algorithms.Graphs.Connectivity.StronglyConnectedComponents.Tarjan
+// this repo's own Relations.Graphs.Connectivity.StronglyConnectedComponents.Tarjan
 // settles every on-cycle node at once, the same reduction Longest Cycle in a Graph
 // (LC 2360) uses. A node NOT on a cycle answers "1 + its successor's own answer",
 // which is a multi-source BFS seeded from the settled cycle nodes and walking the

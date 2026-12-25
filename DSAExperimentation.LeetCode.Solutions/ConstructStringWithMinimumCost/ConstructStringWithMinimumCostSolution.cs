@@ -1,5 +1,5 @@
 using DSAExperimentation.DataStructures.Associative;
-using DSAExperimentation.DataStructures.Graphs.Automata;
+using DSAExperimentation.Relations.Graphs.Automata;
 
 namespace DSAExperimentation.LeetCode.Solutions.ConstructStringWithMinimumCost;
 

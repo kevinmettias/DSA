@@ -1,5 +1,5 @@
-using DSAExperimentation.Algorithms.Graphs;
 using DSAExperimentation.DataStructures.Sequences.Linked;
+using DSAExperimentation.Relations.Graphs;
 
 namespace DSAExperimentation.LeetCode.Solutions.FindTheDuplicateNumber;
 

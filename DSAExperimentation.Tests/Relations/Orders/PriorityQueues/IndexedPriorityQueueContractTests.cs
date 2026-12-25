@@ -1,8 +1,6 @@
-using DSAExperimentation.DataStructures.Graphs;
-using DSAExperimentation.DataStructures.Graphs.Properties;
 using DSAExperimentation.DataStructures.Sequences.Arrays;
 using DSAExperimentation.Relations.Orders.PriorityQueues;
-using DSAExperimentation.Tests.DataStructures.Graphs.Fixtures;
+using DSAExperimentation.Tests.Relations.Graphs.Fixtures;
 
 namespace DSAExperimentation.Tests.Relations.Orders.PriorityQueues;
 

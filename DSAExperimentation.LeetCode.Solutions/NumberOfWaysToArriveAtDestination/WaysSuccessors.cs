@@ -1,6 +1,6 @@
 using System.Collections.Immutable;
-using DSAExperimentation.DataStructures.Graphs;
-using DSAExperimentation.DataStructures.Graphs.Dags;
+using DSAExperimentation.Relations.Graphs;
+using DSAExperimentation.Relations.Graphs.Acyclic;
 
 namespace DSAExperimentation.LeetCode.Solutions.NumberOfWaysToArriveAtDestination;
 

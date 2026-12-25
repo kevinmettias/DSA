@@ -1,7 +1,7 @@
 using DSAExperimentation.Algorithms.Sequences.Selection;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests;
 using DSAExperimentation.DataStructures.Sequences.Sorted;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Search.Augmented;
 
 namespace DSAExperimentation.Tests.Algorithms.Sequences.Selection;
 

@@ -1,7 +1,7 @@
 using DSAExperimentation.DataStructures;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees;
 using DSAExperimentation.Experiments.Declarations;
 using DSAExperimentation.Experiments.Families.Traversal;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
 

@@ -35,10 +35,12 @@ public sealed class BinaryTreeFoldSemanticsTests
         var path = Path.Combine(
             TestRepository.Root(),
             "DSAExperimentation",
-            "Algorithms",
+            "Relations",
             "Graphs",
-            "Dags",
+            "Acyclic",
+            "Forests",
             "Trees",
+            "Binary",
             "Folding",
             "BinarySlotFold.cs");
         var text = File.ReadAllText(path);

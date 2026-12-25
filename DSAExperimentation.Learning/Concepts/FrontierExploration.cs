@@ -1,8 +1,8 @@
-using DSAExperimentation.Algorithms.Graphs.ShortestPaths;
-using DSAExperimentation.Algorithms.Graphs.Traversal.BreadthFirst;
-using DSAExperimentation.Algorithms.Graphs.Traversal.DepthFirst;
 using DSAExperimentation.Benchmarks.StrategySwaps;
 using DSAExperimentation.Learning.Model;
+using DSAExperimentation.Relations.Graphs.ShortestPaths;
+using DSAExperimentation.Relations.Graphs.Traversal.BreadthFirst;
+using DSAExperimentation.Relations.Graphs.Traversal.DepthFirst;
 
 namespace DSAExperimentation.Learning.Concepts;
 

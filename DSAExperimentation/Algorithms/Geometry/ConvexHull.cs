@@ -6,8 +6,7 @@ namespace DSAExperimentation.Algorithms.Geometry;
 // A point set's convex hull by Andrew's monotone chain: sort the points by (X, Y), then sweep them
 // left to right and back, popping every point that would make the chain turn right or run straight,
 // so each half keeps only strict corners. Flat - there is no topology to be generic over, only
-// points in the plane - and in tier 2 because it composes Sorting/MergeSort, the reasoning that put
-// HammingDistances there.
+// points in the plane.
 //
 // Corners come out counter-clockwise from the smallest (X, Y), each distinct point at most once and
 // no point that lies on an edge between two corners. Degenerate inputs follow from that: no points

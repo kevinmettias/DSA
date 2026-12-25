@@ -408,12 +408,12 @@
           "notes": "Finite ratio-bounded approximation algorithms and randomized Karger min-cut are implemented and tested; dedicated randomized-complexity and hardness-of-approximation theory remain deferred.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Topology/Approximation/ApproximationAlgorithms.cs",
-            "DSAExperimentation/Algorithms/Graphs/Cuts/KargerMinCut.cs"
+            "DSAExperimentation/Relations/Graphs/Cuts/KargerMinCut.cs"
           ],
           "symbol": "ExactOracles",
           "tests": [
             "DSAExperimentation.Tests/Domain/Mathematics/Topology/Approximation/ApproximationTests.cs",
-            "DSAExperimentation.Tests/Algorithms/Graphs/Cuts/KargerMinCutTests.cs"
+            "DSAExperimentation.Tests/Relations/Graphs/Cuts/KargerMinCutTests.cs"
           ],
           "testSymbol": "ApproximationTests"
         },
@@ -1195,9 +1195,9 @@
           "evidence": [
             "DSAExperimentation/Domain/Computing/Circuits/Bdd.cs",
             "DSAExperimentation/Algorithms/EDA/AtpgAndFloorplanning.cs",
-            "DSAExperimentation/Algorithms/Graphs/Cuts/HypergraphBisection.cs",
-            "DSAExperimentation/Algorithms/Graphs/Cuts/MinCutPlacement.cs",
-            "DSAExperimentation/Algorithms/Graphs/Laplacian/QuadraticPlacement.cs",
+            "DSAExperimentation/Relations/Graphs/Cuts/HypergraphBisection.cs",
+            "DSAExperimentation/Relations/Graphs/Cuts/MinCutPlacement.cs",
+            "DSAExperimentation/Relations/Graphs/Laplacian/QuadraticPlacement.cs",
             "DSAExperimentation/Algorithms/EDA/PathOrientedTestGeneration.cs",
             "DSAExperimentation/Domain/Computing/Circuits/ScanChain.cs",
             "DSAExperimentation/Algorithms/Symbolic/BoundedModelChecking.cs",
@@ -1207,9 +1207,9 @@
           "tests": [
             "DSAExperimentation.Tests/Domain/Computing/Circuits/CircuitTests.cs",
             "DSAExperimentation.Tests/Algorithms/EDA/AtpgAndFloorplanTests.cs",
-            "DSAExperimentation.Tests/Algorithms/Graphs/Cuts/HypergraphBisectionTests.cs",
-            "DSAExperimentation.Tests/Algorithms/Graphs/Cuts/MinCutPlacementTests.cs",
-            "DSAExperimentation.Tests/Algorithms/Graphs/Laplacian/QuadraticPlacementTests.cs",
+            "DSAExperimentation.Tests/Relations/Graphs/Cuts/HypergraphBisectionTests.cs",
+            "DSAExperimentation.Tests/Relations/Graphs/Cuts/MinCutPlacementTests.cs",
+            "DSAExperimentation.Tests/Relations/Graphs/Laplacian/QuadraticPlacementTests.cs",
             "DSAExperimentation.Tests/Algorithms/EDA/PathOrientedTestGenerationTests.cs",
             "DSAExperimentation.Tests/Domain/Computing/Circuits/ScanChainTests.cs",
             "DSAExperimentation.Tests/Algorithms/Symbolic/BoundedModelCheckingTests.cs"
@@ -1455,13 +1455,13 @@
           "status": "witnessed",
           "notes": "Finite network/LP/matching/learning engines exist; scheduling/nonlinear optimization is deferred.",
           "evidence": [
-            "DSAExperimentation/Algorithms/Graphs/Flow",
-            "DSAExperimentation/Algorithms/Graphs/Matching",
+            "DSAExperimentation/Relations/Graphs/Flow",
+            "DSAExperimentation/Relations/Graphs/Matching",
             "DSAExperimentation/Algorithms/Learning"
           ],
           "symbol": "EdmondsKarpMaxFlow",
           "tests": [
-            "DSAExperimentation.Tests/Algorithms/Graphs/Flow/FlowAndMatchingTests.cs"
+            "DSAExperimentation.Tests/Relations/Graphs/Flow/FlowAndMatchingTests.cs"
           ],
           "testSymbol": "FlowAndMatchingTests"
         },
@@ -2853,12 +2853,12 @@
           "status": "witnessed",
           "notes": "Karger contraction for minimum cuts, algorithms with approximation ratios, and RandomizedDecider, which gives the exact error of a decider, lowers it by repetition and finds coins that are right for all inputs of a size. Hardness of approximation is absent.",
           "evidence": [
-            "DSAExperimentation/Algorithms/Graphs/Cuts/KargerMinCut.cs",
+            "DSAExperimentation/Relations/Graphs/Cuts/KargerMinCut.cs",
             "DSAExperimentation/Domain/Mathematics/Category/RandomizedDecider.cs"
           ],
           "symbol": "KargerMinCut",
           "tests": [
-            "DSAExperimentation.Tests/Algorithms/Graphs/Cuts/KargerMinCutTests.cs",
+            "DSAExperimentation.Tests/Relations/Graphs/Cuts/KargerMinCutTests.cs",
             "DSAExperimentation.Tests/Domain/Mathematics/Category/RandomizedDeciderTests.cs"
           ],
           "testSymbol": "KargerMinCutTests"

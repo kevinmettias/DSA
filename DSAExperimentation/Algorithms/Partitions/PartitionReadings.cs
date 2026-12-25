@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.Capabilities.Partitions;
+using DSAExperimentation.Relations.Equivalences;
 
 namespace DSAExperimentation.Algorithms.Partitions;
 

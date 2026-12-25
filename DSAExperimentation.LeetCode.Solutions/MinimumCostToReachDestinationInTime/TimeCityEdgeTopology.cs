@@ -1,8 +1,8 @@
-using DSAExperimentation.DataStructures.Graphs;
+using DSAExperimentation.Relations.Graphs;
 
 namespace DSAExperimentation.LeetCode.Solutions.MinimumCostToReachDestinationInTime;
 
-// The IEdgeTopology witness Algorithms.Graphs.ShortestPaths.ShortestPath.Dijkstra needs to
+// The IEdgeTopology witness Relations.Graphs.ShortestPaths.ShortestPath.Dijkstra needs to
 // run over TimeCityNode - the same one-line shape FlightStateTopology and
 // ProbabilityTopology already use for their own weighted nodes.
 internal readonly struct TimeCityEdgeTopology

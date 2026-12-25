@@ -135,8 +135,8 @@ array access a compiler can specialize; a minimal solution keeps the same forest
 
 ### refines
 
-- Declared: [Connected components](ReachabilityComponents.md) refines [Equivalence partition](PartitionMaintenance.md) — DSAExperimentation/Algorithms/Graphs/Connectivity/ConnectedComponents.cs
-- Declared: [Strongly connected components](MutualReachabilityComponents.md) refines [Equivalence partition](PartitionMaintenance.md) — DSAExperimentation/Algorithms/Graphs/Connectivity/StronglyConnectedComponents.cs
+- Declared: [Connected components](ReachabilityComponents.md) refines [Equivalence partition](PartitionMaintenance.md) — DSAExperimentation/Relations/Graphs/Connectivity/ConnectedComponents.cs
+- Declared: [Strongly connected components](MutualReachabilityComponents.md) refines [Equivalence partition](PartitionMaintenance.md) — DSAExperimentation/Relations/Graphs/Connectivity/StronglyConnectedComponents.cs
 
 Every edge between concepts: [the concept graph](../Relationships/README.md).
 
@@ -147,8 +147,8 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 - from: Equivalence partition
 - to: Connected components
 - kind: refinement
-- implementations realizing Equivalence partition: `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.DisjointSet`, `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.KeyedDisjointSet`1`
-- implementations realizing Connected components: `DSAExperimentation.Algorithms.Graphs.Connectivity.ConnectedComponents`
+- implementations realizing Equivalence partition: `DSAExperimentation.Relations.Graphs.Acyclic.Forests.DisjointSets.DisjointSet`, `DSAExperimentation.Relations.Graphs.Acyclic.Forests.DisjointSets.KeyedDisjointSet`1`
+- implementations realizing Connected components: `DSAExperimentation.Relations.Graphs.Connectivity.ConnectedComponents`
 - evidence: DSAExperimentation.Benchmarks.StrategySwaps.ConnectedComponentsOrderBenchmarks
 
 ### The guarantee added
@@ -233,8 +233,8 @@ discovers them.
 - from: Equivalence partition
 - to: Strongly connected components
 - kind: refinement
-- implementations realizing Equivalence partition: `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.DisjointSet`, `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.KeyedDisjointSet`1`
-- implementations realizing Strongly connected components: `DSAExperimentation.Algorithms.Graphs.Connectivity.StronglyConnectedComponents`
+- implementations realizing Equivalence partition: `DSAExperimentation.Relations.Graphs.Acyclic.Forests.DisjointSets.DisjointSet`, `DSAExperimentation.Relations.Graphs.Acyclic.Forests.DisjointSets.KeyedDisjointSet`1`
+- implementations realizing Strongly connected components: `DSAExperimentation.Relations.Graphs.Connectivity.StronglyConnectedComponents`
 - evidence: DSAExperimentation.Benchmarks.ProblemSolutions.LongestCycleInAGraphBenchmarks
 
 ### The guarantee added
@@ -320,8 +320,8 @@ keyed map, and no copy of the reversed adjacency.
 A type's line names the curation that claims it, the derived count of enrolled
 strategies whose code reaches it, or both.
 
-- `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.DisjointSet` — named by the curated implementation relationship (DSAExperimentation/DataStructures/Graphs/Dags/Trees/Forests/DisjointSet.cs); reached by 56 enrolled strategies (derived)
-- `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.KeyedDisjointSet`1` — named by the curated implementation relationship (DSAExperimentation/DataStructures/Graphs/Dags/Trees/Forests/KeyedDisjointSet.cs); reached by 5 enrolled strategies (derived)
+- `DSAExperimentation.Relations.Graphs.Acyclic.Forests.DisjointSets.DisjointSet` — named by the curated implementation relationship (DSAExperimentation/Relations/Graphs/Acyclic/Forests/DisjointSets/DisjointSet.cs); reached by 56 enrolled strategies (derived)
+- `DSAExperimentation.Relations.Graphs.Acyclic.Forests.DisjointSets.KeyedDisjointSet`1` — named by the curated implementation relationship (DSAExperimentation/Relations/Graphs/Acyclic/Forests/DisjointSets/KeyedDisjointSet.cs); reached by 5 enrolled strategies (derived)
 
 ## Experiments
 

@@ -1,20 +1,20 @@
 using DSAExperimentation.Algorithms.Geometry;
-using DSAExperimentation.Algorithms.Graphs.Dags.Trees.Paths;
-using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 using DSAExperimentation.Algorithms.Sequences.Sampling;
 using DSAExperimentation.Algorithms.Sequences.Scans;
 using DSAExperimentation.Algorithms.Sequences.Searching;
 using DSAExperimentation.Algorithms.Sequences.Sorting;
 using DSAExperimentation.DataStructures.Associative;
 using DSAExperimentation.DataStructures.Associative.Alphabets;
-using DSAExperimentation.DataStructures.Graphs.Grids;
 using DSAExperimentation.DataStructures.Sequences.Aggregates;
 using DSAExperimentation.DataStructures.Sequences.Arrays;
 using DSAExperimentation.DataStructures.Sequences.Circular;
 using DSAExperimentation.DataStructures.Sequences.Linked;
 using DSAExperimentation.Domain.Devices.Compass;
+using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 using DSAExperimentation.Learning.Concepts;
 using DSAExperimentation.Learning.Model;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Paths;
+using DSAExperimentation.Relations.Graphs.Grids;
 using BinarySearchAlgorithm = DSAExperimentation.Algorithms.Sequences.Searching.BinarySearch;
 
 namespace DSAExperimentation.Learning.Relationships;
@@ -56,7 +56,7 @@ internal static class ComputationImplementations
         Relationship.Implements(
             typeof(Grid),
             typeof(GridTraversal),
-            "DSAExperimentation/DataStructures/Graphs/Grids/Grid.cs"),
+            "DSAExperimentation/Relations/Graphs/Grids/Grid.cs"),
         Relationship.Implements(
             typeof(HashMap<,>),
             typeof(HashBackedLookup),
@@ -132,7 +132,7 @@ internal static class ComputationImplementations
         Relationship.Implements(
             typeof(AllRootToLeafPaths),
             typeof(TreePathTraversal),
-            "DSAExperimentation/Algorithms/Graphs/Dags/Trees/Paths/AllRootToLeafPaths.cs"),
+            "DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Paths/AllRootToLeafPaths.cs"),
         Relationship.Implements(
             typeof(DynamicArray<>),
             typeof(TwoLargestBoundGain),

@@ -1,8 +1,8 @@
 using DSAExperimentation.Algorithms.Sequences.StringMatching;
 using DSAExperimentation.DataStructures.Capabilities.PatternSets;
-using DSAExperimentation.DataStructures.Graphs.Automata;
 using DSAExperimentation.DataStructures.Sequences.Text;
 using DSAExperimentation.Experiments.Declarations;
+using DSAExperimentation.Relations.Graphs.Automata;
 
 namespace DSAExperimentation.Experiments.Families.PatternSets;
 

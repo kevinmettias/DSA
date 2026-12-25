@@ -1,6 +1,6 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment;
 using DSAExperimentation.Algorithms.Sequences.Searching;
+using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Segment;
 
 namespace DSAExperimentation.LeetCode.Solutions.MinimumStabilityFactorOfArray;
 
@@ -99,7 +99,7 @@ internal static class MinimumStabilityFactorOfArraySolution
     // Composed: builds a SegmentTree<int, GcdOperation<int>> once so every window's gcd
     // is an O(log n) range query instead of an O(windowLength) rescan - the
     // Query-with-a-custom-IMonoid extensibility point
-    // DataStructures.Graphs.Dags.Trees.Binary.Segment.SegmentTree<Element,TOperation> exists for - and hands
+    // Relations.Graphs.Acyclic.Forests.Trees.Binary.Segment.SegmentTree<Element,TOperation> exists for - and hands
     // the cut-budget rule, with every factor from 0 to n, to this repo's own
     // MonotonePredicateSearch.FirstTrue. A factor of n always holds - a window of n + 1
     // elements does not fit in the array, so nothing needs a cut - so the search always

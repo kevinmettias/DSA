@@ -133,8 +133,8 @@ which guarantee it assumes and why the input supplies it.
 
 ### refines
 
-- Declared: [DAG fold](DagFold.md) refines [Graph fold](GraphFold.md) — DSAExperimentation/DataStructures/Graphs/Dags/IDagTopology.cs
-- Declared: [Tree fold](TreeFold.md) refines [DAG fold](DagFold.md) — DSAExperimentation/DataStructures/Graphs/Dags/Trees/ITreeTopology.cs
+- Declared: [DAG fold](DagFold.md) refines [Graph fold](GraphFold.md) — DSAExperimentation/Relations/Graphs/Acyclic/IDagTopology.cs
+- Declared: [Tree fold](TreeFold.md) refines [DAG fold](DagFold.md) — DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/ITreeTopology.cs
 
 ### represents
 
@@ -149,7 +149,7 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 - from: DAG fold
 - to: Memoized recurrence
 - kind: representation
-- implementations realizing DAG fold: `DSAExperimentation.Algorithms.Graphs.Dags.Folding.DagFold`
+- implementations realizing DAG fold: `DSAExperimentation.Relations.Graphs.Acyclic.Folding.DagFold`
 - implementations realizing Memoized recurrence: `DSAExperimentation.Algorithms.Search.DynamicProgramming.Memoizer`, `DSAExperimentation.Algorithms.Search.DynamicProgramming.DenseMemoizer`, `DSAExperimentation.Algorithms.Search.DynamicProgramming.Tabulation`, `DSAExperimentation.Algorithms.Search.DynamicProgramming.RollingTabulation`
 - evidence: DSAExperimentation.Benchmarks.ProblemSolutions.ClimbingStairsBenchmarks
 
@@ -254,8 +254,8 @@ tabulation keeping only the window's memory; no explicit graph or edge storage i
 - from: DAG fold
 - to: Tree fold
 - kind: refinement
-- implementations realizing DAG fold: `DSAExperimentation.Algorithms.Graphs.Dags.Folding.DagFold`
-- implementations realizing Tree fold: `DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding.TreeFold`
+- implementations realizing DAG fold: `DSAExperimentation.Relations.Graphs.Acyclic.Folding.DagFold`
+- implementations realizing Tree fold: `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Folding.TreeFold`
 - evidence: DSAExperimentation.Benchmarks.StrategySwaps.SkewedFoldTierBenchmarks
 
 ### The guarantee added
@@ -324,8 +324,8 @@ child results.
 - from: Graph fold
 - to: DAG fold
 - kind: refinement
-- implementations realizing Graph fold: `DSAExperimentation.Algorithms.Graphs.Folding.CheckedFold`
-- implementations realizing DAG fold: `DSAExperimentation.Algorithms.Graphs.Dags.Folding.DagFold`
+- implementations realizing Graph fold: `DSAExperimentation.Relations.Graphs.Folding.CheckedFold`
+- implementations realizing DAG fold: `DSAExperimentation.Relations.Graphs.Acyclic.Folding.DagFold`
 - evidence: DSAExperimentation.Benchmarks.StrategySwaps.FoldTierBenchmarks
 
 ### The guarantee added
@@ -393,7 +393,7 @@ the success-or-failure channel; the memo of completed results, O(V), stays.
 A type's line names the curation that claims it, the derived count of enrolled
 strategies whose code reaches it, or both.
 
-- `DSAExperimentation.Algorithms.Graphs.Dags.Folding.DagFold` — reached by 2 enrolled strategies (derived)
+- `DSAExperimentation.Relations.Graphs.Acyclic.Folding.DagFold` — reached by 2 enrolled strategies (derived)
 
 ## Experiments
 

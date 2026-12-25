@@ -168,7 +168,7 @@ per node correct, and the shape of the report decides whether the answer is at t
 
 ### refines
 
-- Declared: [Binary-tree fold](BinaryTreeFold.md) refines [Tree fold](TreeFold.md) — DSAExperimentation/DataStructures/Graphs/Dags/Trees/Binary/BinaryTreeTopology.cs
+- Declared: [Binary-tree fold](BinaryTreeFold.md) refines [Tree fold](TreeFold.md) — DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Binary/BinaryTreeTopology.cs
 
 Every edge between concepts: [the concept graph](../Relationships/README.md).
 
@@ -179,8 +179,8 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 - from: Tree fold
 - to: Binary-tree fold
 - kind: refinement
-- implementations realizing Tree fold: `DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding.TreeFold`
-- implementations realizing Binary-tree fold: `DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding.BinarySlotFold`
+- implementations realizing Tree fold: `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Folding.TreeFold`
+- implementations realizing Binary-tree fold: `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Folding.BinarySlotFold`
 - evidence: DSAExperimentation.Benchmarks.StrategySwaps.BinaryTreeFoldFormBenchmarks
 
 ### The guarantee added
@@ -247,10 +247,10 @@ fold.
 A type's line names the curation that claims it, the derived count of enrolled
 strategies whose code reaches it, or both.
 
-- `DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding.BinarySlotFold` — reached by 0 enrolled strategies (derived)
-- `DSAExperimentation.Algorithms.Graphs.Dags.Trees.Metrics.TreeMetrics` — named by the curated implementation relationship (DSAExperimentation/Algorithms/Graphs/Dags/Trees/Metrics/TreeMetrics.cs); reached by 2 enrolled strategies (derived)
-- `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryTreeChildren`1` — named by the curated implementation relationship (DSAExperimentation/DataStructures/Graphs/Dags/Trees/Binary/BinaryTreeChildren.cs); reached by 22 enrolled strategies (derived)
-- `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryTreeTopology`1` — named by the curated implementation relationship (DSAExperimentation/DataStructures/Graphs/Dags/Trees/Binary/BinaryTreeTopology.cs); reached by 22 enrolled strategies (derived)
+- `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.BinaryTreeChildren`1` — named by the curated implementation relationship (DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Binary/BinaryTreeChildren.cs); reached by 22 enrolled strategies (derived)
+- `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.BinaryTreeTopology`1` — named by the curated implementation relationship (DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Binary/BinaryTreeTopology.cs); reached by 22 enrolled strategies (derived)
+- `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Folding.BinarySlotFold` — reached by 0 enrolled strategies (derived)
+- `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Metrics.TreeMetrics` — named by the curated implementation relationship (DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Metrics/TreeMetrics.cs); reached by 2 enrolled strategies (derived)
 
 ## Experiments
 
