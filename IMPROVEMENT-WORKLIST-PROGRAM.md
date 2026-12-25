@@ -4984,8 +4984,17 @@ Done when:
   ways to overflow, and no call is left in the compiled code;
 - the depth of each composition is recorded.
 
-The laws are done, 2026-12-24 (`22e67ca36` and the commits around it). The rest of E is open: the integer from words,
-`Rational` over any integer type, the fixed-point number from parts, and the chain computed in both.
+The laws are done, 2026-12-24 (`22e67ca36` and the commits around it), and so are the integer from words, the fraction
+over any integer and the chain computed in both, 2026-12-25. Open, and put after the first family moves: the fixed-point
+number from parts.
+
+`WordInteger<TWords>` is a sign and an indexed sequence of words, and where the words are kept is its one choice: an array
+of any length, or four words inside the value, which refuse what needs more. `Fraction<TInteger, Integer>` needs a ring
+that divides with a remainder (`IEuclideanRing`) and an order, and nothing else. C#'s own integers get there through
+`CheckedInteger`, which refuses what does not fit, so the 8-bit fractions are right or refused on every pair: 192 of the
+65,280 are refused, and in each of them one part would be 128. `Rational` stays as the version written over `BigInteger`.
+Both new numbers are rings, so `RingSemiring` takes them into the weighted step and the Markov chain as they are. The
+deepest composition is four types: words, integer, fraction, semiring.
 
 There are three rungs and not two: the operation alone, its laws up to a stated error, and its laws exactly
 (ARCHITECTURE-EXAMPLES.md §11.4). The exact contracts derive from the rounded ones and answer 0 for the error, so

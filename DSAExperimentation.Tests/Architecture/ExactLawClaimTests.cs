@@ -9,6 +9,7 @@ using DSAExperimentation.Domain.Mathematics.Algebra.Representations;
 using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 using DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Segment;
+using DSAExperimentation.Values.Numbers.Fractions;
 
 namespace DSAExperimentation.Tests.Architecture;
 
@@ -31,6 +32,7 @@ public sealed class ExactLawClaimTests
     [
         typeof(ArithmeticFunctionRing<,>),
         typeof(DirectProduct<,,,>),
+        typeof(Fraction<,>),
         typeof(GaussianExtension<,>),
         typeof(GrothendieckGroup<,>),
         typeof(MultiplicativeCommutativeMonoid<,>),
