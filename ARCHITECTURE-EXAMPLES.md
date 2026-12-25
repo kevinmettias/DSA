@@ -410,6 +410,26 @@ deepest position its arithmetic reaches, plus `Minimum`, `Maximum` and `BitwiseX
 point-combine/prefix-query pair actually uses, so `Minimum` and `Maximum` back it without an inverse
 (the architecture review of 2026-12-04, its range-query discussion).
 
+**Two strengths of one law (Program Y, proof E).** A sum of doubles is associative up to rounding, and a
+sum of integers exactly. A generic struct cannot claim a law for `long` and withhold it for `double`, so
+they are two types, `Addition` and `FloatingAddition`, and the chain has a rung for each strength. Below
+the exact laws, in `Operations/Monoids/`, sit `IMagma` (`Combine`) ← `IUnitalMagma` (+ `Identity`), which promise
+no law, and ← `IRoundedMonoid`, which promises associativity up to a stated error. `ISemigroup` and
+`IMonoid` derive from them, and `IMonoid` answers 0 for the error of everything that claims it. The
+semirings have the same three rungs: `ISemiringOperations` ← `IRoundedSemiring` (in `Operations/Semirings/`)
+← `ISemiring`. What each structure asks for follows from what it does with the values:
+
+| It | So it asks for | Which are |
+| --- | --- | --- |
+| combines in one fixed order | the operations | `FoldedRange`, `WeightedStep`, `UnitWeights` |
+| groups the values its own way, each used once | the laws up to rounding | `SegmentTree`, `BottomUpSegmentTree`, `Scan`, `ExceptSelf`, `MarkovChains`, `WeightedAutomaton` |
+| takes a part out again by subtracting, or draws a yes or no from comparing two results | the exact laws | `PrefixSums`, the Fenwick trees, `LexicographicProduct`'s first component, `WeightedTransducer` |
+
+The structures with no operation to pass in, such as `SumFenwickTree`, say the same through their element
+type: `IBinaryInteger` is the one constraint C# has that rules rounding out, and it stands for that law and
+not for an operation the code uses. `LawStrengthTests` tries every structure of the table with a witness of
+each strength.
+
 **A group that does not commute (F4).** `IGroup` is the link between the monoid and the abelian
 group: an inverse for every element, with no promise that `Combine` commutes. No range structure
 asks for exactly that. It is there because the permutations of a set form such a group

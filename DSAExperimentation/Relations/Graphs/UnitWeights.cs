@@ -1,5 +1,5 @@
 using DSAExperimentation.DataStructures.Graphs;
-using DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
+using DSAExperimentation.Operations.Semirings;
 
 namespace DSAExperimentation.Relations.Graphs;
 
@@ -14,7 +14,7 @@ namespace DSAExperimentation.Relations.Graphs;
 /// <param name="successors">The unweighted graph.</param>
 public readonly struct UnitWeights<TSemiring, TValue, TChildren, TSuccessors>(TSuccessors successors)
     : IWeightedSuccessors<int, UnitEdges<TSemiring, TValue, TChildren>, TValue>
-    where TSemiring : struct, ISemiring<TValue>
+    where TSemiring : struct, ISemiringOperations<TValue>
     where TChildren : struct, IChildren<int>
     where TSuccessors : struct, ISuccessors<int, TChildren>
 {

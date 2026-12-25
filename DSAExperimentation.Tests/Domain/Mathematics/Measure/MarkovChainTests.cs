@@ -1,5 +1,5 @@
 using DSAExperimentation.DataStructures.Graphs;
-using DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
+using DSAExperimentation.Operations.Semirings;
 using DSAExperimentation.Domain.Mathematics.Measure;
 
 namespace DSAExperimentation.Tests.Domain.Mathematics.Measure;
@@ -81,14 +81,14 @@ public sealed class MarkovChainTests
         start[0] = 1.0;
         var reads = new int[1];
         var counted = new CountingTransitions(transitions, reads);
-        var after = MarkovChains.After<PlusTimes<double>, double, CountingEdges, CountingTransitions>(counted, start, steps);
+        var after = MarkovChains.After<FloatingPlusTimes<double>, double, CountingEdges, CountingTransitions>(counted, start, steps);
 
         Assert.Equal(1.0, after[steps]);
         Assert.Equal(1.0, start[0]);
         Assert.Equal(steps * (states - 1), reads[0]);
         Assert.Equal(
             1.0,
-            MarkovChains.AbsorptionProbability<PlusTimes<double>, double, CountingEdges, CountingTransitions>(
+            MarkovChains.AbsorptionProbability<FloatingPlusTimes<double>, double, CountingEdges, CountingTransitions>(
                 counted, start, steps, steps));
     }
 
@@ -112,14 +112,14 @@ public sealed class MarkovChainTests
         public CountingEdges Successors(int state) => new(transitions[state], reads);
     }
 
-    private sealed class TableChain(double[][] rows) : IMarkovChain<PlusTimes<double>, double>
+    private sealed class TableChain(double[][] rows) : IMarkovChain<FloatingPlusTimes<double>, double>
     {
         public int StateCount => rows.Length;
 
         public double Transition(int from, int to) => rows[from][to];
     }
 
-    private readonly struct TwoStateChain : IMarkovChain<PlusTimes<double>, double>
+    private readonly struct TwoStateChain : IMarkovChain<FloatingPlusTimes<double>, double>
     {
         public int StateCount => 2;
 
@@ -133,7 +133,7 @@ public sealed class MarkovChainTests
         };
     }
 
-    private readonly struct AbsorbingChain : IMarkovChain<PlusTimes<double>, double>
+    private readonly struct AbsorbingChain : IMarkovChain<FloatingPlusTimes<double>, double>
     {
         public int StateCount => 2;
 

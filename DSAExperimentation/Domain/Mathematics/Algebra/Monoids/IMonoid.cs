@@ -1,11 +1,14 @@
+using DSAExperimentation.Operations.Monoids;
+
 namespace DSAExperimentation.Domain.Mathematics.Algebra.Monoids;
 
 // A monoid over Element: a semigroup's associative Combine plus an Identity that Combine leaves
-// unchanged. It heads the one chain every range structure in DataStructures draws its element algebra from, each
-// structure demanding exactly the position its own arithmetic needs:
+// unchanged, both exactly. It belongs to the one chain every range structure in DataStructures draws its element
+// algebra from, each structure demanding exactly the position its own arithmetic needs:
 //
-//   IMonoid                  FoldedRange,        merge two adjacent ranges' values
-//                            SegmentTree
+//   IUnitalMagma             FoldedRange         combine in one fixed order, no law needed
+//   IRoundedMonoid           SegmentTree, Scan   group adjacent ranges freely, exactly or up to rounding
+//   IMonoid                  TwoStackWindow      the same, exactly
 //   - IGroup                 (none yet)          + Invert: a combination can be undone
 //     - IAbelianGroup        FenwickTree,        + commuting: a range is a difference of prefixes
 //                            PrefixSums
@@ -17,6 +20,11 @@ namespace DSAExperimentation.Domain.Mathematics.Algebra.Monoids;
 // operation that is not associative still builds and queries without error, and silently returns a
 // wrong combined value, because grouping ranges differently - as each tree's shape forces - changes
 // the answer.
+//
+// The law has two strengths, and a witness claims the one it has. A sum of floating-point numbers claims IRoundedMonoid
+// with the size of its error, and a sum of integers claims this one, whose error is 0. An exact monoid is a rounded one
+// with nothing to round, so everything that takes a rounded one takes it. From here down the chain is exact: an inverse
+// that undoes a rounded sum does not give back what was there.
 //
 // The law belongs to the element type's algebra, as INumber<T>'s does, not to any one structure: it
 // is mathematics, so the chain lives in Domain/Mathematics under the mathematics' names (the owner's
@@ -36,8 +44,8 @@ namespace DSAExperimentation.Domain.Mathematics.Algebra.Monoids;
 /// <summary>
 /// An associative way to combine two elements, with an identity, that range structures take as a static witness.
 /// </summary>
-public interface IMonoid<Element> : ISemigroup<Element>
+public interface IMonoid<Element> : ISemigroup<Element>, IRoundedMonoid<Element>
 {
-    /// <summary>The element that, combined with any element on either side, gives back that element.</summary>
-    static abstract Element Identity { get; }
+    // The one place that answers for others: to claim this contract is to say that nothing rounds.
+    static double IRoundedMonoid<Element>.CombineRoundoff => 0;
 }

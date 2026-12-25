@@ -2,6 +2,9 @@ using DSAExperimentation.Domain.Devices.Compass;
 using DSAExperimentation.Learning.Model;
 using DSAExperimentation.Learning.Tests.Concepts;
 using DSAExperimentation.Algorithms.Graphs.Reducing;
+using DSAExperimentation.Operations.Monoids;
+using DSAExperimentation.Relations.Graphs;
+using DSAExperimentation.Values.Numbers;
 
 namespace DSAExperimentation.Learning.Tests;
 
@@ -24,6 +27,14 @@ public sealed partial class RelationshipEndTests
     [Fact]
     public void Concept_ATypeThatIsNotAConcept_IsRefused() =>
         Assert.Throws<ArgumentException>(() => RelationshipEnd.Concept(typeof(Reduce)));
+
+    // One type of each family that is not under the four the index began with.
+    [Theory]
+    [InlineData(typeof(IRoundedMonoid<>))]
+    [InlineData(typeof(IWeightMatrix<>))]
+    [InlineData(typeof(RoundingError))]
+    public void LibraryType_StatesATypeOfAnyFamily(Type type) =>
+        Assert.Equal(type.FullName, RelationshipEnd.LibraryType(type).Identity);
 
     [Fact]
     public void LibraryType_StatesALibraryTypeAndRefusesADomainType()

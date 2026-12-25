@@ -1,5 +1,5 @@
 using DSAExperimentation.DataStructures.Graphs;
-using DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
+using DSAExperimentation.Operations.Semirings;
 
 namespace DSAExperimentation.Relations.Graphs;
 
@@ -15,7 +15,9 @@ namespace DSAExperimentation.Relations.Graphs;
 // step is which end of an edge the value is read from and which end it is gathered at. Over therefore
 // extends the source's value by the edge's weight, and Back the edge's weight by the target's value: in
 // that order, which matters wherever Multiply does not commute. Where it does commute, Back is Over over
-// the relation read backwards, and a caller with the reversed edges to hand may use either.
+// the relation read backwards, up to the order the terms arrive in: Over adds them source by source, and Back in the
+// order each source lists its edges. A caller with the reversed edges to hand may use either where Add is exact. Where
+// Add rounds the two agree up to rounding, and digit for digit only when the edges are listed in the order of their ends.
 //
 // Two parallel edges both count, since the edges are read as a sequence and not as a table: this is the
 // one thing a matrix cannot say, and the reason the sparse reading is not merely the dense one with its
@@ -34,9 +36,10 @@ namespace DSAExperimentation.Relations.Graphs;
 // vector to add afterwards and no joined relation to build. Each source's total is accumulated in the
 // answer's own entry, so a sum of two relations associates exactly as one loop over both would.
 //
-// The step takes the semiring and nothing else: no row of the relation has to add up to anything, no
-// weight has to be a probability, and no vertex has to be reachable. A caller that needs such a rule
-// states it itself, as MarkovChains does.
+// The step takes the semiring's operations and nothing else, not even its laws: it adds in the one order just named and
+// never groups the terms another way. No row of the relation has to add up to anything, no weight has to be a
+// probability, and no vertex has to be reachable. A caller that needs such a rule states it itself, as MarkovChains
+// does, and a caller that regroups steps asks for the laws, exact or rounded.
 /// <summary>One step of a weighted relation applied to a vector, in any semiring, either way round.</summary>
 public static class WeightedStep
 {
@@ -54,7 +57,7 @@ public static class WeightedStep
     /// <exception cref="ArgumentOutOfRangeException">An edge leads past the last target.</exception>
     public static void Over<TSemiring, TValue, TEdges, TWeighted>(
         TWeighted edges, ReadOnlySpan<TValue> vector, Span<TValue> gathered)
-        where TSemiring : struct, ISemiring<TValue>
+        where TSemiring : struct, ISemiringOperations<TValue>
         where TEdges : struct, IEdges<int, TValue>
         where TWeighted : struct, IWeightedSuccessors<int, TEdges, TValue>
     {
@@ -79,7 +82,7 @@ public static class WeightedStep
     /// <exception cref="ArgumentOutOfRangeException">An edge leads past the last target.</exception>
     public static void AddOver<TSemiring, TValue, TEdges, TWeighted>(
         TWeighted edges, ReadOnlySpan<TValue> vector, Span<TValue> gathered)
-        where TSemiring : struct, ISemiring<TValue>
+        where TSemiring : struct, ISemiringOperations<TValue>
         where TEdges : struct, IEdges<int, TValue>
         where TWeighted : struct, IWeightedSuccessors<int, TEdges, TValue>
     {
@@ -103,7 +106,7 @@ public static class WeightedStep
     /// <exception cref="ArgumentOutOfRangeException">An edge leads past the last target.</exception>
     public static void Back<TSemiring, TValue, TEdges, TWeighted>(
         TWeighted edges, ReadOnlySpan<TValue> vector, Span<TValue> reached)
-        where TSemiring : struct, ISemiring<TValue>
+        where TSemiring : struct, ISemiringOperations<TValue>
         where TEdges : struct, IEdges<int, TValue>
         where TWeighted : struct, IWeightedSuccessors<int, TEdges, TValue>
     {
@@ -128,7 +131,7 @@ public static class WeightedStep
     /// <exception cref="ArgumentOutOfRangeException">An edge leads past the last target.</exception>
     public static void AddBack<TSemiring, TValue, TEdges, TWeighted>(
         TWeighted edges, ReadOnlySpan<TValue> vector, Span<TValue> reached)
-        where TSemiring : struct, ISemiring<TValue>
+        where TSemiring : struct, ISemiringOperations<TValue>
         where TEdges : struct, IEdges<int, TValue>
         where TWeighted : struct, IWeightedSuccessors<int, TEdges, TValue>
     {
@@ -151,7 +154,7 @@ public static class WeightedStep
     /// <returns>A new vector holding the value gathered at each target.</returns>
     /// <exception cref="ArgumentOutOfRangeException">An edge leads past the last target.</exception>
     public static TValue[] Over<TSemiring, TValue, TEdges, TWeighted>(TWeighted edges, TValue[] vector, int targetCount)
-        where TSemiring : struct, ISemiring<TValue>
+        where TSemiring : struct, ISemiringOperations<TValue>
         where TEdges : struct, IEdges<int, TValue>
         where TWeighted : struct, IWeightedSuccessors<int, TEdges, TValue>
     {
@@ -174,7 +177,7 @@ public static class WeightedStep
     /// <returns>A new vector holding, at each source, its edges' weights extended by what they reach.</returns>
     /// <exception cref="ArgumentOutOfRangeException">An edge leads past the last target.</exception>
     public static TValue[] Back<TSemiring, TValue, TEdges, TWeighted>(TWeighted edges, TValue[] vector, int sourceCount)
-        where TSemiring : struct, ISemiring<TValue>
+        where TSemiring : struct, ISemiringOperations<TValue>
         where TEdges : struct, IEdges<int, TValue>
         where TWeighted : struct, IWeightedSuccessors<int, TEdges, TValue>
     {
@@ -195,7 +198,7 @@ public static class WeightedStep
     /// <returns>A new vector holding the value gathered at each target.</returns>
     /// <exception cref="ArgumentException">The vector has an entry for a different number of sources.</exception>
     public static TValue[] OverEveryPair<TSemiring, TValue, TMatrix>(TMatrix matrix, TValue[] vector)
-        where TSemiring : struct, ISemiring<TValue>
+        where TSemiring : struct, ISemiringOperations<TValue>
         where TMatrix : struct, IWeightMatrix<TValue>
     {
         ArgumentNullException.ThrowIfNull(vector);
@@ -218,7 +221,7 @@ public static class WeightedStep
     /// <returns>A new vector holding, at each source, its row extended by what the targets are worth.</returns>
     /// <exception cref="ArgumentException">The vector has an entry for a different number of targets.</exception>
     public static TValue[] BackOverEveryPair<TSemiring, TValue, TMatrix>(TMatrix matrix, TValue[] vector)
-        where TSemiring : struct, ISemiring<TValue>
+        where TSemiring : struct, ISemiringOperations<TValue>
         where TMatrix : struct, IWeightMatrix<TValue>
     {
         ArgumentNullException.ThrowIfNull(vector);
@@ -242,7 +245,7 @@ public static class WeightedStep
     /// <exception cref="ArgumentException">Either span is of the wrong length, or the two overlap.</exception>
     public static void BackOverEveryPair<TSemiring, TValue, TMatrix>(
         TMatrix matrix, ReadOnlySpan<TValue> vector, Span<TValue> reached)
-        where TSemiring : struct, ISemiring<TValue>
+        where TSemiring : struct, ISemiringOperations<TValue>
         where TMatrix : struct, IWeightMatrix<TValue>
     {
         RequireShape(matrix, vector, reached);
@@ -259,7 +262,7 @@ public static class WeightedStep
     /// <exception cref="ArgumentException">Either span is of the wrong length, or the two overlap.</exception>
     public static void AddBackOverEveryPair<TSemiring, TValue, TMatrix>(
         TMatrix matrix, ReadOnlySpan<TValue> vector, Span<TValue> reached)
-        where TSemiring : struct, ISemiring<TValue>
+        where TSemiring : struct, ISemiringOperations<TValue>
         where TMatrix : struct, IWeightMatrix<TValue>
     {
         RequireShape(matrix, vector, reached);
@@ -287,7 +290,7 @@ public static class WeightedStep
     // clears the answer first, so starting from Zero is the same computation with nothing yet gathered.
     private static void GatherOver<TSemiring, TValue, TEdges, TWeighted>(
         TWeighted edges, ReadOnlySpan<TValue> vector, Span<TValue> gathered)
-        where TSemiring : struct, ISemiring<TValue>
+        where TSemiring : struct, ISemiringOperations<TValue>
         where TEdges : struct, IEdges<int, TValue>
         where TWeighted : struct, IWeightedSuccessors<int, TEdges, TValue>
     {
@@ -315,7 +318,7 @@ public static class WeightedStep
     // rather than being added to it afterwards, and the two associate as one loop over both edges would.
     private static void GatherBack<TSemiring, TValue, TEdges, TWeighted>(
         TWeighted edges, ReadOnlySpan<TValue> vector, Span<TValue> reached)
-        where TSemiring : struct, ISemiring<TValue>
+        where TSemiring : struct, ISemiringOperations<TValue>
         where TEdges : struct, IEdges<int, TValue>
         where TWeighted : struct, IWeightedSuccessors<int, TEdges, TValue>
     {

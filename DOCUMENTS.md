@@ -11,12 +11,12 @@ you need; the generated indexes join the authored documents without replacing th
 - [AGENTS.md](AGENTS.md) — Agent entry point: where agents start and which documents hold rules, evidence and work (85 lines).
 - [DOCUMENTATION-INDEX.json](DOCUMENTATION-INDEX.json) — Machine-readable document index: documents, headings, stable sections and work-item ids (9808 lines).
 - [ARCHITECTURE-REFERENCE.md](ARCHITECTURE-REFERENCE.md) — Generated architecture index: every architecture heading and its companion document (403 lines).
-- [ARCHITECTURE.md](ARCHITECTURE.md) — Active rules: the architectural rules in force, with stable section numbers (3193 lines).
+- [ARCHITECTURE.md](ARCHITECTURE.md) — Active rules: the architectural rules in force, with stable section numbers (3205 lines).
 - [ARCHITECTURE-RATIONALE.md](ARCHITECTURE-RATIONALE.md) — Rationale: detailed operational notes, migration status and case studies (585 lines).
-- [ARCHITECTURE-HISTORY.md](ARCHITECTURE-HISTORY.md) — History: how the rules changed and the migration decision log (4379 lines).
+- [ARCHITECTURE-HISTORY.md](ARCHITECTURE-HISTORY.md) — History: how the rules changed and the migration decision log (4408 lines).
 - [ARCHITECTURE-EVIDENCE.md](ARCHITECTURE-EVIDENCE.md) — Evidence: measurements, run logs and generated-code inspections (596 lines).
 - [ARCHITECTURE-REPRESENTATIONS.md](ARCHITECTURE-REPRESENTATIONS.md) — Decisions: the detailed representation-decision rationale (1041 lines).
-- [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md) — Worked examples: the worked examples linked from the active rules (922 lines).
+- [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md) — Worked examples: the worked examples linked from the active rules (942 lines).
 - [ARCHITECTURE-INVENTORY.md](ARCHITECTURE-INVENTORY.md) — Inventory: the folder and type inventories (280 lines).
 - [IMPROVEMENT-WORKLIST-REFERENCE.md](IMPROVEMENT-WORKLIST-REFERENCE.md) — Generated worklist index: active, programme and historical worklist headings (703 lines).
 - [IMPROVEMENT-WORKLIST.md](IMPROVEMENT-WORKLIST.md) — Active ledger: open work, owner queue, open programmes and recorded objectives (3115 lines).
@@ -29,7 +29,7 @@ you need; the generated indexes join the authored documents without replacing th
 - [DSAExperimentation.Learning/Generated/Specializations/README.md](DSAExperimentation.Learning/Generated/Specializations/README.md) — Specialization index: every specialization record and its implementations (34 lines).
 - [DSAExperimentation.Learning/Generated/Specializations/Matrices.md](DSAExperimentation.Learning/Generated/Specializations/Matrices.md) — Specialization matrices: representation-by-algorithm experiment matrices (210 lines).
 - [DSAExperimentation.Learning/Generated/Study/README.md](DSAExperimentation.Learning/Generated/Study/README.md) — Study views: study paths, blind lists, keys and progress (45 lines).
-- [DSAExperimentation.Learning/Generated/knowledge-model.json](DSAExperimentation.Learning/Generated/knowledge-model.json) — Machine-readable knowledge model: concepts, relationships, specializations and invariant assurances for external tools (165446 lines).
+- [DSAExperimentation.Learning/Generated/knowledge-model.json](DSAExperimentation.Learning/Generated/knowledge-model.json) — Machine-readable knowledge model: concepts, relationships, specializations and invariant assurances for external tools (167119 lines).
 
 ## Quick routes
 

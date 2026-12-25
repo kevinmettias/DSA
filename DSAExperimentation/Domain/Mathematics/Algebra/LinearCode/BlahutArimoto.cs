@@ -1,4 +1,4 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
+using DSAExperimentation.Operations.Semirings;
 using DSAExperimentation.Relations.Graphs;
 
 namespace DSAExperimentation.Domain.Mathematics.Algebra.LinearCode;
@@ -84,7 +84,7 @@ public static class BlahutArimoto
         {
             // What each source's fits are worth under the shares in use: one weighted step read
             // backwards over the fits as a relation from sources to symbols (WeightedStep, proof B).
-            var totals = WeightedStep.BackOverEveryPair<PlusTimes<double>, double, JaggedWeights<double>>(
+            var totals = WeightedStep.BackOverEveryPair<FloatingPlusTimes<double>, double, JaggedWeights<double>>(
                 new(fits, used.Length), used);
             double[] change = [.. Enumerable.Range(0, used.Length).Select(symbol => Enumerable.Range(0, source.Count).Sum(from => source[from] * fits[from][symbol] / totals[from]))];
             double[] next = [.. used.Zip(change, (share, factor) => share * factor)];

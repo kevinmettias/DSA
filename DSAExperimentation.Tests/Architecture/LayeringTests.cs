@@ -17,12 +17,12 @@ namespace DSAExperimentation.Tests.Architecture;
 // reference would have to be cut and restored for each edge the families make.
 public sealed partial class LayeringTests
 {
-    // The family folders a framework file may sit in, and the family names a reference can name. Relations and
-    // Values are roots of the tree Program Y is moving the library into (batch 2 puts new code straight there);
+    // The family folders a framework file may sit in, and the family names a reference can name. Operations, Relations
+    // and Values are roots of the tree Program Y is moving the library into (batch 2 puts new code straight there);
     // DataStructures and Algorithms are the roots it will leave behind, and both are families meanwhile.
     // The LeetCode solutions are not among them: they are a project of their own, which the library
     // cannot see, and LeetCodeSolutions_LiveInTheirOwnProject keeps them out of these folders.
-    private static readonly string[] Families = ["DataStructures", "Algorithms", "Domain", "Mechanisms", "Relations", "Values"];
+    private static readonly string[] Families = RepositoryTiers.Families;
 
     // A name in a family namespace, wherever code writes one: in a using directive of any kind, or
     // inline as a qualified name. The root qualifier is optional because inside any

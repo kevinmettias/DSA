@@ -20,7 +20,7 @@ namespace DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
 // is refused, and the laws hold everywhere.
 /// <summary>The min-plus semiring over the affinely extended integers: exact finite distances, with +∞ as Zero.</summary>
 /// <typeparam name="TNumber">The integer type of the finite distances; none of its values is reserved.</typeparam>
-public readonly struct ExtendedMinPlus<TNumber> : ISelectiveSemiring<AffinelyExtendedReal<TNumber>>
+public readonly struct ExtendedMinPlus<TNumber> : ISelectiveSemiring<AffinelyExtendedReal<TNumber>>, ISemiring<AffinelyExtendedReal<TNumber>>
     where TNumber : IBinaryInteger<TNumber>
 {
     /// <summary>Positive infinity: no path.</summary>
@@ -28,9 +28,6 @@ public readonly struct ExtendedMinPlus<TNumber> : ISelectiveSemiring<AffinelyExt
 
     /// <summary>Zero: the length of the empty path.</summary>
     public static AffinelyExtendedReal<TNumber> One => new(TNumber.Zero);
-
-    /// <summary>0: extending is exact.</summary>
-    public static double MultiplyRoundoff => 0;
 
     /// <summary>The smaller of two distances.</summary>
     /// <param name="left">One distance.</param>

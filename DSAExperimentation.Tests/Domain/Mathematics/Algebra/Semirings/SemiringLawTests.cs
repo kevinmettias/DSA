@@ -3,6 +3,7 @@ using System.Numerics;
 using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 using DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
 using DSAExperimentation.Domain.Mathematics.Algebra.ExtendedReal;
+using DSAExperimentation.Operations.Semirings;
 
 namespace DSAExperimentation.Tests.Domain.Mathematics.Algebra.Semirings;
 
@@ -12,6 +13,9 @@ namespace DSAExperimentation.Tests.Domain.Mathematics.Algebra.Semirings;
 // two domains where they hold - small values whose sums never leave the type, and non-negative values
 // up to the maximum, where saturation happens - and its limit is pinned where they do not: a negative
 // operand at the type's edge breaks associativity (MinPlus' comment; the review of 2026-12-06).
+//
+// The floating witnesses are here on numbers whose sums and products are exact, which checks that they are the semiring
+// they say. Such numbers cannot show what rounding does to a law; RoundedSemiringLawTests uses ones that do.
 public sealed class SemiringLawTests
 {
     private static readonly int[] IntValues = [-3, -1, 0, 1, 2, 5, int.MaxValue];
@@ -46,13 +50,15 @@ public sealed class SemiringLawTests
     [Fact]
     public void MaxTimes_SatisfiesTheSemiringLaws() => AssertLaws<MaxTimes<double>, double>([0, 0.25, 0.5, 0.75, 1]);
 
+    // Sums and products that leave the type wrap, which is arithmetic modulo 2^64 and keeps every law.
+    [Fact]
+    public void PlusTimes_SatisfiesTheSemiringLaws() =>
+        AssertLaws<PlusTimes<long>, long>([-3, 0, 1, 2, 7, long.MaxValue, long.MinValue]);
+
     // Dyadic numbers again, whose sums and products are exact.
     [Fact]
-    public void PlusTimes_SatisfiesTheSemiringLaws()
-    {
-        AssertLaws<PlusTimes<long>, long>([-3, 0, 1, 2, 7]);
-        AssertLaws<PlusTimes<double>, double>([-1.5, 0, 0.25, 1, 6]);
-    }
+    public void FloatingPlusTimes_SatisfiesTheLaws_WhereNothingIsRounded() =>
+        AssertLaws<FloatingPlusTimes<double>, double>([-1.5, 0, 0.25, 1, 6]);
 
     [Fact]
     public void BooleanSemiring_SatisfiesTheSemiringLaws() => AssertLaws<BooleanSemiring, bool>(BoolValues);
@@ -282,7 +288,20 @@ public sealed class SemiringLawTests
         Assert.Equal(oneFloatRounding, RoundoffOf<FloatingMinPlus<float>, float>());
         Assert.Equal(oneFloatRounding, RoundoffOf<MaxTimes<float>, float>());
         Assert.Equal(oneRounding, RoundoffOf<LexicographicProduct<MinPlus<int>, FloatingMinPlus<double>, int, double>, (int, double)>());
-        Assert.Equal(oneRounding, RoundoffOf<LexicographicProduct<FloatingMinPlus<double>, MinPlus<int>, double, int>, (double, int)>());
+        Assert.Equal(0, RoundoffOf<LexicographicProduct<MinPlus<int>, MinPlus<int>, int, int>, (int, int)>());
+    }
+
+    // The product needs to know that two paths tie, and over doubles paths of 1 + 1e-17 and 1 + 2e-17 tie although the
+    // first is shorter. The second component would then decide, and could pick the longer one.
+    [Fact]
+    public void LexicographicProduct_WhoseFirstComponentRounds_DoesNotCompile()
+    {
+        Assert.Equal(FloatingMinPlus<double>.Multiply(1, 1e-17), FloatingMinPlus<double>.Multiply(1, 2e-17));
+
+        Assert.Throws<ArgumentException>(() =>
+            typeof(LexicographicProduct<,,,>).MakeGenericType(typeof(FloatingMinPlus<double>), typeof(MinPlus<int>), typeof(double), typeof(int)));
+        Assert.NotNull(
+            typeof(LexicographicProduct<,,,>).MakeGenericType(typeof(MinPlus<int>), typeof(FloatingMinPlus<double>), typeof(int), typeof(double)));
     }
 
     private static double RoundoffOf<TSemiring, Element>()
@@ -292,8 +311,9 @@ public sealed class SemiringLawTests
         where TSemiring : struct, IIdempotentSemiring<Element> =>
         Assert.All(values, value => Assert.Equal(value, TSemiring.Add(value, value)));
 
+    // The laws themselves, for a witness that claims them and for one that rounds, on values where nothing is rounded.
     private static void AssertLaws<TSemiring, Element>(Element[] values)
-        where TSemiring : struct, ISemiring<Element>
+        where TSemiring : struct, ISemiringOperations<Element>
     {
         foreach (var a in values)
         {

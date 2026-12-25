@@ -14,23 +14,21 @@ internal static class RepositoryTiers
     private const string BenchmarkNamespace = "DSAExperimentation.Benchmarks";
     private const string FixtureNamespace = "DSAExperimentation.Benchmarks.Fixtures";
 
-    // Every tier of the framework project: the library the trace knows not to walk into.
-    private static readonly string[] LibraryNamespaces =
-    [
-        "DSAExperimentation.DataStructures",
-        "DSAExperimentation.Algorithms",
-        "DSAExperimentation.Mechanisms",
-        "DSAExperimentation.Domain",
-    ];
+    // Every family of the framework project, and the one place an architecture test reads them from.
+    // LayeringTests refuses a file outside them, so a new family joins every rule here at once.
+    public static readonly string[] Families = ["DataStructures", "Algorithms", "Domain", "Mechanisms", "Operations", "Relations", "Values"];
 
-    // The tiers that implement data structures, algorithms and mechanisms, which a baseline writes
-    // for itself. Domain states facts about a problem's world, which every arm reads alike.
-    private static readonly string[] ImplementationNamespaces =
-    [
-        "DSAExperimentation.DataStructures",
-        "DSAExperimentation.Algorithms",
-        "DSAExperimentation.Mechanisms",
-    ];
+    // The families that state facts every arm reads alike: a problem's world, the operations on its
+    // values with their laws, and the values themselves. Every other family implements something a
+    // baseline writes for itself, a family nobody has judged yet included.
+    private static readonly string[] StatingFamilies = ["Domain", "Operations", "Values"];
+
+    // The library the trace knows not to walk into.
+    private static readonly string[] LibraryNamespaces = [.. Families.Select(NamespaceOfFamily)];
+
+    private static readonly string[] ImplementationNamespaces = [.. Families.Except(StatingFamilies).Select(NamespaceOfFamily)];
+
+    public static string NamespaceOfFamily(string family) => $"{RepositoryCompilation.FrameworkProject}.{family}";
 
     public static bool IsBenchmark(ISymbol symbol) => IsIn(symbol, BenchmarkNamespace);
 

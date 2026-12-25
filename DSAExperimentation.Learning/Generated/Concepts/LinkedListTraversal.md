@@ -88,7 +88,7 @@ what the index derives from the code about it: the library types declaring it am
 interfaces, and the contracts that refine it.
 
 - `DSAExperimentation.DataStructures.Graphs.ITrySuccessor`1` — stated in `DSAExperimentation/DataStructures/Graphs/ITrySuccessor.cs`
-  - implemented by `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.FenwickQueryTreeParent`, `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.FenwickUpdateTreeParent`, `DSAExperimentation.DataStructures.Graphs.Dags.Trees.TreeShapeCheck+ArrayParents`, `DSAExperimentation.DataStructures.Sequences.Linked.LinkedSuccessors`2`
+  - implemented by `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.FenwickQueryTreeParent`, `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.FenwickUpdateTreeParent`, `DSAExperimentation.DataStructures.Graphs.Dags.Trees.TreeShapeCheck+ArrayParents`, `DSAExperimentation.DataStructures.Sequences.Linked.LinkedSuccessors`2`, `DSAExperimentation.Relations.Graphs.Acyclic.Forests.PositionalForest`
   - refined by `DSAExperimentation.DataStructures.Graphs.Dags.Trees.IParentStep`1`
 
 ## Implementations

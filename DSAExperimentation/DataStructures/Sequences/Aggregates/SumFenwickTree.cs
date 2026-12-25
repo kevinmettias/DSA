@@ -11,16 +11,16 @@ namespace DSAExperimentation.DataStructures.Sequences.Aggregates;
 //
 // Its specialization record: replaces FenwickTree<Element, Addition<Element>> under IPointAddRangeQuery; binds the
 // algebra to addition and eliminates its witness and the ParentChain evaluation (its parent-step and
-// algebra structs); keeps the element type open (any INumber) and the decomposition (the same two implicit
+// algebra structs); keeps the element type open (any integer type) and the decomposition (the same two implicit
 // trees); added guarantee used: subtraction inverts addition, so a range is a difference of prefixes;
 // removed operations: the engine's calls per step; resource change: none in storage (n + 1 slots), and an
 // O(n) build where the general tree adds each element, O(n log n); proof obligation: slot i holds the sum
 // of the elements in (i - lowbit(i), i], kept by Add and established by the build's carry to the parent.
 // Evidence is the shared contract suite; measurement waits for item M.
 /// <summary>A Fenwick tree dedicated to point additions and range sums, its low-bit loops written by hand.</summary>
-/// <typeparam name="Element">The numeric element type.</typeparam>
+/// <typeparam name="Element">An integer type: a range is a difference of prefixes, which needs exact sums.</typeparam>
 public sealed class SumFenwickTree<Element> : IPointAddRangeQuery<Element>
-    where Element : INumber<Element>
+    where Element : IBinaryInteger<Element>
 {
     private const string IndexOutOfBoundsMessage = "Index was outside the bounds of the sum Fenwick tree.";
     private const string RangeOutOfBoundsMessage = "Range was outside the bounds of the sum Fenwick tree, or left exceeded right.";

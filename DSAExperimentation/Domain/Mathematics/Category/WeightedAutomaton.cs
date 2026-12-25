@@ -1,6 +1,6 @@
 using DSAExperimentation.DataStructures.Graphs;
 using DSAExperimentation.DataStructures.Graphs.Adjacency;
-using DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
+using DSAExperimentation.Operations.Semirings;
 using DSAExperimentation.Relations.Graphs;
 
 namespace DSAExperimentation.Domain.Mathematics.Category;
@@ -10,11 +10,15 @@ namespace DSAExperimentation.Domain.Mathematics.Category;
 // word of n symbols takes n steps over the edges of its own symbols instead of n passes over all of them.
 // A symbol the automaton has no transition for leaves every state with the semiring's Zero, which is what
 // a step over no edges gives, so no case of its own is needed.
+//
+// The weight of a word is the sum over its accepting paths of the product along each, which is one number whatever the
+// order only if the laws hold. They may hold up to rounding: the answer is then off by a little of the sum of the
+// paths' sizes.
 /// <summary>A semiring-weighted automaton over a finite alphabet.</summary>
 /// <typeparam name="TWeight">The weight type.</typeparam>
 /// <typeparam name="TSemiring">The semiring witness.</typeparam>
 public sealed class WeightedAutomaton<TWeight, TSemiring>
-    where TSemiring : struct, ISemiring<TWeight>
+    where TSemiring : struct, IRoundedSemiring<TWeight>
 {
     private readonly Dictionary<char, List<(TWeight Weight, int Target)>[]> _bySymbol = [];
     private readonly List<(TWeight Weight, int Target)>[] _noEdges;

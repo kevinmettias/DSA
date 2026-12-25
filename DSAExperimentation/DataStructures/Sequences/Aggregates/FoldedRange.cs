@@ -1,5 +1,5 @@
 using DSAExperimentation.DataStructures.Capabilities.RangeQueries;
-using DSAExperimentation.Domain.Mathematics.Algebra.Monoids;
+using DSAExperimentation.Operations.Monoids;
 
 namespace DSAExperimentation.DataStructures.Sequences.Aggregates;
 
@@ -8,19 +8,21 @@ namespace DSAExperimentation.DataStructures.Sequences.Aggregates;
 // others are measured against - a rebuilt structure answers as this one does, by construction, because there is
 // nothing in it to fall out of step.
 //
-// It is also the only version of the family that asks for a bare monoid. Reading a range left to right needs
-// associativity and an identity for the empty range and no more: not commutativity, which a prefix difference
-// needs; not an inverse, which a Fenwick tree needs; not idempotence, which overlapping windows need. Joining
-// strings is the witness - PointAddArray, the plain array beside it, cannot be named over Concatenation at all,
-// because accumulating into a position out of order is what its Add means and that is commutative.
+// It is also the only version of the family that asks for no law. Reading a range left to right needs an operation and
+// a value to begin with, and no more: not associativity, which a tree needs to combine parts of the range; not
+// commutativity, which a prefix difference needs; not an inverse, which a Fenwick tree needs; not idempotence, which
+// overlapping windows need. Where the operation is not associative the answer is the one from the left, and no other
+// version of the family can be asked for it. Joining strings shows the next step up: PointAddArray, the plain array
+// beside it, cannot be named over Concatenation at all, because accumulating into a position out of order is what its
+// Add means and that is commutative.
 //
 // The identity is what makes the fold total. A range is at least one element by the contract, so the fold could
 // begin at its first value; beginning at Identity instead keeps the loop one shape and costs one combine.
 /// <summary>Point assignments and range queries over the values alone, each range folded when it is asked for.</summary>
 /// <typeparam name="Element">The element type.</typeparam>
-/// <typeparam name="TOperation">The monoid the values combine under.</typeparam>
+/// <typeparam name="TOperation">The operation the values combine under, from left to right.</typeparam>
 public sealed class FoldedRange<Element, TOperation> : IPointAssignRangeQuery<Element>
-    where TOperation : struct, IMonoid<Element>
+    where TOperation : struct, IUnitalMagma<Element>
 {
     private const string IndexOutOfBoundsMessage = "Index was outside the bounds of the folded range.";
     private const string RangeOutOfBoundsMessage = "Range was outside the bounds of the folded range, or left exceeded right.";

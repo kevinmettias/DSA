@@ -316,9 +316,6 @@ public readonly struct RegexKleeneAlgebra : DSAExperimentation.Domain.Mathematic
     /// <inheritdoc/>
     public static RegexNode One => RegexNode.Epsilon;
 
-    /// <summary>0: extending is exact.</summary>
-    public static double MultiplyRoundoff => 0;
-
     /// <inheritdoc/>
     public static RegexNode Add(RegexNode left, RegexNode right) => RegexNode.Union(left, right);
 

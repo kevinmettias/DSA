@@ -1,4 +1,4 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
+using DSAExperimentation.Operations.Semirings;
 using DSAExperimentation.Relations.Graphs;
 
 namespace DSAExperimentation.Domain.Mathematics.Topology;
@@ -61,7 +61,7 @@ public sealed class MatrixDifferentialOperator(double[][] matrix) : IDifferentia
         // One weighted step read backwards over the matrix as a relation from its rows to its columns
         // (WeightedStep, Program Y proof B). Reading the rows as a relation is what checks that each is
         // as long as the field, which this loop used to leave to whichever index ran past its row.
-        return WeightedStep.BackOverEveryPair<PlusTimes<double>, double, JaggedWeights<double>>(
+        return WeightedStep.BackOverEveryPair<FloatingPlusTimes<double>, double, JaggedWeights<double>>(
             new(matrix, field.Length), field);
     }
 }

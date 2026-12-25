@@ -2,8 +2,8 @@ using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 
 namespace DSAExperimentation.Tests.Domain.Mathematics.Algebra.Rings;
 
-// The complex field C = R[i]: i^2 = -1, additive and multiplicative field laws over sample values
-// up to floating-point rounding, conjugation and modulus, and zero having no inverse.
+// The complex numbers C = R[i]: i^2 = -1, the laws of a field over sample values up to floating-point rounding,
+// conjugation and modulus, and zero having no inverse. How far rounding can take the laws is in RoundedSemiringLawTests.
 public sealed class ComplexTests
 {
     private const double Tolerance = 1e-12;
@@ -27,27 +27,27 @@ public sealed class ComplexTests
     {
         foreach (var value in Samples)
         {
-            AssertClose(value, Complex.Combine(value, Complex.Identity));
-            AssertClose(Complex.Identity, Complex.Combine(value, Complex.Invert(value)));
+            AssertClose(value, Complex.Add(value, Complex.Zero));
+            AssertClose(Complex.Zero, value + -value);
             AssertClose(value, Complex.Multiply(value, Complex.One));
-            AssertClose(Complex.Identity, Complex.Multiply(value, Complex.Identity));
+            AssertClose(Complex.Zero, Complex.Multiply(value, Complex.Zero));
 
             foreach (var other in Samples)
             {
-                AssertClose(Complex.Combine(value, other), Complex.Combine(other, value));
+                AssertClose(Complex.Add(value, other), Complex.Add(other, value));
                 AssertClose(Complex.Multiply(value, other), Complex.Multiply(other, value));
 
                 foreach (var third in Samples)
                 {
                     AssertClose(
-                        Complex.Combine(Complex.Combine(value, other), third),
-                        Complex.Combine(value, Complex.Combine(other, third)));
+                        Complex.Add(Complex.Add(value, other), third),
+                        Complex.Add(value, Complex.Add(other, third)));
                     AssertClose(
                         Complex.Multiply(Complex.Multiply(value, other), third),
                         Complex.Multiply(value, Complex.Multiply(other, third)));
                     AssertClose(
-                        Complex.Multiply(value, Complex.Combine(other, third)),
-                        Complex.Combine(Complex.Multiply(value, other), Complex.Multiply(value, third)));
+                        Complex.Multiply(value, Complex.Add(other, third)),
+                        Complex.Add(Complex.Multiply(value, other), Complex.Multiply(value, third)));
                 }
             }
         }

@@ -1,6 +1,6 @@
 using System.Reflection;
 using DSAExperimentation.Algorithms.Graphs.Reducing;
-
+using DSAExperimentation.Benchmarks;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -12,16 +12,9 @@ internal readonly record struct RelationshipEnd
     private const string SolutionsAssemblyName = "DSAExperimentation.LeetCode.Solutions";
     private const string SolutionsNamespace = "DSAExperimentation.LeetCode.Solutions";
     private const string DomainNamespace = "DSAExperimentation.Domain";
+    private const string DomainMathematicsNamespace = "DSAExperimentation.Domain.Mathematics";
     private const string UnknownKindMessage = "Unknown relationship end kind.";
     private const string NoMethodMessage = "A strategy end names its method.";
-
-    private static readonly string[] LibraryTiers =
-    [
-        "DSAExperimentation.DataStructures",
-        "DSAExperimentation.Algorithms",
-        "DSAExperimentation.Domain.Mathematics",
-        "DSAExperimentation.Mechanisms",
-    ];
 
     public RelationshipEndKind Kind { get; }
 
@@ -59,10 +52,10 @@ internal readonly record struct RelationshipEnd
     {
         ArgumentNullException.ThrowIfNull(libraryType);
 
-        if (libraryType.Assembly != typeof(Reduce).Assembly || !LibraryTiers.Any(tier => IsIn(libraryType, tier)))
+        if (!LibraryTiers.IsLibraryType(libraryType) || IsAModelOfTheWorld(libraryType))
         {
             throw new ArgumentException(
-                $"{FullNameOf(libraryType)} is not a library type below DataStructures, Algorithms, Domain Mathematics or Mechanisms.",
+                $"{FullNameOf(libraryType)} is not a type of the library, or is a Domain model outside Domain Mathematics.",
                 nameof(libraryType));
         }
 
@@ -119,6 +112,10 @@ internal readonly record struct RelationshipEnd
 
         return new(RelationshipEndKind.DomainModel, domainType, null);
     }
+
+    // Domain holds the models of a problem's world and, still, the mathematics the library is built on.
+    private static bool IsAModelOfTheWorld(Type type) =>
+        IsIn(type, DomainNamespace) && !IsIn(type, DomainMathematicsNamespace);
 
     private static bool IsSolutionType(Type type) =>
         type.Assembly.GetName().Name == SolutionsAssemblyName && IsIn(type, SolutionsNamespace);

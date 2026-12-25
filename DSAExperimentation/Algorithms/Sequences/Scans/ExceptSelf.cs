@@ -1,4 +1,5 @@
 using DSAExperimentation.Domain.Mathematics.Algebra.Monoids;
+using DSAExperimentation.Operations.Monoids;
 
 namespace DSAExperimentation.Algorithms.Sequences.Scans;
 
@@ -7,6 +8,9 @@ namespace DSAExperimentation.Algorithms.Sequences.Scans;
 // element with no division, so a zero is no special case - which is why a monoid suffices where taking
 // a total apart would need a group. Order is kept, values before i then values after, so a
 // non-commutative monoid answers too.
+//
+// Each answer uses every other value once and only groups them in its own way, so the laws may hold up to rounding: over
+// n values an answer is off by at most the bound IRoundedMonoid states for n - 1 of them.
 /// <summary>For every position, the combination of all the other values, by a prefix and a suffix scan.</summary>
 public static class ExceptSelf
 {
@@ -17,7 +21,7 @@ public static class ExceptSelf
     /// <param name="combined">Receives, at each index i, the combination of values[0..i) and values[i+1..]; as long as <paramref name="values"/>.</param>
     /// <exception cref="ArgumentException"><paramref name="combined"/> is not as long as <paramref name="values"/>.</exception>
     public static void Combine<TMonoid, Element>(ReadOnlySpan<Element> values, Span<Element> combined)
-        where TMonoid : struct, IMonoid<Element>
+        where TMonoid : struct, IRoundedMonoid<Element>
     {
         if (combined.Length != values.Length)
         {

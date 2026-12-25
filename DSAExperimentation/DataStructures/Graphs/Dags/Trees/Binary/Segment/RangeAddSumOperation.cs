@@ -4,12 +4,15 @@ namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment;
 
 // Range-add, range-sum: a pending add of d across k elements changes their sum by d*k
 // (ApplyUpdate), and two pending adds on the same node simply accumulate (ComposeUpdate).
+//
+// The integer constraint stands for a law and not for an operation the code uses: adding d to k
+// elements one by one gives the same sum as adding d·k at once only where nothing rounds.
 /// <summary>
 /// The range-add, range-sum algebra for a segment tree: an update adds its value to every element
 /// of a range.
 /// </summary>
 public readonly struct RangeAddSumOperation<Element> : IRangeUpdateOperation<Element, Element>
-    where Element : INumber<Element>
+    where Element : IBinaryInteger<Element>
 {
     /// <summary>Zero, the sum of an empty range.</summary>
     public static Element Identity => Element.Zero;

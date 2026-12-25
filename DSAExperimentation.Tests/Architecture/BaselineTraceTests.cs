@@ -117,6 +117,22 @@ public sealed partial class BaselineTraceTests
             """,
             ArmCalling("ProbeSolution.Baseline(_values)")));
 
+    // The families that came after the first four. A relation is a structure a baseline writes for
+    // itself; how far a sum of doubles may be off is a fact about a number.
+    [Fact]
+    public void From_RelationTheBaselineBuilds_IsCharged()
+        => Assert.Contains(
+            "DSAExperimentation.Relations.Graphs.ArrayWeights<TValue>",
+            ReachedLibraryNames(
+                "public static int Baseline(int[] values) => new DSAExperimentation.Relations.Graphs.ArrayWeights<int>(new int[2, 2]).SourceCount + values.Length;",
+                ArmCalling("ProbeSolution.Baseline(_values)")));
+
+    [Fact]
+    public void From_RoundingUnitTheBaselineReads_IsNotCharged()
+        => Assert.Empty(ReachedLibraryNames(
+            "public static int Baseline(int[] values) => values.Length + (int)DSAExperimentation.Values.Numbers.RoundingError.Unit<double>();",
+            ArmCalling("ProbeSolution.Baseline(_values)")));
+
     // The arm calls through an interface, on an object a factory built in [GlobalSetup].
     [Fact]
     public void From_InstanceSetupBuiltBehindAnInterface_IsTracedWhereItWasMade()

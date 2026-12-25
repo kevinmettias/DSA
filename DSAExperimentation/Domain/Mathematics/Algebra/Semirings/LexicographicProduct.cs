@@ -13,13 +13,17 @@ namespace DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
 // Add and Multiply never leave that set. The product
 // is a semiring when the first semiring's Multiply is cancellative on the values in use (min-plus over
 // finite distances is: a + c = b + c gives a = b); the law tests check the pairs this library ships.
+//
+// So the first semiring has to be exact, and only the first. Rounding loses cancellation: over doubles 1 + 1e-17 and
+// 1 + 2e-17 are both 1, so a longer path ties with a shorter one, and the second component then decides a tie that is
+// not there. The second component decides nothing after it, so there a rounded value is off by a little and no more.
 /// <summary>The lexicographic product of two selective semirings: chosen by the first component, ties by the second.</summary>
-/// <typeparam name="TFirst">The semiring that decides first.</typeparam>
+/// <typeparam name="TFirst">The semiring that decides first, whose laws are exact.</typeparam>
 /// <typeparam name="TSecond">The semiring that settles a tie in the first.</typeparam>
 /// <typeparam name="First">The first component's value type.</typeparam>
 /// <typeparam name="Second">The second component's value type.</typeparam>
 public readonly struct LexicographicProduct<TFirst, TSecond, First, Second> : ISelectiveSemiring<(First First, Second Second)>
-    where TFirst : struct, ISelectiveSemiring<First>
+    where TFirst : struct, ISelectiveSemiring<First>, ISemiring<First>
     where TSecond : struct, ISelectiveSemiring<Second>
 {
     /// <summary>Both components' Zero: no path.</summary>
@@ -28,8 +32,11 @@ public readonly struct LexicographicProduct<TFirst, TSecond, First, Second> : IS
     /// <summary>Both components' One: the empty path.</summary>
     public static (First First, Second Second) One => (TFirst.One, TSecond.One);
 
-    /// <summary>The larger rounding of the two components.</summary>
-    public static double MultiplyRoundoff => Math.Max(TFirst.MultiplyRoundoff, TSecond.MultiplyRoundoff);
+    /// <summary>0: choosing gives back one of the two pairs.</summary>
+    public static double AddRoundoff => 0;
+
+    /// <summary>The second component's rounding, since the first has none.</summary>
+    public static double MultiplyRoundoff => TSecond.MultiplyRoundoff;
 
     /// <summary>The pair the first component selects, or on a tie there, the pair the second selects.</summary>
     /// <param name="left">One pair.</param>

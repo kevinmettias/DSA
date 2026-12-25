@@ -13,6 +13,9 @@ namespace DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
 // Numeric domain: the values lie between 0 and 1, so the type is a floating one and extending a path rounds. A
 // product of three probabilities can differ in its last bits by grouping, and a long path's value can underflow
 // to 0, reading as no path. Its law tests use dyadic probabilities, whose products are exact.
+//
+// The size of a probability is the probability itself, for a product as for a choice, so the bound is relative to the
+// answer: a path of n edges is off by at most γ of its own value, as long as no product underflows.
 /// <summary>The max-times semiring over probabilities: Add is the maximum, Multiply the product; the most reliable path.</summary>
 /// <typeparam name="Element">A floating-point type holding probabilities in [0, 1].</typeparam>
 public readonly struct MaxTimes<Element> : ISelectiveSemiring<Element>
@@ -23,6 +26,9 @@ public readonly struct MaxTimes<Element> : ISelectiveSemiring<Element>
 
     /// <summary>Probability one: the certain empty path.</summary>
     public static Element One => Element.One;
+
+    /// <summary>0: choosing gives back one of the two probabilities.</summary>
+    public static double AddRoundoff => 0;
 
     /// <summary>The rounding of one product.</summary>
     public static double MultiplyRoundoff => RoundingError.Unit<Element>();

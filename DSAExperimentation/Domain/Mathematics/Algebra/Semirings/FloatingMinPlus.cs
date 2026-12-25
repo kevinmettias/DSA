@@ -14,7 +14,7 @@ namespace DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
 // propagates through both operations, so with it among the values the laws fail; -∞ is refused (below).
 // Over the domain the laws hold up to rounding - floating addition is not associative in
 // its last bits - and exactly where every sum is exact (small integers, dyadic fractions), as the law
-// tests use. A finite sum that overflows upward is read as unreachable, the floating form of MinPlus'
+// tests use. Both distributive laws hold exactly even so, since rounding never changes the order of two sums. A finite sum that overflows upward is read as unreachable, the floating form of MinPlus'
 // saturation; CheckedMinPlus is the integer realization that refuses one instead.
 //
 // Closed under Multiply (the review of cc92615f, its numeric-contract correction): a finite sum that
@@ -23,6 +23,9 @@ namespace DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
 // unrepresentable integer sum. Before the refusal the sum escaped the domain, and extending it by the
 // zero gave NaN. The cost is one test of the sum per extension; an -∞ operand, already outside the
 // domain, is refused the same way, and NaN stays the caller's precondition.
+//
+// Extending adds, so its size is the sum of the sizes: a path is off by at most γ·Σ|w| over its edges, and where long
+// edges cancel that is much more than its length would suggest. The size of a choice is the larger of the two.
 /// <summary>The min-plus semiring over an IEEE 754 type: Add is the minimum, Multiply addition, Zero positive infinity.</summary>
 /// <typeparam name="Element">A floating-point type whose positive infinity stands for an unreachable distance.</typeparam>
 public readonly struct FloatingMinPlus<Element> : ISelectiveSemiring<Element>
@@ -36,6 +39,9 @@ public readonly struct FloatingMinPlus<Element> : ISelectiveSemiring<Element>
 
     /// <summary>Zero: the length of the empty path.</summary>
     public static Element One => Element.Zero;
+
+    /// <summary>0: choosing gives back one of the two distances.</summary>
+    public static double AddRoundoff => 0;
 
     /// <summary>The rounding of one addition.</summary>
     public static double MultiplyRoundoff => RoundingError.Unit<Element>();

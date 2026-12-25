@@ -3960,6 +3960,35 @@ values unless that measures slower than making and unmaking moves. The foundatio
     regression on Longley's data, Rosser's matrix, Arenstorf's orbit, Robertson's stiff reaction, Harris's
     table of windows and Padé's table. Some seventy planted mistakes each fail a test, except two that change
     no answer. No benchmark was run.
+- **A law has a strength (Program Y's proof E, its laws, 2026-12-24).** `Addition<double>` and
+  `PlusTimes<double>` claimed in their types that a sum of doubles is associative, and took it back in a
+  comment. Every structure over a monoid accepted them, a Fenwick tree too, which subtracts.
+  - *What was wrong already.* `AlgebraicPathClosure` over doubles, on 60 vertices with no negative cycle and
+    no distance above 10, was off by more than 1e10: its cells feed on rounded cells. `BellmanFord` and
+    `SemiringRelaxation` reported a negative cycle in 20 graphs of 20 that have none, with distances good to
+    4e-14. The closure now refuses an edge that improves a path where extending rounds, the relaxation can
+    answer `Undecided`, and the others take integers only.
+  - *Three rungs.* The operation alone, its laws up to a stated error, its laws exactly (§11.4). The exact
+    contracts derive from the rounded ones and answer 0 for the error. A rounding witness has no default to
+    fall back on, so one that leaves its error out does not compile.
+  - *One error for each operation, and a size for each.* Min-plus chooses exactly and extends with rounding,
+    and a complex product is off by up to √5 units of roundoff where a sum is off by one, so one number for
+    a whole semiring would be wrong for one of its operations. The error is measured against the sizes that
+    went in, not against the result, which can be far smaller.
+  - *What asks for what.* Only a fold in one fixed order needs no law. The trees, the scans, a Markov chain and
+    a weighted automaton regroup, and take the laws up to rounding. Subtracting a prefix, and comparing two
+    results to decide something, need the exact ones. `WeightedTransducer` is of the second kind: its
+    constructor asks whether a sum has stopped changing.
+  - *Integers by constraint.* `IBinaryInteger` stands for "nothing rounds" where a type has no operation to
+    pass in. Every caller of the ones that now have it used `int` or `long`; ten calls of the ordinary sum
+    and product over `double` changed to `FloatingPlusTimes` and nothing else.
+  - *What stays false.* `ComplexField`, `QubitVectorSpace`, `ComplexNumbersCStar` and `ComplexPairCStar` claim
+    exact laws over doubles. A field and a C*-algebra have no rounded form in the library yet, and no
+    structure that relies on an exact law takes them. `ExactLawClaimTests` lists them and refuses a fifth.
+  - *What the move found.* Six files each listed which folders are the library, and five were older than
+    `Relations/`: the knowledge model had no fact about any type there, and moving the laws would have dropped
+    193 more. The model now asks the assembly, and the architecture tests share the list that `LayeringTests`
+    enforces. A family nobody has judged counts as code a baseline must write for itself.
 
 Deferred by the owner: generalizing beyond what is exact, such as geometry on surfaces of varying
 curvature. This waits until the architecture is stable, and then happens only if it helps.

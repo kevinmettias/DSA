@@ -1,4 +1,4 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
+using DSAExperimentation.Operations.Semirings;
 using DSAExperimentation.Relations.Graphs;
 
 namespace DSAExperimentation.Algorithms.Matrices.Maps;
@@ -22,7 +22,7 @@ public readonly struct DenseMap(double[,] matrix) : ILinearMap
     {
         MapShape.Require(Rows, Columns, vector, image);
         WeightedStep.Back<
-            PlusTimes<double>,
+            FloatingPlusTimes<double>,
             double,
             MatrixRow<ArrayWeights<double>, double>,
             DenseWeights<ArrayWeights<double>, double>>(new(new(matrix)), vector, image);

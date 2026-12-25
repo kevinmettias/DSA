@@ -1,4 +1,4 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
+using DSAExperimentation.Operations.Semirings;
 
 namespace DSAExperimentation.Domain.Mathematics.Measure;
 
@@ -11,7 +11,7 @@ namespace DSAExperimentation.Domain.Mathematics.Measure;
 /// <typeparam name="TSemiring">The semiring of transition weights.</typeparam>
 /// <typeparam name="TValue">The transition value type.</typeparam>
 public interface IMarkovChain<TSemiring, TValue>
-    where TSemiring : struct, ISemiring<TValue>
+    where TSemiring : struct, IRoundedSemiring<TValue>
 {
     /// <summary>The number of states.</summary>
     int StateCount { get; }

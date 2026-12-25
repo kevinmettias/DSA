@@ -17,12 +17,11 @@ namespace DSAExperimentation.Tests.Architecture;
 // self-contained algorithm, which belongs in Algorithms/ or nowhere, whatever the rest of its file uses.
 public sealed class ScienceRegisterTests
 {
+    // Every family but Domain, of which only the mathematics describes structures.
     private static readonly string[] RepoStructureNamespaces =
     [
         "DSAExperimentation.Domain.Mathematics",
-        "DSAExperimentation.DataStructures",
-        "DSAExperimentation.Algorithms",
-        "DSAExperimentation.Mechanisms",
+        .. RepositoryTiers.Families.Where(family => family != "Domain").Select(RepositoryTiers.NamespaceOfFamily),
     ];
 
     private static IEnumerable<SyntaxTree> ScienceTrees()

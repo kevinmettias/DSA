@@ -1,4 +1,4 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Monoids;
+using DSAExperimentation.Operations.Monoids;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps;
 
 namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment;
@@ -9,7 +9,7 @@ namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment;
 // node this writes a node those folds later read.
 //
 // Free-standing rather than a method on SegmentTreeArray<Element>: that type's own doc comment scopes
-// it to a pure O(1) Get/Set Representation, and a fold that consults IMonoid is not the array's
+// it to a pure O(1) Get/Set Representation, and a fold that consults a monoid is not the array's
 // business (ARCHITECTURE.md §5 step 3, §17.6's tier split between a Representation and the Algorithm
 // that populates it).
 internal static class SegmentTreeBuild
@@ -21,14 +21,14 @@ internal static class SegmentTreeBuild
         SegmentTreeArray<Element> values,
         SegmentRange range,
         IReadOnlyList<Element> initial)
-        where TOperation : struct, IMonoid<Element>
+        where TOperation : struct, IRoundedMonoid<Element>
         => _ = BinaryCutFold.Fold<SegmentRange, SegmentRangeSplit, Filling<Element, TOperation>, Element>(
             range, default, new Filling<Element, TOperation>(values, initial));
 
     // A leaf is settled by its element, and an internal node stores its children's combination.
     private readonly struct Filling<Element, TOperation>(SegmentTreeArray<Element> values, IReadOnlyList<Element> initial)
         : IBinaryCutAlgebra<SegmentRange, Element>
-        where TOperation : struct, IMonoid<Element>
+        where TOperation : struct, IRoundedMonoid<Element>
     {
         public bool TryCut(SegmentRange vertex, out Element result)
         {

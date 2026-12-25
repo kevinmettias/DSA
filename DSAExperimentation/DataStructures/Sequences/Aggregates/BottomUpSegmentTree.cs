@@ -1,5 +1,5 @@
 using DSAExperimentation.DataStructures.Capabilities.RangeQueries;
-using DSAExperimentation.Domain.Mathematics.Algebra.Monoids;
+using DSAExperimentation.Operations.Monoids;
 
 namespace DSAExperimentation.DataStructures.Sequences.Aggregates;
 
@@ -16,6 +16,9 @@ namespace DSAExperimentation.DataStructures.Sequences.Aggregates;
 // another, and the two are combined once at the end, so the slots are combined in sequence order and a
 // non-commutative monoid - permutations composed in turn - reads correctly.
 //
+// Associativity may hold up to rounding, as a sum of doubles does. A query is then off by at most the bound
+// IRoundedMonoid states for the elements in its range, whatever updates came before it.
+//
 // Its specialization record: replaces SegmentTree<Element, TMonoid>, the point-update configuration, under
 // IPointAssignRangeQuery; eliminates the range action, the 4n arena, the midpoint decomposition and the
 // BinaryCutFold evaluation; keeps the algebra and the element type open; adds no guarantee beyond the
@@ -27,7 +30,7 @@ namespace DSAExperimentation.DataStructures.Sequences.Aggregates;
 /// <typeparam name="Element">The element type.</typeparam>
 /// <typeparam name="TMonoid">The monoid a range query combines its elements with, in sequence order.</typeparam>
 public sealed class BottomUpSegmentTree<Element, TMonoid> : IPointAssignRangeQuery<Element>
-    where TMonoid : struct, IMonoid<Element>
+    where TMonoid : struct, IRoundedMonoid<Element>
 {
     private const string IndexOutOfBoundsMessage = "Index was outside the bounds of the bottom-up segment tree.";
     private const string RangeOutOfBoundsMessage = "Range was outside the bounds of the bottom-up segment tree, or left exceeded right.";

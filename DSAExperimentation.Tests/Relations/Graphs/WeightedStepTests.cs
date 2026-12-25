@@ -3,6 +3,7 @@ using DSAExperimentation.DataStructures.Graphs.Adjacency;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees;
 using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 using DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
+using DSAExperimentation.Operations.Semirings;
 using DSAExperimentation.Relations.Graphs;
 
 namespace DSAExperimentation.Tests.Relations.Graphs;
@@ -136,7 +137,7 @@ public sealed class WeightedStepTests
         for (var step = 0; step < ClosedFormSteps; step++)
         {
             current = Dense(table, current);
-            approximate = WeightedStep.OverEveryPair<PlusTimes<double>, double, ArrayWeights<double>>(
+            approximate = WeightedStep.OverEveryPair<FloatingPlusTimes<double>, double, ArrayWeights<double>>(
                 new(approximateTable), approximate);
         }
 

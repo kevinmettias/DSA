@@ -1,5 +1,5 @@
 using DSAExperimentation.DataStructures.Graphs;
-using DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
+using DSAExperimentation.Operations.Semirings;
 using DSAExperimentation.Relations.Graphs;
 
 namespace DSAExperimentation.Domain.Mathematics.Measure;
@@ -21,6 +21,9 @@ namespace DSAExperimentation.Domain.Mathematics.Measure;
 // the number of steps does not decide how much is allocated. Many steps need not come close to a
 // distribution that a step leaves alone: a chain that alternates between two states never settles.
 // Stationary solves for that distribution instead, which takes division, so it is for probabilities.
+//
+// Probabilities are usually doubles, so the semiring's laws may hold up to rounding. Nothing here subtracts and no
+// probability is negative, so an entry is off by a little of its own size, and the more so the more steps it took.
 /// <summary>Semiring-generic Markov-chain iteration and absorption, and the stationary distribution.</summary>
 public static class MarkovChains
 {
@@ -33,7 +36,7 @@ public static class MarkovChains
     /// <param name="distribution">The current state distribution, one value per state.</param>
     /// <returns>The distribution after one step.</returns>
     public static TValue[] Step<TSemiring, TValue>(IMarkovChain<TSemiring, TValue> chain, TValue[] distribution)
-        where TSemiring : struct, ISemiring<TValue>
+        where TSemiring : struct, IRoundedSemiring<TValue>
     {
         ArgumentNullException.ThrowIfNull(chain);
         ArgumentNullException.ThrowIfNull(distribution);
@@ -55,7 +58,7 @@ public static class MarkovChains
     /// <param name="distribution">The current state distribution, one value per state.</param>
     /// <returns>The distribution after one step.</returns>
     public static TValue[] Step<TSemiring, TValue, TEdges, TTransitions>(TTransitions transitions, TValue[] distribution)
-        where TSemiring : struct, ISemiring<TValue>
+        where TSemiring : struct, IRoundedSemiring<TValue>
         where TEdges : struct, IEdges<int, TValue>
         where TTransitions : struct, IWeightedSuccessors<int, TEdges, TValue>
     {
@@ -73,7 +76,7 @@ public static class MarkovChains
     /// <returns>The distribution after the given number of steps.</returns>
     public static TValue[] After<TSemiring, TValue>(
         IMarkovChain<TSemiring, TValue> chain, TValue[] initial, int steps)
-        where TSemiring : struct, ISemiring<TValue>
+        where TSemiring : struct, IRoundedSemiring<TValue>
     {
         ArgumentOutOfRangeException.ThrowIfNegative(steps);
         ArgumentNullException.ThrowIfNull(initial);
@@ -93,7 +96,7 @@ public static class MarkovChains
     /// <returns>The distribution after the given number of steps.</returns>
     public static TValue[] After<TSemiring, TValue, TEdges, TTransitions>(
         TTransitions transitions, TValue[] initial, int steps)
-        where TSemiring : struct, ISemiring<TValue>
+        where TSemiring : struct, IRoundedSemiring<TValue>
         where TEdges : struct, IEdges<int, TValue>
         where TTransitions : struct, IWeightedSuccessors<int, TEdges, TValue>
     {
@@ -108,7 +111,7 @@ public static class MarkovChains
     // never written to.
     private static TValue[] Iterated<TSemiring, TValue, TEdges, TTransitions>(
         TTransitions transitions, TValue[] initial, int steps, int stateCount)
-        where TSemiring : struct, ISemiring<TValue>
+        where TSemiring : struct, IRoundedSemiring<TValue>
         where TEdges : struct, IEdges<int, TValue>
         where TTransitions : struct, IWeightedSuccessors<int, TEdges, TValue>
     {
@@ -143,7 +146,7 @@ public static class MarkovChains
     /// The chain can be caught in one of several groups of states, and each has a stationary distribution of its own.
     /// </exception>
     public static double[] Stationary<TSemiring>(IMarkovChain<TSemiring, double> chain)
-        where TSemiring : struct, ISemiring<double>
+        where TSemiring : struct, IRoundedSemiring<double>
     {
         ArgumentNullException.ThrowIfNull(chain);
         var states = RecurrentStates(chain);
@@ -190,7 +193,7 @@ public static class MarkovChains
 
     // The states that the chain returns to from everywhere it can go. All others are left for good.
     private static int[] RecurrentStates<TSemiring>(IMarkovChain<TSemiring, double> chain)
-        where TSemiring : struct, ISemiring<double>
+        where TSemiring : struct, IRoundedSemiring<double>
     {
         var all = Enumerable.Range(0, chain.StateCount).ToArray();
         var reaches = new bool[all.Length, all.Length];
@@ -233,7 +236,7 @@ public static class MarkovChains
     // chain, so reading an entry is the chain's own Transition call and nothing more.
     private readonly struct ChainMatrix<TSemiring, TValue>(IMarkovChain<TSemiring, TValue> chain)
         : IWeightMatrix<TValue>
-        where TSemiring : struct, ISemiring<TValue>
+        where TSemiring : struct, IRoundedSemiring<TValue>
     {
         public int SourceCount => chain.StateCount;
 
@@ -252,7 +255,7 @@ public static class MarkovChains
     /// <returns>The mass at <paramref name="state"/> after <paramref name="steps"/> steps.</returns>
     public static TValue AbsorptionProbability<TSemiring, TValue>(
         IMarkovChain<TSemiring, TValue> chain, TValue[] initial, int state, int steps)
-        where TSemiring : struct, ISemiring<TValue>
+        where TSemiring : struct, IRoundedSemiring<TValue>
     {
         ArgumentNullException.ThrowIfNull(chain);
 
@@ -276,7 +279,7 @@ public static class MarkovChains
     /// <returns>The mass at <paramref name="state"/> after <paramref name="steps"/> steps.</returns>
     public static TValue AbsorptionProbability<TSemiring, TValue, TEdges, TTransitions>(
         TTransitions transitions, TValue[] initial, int state, int steps)
-        where TSemiring : struct, ISemiring<TValue>
+        where TSemiring : struct, IRoundedSemiring<TValue>
         where TEdges : struct, IEdges<int, TValue>
         where TTransitions : struct, IWeightedSuccessors<int, TEdges, TValue>
     {

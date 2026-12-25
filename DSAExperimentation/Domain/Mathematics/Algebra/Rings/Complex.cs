@@ -1,19 +1,28 @@
+using DSAExperimentation.Operations.Semirings;
+using DSAExperimentation.Values.Numbers;
+
 namespace DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 
-// The complex numbers C = R[i] with i^2 = -1, written as a pair of doubles. This is DSA's own
-// Complex witness of the field contract, built rather than taken from System.Numerics so the
-// lattice's algebra operations are the ones callers use; the arithmetic laws hold up to double
-// rounding, as they do for the other floating-point witnesses.
-/// <summary>A complex number with real and imaginary double components, as a field witness.</summary>
+// The complex numbers C = R[i] with i^2 = -1, written as a pair of doubles. This is DSA's own type, built rather than
+// taken from System.Numerics so the library's algebra operations are the ones callers use.
+//
+// The laws hold up to rounding, so it claims the rounded semiring and not a field, whose laws are exact. The size of a
+// number is its modulus, the size of a sum the sum of the two moduli, and the size of a product their product. A sum is
+// off by at most one unit of roundoff. A product, which rounds four products and two sums, is off by at most √5 units
+// (Brent, Percival and Zimmermann, Error bounds on complex floating-point multiplication, 2007). The bound is on the
+// modulus: one of the two parts alone can lose every digit.
+//
+// Numeric domain: finite parts whose products neither overflow nor fall below about 1e-308.
+/// <summary>A complex number with real and imaginary double components.</summary>
 /// <param name="Real">The real part.</param>
 /// <param name="Imaginary">The imaginary part.</param>
-public readonly record struct Complex(double Real, double Imaginary) : IField<Complex>
+public readonly record struct Complex(double Real, double Imaginary) : IRoundedSemiring<Complex>
 {
-    /// <summary>The additive identity, 0 + 0i.</summary>
-    public static Complex Zero => new(0.0, 0.0);
+    // The square of the bound on a product's error, in units of roundoff.
+    private const double ProductRoundoffSquared = 5.0;
 
     /// <summary>The additive identity, 0 + 0i.</summary>
-    public static Complex Identity => Zero;
+    public static Complex Zero => new(0.0, 0.0);
 
     /// <summary>The multiplicative identity, 1 + 0i.</summary>
     public static Complex One => new(1.0, 0.0);
@@ -27,16 +36,17 @@ public readonly record struct Complex(double Real, double Imaginary) : IField<Co
     /// <summary>The modulus |a + bi|.</summary>
     public double Magnitude => Math.Sqrt(SquaredMagnitude);
 
+    /// <summary>The rounding of one sum, relative to the sum of the moduli.</summary>
+    public static double AddRoundoff => RoundingError.Unit<double>();
+
+    /// <summary>The rounding of one product, relative to the product of the moduli.</summary>
+    public static double MultiplyRoundoff => Math.Sqrt(ProductRoundoffSquared) * RoundingError.Unit<double>();
+
     /// <summary>Adds two complex numbers.</summary>
     /// <param name="left">One summand.</param>
     /// <param name="right">The other summand.</param>
     /// <returns>The componentwise sum.</returns>
-    public static Complex Combine(Complex left, Complex right) => left + right;
-
-    /// <summary>Negates a complex number.</summary>
-    /// <param name="value">The value to negate.</param>
-    /// <returns>The additive inverse.</returns>
-    public static Complex Invert(Complex value) => -value;
+    public static Complex Add(Complex left, Complex right) => left + right;
 
     /// <summary>Multiplies two complex numbers, i^2 = -1.</summary>
     /// <param name="left">One factor.</param>

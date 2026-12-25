@@ -199,14 +199,7 @@ public sealed partial class LibraryPreconditionDocumentationTests
     public void EveryFileDocumentingAPrecondition_IsCoveredByTheGuard()
     {
         var root = TestRepository.Root();
-        var libraries = new[]
-        {
-            Path.Combine(root, "DSAExperimentation", "Algorithms"),
-            Path.Combine(root, "DSAExperimentation", "DataStructures"),
-            Path.Combine(root, "DSAExperimentation", "Domain"),
-        };
-        var unknown = libraries
-            .SelectMany(directory => Directory.EnumerateFiles(directory, "*.cs", SearchOption.AllDirectories))
+        var unknown = Directory.EnumerateFiles(Path.Combine(root, "DSAExperimentation"), "*.cs", SearchOption.AllDirectories)
             .Where(path => !path.Contains($"{Path.DirectorySeparatorChar}obj{Path.DirectorySeparatorChar}", StringComparison.Ordinal))
             .Where(path => !path.Contains($"{Path.DirectorySeparatorChar}bin{Path.DirectorySeparatorChar}", StringComparison.Ordinal))
             .Where(path => Precondition().IsMatch(File.ReadAllText(path)))

@@ -1,5 +1,5 @@
 using DSAExperimentation.DataStructures.Graphs;
-using DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
+using DSAExperimentation.Operations.Semirings;
 
 namespace DSAExperimentation.Relations.Graphs;
 
@@ -12,7 +12,7 @@ namespace DSAExperimentation.Relations.Graphs;
 /// <typeparam name="TChildren">The view over the vertex's children.</typeparam>
 /// <param name="children">The children to present as edges.</param>
 public readonly struct UnitEdges<TSemiring, TValue, TChildren>(TChildren children) : IEdges<int, TValue>
-    where TSemiring : struct, ISemiring<TValue>
+    where TSemiring : struct, ISemiringOperations<TValue>
     where TChildren : struct, IChildren<int>
 {
     /// <inheritdoc/>

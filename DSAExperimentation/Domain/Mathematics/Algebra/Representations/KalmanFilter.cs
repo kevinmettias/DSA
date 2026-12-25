@@ -1,5 +1,5 @@
 using DSAExperimentation.Algorithms.Matrices.Factorizations;
-using DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
+using DSAExperimentation.Operations.Semirings;
 using DSAExperimentation.Relations.Graphs;
 
 namespace DSAExperimentation.Domain.Mathematics.Algebra.Representations;
@@ -92,7 +92,7 @@ public sealed class KalmanFilter
     // columns (WeightedStep, Program Y proof B): each row is extended by what the entries of the vector
     // it reaches are worth. The sum runs over the columns in order, as it did when this was its own loop.
     private static double[] Times(double[,] matrix, double[] vector) =>
-        WeightedStep.BackOverEveryPair<PlusTimes<double>, double, ArrayWeights<double>>(new(matrix), vector);
+        WeightedStep.BackOverEveryPair<FloatingPlusTimes<double>, double, ArrayWeights<double>>(new(matrix), vector);
 
     private static void RequireShape(double[,] matrix, int rows, int columns, string name)
     {

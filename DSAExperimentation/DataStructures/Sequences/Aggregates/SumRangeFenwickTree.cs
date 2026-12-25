@@ -14,9 +14,9 @@ namespace DSAExperimentation.DataStructures.Sequences.Aggregates;
 // (the same two implicit Fenwick trees over the differences); resource change: none in storage (two arrays of
 // n + 1 where the general tree keeps one of pairs); proof obligation: the contract suite both run.
 /// <summary>Range additions and range sums in two hand-written Fenwick trees over the differences.</summary>
-/// <typeparam name="Element">The numeric element type.</typeparam>
+/// <typeparam name="Element">An integer type: a range is a difference of prefixes, which needs exact sums.</typeparam>
 public sealed class SumRangeFenwickTree<Element> : IRangeAddRangeQuery<Element>
-    where Element : INumber<Element>
+    where Element : IBinaryInteger<Element>
 {
     private const string RangeOutOfBoundsMessage = "Range was outside the bounds of the sum range Fenwick tree, or left exceeded right.";
 

@@ -607,8 +607,8 @@ This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#12
 ## 13. Physical layout
 
 The three axes (§2) are the physical split. Every file in `DSAExperimentation/` lives under
-`DataStructures/`, `Algorithms/`, `Mechanisms/`, `Domain/`, `Relations/` or `Values/`, the last two
-of them roots of the tree Program Y is moving the library into (§17.2), and
+`DataStructures/`, `Algorithms/`, `Mechanisms/`, `Domain/`, `Operations/`, `Relations/` or `Values/`, the
+last three of them roots of the tree Program Y is moving the library into (§17.2), and
 `DSAExperimentation.Tests/` mirrors them all (§7). The tiers above the library — the solutions and the harnesses — live in projects of their own
 (§17).
 
@@ -984,15 +984,16 @@ are tier rules rather than naming conventions.
 ### 17.2 The tiers
 
 Bottom to top. The families of the library read one another, by the rule below the table, and every
-project above them reads the library and nothing above itself. `Relations/` and `Values/` are roots
-of the tree Program Y is moving the library into, where a structure sits under the shape it is built
-from; new code goes straight there, and the first two rows are the roots it will leave behind:
+project above them reads the library and nothing above itself. `Operations/`, `Relations/` and
+`Values/` are roots of the tree Program Y is moving the library into, where a structure sits under the
+shape it is built from; new code goes straight there, and the first two rows are the roots it will
+leave behind:
 
 | Tier | Location | Holds |
 | --- | --- | --- |
 | 1. Representation + Topology | `DSAExperimentation/DataStructures/**` | §2's first two axes |
 | 2. Operations | `DSAExperimentation/Algorithms/**` | §2's third axis |
-| The new tree | `DSAExperimentation/Relations/**`, `DSAExperimentation/Values/**` | Structures by the shape they are built from, one condition at a time: `Graphs/Acyclic/Forests/Trees/Binary/` holds the chain from a directed graph to a right-to-left binary tree (Program Y, proof A), and `Graphs/` the one weighted step a Markov chain, a weighted automaton and a matrix application all take (proof B); `Values/Numbers/` holds the number types and what their arithmetic promises (proof E). Batch 4 moves the rest of the library into this tree and its sibling roots |
+| The new tree | `DSAExperimentation/Operations/**`, `DSAExperimentation/Relations/**`, `DSAExperimentation/Values/**` | Structures by the shape they are built from, one condition at a time: `Graphs/Acyclic/Forests/Trees/Binary/` holds the chain from a directed graph to a right-to-left binary tree (Program Y, proof A), and `Graphs/` the one weighted step a Markov chain, a weighted automaton and a matrix application all take (proof B); `Values/Numbers/` holds the number types and what their arithmetic promises, and `Operations/Monoids/` and `Operations/Semirings/` what a computation can ask of an operation short of an exact law: the operation alone, or its laws up to rounding (proof E). Batch 4 moves the rest of the library into this tree and its sibling roots |
 | 3. Domain | `DSAExperimentation/Domain/**` | What a problem says about its world, pulled out of the problems that say it: models, rules, constants (§17.6) |
 | Mechanisms | `DSAExperimentation/Mechanisms/**` | State run by a rule of its own that the caller observes — dropping what no caller named, or handing out what the caller never stored: the LRU and LFU caches, keys that expire, and an allocator of the smallest free number (§17.6b) |
 | 4. LeetCode solutions | `DSAExperimentation.LeetCode.Solutions/**`, and at its root `DSAExperimentation.LeetCode/**` (own projects) | One folder per problem, every strategy for it; at the root, LeetCode's own notation and answer rules (§17.11) |
@@ -1143,10 +1144,10 @@ So a baseline may read what the library *states*, and may not use what it *imple
   specialized form that more than one problem's strategy takes lives in the library beside its
   template, and its configuration of the suite beside the template's: `TwoFieldBitTrieTests` and
   `BitTrieSetTests` both derive from `MaxXorSetContractTests` (§13.9).
-- **It may not use an implementation.** A type or member of `DataStructures`, `Algorithms` or
-  `Mechanisms` that is neither a contract nor a constant or enum - a container, an engine, a
-  mechanism, a layout witness - is the library doing the work, and a baseline that used one would no
-  longer be the simple form.
+- **It may not use an implementation.** A type or member of any family but `Domain`, `Operations` and
+  `Values`, which state what every arm reads alike, is one unless it is a contract, a constant or an
+  enum. A container, an engine, a mechanism or a layout witness is the library doing the work, and a
+  baseline that used one would no longer be the simple form.
 - **Its input is the caller's choice.** The container the harness hands it may be a repo type, and so
   may LeetCode's own I/O shapes, as before.
 
@@ -2099,12 +2100,12 @@ unbound name answers with an error symbol and hides the reference a rule asked a
   whether the read is written in a `using` directive or inline in the code. One read is still
   withheld while the owner decides it: nothing reads a mechanism. A global using may name no family
   (§17.6a). Every file of the project must sit in a family folder — `DataStructures/`,
-  `Algorithms/`, `Mechanisms/`, `Domain/`, `Relations/` or `Values/` — so a folder no rule judges fails instead
-  of passing unread. Each file must also declare its namespace inside its own family, since every
+  `Algorithms/`, `Mechanisms/`, `Domain/`, `Operations/`, `Relations/` or `Values/` — so a folder no rule
+  judges fails instead of passing unread. Each file must also declare its namespace inside its own family, since every
   reference is read by the family its
   namespace names. The library references no project and no package, so every name it can write is
   its own. A root of Program Y's tree becomes a family as the first code is written in it, which is
-  how `Relations/` and `Values/` joined them. The LeetCode solutions have no row: they are a project of their
+  how `Operations/`, `Relations/` and `Values/` joined them. The LeetCode solutions have no row: they are a project of their
   own, so nothing they reference sits in the library beside them, and a row for them could never
   fail.
 - **§17.7's "a harness holds assertions and workload sizing"** — `Tier5WitnessTests`. A type that
@@ -2189,6 +2190,17 @@ that feeds its rounded results back in can multiply the error every time. An alg
 type therefore says which of its answers need exact arithmetic, in one of three ways: it asks more of its
 input (`AlgebraicPathClosure` refuses an edge that improves a path), it accepts exact types only
 (`BellmanFord`), or it has an answer for "undecided" (`SemiringRelaxation`).
+
+A type claims a law in the strength it has. An exact law is a claim that nothing rounds, so a type over
+floating-point numbers makes it only where its operation chooses and does not compute (`Maximum`, `MaxMin`);
+`ExactLawClaimTests` holds every type of the library to that and names the four that still break it. A sum or
+a product claims the law up to rounding (`IRoundedMonoid`, `IRoundedSemiring`) and says two things with it:
+how far one operation can be off, and what that is measured against. For a sum that is the sum of the sizes
+of its terms and not the size of the total, which can be far smaller. Two ways to group a sum of n terms then
+differ by at most 2γ times the sum of the sizes, where γ is `RoundingError.Accumulated` over n − 1 operations.
+A structure asks for the strength its computation needs (§11.4), and the compiler refuses a weaker one. A test
+of a law uses numbers that can break it: 0.1, 0.2 and 0.3 can, and −1.5, 0.25 and 6 cannot, since nothing
+rounds there.
 
 A tolerance is a bound with a reason, not the number of decimals that happened to pass. A method that
 iterates returns what it measured, its residual or estimated error, and whether it got where it was asked

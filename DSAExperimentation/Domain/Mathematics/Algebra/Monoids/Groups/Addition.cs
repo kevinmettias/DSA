@@ -9,15 +9,18 @@ namespace DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups;
 //
 // Numeric domain: over a fixed-width integer Combine wraps (the library does not check overflow), so
 // the group laws hold exactly as arithmetic modulo 2^width - and a range sum read as a difference of
-// wrapped prefix sums is still right whenever the true range sum fits the type. Over floating point
-// the laws hold only up to rounding: associativity is approximate, so a tree over doubles can return a
-// range sum that differs in its last bits from a left-to-right sum of the same values.
+// wrapped prefix sums is still right whenever the true range sum fits the type.
+//
+// The integer constraint stands for those laws and not for an operation the code uses: it is the one constraint C# has
+// that rules rounding out. Over a floating type a sum is associative only up to rounding, and subtracting does not undo
+// it: a Fenwick tree over doubles would answer 0 for the 1 in 1e16, 1. FloatingAddition is the sum for those types. It
+// claims the rounded monoid alone, which a segment tree takes and a Fenwick tree does not.
 /// <summary>
 /// Addition as an element algebra: zero is the identity, negation the inverse, and multiplication by the
 /// count the scale.
 /// </summary>
 public readonly struct Addition<Element> : IIntegerModule<Element>
-    where Element : INumber<Element>
+    where Element : IBinaryInteger<Element>
 {
     /// <summary>Zero, the identity of addition.</summary>
     public static Element Identity => Element.Zero;

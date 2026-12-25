@@ -10,10 +10,10 @@ namespace DSAExperimentation.DataStructures.Sequences.Aggregates;
 // Fenwick tree - becomes a range-update structure without a range-update implementation of its own.
 // SumRangeFenwickTree is the same scheme with both trees written inline.
 /// <summary>Range additions and range sums kept as two difference sequences in any point-add range query.</summary>
-/// <typeparam name="Element">The numeric element type.</typeparam>
+/// <typeparam name="Element">An integer type: a range is a difference of prefixes, which needs exact sums.</typeparam>
 /// <typeparam name="TTree">The point-add range query each difference sequence is kept in.</typeparam>
 public sealed class DifferenceTrees<Element, TTree> : IRangeAddRangeQuery<Element>
-    where Element : INumber<Element>
+    where Element : IBinaryInteger<Element>
     where TTree : IPointAddRangeQuery<Element>
 {
     private const string RangeOutOfBoundsMessage = "Range was outside the bounds of the difference trees, or left exceeded right.";

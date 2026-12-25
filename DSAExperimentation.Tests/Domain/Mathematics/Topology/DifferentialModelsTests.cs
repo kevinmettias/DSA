@@ -1,5 +1,5 @@
 using DSAExperimentation.Algorithms.Graphs.Laplacian;
-using DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
+using DSAExperimentation.Operations.Semirings;
 using DSAExperimentation.Domain.Mathematics.Topology;
 using DSAExperimentation.Domain.Mathematics.Measure;
 
@@ -63,13 +63,13 @@ public sealed class DifferentialModelsTests
         Assert.Equal(0.1, step[1], 12);
         Assert.Equal(1.0, step[0] + step[1], 12);
 
-        IMarkovChain<PlusTimes<double>, double> chain = new TwoStateChain(0.9, 0.1);
-        var viaEngine = MarkovChains.Step<PlusTimes<double>, double>(chain, distribution);
+        IMarkovChain<FloatingPlusTimes<double>, double> chain = new TwoStateChain(0.9, 0.1);
+        var viaEngine = MarkovChains.Step<FloatingPlusTimes<double>, double>(chain, distribution);
         Assert.Equal(viaEngine[0], step[0], 12);
         Assert.Equal(viaEngine[1], step[1], 12);
     }
 
-    private sealed class TwoStateChain(double stay, double move) : IMarkovChain<PlusTimes<double>, double>
+    private sealed class TwoStateChain(double stay, double move) : IMarkovChain<FloatingPlusTimes<double>, double>
     {
         public int StateCount => 2;
 

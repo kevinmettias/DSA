@@ -1,5 +1,5 @@
 using System.Runtime.CompilerServices;
-using DSAExperimentation.Domain.Mathematics.Algebra.Monoids;
+using DSAExperimentation.Operations.Monoids;
 using DSAExperimentation.DataStructures.Capabilities.RangeQueries;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps;
 
@@ -38,7 +38,9 @@ namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment;
 // TOperation.Combine must be associative and TAction.ComposeUpdate must fold any two consecutive
 // pending updates into one equivalent update - unenforced precondition laws, the same shape as
 // BinarySearch's sortedness: breaking either still builds, updates and queries without error, and
-// silently answers wrong. Update and Query are O(log n), and UpdateRange O(log n) amortized, claims
+// silently answers wrong. Associativity may hold up to rounding, as a sum of doubles does: a query then groups its
+// range by the tree's shape and is off by at most the bound IRoundedMonoid states for the elements in the range. Updates
+// add nothing to that, since each combines the nodes above its leaf anew. Update and Query are O(log n), and UpdateRange O(log n) amortized, claims
 // that assume SegmentTreeArray<Element>.Get/Set are O(1) (ARCHITECTURE.md §8).
 /// <summary>
 /// A fixed-length sequence with point updates and range queries, configured by how range updates
@@ -51,7 +53,7 @@ namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment;
 /// <typeparam name="TOperation">The monoid every node combines its children with.</typeparam>
 /// <typeparam name="TAction">How a range update acts on combined values.</typeparam>
 public abstract class SegmentTree<Element, TUpdate, TOperation, TAction> : IPointAssignRangeQuery<Element>
-    where TOperation : struct, IMonoid<Element>
+    where TOperation : struct, IRoundedMonoid<Element>
     where TAction : struct, IRangeAction<Element, TUpdate>
 {
     private const string IndexOutOfBoundsMessage = "Index was outside the bounds of the segment tree.";
@@ -316,7 +318,7 @@ public abstract class SegmentTree<Element, TUpdate, TOperation, TAction> : IPoin
 /// <param name="initial">The elements, in index order.</param>
 public sealed class SegmentTree<Element, TOperation>(IReadOnlyList<Element> initial)
     : SegmentTree<Element, NoUpdate, TOperation, NoAction<Element>>(initial)
-    where TOperation : struct, IMonoid<Element>;
+    where TOperation : struct, IRoundedMonoid<Element>;
 
 // The one tree with TOperation's own action injected (ARCHITECTURE.md §13.10): what the
 // separate LazySegmentTree was, now the same recursion as the point tree with propagation compiled

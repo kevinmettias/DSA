@@ -1,3 +1,5 @@
+using DSAExperimentation.Operations.Semirings;
+
 namespace DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
 
 // A semiring over Element: two operations, Add and Multiply, each with its identity, where Multiply
@@ -16,33 +18,17 @@ namespace DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
 // rounds, and a law true of the integers or the reals can fail at the type's edges (the external
 // review of 2026-12-06; the audit is in the ledger's L12 recorded objectives).
 //
-// Each witness also says which of its laws hold exactly and which only up to rounding (the review of
-// cc92615f, item 6). The integer realizations - MinPlus on its stated domain, CheckedMinPlus,
-// ExtendedMinPlus - are exact wherever they return. The floating ones keep the selective laws and
-// both distributive laws exactly, since rounding is monotone and choosing only selects, but extend
-// associatively only up to rounding: FloatingMinPlus' and MaxTimes' tests assert each law the way it
-// holds, exactly on exact-sum samples and within a few units in the last place over random values.
-//
-// A static-abstract witness, as IMonoid is: each operation is a stateless pure function of its inputs.
-/// <summary>An algebra of two operations - choosing (Add) and extending (Multiply) - with their identities.</summary>
+// The laws have two strengths, and a witness claims the one it has. The integer realizations - MinPlus on its stated
+// domain, CheckedMinPlus, ExtendedMinPlus, PlusTimes - claim this contract and are exact wherever they return. The
+// floating ones - FloatingMinPlus, MaxTimes, FloatingPlusTimes - claim IRoundedSemiring, with the size of the error of
+// each operation. An exact semiring is a rounded one with nothing to round, so everything that takes a rounded one takes
+// it. The members are ISemiringOperations'; this contract adds the laws and no member.
+/// <summary>An algebra of two operations - choosing (Add) and extending (Multiply) - whose laws hold exactly.</summary>
 /// <typeparam name="Element">The value combined: a distance, a capacity, a reachability flag.</typeparam>
-public interface ISemiring<Element>
+public interface ISemiring<Element> : IRoundedSemiring<Element>
 {
-    /// <summary>The identity of Add and the annihilator of Multiply: "no way".</summary>
-    static abstract Element Zero { get; }
+    // The one place that answers for others: to claim this contract is to say that nothing rounds.
+    static double IRoundedSemiring<Element>.AddRoundoff => 0;
 
-    /// <summary>The identity of Multiply: "the empty way".</summary>
-    static abstract Element One { get; }
-
-    /// <summary>Chooses between two values, commutatively and associatively.</summary>
-    /// <param name="left">One value.</param>
-    /// <param name="right">The other value.</param>
-    /// <returns>The chosen combination.</returns>
-    static abstract Element Add(Element left, Element right);
-
-    /// <summary>Extends one value by another, associatively.</summary>
-    /// <param name="left">The value extended.</param>
-    /// <param name="right">The value it is extended by.</param>
-    /// <returns>The extended value.</returns>
-    static abstract Element Multiply(Element left, Element right);
+    static double IRoundedSemiring<Element>.MultiplyRoundoff => 0;
 }

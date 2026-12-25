@@ -1,5 +1,5 @@
 using DSAExperimentation.DataStructures.Graphs;
-using DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
+using DSAExperimentation.Operations.Semirings;
 using DSAExperimentation.Relations.Graphs;
 
 namespace DSAExperimentation.Algorithms.Matrices.Maps;
@@ -68,7 +68,7 @@ public sealed class SparseMatrix : ILinearMap
     public void Apply(ReadOnlySpan<double> vector, Span<double> image)
     {
         MapShape.Require(Rows, Columns, vector, image);
-        WeightedStep.Back<PlusTimes<double>, double, KeptEntries, KeptRows>(new(this), vector, image);
+        WeightedStep.Back<FloatingPlusTimes<double>, double, KeptEntries, KeptRows>(new(this), vector, image);
     }
 
     // One row's kept entries as weighted edges, read in place from the runs. The run is found once, when

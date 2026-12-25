@@ -1,3 +1,5 @@
+using DSAExperimentation.Operations.Monoids;
+
 namespace DSAExperimentation.Domain.Mathematics.Algebra.Monoids;
 
 // Prefix scans over a monoid: the running combination of a sequence, kept at every position. A scan
@@ -10,6 +12,9 @@ namespace DSAExperimentation.Domain.Mathematics.Algebra.Monoids;
 // structure rewrites: PrefixSums builds its table with Exclusive, and ExceptSelf combines one prefix and
 // one suffix scan. It lives beside the monoids because a running combination is a fact about the
 // algebra, and the algebra is what defines it (N149).
+//
+// The laws may hold up to rounding. A total then differs from the same values grouped another way, a scan from the
+// other end among them, by at most the bound IRoundedMonoid states.
 //
 // Each scan reads a value before it writes the total that goes there, so the totals may replace the values
 // they are made from. Spans that overlap so that a total would replace a value not read yet are refused.
@@ -28,7 +33,7 @@ public static class Scan
     /// <paramref name="totals"/> is not as long as <paramref name="values"/>, or overlaps it and starts later.
     /// </exception>
     public static void Inclusive<TMonoid, Element>(ReadOnlySpan<Element> values, Span<Element> totals)
-        where TMonoid : struct, IMonoid<Element>
+        where TMonoid : struct, IRoundedMonoid<Element>
     {
         if (totals.Length != values.Length)
         {
@@ -59,7 +64,7 @@ public static class Scan
     /// <paramref name="totals"/> is not one longer than <paramref name="values"/>, or overlaps it and starts later.
     /// </exception>
     public static void Exclusive<TMonoid, Element>(ReadOnlySpan<Element> values, Span<Element> totals)
-        where TMonoid : struct, IMonoid<Element>
+        where TMonoid : struct, IRoundedMonoid<Element>
     {
         if (totals.Length != values.Length + 1)
         {
@@ -93,7 +98,7 @@ public static class Scan
     /// <paramref name="totals"/> is not one longer than <paramref name="values"/>, or overlaps it and ends earlier.
     /// </exception>
     public static void ExclusiveFromRight<TMonoid, Element>(ReadOnlySpan<Element> values, Span<Element> totals)
-        where TMonoid : struct, IMonoid<Element>
+        where TMonoid : struct, IRoundedMonoid<Element>
     {
         if (totals.Length != values.Length + 1)
         {

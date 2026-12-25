@@ -12,7 +12,7 @@ namespace DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
 // Max and Min propagate; neither belongs in a capacity.
 /// <summary>The max-min semiring: Add is the maximum, Multiply is the minimum; capacities of the widest path.</summary>
 /// <typeparam name="Element">An ordered type whose minimum stands for "no capacity" and maximum for "unlimited".</typeparam>
-public readonly struct MaxMin<Element> : ISelectiveSemiring<Element>
+public readonly struct MaxMin<Element> : ISelectiveSemiring<Element>, ISemiring<Element>
     where Element : INumber<Element>, IMinMaxValue<Element>
 {
     /// <summary>The type's minimum value: no capacity, no path.</summary>
@@ -20,9 +20,6 @@ public readonly struct MaxMin<Element> : ISelectiveSemiring<Element>
 
     /// <summary>The type's maximum value: the unlimited capacity of the empty path.</summary>
     public static Element One => Element.MaxValue;
-
-    /// <summary>0: extending is exact.</summary>
-    public static double MultiplyRoundoff => 0;
 
     /// <summary>The wider of two capacities.</summary>
     /// <param name="left">One capacity.</param>

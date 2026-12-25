@@ -10,12 +10,12 @@ public static class NilpotentInfinitesimal
     /// <param name="value">The dual number.</param>
     /// <returns>True when value·value is the additive identity.</returns>
     public static bool IsNilpotent(DualNumber value) =>
-        DualNumber.Multiply(value, value) == DualNumber.Identity;
+        DualNumber.Multiply(value, value) == DualNumber.Zero;
 
     /// <summary>Says whether the infinitesimal satisfies the synthetic axiom ε² = 0.</summary>
     /// <returns>True when ε is nonzero and squares to zero.</returns>
     public static bool SatisfiesNilpotentAxiom =>
-        Infinitesimal != DualNumber.Identity && IsNilpotent(Infinitesimal);
+        Infinitesimal != DualNumber.Zero && IsNilpotent(Infinitesimal);
 
     /// <summary>Evaluates a function on a dual point, returning value and derivative together.</summary>
     /// <param name="function">The function on dual numbers.</param>

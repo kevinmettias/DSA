@@ -2,7 +2,7 @@ using System.Text.RegularExpressions;
 
 namespace DSAExperimentation.Tests.Architecture;
 
-// Every public contract under Domain/Mathematics must have an executable witness (a production or
+// Every public contract under Domain/Mathematics or Operations must have an executable witness (a production or
 // test type implementing it) and must be named by at least one test source. This is the local
 // coverage guard for the law-suite convention: a contract with no witness is untested abstraction,
 // and a contract no test names has no law suite guarding it.
@@ -13,7 +13,7 @@ public sealed class LawSuiteCoverageTests
     private static readonly Lazy<string> TestSource = new(ReadTestSource);
 
     [Fact]
-    public void EveryDomainMathematicsContract_HasAWitnessAndATest()
+    public void EveryMathematicalContract_HasAWitnessAndATest()
     {
         var offences = Contracts.Value
             .Select(contract => new
@@ -51,7 +51,8 @@ public sealed class LawSuiteCoverageTests
         [
             .. assembly.GetTypes()
                 .Where(type => type.IsInterface && type.IsPublic)
-                .Where(type => type.Namespace?.StartsWith("DSAExperimentation.Domain.Mathematics", StringComparison.Ordinal) == true)
+                .Where(type => type.Namespace?.StartsWith("DSAExperimentation.Domain.Mathematics", StringComparison.Ordinal) == true
+                    || type.Namespace?.StartsWith("DSAExperimentation.Operations", StringComparison.Ordinal) == true)
                 .OrderBy(type => type.FullName, StringComparer.Ordinal),
         ];
     }

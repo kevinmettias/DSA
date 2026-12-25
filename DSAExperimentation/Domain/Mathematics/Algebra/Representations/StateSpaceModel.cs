@@ -1,7 +1,7 @@
 using System.Numerics;
 using DSAExperimentation.Domain.Computing.FloatingPoint;
 using DSAExperimentation.Domain.Mathematics.Algebra.Lie;
-using DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
+using DSAExperimentation.Operations.Semirings;
 using DSAExperimentation.Relations.Graphs;
 
 namespace DSAExperimentation.Domain.Mathematics.Algebra.Representations;
@@ -122,7 +122,7 @@ public sealed class StateSpaceModel
         return (nextState, output);
 
         static void Add(double[][] matrix, ReadOnlySpan<double> vector, Span<double> into) =>
-            WeightedStep.AddBackOverEveryPair<PlusTimes<double>, double, JaggedWeights<double>>(
+            WeightedStep.AddBackOverEveryPair<FloatingPlusTimes<double>, double, JaggedWeights<double>>(
                 new(matrix, vector.Length), vector, into);
     }
 

@@ -16,7 +16,7 @@ namespace DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
 // whose realization (infinity as its zero) is a separate one.
 /// <summary>The min-plus semiring with checked extension: a finite sum the type cannot hold is refused.</summary>
 /// <typeparam name="Element">An integer type whose maximum value stands for an unreachable distance.</typeparam>
-public readonly struct CheckedMinPlus<Element> : ISelectiveSemiring<Element>
+public readonly struct CheckedMinPlus<Element> : ISelectiveSemiring<Element>, ISemiring<Element>
     where Element : IBinaryInteger<Element>, IMinMaxValue<Element>
 {
     private const string UnrepresentableMessage =
@@ -27,9 +27,6 @@ public readonly struct CheckedMinPlus<Element> : ISelectiveSemiring<Element>
 
     /// <summary>Zero: the length of the empty path.</summary>
     public static Element One => Element.Zero;
-
-    /// <summary>0: extending is exact.</summary>
-    public static double MultiplyRoundoff => 0;
 
     /// <summary>The smaller of two distances.</summary>
     /// <param name="left">One distance.</param>
