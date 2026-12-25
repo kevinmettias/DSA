@@ -13,7 +13,7 @@ namespace DSAExperimentation.Tests.Operations.Monoids;
 // The law a sum of doubles has, on numbers that break the exact one: (0.1 + 0.2) + 0.3 is not 0.1 + (0.2 + 0.3). Every
 // sum is compared with the one taken in fractions, so the bound is held against what was lost and not against another
 // rounded sum. Whatever only groups the values its own way has the same bound: the trees, the scans and ExceptSelf.
-public sealed class FloatingAdditionTests
+public sealed partial class FloatingAdditionTests
 {
     private const int Length = 40;
     private const int Seed = 2026;
@@ -23,12 +23,9 @@ public sealed class FloatingAdditionTests
     [Fact]
     public void Combine_OnOrdinaryDecimals_BreaksTheExactLaw()
     {
-        var broken =
-            from first in Decimals
-            from second in Decimals
-            from third in Decimals
-            where Sum(Sum(first, second), third) != Sum(first, Sum(second, third))
-            select (first, second, third);
+        var broken = Decimals
+            .SelectMany(first => Decimals.SelectMany(second => Decimals.Select(third => (First: first, Second: second, Third: third))))
+            .Where(terms => Sum(Sum(terms.First, terms.Second), terms.Third) != Sum(terms.First, Sum(terms.Second, terms.Third)));
 
         Assert.Contains((0.1, 0.2, 0.3), broken);
     }
@@ -130,17 +127,14 @@ public sealed class FloatingAdditionTests
     private static double Draw(Random random) => (random.NextDouble() - 0.5) * Math.Pow(10, random.Next(-3, 4));
 
     private static IEnumerable<double> Groupings(double[] terms) =>
-        terms.Length == 1
-            ? terms
-            : from cut in Enumerable.Range(1, terms.Length - 1)
-              from left in Groupings(terms[..cut])
-              from right in Groupings(terms[cut..])
-              select Sum(left, right);
+        terms.Length == 1 ? terms : Enumerable.Range(1, terms.Length - 1).SelectMany(cut => GroupingsCutAt(terms, cut));
+
+    private static IEnumerable<double> GroupingsCutAt(double[] terms, int cut) =>
+        Groupings(terms[..cut]).SelectMany(left => Groupings(terms[cut..]).Select(right => Sum(left, right)));
 
     private static IEnumerable<double[]> Orders(double[] terms) =>
-        terms.Length == 0
-            ? [[]]
-            : from index in Enumerable.Range(0, terms.Length)
-              from rest in Orders([.. terms[..index], .. terms[(index + 1)..]])
-              select (double[])[terms[index], .. rest];
+        terms.Length == 0 ? [terms] : Enumerable.Range(0, terms.Length).SelectMany(index => OrdersBeginningAt(terms, index));
+
+    private static IEnumerable<double[]> OrdersBeginningAt(double[] terms, int index) =>
+        Orders([.. terms[..index], .. terms[(index + 1)..]]).Select(rest => (double[])[terms[index], .. rest]);
 }

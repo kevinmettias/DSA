@@ -10,12 +10,14 @@ namespace DSAExperimentation.Values.Numbers;
 /// <summary>The relative error of rounded arithmetic.</summary>
 public static class RoundingError
 {
+    private const double Half = 0.5;
+
     /// <summary>The largest relative error of one rounded operation: half the gap between 1 and the next number.</summary>
     /// <typeparam name="TNumber">A binary floating-point type.</typeparam>
     /// <returns>2^−53 for <see cref="double"/>, 2^−24 for <see cref="float"/>.</returns>
     public static double Unit<TNumber>()
         where TNumber : IFloatingPointIeee754<TNumber> =>
-        double.CreateChecked(TNumber.BitIncrement(TNumber.One) - TNumber.One) / 2;
+        double.CreateChecked(TNumber.BitIncrement(TNumber.One) - TNumber.One) * Half;
 
     // One factor 1 + δ for each of k operations in a row, with |δ| at most u, makes a factor within k·u ∕ (1 − k·u) of 1
     // (Higham, Accuracy and Stability of Numerical Algorithms, lemma 3.1, where it is written γ). A sum of n values in

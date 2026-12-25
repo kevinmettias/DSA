@@ -6,7 +6,7 @@ namespace DSAExperimentation.Tests.Values.Numbers;
 // The unit roundoff against IEEE 754's own precisions, 53, 24 and 11 bits, and against what it is defined to be: the
 // distance above 1 at which rounding starts to give something other than 1. The bound on a chain is held against the
 // largest error the chain can have, computed in whole numbers.
-public sealed class RoundingErrorTests
+public sealed partial class RoundingErrorTests
 {
     [Fact]
     public void Unit_IsHalfTheGapAboveOne_ForEachPrecision()

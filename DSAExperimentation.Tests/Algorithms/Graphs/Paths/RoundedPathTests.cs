@@ -14,7 +14,7 @@ namespace DSAExperimentation.Tests.Algorithms.Graphs.Paths;
 // The closure and the relaxation where extending a path rounds. Both are held to exact distances of the same doubles
 // (WeightlessCycles), on input that once broke them: no cycle is negative, and yet the closure's error passed 1e10 and
 // the relaxation reported a negative cycle in every graph.
-public sealed class RoundedPathTests
+public sealed partial class RoundedPathTests
 {
     private const int Seed = 2026;
     private const int GraphCount = 20;

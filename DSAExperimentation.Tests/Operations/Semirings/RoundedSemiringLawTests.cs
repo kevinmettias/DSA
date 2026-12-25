@@ -11,7 +11,7 @@ namespace DSAExperimentation.Tests.Operations.Semirings;
 // one operation is off by at most its own roundoff times the size of its result, and two in a row by γ of two, whichever
 // way they are grouped. The exact result comes from the same operation on fractions. SemiringLawTests holds the same
 // witnesses to the exact laws on the few numbers where nothing is rounded.
-public sealed class RoundedSemiringLawTests
+public sealed partial class RoundedSemiringLawTests
 {
     private const int PairCount = 20_000;
     private const int Seed = 2026;

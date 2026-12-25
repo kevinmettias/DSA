@@ -49,7 +49,7 @@ public static class AlgebraicPathClosure
             throw new ArgumentException(NotSquareMessage, nameof(matrix));
         }
 
-        if (TSemiring.MultiplyRoundoff > 0 && AnyEdgeImproves<TSemiring, Element>(matrix))
+        if (TSemiring.MultiplyRoundoff > 0 && HasImprovingEdge<TSemiring, Element>(matrix))
         {
             throw new ArgumentException(ImprovingEdgeMessage, nameof(matrix));
         }
@@ -74,12 +74,14 @@ public static class AlgebraicPathClosure
     }
 
     // Whether an edge makes the empty path better, and so every path it extends.
-    private static bool AnyEdgeImproves<TSemiring, Element>(Element[,] matrix)
+    private static bool HasImprovingEdge<TSemiring, Element>(Element[,] matrix)
         where TSemiring : struct, IIdempotentSemiring<Element>
     {
         foreach (var value in matrix)
         {
-            if (!EqualityComparer<Element>.Default.Equals(TSemiring.Add(TSemiring.One, value), TSemiring.One))
+            var better = TSemiring.Add(TSemiring.One, value);
+
+            if (!EqualityComparer<Element>.Default.Equals(better, TSemiring.One))
             {
                 return true;
             }

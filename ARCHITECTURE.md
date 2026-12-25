@@ -1018,8 +1018,8 @@ other reads. `LayeringTests` and `FolderCycles` check it (§17.6a).
 
 **Algorithms and domain code may use a mechanism** (owner, 2026-12-24), as a mechanism may compose any
 structure, algorithm or domain fact. The cycle check covers `Mechanisms/` like every other family.
-Whether DataStructures, Operations, Relations and Values may use one is open: the owner has not been
-asked, and `LayeringTests` refuses it until then. Nothing below the harness touches the machine
+Whether DataStructures, Operations, Relations and Values may use one is not decided yet, and
+`LayeringTests` refuses it until it is. Nothing below the harness touches the machine
 (§17.6c). The matrix of permitted reads that came before, its two exceptions, and the one rule that
 briefly outlived it are in [ARCHITECTURE-HISTORY.md](ARCHITECTURE-HISTORY.md) §17.2.
 

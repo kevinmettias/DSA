@@ -26,10 +26,13 @@ internal static class LibraryTiers
     {
         ArgumentNullException.ThrowIfNull(type);
 
-        return type.Assembly == typeof(Reduce).Assembly
-            && type.Namespace is { } typeNamespace
-            && typeNamespace.StartsWith(RepositoryPrefix, StringComparison.Ordinal)
-                ? typeNamespace[RepositoryPrefix.Length..]
-                : null;
+        if (type.Assembly != typeof(Reduce).Assembly || type.Namespace is not { } typeNamespace)
+        {
+            return null;
+        }
+
+        var isUnderTheRoot = typeNamespace.StartsWith(RepositoryPrefix, StringComparison.Ordinal);
+
+        return isUnderTheRoot ? typeNamespace[RepositoryPrefix.Length..] : null;
     }
 }

@@ -23,7 +23,7 @@ namespace DSAExperimentation.Tests.Operations;
 // constraints the compiler does, so a refusal here is code that does not compile. A structure that keeps a result by
 // subtracting, or that draws a yes or no from comparing two results, has to refuse the rounding one: with doubles it
 // would build, run, and be wrong.
-public sealed class LawStrengthTests
+public sealed partial class LawStrengthTests
 {
     public enum Strength
     {
@@ -118,7 +118,8 @@ public sealed class LawStrengthTests
     [MemberData(nameof(Computations))]
     public void AComputation_AcceptsTheStrengthItNeedsAndNoWeaker(Type type, string name, Strength needed)
     {
-        var method = type.GetMethod(name)!;
+        var method = type.GetMethod(name);
+        Assert.NotNull(method);
 
         AssertAcceptsFrom(needed, witness => method.MakeGenericMethod(Arguments(method.GetGenericArguments(), witness)));
     }
@@ -234,8 +235,10 @@ public sealed class LawStrengthTests
     {
         var element = witness.GetInterfaces().First(IsAlgebra).GetGenericArguments()[0];
 
-        return [.. parameters.Select(parameter => parameter.GetGenericParameterConstraints().Any(IsAlgebra) ? witness : element)];
+        return [.. parameters.Select(parameter => StandsForAnAlgebra(parameter) ? witness : element)];
     }
+
+    private static bool StandsForAnAlgebra(Type parameter) => parameter.GetGenericParameterConstraints().Any(IsAlgebra);
 
     private static bool IsAlgebra(Type type) =>
         type.IsGenericType && type.GetInterfaces().Prepend(type).Any(contract =>
