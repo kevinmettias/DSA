@@ -1,5 +1,7 @@
 using System.Diagnostics.CodeAnalysis;
+using DSAExperimentation.Algorithms.Sequences.Searching;
 using DSAExperimentation.DataStructures.Capabilities.Properties;
+using DSAExperimentation.DataStructures.Sequences;
 
 namespace DSAExperimentation.DataStructures.Associative;
 
@@ -78,7 +80,12 @@ public sealed class SortedArrayMap<TKey, TValue> : IPropertyMap<TKey, TValue>
     {
         ArgumentNullException.ThrowIfNull(key);
 
-        return _keys.BinarySearch(key, _comparer);
+        // The library's own search, as SortedArraySet's is (program Y, proof F): one family, one bisection. The
+        // lower bound is the insertion point, and a key is present when the key at that bound compares equal, so
+        // the complement convention this method documents is unchanged.
+        var at = BinarySearch.LowerBound<TKey, ListIndexedSequence<TKey>>(new(_keys), key, _comparer);
+
+        return at < _keys.Count && _comparer.Compare(_keys[at], key) == 0 ? at : ~at;
     }
 
     /// <summary>The key at a position in order.</summary>

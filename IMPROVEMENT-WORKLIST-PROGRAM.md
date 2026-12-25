@@ -4846,6 +4846,23 @@ the accumulating versions; a window read one element short failed four readings;
 both string tests and no numeric one, which is the whole reason the string witness is there - addition commutes,
 so a reversed fold is invisible to it. All three files were restored and compared byte for byte.
 
+Amended 2026-12-24, on review. Two gaps were closed. The retention dimension's values were free text, one per
+structure, so hardly any two structures could share one and the dimension could not say that two versions keep
+results in the same way - a Fenwick tree's totals and a sqrt block's are the same setting under two names. The
+settings are now the closed set the plan names, in `RetentionSettings`: recompute, remember on request, compute
+ahead, keep some, update in place, update late, keep old versions. Each template binds one and the per-structure
+wording stays beside it as the explanation, and `EveryRetentionRealization_IsOneOfTheSettings` keeps the
+vocabulary closed. Four of the seven have no structure in these two families: *remember on request* is a memoized
+computation, *compute ahead* is `PrefixSums` and `SparseTable`, which answer `IRangeQuery` and are in neither
+declared family, *update in place* is the setting a structure would bind beside *keep some* were a template to
+bind two, and *keep old versions* is a persistent structure. They are open.
+
+The second gap was in the refusal. The done-when says the types refuse joining strings where an inverse or
+idempotence is needed; that was true but nothing held it, and loosening `SparseTable` to `IMonoid` compiles
+cleanly. `RangeAlgebraDemandsTests` reads the constraint each version declares on its operation and asks whether
+`Concatenation` satisfies it. The loosening was planted: the build stayed clean and this test was the only thing
+that failed.
+
 **D. One merge for three heaps.** `LeftistHeap`, `SkewHeap` and `RandomizedMeldableHeap` each contain the same
 merge. They differ in which child they descend into (right, or a coin toss) and in the repair afterwards (swap by
 rank, always swap, none). One shared merge takes those two choices.
@@ -4884,7 +4901,8 @@ condition relaxed to `<=` and the coin's bit inverted failed the leftist and the
 repair dropped and the descent recorded on the other side failed all three, the meld laws and the release order.
 Both files were restored and compared byte for byte.
 
-One difference is recorded rather than hidden: on two elements of equal priority the composed heap keeps the one
+Two decisions decide the tree when the priorities are distinct, and that is what the merge takes. A third
+difference is left where the contract leaves it. On two elements of equal priority the composed heap keeps the one
 already there above, because its push merges the new node as the second tree and the merge asks for strict
 priority, while the dedicated skew and randomized heaps merge it as the first. `IPriorityQueue` fixes the order
 of the priorities released and leaves the order within one of them to each implementation, so both are allowed -
@@ -4910,6 +4928,39 @@ Done when:
 - all five use the same search;
 - an unsorted sequence cannot become a sorted view, and a change to the data cannot leave a view that still claims it;
 - the cost of establishing the guarantee is measured apart from the cost of searching.
+
+Done 2026-12-24, except the measurement. The five ways now reach one bisection. The divergence the audit found
+was not in the search but beside it: `SortedArraySet` and `SortedArrayMap`, the arms that maintain the order
+through every change, answered with `List<T>.BinarySearch` - the framework's bisection - so the family had two
+searches for one guarantee. Both now take the lower bound from `BinarySearch` over their members in place, by
+`ListIndexedSequence`, and keep the complement convention their callers read.
+
+The question "is this sorted?" has one answer, `SortedOrder.IsSorted`, and it sits beside the search rather than
+beside the types that carry it. The first placement put it on `SortedRun`, which made `Algorithms/Sequences/Searching`
+and `DataStructures/Sequences/Sorted` each read the other; `Families_FormNoCycleOfFolders` refused it, and the
+guard was right. Sortedness is the search's precondition, so it belongs where the search is, and the sorted types
+read it as they already read the search.
+
+`SortedRun` holds the guarantee in a type: no public constructor, so a sequence becomes a run only by passing the
+check or by being sorted, and `Find` and `LowerBound` read it by the order it was checked against, so no caller
+can search a run by an order it never promised. It copies what it is given, which is the half of the done-when a
+type alone cannot keep - a view over the caller's array would be a claim about data the caller can still write
+to. `default(SortedRun<Element>)` is the empty run, which is sorted under every order, so the one instance a
+struct cannot refuse forges nothing.
+
+The general form is there beside it, as the owner's answer on large changes asks: `Verified<TValue, TProperty>` is
+a value and a property it has been checked for, as two type parameters, and `IValueProperty` states the property
+as a static witness. `BinarySearch.Find` takes one, so the type has a use in the library and not only in a proof,
+and `SortedByTheirOwnOrder` is the property - which is as far as the general type reaches, because `Holds` reads
+the value alone and a comparer arrives at run time. `VerifiedTests` states the other limit rather than hiding it:
+the general type checks and does not copy, so a write through the caller's array outlives the check, where the
+same write cannot reach the run. Both live in families the library may read - `Verified` under `DataStructures/Values/`
+and the property beside the search - because `NoFamily_ReadsAMechanism` means a type under `Mechanisms/` could be
+reached by the tests alone.
+
+Owed on a quiet machine, beside the `ConjugateGradient` timing: the cost of establishing the guarantee measured
+apart from the cost of searching - the check on every call, the check once, the sort, and the maintained order,
+against the promise that costs nothing.
 
 #### Batch 3: make nomos see it
 

@@ -1,3 +1,4 @@
+using DSAExperimentation.Algorithms.Sequences.Searching;
 using DSAExperimentation.DataStructures.Capabilities.OrderedSets;
 
 namespace DSAExperimentation.DataStructures.Sequences.Sorted;
@@ -89,7 +90,20 @@ public sealed class SortedArraySet<TValue> : IOrderStatisticSet<TValue>
         return ~at;
     }
 
-    private int IndexOf(TValue value) => _members.BinarySearch(value, _comparer);
+    // The library's own search, over the members in place (program Y, proof F): the set is the arm of the family
+    // that maintains the order through every change, and it answers with the same bisection as the arm that checks
+    // the order, the arm that sorts it and the arm that is promised it. List<TValue>.BinarySearch answered the same
+    // question before, with the framework's bisection, which left the family with two searches and one guarantee.
+    //
+    // The lower bound is the insertion point, and a member is present when the element at that bound compares
+    // equal, so the complement convention the callers read is kept: a found member is its index, and an absent one
+    // is the complement of where it would go.
+    private int IndexOf(TValue value)
+    {
+        var at = BinarySearch.LowerBound<TValue, ListIndexedSequence<TValue>>(new(_members), value, _comparer);
+
+        return at < _members.Count && _comparer.Compare(_members[at], value) == 0 ? at : ~at;
+    }
 
     private bool TryRead(int index, out TValue value)
     {

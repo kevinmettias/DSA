@@ -11,6 +11,26 @@ namespace DSAExperimentation.Tests.Experiments;
 // every configuration of a modeled family has its template and selected realizations.
 public sealed class StrategyDimensionDeclarationsTests
 {
+    // The retention dimension's vocabulary is closed (program Y, proof C): a realization outside the seven
+    // settings would be a name only one structure could carry, and the dimension could not then say that two of
+    // them keep results in the same way.
+    [Fact]
+    public void EveryRetentionRealization_IsOneOfTheSettings()
+    {
+        var declared = StrategyDimensionDeclarations.Templates
+            .SelectMany(template => template.Dimensions)
+            .Where(dimension => dimension.Dimension == StrategyDimension.Retention)
+            .SelectMany(dimension => dimension.ValidRealizations)
+            .Concat(StrategyDimensionDeclarations.Configurations
+                .SelectMany(configuration => configuration.Selections)
+                .Where(selection => selection.Dimension == StrategyDimension.Retention)
+                .Select(selection => selection.Realization))
+            .ToList();
+
+        Assert.NotEmpty(declared);
+        Assert.All(declared, realization => Assert.Contains(realization, RetentionSettings.All));
+    }
+
     [Fact]
     public void Findings_AreEmpty() =>
         Assert.Empty(StrategyDimensionDeclarations.Findings(FamilyDeclarations.All));

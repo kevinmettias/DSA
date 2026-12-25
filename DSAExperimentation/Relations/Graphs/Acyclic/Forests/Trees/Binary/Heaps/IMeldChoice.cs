@@ -1,10 +1,14 @@
 namespace DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Heaps;
 
 // The two decisions a merge of two heap-ordered trees leaves open, and - the plan's claim, which proof D
-// is the test of - the only two in which the three linked meldable heaps differ: which of the upper node's
+// is the test of - the two that decide the tree when the priorities are distinct: which of the upper node's
 // two children the rest of the merge goes into, and what that node needs doing to it once the merged child
 // is back. The leftist heap descends right and swaps by rank, the skew heap descends right and swaps
 // always, and the randomized heap tosses a coin and repairs nothing.
+//
+// A third difference is not here, because the contract leaves it open: the three dedicated heaps do not all
+// pass the same tree first on a push, which is what decides two elements of equal priority, and IPriorityQueue
+// says in its own words that the order within one priority is each implementation's to choose.
 //
 // Both are instance members, not static ones as a priority order's are, because a choice may keep state:
 // the coin is one generator carried from merge to merge, and copying it would repeat its sequence. A heap

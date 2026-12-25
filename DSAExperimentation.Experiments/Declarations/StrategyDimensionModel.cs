@@ -46,6 +46,40 @@ public enum StrategyDimension
     Execution,
 }
 
+// The settings of the retention dimension, as a closed set (program Y, proof C). Free text named what each
+// structure keeps and could therefore not say that two structures keep results in the same way: a Fenwick tree's
+// "low-bit block totals" and a sqrt block's "values and block totals" are the same setting under two names. These
+// seven are the settings themselves, and the per-structure wording stays beside each one as its explanation. A
+// memoized computation and a range structure can then be compared, which is what the dimension is for.
+/// <summary>The settings of the retention dimension: what a version does with results between changes.</summary>
+public static class RetentionSettings
+{
+    /// <summary>Nothing is kept; every answer is computed when it is asked for.</summary>
+    public const string Recompute = "recompute";
+
+    /// <summary>An answer is computed once when first asked for, then kept.</summary>
+    public const string RememberOnRequest = "remember on request";
+
+    /// <summary>Every answer is computed before any is asked for.</summary>
+    public const string ComputeAhead = "compute ahead";
+
+    /// <summary>Some answers are kept, and the rest are combined from them.</summary>
+    public const string KeepSome = "keep some";
+
+    /// <summary>What is kept is brought up to date as part of the change.</summary>
+    public const string UpdateInPlace = "update in place";
+
+    /// <summary>What is kept records the change and is brought up to date when a query needs it.</summary>
+    public const string UpdateLate = "update late";
+
+    /// <summary>A change keeps the old answers beside the new ones.</summary>
+    public const string KeepOldVersions = "keep old versions";
+
+    /// <summary>Every setting, which is the whole vocabulary of the dimension.</summary>
+    public static IReadOnlyList<string> All { get; } =
+        [Recompute, RememberOnRequest, ComputeAhead, KeepSome, UpdateInPlace, UpdateLate, KeepOldVersions];
+}
+
 /// <summary>What an implementation template does with one strategy dimension (ARCHITECTURE 21.10).</summary>
 public enum ImplementationDimensionState
 {

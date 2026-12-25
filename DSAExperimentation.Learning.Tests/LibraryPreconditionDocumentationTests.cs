@@ -45,6 +45,8 @@ public sealed partial class LibraryPreconditionDocumentationTests
             ["trusted precondition", "cyclic graph"],
         ["DSAExperimentation/Algorithms/Sequences/Searching/BinarySearch.cs"] =
             ["unchecked precondition", "already sorted"],
+        ["DSAExperimentation/Algorithms/Sequences/Searching/SortedOrder.cs"] =
+            ["the search's precondition", "answered rather than assumed"],
         ["DSAExperimentation/Algorithms/Sequences/Searching/IMonotonePredicate.cs"] =
             ["Monotonicity is a precondition law", "stated and never checked"],
         ["DSAExperimentation/DataStructures/Sequences/Deques/Monotonic/MonotonicDeque.cs"] =

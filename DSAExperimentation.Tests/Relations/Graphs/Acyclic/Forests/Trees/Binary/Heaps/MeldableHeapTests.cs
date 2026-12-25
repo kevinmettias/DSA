@@ -217,6 +217,46 @@ public sealed class MeldableHeapTests
         Assert.False(composed.TryPop(out _));
     }
 
+    // The merge writes nothing on the way down: it reads the two roots, asks the choice which way to go and
+    // records where it went, and every child it sets is set on the way back up. So an order that throws while it
+    // is being asked leaves both heaps exactly as they were - the composed heap raises its count and empties the
+    // melded heap only after the merge has returned. The three dedicated classes make no such promise, which is
+    // why this is tested of the composed one.
+    [Fact]
+    public void AnOrderThatThrowsWhileDescending_LeavesBothHeapsAsTheyWere()
+    {
+        var heap = new MeldableHeap<int, Explosive, MeldNode<int>, SwappedMeld<MeldNode<int>, int>>();
+        var other = new MeldableHeap<int, Explosive, MeldNode<int>, SwappedMeld<MeldNode<int>, int>>();
+
+        heap.Push(1);
+        heap.Push(2);
+        other.Push(Explosive.Mine);
+
+        var (shape, count) = (heap.Shape(), heap.Count);
+
+        Assert.Throws<InvalidOperationException>(() => heap.Push(Explosive.Mine));
+        Assert.Equal(shape, heap.Shape());
+        Assert.Equal(count, heap.Count);
+
+        Assert.Throws<InvalidOperationException>(() => heap.Meld(other));
+        Assert.Equal(shape, heap.Shape());
+        Assert.Equal(count, heap.Count);
+        Assert.Equal(1, other.Count);
+        Assert.True(other.TryPeek(out var kept));
+        Assert.Equal(Explosive.Mine, kept);
+    }
+
+    // An order that refuses to compare one element, which stands for any comparison that can fail.
+    private readonly struct Explosive : IHeapOrder<int>
+    {
+        internal const int Mine = 999;
+
+        public static bool HasPriority(int candidate, int incumbent) =>
+            candidate == Mine || incumbent == Mine
+                ? throw new InvalidOperationException("This element refuses to be compared.")
+                : candidate < incumbent;
+    }
+
     // An element whose priority is its key alone, so that two of equal priority can still be told apart in
     // a written-out tree.
     private readonly record struct Ticket(int Key, string Tag)

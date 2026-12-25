@@ -4935,6 +4935,20 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.Algorithms.Sequences.Searching.SortedByTheirOwnOrder\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.DataStructures.Values.IValueProperty\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Algorithms.Sequences.Searching.SortedOrder",
+      "kind": "requires",
+      "to": "DSAExperimentation.DataStructures.Sequences.IRandomAccessSequence\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
       "from": "DSAExperimentation.Algorithms.Sequences.Selection.HeapSelection",
       "kind": "requires",
       "to": "DSAExperimentation.DataStructures.Capabilities.PriorityQueues.IHeapOrder\u00601",
@@ -30184,6 +30198,13 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.DataStructures.Sequences.Sorted.SortedRun\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.DataStructures.Sequences.IRandomAccessSequence\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
       "from": "DSAExperimentation.DataStructures.Sequences.Text.DirectCommonPrefix",
       "kind": "implements",
       "to": "DSAExperimentation.DataStructures.Capabilities.SubstringIndexes.ICommonPrefixQueries",
@@ -30280,6 +30301,13 @@
       "to": "DSAExperimentation.DataStructures.Capabilities.SubstringIndexes.ISubstringIndex",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.DataStructures.Values.Verified\u00602",
+      "kind": "requires",
+      "to": "DSAExperimentation.DataStructures.Values.IValueProperty\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
     },
     {
       "from": "DSAExperimentation.Domain.Computing.Binary.BigEndian",
@@ -58466,7 +58494,7 @@
     {
       "from": "DSAExperimentation.Experiments.Families.RangeQueries.PointAddRangeQueryConfigurations.AccumulatingBottomUp",
       "kind": "configuration dimension",
-      "to": "Retention=the backing tree\u0027s combinations",
+      "to": "Retention=keep some",
       "evidence": "Declared",
       "source": "experiment declaration: DSAExperimentation.Experiments.Families.RangeQueries.PointAddRangeQueryConfigurations"
     },
@@ -58550,7 +58578,7 @@
     {
       "from": "DSAExperimentation.Experiments.Families.RangeQueries.PointAddRangeQueryConfigurations.AccumulatingSegmentTree",
       "kind": "configuration dimension",
-      "to": "Retention=the backing tree\u0027s combinations",
+      "to": "Retention=keep some",
       "evidence": "Declared",
       "source": "experiment declaration: DSAExperimentation.Experiments.Families.RangeQueries.PointAddRangeQueryConfigurations"
     },
@@ -58634,7 +58662,7 @@
     {
       "from": "DSAExperimentation.Experiments.Families.RangeQueries.PointAddRangeQueryConfigurations.AccumulatingSumSegmentTree",
       "kind": "configuration dimension",
-      "to": "Retention=the backing tree\u0027s combinations",
+      "to": "Retention=keep some",
       "evidence": "Declared",
       "source": "experiment declaration: DSAExperimentation.Experiments.Families.RangeQueries.PointAddRangeQueryConfigurations"
     },
@@ -58718,7 +58746,7 @@
     {
       "from": "DSAExperimentation.Experiments.Families.RangeQueries.PointAddRangeQueryConfigurations.Fenwick",
       "kind": "configuration dimension",
-      "to": "Retention=low-bit block totals",
+      "to": "Retention=keep some",
       "evidence": "Declared",
       "source": "experiment declaration: DSAExperimentation.Experiments.Families.RangeQueries.PointAddRangeQueryConfigurations"
     },
@@ -58802,7 +58830,7 @@
     {
       "from": "DSAExperimentation.Experiments.Families.RangeQueries.PointAddRangeQueryConfigurations.PlainArray",
       "kind": "configuration dimension",
-      "to": "Retention=the values alone",
+      "to": "Retention=recompute",
       "evidence": "Declared",
       "source": "experiment declaration: DSAExperimentation.Experiments.Families.RangeQueries.PointAddRangeQueryConfigurations"
     },
@@ -58886,7 +58914,7 @@
     {
       "from": "DSAExperimentation.Experiments.Families.RangeQueries.PointAddRangeQueryConfigurations.SqrtBlocks",
       "kind": "configuration dimension",
-      "to": "Retention=values and block totals",
+      "to": "Retention=keep some",
       "evidence": "Declared",
       "source": "experiment declaration: DSAExperimentation.Experiments.Families.RangeQueries.PointAddRangeQueryConfigurations"
     },
@@ -58970,7 +58998,7 @@
     {
       "from": "DSAExperimentation.Experiments.Families.RangeQueries.PointAddRangeQueryConfigurations.SumFenwick",
       "kind": "configuration dimension",
-      "to": "Retention=specialised low-bit block totals",
+      "to": "Retention=keep some",
       "evidence": "Declared",
       "source": "experiment declaration: DSAExperimentation.Experiments.Families.RangeQueries.PointAddRangeQueryConfigurations"
     },
@@ -59915,7 +59943,7 @@
     {
       "from": "DSAExperimentation.Experiments.Families.RangeQueries.RangeAddRangeQueryConfigurations.DifferencesInFenwickTrees",
       "kind": "configuration dimension",
-      "to": "Retention=a difference pair",
+      "to": "Retention=keep some",
       "evidence": "Declared",
       "source": "experiment declaration: DSAExperimentation.Experiments.Families.RangeQueries.RangeAddRangeQueryConfigurations"
     },
@@ -59999,7 +60027,7 @@
     {
       "from": "DSAExperimentation.Experiments.Families.RangeQueries.RangeAddRangeQueryConfigurations.DifferencesInSqrtBlocks",
       "kind": "configuration dimension",
-      "to": "Retention=a difference pair",
+      "to": "Retention=keep some",
       "evidence": "Declared",
       "source": "experiment declaration: DSAExperimentation.Experiments.Families.RangeQueries.RangeAddRangeQueryConfigurations"
     },
@@ -60083,7 +60111,7 @@
     {
       "from": "DSAExperimentation.Experiments.Families.RangeQueries.RangeAddRangeQueryConfigurations.DifferencesInSumFenwickTrees",
       "kind": "configuration dimension",
-      "to": "Retention=a difference pair",
+      "to": "Retention=keep some",
       "evidence": "Declared",
       "source": "experiment declaration: DSAExperimentation.Experiments.Families.RangeQueries.RangeAddRangeQueryConfigurations"
     },
@@ -60167,7 +60195,7 @@
     {
       "from": "DSAExperimentation.Experiments.Families.RangeQueries.RangeAddRangeQueryConfigurations.LazySegment",
       "kind": "configuration dimension",
-      "to": "Retention=totals kept, updates kept late",
+      "to": "Retention=update late",
       "evidence": "Declared",
       "source": "experiment declaration: DSAExperimentation.Experiments.Families.RangeQueries.RangeAddRangeQueryConfigurations"
     },
@@ -60251,7 +60279,7 @@
     {
       "from": "DSAExperimentation.Experiments.Families.RangeQueries.RangeAddRangeQueryConfigurations.PlainArray",
       "kind": "configuration dimension",
-      "to": "Retention=the values alone",
+      "to": "Retention=recompute",
       "evidence": "Declared",
       "source": "experiment declaration: DSAExperimentation.Experiments.Families.RangeQueries.RangeAddRangeQueryConfigurations"
     },
@@ -60335,7 +60363,7 @@
     {
       "from": "DSAExperimentation.Experiments.Families.RangeQueries.RangeAddRangeQueryConfigurations.RangeFenwick",
       "kind": "configuration dimension",
-      "to": "Retention=difference prefixes in two trees",
+      "to": "Retention=keep some",
       "evidence": "Declared",
       "source": "experiment declaration: DSAExperimentation.Experiments.Families.RangeQueries.RangeAddRangeQueryConfigurations"
     },
@@ -60419,7 +60447,7 @@
     {
       "from": "DSAExperimentation.Experiments.Families.RangeQueries.RangeAddRangeQueryConfigurations.SumRangeFenwick",
       "kind": "configuration dimension",
-      "to": "Retention=specialised difference prefixes",
+      "to": "Retention=keep some",
       "evidence": "Declared",
       "source": "experiment declaration: DSAExperimentation.Experiments.Families.RangeQueries.RangeAddRangeQueryConfigurations"
     },

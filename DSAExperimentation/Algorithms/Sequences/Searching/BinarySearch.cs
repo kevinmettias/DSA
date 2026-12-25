@@ -1,5 +1,6 @@
 using DSAExperimentation.DataStructures;
 using DSAExperimentation.DataStructures.Sequences;
+using DSAExperimentation.DataStructures.Values;
 
 namespace DSAExperimentation.Algorithms.Sequences.Searching;
 
@@ -21,6 +22,19 @@ namespace DSAExperimentation.Algorithms.Sequences.Searching;
 /// <summary>Binary search over a sorted array or random-access sequence, in O(log n) comparisons.</summary>
 public static class BinarySearch
 {
+    /// <summary>Finds an index of a target in an array already known to be in its elements' own order.</summary>
+    /// <typeparam name="Element">The element type.</typeparam>
+    /// <param name="sorted">The array, whose order was checked when it was verified.</param>
+    /// <param name="target">The value to look for.</param>
+    /// <returns>
+    /// An index whose element compares equal to the target, not necessarily the first of a run of equals;
+    /// null when none does.
+    /// </returns>
+    /// <exception cref="InvalidOperationException">The value was never checked, being a default instance.</exception>
+    public static int? Find<Element>(Verified<Element[], SortedByTheirOwnOrder<Element>> sorted, Element target)
+        where Element : IComparable<Element>
+        => Find(sorted.Value, target);
+
     /// <summary>Finds an index of a target in a sorted array.</summary>
     /// <param name="items">The array to search, sorted ascending by the elements' own <c>CompareTo</c>.</param>
     /// <param name="target">The value to look for.</param>
