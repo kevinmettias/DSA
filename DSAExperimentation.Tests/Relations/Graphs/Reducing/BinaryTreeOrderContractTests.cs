@@ -57,25 +57,25 @@ public abstract class BinaryTreeOrderContractTests<TSource, TVertex, TSlots, THo
     [Fact]
     public void Mirror_KeepsSizeHeightAndDiameter()
     {
-        var mirror = new MirroredSource<TVertex, TSlots, TSource>(Source);
+        var mirror = new MirroredSlotsSource<TVertex, TSlots, TSource>(Source);
 
         Assert.Equal(
             BinaryOrders.InOrder<TVertex, TSlots, TSource>(Source, Root).Count,
-            BinaryOrders.InOrder<TVertex, MirroredSlots<TVertex, TSlots>, MirroredSource<TVertex, TSlots, TSource>>(mirror, Root).Count);
+            BinaryOrders.InOrder<TVertex, MirroredSlots<TVertex, TSlots>, MirroredSlotsSource<TVertex, TSlots, TSource>>(mirror, Root).Count);
         Assert.Equal(
             BinaryOrders.Height<TVertex, TSlots, TSource>(Source, Root),
-            BinaryOrders.Height<TVertex, MirroredSlots<TVertex, TSlots>, MirroredSource<TVertex, TSlots, TSource>>(mirror, Root));
+            BinaryOrders.Height<TVertex, MirroredSlots<TVertex, TSlots>, MirroredSlotsSource<TVertex, TSlots, TSource>>(mirror, Root));
         Assert.Equal(
             BinaryOrders.Diameter<TVertex, TSlots, TSource>(Source, Root),
-            BinaryOrders.Diameter<TVertex, MirroredSlots<TVertex, TSlots>, MirroredSource<TVertex, TSlots, TSource>>(mirror, Root));
+            BinaryOrders.Diameter<TVertex, MirroredSlots<TVertex, TSlots>, MirroredSlotsSource<TVertex, TSlots, TSource>>(mirror, Root));
     }
 
     [Fact]
     public void Mirror_ReversesTheInOrderSequence()
     {
         var forward = BinaryOrders.InOrder<TVertex, TSlots, TSource>(Source, Root);
-        var mirrored = BinaryOrders.InOrder<TVertex, MirroredSlots<TVertex, TSlots>, MirroredSource<TVertex, TSlots, TSource>>(
-            new MirroredSource<TVertex, TSlots, TSource>(Source), Root);
+        var mirrored = BinaryOrders.InOrder<TVertex, MirroredSlots<TVertex, TSlots>, MirroredSlotsSource<TVertex, TSlots, TSource>>(
+            new MirroredSlotsSource<TVertex, TSlots, TSource>(Source), Root);
 
         forward.Reverse();
         Assert.Equal(forward, mirrored);
@@ -85,8 +85,8 @@ public abstract class BinaryTreeOrderContractTests<TSource, TVertex, TSlots, THo
     [Fact]
     public void Mirror_IsAnInvolution()
     {
-        var twice = new MirroredSource<TVertex, MirroredSlots<TVertex, TSlots>, MirroredSource<TVertex, TSlots, TSource>>(
-            new MirroredSource<TVertex, TSlots, TSource>(Source));
+        var twice = new MirroredSlotsSource<TVertex, MirroredSlots<TVertex, TSlots>, MirroredSlotsSource<TVertex, TSlots, TSource>>(
+            new MirroredSlotsSource<TVertex, TSlots, TSource>(Source));
 
         Assert.All(BinaryOrders.InOrder<TVertex, TSlots, TSource>(Source, Root), node =>
         {

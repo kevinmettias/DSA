@@ -4,16 +4,9 @@ using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary;
 
 namespace DSAExperimentation.Benchmarks.ProblemSolutions;
 
-// Convert BST to Greater Tree (LC 538): a hand-rolled recursive reverse in-order walk
-// (right, visit+accumulate, left) - the textbook single-pass solution - vs. this
-// repo's own ascending-only InOrderTraversal/IInOrderHooks, composed into the same
-// result via two ascending passes (collect values, then reassign a precomputed
-// suffix sum) since InOrderTraversal is hardwired left-then-right with no reverse
-// option (see its own doc comment). Not an asymptotic win for the composed version -
-// both are O(n) time - the comparison instead surfaces the real cost of that missing
-// traversal direction: a second array allocation and a second full walk, the same
-// "genuinely-distinct walk mechanics" shape KthSmallestElementInABSTBenchmarks
-// already uses. Each [Benchmark] clones the shared tree first (the RotateImage
+// Convert BST to Greater Tree (LC 538): the walk from the largest key down, written by hand, vs. the library's in-order
+// walk with its slots mirrored and a hook that adds up. Both make one walk and keep one sum, so what is compared is the
+// cost of the composition. Each [Benchmark] clones the shared tree first (the RotateImage
 // convention for a mutate-in-place problem) so repeated BenchmarkDotNet invocations
 // each start from the same untransformed values instead of re-transforming an
 // already-transformed tree, and returns the transformed clone's root.

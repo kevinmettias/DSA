@@ -8,13 +8,12 @@ namespace DSAExperimentation.Relations.Graphs.Reducing;
 // In-order needs a node's left and right, which a compacted IChildren view does not keep (see
 // BinaryTreeChildren), so it reads the node's two slots through BinaryTreeSlots and leaves the
 // topology the reduce entry point names unused beyond the tier it proves. The shared slots recursion
-// (InOrderSlotsRecursion) keeps the one body this order shares with InOrderSlotReduceOrder; this type
+// (SlotsRecursion) keeps the one body this order shares with the orders by slot; this type
 // supplies BinaryTreeSlotsSource and the walk's visit guard. Enter fires at the in-order moment,
 // between the two subtrees, and Exit never, the way breadth-first fires Enter alone, so both refuse an
 // algebra that needs Exit. A done state stops the walk where it stands, so a search for the k-th key enters k nodes and no more.
 //
-// InOrderTraversal walks the same order for BinarySearchTree's own use, and stays beside it, because its hooks
-// observe a whole walk.
+// InOrderTraversal runs the same recursion for hooks, which observe a whole walk.
 // Stopping early belongs to a reduce's state, so an arm that can stop uses this. Each entry point
 // picks the walk's stop check from the algebra's StopsEarly, as DepthFirstReduceOrder does.
 /// <summary>Walks a binary tree in-order - left subtree, node, right subtree - entering each node between its subtrees.</summary>
@@ -22,11 +21,11 @@ public readonly struct InOrderReduceOrder<TValue> : IReduceOrderStrategy<BinaryT
 {
     static TState IReduceOrderStrategy<BinaryTreeNode<TValue>>.Evaluate<TSuccessors, TChildren, TOrder, TOrderedChildren, TGuard, TAlgebra, TState>(
         BinaryTreeNode<TValue> root, TState seed, TSuccessors successors, TGuard guard) =>
-        InOrderSlotsRecursion<BinaryTreeNode<TValue>, BinaryTreeSlots<TValue>>.Evaluate<BinaryTreeSlotsSource<TValue>, TGuard, TAlgebra, TState>(
+        SlotsRecursion<BinaryTreeNode<TValue>, BinaryTreeSlots<TValue>, EnteredBetween>.Evaluate<BinaryTreeSlotsSource<TValue>, TGuard, TAlgebra, TState>(
             root, seed, new(), guard);
 
     static TState IReduceOrderStrategy<BinaryTreeNode<TValue>>.EvaluateFrom<TSuccessors, TChildren, TOrder, TOrderedChildren, TGuard, TAlgebra, TState>(
         IEnumerable<BinaryTreeNode<TValue>> roots, TState seed, TSuccessors successors, TGuard guard) =>
-        InOrderSlotsRecursion<BinaryTreeNode<TValue>, BinaryTreeSlots<TValue>>.EvaluateFrom<BinaryTreeSlotsSource<TValue>, TGuard, TAlgebra, TState>(
+        SlotsRecursion<BinaryTreeNode<TValue>, BinaryTreeSlots<TValue>, EnteredBetween>.EvaluateFrom<BinaryTreeSlotsSource<TValue>, TGuard, TAlgebra, TState>(
             roots, seed, new(), guard);
 }

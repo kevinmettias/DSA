@@ -4703,6 +4703,45 @@ second one found beside it: `BellmanFord` and `SemiringRelaxation` reported a ne
 20 that have none. The first takes integers only, and the second can answer that it cannot tell. Nothing in the library
 or the solutions had called any of the three that way.
 
+#### The finished architecture document (2026-12-25)
+
+The owner carried the discussion on, and it ended with a document (`DSA-Architecture-and-Design`, revision 2.0), 192
+rules and a review of what they missed. It was written against `ee592022f`, before batches 1 to 4. This is what each
+part of it changes here. Where each rule lives is on nomos's side, in `docs/corpus/nomos-dsa-architecture-rules.md`.
+
+| What it asks | Decided |
+| --- | --- |
+| Five roots: Values, Products, Sums, Functions, Recursion | **Not taken over.** The eight roots of batch 4 stay. Relations, Operations, Transformations and Transitions would all move under Functions. Every path gets longer and no two things come closer, which the document's own rule on long chains argues against. Sums waits for the union types of C#. |
+| A family graph in place of the tier matrix; a family owns contract, operations and versions | Done in batches 1 and 4. |
+| A DAG must not claim unique ancestry | It still did, on the page of specialization matrices. **Repaired.** Each refinement now runs an instance that the general form takes and the special one refuses (`RefinementSeparations`). A sentence alone no longer passes. |
+| A refinement keeps what its parent answers | Queue and Stack give operations up, so they are no refinements of Deque. They are now a **restriction**, a kind of its own: fewer operations and one more law. |
+| At least one version really built from its parent, and usable steps between | Taken over. It is the outcome above, and proofs A to J show it. |
+| Pilots: graph to tree, weighted step, range aggregation, numbers, meld, sorted views, two-stage specialization | The first four are proofs A, B, C and E. Meld is `MeldableHeap`. Open: the sorted view with a kept answer, and a specialization in two stages, below. |
+| Generated strategies, where generics cannot express the special form | Taken over, but **no generator holds an algorithm**. The general form is run on formulas in the place of numbers, and what it did is written down as code. So there is one algorithm, and a test compares the written files with a new run. The first are transforms of 8 and 16 values, below. |
+| Incremental computing as a dimension of its own, in all three projects | Taken over. *What is kept* and *when it is brought up to date* are declared since proof C, and batch 6 asks the same over a graph. |
+| A record with producer, build and scope for every claim | Taken over for what a program writes. **Not by hand**: a record that somebody types drifts from the code as a sentence does (N146). A test run files it (nomos P548 and P614). |
+| Reflection | xvpe builds it. Here only the first rule applies: a generated page is compared with the code, which the page tests do. |
+| Other languages and proof assistants | C# stays the first language, and the base needs no other tool. A port lives outside of this repository and names the concept it is a port of. |
+
+**Open work, largest first.** Each is one piece: design, code, suite and page together.
+
+1. **A kept fold over a graph that changes.** Done: batch 6, "Built 2026-12-25 for folds over graphs".
+2. **A specialization in two stages.** Done. The first stage fixes the two child slots (`IBinaryChildSlots`), the second
+   the order (`SlotReduceOrder`, which takes the moment a vertex is entered). Each stage is used alone: a fold over slots
+   needs no order, and exchanging left and right (`MirroredSlots`) needs no new walk. Two choices of slots and three of the
+   moment give all six orders of a binary tree. Before, one was written out and the others went over lists of children.
+   `InOrderTraversal` is that walk with hooks now, forwards and backwards, so the running sum of a search tree takes one
+   walk where it took two. **Open:** a measurement against a walk written by hand, on a quiet machine.
+3. **The first generated strategy.** Done. There were two transforms, one over complex numbers and one over finite
+   groups. Now there is one contract, `IFourierTransform`, with a way by definition, one in place, and `SplitTransform`,
+   whose parts are transforms again. `EightPointTransform` and `SixteenPointTransform` are what the split does with 8
+   and 16 values: `specialize` ran it on formulas (`FormulaArithmetic`), and `StraightLineProgram` did each part that came
+   out twice once. They have the 5 and 17 products of the textbook. All pass one suite, exactly over residues. **Open:**
+   a measurement against `HalvingInPlace` on a quiet machine, and which of them `FastFourierTransform` then uses.
+4. **A projection for each joined fold.** Done (`ZipFoldProjectionTests`). Each half of `ZipFoldAlgebra` is compared with
+   its own walk over random trees. The halves share one walk and so its failure: where one overflows, the other has no
+   answer either. The type says so now.
+
 #### Batch 1: take down the walls
 
 Replace the tier matrix with one check for cycles between families, and rewrite §2, §17.2 and §17.6b to match. No

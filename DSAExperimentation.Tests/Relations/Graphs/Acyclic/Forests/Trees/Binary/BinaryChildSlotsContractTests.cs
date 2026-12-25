@@ -55,6 +55,10 @@ public sealed class BinaryChildSlotsContractTests
         AssertExactlyTheTwoSlots(new RightToLeftBinarySlots(1, 2));
 
     [Fact]
+    public void MirroredSlots_AcceptExactlyTheTwoSlots() =>
+        AssertExactlyTheTwoSlots(new MirroredSlots<int, RightToLeftBinarySlots>(new(1, 2)));
+
+    [Fact]
     public void BoundedTreeSlots_AcceptExactlyTheTwoSlots() =>
         AssertExactlyTheTwoSlots(new BoundedTreeSlots(new BoundedTree<BinaryArity>([1, -1, -1, -1]), 0));
 

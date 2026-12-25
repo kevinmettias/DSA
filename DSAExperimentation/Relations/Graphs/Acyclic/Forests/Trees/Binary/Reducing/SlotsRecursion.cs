@@ -4,21 +4,22 @@ using DSAExperimentation.Relations.Graphs.Walking;
 
 namespace DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Reducing;
 
-// The one in-order recursion over binary child slots (ARCHITECTURE 3.2): left subtree, node, right
-// subtree, Enter firing between the two subtrees and Exit never. Both in-order orders run this body:
-// InOrderReduceOrder passes its BinaryTreeSlotsSource and the walk's visit guard, while
-// InOrderSlotReduceOrder passes the caller's slot source and UnguardedVisit because its contract is
-// tree-only. Each entry point refuses an algebra that needs Exit. A done state stops the walk where it stands, so a search for the k-th key enters k nodes
-// and no more.
-internal static class InOrderSlotsRecursion<TVertex, TSlots>
+// The one recursion over binary child slots (ARCHITECTURE 3.2): the left subtree before the right one, and Enter once for
+// each vertex, when TMoment says so. The moment is a constant of the type argument, so of the three places where a vertex
+// could be entered the compiler keeps one. Every order by slot runs this body: InOrderReduceOrder passes its
+// BinaryTreeSlotsSource and the walk's visit guard, while SlotReduceOrder and InOrderSlotReduceOrder pass the caller's slot
+// source and UnguardedVisit because their contract is tree-only. Each entry point refuses an algebra that needs Exit. A done
+// state stops the walk where it stands, so a search for the k-th key enters k nodes and no more.
+internal static class SlotsRecursion<TVertex, TSlots, TMoment>
     where TVertex : notnull
     where TSlots : struct, IBinaryChildSlots<TVertex>
+    where TMoment : struct, IEntryMoment
 {
     private const int LeftSlot = BinaryChildSlot.Left;
 
     private const int RightSlot = BinaryChildSlot.Right;
 
-    private const string PresenceLawMessage = "An in-order walk read a slot whose HasChildIn answered true and whose ChildIn answered null.";
+    private const string PresenceLawMessage = "A walk by slot read a slot whose HasChildIn answered true and whose ChildIn answered null.";
 
     internal static TState Evaluate<TSource, TGuard, TAlgebra, TState>(
         TVertex root, TState seed, TSource source, TGuard guard)
@@ -80,9 +81,9 @@ internal static class InOrderSlotsRecursion<TVertex, TSlots>
         return state;
     }
 
-    // The left slot's subtree, then the node, then the right slot's; a done state returns at once,
-    // and each caller up the recursion checks again after its own left subtree returns. One method,
-    // as the fold recursion is: a helper per section would be one more frame per level.
+    // The left slot's subtree and then the right slot's, with the node before, between or after them; a done state returns at
+    // once, and each caller up the recursion checks again after its own subtree returns. One method, as the fold recursion
+    // is: a helper per section would be one more frame per level.
     private static TState Visit<TSource, TGuard, TAlgebra, TState, TStopCheck>(
         TVertex node, int depth, TState state, TSource source, TGuard guard)
         where TSource : struct, IBinaryChildSlotsSource<TVertex, TSlots>
@@ -91,6 +92,16 @@ internal static class InOrderSlotsRecursion<TVertex, TSlots>
         where TStopCheck : struct, IStopCheck
     {
         var slots = source.SlotsOf(node);
+
+        if (TMoment.SubtreesBefore == 0)
+        {
+            state = TAlgebra.Enter(state, node, depth);
+
+            if (TStopCheck.IsEnabled && TAlgebra.IsDone(state))
+            {
+                return state;
+            }
+        }
 
         if (slots.HasChildIn(LeftSlot))
         {
@@ -107,11 +118,14 @@ internal static class InOrderSlotsRecursion<TVertex, TSlots>
             }
         }
 
-        state = TAlgebra.Enter(state, node, depth);
-
-        if (TStopCheck.IsEnabled && TAlgebra.IsDone(state))
+        if (TMoment.SubtreesBefore == 1)
         {
-            return state;
+            state = TAlgebra.Enter(state, node, depth);
+
+            if (TStopCheck.IsEnabled && TAlgebra.IsDone(state))
+            {
+                return state;
+            }
         }
 
         if (slots.HasChildIn(RightSlot))
@@ -120,11 +134,16 @@ internal static class InOrderSlotsRecursion<TVertex, TSlots>
 
             if (guard.ShouldVisit(right))
             {
-                return Visit<TSource, TGuard, TAlgebra, TState, TStopCheck>(right, depth + 1, state, source, guard);
+                state = Visit<TSource, TGuard, TAlgebra, TState, TStopCheck>(right, depth + 1, state, source, guard);
+
+                if (TStopCheck.IsEnabled && TAlgebra.IsDone(state))
+                {
+                    return state;
+                }
             }
         }
 
-        return state;
+        return TMoment.SubtreesBefore == 2 ? TAlgebra.Enter(state, node, depth) : state;
     }
 
     // HasChildIn has just answered true, so the read is the child: IBinaryChildSlots' law. A witness

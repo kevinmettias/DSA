@@ -27,8 +27,8 @@ public sealed partial class InOrderSlotReduceOrderTests
     public void Evaluate_RightBeforeLeftWitness_FailsTheSearchOrderLaw()
     {
         var form = SearchTreeForms.SearchTree();
-        var swapped = new MirroredSource<int, BinaryTreeFormSlots<int>, BinaryTreeFormSlotsSource<int>>(new BinaryTreeFormSlotsSource<int>(form));
-        var order = BinaryOrders.InOrder<int, MirroredSlots<int, BinaryTreeFormSlots<int>>, MirroredSource<int, BinaryTreeFormSlots<int>, BinaryTreeFormSlotsSource<int>>>(
+        var swapped = new MirroredSlotsSource<int, BinaryTreeFormSlots<int>, BinaryTreeFormSlotsSource<int>>(new BinaryTreeFormSlotsSource<int>(form));
+        var order = BinaryOrders.InOrder<int, MirroredSlots<int, BinaryTreeFormSlots<int>>, MirroredSlotsSource<int, BinaryTreeFormSlots<int>, BinaryTreeFormSlotsSource<int>>>(
             swapped, form.Root);
 
         Assert.NotEmpty(BinaryOrderLaws.SearchOrderViolations([.. order.Select(form.ValueAt)]));
