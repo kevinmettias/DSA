@@ -1,5 +1,4 @@
-using DSAExperimentation.DataStructures.Capabilities.PriorityQueues;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps;
+using DSAExperimentation.Relations.Orders.PriorityQueues;
 
 namespace DSAExperimentation.DataStructures.Graphs.ShortestPaths;
 

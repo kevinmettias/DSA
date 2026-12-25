@@ -1,6 +1,6 @@
 using DSAExperimentation.DataStructures.Graphs;
 using DSAExperimentation.DataStructures.Graphs.Properties;
-using DSAExperimentation.DataStructures.Capabilities.PriorityQueues;
+using DSAExperimentation.Relations.Orders.PriorityQueues;
 
 namespace DSAExperimentation.Algorithms.Graphs.TopologicalSort;
 

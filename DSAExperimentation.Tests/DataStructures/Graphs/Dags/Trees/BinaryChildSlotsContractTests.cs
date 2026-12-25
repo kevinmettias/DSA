@@ -1,9 +1,10 @@
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Bounded;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries;
 using DSAExperimentation.DataStructures.Graphs.Positional;
+using DSAExperimentation.DataStructures.Sequences.Arrays;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete;
 
 namespace DSAExperimentation.Tests.DataStructures.Graphs.Dags.Trees;
 

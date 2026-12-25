@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.Capabilities.PriorityQueues;
+using DSAExperimentation.Relations.Orders.PriorityQueues;
 
 namespace DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Heaps;
 

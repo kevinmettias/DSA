@@ -13,7 +13,7 @@ internal static class FrontierExplorationRelationships
         "DSAExperimentation/Algorithms/Graphs/ShortestPaths/ShortestPath.cs";
 
     private const string CompleteTreeHeapSource =
-        "DSAExperimentation/DataStructures/Capabilities/PriorityQueues/ICompleteTreeHeap.cs";
+        "DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Complete/Heaps/ICompleteTreeHeap.cs";
 
     internal static IReadOnlyList<Relationship> All { get; } =
     [

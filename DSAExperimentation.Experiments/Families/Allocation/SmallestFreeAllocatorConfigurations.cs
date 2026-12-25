@@ -1,10 +1,13 @@
-using DSAExperimentation.DataStructures.Capabilities.PriorityQueues;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps;
 using DSAExperimentation.DataStructures.Sequences.Linked;
 using DSAExperimentation.DataStructures.Sequences.Sorted;
 using DSAExperimentation.Experiments.Declarations;
 using DSAExperimentation.Mechanisms.Allocation;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Heaps;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Heaps;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Heaps;
+using DSAExperimentation.Relations.Orders.PriorityQueues;
 
 namespace DSAExperimentation.Experiments.Families.Allocation;
 

@@ -2,7 +2,7 @@ using DSAExperimentation.Domain.Mathematics.Topology;
 using DSAExperimentation.DataStructures.Graphs.Grids;
 using DSAExperimentation.Algorithms.Graphs.ShortestPaths;
 
-using CellFrontier = DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.Heap<
+using CellFrontier = DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps.Heap<
     (DSAExperimentation.DataStructures.Graphs.Grids.GridNode Node, int Priority),
     DSAExperimentation.DataStructures.Graphs.ShortestPaths.ByPriorityOrder<
         DSAExperimentation.DataStructures.Graphs.Grids.GridNode, int>>;

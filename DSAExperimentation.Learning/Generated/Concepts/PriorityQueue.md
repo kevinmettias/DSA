@@ -121,7 +121,7 @@ improvement needs any priority queue, lowering a held entry needs one keyed by v
 
 ### represents
 
-- Declared: [Binary heap](BinaryHeap.md) represents [Priority queue](PriorityQueue.md) — DSAExperimentation/DataStructures/Capabilities/PriorityQueues/ICompleteTreeHeap.cs
+- Declared: [Binary heap](BinaryHeap.md) represents [Priority queue](PriorityQueue.md) — DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Complete/Heaps/ICompleteTreeHeap.cs
 
 Every edge between concepts: [the concept graph](../Relationships/README.md).
 
@@ -132,8 +132,8 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 - from: Priority queue
 - to: Binary heap
 - kind: representation
-- implementations realizing Priority queue: `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.ComposedHeap`5`, `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.DaryHeap`4`
-- implementations realizing Binary heap: `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.BinaryHeap`3`, `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.Heap`2`
+- implementations realizing Priority queue: `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps.ComposedHeap`5`, `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps.DaryHeap`4`
+- implementations realizing Binary heap: `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps.BinaryHeap`3`, `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps.Heap`2`
 - evidence: DSAExperimentation.Benchmarks.StrategySwaps.HeapSiftBenchmarks
 
 ### The guarantee added
@@ -200,17 +200,17 @@ The interface that states this concept in code, named by the curated states rela
 what the index derives from the code about it: the library types declaring it among their
 interfaces, and the contracts that refine it.
 
-- `DSAExperimentation.DataStructures.Capabilities.PriorityQueues.IPriorityQueue`2` — stated in `DSAExperimentation/DataStructures/Capabilities/PriorityQueues/IPriorityQueue.cs`
-  - implemented by `DSAExperimentation.Algorithms.Graphs.Dags.Trees.Sifting.HeapByTopology`2`, `DSAExperimentation.DataStructures.Capabilities.PriorityQueues.BucketQueue`3`, `DSAExperimentation.DataStructures.Capabilities.PriorityQueues.QueueAsMeldable`3`, `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.BinaryHeap`3`, `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.BinomialHeap`2`, `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.ComposedHeap`5`, `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.DaryHeap`4`, `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.Heap`2`, `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.IntMinBinaryHeap`, `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.LeftistHeap`2`, `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.PairingHeap`2`, `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.RandomizedMeldableHeap`2`, `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.ScanMeldQueue`2`, `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.SkewHeap`2`, `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Heaps.MeldableHeap`4`
-  - refined by `DSAExperimentation.DataStructures.Capabilities.PriorityQueues.ICompleteTreeHeap`3`, `DSAExperimentation.DataStructures.Capabilities.PriorityQueues.IMeldablePriorityQueue`3`
+- `DSAExperimentation.Relations.Orders.PriorityQueues.IPriorityQueue`2` — stated in `DSAExperimentation/Relations/Orders/PriorityQueues/IPriorityQueue.cs`
+  - implemented by `DSAExperimentation.Algorithms.Graphs.Dags.Trees.Sifting.HeapByTopology`2`, `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Heaps.BinomialHeap`2`, `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Heaps.LeftistHeap`2`, `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Heaps.MeldableHeap`4`, `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Heaps.RandomizedMeldableHeap`2`, `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Heaps.SkewHeap`2`, `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps.BinaryHeap`3`, `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps.ComposedHeap`5`, `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps.DaryHeap`4`, `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps.Heap`2`, `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps.IntMinBinaryHeap`, `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Heaps.PairingHeap`2`, `DSAExperimentation.Relations.Orders.PriorityQueues.BucketQueue`3`, `DSAExperimentation.Relations.Orders.PriorityQueues.QueueAsMeldable`3`, `DSAExperimentation.Relations.Orders.PriorityQueues.ScanMeldQueue`2`
+  - refined by `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps.ICompleteTreeHeap`3`, `DSAExperimentation.Relations.Orders.PriorityQueues.IMeldablePriorityQueue`3`
 
 ## Implementations
 
 A type's line names the curation that claims it, the derived count of enrolled
 strategies whose code reaches it, or both.
 
-- `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.ComposedHeap`5` — reached by 0 enrolled strategies (derived)
-- `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.DaryHeap`4` — reached by 0 enrolled strategies (derived)
+- `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps.ComposedHeap`5` — reached by 0 enrolled strategies (derived)
+- `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps.DaryHeap`4` — reached by 0 enrolled strategies (derived)
 
 ## Experiments
 

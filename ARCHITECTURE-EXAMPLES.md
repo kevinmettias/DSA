@@ -6,9 +6,9 @@ rationale, while ARCHITECTURE.md states the rules in force.
 
 Navigation: [DOCUMENTS.md](DOCUMENTS.md) · [ARCHITECTURE-REFERENCE.md](ARCHITECTURE-REFERENCE.md).
 
-## 4. Worked example: `DataStructures/Graphs/Dags/Trees/Heaps`
+## 4. Worked example: `Relations/Graphs/Acyclic/Forests/Trees/Complete/Heaps`
 
-Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#4-worked-example-datastructuresgraphsdagstreesheaps).
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#4-worked-example-relationsgraphsacyclicforeststreescompleteheaps).
 
 `Heap` is where the framework meets a structure that is not a graph, and it doesn't transplant
 1:1 — the mismatch is worth stating plainly. In Graph, Topology is generic over an
@@ -23,21 +23,21 @@ the element type alone — no representation parameter at all, a strictly simple
 
 | File | Axis | Why |
 | --- | --- | --- |
-| `DataStructures/Capabilities/PriorityQueues/IHeapOrder.cs` | Topology | The ordering invariant (min vs. max), generic over `T` only |
-| `DataStructures/Capabilities/PriorityQueues/MinHeapOrder.cs`, `MaxHeapOrder.cs` | Topology | Closed-set witnesses of `IHeapOrder<T>` |
-| `DataStructures/Graphs/Dags/Trees/Heaps/HeapArrayIndex.cs` | Representation | Pure `parent`/`left`/`right` index arithmetic — the array *is* a complete binary tree; parallels `GridChildren`'s coordinate arithmetic |
-| `DataStructures/Graphs/Dags/Trees/Heaps/HeapArray.cs` | Representation | The growable backing store |
-| `DataStructures/Graphs/Dags/Trees/Heaps/Heap.cs` | Operations | `Push`/`TryPop`/`TryPeek` — the sift walk that combines the arithmetic and the comparison; owns neither on its own |
-| `DataStructures/Capabilities/PriorityQueues/IPriorityQueue.cs` | Operations | The priority-queue relation a consumer is written against: insert, read the highest-priority element, remove it |
-| `DataStructures/Capabilities/PriorityQueues/IMeldablePriorityQueue.cs` | Operations | Meld, the refinement the linked heaps share: absorb another queue of the same kind, leaving it empty, refusing itself |
-| `DataStructures/Graphs/Dags/Trees/Heaps/ICompleteTreeIndex.cs` | Topology | The complete tree's shape as positions over a flat array — the axis whose binary case is d = 2 |
-| `DataStructures/Graphs/Dags/Trees/Heaps/BinaryHeapIndex.cs`, `DaryHeapIndex.cs` | Topology | The binary and general d-ary witnesses of the shape contract |
-| `DataStructures/Graphs/Dags/Trees/Heaps/DaryHeap.cs` | Operations | The same sift walk over any complete-tree shape; `Heap` is its binary configuration, and both satisfy `IPriorityQueue<T, TOrder>` |
-| `DataStructures/Graphs/Dags/Trees/Heaps/PairingHeap.cs` | Operations | The pointer-based witness of `IPriorityQueue<T, TOrder>`: O(1) push and meld, O(log n) amortized pop by the two-pass merge, iterative so a long child list costs no recursion depth; `Meld` is the capability no array heap has |
-| `DataStructures/Capabilities/PriorityQueues/BucketQueue.cs`, `IBucketKey.cs` | Operations | The integer-keyed witness of `IPriorityQueue<T, TOrder>`: elements filed in buckets by a non-negative key that must agree with `TOrder` (a precondition law), O(1) push and a cursor scan on pop; with `PriorityBucketKey` it is Dial's shortest-path frontier over small integer weights |
-| `DataStructures/Graphs/Dags/Trees/Heaps/IndexedHeap.cs` | Operations | A binary heap over integer keys, each held once, whose priority is updated in place (decrease-key or any change) in O(log n); not an `IPriorityQueue` witness, since it keeps one priority per key where that relation releases every push; the closed frontier of Prim and `ShortestPath.DijkstraByDecreaseKey` (the decrease-key alternative to the lazy core), each of which also takes any `IIndexedPriorityQueue` |
-| `DataStructures/Graphs/Dags/Trees/Heaps/LeftistHeap.cs` | Operations | The mergeable configuration: a static ordering over null-path-ranked linked nodes whose push, pop and meld are one merge, satisfying `IPriorityQueue<T, TOrder>` (§13.7) |
-| `DataStructures/Graphs/Dags/Trees/Heaps/SkewHeap.cs` | Operations | The second mergeable configuration: no stored rank, the merge swaps children unconditionally, balanced amortized - the pair the mergeable axis is compared on (§13.7) |
+| `Relations/Orders/PriorityQueues/IHeapOrder.cs` | Topology | The ordering invariant (min vs. max), generic over `T` only |
+| `Relations/Orders/PriorityQueues/MinHeapOrder.cs`, `MaxHeapOrder.cs` | Topology | Closed-set witnesses of `IHeapOrder<T>` |
+| `Relations/Graphs/Acyclic/Forests/Trees/Complete/HeapArrayIndex.cs` | Representation | Pure `parent`/`left`/`right` index arithmetic — the array *is* a complete binary tree; parallels `GridChildren`'s coordinate arithmetic |
+| `DataStructures/Sequences/Arrays/HeapArray.cs` | Representation | The growable backing store |
+| `Relations/Graphs/Acyclic/Forests/Trees/Complete/Heaps/Heap.cs` | Operations | `Push`/`TryPop`/`TryPeek` — the sift walk that combines the arithmetic and the comparison; owns neither on its own |
+| `Relations/Orders/PriorityQueues/IPriorityQueue.cs` | Operations | The priority-queue relation a consumer is written against: insert, read the highest-priority element, remove it |
+| `Relations/Orders/PriorityQueues/IMeldablePriorityQueue.cs` | Operations | Meld, the refinement the linked heaps share: absorb another queue of the same kind, leaving it empty, refusing itself |
+| `Relations/Graphs/Acyclic/Forests/Trees/Complete/ICompleteTreeIndex.cs` | Topology | The complete tree's shape as positions over a flat array — the axis whose binary case is d = 2 |
+| `Relations/Graphs/Acyclic/Forests/Trees/Complete/BinaryHeapIndex.cs`, `DaryHeapIndex.cs` | Topology | The binary and general d-ary witnesses of the shape contract |
+| `Relations/Graphs/Acyclic/Forests/Trees/Complete/Heaps/DaryHeap.cs` | Operations | The same sift walk over any complete-tree shape; `Heap` is its binary configuration, and both satisfy `IPriorityQueue<T, TOrder>` |
+| `Relations/Graphs/Acyclic/Forests/Trees/Heaps/PairingHeap.cs` | Operations | The pointer-based witness of `IPriorityQueue<T, TOrder>`: O(1) push and meld, O(log n) amortized pop by the two-pass merge, iterative so a long child list costs no recursion depth; `Meld` is the capability no array heap has |
+| `Relations/Orders/PriorityQueues/BucketQueue.cs`, `IBucketKey.cs` | Operations | The integer-keyed witness of `IPriorityQueue<T, TOrder>`: elements filed in buckets by a non-negative key that must agree with `TOrder` (a precondition law), O(1) push and a cursor scan on pop; with `PriorityBucketKey` it is Dial's shortest-path frontier over small integer weights |
+| `Relations/Graphs/Acyclic/Forests/Trees/Complete/Heaps/IndexedHeap.cs` | Operations | A binary heap over integer keys, each held once, whose priority is updated in place (decrease-key or any change) in O(log n); not an `IPriorityQueue` witness, since it keeps one priority per key where that relation releases every push; the closed frontier of Prim and `ShortestPath.DijkstraByDecreaseKey` (the decrease-key alternative to the lazy core), each of which also takes any `IIndexedPriorityQueue` |
+| `Relations/Graphs/Acyclic/Forests/Trees/Binary/Heaps/LeftistHeap.cs` | Operations | The mergeable configuration: a static ordering over null-path-ranked linked nodes whose push, pop and meld are one merge, satisfying `IPriorityQueue<T, TOrder>` (§13.7) |
+| `Relations/Graphs/Acyclic/Forests/Trees/Binary/Heaps/SkewHeap.cs` | Operations | The second mergeable configuration: no stored rank, the merge swaps children unconditionally, balanced amortized - the pair the mergeable axis is compared on (§13.7) |
 
 Representation contracts here are **domain-local**, not shared with `Graph.Contracts.Ordering`.
 `IChildren`'s own doc comment already explains why: it exists as an interface only because Graph

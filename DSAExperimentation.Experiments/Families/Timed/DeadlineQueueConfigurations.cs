@@ -1,6 +1,9 @@
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps;
 using DSAExperimentation.Experiments.Declarations;
 using DSAExperimentation.Mechanisms.Timed;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Heaps;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Heaps;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Heaps;
 
 namespace DSAExperimentation.Experiments.Families.Timed;
 

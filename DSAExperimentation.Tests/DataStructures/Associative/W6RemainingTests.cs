@@ -1,6 +1,6 @@
 using DSAExperimentation.DataStructures.Associative.Spatial;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Heaps;
 
 namespace DSAExperimentation.Tests.DataStructures.Associative;
 

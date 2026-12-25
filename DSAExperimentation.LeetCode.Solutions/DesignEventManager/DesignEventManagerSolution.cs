@@ -1,6 +1,6 @@
 using DSAExperimentation.DataStructures.Associative;
-using DSAExperimentation.DataStructures.Capabilities.PriorityQueues;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps;
+using DSAExperimentation.Relations.Orders.PriorityQueues;
 
 namespace DSAExperimentation.LeetCode.Solutions.DesignEventManager;
 

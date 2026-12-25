@@ -2194,8 +2194,8 @@ and phase 5's experiment infrastructure later discovers, tests and measures them
       does not satisfy the binary instance, so the compiler, not a test, shows the boundary is narrow.
     - Territory: the new contract, heap and consumer files; `ComposedHeap.cs`, `DaryHeap.cs`,
       `BinaryHeap.cs`, `Heap.cs` (the declaration and `ElementAt` only); new
-      `DSAExperimentation.Tests/DataStructures/Capabilities/PriorityQueues/CompleteTreeHeapContractTests.cs`,
-      `DSAExperimentation.Tests/DataStructures/Graphs/Dags/Trees/Heaps/IntMinBinaryHeapTests.cs`,
+      `DSAExperimentation.Tests/Relations/Graphs/Acyclic/Forests/Trees/Complete/Heaps/CompleteTreeHeapContractTests.cs`,
+      `DSAExperimentation.Tests/Relations/Graphs/Acyclic/Forests/Trees/Complete/Heaps/IntMinBinaryHeapTests.cs`,
       `DSAExperimentation.Tests/Algorithms/Sequences/Selection/HeapTreeSelectionTests.cs`; the dedicated heap
       added to `PriorityQueueCapabilityTests`' configurations; the heap rung table and configuration
       statuses in ARCHITECTURE.md's decision log; a specialization record from `Heap` to the dedicated heap
@@ -4739,8 +4739,9 @@ Done 2026-12-24. The chain is `PositionalGraph`, `PositionalDag`, then five new 
 `Relations/Graphs/Acyclic/Forests/`: `PositionalForest` (at most one parent), `Trees/PositionalRootedTree` (one
 root), `Trees/PositionalBinaryTree` (no third child), `Trees/Binary/PositionalSidedBinaryTree` (the two children
 named left and right) and `Trees/Binary/PositionalRightToLeftBinaryTree`, which checks nothing and binds the
-order. The arity step is a file beside the trees rather than in `Binary/`, because `Binary/` is the folder for two
-*named* positions, which is the step after it. Every count is produced by a Python enumeration written apart from
+order. Batch 4 put each of the five in a `Positional/` folder beside the shape it proves. The arity step is with the
+trees rather than in `Binary/`, because `Binary/` is the folder for two *named* positions, which is the step after it.
+Every count is produced by a Python enumeration written apart from
 the code: 4,096 → 543 → 125 → 64 → 60 as the conditions are added, and over the same 64 trees with their edges
 placed at positions drawn from 0, 1 and 2, the 1,320 placements the graph allows reduce to 1,296 with no third
 child and 336 that use the two sides alone, which is 4! × 14. The step from a forest to a rooted tree takes
@@ -4962,8 +4963,8 @@ priority, while the dedicated skew and randomized heaps merge it as the first. `
 of the priorities released and leaves the order within one of them to each implementation, so both are allowed -
 and the comparisons above use distinct elements.
 
-`HeapShape` sits in `DataStructures/Graphs/Dags/Trees/Heaps/` rather than beside the merge, because the dedicated
-heaps live there and `DataStructures` must not read `Relations`.
+`HeapShape` sat in `DataStructures/Graphs/Dags/Trees/Heaps/` rather than beside the merge, because the dedicated
+heaps lived there and `DataStructures` must not read `Relations`. Batch 4 moved both beside the merge.
 
 **E. Numbers from parts.** An integer of any size is built from an indexed sequence of machine words. `Rational` is
 built from any integer type that states the needed laws, instead of only `BigInteger`. Both then go into proof B. A
@@ -5112,14 +5113,34 @@ Done when:
 
 #### Batch 4: move one family at a time
 
-Declare the 918 types without a contract, settle the three open roots, then move a family once its composed version
-works. Every family gets the full description along the thirteen dimensions: nomos reads what the code shows, a model
+A family moves as soon as its composed version works. It does not wait for the other proofs, for batch 3, for the 918
+types without a contract or for the open roots of other families. A family declares the contracts of its own types when it
+moves, and a root is settled by the first family that needs it. Every family gets the full description along the thirteen dimensions: nomos reads what the code shows, a model
 drafts the rest, and nomos compares the draft with the code (*Where AI fits*). Nobody keeps it up by hand. Look for a
 shared mechanism in each family first, starting with: stacks, queues and deques; array lists; linked lists; binary
 heaps; search trees; hash tables; caches; disjoint sets; tries; graph traversal; shortest paths; sorting; dynamic
 programming; and spatial partitions.
 
 Done for a family when nothing depends on its old paths, the generated pages are fresh and the full gate passes.
+
+**Heaps and priority queues, moved 2026-12-25.** `DataStructures/Graphs/Dags/Trees/Heaps/` and
+`DataStructures/Capabilities/PriorityQueues/` are gone. What a priority queue answers lives in
+`Relations/Orders/PriorityQueues/`, with the queues built from no tree. Each heap lives under the shape its elements are
+kept in, below `Relations/Graphs/Acyclic/Forests/`: several trees (`Heaps/`), one tree of any arity (`Trees/Heaps/`),
+linked binary nodes (`Trees/Binary/Heaps/`), and the complete tree packed into an array (`Trees/Complete/Heaps/`). The
+complete tree itself is one folder up, in `Trees/Complete/`, because it holds before any order is asked of it.
+
+The move showed one thing filed by its first user rather than by what it is. `HeapArray` is a growable buffer that knows
+of no tree, and `Sequences/Arrays/` builds `GrowableIndexedBuffer` from it, so keeping it with the heaps closed a cycle of
+folders. It is with the arrays now, and what makes it a tree - `HeapArraySuccessors`, `HeapArraySlots`,
+`HeapArrayVertices` - is with the complete trees.
+
+It showed a second one. The chain of proof C, from `PositionalForest` down, checks its first step with the topological sort,
+and the sort reads the priority queues. Beside the plain shapes the chain made every tree depend on that sort, and the
+heaps with it, so each step is in a `Positional/` folder under its shape now.
+
+The composed heaps were there before the move: `ComposedHeap` over order, shape, storage and maintenance, and
+`MeldableHeap` over a node and a meld choice (proof D). The heaps written by hand stay beside them.
 
 #### Batch 5: domains, views and measurement
 

@@ -1,8 +1,8 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
-using DSAExperimentation.DataStructures.Graphs;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps;
-using DSAExperimentation.Tests.DataStructures.Graphs.Fixtures;
 using DSAExperimentation.Algorithms.Graphs.Paths;
+using DSAExperimentation.DataStructures.Graphs;
+using DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps;
+using DSAExperimentation.Tests.DataStructures.Graphs.Fixtures;
 
 using IntEdges = DSAExperimentation.DataStructures.Graphs.ListEdges<int, int>;
 using StampedBest = DSAExperimentation.DataStructures.Graphs.Properties.StampedDenseVertexMap<

@@ -1,10 +1,10 @@
 using DSAExperimentation.Algorithms.Sequences.SlidingWindow;
-using DSAExperimentation.DataStructures.Capabilities.PriorityQueues;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps;
 using DSAExperimentation.DataStructures.Sequences.Aggregates;
 using DSAExperimentation.DataStructures.Sequences.Deques.Monotonic;
 using DSAExperimentation.Domain.Mathematics.Algebra.Monoids;
 using DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps;
+using DSAExperimentation.Relations.Orders.PriorityQueues;
 
 namespace DSAExperimentation.Tests.Algorithms.Sequences.SlidingWindow;
 

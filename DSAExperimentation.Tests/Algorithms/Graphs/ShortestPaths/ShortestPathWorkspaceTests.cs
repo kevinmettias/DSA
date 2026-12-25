@@ -1,14 +1,15 @@
 using DSAExperimentation.Algorithms.Graphs.ShortestPaths;
 using DSAExperimentation.DataStructures.Graphs;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps;
 using DSAExperimentation.DataStructures.Graphs.Properties;
 using DSAExperimentation.DataStructures.Graphs.ShortestPaths;
 using DSAExperimentation.DataStructures.Sequences.Arrays;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps;
 using DSAExperimentation.Tests.DataStructures.Graphs.Fixtures;
 using IntEdges = DSAExperimentation.DataStructures.Graphs.ListEdges<int, int>;
-using FixedFrontier = DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.DaryHeap<
+using FixedFrontier = DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps.DaryHeap<
     (int Node, int Priority), DSAExperimentation.DataStructures.Graphs.ShortestPaths.ByPriorityOrder<int, int>,
-    DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.BinaryHeapIndex,
+    DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.BinaryHeapIndex,
     DSAExperimentation.DataStructures.Sequences.Arrays.FixedIndexedBuffer<(int Node, int Priority)>>;
 
 namespace DSAExperimentation.Tests.Algorithms.Graphs.ShortestPaths;

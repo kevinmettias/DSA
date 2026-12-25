@@ -1,8 +1,10 @@
-using DSAExperimentation.DataStructures.Capabilities.PriorityQueues;
+using DSAExperimentation.Algorithms.Graphs.Traversal.TopDown;
 using DSAExperimentation.DataStructures.Graphs;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps;
-using DSAExperimentation.Algorithms.Graphs.Traversal.TopDown;
+using DSAExperimentation.DataStructures.Sequences.Arrays;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps;
+using DSAExperimentation.Relations.Orders.PriorityQueues;
 
 namespace DSAExperimentation.Algorithms.Graphs.Dags.Trees.Sifting;
 
@@ -14,8 +16,8 @@ namespace DSAExperimentation.Algorithms.Graphs.Dags.Trees.Sifting;
 // chosen before the walk enters it, so the vertices on the path are exactly the positions Heap's
 // SiftUp/SiftDown visit, in the same order.
 //
-// It is filed here rather than in DataStructures/Graphs/Dags/Trees/Heaps/ because ARCHITECTURE 13.5's tier override says
-// a type that would belong in DataStructures/ but composes an Algorithms/ engine moves up to
+// It is filed here rather than beside the heaps in Relations/ because ARCHITECTURE 13.5's tier override says
+// a type that would belong with a structure but composes an Algorithms/ engine moves up to
 // Algorithms/, tier 1 reading no tier 2 - the same reason HammingDistances and CompressedCoordinates
 // are filed this way. It composes the heap array (HeapArray) with the general walk (TopDownTraversal).
 //

@@ -1,7 +1,7 @@
 using System.Text;
 using DSAExperimentation.DataStructures.Associative;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps;
 using DSAExperimentation.DataStructures.Graphs.ShortestPaths;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps;
 
 namespace DSAExperimentation.LeetCode.Solutions.SortCharactersByFrequency;
 

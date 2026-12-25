@@ -2,14 +2,15 @@ using DSAExperimentation.Algorithms.Search.Backtracking;
 using DSAExperimentation.Algorithms.Search.BranchAndBound;
 using DSAExperimentation.Algorithms.Search.DynamicProgramming;
 using DSAExperimentation.DataStructures.Capabilities.OrderedSets;
-using DSAExperimentation.DataStructures.Capabilities.PriorityQueues;
+using DSAExperimentation.DataStructures.Capabilities.Prefixes;
 using DSAExperimentation.DataStructures.Capabilities.RangeQueries;
 using DSAExperimentation.DataStructures.Graphs;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries;
 using DSAExperimentation.Domain.Mathematics.Algebra.Monoids;
 using DSAExperimentation.Learning.Concepts;
 using DSAExperimentation.Learning.Model;
-using DSAExperimentation.DataStructures.Capabilities.Prefixes;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps;
+using DSAExperimentation.Relations.Orders.PriorityQueues;
 using BinaryHeapConcept = DSAExperimentation.Learning.Concepts.BinaryHeap;
 using PriorityQueueConcept = DSAExperimentation.Learning.Concepts.PriorityQueue;
 
@@ -35,14 +36,14 @@ internal static class ContractStatements
         Relationship.States(
             typeof(IPriorityQueue<,>),
             typeof(PriorityQueueConcept),
-            "DSAExperimentation/DataStructures/Capabilities/PriorityQueues/IPriorityQueue.cs"),
+            "DSAExperimentation/Relations/Orders/PriorityQueues/IPriorityQueue.cs"),
 
         // The binary heap's contract is the composite's closed instance over BinaryHeapIndex (R4); the
         // generic definition is what the index names.
         Relationship.States(
             typeof(ICompleteTreeHeap<,,>),
             typeof(BinaryHeapConcept),
-            "DSAExperimentation/DataStructures/Capabilities/PriorityQueues/ICompleteTreeHeap.cs"),
+            "DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Complete/Heaps/ICompleteTreeHeap.cs"),
         Relationship.States(
             typeof(IOrderedSet<>),
             typeof(OrderedSet),

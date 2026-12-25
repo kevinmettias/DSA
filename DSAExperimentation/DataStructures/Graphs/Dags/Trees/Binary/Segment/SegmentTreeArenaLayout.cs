@@ -1,5 +1,3 @@
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps;
-
 namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment;
 
 // The arena walk both segment-tree witnesses share, built once from a leaf count because a segment

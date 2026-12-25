@@ -488,7 +488,7 @@
     },
     {
       "check": "check-class-size",
-      "path": "DSAExperimentation/DataStructures/Graphs/Dags/Trees/Heaps/Heap.cs",
+      "path": "DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Complete/Heaps/Heap.cs",
       "reason": "Push+SiftUp (the insert path) and Peek/Pop+SiftDown+HighestPriorityChild (the remove/inspect path) share only the backing HeapArray, which check-class-size's own majority-connector filter deliberately treats as plumbing rather than a distinguishing responsibility (see cluster_judgment.go's cross_Cutting_Connectors comment) - but for a heap, that shared backing store is the entire reason both paths belong to one type. Splitting insert from remove into separate classes over one array would fragment an inherently unified abstraction, not clarify it.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
@@ -579,7 +579,7 @@
     },
     {
       "check": "check-presumption",
-      "path": "DSAExperimentation/DataStructures/Graphs/Dags/Trees/Heaps/Heap.cs",
+      "path": "DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Complete/Heaps/Heap.cs",
       "reason": "each default! is the standard TryGetValue/TryParse out-parameter contract (only meaningful when the method returns true); named inline as a `presumption: allow` comment, recorded here too since the default marker policy only honours safety-critical checks.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
@@ -740,14 +740,14 @@
     },
     {
       "check": "check-function-cohesion",
-      "path": "DSAExperimentation.Tests/DataStructures/Graphs/Dags/Trees/Heaps/HeapArrayTests.cs",
+      "path": "DSAExperimentation.Tests/Relations/Graphs/Acyclic/Forests/Trees/Complete/HeapArrayTests.cs",
       "reason": "check-function-cohesion's own doc calls this rule advisory: 'two clusters over different locals may still be one idea, and extraction has a cost that can outweigh the gain.' Of the 6 tests this entry waives, 5 performs one mutation (an add, a removal, a union, a write) and then asserts several independent postconditions of it (Count, the stored value, a second collection's state); the assertions share no local with each other because each reads a different facet of the same mutation, not because the test does two unrelated things. The remaining test is not that shape: `Count_ReflectsAddsFollowedByRemove` asserts between mutations because the count is the subject rather than the mutations: the name claims Count reflects a *sequence* of operations, so the test has to observe it partway through to show which operation moved it. Splitting one assertion per helper function would fragment a single, small, readable test for no reader benefit.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-function-cohesion",
-      "path": "DSAExperimentation.Tests/DataStructures/Graphs/Dags/Trees/Heaps/HeapTests.cs",
+      "path": "DSAExperimentation.Tests/Relations/Graphs/Acyclic/Forests/Trees/Complete/Heaps/HeapTests.cs",
       "reason": "check-function-cohesion's own doc calls this rule advisory: 'two clusters over different locals may still be one idea, and extraction has a cost that can outweigh the gain.' Of the 3 tests this entry waives, 1 performs one mutation (an add, a removal, a union, a write) and then asserts several independent postconditions of it (Count, the stored value, a second collection's state); the assertions share no local with each other because each reads a different facet of the same mutation, not because the test does two unrelated things. The remaining tests are not that shape: `Count_ReflectsPushesAndPops` asserts between mutations because the count is the subject rather than the mutations: the name claims Count reflects a *sequence* of operations, so the test has to observe it partway through to show which operation moved it; `Push_Pop_InterleavedOperations_MaintainsHeapOrder` interleaves pushes and pops and asserts between them because the interleaving is its subject: the name claims heap order holds *across* the mixed sequence, so observing only the end state would not show that an intermediate push or pop left the heap valid. Splitting one assertion per helper function would fragment a single, small, readable test for no reader benefit.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
@@ -3608,7 +3608,7 @@
     },
     {
       "check": "check-value-sharing",
-      "path": "DSAExperimentation/DataStructures/Graphs/Dags/Trees/Heaps/HeapArraySuccessors.cs",
+      "path": "DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Complete/HeapArraySuccessors.cs",
       "reason": "P2.3's decision makes every capability witness a struct, and this one carries the heap array's child table: two arrays built once from Count at construction and never written again, so every copy shares an answer nobody changes and the defect the rule names - a write through one copy seen by another - cannot be written. The rule's remedy, giving the sharing an identity as a reference type, is unavailable because the witness itself must stay a value; the accepted immutable-snapshot alternative would replace the flat int[] the witness is specified to carry.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
@@ -3699,7 +3699,7 @@
     },
     {
       "check": "check-boolean-predicate",
-      "path": "DSAExperimentation/DataStructures/Capabilities/PriorityQueues/IIndexedPriorityQueue.cs",
+      "path": "DSAExperimentation/Relations/Orders/PriorityQueues/IIndexedPriorityQueue.cs",
       "reason": "Contains is the membership name every BCL collection and IndexedHeap, which predates the contract, already use; the contract names the shared surface of IndexedHeap and KeyedIndexedHeap (program S, S2), and Prim, decrease-key Dijkstra and the semiring search call it. Renaming it on the contract would rename a public member of both heaps and their callers for a question every C# reader already reads as yes or no.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
@@ -3741,14 +3741,14 @@
     },
     {
       "check": "check-presumption",
-      "path": "DSAExperimentation/DataStructures/Graphs/Dags/Trees/Heaps/BinaryHeap.cs",
+      "path": "DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Complete/Heaps/BinaryHeap.cs",
       "reason": "The default! is the TryGetValue/TryParse out-parameter contract of TryPeek and TryPop (IPriorityQueue): the element is meaningful only when the method returns true, and an empty heap has none. Heap.cs's waiver states the same contract.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-presumption",
-      "path": "DSAExperimentation/DataStructures/Graphs/Dags/Trees/Heaps/ComposedHeap.cs",
+      "path": "DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Complete/Heaps/ComposedHeap.cs",
       "reason": "The default! is the TryGetValue/TryParse out-parameter contract of TryPeek and TryPop (IPriorityQueue): the element is meaningful only when the method returns true, and an empty heap has none. Heap.cs's waiver states the same contract.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
@@ -4266,42 +4266,42 @@
     },
     {
       "check": "check-presumption",
-      "path": "DSAExperimentation/DataStructures/Graphs/Dags/Trees/Heaps/IndexedTreeHeap.cs",
+      "path": "DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Complete/Heaps/IndexedTreeHeap.cs",
       "reason": "TryPeek's default! is the standard TryGetValue/TryParse out-parameter contract (only meaningful when the method returns true), the same member Heap.cs and IndexedHeap have; IIndexedPriorityQueue declares the out parameter without MaybeNullWhen, so the implementation cannot annotate it, and the presumption is named inline.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-presumption",
-      "path": "DSAExperimentation/DataStructures/Graphs/Dags/Trees/Heaps/ScanIndexedQueue.cs",
+      "path": "DSAExperimentation/Relations/Orders/PriorityQueues/ScanIndexedQueue.cs",
       "reason": "TryPeek's default! is the standard TryGetValue/TryParse out-parameter contract (only meaningful when the method returns true), the same member Heap.cs and IndexedHeap have; IIndexedPriorityQueue declares the out parameter without MaybeNullWhen, so the implementation cannot annotate it, and the presumption is named inline.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation/DataStructures/Graphs/Dags/Trees/Heaps/IndexedTreeHeap.cs",
+      "path": "DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Complete/Heaps/IndexedTreeHeap.cs",
       "reason": "The nine public declarations are IIndexedPriorityQueue's eight members - Count, Contains, PriorityOf, Push, Update, TryPeek, TryPop, Clear - and the constructor: one queue's surface, the contract IndexedHeap states, which a split would only scatter.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation/DataStructures/Graphs/Dags/Trees/Heaps/ScanIndexedQueue.cs",
+      "path": "DSAExperimentation/Relations/Orders/PriorityQueues/ScanIndexedQueue.cs",
       "reason": "The nine public declarations are IIndexedPriorityQueue's eight members - Count, Contains, PriorityOf, Push, Update, TryPeek, TryPop, Clear - and the constructor: one queue's surface, the contract IndexedHeap states, which a split would only scatter.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation.Tests/DataStructures/Graphs/Dags/Trees/Heaps/IndexedTreeHeapTests.cs",
+      "path": "DSAExperimentation.Tests/Relations/Graphs/Acyclic/Forests/Trees/Complete/Heaps/IndexedTreeHeapTests.cs",
       "reason": "One test per member of IIndexedPriorityQueue, each named for the member it holds, so a failing member names itself: the nine public declarations are those eight tests and the class.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation.Tests/DataStructures/Graphs/Dags/Trees/Heaps/ScanIndexedQueueTests.cs",
+      "path": "DSAExperimentation.Tests/Relations/Orders/PriorityQueues/ScanIndexedQueueTests.cs",
       "reason": "One test per member of IIndexedPriorityQueue, each named for the member it holds, so a failing member names itself: the nine public declarations are those eight tests and the class.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
@@ -4336,21 +4336,21 @@
     },
     {
       "check": "check-boolean-predicate",
-      "path": "DSAExperimentation/DataStructures/Graphs/Dags/Trees/Heaps/IndexedTreeHeap.cs",
+      "path": "DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Complete/Heaps/IndexedTreeHeap.cs",
       "reason": "`Contains` is not this file's to choose: it is declared by `IIndexedPriorityQueue`, which IndexedHeap and KeyedIndexedHeap implement under the same name, and every finding this covers is this class implementing that interface member, as DesignHashSetSolution.cs's waiver states for its own contract.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-boolean-predicate",
-      "path": "DSAExperimentation/DataStructures/Graphs/Dags/Trees/Heaps/ScanIndexedQueue.cs",
+      "path": "DSAExperimentation/Relations/Orders/PriorityQueues/ScanIndexedQueue.cs",
       "reason": "`Contains` is not this file's to choose: it is declared by `IIndexedPriorityQueue`, which IndexedHeap and KeyedIndexedHeap implement under the same name, and every finding this covers is this class implementing that interface member, as DesignHashSetSolution.cs's waiver states for its own contract.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-function-cohesion",
-      "path": "DSAExperimentation/DataStructures/Graphs/Dags/Trees/Heaps/IndexedTreeHeap.cs",
+      "path": "DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Complete/Heaps/IndexedTreeHeap.cs",
       "reason": "check-function-cohesion's own doc calls this rule advisory: 'two clusters over different locals may still be one idea, and extraction has a cost that can outweigh the gain.' BestChildOrSelf finds the children's range and then the best of the node and its children over that range; the loop reads both, so the clusters are one search, and splitting the range out would put a two-line helper between a sift-down and its comparison.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
@@ -4525,21 +4525,21 @@
     },
     {
       "check": "check-presumption",
-      "path": "DSAExperimentation/DataStructures/Graphs/Dags/Trees/Heaps/BinomialHeap.cs",
+      "path": "DSAExperimentation/Relations/Graphs/Acyclic/Forests/Heaps/BinomialHeap.cs",
       "reason": "Each default! is the standard TryGetValue/TryParse out-parameter contract of TryPeek and TryPop (IPriorityQueue): the value is meaningful only when the method returns true, and an empty queue has no element to give. Heap.cs's waiver states the same contract, and each site carries the inline `presumption: allow` comment.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-presumption",
-      "path": "DSAExperimentation/DataStructures/Graphs/Dags/Trees/Heaps/RandomizedMeldableHeap.cs",
+      "path": "DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Binary/Heaps/RandomizedMeldableHeap.cs",
       "reason": "Each default! is the standard TryGetValue/TryParse out-parameter contract of TryPeek and TryPop (IPriorityQueue): the value is meaningful only when the method returns true, and an empty queue has no element to give. Heap.cs's waiver states the same contract, and each site carries the inline `presumption: allow` comment.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-presumption",
-      "path": "DSAExperimentation/DataStructures/Graphs/Dags/Trees/Heaps/ScanMeldQueue.cs",
+      "path": "DSAExperimentation/Relations/Orders/PriorityQueues/ScanMeldQueue.cs",
       "reason": "Each default! is the standard TryGetValue/TryParse out-parameter contract of TryPeek and TryPop (IPriorityQueue): the value is meaningful only when the method returns true, and an empty queue has no element to give. Heap.cs's waiver states the same contract, and each site carries the inline `presumption: allow` comment.",
       "owner": "@kmettias",
       "expires": "2027-05-01"

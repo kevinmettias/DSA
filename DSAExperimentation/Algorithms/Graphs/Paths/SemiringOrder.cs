@@ -1,5 +1,5 @@
 using DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
-using DSAExperimentation.DataStructures.Capabilities.PriorityQueues;
+using DSAExperimentation.Relations.Orders.PriorityQueues;
 
 namespace DSAExperimentation.Algorithms.Graphs.Paths;
 

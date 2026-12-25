@@ -94,7 +94,7 @@ children, no cycles, one root) but is conventionally given array *representation
 pointers — `parent(i) = ⌊(i-1)/2⌋`, `left(i) = 2i+1`, `right(i) = 2i+2`. Same logical shape,
 completely different physical layout and cost profile. This is exactly why Representation and
 Topology have to be tracked as separate axes rather than conflated, and §4 is that heap:
-`DataStructures/Graphs/Dags/Trees/Heaps`.
+`Relations/Graphs/Acyclic/Forests/Trees/Complete/Heaps`.
 
 ## 3. Worked example: the graph framework
 
@@ -114,7 +114,7 @@ The graph framework's Representation and Topology contracts live in
   storing a materialized list.
 - [`DataStructures/Graphs/Grids/GridChildren.cs`](DSAExperimentation/DataStructures/Graphs/Grids/GridChildren.cs) —
   a third representation: children aren't stored at all, they're computed on demand from geometry
-  (row/col offsets filtered by what the grid says is in bounds and passable). `DataStructures/Graphs/Dags/Trees/Heaps`'s
+  (row/col offsets filtered by what the grid says is in bounds and passable). `Relations/Graphs/Acyclic/Forests/Trees/Complete`'s
   index arithmetic (§4) is the same move.
 - `IEdges.cs`/`IChildOrder.cs` round out the representation contracts: edge-aware children
   (`ListEdges`, `EdgeTargets`) and order-independent-of-topology traversal (`NaturalChildOrder`,
@@ -277,7 +277,7 @@ is the template for "one algorithm, one injected axis, not two parallel implemen
 `ShortestPath.Dijkstra` and `ShortestPath.AStar` are one relaxation core under two search goals
 (`ShortestPath.Goals.cs`): exhaustive, or one target under an `IPathHeuristic`, and A* under
 `ZeroHeuristic` settles vertices in Dijkstra's order. The goal is a type, not a null target, so the
-weighted overloads take any notnull vertex, an int index included. `DataStructures/Graphs/Dags/Trees/Heaps`'s
+weighted overloads take any notnull vertex, an int index included. `Relations/Orders/PriorityQueues`'s
 `IHeapOrder` uses the same idiom (§4).
 
 ### 3.4 Arity: the properties a branching relation carries (AR1)
@@ -354,9 +354,9 @@ alone or with its view (resumable), or a copy of the children (materialized, the
 strategy). The same order holds across all of them - `Get(0)` to `Get(Count - 1)` - so an engine may
 switch access without changing what it computes, which `BoundedReduceTests` holds four strategies to.
 
-## 4. Worked example: `DataStructures/Graphs/Dags/Trees/Heaps`
+## 4. Worked example: `Relations/Graphs/Acyclic/Forests/Trees/Complete/Heaps`
 
-This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#4-worked-example-datastructuresgraphsdagstreesheaps).
+This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#4-worked-example-relationsgraphsacyclicforeststreescompleteheaps).
 
 ### 4.1 The other containers
 
@@ -416,7 +416,7 @@ algorithm, a new structure, or both, run this in order:
    `ShortestPath`/`MergeSort`/`Reduce`/`Fold` are (each generic over an interface with genuine
    multiple implementations); it *is* the data structure, with its bounds-checking layer split out
    for the reasons in step 4. That pairing co-locates under `DataStructures/<Structure>/`
-   (`Heap.cs` beside `HeapArray.cs`, `Stack.cs` beside the `DynamicArray.cs` it hardcodes) — never
+   (`Heap.cs` over `HeapArray.cs`, `Stack.cs` beside the `DynamicArray.cs` it hardcodes) — never
    under `Algorithms/`. `Algorithms/<Utility>/` is for Operations that are not hardwired that way:
    a type generic over a capability interface with real substitutability, or an algorithm over
    plain inputs that has no Representation of this repo's own to belong to (§13.5).
@@ -493,9 +493,9 @@ There are three kinds of independence here, in decreasing order of how safely th
   not a law, though — a future structure could need a genuinely different optimal algorithm per
   representation (dense vs. sparse matrix multiplication is the classic case elsewhere), so this
   independence is a frequent convenience, not something to assume by default.
-- **Performance independence** — the dangerous one. `DataStructures/Graphs/Dags/Trees/Heaps`'s `Heap<T,TOrder>`
+- **Performance independence** — the dangerous one. `Relations/Graphs/Acyclic/Forests/Trees/Complete/Heaps`'s `Heap<T,TOrder>`
   push/pop is O(log n) *only because*
-  [`HeapArray<T>`](DSAExperimentation/DataStructures/Graphs/Dags/Trees/Heaps/HeapArray.cs)'s `Get`/`Set`/`Swap` are O(1).
+  [`HeapArray<T>`](DSAExperimentation/DataStructures/Sequences/Arrays/HeapArray.cs)'s `Get`/`Set`/`Swap` are O(1).
   A syntactic contract like `Get(index)` says nothing about that cost. Swap `HeapArray<T>`'s backing
   store for something with O(n) indexed access and `Heap`'s complexity claim silently degrades to
   O(n log n) — no compiler error, no test failure, since correctness tests still pass regardless of
@@ -505,8 +505,8 @@ There are three kinds of independence here, in decreasing order of how safely th
 depends on a specific cost from its Representation layer, say so in that type's doc comment. The
 type system can't enforce Big-O, but a written dependency is what stops a well-intentioned
 representation swap from silently regressing performance instead of failing loudly.
-[`Heap.cs`](DSAExperimentation/DataStructures/Graphs/Dags/Trees/Heaps/Heap.cs) and
-[`HeapArray.cs`](DSAExperimentation/DataStructures/Graphs/Dags/Trees/Heaps/HeapArray.cs) carry exactly this cross-reference
+[`Heap.cs`](DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Complete/Heaps/Heap.cs) and
+[`HeapArray.cs`](DSAExperimentation/DataStructures/Sequences/Arrays/HeapArray.cs) carry exactly this cross-reference
 as the worked example.
 
 The same rule, applied to a family of structures that answer overlapping questions at different
@@ -717,8 +717,8 @@ contract and a subfolder refines it, so the top level holds the most general fou
 sequences, associative containers, graphs - and each level down adds one guarantee (a DAG is a
 graph without cycles, a tree a DAG with unique ancestry, a binary tree a tree of arity two). A
 structure lives under the shape it is defined by: a segment tree is a binary tree of halves, a
-Fenwick tree a forest over array positions, a heap a heap-ordered tree. A question several
-shapes answer - a range query, a priority queue, a substring index - is a capability, filed in
+Fenwick tree a forest over array positions. A question several
+shapes answer - a range query, a substring index - is a capability, filed in
 `Capabilities/` at the top, since no one shape owns it; which structure answers which question is
 also the concept index's (§21.4). The folder is the primary classification, not the
 whole taxonomy: it holds a type once, at the shape that defines it, and every further relation
@@ -752,6 +752,14 @@ beneath for generational handles), `Timed/` (entries that lapse: deadlines, expi
 `RateLimiters/` and `Navigation/`:
 
 The Mechanisms folder and type inventory is in [ARCHITECTURE-INVENTORY.md](ARCHITECTURE-INVENTORY.md#133-mechanisms-folders-and-types).
+
+
+**`Relations/`** is the first root of the new tree to take a whole family from the folders above (Program Y,
+batch 4). A heap lives under the shape its elements are kept in - several trees, one tree, a binary tree, a
+complete tree packed into an array - and what every one of them answers lives in `Orders/PriorityQueues/`,
+because no shape owns it.
+
+The Relations folder and type inventory is in [ARCHITECTURE-INVENTORY.md](ARCHITECTURE-INVENTORY.md#133-relations-folders-and-types).
 
 
 **`Domain/`** holds what problems say about their world (§17.6) and the mathematics structural tree.
@@ -810,9 +818,10 @@ step 7). `ShortestPath`/`MergeSort`/`BinarySearch`/`Reduce`/`Fold` are generic o
 real substitutability — decoupled from any one representation, and free to run over a different one
 tomorrow.
 
-So the hardwired structures live in `DataStructures/`, beside their Storage
-(`DataStructures/Graphs/Dags/Trees/Heaps/Heap.cs` beside `HeapArray.cs`), or, for a type composing
-another structure, in a folder named for itself beside the type it composes
+So the hardwired structures live with the structures, never in `Algorithms/`: under the shape they are built from
+(`Heap.cs` under `Relations/Graphs/Acyclic/Forests/Trees/Complete/Heaps/`, over the `HeapArray.cs` buffer in
+`DataStructures/Sequences/Arrays/`), or, for a type composing another structure, in a folder named for itself
+beside the type it composes
 (`DataStructures/Sequences/Deques/Stacks/` beside `Sequences/Arrays/`). The same holds for a
 structure's own walks: `InOrderTraversal` and `FindClosest` sit beside the binary tree they walk, and
 `HammingSearch` beside the Hamming graph, because each depends on nothing above tier 1. A linked list
@@ -849,7 +858,7 @@ A `DataStructures/` folder is named for what its types *are*, not for the algori
 them (§5 step 6). `IRandomAccessSequence` with its witnesses and `IMutableRandomAccessSequence` with its
 witnesses are both "sequence access contracts," at two different read/write capability levels — not
 "a searching thing" and "a sorting thing" — so both sets co-locate under `DataStructures/Sequences/`,
-the way `MinHeapOrder`/`MaxHeapOrder` sit as sibling witnesses under `Capabilities/PriorityQueues/`. They are
+the way `MinHeapOrder`/`MaxHeapOrder` sit as sibling witnesses under `Relations/Orders/PriorityQueues/`. They are
 one refinement chain that searching and sorting both read (§11.1), grouped by theme rather than
 split across two algorithm-named folders.
 
@@ -993,7 +1002,7 @@ leave behind:
 | --- | --- | --- |
 | 1. Representation + Topology | `DSAExperimentation/DataStructures/**` | §2's first two axes |
 | 2. Operations | `DSAExperimentation/Algorithms/**` | §2's third axis |
-| The new tree | `DSAExperimentation/Operations/**`, `DSAExperimentation/Relations/**`, `DSAExperimentation/Values/**` | Structures by the shape they are built from, one condition at a time: `Graphs/Acyclic/Forests/Trees/Binary/` holds the chain from a directed graph to a right-to-left binary tree (Program Y, proof A), and `Graphs/` the one weighted step a Markov chain, a weighted automaton and a matrix application all take (proof B); `Values/Numbers/` holds the number types and what their arithmetic promises, and `Operations/Monoids/` and `Operations/Semirings/` what a computation can ask of an operation short of an exact law: the operation alone, or its laws up to rounding (proof E). Batch 4 moves the rest of the library into this tree and its sibling roots |
+| The new tree | `DSAExperimentation/Operations/**`, `DSAExperimentation/Relations/**`, `DSAExperimentation/Values/**` | Structures by the shape they are built from, one condition at a time: `Graphs/Acyclic/Forests/Trees/Binary/` holds the chain from a directed graph to a right-to-left binary tree (Program Y, proof A), and `Graphs/` the one weighted step a Markov chain, a weighted automaton and a matrix application all take (proof B); `Orders/PriorityQueues/` holds what a priority queue must answer, and the `Heaps/` folders the heaps, each under the shape its elements are kept in (batch 4); `Values/Numbers/` holds the number types and what their arithmetic promises, and `Operations/Monoids/` and `Operations/Semirings/` what a computation can ask of an operation short of an exact law: the operation alone, or its laws up to rounding (proof E). Batch 4 moves the rest of the library into this tree and its sibling roots |
 | 3. Domain | `DSAExperimentation/Domain/**` | What a problem says about its world, pulled out of the problems that say it: models, rules, constants (§17.6) |
 | Mechanisms | `DSAExperimentation/Mechanisms/**` | State run by a rule of its own that the caller observes — dropping what no caller named, or handing out what the caller never stored: the LRU and LFU caches, keys that expire, and an allocator of the smallest free number (§17.6b) |
 | 4. LeetCode solutions | `DSAExperimentation.LeetCode.Solutions/**`, and at its root `DSAExperimentation.LeetCode/**` (own projects) | One folder per problem, every strategy for it; at the root, LeetCode's own notation and answer rules (§17.11) |
@@ -2037,8 +2046,8 @@ problems says nothing about what it does with an empty frontier.
 
 ### 18.1 What "direct unit test" means here
 
-- **One test file per source file**, at the mirrored path: `DataStructures/Graphs/Dags/Trees/Heaps/Heap.cs` is tested
-  by `DSAExperimentation.Tests/DataStructures/Graphs/Dags/Trees/Heaps/HeapTests.cs`, and a Domain model the same way:
+- **One test file per source file**, at the mirrored path: `Relations/Graphs/Acyclic/Forests/Trees/Complete/Heaps/Heap.cs` is tested
+  by `DSAExperimentation.Tests/Relations/Graphs/Acyclic/Forests/Trees/Complete/Heaps/HeapTests.cs`, and a Domain model the same way:
   `Domain/Devices/Locks/CombinationLock.cs` by
   `DSAExperimentation.Tests/Domain/Devices/Locks/CombinationLockTests.cs`.
 - **Test method names begin with the member under test**, in this repo's existing
@@ -2255,7 +2264,7 @@ of them. The ledger tracks the work as L12 (IMPROVEMENT-WORKLIST.md).
 
 Folders stay organized by family (§13.3). **A concept belongs to the narrowest domain that
 accurately expresses its generality**: the monoid in `Domain/Mathematics/Algebra/Monoids`, geometric growth
-beside the storage it grows (`DataStructures/Sequences/Arrays`, `ArrayGrowth`), the heap ordering in `Capabilities/PriorityQueues/`,
+beside the storage it grows (`DataStructures/Sequences/Arrays`, `ArrayGrowth`), the heap ordering in `Relations/Orders/PriorityQueues/`,
 segment-tree propagation in `Graphs/Dags/Trees/Binary/Segment/` until a second family needs it. There is no generic
 `Shared/` folder. Representation, property, capability and strategy are a conceptual classification,
 expressed by contracts, composition and the concept index (§21.4), not by top-level folders:

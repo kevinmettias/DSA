@@ -35,9 +35,9 @@ public sealed partial class LibraryPreconditionDocumentationTests
             ["Precondition law, unchecked", "positions are pushed in non-decreasing order"],
         ["DSAExperimentation/Domain/Mathematics/Algebra/Monoids/IMonoid.cs"] =
             ["Associativity is an unenforced precondition law", "wrong combined value"],
-        ["DSAExperimentation/DataStructures/Capabilities/PriorityQueues/BucketQueue.cs"] =
+        ["DSAExperimentation/Relations/Orders/PriorityQueues/BucketQueue.cs"] =
             ["IBucketKey's precondition law", "Memory is one bucket per key"],
-        ["DSAExperimentation/DataStructures/Capabilities/PriorityQueues/IBucketKey.cs"] =
+        ["DSAExperimentation/Relations/Orders/PriorityQueues/IBucketKey.cs"] =
             ["both are precondition laws", "every key must be non-negative"],
         ["DSAExperimentation/Algorithms/Graphs/Dags/Trees/Folding/BinarySlotFold.cs"] =
             ["Trusted precondition: IBinaryChildSlotsSource promises slot access, not a tree", "acyclicity and unique ancestry"],

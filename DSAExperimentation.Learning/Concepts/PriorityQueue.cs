@@ -1,6 +1,6 @@
 using DSAExperimentation.Benchmarks.StrategySwaps;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps;
 using DSAExperimentation.Learning.Model;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps;
 
 namespace DSAExperimentation.Learning.Concepts;
 
@@ -94,7 +94,7 @@ internal sealed record PriorityQueue : Concept
                 RelationshipEnd.LibraryType(typeof(DaryHeap<,,,>)),
             ],
             [
-                RelationshipEnd.LibraryType(typeof(DataStructures.Graphs.Dags.Trees.Heaps.BinaryHeap<,,>)),
+                RelationshipEnd.LibraryType(typeof(Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps.BinaryHeap<,,>)),
                 RelationshipEnd.LibraryType(typeof(Heap<,>)),
             ]),
         typeof(HeapSiftBenchmarks),

@@ -1,9 +1,9 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
-using DSAExperimentation.DataStructures.Capabilities.PriorityQueues;
-using DSAExperimentation.DataStructures.Graphs;
-using DSAExperimentation.Tests.DataStructures.Graphs.Fixtures;
 using DSAExperimentation.Algorithms.Graphs.Paths;
 using DSAExperimentation.Algorithms.Graphs.ShortestPaths;
+using DSAExperimentation.DataStructures.Graphs;
+using DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
+using DSAExperimentation.Relations.Orders.PriorityQueues;
+using DSAExperimentation.Tests.DataStructures.Graphs.Fixtures;
 
 using BoolEdges = DSAExperimentation.DataStructures.Graphs.ListEdges<int, bool>;
 using PairEdges = DSAExperimentation.DataStructures.Graphs.ListEdges<int, (int First, int Second)>;

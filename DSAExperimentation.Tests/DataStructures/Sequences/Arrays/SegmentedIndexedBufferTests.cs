@@ -1,7 +1,8 @@
-using DSAExperimentation.DataStructures.Capabilities.PriorityQueues;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps;
 using DSAExperimentation.DataStructures.Sequences.Arrays;
 using DSAExperimentation.DataStructures.Sequences.Deques.Stacks;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps;
+using DSAExperimentation.Relations.Orders.PriorityQueues;
 
 namespace DSAExperimentation.Tests.DataStructures.Sequences.Arrays;
 

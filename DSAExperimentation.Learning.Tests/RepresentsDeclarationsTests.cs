@@ -49,7 +49,7 @@ public sealed class RepresentsDeclarationsTests
         Assert.Contains(
             LibraryRows(),
             row => row.Kind == RelationshipKind.Represents
-                && row.From == "DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.HeapArraySuccessors`1");
+                && row.From == "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.HeapArraySuccessors`1");
 
     [Fact]
     public void RepresentationsOf_MultipleDeclarations_GiveOneRowEach()

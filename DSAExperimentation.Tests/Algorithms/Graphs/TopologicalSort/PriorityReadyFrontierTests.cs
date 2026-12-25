@@ -1,6 +1,6 @@
 using DSAExperimentation.Algorithms.Graphs.TopologicalSort;
-using DSAExperimentation.DataStructures.Capabilities.PriorityQueues;
-using MinQueue = DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.Heap<int, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MinHeapOrder<int>>;
+using DSAExperimentation.Relations.Orders.PriorityQueues;
+using MinQueue = DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps.Heap<int, DSAExperimentation.Relations.Orders.PriorityQueues.MinHeapOrder<int>>;
 
 namespace DSAExperimentation.Tests.Algorithms.Graphs.TopologicalSort;
 

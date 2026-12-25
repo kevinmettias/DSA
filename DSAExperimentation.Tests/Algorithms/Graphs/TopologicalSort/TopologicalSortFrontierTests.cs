@@ -1,9 +1,9 @@
-using DSAExperimentation.DataStructures.Capabilities.PriorityQueues;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps;
+using DSAExperimentation.Algorithms.Graphs.TopologicalSort;
 using DSAExperimentation.DataStructures.Sequences.Deques.Queues;
 using DSAExperimentation.DataStructures.Sequences.Deques.Stacks;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps;
+using DSAExperimentation.Relations.Orders.PriorityQueues;
 using DSAExperimentation.Tests.DataStructures.Graphs.Fixtures;
-using DSAExperimentation.Algorithms.Graphs.TopologicalSort;
 
 using Children = DSAExperimentation.DataStructures.Graphs.ListChildren<
     DSAExperimentation.Tests.DataStructures.Graphs.Fixtures.TestNode>;

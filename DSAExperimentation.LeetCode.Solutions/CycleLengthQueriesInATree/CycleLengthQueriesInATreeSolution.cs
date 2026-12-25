@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete;
 
 namespace DSAExperimentation.LeetCode.Solutions.CycleLengthQueriesInATree;
 

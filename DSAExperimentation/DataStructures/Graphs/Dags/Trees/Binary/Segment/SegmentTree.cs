@@ -1,7 +1,6 @@
 using System.Runtime.CompilerServices;
-using DSAExperimentation.Operations.Monoids;
 using DSAExperimentation.DataStructures.Capabilities.RangeQueries;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps;
+using DSAExperimentation.Operations.Monoids;
 
 namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment;
 

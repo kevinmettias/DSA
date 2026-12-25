@@ -1,10 +1,9 @@
 using DSAExperimentation.Algorithms.Graphs.Paths;
-using DSAExperimentation.DataStructures.Capabilities.PriorityQueues;
 using DSAExperimentation.DataStructures.Graphs;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps;
 using DSAExperimentation.DataStructures.Graphs.Properties;
 using DSAExperimentation.DataStructures.Sequences.Arrays;
 using DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps;
 using DSAExperimentation.Tests.DataStructures.Graphs.Fixtures;
 using IntEdges = DSAExperimentation.DataStructures.Graphs.ListEdges<int, int>;
 using StringEdges = DSAExperimentation.DataStructures.Graphs.ListEdges<string, int>;

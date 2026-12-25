@@ -7,7 +7,7 @@ namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
 // identity in-order actually needs. Per ARCHITECTURE.md §5 step 7 / §13.5, an
 // Operations type hardwired to exactly one concrete Representation with no
 // substitutable interface co-locates with that Representation under
-// DataStructures/, the same reasoning that keeps Heap.cs beside HeapArray.cs -
+// DataStructures/, the same reasoning that keeps Heap.cs with the structures -
 // hence this file lives here, not under Algorithms/Graphs/Traversal/.
 //
 // No graph-tier counterpart (no WalkGraph, no visited-tracking): in-order has no

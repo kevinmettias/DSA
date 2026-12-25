@@ -1,11 +1,11 @@
-using DSAExperimentation.DataStructures.Capabilities.PriorityQueues;
-using DSAExperimentation.DataStructures.Graphs;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps;
-using DSAExperimentation.Tests.DataStructures.Graphs.Fixtures;
 using DSAExperimentation.Algorithms.Graphs.MinimumSpanningTrees;
+using DSAExperimentation.DataStructures.Graphs;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps;
+using DSAExperimentation.Relations.Orders.PriorityQueues;
+using DSAExperimentation.Tests.DataStructures.Graphs.Fixtures;
 
-using HashedFrontier = DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.KeyedIndexedHeap<
-    int, int, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MinHeapOrder<int>,
+using HashedFrontier = DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps.KeyedIndexedHeap<
+    int, int, DSAExperimentation.Relations.Orders.PriorityQueues.MinHeapOrder<int>,
     DSAExperimentation.DataStructures.Sequences.Arrays.GrowableIndexedBuffer<int>,
     DSAExperimentation.DataStructures.Graphs.Properties.HashVertexMap<int, int>,
     DSAExperimentation.DataStructures.Graphs.Properties.HashVertexMap<int, int>>;

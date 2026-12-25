@@ -1,8 +1,8 @@
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps;
 using DSAExperimentation.DataStructures.Sequences.Linked;
 using DSAExperimentation.Experiments.Declarations;
 using DSAExperimentation.Mechanisms.Timed;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Heaps;
 
 namespace DSAExperimentation.Experiments.Families.Timed;
 

@@ -112,7 +112,7 @@ and sifts down, each O(log n).
 
 ### represents
 
-- Declared: [Binary heap](BinaryHeap.md) represents [Priority queue](PriorityQueue.md) — DSAExperimentation/DataStructures/Capabilities/PriorityQueues/ICompleteTreeHeap.cs
+- Declared: [Binary heap](BinaryHeap.md) represents [Priority queue](PriorityQueue.md) — DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Complete/Heaps/ICompleteTreeHeap.cs
 
 Every edge between concepts: [the concept graph](../Relationships/README.md).
 
@@ -123,8 +123,8 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 - from: Priority queue
 - to: Binary heap
 - kind: representation
-- implementations realizing Priority queue: `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.ComposedHeap`5`, `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.DaryHeap`4`
-- implementations realizing Binary heap: `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.BinaryHeap`3`, `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.Heap`2`
+- implementations realizing Priority queue: `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps.ComposedHeap`5`, `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps.DaryHeap`4`
+- implementations realizing Binary heap: `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps.BinaryHeap`3`, `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps.Heap`2`
 - evidence: DSAExperimentation.Benchmarks.StrategySwaps.HeapSiftBenchmarks
 
 ### The guarantee added
@@ -191,8 +191,8 @@ The interface that states this concept in code, named by the curated states rela
 what the index derives from the code about it: the library types declaring it among their
 interfaces, and the contracts that refine it.
 
-- `DSAExperimentation.DataStructures.Capabilities.PriorityQueues.ICompleteTreeHeap`3` — stated in `DSAExperimentation/DataStructures/Capabilities/PriorityQueues/ICompleteTreeHeap.cs`
-  - implemented by `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.BinaryHeap`3`, `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.ComposedHeap`5`, `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.DaryHeap`4`, `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.Heap`2`, `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.IntMinBinaryHeap`
+- `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps.ICompleteTreeHeap`3` — stated in `DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Complete/Heaps/ICompleteTreeHeap.cs`
+  - implemented by `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps.BinaryHeap`3`, `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps.ComposedHeap`5`, `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps.DaryHeap`4`, `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps.Heap`2`, `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps.IntMinBinaryHeap`
   - refined by none declared
 
 ## Implementations
@@ -200,8 +200,8 @@ interfaces, and the contracts that refine it.
 A type's line names the curation that claims it, the derived count of enrolled
 strategies whose code reaches it, or both.
 
-- `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.BinaryHeap`3` — reached by 0 enrolled strategies (derived)
-- `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.Heap`2` — reached by 74 enrolled strategies (derived)
+- `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps.BinaryHeap`3` — reached by 0 enrolled strategies (derived)
+- `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps.Heap`2` — reached by 74 enrolled strategies (derived)
 
 ## Experiments
 

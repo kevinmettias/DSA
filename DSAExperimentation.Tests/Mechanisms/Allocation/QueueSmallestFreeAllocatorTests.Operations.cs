@@ -1,6 +1,6 @@
 using DSAExperimentation.Mechanisms.Allocation;
-using MinQueue = DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.PairingHeap<int, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MinHeapOrder<int>>;
-using Queue = DSAExperimentation.DataStructures.Capabilities.PriorityQueues.IPriorityQueue<int, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MinHeapOrder<int>>;
+using MinQueue = DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Heaps.PairingHeap<int, DSAExperimentation.Relations.Orders.PriorityQueues.MinHeapOrder<int>>;
+using Queue = DSAExperimentation.Relations.Orders.PriorityQueues.IPriorityQueue<int, DSAExperimentation.Relations.Orders.PriorityQueues.MinHeapOrder<int>>;
 
 namespace DSAExperimentation.Tests.Mechanisms.Allocation;
 

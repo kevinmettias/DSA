@@ -1,10 +1,10 @@
 using PriorityQueueConcept = DSAExperimentation.Learning.Concepts.PriorityQueue;
+using DSAExperimentation.Algorithms.Graphs.Reducing;
 using DSAExperimentation.Domain.Mathematics.Algebra.Monoids;
-using DSAExperimentation.DataStructures.Capabilities.PriorityQueues;
 using DSAExperimentation.Learning.Concepts;
 using DSAExperimentation.Learning.Model;
 using DSAExperimentation.Learning.Tests.Concepts;
-using DSAExperimentation.Algorithms.Graphs.Reducing;
+using DSAExperimentation.Relations.Orders.PriorityQueues;
 
 namespace DSAExperimentation.Learning.Tests;
 

@@ -30,7 +30,7 @@ with no edge is absent.
 
 ## Representations
 
-- [Binary heap](../Concepts/BinaryHeap.md) represents [Priority queue](../Concepts/PriorityQueue.md) — `DSAExperimentation/DataStructures/Capabilities/PriorityQueues/ICompleteTreeHeap.cs`
+- [Binary heap](../Concepts/BinaryHeap.md) represents [Priority queue](../Concepts/PriorityQueue.md) — `DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Complete/Heaps/ICompleteTreeHeap.cs`
 - [Memoized recurrence](../Concepts/MemoizedRecurrence.md) represents [DAG fold](../Concepts/DagFold.md) — `DSAExperimentation/Algorithms/Search/DynamicProgramming/Memoizer.cs`
 
 ## Reductions
