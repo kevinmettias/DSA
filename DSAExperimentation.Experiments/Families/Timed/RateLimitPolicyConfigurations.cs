@@ -1,5 +1,5 @@
 using DSAExperimentation.Experiments.Declarations;
-using DSAExperimentation.Mechanisms.RateLimiters;
+using DSAExperimentation.Transitions.RateLimiters;
 
 namespace DSAExperimentation.Experiments.Families.Timed;
 

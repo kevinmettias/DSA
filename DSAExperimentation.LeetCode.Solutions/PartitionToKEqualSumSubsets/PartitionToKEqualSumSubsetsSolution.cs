@@ -1,4 +1,4 @@
-using DSAExperimentation.Algorithms.Search.Backtracking;
+using DSAExperimentation.Recursion.Backtracking;
 
 namespace DSAExperimentation.LeetCode.Solutions.PartitionToKEqualSumSubsets;
 

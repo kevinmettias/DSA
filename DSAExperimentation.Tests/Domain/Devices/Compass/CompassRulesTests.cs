@@ -1,5 +1,5 @@
 using DSAExperimentation.Domain.Devices.Compass;
-using DSAExperimentation.Domain.Mathematics.Topology;
+using DSAExperimentation.Relations.Spaces.Lattices;
 
 namespace DSAExperimentation.Tests.Domain.Devices.Compass;
 

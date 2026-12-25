@@ -1,5 +1,5 @@
 using System.Collections.Immutable;
-using DSAExperimentation.Domain.Mathematics.Topology;
+using DSAExperimentation.Relations.Spaces.Lattices;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;

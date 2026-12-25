@@ -1,10 +1,10 @@
-using DSAExperimentation.Domain.Mathematics.Measure;
 using DSAExperimentation.Operations.Semirings;
 using DSAExperimentation.Operations.Semirings.Rings;
 using DSAExperimentation.Relations.Graphs;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees;
 using DSAExperimentation.Relations.Graphs.Adjacency;
 using DSAExperimentation.Tests.Operations.Fixtures;
+using DSAExperimentation.Transitions.Chains;
 using DSAExperimentation.Values.Numbers;
 using DSAExperimentation.Values.Numbers.Fractions;
 using DSAExperimentation.Values.Numbers.Integers.Words;

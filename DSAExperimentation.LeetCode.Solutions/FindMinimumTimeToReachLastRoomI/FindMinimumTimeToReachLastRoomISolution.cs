@@ -1,5 +1,5 @@
-using DSAExperimentation.Domain.Mathematics.Topology;
 using DSAExperimentation.Relations.Graphs.ShortestPaths.Grids;
+using DSAExperimentation.Relations.Spaces.Lattices;
 
 namespace DSAExperimentation.LeetCode.Solutions.FindMinimumTimeToReachLastRoomI;
 

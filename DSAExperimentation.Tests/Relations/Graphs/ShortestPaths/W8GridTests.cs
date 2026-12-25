@@ -1,4 +1,4 @@
-using DSAExperimentation.Algorithms.Scheduling;
+using DSAExperimentation.Relations.Graphs.Acyclic.Orderings;
 using DSAExperimentation.Relations.Graphs.ShortestPaths.Grids;
 
 namespace DSAExperimentation.Tests.Relations.Graphs.ShortestPaths;

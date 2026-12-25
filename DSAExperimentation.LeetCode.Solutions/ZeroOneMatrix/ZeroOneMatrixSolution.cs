@@ -1,4 +1,4 @@
-using DSAExperimentation.Domain.Mathematics.Topology;
+using DSAExperimentation.Relations.Spaces.Lattices;
 using RepoQueue = DSAExperimentation.Products.Sequences.Deques.Queues.Queue<(int Row, int Col)>;
 
 namespace DSAExperimentation.LeetCode.Solutions.ZeroOneMatrix;

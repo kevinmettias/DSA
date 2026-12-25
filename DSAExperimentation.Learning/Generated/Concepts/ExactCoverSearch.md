@@ -136,7 +136,7 @@ the type-parameter machinery that compiles a problem's rows into its own search.
 
 ### refines
 
-- Declared: [Exact cover search](ExactCoverSearch.md) refines [Backtracking search](BacktrackingSearch.md) — DSAExperimentation/Algorithms/Search/ExactCover/AlgorithmX.cs
+- Declared: [Exact cover search](ExactCoverSearch.md) refines [Backtracking search](BacktrackingSearch.md) — DSAExperimentation/Relations/Constraints/ExactCovers/AlgorithmX.cs
 
 Every edge between concepts: [the concept graph](../Relationships/README.md).
 
@@ -147,8 +147,8 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 - from: Backtracking search
 - to: Exact cover search
 - kind: refinement
-- implementations realizing Backtracking search: `DSAExperimentation.Algorithms.Search.Backtracking.Backtrack`
-- implementations realizing Exact cover search: `DSAExperimentation.Algorithms.Search.ExactCover.AlgorithmX`
+- implementations realizing Backtracking search: `DSAExperimentation.Recursion.Backtracking.Backtrack`
+- implementations realizing Exact cover search: `DSAExperimentation.Relations.Constraints.ExactCovers.AlgorithmX`
 - evidence: DSAExperimentation.Benchmarks.ProblemSolutions.SudokuSolverBenchmarks
 
 ### The guarantee added
@@ -237,7 +237,7 @@ the recursion's span.
 A type's line names the curation that claims it, the derived count of enrolled
 strategies whose code reaches it, or both.
 
-- `DSAExperimentation.Algorithms.Search.ExactCover.AlgorithmX` — named by the curated implementation relationship (DSAExperimentation/Algorithms/Search/ExactCover/AlgorithmX.cs); reached by 3 enrolled strategies (derived)
+- `DSAExperimentation.Relations.Constraints.ExactCovers.AlgorithmX` — named by the curated implementation relationship (DSAExperimentation/Relations/Constraints/ExactCovers/AlgorithmX.cs); reached by 3 enrolled strategies (derived)
 
 ## Experiments
 

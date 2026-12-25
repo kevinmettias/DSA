@@ -1,4 +1,5 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Representations;
+using DSAExperimentation.Transformations.LinearMaps;
+using DSAExperimentation.Transformations.LinearMaps.Elimination;
 using DSAExperimentation.Values.Numbers.ComplexNumbers;
 
 namespace DSAExperimentation.Domain.Computing.Circuits;

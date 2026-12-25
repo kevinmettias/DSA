@@ -1,4 +1,4 @@
-using DSAExperimentation.Domain.Mathematics.Category.LatinSquares;
+using DSAExperimentation.Relations.Constraints.LatinSquares;
 
 namespace DSAExperimentation.Domain.Games.Sudoku;
 

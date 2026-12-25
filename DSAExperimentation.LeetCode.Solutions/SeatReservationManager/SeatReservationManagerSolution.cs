@@ -1,4 +1,4 @@
-using DSAExperimentation.Mechanisms.Allocation;
+using DSAExperimentation.Transitions.Allocation;
 
 namespace DSAExperimentation.LeetCode.Solutions.SeatReservationManager;
 

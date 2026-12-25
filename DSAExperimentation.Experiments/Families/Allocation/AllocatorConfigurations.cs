@@ -1,6 +1,6 @@
 using DSAExperimentation.Experiments.Declarations;
-using DSAExperimentation.Mechanisms.Allocation;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps;
+using DSAExperimentation.Transitions.Allocation;
 
 namespace DSAExperimentation.Experiments.Families.Allocation;
 

@@ -1,4 +1,4 @@
-using DSAExperimentation.Domain.Mathematics.Topology;
+using DSAExperimentation.Relations.Graphs.Grids.Surfaces;
 
 namespace DSAExperimentation.Relations.Graphs.Grids;
 
@@ -19,7 +19,7 @@ public readonly record struct GridSize(int Rows, int Cols)
     /// <returns>The grid's row count and its first row's length.</returns>
     public static GridSize Of<TCell>(TCell[][] cells) => new(cells.Length, cells[0].Length);
 
-    // The bounded rectangle's rule (Domain/Mathematics/Surfaces), the surface LeetCode's grids are:
+    // The bounded rectangle's rule (Surfaces/), the surface LeetCode's grids are:
     // an index one step past either edge, in either direction, is off the board, which is what lets
     // a neighbour scan probe past the border unguarded. A board that wraps is another surface.
     /// <summary>Reports whether a cell lies on the board.</summary>

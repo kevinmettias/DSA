@@ -61,18 +61,17 @@ Every data structure in this repo is designed along three independent axes:
 The axes say what a type supplies, and not where it lives. A structure lives under the shape it is
 built from, its operations with it, and a computation lives with the contract it establishes, or
 else with the weakest it requires. The folders are those shapes and contracts, in one tree under
-`Products/`, `Relations/`, `Operations/`, `Transformations/` and `Values/` (§13, §17.2, Program Y).
-`DSAExperimentation/Algorithms/` keeps the computations whose families have not moved there yet.
+`Values/`, `Products/`, `Relations/`, `Operations/`, `Transformations/`, `Transitions/` and `Recursion/`
+(§13, §17.2, Program Y).
 
 The same rule governs mathematics and the DSA capability layer. A contract is a contract whether it
 is `ISuccessors`, `IMonoid` or `ILinearCode`; what distinguishes them is a declared **role**, never a
 folder or a kind. A **Capability** is a composable strategy-surface dimension with a zero-cost struct
-witness; an **Object** is a computation domain computed over by an engine. The mathematics tree is one
-structural tree under `Domain/Mathematics/`, rooted in the structural primitives `Algebra`,
-`Category`, `Measure`, `Relation` and `Topology`, until Program Y has moved each to the library's own
-roots, as it has the numbers and their algebra; a field name (`Geometry`, `NumberTheory`, ...) is
-provenance in the concept index, never a folder. A witness files beside the contract it satisfies, an
-engine beside the weakest contract it computes over, and refinements nest by composition depth.
+witness; an **Object** is a computation domain computed over by an engine. Mathematics has no tree of its
+own: a lattice is an order, a ring is two operations, a manifold is a space, and each is filed as that, beside
+what the library computes with it. A field name (`Geometry`, `NumberTheory`, ...) is provenance in the concept
+index, never a folder. A witness files beside the contract it satisfies, an engine beside the weakest contract
+it computes over, and refinements nest by composition depth.
 
 A **sequence is a derived concept, not a sibling of a graph**: it is a rooted functional graph whose
 successor relation is unary and partial (at most one successor) with a distinguished start. Unary
@@ -602,8 +601,7 @@ This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#12
 ## 13. Physical layout
 
 Every file in `DSAExperimentation/` lives under a root of Program Y's tree — `Values/`,
-`Products/`, `Relations/`, `Operations/` or `Transformations/` — or in `Domain/`, `Mechanisms/` or
-`Algorithms/`, and `DSAExperimentation.Tests/` mirrors them all (§7). The tiers above the library —
+`Products/`, `Relations/`, `Operations/`, `Transformations/`, `Transitions/` or `Recursion/` — or in `Domain/`, and `DSAExperimentation.Tests/` mirrors them all (§7). The tiers above the library —
 the solutions and the harnesses — live in projects of their own (§17).
 
 - **Every tier is organized by abstraction depth** (owner ruling 2026-12-05). A folder is a
@@ -641,23 +639,24 @@ the solutions and the harnesses — live in projects of their own (§17).
   counting at the depth of the folder that declares it - and taking what no constraint can state,
   such as what a computation establishes, from a table that gives its reason; it judges placement, not
   correctness, and stays apart from `DepthLayoutTests`.
-- **`Algorithms/` keeps the computations whose families have not moved**, in a folder a subject.
-  `Search/` holds the searches over a state space.
-- **`Mechanisms/` groups by family** (`Caches/`, `Allocation/`, `Timed/`), the families' own
-  refinements beneath (`Allocation/Arenas/`).
-- **`Domain/` groups by subject** (`Mathematics/`, `Games/`, `Language/`, `Computing/`,
-  `Devices/`, `Science/`) and nests by depth where a subject's contracts refine one another. In
-  `Mathematics/Algebra/` a group is a monoid whose elements have inverses, so `Monoids/Groups/`
-  sits beneath `Monoids/` and the permutation groups beneath that (`Monoids/Groups/Permutations/`);
-  `Semirings/`, two monoids rather than a refinement of one, sits beside it. A witness lives under
-  the deepest contract it implements (`Addition` in `Groups/`, `Minimum` in `Monoids/`, the path
-  notations in `Computing/Paths/`). A refinement that adds only a law or a member stays in its
-  contract's folder (`ICommutativeMonoid` in `Monoids/`, `ISudokuGrid` beside the region partitions
-  in `Games/Sudoku/`); one that is a family of its own gets a subfolder, as the permutation groups
-  do and as tic-tac-toe, the 3,3,3 game, does beneath the m,n,k games
+- **`Transformations/` takes one thing to another of the same kind or of another**: `Sorting/`, `LinearMaps/`,
+  `RealFunctions/`, `ComplexFunctions/` and `Codes/`, whose results can be read back.
+- **`Transitions/` holds a state and the rule that moves it on**: `Allocation/`, `Retention/`, `RateLimiters/`,
+  `Scheduling/`, `Histories/`, `Games/`, `VectorFields/`, `Protocols/` and `Online/`.
+- **`Recursion/` holds answers built from answers to smaller cases**: `Recurrences/`, `Backtracking/` and
+  `BranchAndBound/`.
+- **`Operations/` nests by what a law adds**: a group is a monoid whose elements have inverses, so
+  `Monoids/Groups/` sits beneath `Monoids/`; `Semirings/`, two monoids rather than a refinement of one, sits
+  beside it, with `Rings/` and `Fields/` beneath. A witness lives under the deepest contract it implements
+  (`Addition` in `Groups/`, `Minimum` in `Monoids/`). A refinement that adds only a law or a member stays in
+  its contract's folder (`ICommutativeMonoid` in `Monoids/`). `Modules/` holds what a ring acts on, and
+  `Measures/` what adds up over disjoint sets: probability, entropy and estimates.
+- **`Domain/` groups by subject** (`Games/`, `Language/`, `Computing/`, `Devices/`, `Media/`, `Science/`), because
+  facts about the world are a real boundary, and nests by depth where a subject's contracts refine one another.
+  One that is a family of its own gets a subfolder, as tic-tac-toe, the 3,3,3 game, does beneath the m,n,k games
   (`Games/PositionalGames/InARow/TicTacToe/`). A subject whose contracts do not refine one another
-  (`Metrics/`, `Constraints/`, `Games/Chess/`) stays flat.
-  `Scan`, a sequence's running combinations under a monoid, stays with the monoids rather than in
+  (`Games/Chess/`) stays flat.
+  `Scan`, a sequence's running combinations under a monoid, stays with the aggregations rather than in
   `Products/Sequences/Scans/`: the monoid is what defines it (N149), and `PrefixSums` builds on
   it.
 
@@ -679,7 +678,7 @@ of a type it holds. The seven reorgs before this one are recorded in
 ### 13.1 Namespace mapping rule
 
 Namespaces mirror the physical path throughout: insert the family (`Products.`, `Relations.`,
-`Mechanisms.`, `Domain.`) immediately after `DSAExperimentation.`, then follow the rest of the path
+`Transitions.`, `Domain.`) immediately after `DSAExperimentation.`, then follow the rest of the path
 exactly. The test project mirrors the library's paths under `DSAExperimentation.Tests.`, and the
 benchmark categories follow the namespaces, every prefix a category of its own, so a filter can name
 any depth (`Relations.Graphs.Acyclic.Forests.Trees` selects every tree benchmark).
@@ -729,25 +728,25 @@ the contract and to none of them. `Sorting` is in `Transformations/`, because wh
 rearrangement. Every Operations type hardwired to one Representation (§5 step 7, §13.5) is with that
 Representation.
 
-The folder and type inventories are in [ARCHITECTURE-INVENTORY.md](ARCHITECTURE-INVENTORY.md#133-products-operations-transformations-and-values)
+The folder and type inventories are in [ARCHITECTURE-INVENTORY.md](ARCHITECTURE-INVENTORY.md#133-products-operations-transformations-transitions-recursion-and-values)
 and [its table of the relations](ARCHITECTURE-INVENTORY.md#133-relations-folders-and-types).
 
 
-**`Algorithms/`** keeps the computations whose families have not moved. `Search/` holds the searches
-over a state space, and the W-family engines live under the structural shape they compute over.
-Engines over mathematical contracts live beside the weakest contract they compute over in the
-`Domain/Mathematics/` structural tree, not in mirrored `Algorithms/` subject folders.
+**`Operations/`** holds what combines values, by the laws it keeps: `Monoids/` with the groups, `Semirings/` with the
+rings and fields, `Modules/` with the algebras, Lie algebras and representations built on them, and `Aggregation/`, what
+may be asked of a combined value. `Measures/` gives a combined value to parts of a whole, so distributions, entropy,
+estimates and tests are there.
 
-The Algorithms folder and type inventory is in [ARCHITECTURE-INVENTORY.md](ARCHITECTURE-INVENTORY.md#133-algorithms-folders-and-types).
+**`Transformations/`, `Transitions/` and `Recursion/`** hold what is defined by what it does to a value and
+not by the shape it is kept in. A linear map is known by what it does to a vector, so `Transformations/LinearMaps/`
+holds the maps, dense, sparse and shifted, with their factorizations, spectra and iterative solvers beneath.
+Permutations, sorting and codes are the others.
+`Transitions/` holds state its caller owns. Under `Retention/`, `Allocation/`, `RateLimiters/` and `Scheduling/` the rule
+is one the caller can observe (§17.6b). Under `Games/` a move is chosen, and under `VectorFields/` the step is as small
+as the accuracy asks. `Machines/`, `Chains/`, `DecisionProcesses/` and `Protocols/` differ in what decides the next state.
+`Recursion/` holds the engines that run a recurrence or a search the caller describes.
 
-
-**`Mechanisms/`** holds state its caller owns, kept to a policy the caller can observe (§17.6b),
-grouped by family as the other tiers are by depth: `Caches/` (the recency, frequency, policy and
-timed caches), `Allocation/` (identities and space handed out and taken back, with `Arenas/`
-beneath for generational handles), `Timed/` (entries that lapse: deadlines, expiring sets, leases),
-`RateLimiters/` and `Navigation/`:
-
-The Mechanisms folder and type inventory is in [ARCHITECTURE-INVENTORY.md](ARCHITECTURE-INVENTORY.md#133-mechanisms-folders-and-types).
+Their inventory is in [ARCHITECTURE-INVENTORY.md](ARCHITECTURE-INVENTORY.md#133-products-operations-transformations-transitions-recursion-and-values).
 
 
 **`Relations/`** holds the graphs, every kind of tree, and the orders and partitions they answer for (Program Y,
@@ -755,15 +754,17 @@ batch 4). A structure lives under the shape it is built from, one condition a fo
 `Forests/`, `Trees/`, `Binary/`. A heap is under the shape its elements are kept in, a search tree under the binary
 trees, with what balance and what a subtree summary add in folders of their own. `Positional/` beside a shape holds
 the positional graph proved to have it. What several shapes answer lives in `Orders/` and `Equivalences/`.
+`Graphs/` also has what is a graph with more said about its arrows: automata, Kripke frames, and the categories, whose
+arrows compose. `Spaces/` has what a distance or a neighbourhood gives: lattices of points, norms, convex sets,
+manifolds and complexes. `Structures/` has the finite structures a formula is read in, and `Constraints/` what a
+constraint solver searches.
 
 The Relations folder and type inventory is in [ARCHITECTURE-INVENTORY.md](ARCHITECTURE-INVENTORY.md#133-relations-folders-and-types).
 
 
-**`Domain/`** holds what problems say about their world (§17.6) and the mathematics structural tree.
-`Domain/Mathematics/` has exactly five primitive roots — `Algebra`, `Category`, `Measure`, `Relation`
-and `Topology` — organized by refinement and composition depth rather than by field; contracts,
-witnesses and engines co-locate at the weakest contract an engine computes over. Field names are
-recorded as provenance in the concept index, never as folders:
+**`Domain/`** holds what problems say about their world (§17.6): games, language, science with economics,
+devices, media and computing. What is true of any structure of a kind is not a fact about the world, so the
+mathematics is in the other families, under the shape or the contract it speaks of.
 
 The Domain folder and type inventory is in [ARCHITECTURE-INVENTORY.md](ARCHITECTURE-INVENTORY.md#133-domain-folders-and-types).
 
@@ -834,14 +835,13 @@ structures could not read the family of algorithms. Any family may read any othe
 `HammingDistances` (§17.6) in `Relations/Graphs/ShortestPaths/Hamming/`, and `CompressedCoordinates`
 (§19.3) in `Products/Sequences/Searching/`.
 
-The mathematics contract/engine boundary follows the same placement rule in its hybrid form. A
-mathematics contract's role — Value witness (composable, zero-cost struct witness) or Reference object (domain
+The boundary between a mathematical contract and an engine follows the same placement rule. A
+contract's role — Value witness (composable, zero-cost struct witness) or Reference object (domain
 computed over) — is declared, not foldered. The contract and its witness file at their structural
-node (refinement nests; a composition sits at the depth of its deepest part); an engine files beside
-the weakest contract it computes over rather than in a mirror subject folder; and the
-`Domain/Mathematics/` tree has only the five primitive roots. No subject or contract is duplicated
-across `Domain/Mathematics/` and `Algorithms/`, and no folder may read itself back through another
-tier (§17.2). The Program V layout guards in `DSAExperimentation.Tests/Architecture` hold these rules.
+node (refinement nests; a composition sits at the depth of its deepest part), and an engine files beside
+the weakest contract it computes over. No contract is declared in two families, and no folder may read itself back
+through another family (§17.2). The Program V layout guards in `DSAExperimentation.Tests/Architecture` hold
+these rules.
 
 ### 13.6 A folder is named for what its types are: `Sequences/`
 
@@ -921,9 +921,9 @@ This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#15
 
 This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#152-free-cycle-detection-unlike-checkedfolds-recursion-path-set).
 
-### 15.3 When an `Algorithms/` folder and its class share a name
+### 15.3 When a folder and its class share a name
 
-This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#153-when-an-algorithms-folder-and-its-class-share-a-name).
+This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#153-when-a-folder-and-its-class-share-a-name).
 
 ## 16. Worked example: `BellmanFord` and `AllPairsShortestPaths`
 
@@ -956,7 +956,7 @@ This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#16
 ## 17. The tiers above Operations: mechanisms, domain, solutions and harnesses
 
 §1–§16 describe the library's structures and the computations over them. This section adds what is
-built on them — the `Mechanisms/` and `Domain/` families in the same library, the LeetCode solutions,
+built on them — the mechanisms under `Transitions/` and the `Domain/` family in the same library, the LeetCode solutions,
 and the harnesses that test and measure them — and the rules that keep each tier to its own job.
 
 ### 17.1 Why a solution is written once, in a tier of its own
@@ -985,15 +985,13 @@ are tier rules rather than naming conventions.
 Bottom to top. The families of the library read one another, by the rule below the table, and every
 project above them reads the library and nothing above itself. "Tier 1" and "tier 2" are what code
 across the repo calls a structure and a computation. Both are in one tree now, where a structure sits
-under the shape it is built from and a computation with its contract; `Algorithms/` is the root that
-tree has not emptied yet:
+under the shape it is built from and a computation with its contract:
 
 | Tier | Location | Holds |
 | --- | --- | --- |
-| 1. Structures, 2. Computations | `DSAExperimentation/{Products,Relations,Operations,Transformations,Values}/**` | Structures by the shape they are built from, one condition at a time, and computations by their contract (Program Y). `Products/Sequences/` holds values told apart by position. `Relations/Maps/` holds values kept for a key, `Relations/Orders/` what an order lets one ask, and `Relations/Graphs/` the graphs, from any graph down to a binary tree: `Graphs/Acyclic/Forests/Trees/Binary/` holds the chain from a directed graph to a right-to-left binary tree (proof A), and `Graphs/` the one weighted step a Markov chain, a weighted automaton and a matrix application all take (proof B). `Operations/` holds what a computation can ask of an operation: a range query's contract, and an operation's laws, from a combine alone through monoids and groups to semirings, rings and fields, exact or up to rounding (proof E). `Transformations/Sorting/` rearranges, and `Transformations/Permutations/` holds the permutations. `Values/Numbers/` holds the numbers, from integers made of machine words to complex numbers, with how each is stored and written |
-| 2. Computations not moved yet | `DSAExperimentation/Algorithms/**` | §2's third axis, for the families batch 4 has not reached |
+| 1. Structures, 2. Computations | `DSAExperimentation/{Products,Relations,Operations,Transformations,Transitions,Recursion,Values}/**` | Structures by the shape they are built from, one condition at a time, and computations by their contract (Program Y). `Products/Sequences/` holds values told apart by position. `Relations/Maps/` holds values kept for a key, `Relations/Orders/` what an order lets one ask, `Relations/Constraints/` what several variables must satisfy together, and `Relations/Graphs/` the graphs, from any graph down to a binary tree: `Graphs/Acyclic/Forests/Trees/Binary/` holds the chain from a directed graph to a right-to-left binary tree (proof A), and `Graphs/` the one weighted step a Markov chain, a weighted automaton and a matrix application all take (proof B). `Operations/` holds what a computation can ask of an operation: a range query's contract, and an operation with its laws exact or up to rounding (proof E). `Transformations/` takes one thing to another, `Transitions/` moves a state on, `Recursion/` builds an answer from smaller ones, and `Values/Numbers/` holds the number types and what their arithmetic promises |
 | 3. Domain | `DSAExperimentation/Domain/**` | What a problem says about its world, pulled out of the problems that say it: models, rules, constants (§17.6) |
-| Mechanisms | `DSAExperimentation/Mechanisms/**` | State run by a rule of its own that the caller observes — dropping what no caller named, or handing out what the caller never stored: the LRU and LFU caches, keys that expire, and an allocator of the smallest free number (§17.6b) |
+| Mechanisms | `DSAExperimentation/Transitions/{Allocation,Histories,RateLimiters,Retention,Scheduling}/**` | State run by a rule of its own that the caller observes — dropping what no caller named, or handing out what the caller never stored: the LRU and LFU caches, keys that expire, and an allocator of the smallest free number (§17.6b) |
 | 4. LeetCode solutions | `DSAExperimentation.LeetCode.Solutions/**`, and at its root `DSAExperimentation.LeetCode/**` (own projects) | One folder per problem, every strategy for it; at the root, LeetCode's own notation and answer rules (§17.11) |
 | 5. Harnesses | `DSAExperimentation.Tests/**` (the library's tiers), `DSAExperimentation.LeetCode.Solutions.Tests/**` and `DSAExperimentation.LeetCode.Tests/**` (tier 4), `DSAExperimentation.Benchmarks/**`, `DSAExperimentation.Benchmarks.Generators/**`, which writes the catalog benchmark classes at build time, and `DSAExperimentation.LeetCode.Harness/**`, what both harnesses share to run and judge the catalog's cases and to compare answers (§17.13) | Assertions and measurement, nothing else |
 | LeetCode catalog | `DSAExperimentation.LeetCode.Catalog/**` (own project), written only by `DSAExperimentation.LeetCode.Catalog.Sync` | What LeetCode says about each covered problem, and every case a harness runs on it, as a checked-in snapshot (§17.12). It reads no tier, and only harnesses read it |
@@ -1002,22 +1000,21 @@ tree has not emptied yet:
 Domain is a peer of the structures and the computations, not a tier above them. The owner ruled it as
 fundamental as they are (2026-11-01). A triangle's angles, a die's faces and a keypad's letters
 hold whichever structure represents them and whichever algorithm computes with them (§17.6), so
-nothing about Domain depends on the tiers below it. Within Domain, `Domain/Mathematics/` is the one
-structural mathematics tree rooted in `Algebra`, `Category`, `Measure`, `Relation` and `Topology`;
-its contracts, witnesses and engines follow the declared-role hybrid rule (§13.5), and no field name
-or mirrored subject folder survives there.
+nothing about Domain depends on the tiers below it. Mathematics is not part of Domain: its contracts,
+witnesses and engines are in the structural families by the declared-role rule (§13.5), and no field name or
+mirrored subject folder survives there.
 
 **The families read one another, and their folders form no cycle across families** (owner,
-2026-12-24, Program Y). Algorithms, Domain, Mechanisms, Operations, Products, Relations,
-Transformations and Values are families and not a stack: a structure defined by what sets it apart from its parent uses
+2026-12-24, Program Y). Domain, Operations, Products, Recursion, Relations, Transformations,
+Transitions and Values are families and not a stack: a structure defined by what sets it apart from its parent uses
 that parent, wherever the parent sits. One rule is left to hold them apart. A folder may not read itself back through another
 family, because a folder that does has split one subject in two, and neither half is the family the
 other reads. `LayeringTests` and `FolderCycles` check it (§17.6a).
 
-**Algorithms and domain code may use a mechanism** (owner, 2026-12-24), as a mechanism may compose any
-structure, algorithm or domain fact. The cycle check covers `Mechanisms/` like every other family.
-Whether Operations, Products, Relations, Transformations and Values may use one is not decided yet, and
-`LayeringTests` refuses it until it is. Nothing below the harness touches the machine
+**Domain code, recursions and transitions may use a mechanism** (owner, 2026-12-24, who allowed it to algorithms and
+domain code), as a mechanism may compose any structure, algorithm or domain fact. The cycle check
+covers `Transitions/`, where the mechanisms are, like every other family. Whether Operations, Products, Relations, Transformations and Values may use
+one is not decided yet, and `LayeringTests` refuses it until it is. Nothing below the harness touches the machine
 (§17.6c). The matrix of permitted reads that came before, its two exceptions, and the one rule that
 briefly outlived it are in [ARCHITECTURE-HISTORY.md](ARCHITECTURE-HISTORY.md) §17.2.
 
@@ -1073,7 +1070,7 @@ wider bound. Where two problems share only a baseline, the problem it was writte
 
 Anything else two folders would share is general, and it goes below the problems rather than into
 whichever folder needed it first: a structure or an algorithm to tiers 1–2 by §17.6's axes
-(Andrew's monotone chain is `Algorithms/Geometry/ConvexHull`, and the time-dependent grid search
+(Andrew's monotone chain is `Relations/Spaces/ConvexHull`, and the time-dependent grid search
 LC 2577 and LC 3341 share is `Relations/Graphs/ShortestPaths/Grids/GridEarliestArrival`), a fact about
 the world both problems describe to Domain (§17.6), and a LeetCode convention to this tier's root
 (`LeetCodeIntervals.SortedByEnd` is the end order LC 435 and LC 452 both sweep). Two kinds of likeness stay where they are. When two problems share an algorithm that
@@ -1142,7 +1139,8 @@ So a baseline may read what the library *states*, and may not use what it *imple
   template, and its configuration of the suite beside the template's: `TwoFieldBitTrieTests` and
   `BitTrieSetTests` both derive from `MaxXorSetContractTests` (§13.9).
 - **It may not use an implementation.** A type or member of any family but `Domain`, `Operations` and
-  `Values`, which state what every arm reads alike, is one unless it is a contract, a constant or an
+  `Values`, which state what every arm reads alike, and of the few folders `RepositoryTiers` lists because they only
+  state facts, such as the steps of a grid, is one unless it is a contract, a constant or an
   enum. A container, an engine, a mechanism or a layout witness is the library doing the work, and a
   baseline that used one would no longer be the simple form.
 - **Its input is the caller's choice.** The container the harness hands it may be a repo type, and so
@@ -1230,26 +1228,22 @@ library-against-library comparison each was written for still stands.
   contents, usable by anything with that shape — it lives under that shape.
 - If it is an **Operations**/strategy witness, it lives with the contract it states.
 - What a problem statement **fixes about its world** — a model (a lock, a board), a rule, a
-  constant, a notation the world itself uses — is `Domain/`, filed by field and subject
-  (`Domain/Devices/Locks`, `Domain/Mathematics/Geometry`) and tested once at the mirrored path under
+  constant, a notation the world itself uses — is `Domain/`, filed by subject
+  (`Domain/Devices/Locks`) and tested once at the mirrored path under
   `DSAExperimentation.Tests/Domain/`. Not "a shape that happens to have been introduced for one
   problem"; a shape is tier 1 or 2 by the first two rules.
 
-**A mathematical topic is split by register, not duplicated,** until Program Y moves it. Its objects,
-facts and capabilities are `Domain/` (`Domain/Mathematics/Geometry`'s `EuclideanPlane`); its engines —
-the computations over them, generic over a capability or composing
-one — are `Algorithms/` (`Algorithms/Geometry`, `Algorithms/Matrices`). The numbers and their algebra
-have moved, and there the split is gone: a law sits in `Operations/`, a number in `Values/Numbers/`,
-and a computation beside the law or the number it needs, as `ModularInverse` beside `IPrimeModulus`
-and `Primality` beside `Primes`. The same topic name appears in both tiers by design, once per
-register, and the concept index joins the two; this is §13.5's engine rule applied to a mathematical
-subject, not a seam.
+**Mathematics is not a subject with a folder** (Program Y). A law sits in `Operations/`, a number in
+`Values/Numbers/`, an order, a graph or a space in `Relations/`, and a linear map in `Transformations/`;
+and a computation sits beside the law, the number or the shape it needs, as `ModularInverse` beside
+`IPrimeModulus` and `Primality` beside `Primes`. The concept index joins what one field of study
+uses from several of them.
 
 How many problems share a type is a *sharing* test, not a classification test: it says the type
 must not be duplicated, and nothing about which tier it belongs to. "Edge = differs in exactly one
 position" is a shape rule exactly like `GridTopology`'s "edge = 4 orthogonal neighbours", so the
 Hamming graph is tier 1 however many problems use it; a weighted grid is the sibling of `Grid` and
-sits beside it; a heuristic implements `IPathHeuristic`, an `Algorithms/` contract, and sits beside
+sits beside it; a heuristic implements `IPathHeuristic`, a contract of the shortest paths, and sits beside
 `ZeroHeuristic`.
 
 `HammingDistances` finds shortest paths, so it is in `Relations/Graphs/ShortestPaths/Hamming/`, as
@@ -1294,15 +1288,15 @@ about LeetCode rather than about any problem's world, and one problem's own spel
   outside any particular math problem or fact". An algorithm serves many mathematical problems, and
   problems outside mathematics, so it is not confined to one mathematical category. A mathematical
   problem can be solved by many algorithms, and "the truth or invariants still holds among all". So
-  a procedure with interchangeable implementations of different cost is `Algorithms/`, and what
-  every such implementation must agree on is `Domain/`.
+  a procedure with interchangeable implementations of different cost sits under the contract it answers, and what
+  every such implementation must agree on is that contract, or a fact in `Domain/`.
 
 **Where the domain models are today:**
 
 The Domain folder inventory is in [ARCHITECTURE-INVENTORY.md](ARCHITECTURE-INVENTORY.md#176-domain-models).
 
 
-Their tests mirror them in `DSAExperimentation.Tests/Domain/{Computing/Binary,Computing/FloatingPoint,Computing/Paths,Devices/Compass,Devices/Locks,Devices/Telephone,Games/Chess,Games/Dice,Games/Life,Games/PositionalGames,Games/PositionalGames/InARow,Games/PositionalGames/InARow/TicTacToe,Games/SlidingPuzzle,Games/Sudoku,Games/Turns,Games/Zuma,Language,Language/English,Language/English/NumberNames,Language/English/NumberNames/Composition,Language/English/NumberNames/Ordinals,Language/English/NumberNames/Readings,Language/English/NumberNames/Scales,Language/English/Orthography,Language/English/Phonology,Language/Phonetics,Language/Phonetics/Consonants,Language/Phonetics/Vowels,Language/Scripts/Latin,Mathematics/Combinatorics/ExactCovers,Mathematics/Combinatorics/LatinSquares,Mathematics/GameTheory,Mathematics/Geometry,Mathematics/Lattices,Mathematics/Metrics,Mathematics/Polyominoes,Mathematics/Polyominoes/Equivalences,Mathematics/Polyominoes/Tilings,Mathematics/SetTheory,Mathematics/Surfaces,Mathematics/Surfaces/Gluings,Science/Dna,Science/Time,Science/Time/Calendars}/`. The
+Their tests mirror them folder by folder under `DSAExperimentation.Tests/Domain/`. The
 domain knowledge still written inside individual problem folders moves here problem by problem
 (§17.10).
 
@@ -1353,8 +1347,8 @@ express is the boundary that remains: the library references no project and no p
 name it can write is its own, and `TheLibrary_DependsOnNoProjectOrPackage` holds it to that.
 
 The test reads each file's code, with comments and string literals blanked, not only its `using`
-lines. A fully qualified `DSAExperimentation.Algorithms.X`, a `using static` or alias, and a
-partially qualified `Algorithms.X` all count as references. The partial form needs no `using`
+lines. A fully qualified `DSAExperimentation.Products.X`, a `using static` or alias, and a
+partially qualified `Products.X` all count as references. The partial form needs no `using`
 because it resolves the same way inside any `DSAExperimentation` namespace. Global usings are
 judged more strictly, because they put a namespace in scope for every tier at once. That covers a
 `global using` directive in any of the project's files and a `<Using>` item in any build file
@@ -1363,7 +1357,7 @@ MSBuild reads for the project: its project file, a `Directory.Build` file, or
 management is on. A global using may name no family. It would put that family in scope for every
 file with nothing in any file's code to show the read, so the cycle check below could not see it. All
 of this reads a family off the namespace a name is written in, so
-every file must also declare its namespace inside its own family: a type an `Algorithms/` file
+every file must also declare its namespace inside its own family: a type a `Products/` file
 declared in a `Relations` namespace, in the root namespace or in none would reach `Relations` files by
 its simple name, with no family written anywhere for the test to read.
 
@@ -1375,7 +1369,7 @@ from the same references:
   an enclosing namespace's types with no `using`, so no text would show that read.
 
 `FolderCycles` then fails each read across families whose folder reaches its reader again, and
-states the cycle. A cycle inside one family is left alone. Algorithms' walks, traversals and
+states the cycle. A cycle inside one family is left alone. The graphs' walks, traversals and
 reductions form one today, and it splits no subject across families.
 
 ### 17.6b Mechanisms: a rule of their own that the caller observes
@@ -1390,7 +1384,7 @@ effect the caller observes: it drops something no caller operation named — evi
 lapsed past a time-to-live — or it hands out a value the caller never put in.
 
 `LruCache` and `LfuCache` are mechanisms: `Set(k3)` names k3 and drops k1. With `ICache`, the
-contract LeetCode's two cache problems are driven through, they make up `Mechanisms/Caches`, and
+contract LeetCode's two cache problems are driven through, they make up `Transitions/Retention/Caches`, and
 `PolicyCache` composes an `IEvictionPolicy` (`FifoEvictionPolicy`, `RandomEvictionPolicy` and `MruEvictionPolicy` ship as three) where the two
 specialized forms hardwire their rules.
 `ExpiringSet` is one too: a key lapses when its time-to-live runs out, and no caller operation
@@ -1428,9 +1422,9 @@ instead would be evicting, and so a mechanism. `Memoizer` is not one either — 
 discarded when the call returns — and nor is `MonotonicDeque`, whose dominance drop is its window
 order deciding what the front can reach, with the caller naming the window through `EvictBefore`.
 
-Mechanisms is a family beside the others (§17.2). A mechanism may compose any structure or algorithm
-and read any of Domain's facts, and an algorithm or domain code may use a mechanism, as long as the
-two folders do not end up reading each other; for the other families this is open. What uses one takes on its rule: the
+The mechanisms are under `Transitions/`, beside the other families (§17.2). A mechanism may compose any structure or
+algorithm and read any of Domain's facts, and `LayeringTests` says which families may use one, as long as the
+two folders do not end up reading each other. What uses one takes on its rule: the
 effect the caller observes is then part of that type's own contract, and its summary says so. Design problems that bury a mechanism under their rules
 contribute it here when the problem is split (§17.6, §17.10), as LC 1797 gave up its expiry and LC
 1845 and LC 2336 their allocator. There is no tier for code that holds part of the machine itself;
@@ -2057,8 +2051,8 @@ by construction (§18.5), and over benchmark size lists.
 
 ### 18.3 What is covered, and how a nested type is named
 
-Every source file under `Products/`, `Relations/`, `Operations/`, `Transformations/`, `Values/` and
-`Algorithms/` that declares behaviour of its own has
+Every source file under `Products/`, `Relations/`, `Operations/`, `Transformations/`, `Transitions/`,
+`Recursion/` and `Values/` that declares behaviour of its own has
 its test file at the mirrored path, and no `check-test-coverage` waiver covers either tier. The
 files without one are contracts, node and record types, and constant holders, whose behaviour is
 their implementers' and users' to test. A test file is named after the one type it tests, never
@@ -2092,13 +2086,13 @@ unbound name answers with an error symbol and hides the reference a rule asked a
   and their folders may form no cycle across families (`FolderGraph`, `FolderCycles`), whether the
   read is written in a `using` directive or inline in the code. Operations, Products, Relations,
   Transformations and Values read no mechanism while that is undecided. A global using may name no family
-  (§17.6a). Every file of the project must sit in a family folder — `Algorithms/`, `Domain/`,
-  `Mechanisms/`, `Operations/`, `Products/`, `Relations/`, `Transformations/` or `Values/` — so a folder no rule
+  (§17.6a). Every file of the project must sit in a family folder — `Domain/`, `Operations/`,
+  `Products/`, `Recursion/`, `Relations/`, `Transformations/`, `Transitions/` or `Values/` — so a folder no rule
   judges fails instead of passing unread. Each file must also declare its namespace inside its own family, since every
   reference is read by the family its
   namespace names. The library references no project and no package, so every name it can write is
   its own. A root of Program Y's tree becomes a family as the first code is written in it, and
-  `DataStructures/` stopped being one when its last file moved. The LeetCode solutions have no row: they are a project of their
+  `DataStructures/`, `Algorithms/` and `Mechanisms/` stopped being one when their last file moved. The LeetCode solutions have no row: they are a project of their
   own, so nothing they reference sits in the library beside them, and a row for them could never
   fail.
 - **§17.7's "a harness holds assertions and workload sizing"** — `Tier5WitnessTests`. A type that
@@ -2262,7 +2256,7 @@ would make the whole structure harder to study.
 constraint satisfaction, discrete state-transition systems, combinatorial removal games, deadline
 management. A model states what a solution must satisfy, and the algorithms that solve it sit beside
 it (Algorithm X beside exact cover). They are not a tier: each is placed by §17.6's and §17.10's
-rules, the problem usually in `Domain/Mathematics` and its solvers in `Algorithms/`. A LeetCode
+rules, a constraint and its solvers usually under `Relations/Constraints/`. A LeetCode
 problem keeps its own formulation, configuration and reduction in its folder, and an invented world
 stays there too (§17.6), though a general model beneath it may be extracted when it has an
 independent definition, laws and behaviour testable without the problem. A model is extracted
@@ -2656,7 +2650,7 @@ command (§21.8), so the export exists while the move itself remains Study Lab's
 What to study next is worked out from the same log (`StudyPlan`, shown by `Generated/Study/next.md`).
 A concept is ready once every concept it requires, refines, composes or represents is mastered, and of
 the ready ones the plan starts with the one that the most others wait for. An attempt is graded from
-the log's answers, and the SM-2 rule of `Mechanisms/Scheduling/` turns the grades into the day the
+the log's answers, and the SM-2 rule of `Transitions/Scheduling/` turns the grades into the day the
 concept comes back. Two passes on different days, the last a good one, make a concept mastered; a
 failed review takes that away again, and closes the concepts behind it. The page names days and never
 says what is overdue, so that it is the same whenever it is generated. The `next` command does.

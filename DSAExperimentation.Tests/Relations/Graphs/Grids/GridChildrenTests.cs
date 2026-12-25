@@ -1,5 +1,5 @@
-using DSAExperimentation.Domain.Mathematics.Topology;
 using DSAExperimentation.Relations.Graphs.Grids;
+using DSAExperimentation.Relations.Spaces.Lattices;
 
 namespace DSAExperimentation.Tests.Relations.Graphs.Grids;
 

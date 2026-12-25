@@ -12,7 +12,6 @@ internal readonly record struct RelationshipEnd
     private const string SolutionsAssemblyName = "DSAExperimentation.LeetCode.Solutions";
     private const string SolutionsNamespace = "DSAExperimentation.LeetCode.Solutions";
     private const string DomainNamespace = "DSAExperimentation.Domain";
-    private const string DomainMathematicsNamespace = "DSAExperimentation.Domain.Mathematics";
     private const string UnknownKindMessage = "Unknown relationship end kind.";
     private const string NoMethodMessage = "A strategy end names its method.";
 
@@ -55,7 +54,7 @@ internal readonly record struct RelationshipEnd
         if (!LibraryTiers.IsLibraryType(libraryType) || IsAModelOfTheWorld(libraryType))
         {
             throw new ArgumentException(
-                $"{FullNameOf(libraryType)} is not a type of the library, or is a Domain model outside Domain Mathematics.",
+                $"{FullNameOf(libraryType)} is not a type of the library, or is a Domain model.",
                 nameof(libraryType));
         }
 
@@ -113,9 +112,8 @@ internal readonly record struct RelationshipEnd
         return new(RelationshipEndKind.DomainModel, domainType, null);
     }
 
-    // Domain holds the models of a problem's world and, still, the mathematics the library is built on.
-    private static bool IsAModelOfTheWorld(Type type) =>
-        IsIn(type, DomainNamespace) && !IsIn(type, DomainMathematicsNamespace);
+    // Domain holds the models of a problem's world, and nothing the library is built on.
+    private static bool IsAModelOfTheWorld(Type type) => IsIn(type, DomainNamespace);
 
     private static bool IsSolutionType(Type type) =>
         type.Assembly.GetName().Name == SolutionsAssemblyName && IsIn(type, SolutionsNamespace);

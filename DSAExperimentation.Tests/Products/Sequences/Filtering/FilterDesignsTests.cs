@@ -1,5 +1,5 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Harmonic;
 using DSAExperimentation.Products.Sequences.Filtering;
+using DSAExperimentation.Transformations.LinearMaps.Fourier.Windows;
 
 namespace DSAExperimentation.Tests.Products.Sequences.Filtering;
 

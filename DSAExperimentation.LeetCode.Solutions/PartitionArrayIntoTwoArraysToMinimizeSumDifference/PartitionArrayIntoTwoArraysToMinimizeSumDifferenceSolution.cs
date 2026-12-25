@@ -1,6 +1,6 @@
-using DSAExperimentation.Algorithms.Search.Backtracking;
 using DSAExperimentation.Products.Sequences;
 using DSAExperimentation.Products.Sequences.Searching;
+using DSAExperimentation.Recursion.Backtracking;
 using DSAExperimentation.Transformations.Sorting;
 
 namespace DSAExperimentation.LeetCode.Solutions.PartitionArrayIntoTwoArraysToMinimizeSumDifference;

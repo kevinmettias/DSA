@@ -138,7 +138,7 @@ which guarantee it assumes and why the input supplies it.
 
 ### represents
 
-- Declared: [Memoized recurrence](MemoizedRecurrence.md) represents [DAG fold](DagFold.md) — DSAExperimentation/Algorithms/Search/DynamicProgramming/Memoizer.cs
+- Declared: [Memoized recurrence](MemoizedRecurrence.md) represents [DAG fold](DagFold.md) — DSAExperimentation/Recursion/Recurrences/Memoizer.cs
 
 Every edge between concepts: [the concept graph](../Relationships/README.md).
 
@@ -150,7 +150,7 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 - to: Memoized recurrence
 - kind: representation
 - implementations realizing DAG fold: `DSAExperimentation.Relations.Graphs.Acyclic.Folding.DagFold`
-- implementations realizing Memoized recurrence: `DSAExperimentation.Algorithms.Search.DynamicProgramming.Memoizer`, `DSAExperimentation.Algorithms.Search.DynamicProgramming.DenseMemoizer`, `DSAExperimentation.Algorithms.Search.DynamicProgramming.Tabulation`, `DSAExperimentation.Algorithms.Search.DynamicProgramming.RollingTabulation`
+- implementations realizing Memoized recurrence: `DSAExperimentation.Recursion.Recurrences.Memoizer`, `DSAExperimentation.Recursion.Recurrences.DenseMemoizer`, `DSAExperimentation.Recursion.Recurrences.Tabulation`, `DSAExperimentation.Recursion.Recurrences.RollingTabulation`
 - evidence: DSAExperimentation.Benchmarks.ProblemSolutions.ClimbingStairsBenchmarks
 
 ### The guarantee added

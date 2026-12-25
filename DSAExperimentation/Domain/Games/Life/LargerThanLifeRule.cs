@@ -1,6 +1,6 @@
 using System.Collections.Immutable;
 using System.Globalization;
-using DSAExperimentation.Domain.Mathematics.Topology;
+using DSAExperimentation.Relations.Spaces.Lattices;
 
 namespace DSAExperimentation.Domain.Games.Life;
 

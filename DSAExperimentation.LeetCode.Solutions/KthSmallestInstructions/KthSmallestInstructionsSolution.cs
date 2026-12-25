@@ -1,5 +1,5 @@
 using System.Text;
-using DSAExperimentation.Algorithms.Search.DynamicProgramming;
+using DSAExperimentation.Recursion.Recurrences;
 
 namespace DSAExperimentation.LeetCode.Solutions.KthSmallestInstructions;
 

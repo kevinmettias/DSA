@@ -1,6 +1,6 @@
-using DSAExperimentation.Domain.Mathematics.Topology;
 using DSAExperimentation.Relations.Graphs.Grids;
 using DSAExperimentation.Relations.Graphs.ShortestPaths;
+using DSAExperimentation.Relations.Spaces.Norms;
 
 namespace DSAExperimentation.Tests.Relations.Graphs.ShortestPaths;
 

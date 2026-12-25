@@ -1,5 +1,5 @@
 using System.Numerics;
-using DSAExperimentation.Domain.Mathematics.Algebra.Modules;
+using DSAExperimentation.Operations.Modules;
 
 namespace DSAExperimentation.Operations.Monoids.Groups.Presentations;
 

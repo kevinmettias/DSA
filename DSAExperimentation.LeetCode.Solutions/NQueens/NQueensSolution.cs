@@ -1,6 +1,6 @@
 using DSAExperimentation.Domain.Games.Chess;
-using DSAExperimentation.Algorithms.Search.Backtracking;
-using DSAExperimentation.Algorithms.Search.ExactCover;
+using DSAExperimentation.Recursion.Backtracking;
+using DSAExperimentation.Relations.Constraints.ExactCovers;
 
 namespace DSAExperimentation.LeetCode.Solutions.NQueens;
 

@@ -1,6 +1,6 @@
-using DSAExperimentation.Algorithms.Search.GameSearch;
 using DSAExperimentation.Experiments.Declarations;
 using DSAExperimentation.Experiments.Families.GameSearch;
+using DSAExperimentation.Transitions.Games;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
 

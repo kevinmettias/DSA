@@ -1,5 +1,3 @@
-using DSAExperimentation.Domain.Mathematics.Relation;
-
 namespace DSAExperimentation.Relations.Orders.PriorityQueues;
 
 /// <summary>The min-heap order: a smaller element outranks a larger one.</summary>

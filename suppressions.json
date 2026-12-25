@@ -66,21 +66,21 @@
     },
     {
       "check": "check-single-letter-name",
-      "path": "DSAExperimentation/Domain/Mathematics/Polyominoes/Tetrominoes.cs",
+      "path": "DSAExperimentation/Relations/Spaces/Lattices/Polyforms/Tetrominoes.cs",
       "reason": "Each preset is named by the letter it is the shape of, which is its name, not an abbreviation: Golomb named the pentominoes F, I, L, N, P, T, U, V, W, X, Y and Z and the free tetrominoes I, O, T, S and L (Polyominoes, 1965), and the Tetris Guideline names its seven pieces I, O, T, S, Z, J and L. A reader of Pentominoes.X or Tetrominoes.T reads the piece's own name, as ChessPiece.Rook reads the rook's; spelling it out (LetterX, XPentomino) would rename the piece to something no source calls it. The letters are properties of a static class, so they are always read qualified by the set they belong to.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-single-letter-name",
-      "path": "DSAExperimentation/Domain/Mathematics/Polyominoes/Pentominoes.cs",
+      "path": "DSAExperimentation/Relations/Spaces/Lattices/Polyforms/Pentominoes.cs",
       "reason": "Each preset is named by the letter it is the shape of, which is its name, not an abbreviation: Golomb named the pentominoes F, I, L, N, P, T, U, V, W, X, Y and Z and the free tetrominoes I, O, T, S and L (Polyominoes, 1965), and the Tetris Guideline names its seven pieces I, O, T, S, Z, J and L. A reader of Pentominoes.X or Tetrominoes.T reads the piece's own name, as ChessPiece.Rook reads the rook's; spelling it out (LetterX, XPentomino) would rename the piece to something no source calls it. The letters are properties of a static class, so they are always read qualified by the set they belong to.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation/Domain/Mathematics/Polyominoes/Polyform.cs",
+      "path": "DSAExperimentation/Relations/Spaces/Lattices/Polyforms/Polyform.cs",
       "reason": "Polyform is a value type, and its public surface is one subject, a set of cells under the lattice's symmetry group: making one (Of), the group's two generators acting on it (Turned, Mirrored), and the orbit and stabilizer of the piece under an equivalence's subgroup (Orientations, SymmetryCount, OrientationCount, Canonical, IsEquivalentTo), each of which reads the same normalized cells through the same private images walk; Equals, GetHashCode and CompareTo are the value protocol a set of polyforms needs. Moving the orbit members to a second type would give it the images walk and the normal form to agree on, the drift one source per fact exists to prevent, and would leave Polyform with nothing but its cells. Counted the way the check counts, ten declarations of one subject, as Bitboard256.cs's own waiver reads.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
@@ -133,7 +133,7 @@
     },
     {
       "check": "check-test-coverage",
-      "path": "DSAExperimentation/Algorithms/Search/GameSearch/RetrogradeAnalysis.cs",
+      "path": "DSAExperimentation/Transitions/Games/RetrogradeAnalysis.cs",
       "message": "is exercised by a test, and NO TEST NAMES IT IN ITS COMPANION",
       "reason": "The file's public entry points, Solve and SolveByPredecessors, are each named and exercised by a RetrogradeAnalysisTests method, which is the file's unit and is why neither is reported. The flagged members are Run on the two private nested induction classes, reached only from those entry points: check-test-coverage reads a test's subject from the class that declares the test method, and a private nested type cannot have a companion test class, so no test can carry its name. Scoped by message to exercised-but-unnamed findings: a member no test runs is still reported.",
       "owner": "@kmettias",
@@ -184,14 +184,14 @@
     },
     {
       "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation/Algorithms/Search/ExactCover/DancingLinks.cs",
-      "reason": "DancingLinks is one data structure, Knuth's sparse 0/1 matrix whose rows and columns are taken out and put back in place, and its nine public members are the operations Algorithm X makes on it: laying a problem out (Of), choosing the column to branch on (ColumnWithFewestRows), walking down a column and back from a node to its row (Below, RowOf), covering and uncovering a column (Cover, Uncover) and the rest of a chosen row (CoverRestOfRow, UncoverRestOfRow), and choosing rows before a search (TryChooseAll). Every one reads and writes the same private link arrays, so a split would have to expose those arrays to a second type, the extra object hop the flat layout exists to avoid (ARCHITECTURE section 20's queue-family measurements). The type is internal to Algorithms/Search/ExactCover, so its whole surface is AlgorithmX's own use.",
+      "path": "DSAExperimentation/Relations/Constraints/ExactCovers/DancingLinks.cs",
+      "reason": "DancingLinks is one data structure, Knuth's sparse 0/1 matrix whose rows and columns are taken out and put back in place, and its nine public members are the operations Algorithm X makes on it: laying a problem out (Of), choosing the column to branch on (ColumnWithFewestRows), walking down a column and back from a node to its row (Below, RowOf), covering and uncovering a column (Cover, Uncover) and the rest of a chosen row (CoverRestOfRow, UncoverRestOfRow), and choosing rows before a search (TryChooseAll). Every one reads and writes the same private link arrays, so a split would have to expose those arrays to a second type, the extra object hop the flat layout exists to avoid (ARCHITECTURE section 20's queue-family measurements). The type is internal to Relations/Constraints/ExactCovers, so its whole surface is AlgorithmX's own use.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation/Algorithms/Search/ExactCover/AlgorithmX.cs",
+      "path": "DSAExperimentation/Relations/Constraints/ExactCovers/AlgorithmX.cs",
       "reason": "check-responsibility-extraction's own doc (shared-prefix-signals-a-hidden-module.md) calls a prefix cluster a review rather than an automatic defect, and `Try` is the BCL's attempt-returns-success shape (TryParse, TryGetValue), absent from the check's conventional-prefix table only by omission - the same reading as Products/Sequences/Circular/CircularBuffer.cs's own check-responsibility-extraction waiver. TryFindCover and TrySearch are Algorithm X's entry points that can come back empty (no cover, or a visitor that stopped the search), and TrySearchFrom is one level of the same recursion, public only inside the private nested CoverSearch so that AlgorithmX can call it. The three are one algorithm, not a hidden module.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
@@ -213,28 +213,28 @@
     },
     {
       "check": "check-mutable-struct",
-      "path": "DSAExperimentation/Algorithms/Search/ExactCover/CoverCount.cs",
+      "path": "DSAExperimentation/Relations/Constraints/ExactCovers/CoverCount.cs",
       "reason": "ICoverVisitor is an instance contract that AlgorithmX takes as a type argument constrained to struct and by ref, so each visitor compiles into the search with no interface call (ARCHITECTURE section 5, the owner's static-dispatch ruling of 2026-10-03), and the count travels in the caller's own copy with no allocation. Its setter is private and only ShouldStopAfter changes it, so the `items[0].Count = x` hazard this rule names cannot be written outside the type, and the search passes the visitor by ref, never by in or through a readonly field, so no defensive copy drops a count.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-mutable-struct",
-      "path": "DSAExperimentation/Algorithms/Search/ExactCover/FirstCover.cs",
+      "path": "DSAExperimentation/Relations/Constraints/ExactCovers/FirstCover.cs",
       "reason": "ICoverVisitor is an instance contract that AlgorithmX takes as a type argument constrained to struct and by ref, so each visitor compiles into the search with no interface call (ARCHITECTURE section 5, the owner's static-dispatch ruling of 2026-10-03), and the first cover travels in the caller's own copy. Its field is private and only ShouldStopAfter sets it, so the `items[0]._rows = x` hazard this rule names cannot be written outside the type, and the search passes the visitor by ref, never by in or through a readonly field, so no defensive copy drops the cover.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-value-sharing",
-      "path": "DSAExperimentation/Algorithms/Search/ExactCover/FirstCover.cs",
+      "path": "DSAExperimentation/Relations/Constraints/ExactCovers/FirstCover.cs",
       "reason": "A visitor is a struct by design: AlgorithmX takes it as a type argument constrained to struct and by ref, so the search compiles its call in (ARCHITECTURE section 5). The array it holds is the copy it made of the first cover, assigned once and never written through, so copies that share it share an answer nobody changes; and the visitor is not copied on purpose, living in TryFindCover's local and reaching the search by ref.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-instance-free-members",
-      "path": "DSAExperimentation/Algorithms/Search/GameSearch/DepthLimitedSearch.cs",
+      "path": "DSAExperimentation/Transitions/Games/DepthLimitedSearch.cs",
       "anchor": "`UnsearchedValue`",
       "reason": "UnsearchedValue reads game and evaluation, DepthLimitedSearch's primary-constructor parameters, which are instance state: marking it static would not compile. The check's C# front end lists a type's instance members from its fields, properties and methods (csharp_Instance_Member_Names), so a captured primary-constructor parameter is not among them; the class's other helpers escape only because they also call an instance method or read a const, which the front end counts. The captures are not readonly fields on purpose: a method called on a readonly field of a generic struct type is called on a defensive copy.",
       "owner": "@kmettias",
@@ -242,7 +242,7 @@
     },
     {
       "check": "check-conditional-expression",
-      "path": "DSAExperimentation/Algorithms/Search/GameSearch/DepthLimitedSearch.cs",
+      "path": "DSAExperimentation/Transitions/Games/DepthLimitedSearch.cs",
       "anchor": "int[moveCount]`",
       "reason": "The conditional chooses where a scratch buffer lives: on the stack when it is small, on the heap when it is not, which is C#'s idiom for a stackalloc of unknown size, the same reading as SpragueGrundy.cs's and MinimumExcludant.cs's own waivers. Neither operand can be named in a local first, as the check asks, without making the buffer both ways: a stackalloc evaluated before the choice is always taken, and the if/else form trips check-branch-choice.",
       "owner": "@kmettias",
@@ -250,14 +250,14 @@
     },
     {
       "check": "check-parameter-count",
-      "path": "DSAExperimentation/Algorithms/Search/GameSearch/AlphaBeta.cs",
+      "path": "DSAExperimentation/Transitions/Games/AlphaBeta.cs",
       "reason": "Each of the five parameters is an independent axis the caller picks, the way Negamax.Value takes a game and a position: the game's rules, the static evaluation at the depth limit, the move ordering, the position and the depth. The first three are struct witnesses, so each search compiles them into its own code (ARCHITECTURE section 5, the owner's static-dispatch ruling of 2026-10-03). Grouping the witnesses into a record struct would only move the same five type arguments onto that type at every call, and would name no concept the search has: DepthLimitedSearch itself is that grouping, internal, with the cutoff and the table besides.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-value-sharing",
-      "path": "DSAExperimentation/Algorithms/Search/GameSearch/TranspositionTable.cs",
+      "path": "DSAExperimentation/Transitions/Games/TranspositionTable.cs",
       "reason": "The table is a struct around its dictionary on purpose: DepthLimitedSearch takes it as a type argument constrained to struct, so the search's instantiation is exact and the JIT compiles the table's two calls into it, where a reference-type argument would make the search shared generic code with runtime lookups on every node (memory: shared-generic-witness-cost, measured 1-40%). The sharing the check names is the point: the search holds the one copy AlphaBeta.BestMoveByDeepening makes, and every pass reads what the last remembered. It is never stored elsewhere or compared.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
@@ -344,21 +344,21 @@
     },
     {
       "check": "check-primary-constructor",
-      "path": "DSAExperimentation/Domain/Mathematics/SetTheory/Cardinal.cs",
+      "path": "DSAExperimentation/Relations/Orders/Ordinals/Cardinal.cs",
       "reason": "The constructor is deliberately private, as HammingGraph.cs's own waiver states for its type: every cardinal is made through Finite or Beth, which refuse a negative count or index, and the beth index is stored one higher so that the default value is the empty set's size, 0. A C# primary constructor is always as accessible as its type, so taking the check's advice would expose a second construction path that skips both checks and the offset.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-primary-constructor",
-      "path": "DSAExperimentation/Domain/Mathematics/SetTheory/Ordinal.cs",
+      "path": "DSAExperimentation/Relations/Orders/Ordinals/Ordinal.cs",
       "reason": "The constructor is deliberately private, as HammingGraph.cs's own waiver states for its type: every ordinal is made through Of or Finite, which refuse a negative part, or as Plus's result. A primary constructor on this record struct would make its parameters public positional members and its constructor public, a second construction path that skips the checks.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-presumption",
-      "path": "DSAExperimentation/DataStructures/Sequences/Linked/CycleDetection.cs",
+      "path": "DSAExperimentation/Relations/Graphs/CycleDetection.cs",
       "reason": "each ! is Floyd's tortoise-and-hare's own invariant: head! in FindCycleStart is safe because FindMeetingPoint only returns non-null after its walk advanced at least once, which requires a non-null head; fromHead.Next!/fromMeetingPoint.Next! are safe because every node walked from head must reach the cycle FindMeetingPoint already proved exists (a node has exactly one forward link, no branch off that path) and .Next never terminates once inside a cycle; slow! is safe because fast always leads slow by construction (two steps per iteration vs. one), so the loop condition proving fast/fast.Next non-null already proves slow reached that same position non-null on an earlier or equal iteration. The waiver moved with the file from SinglyLinkedList/, when the walk came to ask for the forward-linked node alone (ARCHITECTURE.md section 13.11). Named inline as a `presumption: allow` comment, recorded here too since the default marker policy only honours safety-critical checks.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
@@ -386,7 +386,7 @@
     },
     {
       "check": "check-abbreviations",
-      "path": "DSAExperimentation/Domain/Mathematics/Metrics/LpNorm.cs",
+      "path": "DSAExperimentation/Relations/Spaces/Norms/LpNorm.cs",
       "message": "abbreviation `lp`",
       "reason": "Lp is the name mathematics gives the norm family, the L of the Lebesgue spaces with its exponent p, as L1, L2 and L-infinity are its members' names, and the owner's own word for this subject. It abbreviates no longer word, and a spelled-out name would be one no reader of the mathematics looks for (ARCHITECTURE 17.9).",
       "owner": "@kmettias",
@@ -394,7 +394,7 @@
     },
     {
       "check": "check-abbreviations",
-      "path": "DSAExperimentation.Tests/Domain/Mathematics/Metrics/LpNormTests.cs",
+      "path": "DSAExperimentation.Tests/Relations/Spaces/Norms/LpNormTests.cs",
       "message": "abbreviation `lp`",
       "reason": "The test class is named for LpNorm, as check-test-coverage requires, and Lp is the norm family's mathematical name, not an abbreviation; see LpNorm.cs's own waiver.",
       "owner": "@kmettias",
@@ -402,7 +402,7 @@
     },
     {
       "check": "check-doc-placement",
-      "path": "DSAExperimentation/Domain/Mathematics/Metrics/L1Norm.cs",
+      "path": "DSAExperimentation/Relations/Spaces/Norms/L1Norm.cs",
       "message": "restates the interface member `ILpNorm.",
       "reason": "The check pairs members with the contract by name alone. The public Length and Distance here are generic overloads, exact in any number type and one of them planar, and none implements ILpNorm: the contract's double members are implemented explicitly and read them, so these docs describe signatures the contract does not have, and an inheritdoc would document the wrong parameters (ARCHITECTURE 17.9).",
       "owner": "@kmettias",
@@ -410,7 +410,7 @@
     },
     {
       "check": "check-doc-placement",
-      "path": "DSAExperimentation/Domain/Mathematics/Metrics/LInfinityNorm.cs",
+      "path": "DSAExperimentation/Relations/Spaces/Norms/LInfinityNorm.cs",
       "message": "restates the interface member `ILpNorm.",
       "reason": "The check pairs members with the contract by name alone. The public Length and Distance here are generic overloads, exact in any number type and one of them planar, and none implements ILpNorm: the contract's double members are implemented explicitly and read them, so these docs describe signatures the contract does not have, and an inheritdoc would document the wrong parameters (ARCHITECTURE 17.9).",
       "owner": "@kmettias",
@@ -425,7 +425,7 @@
     },
     {
       "check": "check-test-coverage",
-      "path": "DSAExperimentation/Algorithms/Search/GameSearch/Negamax.cs",
+      "path": "DSAExperimentation/Transitions/Games/Negamax.cs",
       "anchor": "`Replay` is exercised by a test",
       "reason": "BestReply.Replay is reached only through IRecurrence, the interface Memoizer calls it by, from the solver's public method. BestReplyTests names it (Replay_...) and drives it through that method, but the check's call graph does not follow the interface call to the implementation, so it reports no test naming a member that two tests name. Memoizer's own MemoRun is reached by a direct call, which is why its tests count.",
       "owner": "@kmettias",
@@ -433,7 +433,7 @@
     },
     {
       "check": "check-test-coverage",
-      "path": "DSAExperimentation/Algorithms/Search/GameSearch/SpragueGrundy.cs",
+      "path": "DSAExperimentation/Transitions/Games/SpragueGrundy.cs",
       "anchor": "`Replay` is exercised by a test",
       "reason": "ExcludedOptions.Replay is reached only through IRecurrence, the interface Memoizer calls it by, from the solver's public method. ExcludedOptionsTests names it (Replay_...) and drives it through that method, but the check's call graph does not follow the interface call to the implementation, so it reports no test naming a member that two tests name. Memoizer's own MemoRun is reached by a direct call, which is why its tests count.",
       "owner": "@kmettias",
@@ -441,7 +441,7 @@
     },
     {
       "check": "check-conditional-expression",
-      "path": "DSAExperimentation/Algorithms/Search/GameSearch/SpragueGrundy.cs",
+      "path": "DSAExperimentation/Transitions/Games/SpragueGrundy.cs",
       "anchor": "int[moveCount]`",
       "reason": "The conditional chooses where a scratch buffer lives: on the stack when it is small, on the heap when it is not, which is C#'s idiom for a stackalloc of unknown size. Neither operand can be named in a local first, as the check asks, without making the buffer both ways: a stackalloc evaluated before the choice is always taken, and the if/else form trips check-branch-choice.",
       "owner": "@kmettias",
@@ -449,7 +449,7 @@
     },
     {
       "check": "check-conditional-expression",
-      "path": "DSAExperimentation/Domain/Mathematics/GameTheory/MinimumExcludant.cs",
+      "path": "DSAExperimentation/Transitions/Games/MinimumExcludant.cs",
       "anchor": "bool[length]`",
       "reason": "The conditional chooses where a scratch buffer lives: on the stack when it is small, on the heap when it is not, which is C#'s idiom for a stackalloc of unknown size. Neither operand can be named in a local first, as the check asks, without making the buffer both ways: a stackalloc evaluated before the choice is always taken, and the if/else form trips check-branch-choice.",
       "owner": "@kmettias",
@@ -504,34 +504,6 @@
       "check": "check-scope-discipline",
       "path": "DSAExperimentation.Tests/Relations/Graphs/Reducing/Fixtures/ClosedBeforeOpenReduceAlgebra.cs",
       "reason": "the static field's owner is the closed generic type itself - TMarker gives each test its own JIT-specialized storage slot so parallel tests never share state; it is not global in the sense this check warns about.",
-      "owner": "@kmettias",
-      "expires": "2027-05-01"
-    },
-    {
-      "check": "check-folder-organization",
-      "path": "DSAExperimentation/DataStructures",
-      "reason": "ARCHITECTURE.md §13.3 documents this flat, one-folder-per-domain layout as the deliberate outcome of four successive reorgs (§13) - a data structure's identity is its representation/topology, so grouping domains under an intermediate category folder would recreate the domain-first tree the reorg explicitly undid.",
-      "owner": "@kmettias",
-      "expires": "2027-05-01"
-    },
-    {
-      "check": "check-folder-organization",
-      "path": "DSAExperimentation/Algorithms",
-      "reason": "ARCHITECTURE.md §13.3 documents this flat, one-folder-per-utility layout as the deliberate outcome of four successive reorgs (§13.2's second reorg organizes Algorithms/ by utility, not by domain) - an intermediate category folder here would recreate exactly the domain-first grouping that reorg undid.",
-      "owner": "@kmettias",
-      "expires": "2027-05-01"
-    },
-    {
-      "check": "check-folder-organization",
-      "path": "DSAExperimentation.Tests/DataStructures",
-      "reason": "mirrors DSAExperimentation/DataStructures one level deeper per ARCHITECTURE.md §13.3 ('DSAExperimentation.Tests/ mirrors both trees one level deeper') - same deliberate flat, one-folder-per-domain layout.",
-      "owner": "@kmettias",
-      "expires": "2027-05-01"
-    },
-    {
-      "check": "check-folder-organization",
-      "path": "DSAExperimentation.Tests/Algorithms",
-      "reason": "mirrors DSAExperimentation/Algorithms one level deeper per ARCHITECTURE.md §13.3 ('DSAExperimentation.Tests/ mirrors both trees one level deeper') - same deliberate flat, one-folder-per-utility layout.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
@@ -614,14 +586,14 @@
     },
     {
       "check": "check-presumption",
-      "path": "DSAExperimentation/Mechanisms/Caches/LruCache.cs",
+      "path": "DSAExperimentation/Transitions/Retention/Caches/LruCache.cs",
       "reason": "TryGetValue's default! is the standard out-parameter contract, the same as HashMap.TryGetValue's; named inline as a `presumption: allow` comment, recorded here too since the default marker policy only honours safety-critical checks.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-presumption",
-      "path": "DSAExperimentation/Mechanisms/Caches/LfuCache.cs",
+      "path": "DSAExperimentation/Transitions/Retention/Caches/LfuCache.cs",
       "reason": "TryGetValue's default! is the standard out-parameter contract, the same as HashMap.TryGetValue's; named inline as a `presumption: allow` comment, recorded here too since the default marker policy only honours safety-critical checks.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
@@ -740,7 +712,7 @@
     },
     {
       "check": "check-function-cohesion",
-      "path": "DSAExperimentation.Tests/Relations/Graphs/Acyclic/Forests/Trees/Complete/HeapArrayTests.cs",
+      "path": "DSAExperimentation.Tests/Products/Sequences/Arrays/HeapArrayTests.cs",
       "reason": "check-function-cohesion's own doc calls this rule advisory: 'two clusters over different locals may still be one idea, and extraction has a cost that can outweigh the gain.' Of the 6 tests this entry waives, 5 performs one mutation (an add, a removal, a union, a write) and then asserts several independent postconditions of it (Count, the stored value, a second collection's state); the assertions share no local with each other because each reads a different facet of the same mutation, not because the test does two unrelated things. The remaining test is not that shape: `Count_ReflectsAddsFollowedByRemove` asserts between mutations because the count is the subject rather than the mutations: the name claims Count reflects a *sequence* of operations, so the test has to observe it partway through to show which operation moved it. Splitting one assertion per helper function would fragment a single, small, readable test for no reader benefit.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
@@ -768,14 +740,14 @@
     },
     {
       "check": "check-function-cohesion",
-      "path": "DSAExperimentation.Tests/Mechanisms/Caches/LruCacheTests.cs",
+      "path": "DSAExperimentation.Tests/Transitions/Retention/Caches/LruCacheTests.cs",
       "reason": "check-function-cohesion's own doc calls this rule advisory: 'two clusters over different locals may still be one idea, and extraction has a cost that can outweigh the gain.' Each of the 4 tests this entry waives performs one mutation (an add, a removal, a union, a write) and then asserts several independent postconditions of it (Count, the stored value, a second collection's state); the assertions share no local with each other because each reads a different facet of the same mutation, not because the test does two unrelated things. Splitting one assertion per helper function would fragment a single, small, readable test for no reader benefit.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-function-cohesion",
-      "path": "DSAExperimentation.Tests/Mechanisms/Caches/LfuCacheTests.cs",
+      "path": "DSAExperimentation.Tests/Transitions/Retention/Caches/LfuCacheTests.cs",
       "reason": "check-function-cohesion's own doc calls this rule advisory: 'two clusters over different locals may still be one idea, and extraction has a cost that can outweigh the gain.' Each of the 4 tests this entry waives performs one mutation (an add, a removal, a union, a write) and then asserts several independent postconditions of it (Count, the stored value, a second collection's state); the assertions share no local with each other because each reads a different facet of the same mutation, not because the test does two unrelated things. Splitting one assertion per helper function would fragment a single, small, readable test for no reader benefit.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
@@ -852,7 +824,7 @@
     },
     {
       "check": "check-parameter-count",
-      "path": "DSAExperimentation/Algorithms/Search/Backtracking/Backtrack.cs",
+      "path": "DSAExperimentation/Recursion/Backtracking/Backtrack.cs",
       "reason": "the 6-parameter Search overload (state plus 5 delegates) is a deliberate ergonomic surface, not an accidental one - its own doc comment explains why: it exists specifically so exhaustive-enumeration callers (Subsets, Permutations, N-Queens counting) get a void onSolution and can't accidentally truncate their own search by returning the wrong bool, the exact footgun the canonical BacktrackingSteps\u003cTState,TChoice\u003e-based overload's bool-returning OnSolution invites. Collapsing this overload's parameters into a record struct, as the mechanical fix suggests, would just move that same footgun back onto every caller of this overload - the same 'this broad surface is the type's actual minimum complete API' shape CircularBuffer.cs's own check-responsibility-extraction waiver already establishes for a structurally-necessary parameter/member count.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
@@ -3664,7 +3636,7 @@
     },
     {
       "check": "check-parameter-count",
-      "path": "DSAExperimentation/Algorithms/Search/GameSearch/GameTreeSearch.cs",
+      "path": "DSAExperimentation/Transitions/Games/GameTreeSearch.cs",
       "reason": "GameTreeSearch is the depth-limited search with every axis chosen by the caller (program S, S6), so each of its six parameters is an independent axis, as AlphaBeta's five are: the game's rules, the static evaluation, the move ordering, the transposition table, the position and the depth. The cutoff rule is the sixth axis and is a type argument only. The first four are struct witnesses compiled into each configuration's own code; grouping them would move the same type arguments onto a record at every call and name no concept the search has - DepthLimitedSearch is that grouping, internal.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
@@ -3937,28 +3909,28 @@
     },
     {
       "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation.Tests/Algorithms/Search/Backtracking/BacktrackTests.Rules.cs",
+      "path": "DSAExperimentation.Tests/Recursion/Backtracking/BacktrackTests.Rules.cs",
       "reason": "Two findings, neither a hidden module: the shared prefix TrySearch is the one method under test, which the test-naming convention puts first; and the public declarations counted are the members of two private test fixtures - a queens board and its rules struct, whose five members IBacktrackingRules names.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-value-sharing",
-      "path": "DSAExperimentation/Algorithms/Search/GameSearch/BoundedTranspositionTable.cs",
+      "path": "DSAExperimentation/Transitions/Games/BoundedTranspositionTable.cs",
       "reason": "The table is a struct around its slot arrays on purpose, as TranspositionTable is around its dictionary: the depth-limited search takes the table as a type argument constrained to struct, so its calls compile in, and every copy the search makes must use the one table, which shared arrays give.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-boolean-predicate",
-      "path": "DSAExperimentation.Tests/Algorithms/Search/GameSearch/BoundedTranspositionTableTests.cs",
+      "path": "DSAExperimentation.Tests/Transitions/Games/BoundedTranspositionTableTests.cs",
       "reason": "Same is the member IVertexIdentity names; the test's colliding identity implements it and cannot rename it, as ProbingTableTests.cs's waiver states.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation.Tests/Algorithms/Search/GameSearch/BoundedTranspositionTableTests.cs",
+      "path": "DSAExperimentation.Tests/Transitions/Games/BoundedTranspositionTableTests.cs",
       "reason": "Two findings, neither a hidden module: the shared prefix Remember is the method under test, which the test-naming convention puts first; and the public declarations counted include the members of a private test identity whose names IVertexIdentity fixes.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
@@ -4560,42 +4532,42 @@
     },
     {
       "check": "check-presumption",
-      "path": "DSAExperimentation/Mechanisms/Caches/ScanLruCache.cs",
+      "path": "DSAExperimentation/Transitions/Retention/Caches/ScanLruCache.cs",
       "reason": "TryGetValue's default! is the standard out-parameter contract, the same as LruCache.cs's and HashMap.TryGetValue's; named inline as a `presumption: allow` comment.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation/Mechanisms/Caches/LruEvictionPolicy.cs",
+      "path": "DSAExperimentation/Transitions/Retention/Caches/LruEvictionPolicy.cs",
       "reason": "The shared prefix On is IEvictionPolicy's own vocabulary - OnAccess, OnInsert and OnRemove are the members the contract declares and every policy implements (FifoEvictionPolicy and MruEvictionPolicy spell them the same), so the prefix is the interface's event naming, not a hidden module; renaming would break the contract.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation/Mechanisms/Caches/StampedLruPolicy.cs",
+      "path": "DSAExperimentation/Transitions/Retention/Caches/StampedLruPolicy.cs",
       "reason": "The shared prefix On is IEvictionPolicy's own vocabulary - OnAccess, OnInsert and OnRemove are the members the contract declares and every policy implements (FifoEvictionPolicy and MruEvictionPolicy spell them the same), so the prefix is the interface's event naming, not a hidden module; renaming would break the contract.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation.Tests/Mechanisms/Caches/LruEvictionPolicyTests.cs",
+      "path": "DSAExperimentation.Tests/Transitions/Retention/Caches/LruEvictionPolicyTests.cs",
       "reason": "The shared prefix On names IEvictionPolicy's members under test - OnAccess, OnInsert, OnRemove - which the test-naming convention (Method_Scenario_Expected) puts first; the rule's own document names a test prefix as the case not to extract, as SkipListTests.cs's waiver states.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation.Tests/Mechanisms/Caches/StampedLruPolicyTests.cs",
+      "path": "DSAExperimentation.Tests/Transitions/Retention/Caches/StampedLruPolicyTests.cs",
       "reason": "The shared prefix On names IEvictionPolicy's members under test - OnAccess, OnInsert, OnRemove - which the test-naming convention (Method_Scenario_Expected) puts first; the rule's own document names a test prefix as the case not to extract, as SkipListTests.cs's waiver states.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation.Tests/Mechanisms/Caches/CacheReadingsTests.cs",
+      "path": "DSAExperimentation.Tests/Transitions/Retention/Caches/CacheReadingsTests.cs",
       "reason": "The shared prefix HitsOf is the reading under test: the test-naming convention (Method_Scenario_Expected) puts the member under test first, as PartitionReadingsTests.cs's waiver states.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
@@ -4616,14 +4588,14 @@
     },
     {
       "check": "check-bool-parameter",
-      "path": "DSAExperimentation.Tests/Mechanisms/Caches/PolicyCacheLifecycleTests.cs",
+      "path": "DSAExperimentation.Tests/Transitions/Retention/Caches/PolicyCacheLifecycleTests.cs",
       "reason": "OnSet(int key, bool isNew) is a member of the file's private IEvictionModel, which the FIFO, MRU and LRU models all implement; the flag is the model's input from the harness (whether the cache held the key), read at one call site that names it `isNew`, not a mode a caller chooses.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-boolean-predicate",
-      "path": "DSAExperimentation.Tests/Mechanisms/Caches/PolicyCacheLifecycleTests.cs",
+      "path": "DSAExperimentation.Tests/Transitions/Retention/Caches/PolicyCacheLifecycleTests.cs",
       "reason": "Contains and Remove are members of the file's private IEvictionModel, mirroring the collection verbs (HashSet.Contains, List.Remove) the models wrap; every model implements them, as DesignHashSet's waiver states for a Contains its interface declares.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
@@ -4637,49 +4609,49 @@
     },
     {
       "check": "check-presumption",
-      "path": "DSAExperimentation/Mechanisms/Caches/ScanLfuCache.cs",
+      "path": "DSAExperimentation/Transitions/Retention/Caches/ScanLfuCache.cs",
       "reason": "TryGetValue's default! is the standard out-parameter contract, the same as LruCache.cs's and ScanLruCache.cs's; named inline as a `presumption: allow` comment.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation/Mechanisms/Caches/LfuEvictionPolicy.cs",
+      "path": "DSAExperimentation/Transitions/Retention/Caches/LfuEvictionPolicy.cs",
       "reason": "The shared prefix On is IEvictionPolicy's own vocabulary - OnAccess, OnInsert and OnRemove are the members the contract declares and every policy implements, as LruEvictionPolicy.cs's waiver states.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation/Mechanisms/Caches/RankedLfuPolicy.cs",
+      "path": "DSAExperimentation/Transitions/Retention/Caches/RankedLfuPolicy.cs",
       "reason": "The shared prefix On is IEvictionPolicy's own vocabulary - OnAccess, OnInsert and OnRemove are the members the contract declares and every policy implements, as LruEvictionPolicy.cs's waiver states.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation.Tests/Mechanisms/Caches/LfuEvictionPolicyTests.cs",
+      "path": "DSAExperimentation.Tests/Transitions/Retention/Caches/LfuEvictionPolicyTests.cs",
       "reason": "The shared prefix On names IEvictionPolicy's members under test, which the test-naming convention (Method_Scenario_Expected) puts first, as LruEvictionPolicyTests.cs's waiver states.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation.Tests/Mechanisms/Caches/RankedLfuPolicyTests.cs",
+      "path": "DSAExperimentation.Tests/Transitions/Retention/Caches/RankedLfuPolicyTests.cs",
       "reason": "The shared prefix On names IEvictionPolicy's members under test, which the test-naming convention (Method_Scenario_Expected) puts first, as LruEvictionPolicyTests.cs's waiver states.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-presumption",
-      "path": "DSAExperimentation/Mechanisms/Timed/PriorityDeadlineQueue.cs",
+      "path": "DSAExperimentation/Transitions/Scheduling/Deadlines/PriorityDeadlineQueue.cs",
       "reason": "TryTake's default! is the standard out-parameter contract (IDeadlineQueue's TryTake, as DeadlineQueue's): the item is meaningful only when the method returns true, as Heap.cs's waiver states; named inline as a `presumption: allow` comment.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-presumption",
-      "path": "DSAExperimentation/Mechanisms/Timed/ScanDeadlineQueue.cs",
+      "path": "DSAExperimentation/Transitions/Scheduling/Deadlines/ScanDeadlineQueue.cs",
       "reason": "TryTake's default! is the standard out-parameter contract (IDeadlineQueue's TryTake, as DeadlineQueue's): the item is meaningful only when the method returns true, as Heap.cs's waiver states; named inline as a `presumption: allow` comment.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
@@ -4784,35 +4756,35 @@
     },
     {
       "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation.Tests/Mechanisms/Allocation/QueueSmallestFreeAllocatorTests.cs",
+      "path": "DSAExperimentation.Tests/Transitions/Allocation/QueueSmallestFreeAllocatorTests.cs",
       "reason": "The shared Try prefix is the member under test: the test-naming convention (Method_Scenario_Expected) puts the member first, as WindowReadingsTests.cs's waiver states, and an allocator's whole surface is TryAllocate and TryRelease, so every test of it shares the prefix.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation.Tests/Mechanisms/Allocation/OrderedSmallestFreeAllocatorTests.cs",
+      "path": "DSAExperimentation.Tests/Transitions/Allocation/OrderedSmallestFreeAllocatorTests.cs",
       "reason": "The shared Try prefix is the member under test: the test-naming convention (Method_Scenario_Expected) puts the member first, as WindowReadingsTests.cs's waiver states, and an allocator's whole surface is TryAllocate and TryRelease, so every test of it shares the prefix.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation.Tests/Mechanisms/Allocation/ScanSmallestFreeAllocatorTests.cs",
+      "path": "DSAExperimentation.Tests/Transitions/Allocation/ScanSmallestFreeAllocatorTests.cs",
       "reason": "The shared Try prefix is the member under test: the test-naming convention (Method_Scenario_Expected) puts the member first, as WindowReadingsTests.cs's waiver states, and an allocator's whole surface is TryAllocate and TryRelease, so every test of it shares the prefix.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation.Tests/Mechanisms/Allocation/SizeIndexedBestFitAllocatorTests.cs",
+      "path": "DSAExperimentation.Tests/Transitions/Allocation/SizeIndexedBestFitAllocatorTests.cs",
       "reason": "The shared Try prefix is the member under test: the test-naming convention (Method_Scenario_Expected) puts the member first, as WindowReadingsTests.cs's waiver states, and a contiguous allocator's behavior is TryAllocate and TryRelease.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation.Tests/Mechanisms/Allocation/ContiguousAllocatorLawTests.cs",
+      "path": "DSAExperimentation.Tests/Transitions/Allocation/ContiguousAllocatorLawTests.cs",
       "reason": "The model's TryAllocate and TryRelease restate the contract it checks, and TryHeldRun follows the same Try-out convention, as CircularBuffer.cs's waiver allows: the prefix is the TryGetValue idiom, not a hidden module.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
@@ -4826,35 +4798,35 @@
     },
     {
       "check": "check-boolean-predicate",
-      "path": "DSAExperimentation/Mechanisms/Allocation/Arenas/IGenerationalArena.cs",
+      "path": "DSAExperimentation/Transitions/Allocation/Arenas/IGenerationalArena.cs",
       "reason": "`Remove` and `Contains` are not this file's to rename: GenerationalArena and DenseGenerationalArena already declare them, the BCL's ICollection names for a bool removal and membership test, and IGenerationalArena states that existing surface, as DesignHashSetSolution.cs's waiver allows for a declared Contains.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-boolean-predicate",
-      "path": "DSAExperimentation/Mechanisms/Allocation/Arenas/FreeListArena.cs",
+      "path": "DSAExperimentation/Transitions/Allocation/Arenas/FreeListArena.cs",
       "reason": "`Remove` and `Contains` are not this file's to rename: GenerationalArena and DenseGenerationalArena already declare them, the BCL's ICollection names for a bool removal and membership test, and IGenerationalArena states that existing surface, as DesignHashSetSolution.cs's waiver allows for a declared Contains.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation/Mechanisms/Allocation/Arenas/FreeListArena.cs",
+      "path": "DSAExperimentation/Transitions/Allocation/Arenas/FreeListArena.cs",
       "reason": "The Try prefix is the TryGetValue idiom of the arena surface GenerationalArena already declares (TryInsert, TryGet, TrySet), as CircularBuffer.cs's waiver allows - not a hidden module.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-presumption",
-      "path": "DSAExperimentation/Mechanisms/Allocation/Arenas/FreeListArena.cs",
+      "path": "DSAExperimentation/Transitions/Allocation/Arenas/FreeListArena.cs",
       "reason": "TryGet's default! is the standard TryGetValue out-parameter contract, meaningful only when it returns true, and Remove's clears a vacated slot that is unreachable until reused, only dropping a reference for the GC - the same two GenerationalArena carries, as Heap.cs's waiver records.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation.Tests/Mechanisms/Allocation/Arenas/FreeListArenaTests.cs",
+      "path": "DSAExperimentation.Tests/Transitions/Allocation/Arenas/FreeListArenaTests.cs",
       "reason": "The shared Try prefix is the member under test: the test-naming convention (Method_Scenario_Expected) puts the member first, as WindowReadingsTests.cs's waiver states, and the arena's surface is TryInsert, TryGet and TrySet.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
@@ -4875,28 +4847,28 @@
     },
     {
       "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation/Mechanisms/Allocation/Arenas/GenerationalArena.cs",
+      "path": "DSAExperimentation/Transitions/Allocation/Arenas/GenerationalArena.cs",
       "reason": "The three declarations the shared prefix counts are the type and its two constructors - one scoping handles by the process-wide issuer, one by a scope the caller supplies (the review of 2026-12-09, its caller-defined identity scopes). A constructor bears its type's name, so any type with two constructors meets the count; the prefix names the one subject, and there is no hidden module to extract.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation.Tests/Mechanisms/Allocation/Arenas/GenerationalArenaTests.Scope.cs",
+      "path": "DSAExperimentation.Tests/Transitions/Allocation/Arenas/GenerationalArenaTests.Scope.cs",
       "reason": "The shared Constructor prefix is the member under test, as ScanSmallestFreeAllocatorTests.cs's waiver states for its Try prefix: the test-naming convention (Method_Scenario_Expected) puts the member first, and these three tests are the caller-scope constructor's three promises (the review of 2026-12-09): it stamps every handle, it replays to equal handles, and it refuses scope 0.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation.Tests/Mechanisms/RateLimiters/TokenBucketLimiterLawTests.cs",
+      "path": "DSAExperimentation.Tests/Transitions/RateLimiters/TokenBucketLimiterLawTests.cs",
       "reason": "The shared TryAdmit prefix is the member under test, as ScanSmallestFreeAllocatorTests.cs's waiver states for its Try prefix: the test-naming convention (Method_Scenario_Expected) puts the member first, and a token-bucket limiter's whole surface is TryAdmit, so each law of ITokenBucketLimiter (the review of 2026-12-09) - GCRA's answers, the burst-plus-rate bound, the wait after an idle spell and refused backward time - is a test of it.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation.Tests/Mechanisms/Allocation/FreeListAllocatorTests.cs",
+      "path": "DSAExperimentation.Tests/Transitions/Allocation/FreeListAllocatorTests.cs",
       "reason": "The shared Try prefix is the member under test, as ScanSmallestFreeAllocatorTests.cs's waiver states: the test-naming convention (Method_Scenario_Expected) puts the member first, and an allocator's whole surface is TryAllocate and TryRelease, so every test of the free list's own rule (the review of 2026-12-09) shares the prefix.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
@@ -5081,14 +5053,14 @@
     },
     {
       "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation.Tests/Algorithms/Search/GameSearch/SymmetricTableSearchTests.cs",
+      "path": "DSAExperimentation.Tests/Transitions/Games/SymmetricTableSearchTests.cs",
       "reason": "Each test name begins with the member it covers, GameTreeSearch.Value, the form check-test-coverage reads coverage from (ARCHITECTURE 18), so the five searches - three boards from empty, a mirrored opening and random openings - share that member's name as a prefix. The shared prefix is the member under test, not a hidden module (program S, R7).",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-value-sharing",
-      "path": "DSAExperimentation.Tests/Algorithms/Search/GameSearch/Fixtures/CountingTable.cs",
+      "path": "DSAExperimentation.Tests/Transitions/Games/Fixtures/CountingTable.cs",
       "reason": "The table is a struct around its dictionary on purpose, as TranspositionTable is: the depth-limited search takes the table as a type argument constrained to struct, and every copy the search makes - and the test's own, which reads the count and positions afterwards - must use the one dictionary, which the shared reference gives.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
@@ -5201,21 +5173,21 @@
     },
     {
       "check": "check-boolean-predicate",
-      "path": "DSAExperimentation/Mechanisms/Allocation/Arenas/PermanentHandleArena.cs",
+      "path": "DSAExperimentation/Transitions/Allocation/Arenas/PermanentHandleArena.cs",
       "reason": "`Remove` and `Contains` are not this file's to rename: IGenerationalArena declares them, the BCL's ICollection names for a bool removal and membership test, and this arm states that contract, as FreeListArena.cs's waiver records (program S, R9).",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation/Mechanisms/Allocation/Arenas/PermanentHandleArena.cs",
+      "path": "DSAExperimentation/Transitions/Allocation/Arenas/PermanentHandleArena.cs",
       "reason": "TryInsert, TryGet and TrySet are IGenerationalArena's members, not this file's to choose: the shared Try prefix is the TryX convention of the contract every arena states, and this arm forwards each to the general arena it holds (program S, R9).",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-test-coverage",
-      "path": "DSAExperimentation/Mechanisms/Allocation/Arenas/PermanentHandleArena.cs",
+      "path": "DSAExperimentation/Transitions/Allocation/Arenas/PermanentHandleArena.cs",
       "reason": "Count, TryGet, TrySet and Contains are IGenerationalArena's members, held to its laws by GenerationalArenaLawTests, the family's one contract suite, which GenerationalArenaLaws.Permanent.cs runs over this arm; their test names come from the shared suite, as CountedBitTrie.cs's waiver states. PermanentHandleArenaTests names the refinement's own laws - Scope, the constructor's refusal, Remove's permanence and TryInsert's replay (program S, R9).",
       "owner": "@kmettias",
       "expires": "2027-05-01"
@@ -5243,7 +5215,7 @@
     },
     {
       "check": "check-error-values",
-      "path": "DSAExperimentation/Algorithms/Symbolic/RepeatedGroups.cs",
+      "path": "DSAExperimentation/Products/Sequences/Decoding/RepeatedGroups.cs",
       "reason": "Count parses, and refuses a malformed text with FormatException as int.Parse and ChemicalFormula.Parse do; the latter hands the exception on as its own contract. The message quotes the text and the place, which a caller has nothing to do with but show. No caller asks whether a text is well formed without wanting its counts, so there is no TryCount yet; one that did would be the reason to add it.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
@@ -5257,28 +5229,28 @@
     },
     {
       "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation.Tests/Algorithms/Symbolic/RepeatedGroupsTests.cs",
+      "path": "DSAExperimentation.Tests/Products/Sequences/Decoding/RepeatedGroupsTests.cs",
       "reason": "The shared prefix is Count, the one method under test, which the test-naming convention puts first in every test name (Method_Scenario_Expected); the rule's own document names a test prefix as the case not to extract.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Harmonic/WalshHadamardTransformTests.cs",
+      "path": "DSAExperimentation.Tests/Transformations/LinearMaps/Fourier/WalshHadamardTransformTests.cs",
       "reason": "The shared prefix is Forward, one of the two methods under test, which the test-naming convention puts first in every test name (Method_Scenario_Expected); the rule's own document names a test prefix as the case not to extract.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Lie/MatrixExponentialTests.cs",
+      "path": "DSAExperimentation.Tests/Transformations/LinearMaps/Groups/MatrixExponentialTests.cs",
       "reason": "The shared prefix is Of, the one method under test, which the test-naming convention puts first in every test name (Method_Scenario_Expected); the rule's own document names a test prefix as the case not to extract.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation.Tests/Domain/Mathematics/Topology/PathLaplacianTests.cs",
+      "path": "DSAExperimentation.Tests/Relations/Graphs/Laplacian/PathLaplacianTests.cs",
       "reason": "The shared prefix is Apply, the one method under test, which the test-naming convention puts first in every test name (Method_Scenario_Expected); the rule's own document names a test prefix as the case not to extract.",
       "owner": "@kmettias",
       "expires": "2027-05-01"

@@ -13,7 +13,7 @@ public sealed partial class DeclaredRelationshipsTests
     {
         var rows = DeclaredRelationships.OfLibrary(typeof(Reduce).Assembly).ToList();
         var expected = new IndexRow(
-            new IndexEnds("DSAExperimentation.Algorithms.Search.ExactCover.CoverCount", "DSAExperimentation.Algorithms.Search.ExactCover.ICoverVisitor"),
+            new IndexEnds("DSAExperimentation.Relations.Constraints.ExactCovers.CoverCount", "DSAExperimentation.Relations.Constraints.ExactCovers.ICoverVisitor"),
             RelationshipKind.Implements,
             EvidenceClass.Declared,
             DeclaredRelationships.InterfaceSource);

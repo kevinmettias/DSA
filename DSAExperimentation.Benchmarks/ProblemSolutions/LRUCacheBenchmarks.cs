@@ -1,6 +1,6 @@
 using DSAExperimentation.Benchmarks.Fixtures;
 using DSAExperimentation.LeetCode.Solutions.LRUCache;
-using DSAExperimentation.Mechanisms.Caches;
+using DSAExperimentation.Transitions.Retention.Caches;
 
 namespace DSAExperimentation.Benchmarks.ProblemSolutions;
 

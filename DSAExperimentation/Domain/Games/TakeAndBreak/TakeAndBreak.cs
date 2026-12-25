@@ -9,7 +9,7 @@ namespace DSAExperimentation.Domain.Games.TakeAndBreak;
 // A code is a broken definition, not input, so a malformed one fails when the rules are first asked:
 // one that is not a hexadecimal digit, a point and hexadecimal digits, or one letting a take of nothing
 // leave no heap or one heap, a move that would change nothing. How a strategy values heaps is
-// Algorithms/Search/GameSearch/TakeAndBreak's.
+// Transitions/Games/TakeAndBreak's.
 /// <summary>A take-and-break game's moves, read from its code.</summary>
 /// <typeparam name="TRule">The rules, such as <see cref="GrundysGame"/>.</typeparam>
 public static class TakeAndBreak<TRule>

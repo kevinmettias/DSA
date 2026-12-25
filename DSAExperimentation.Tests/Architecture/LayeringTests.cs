@@ -13,9 +13,8 @@ namespace DSAExperimentation.Tests.Architecture;
 // reference would have to be cut and restored for each edge the families make.
 public sealed partial class LayeringTests
 {
-    // The family folders a framework file may sit in, and the family names a reference can name. Operations, Products,
-    // Relations, Transformations and Values are roots of the tree Program Y is moving the library into. Algorithms
-    // is the root it will leave behind, and is a family meanwhile.
+    // The family folders a framework file may sit in, and the family names a reference can name. Domain holds
+    // facts about the world, and the others are the roots of Program Y's tree.
     // The LeetCode solutions are not among them: they are a project of their own, which the library
     // cannot see, and LeetCodeSolutions_LiveInTheirOwnProject keeps them out of these folders.
     private static readonly string[] Families = RepositoryTiers.Families;
@@ -40,6 +39,10 @@ public sealed partial class LayeringTests
 
     private const string RootNamespace = "DSAExperimentation";
 
+    // The transitions that run by a rule of their own, which the caller observes (ARCHITECTURE.md section 17.6b).
+    private static readonly string[] Mechanisms =
+        [.. new[] { "Allocation", "Histories", "RateLimiters", "Retention", "Scheduling" }.Select(folder => $"{RootNamespace}.Transitions.{folder}")];
+
     // The families read one another, which leaves a loop between them to rule out: a folder that
     // reads itself back through another family has split one subject across two families, and
     // neither half is the family the other reads.
@@ -61,7 +64,7 @@ public sealed partial class LayeringTests
         var offences = FamilyFiles()
             .Where(file => undecided.Contains(file.Family))
             .SelectMany(file => ReferencesIn(RepositoryFiles.CodeOf(File.ReadAllText(file.FullPath)))
-                .Where(reference => reference.Family == "Mechanisms")
+                .Where(reference => IsMechanism(reference))
                 .Select(reference => $"{file.RelativePath} references {reference.Target}, which is not decided for {file.Family} (ARCHITECTURE.md section 17.2)."))
             .ToList();
 
@@ -109,9 +112,9 @@ public sealed partial class LayeringTests
     }
 
     // The scans above read a family off the namespace a name is written in, so they hold only while
-    // every file declares its types inside its own family. A type an Algorithms file declared in a
+    // every file declares its types inside its own family. A type a Products file declared in a
     // Relations namespace, or in the root one, would reach Relations files under a name
-    // no scan reads as Algorithms.
+    // no scan reads as Products.
     [Fact]
     public void DeclaredNamespaces_StayInsideTheFamilyOfTheirFile()
     {
@@ -174,8 +177,8 @@ public sealed partial class LayeringTests
     [Fact]
     public void ReferencesIn_FindsAReadOfAMechanism()
         => Assert.Contains(
-            ReferencesIn(RepositoryFiles.CodeOf("var cache = new DSAExperimentation.Mechanisms.Caches.LruCache<int, int>(2);")),
-            reference => reference.Family == "Mechanisms");
+            ReferencesIn(RepositoryFiles.CodeOf("var cache = new DSAExperimentation.Transitions.Retention.Caches.LruCache<int, int>(2);")),
+            IsMechanism);
 
     [Theory]
     [MemberData(nameof(GlobalUsingsByFile))]
@@ -342,6 +345,9 @@ public sealed partial class LayeringTests
     }
 
     // The namespaces one file declares outside its family, each stated as a finding.
+    private static bool IsMechanism(FamilyReference reference) =>
+        Mechanisms.Any(folder => $"{reference.Target}.".StartsWith($"{folder}.", StringComparison.Ordinal));
+
     private static IEnumerable<string> NamespaceEscapesIn(FamilyFile file)
     {
         var code = RepositoryFiles.CodeOf(File.ReadAllText(file.FullPath));

@@ -1,4 +1,3 @@
-using DSAExperimentation.Algorithms.Automata;
 using DSAExperimentation.Relations.Graphs.Automata;
 
 namespace DSAExperimentation.Tests.Relations.Graphs.Automata;

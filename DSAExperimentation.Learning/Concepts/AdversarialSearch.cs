@@ -1,8 +1,7 @@
-using DSAExperimentation.Algorithms.Search.GameSearch;
 using DSAExperimentation.Benchmarks.ProblemSolutions;
 using DSAExperimentation.Benchmarks.StrategySwaps;
 using DSAExperimentation.Learning.Model;
-using DSAExperimentation.Domain.Mathematics.Algebra.Game;
+using DSAExperimentation.Transitions.Games;
 
 namespace DSAExperimentation.Learning.Concepts;
 
@@ -31,7 +30,7 @@ internal sealed record AdversarialSearch : Concept
                 RelationshipEnd.LibraryType(typeof(Negamax)),
                 RelationshipEnd.LibraryType(typeof(AlphaBeta)),
             ],
-            [RelationshipEnd.LibraryType(typeof(DSAExperimentation.Algorithms.Search.GameSearch.RetrogradeAnalysis))]),
+            [RelationshipEnd.LibraryType(typeof(DSAExperimentation.Transitions.Games.RetrogradeAnalysis))]),
         typeof(RetrogradeAnalysisBenchmarks),
         SpecializationKind.Refinement);
 

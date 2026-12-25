@@ -14,7 +14,7 @@ public sealed partial class LibraryValueCopiesTests
     public void In_DistinctiveValueTheLibraryStates_IsACopy()
         => Assert.Contains(
             new LibraryValueCopies.Copy(
-                "DSAExperimentation.LeetCode.Solutions.Probe.ProbeSolution.Revolution", "DSAExperimentation.Domain.Mathematics.Topology.AngleUnits.FullTurnDegrees"),
+                "DSAExperimentation.LeetCode.Solutions.Probe.ProbeSolution.Revolution", "DSAExperimentation.Relations.Spaces.AngleUnits.FullTurnDegrees"),
             CopiesIn(RevolutionCopy));
 
     [Fact]

@@ -1,6 +1,4 @@
-using DSAExperimentation.Domain.Mathematics.Algebra;
-using DSAExperimentation.Algorithms.Search.GameSearch;
-using DSAExperimentation.Domain.Mathematics.Algebra.Game;
+using DSAExperimentation.Transitions.Games;
 
 namespace DSAExperimentation.LeetCode.Solutions.StoneGameIV;
 
@@ -70,7 +68,7 @@ internal static class StoneGameIVSolution
     }
 
     // The rule named as Domain's impartial game: Alice, moving first, wins when the start's
-    // Grundy number, from Algorithms/Search/GameSearch, is not zero.
+    // Grundy number, from Transitions/Games, is not zero.
     public static bool CanAliceWinBySpragueGrundy(int stoneCount) =>
         SpragueGrundy.Number(new SquareRemovalGame(), stoneCount) != 0;
 

@@ -1,7 +1,7 @@
-using DSAExperimentation.Domain.Mathematics.Topology;
 using DSAExperimentation.Relations.Graphs.Grids;
 using DSAExperimentation.Relations.Graphs.Traversal.DepthFirst;
 using DSAExperimentation.Relations.Maps;
+using DSAExperimentation.Relations.Spaces.Lattices;
 
 namespace DSAExperimentation.LeetCode.Solutions.PacificAtlanticWaterFlow;
 

@@ -1,16 +1,15 @@
 using System.Numerics;
 using System.Reflection;
-using DSAExperimentation.Domain.Mathematics.Algebra.CStar;
-using DSAExperimentation.Domain.Mathematics.Algebra.Dirichlet;
-using DSAExperimentation.Domain.Mathematics.Algebra.Grothendieck;
-using DSAExperimentation.Domain.Mathematics.Algebra.Representations;
+using DSAExperimentation.Operations.Modules.Algebras;
 using DSAExperimentation.Operations.Monoids;
 using DSAExperimentation.Operations.Monoids.Groups;
 using DSAExperimentation.Operations.Semirings;
 using DSAExperimentation.Operations.Semirings.Rings;
 using DSAExperimentation.Operations.Semirings.Rings.Fields;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Segment;
+using DSAExperimentation.Transformations.LinearMaps.Unitary;
 using DSAExperimentation.Values.Numbers.Fractions;
+using DSAExperimentation.Values.Numbers.Integers.ArithmeticFunctions;
 
 namespace DSAExperimentation.Tests.Architecture;
 

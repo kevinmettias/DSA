@@ -157,8 +157,8 @@ public readonly struct CayleyVertices<TElement>(CayleyDiagram<TElement> diagram)
     public int IndexOf(TElement vertex) => diagram.IndexOf(vertex);
 }
 
-/// <summary>Word-problem, growth-series and finite delta-hyperbolicity engines over a Cayley diagram.</summary>
-public static class CayleyGeometry
+/// <summary>What the distance in generators says about a group: how many elements lie at each distance, and how thin its triangles are.</summary>
+public static class WordMetric
 {
     /// <summary>Counts sphere sizes by generator distance from the identity.</summary>
     /// <typeparam name="TElement">The group element type.</typeparam>

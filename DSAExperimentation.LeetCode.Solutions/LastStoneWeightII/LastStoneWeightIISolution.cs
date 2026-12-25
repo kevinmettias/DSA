@@ -1,4 +1,4 @@
-using DSAExperimentation.Algorithms.Search.DynamicProgramming;
+using DSAExperimentation.Recursion.Recurrences;
 using DSAExperimentation.Values;
 
 namespace DSAExperimentation.LeetCode.Solutions.LastStoneWeightII;

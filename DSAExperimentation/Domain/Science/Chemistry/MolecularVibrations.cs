@@ -1,7 +1,7 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Representations;
 using DSAExperimentation.Operations.Semirings;
-using DSAExperimentation.Domain.Mathematics.Measure;
 using DSAExperimentation.Relations.Graphs;
+using DSAExperimentation.Relations.Spaces.Forms;
+using DSAExperimentation.Transformations.LinearMaps;
 
 namespace DSAExperimentation.Domain.Science.Chemistry;
 

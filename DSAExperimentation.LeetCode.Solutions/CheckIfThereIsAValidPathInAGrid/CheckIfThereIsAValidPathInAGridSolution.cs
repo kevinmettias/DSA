@@ -1,5 +1,5 @@
-using DSAExperimentation.Domain.Mathematics.Topology;
 using DSAExperimentation.Relations.Graphs.Traversal.DepthFirst;
+using DSAExperimentation.Relations.Spaces.Lattices;
 
 namespace DSAExperimentation.LeetCode.Solutions.CheckIfThereIsAValidPathInAGrid;
 

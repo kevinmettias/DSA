@@ -1,4 +1,4 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Representations;
+using DSAExperimentation.Operations.Modules.Representations;
 
 namespace DSAExperimentation.Domain.Science.Chemistry;
 

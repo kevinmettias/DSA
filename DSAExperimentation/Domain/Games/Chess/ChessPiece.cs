@@ -1,5 +1,5 @@
 using System.Collections.Immutable;
-using DSAExperimentation.Domain.Mathematics.Topology;
+using DSAExperimentation.Relations.Spaces.Lattices;
 
 namespace DSAExperimentation.Domain.Games.Chess;
 
@@ -13,7 +13,7 @@ namespace DSAExperimentation.Domain.Games.Chess;
 // value, so a solution asks ChessPiece.Rook for a rook's lines rather than holding a table it must keep
 // right, and the tests hold each preset to its Betza string (BetzaNotation).
 //
-// The steps are the square lattice's, GridDirections' own tables (Domain/Mathematics/Lattices), so what
+// The steps are the square lattice's, GridDirections' own tables (Relations/Spaces/Lattices), so what
 // chess adds is which piece moves along which, how far and when. Their order is GridDirections' order,
 // and part of the contract: LC 1222 lists the attacking queens in the order their lines are walked, so
 // the queen's one move is the Octilinear table, not a rook's move and then a bishop's.

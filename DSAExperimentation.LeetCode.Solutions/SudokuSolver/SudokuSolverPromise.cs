@@ -1,5 +1,5 @@
 using DSAExperimentation.Domain.Games.Sudoku;
-using DSAExperimentation.Algorithms.Search.Backtracking;
+using DSAExperimentation.Recursion.Backtracking;
 
 namespace DSAExperimentation.LeetCode.Solutions.SudokuSolver;
 

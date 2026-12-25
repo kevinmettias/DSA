@@ -210,8 +210,8 @@ model (`InvariantAssuranceCatalog`), checked by reflection against every concret
 and published as `invariantAssurances` in `knowledge-model.json` (§21.8); adapters record that they
 inherit the realization of what they wrap.
 
-`LruCache`/`LfuCache` sit in `Mechanisms/Caches/` and `Mechanisms/Caches/` beside
-`Mechanisms/Caches/ICache.cs`, which both implement; §17.6b says why they are mechanisms rather than
+`LruCache`/`LfuCache` sit in `Transitions/Retention/Caches/` and `Transitions/Retention/Caches/` beside
+`Transitions/Retention/Caches/ICache.cs`, which both implement; §17.6b says why they are mechanisms rather than
 data structures. They are peer implementations of one public contract, and `ICache<TKey,TValue>`
 makes that contract real. `PolicyCache` is a third implementation that composes an
 `IEvictionPolicy` instead of hardwiring one, with `FifoEvictionPolicy`, `RandomEvictionPolicy` and `MruEvictionPolicy` shipped as three; the

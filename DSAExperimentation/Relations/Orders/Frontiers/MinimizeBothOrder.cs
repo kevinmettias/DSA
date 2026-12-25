@@ -1,5 +1,3 @@
-using DSAExperimentation.Domain.Mathematics.Relation;
-
 namespace DSAExperimentation.Relations.Orders.Frontiers;
 
 // The skyline's usual order (program S, moved from the frontier tests when the staircase and the benchmark came to need

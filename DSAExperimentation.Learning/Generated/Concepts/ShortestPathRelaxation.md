@@ -152,7 +152,7 @@ that specializes the loop to the topology and inlines the weight operations.
 
 ### alternative to
 
-- Declared: [Memoized recurrence](MemoizedRecurrence.md) alternative to [Shortest-path relaxation](ShortestPathRelaxation.md) — DSAExperimentation/Algorithms/Search/DynamicProgramming/Memoizer.cs
+- Declared: [Memoized recurrence](MemoizedRecurrence.md) alternative to [Shortest-path relaxation](ShortestPathRelaxation.md) — DSAExperimentation/Recursion/Recurrences/Memoizer.cs
 
 Every edge between concepts: [the concept graph](../Relationships/README.md).
 
@@ -248,7 +248,7 @@ instead of O(1). A* can save states explored, and the predecessor map for a path
 - from: Memoized recurrence
 - to: Shortest-path relaxation
 - kind: alternative implementation
-- implementations realizing Memoized recurrence: `DSAExperimentation.Algorithms.Search.DynamicProgramming.Memoizer`, `DSAExperimentation.Algorithms.Search.DynamicProgramming.DenseMemoizer`, `DSAExperimentation.Algorithms.Search.DynamicProgramming.Tabulation`, `DSAExperimentation.Algorithms.Search.DynamicProgramming.RollingTabulation`
+- implementations realizing Memoized recurrence: `DSAExperimentation.Recursion.Recurrences.Memoizer`, `DSAExperimentation.Recursion.Recurrences.DenseMemoizer`, `DSAExperimentation.Recursion.Recurrences.Tabulation`, `DSAExperimentation.Recursion.Recurrences.RollingTabulation`
 - implementations realizing Shortest-path relaxation: `DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath`
 - evidence: DSAExperimentation.Benchmarks.StrategySwaps.ShortestPathHeuristicBenchmarks
 

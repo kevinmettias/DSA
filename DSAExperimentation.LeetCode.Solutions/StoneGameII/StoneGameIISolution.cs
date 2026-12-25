@@ -1,7 +1,5 @@
-using DSAExperimentation.Domain.Mathematics.Algebra;
-using DSAExperimentation.Algorithms.Search.DynamicProgramming;
-using DSAExperimentation.Algorithms.Search.GameSearch;
-using DSAExperimentation.Domain.Mathematics.Algebra.Game;
+using DSAExperimentation.Recursion.Recurrences;
+using DSAExperimentation.Transitions.Games;
 
 namespace DSAExperimentation.LeetCode.Solutions.StoneGameII;
 
@@ -53,7 +51,7 @@ internal static class StoneGameIISolution
             new WindowPickOrder(pileCount, suffixSum));
     }
 
-    // The rule named as Domain's alternating game, valued by Algorithms/Search/GameSearch's negamax: the
+    // The rule named as Domain's alternating game, valued by Transitions/Games's negamax: the
     // recursion above, scoring each turn's piles rather than the rest of the row, with the minimax
     // and its memo the library's.
     public static int MaxStonesByNegamax(int[] piles)

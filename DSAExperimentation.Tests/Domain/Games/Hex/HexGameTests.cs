@@ -1,5 +1,5 @@
-using DSAExperimentation.Algorithms.Search.GameSearch;
 using DSAExperimentation.Domain.Games.Hex;
+using DSAExperimentation.Transitions.Games;
 
 namespace DSAExperimentation.Tests.Domain.Games.Hex;
 

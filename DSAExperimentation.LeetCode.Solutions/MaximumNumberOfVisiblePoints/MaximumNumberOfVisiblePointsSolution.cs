@@ -1,4 +1,4 @@
-using DSAExperimentation.Domain.Mathematics.Topology;
+using DSAExperimentation.Relations.Spaces;
 using DSAExperimentation.Transformations.Sorting;
 using DSAExperimentation.Values;
 
@@ -14,7 +14,7 @@ namespace DSAExperimentation.LeetCode.Solutions.MaximumNumberOfVisiblePoints;
 // by trying every point's angle as the window's leading edge, or by sorting once and
 // sliding.
 //
-// A turn's degrees are geometry's (Domain/Mathematics/Geometry): both arms read AngleUnits for the
+// A turn's degrees are geometry's (Relations/Spaces): both arms read AngleUnits for the
 // full turn a bearing wraps at and the degrees in a radian, which Atan2's answer converts by
 // (ARCHITECTURE §17.5).
 [LeetCodeQuestion("maximum-number-of-visible-points", LeetCodeAnswerOrder.AsWritten)]

@@ -1,6 +1,5 @@
 using DSAExperimentation.Domain.Games.Chess;
-using DSAExperimentation.Domain.Mathematics.Category.ExactCovers;
-using DSAExperimentation.Algorithms.Search.ExactCover;
+using DSAExperimentation.Relations.Constraints.ExactCovers;
 
 namespace DSAExperimentation.Tests.Domain.Games.Chess;
 

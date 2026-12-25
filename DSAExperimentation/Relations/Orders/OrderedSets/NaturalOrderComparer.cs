@@ -1,5 +1,3 @@
-using DSAExperimentation.Domain.Mathematics.Relation;
-
 namespace DSAExperimentation.Relations.Orders.OrderedSets;
 
 // The order dimension bound statically (program S, S12): a comparer that is a struct, so a search tree

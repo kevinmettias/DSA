@@ -1,4 +1,5 @@
-using DSAExperimentation.Domain.Mathematics.Topology;
+using DSAExperimentation.Relations.Spaces;
+using DSAExperimentation.Relations.Spaces.Euclidean;
 
 namespace DSAExperimentation.LeetCode.Solutions.AnglesOfATriangle;
 
@@ -12,7 +13,7 @@ namespace DSAExperimentation.LeetCode.Solutions.AnglesOfATriangle;
 // Acos of its own, or the cheaper 180-minus-the-other-two derivation every
 // triangle's angle sum already guarantees, saving one transcendental call.
 //
-// That angle sum is the flat plane's (Domain/Mathematics/Geometry): the angle-sum arm reads
+// That angle sum is the flat plane's (Relations/Spaces): the angle-sum arm reads
 // EuclideanPlane. Both arms ask EuclideanPolygons whether the sides close, of the longest, and
 // convert radians by AngleUnits; the law of cosines they share stays here (ARCHITECTURE §17.5).
 [LeetCodeQuestion("angles-of-a-triangle", LeetCodeAnswerOrder.AsWritten, Tolerance = 1e-5)]

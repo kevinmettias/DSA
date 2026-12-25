@@ -1,9 +1,8 @@
-using DSAExperimentation.Algorithms.Search.GameSearch;
 using DSAExperimentation.Domain.Devices.Jugs;
-using DSAExperimentation.Domain.Mathematics.Algebra.Game;
 using DSAExperimentation.Relations.Graphs;
 using DSAExperimentation.Relations.Graphs.Properties;
 using DSAExperimentation.Relations.Graphs.Reducing;
+using DSAExperimentation.Transitions.Games;
 
 namespace DSAExperimentation.Tests.Domain.Devices.Jugs;
 

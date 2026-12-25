@@ -1,8 +1,6 @@
-using DSAExperimentation.Algorithms.Search.DynamicProgramming;
-using DSAExperimentation.Algorithms.Search.GameSearch;
-using DSAExperimentation.Domain.Mathematics.Algebra;
-using DSAExperimentation.Domain.Mathematics.Algebra.Game;
 using DSAExperimentation.Products.Sequences;
+using DSAExperimentation.Recursion.Recurrences;
+using DSAExperimentation.Transitions.Games;
 
 namespace DSAExperimentation.LeetCode.Solutions.StoneGameVIII;
 
@@ -75,7 +73,7 @@ internal static class StoneGameVIIISolution
         Memoizer.Memoize<int, long>(FirstBoundary, new ScoreDifferencesFromBoundary(prefix));
 
     // The game as it is played, named as Domain's alternating game and valued by
-    // Algorithms/Search/GameSearch's negamax. A turn may end at any later boundary, so negamax tries
+    // Transitions/Games's negamax. A turn may end at any later boundary, so negamax tries
     // every one: O(n^2) moves, where the recurrences above fold a turn's choice into one step per
     // boundary and do O(n) work.
     public static long MaxScoreDifferenceByNegamax(int[] stones) =>

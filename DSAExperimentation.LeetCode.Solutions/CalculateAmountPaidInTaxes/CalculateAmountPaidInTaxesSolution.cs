@@ -21,8 +21,8 @@ namespace DSAExperimentation.LeetCode.Solutions.CalculateAmountPaidInTaxes;
 internal static class CalculateAmountPaidInTaxesSolution
 {
     // brackets[i] is [upper_i, percent_i]. A rate is a whole number of per cent, so a
-    // bracket's tax divides by the hundred parts a whole holds (Domain/Mathematics/
-    // Numerals), as a double so that the division does not truncate.
+    // bracket's tax divides by the hundred parts a whole holds (Values/
+    // Numbers), as a double so that the division does not truncate.
     private const int UpperIndex = 0;
     private const int PercentIndex = 1;
 

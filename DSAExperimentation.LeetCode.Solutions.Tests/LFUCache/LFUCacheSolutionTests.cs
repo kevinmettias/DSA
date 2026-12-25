@@ -1,5 +1,5 @@
 using DSAExperimentation.LeetCode.Solutions.LFUCache;
-using DSAExperimentation.Mechanisms.Caches;
+using DSAExperimentation.Transitions.Retention.Caches;
 
 namespace DSAExperimentation.LeetCode.Solutions.Tests.LFUCache;
 

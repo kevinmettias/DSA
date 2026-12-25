@@ -11,7 +11,7 @@ namespace DSAExperimentation.LeetCode.Solutions.SmallestSubtreeWithAllTheDeepest
 //
 // This algebra answers one LeetCode problem and nothing else - no TreeMetrics facade
 // fits this exact combination - so it lives beside the solution rather than joining
-// Algorithms/Metrics.
+// the tree's measurements.
 internal readonly struct DeepestSubtreeAlgebra
     : IFoldAlgebra<BinaryTreeNode<int>, (int Depth, BinaryTreeNode<int>? Node)>
 {

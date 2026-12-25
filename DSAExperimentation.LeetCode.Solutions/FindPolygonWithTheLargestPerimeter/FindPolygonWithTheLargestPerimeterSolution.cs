@@ -1,4 +1,4 @@
-using DSAExperimentation.Domain.Mathematics.Topology;
+using DSAExperimentation.Relations.Spaces.Euclidean;
 using DSAExperimentation.Transformations.Sorting;
 
 namespace DSAExperimentation.LeetCode.Solutions.FindPolygonWithTheLargestPerimeter;
@@ -8,7 +8,7 @@ namespace DSAExperimentation.LeetCode.Solutions.FindPolygonWithTheLargestPerimet
 // side is smaller than the sum of the rest, maximizing total perimeter, or
 // report -1 if no such choice exists.
 //
-// When sides close into a polygon is the flat plane's (Domain/Mathematics/Geometry): both arms ask
+// When sides close into a polygon is the flat plane's (Relations/Spaces): both arms ask
 // EuclideanPolygons, the running-sum arm of each side from the top and the subset baseline of each
 // subset's longest side (ARCHITECTURE §17.5).
 [LeetCodeQuestion("find-polygon-with-the-largest-perimeter", LeetCodeAnswerOrder.AsWritten)]

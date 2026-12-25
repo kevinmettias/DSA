@@ -1,8 +1,8 @@
 using System.Runtime.CompilerServices;
-using DSAExperimentation.Domain.Mathematics.Topology;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps;
 using DSAExperimentation.Relations.Graphs.Grids;
 using DSAExperimentation.Relations.Orders.PriorityQueues;
+using DSAExperimentation.Relations.Spaces.Lattices;
 
 namespace DSAExperimentation.Relations.Graphs.ShortestPaths.Grids;
 

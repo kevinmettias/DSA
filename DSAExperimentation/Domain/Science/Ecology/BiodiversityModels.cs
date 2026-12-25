@@ -1,5 +1,5 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.LinearCode;
-using DSAExperimentation.Domain.Mathematics.Measure;
+using DSAExperimentation.Operations.Measures.Entropy;
+using DSAExperimentation.Relations.Spaces.Forms;
 
 namespace DSAExperimentation.Domain.Science.Ecology;
 

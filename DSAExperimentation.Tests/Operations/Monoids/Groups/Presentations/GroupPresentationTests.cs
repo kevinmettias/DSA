@@ -1,5 +1,5 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Lie;
-using DSAExperimentation.Domain.Mathematics.Algebra.Modules;
+using DSAExperimentation.Operations.Modules;
+using DSAExperimentation.Operations.Modules.LieAlgebras;
 using DSAExperimentation.Operations.Monoids.Groups.Presentations;
 
 namespace DSAExperimentation.Tests.Operations.Monoids.Groups.Presentations;

@@ -1,19 +1,19 @@
 using System.Numerics;
 using System.Reflection;
-using DSAExperimentation.Domain.Mathematics.Category;
-using DSAExperimentation.Domain.Mathematics.Measure;
-using DSAExperimentation.Domain.Mathematics.Topology;
 using DSAExperimentation.Operations.Aggregation;
 using DSAExperimentation.Operations.Monoids;
 using DSAExperimentation.Operations.Monoids.Groups;
 using DSAExperimentation.Operations.Semirings;
+using DSAExperimentation.Operations.Semirings.Rings.Polynomials;
 using DSAExperimentation.Products.Sequences.Aggregates;
 using DSAExperimentation.Products.Sequences.Scans;
 using DSAExperimentation.Relations.Graphs;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Segment;
+using DSAExperimentation.Relations.Graphs.Automata;
 using DSAExperimentation.Relations.Graphs.Paths;
 using DSAExperimentation.Tests.Operations.Fixtures;
+using DSAExperimentation.Transitions.Chains;
 
 namespace DSAExperimentation.Tests.Operations;
 

@@ -126,7 +126,7 @@ interviewer is asking for.
 
 ### refines
 
-- Declared: [Retrograde analysis](RetrogradeAnalysis.md) refines [Adversarial search](AdversarialSearch.md) — DSAExperimentation/Algorithms/Search/GameSearch/RetrogradeAnalysis.cs
+- Declared: [Retrograde analysis](RetrogradeAnalysis.md) refines [Adversarial search](AdversarialSearch.md) — DSAExperimentation/Transitions/Games/RetrogradeAnalysis.cs
 
 Every edge between concepts: [the concept graph](../Relationships/README.md).
 
@@ -137,8 +137,8 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 - from: Adversarial search
 - to: Retrograde analysis
 - kind: refinement
-- implementations realizing Adversarial search: `DSAExperimentation.Algorithms.Search.GameSearch.Negamax`, `DSAExperimentation.Algorithms.Search.GameSearch.AlphaBeta`
-- implementations realizing Retrograde analysis: `DSAExperimentation.Algorithms.Search.GameSearch.RetrogradeAnalysis`
+- implementations realizing Adversarial search: `DSAExperimentation.Transitions.Games.Negamax`, `DSAExperimentation.Transitions.Games.AlphaBeta`
+- implementations realizing Retrograde analysis: `DSAExperimentation.Transitions.Games.RetrogradeAnalysis`
 - evidence: DSAExperimentation.Benchmarks.StrategySwaps.RetrogradeAnalysisBenchmarks
 
 ### The guarantee added
@@ -221,7 +221,7 @@ queries cost O(1) instead of a search.
 A type's line names the curation that claims it, the derived count of enrolled
 strategies whose code reaches it, or both.
 
-- `DSAExperimentation.Algorithms.Search.GameSearch.RetrogradeAnalysis` — named by the curated implementation relationship (DSAExperimentation/Algorithms/Search/GameSearch/RetrogradeAnalysis.cs); reached by 1 enrolled strategies (derived)
+- `DSAExperimentation.Transitions.Games.RetrogradeAnalysis` — named by the curated implementation relationship (DSAExperimentation/Transitions/Games/RetrogradeAnalysis.cs); reached by 1 enrolled strategies (derived)
 
 ## Experiments
 

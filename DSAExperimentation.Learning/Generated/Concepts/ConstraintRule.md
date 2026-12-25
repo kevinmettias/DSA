@@ -134,12 +134,12 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 A type's line names the curation that claims it, the derived count of enrolled
 strategies whose code reaches it, or both.
 
-- `DSAExperimentation.Domain.Mathematics.Relation.Constraint.HashedAllDifferent`1` — named by the curated implementation relationship (DSAExperimentation/Domain/Mathematics/Relation/Constraint/HashedAllDifferent.cs)
-- `DSAExperimentation.Domain.Mathematics.Relation.Constraint.HashedMaximumMultiplicity`1` — named by the curated implementation relationship (DSAExperimentation/Domain/Mathematics/Relation/Constraint/HashedMaximumMultiplicity.cs)
-- `DSAExperimentation.Domain.Mathematics.Relation.Constraint.PairwiseAllDifferent`1` — named by the curated implementation relationship (DSAExperimentation/Domain/Mathematics/Relation/Constraint/PairwiseAllDifferent.cs)
-- `DSAExperimentation.Domain.Mathematics.Relation.Constraint.PairwiseMaximumMultiplicity`1` — named by the curated implementation relationship (DSAExperimentation/Domain/Mathematics/Relation/Constraint/PairwiseMaximumMultiplicity.cs)
-- `DSAExperimentation.Domain.Mathematics.Relation.Constraint.SortedAllDifferent`1` — named by the curated implementation relationship (DSAExperimentation/Domain/Mathematics/Relation/Constraint/SortedAllDifferent.cs)
-- `DSAExperimentation.Domain.Mathematics.Relation.Constraint.SortedMaximumMultiplicity`1` — named by the curated implementation relationship (DSAExperimentation/Domain/Mathematics/Relation/Constraint/SortedMaximumMultiplicity.cs)
+- `DSAExperimentation.Relations.Constraints.HashedAllDifferent`1` — named by the curated implementation relationship (DSAExperimentation/Relations/Constraints/HashedAllDifferent.cs)
+- `DSAExperimentation.Relations.Constraints.HashedMaximumMultiplicity`1` — named by the curated implementation relationship (DSAExperimentation/Relations/Constraints/HashedMaximumMultiplicity.cs)
+- `DSAExperimentation.Relations.Constraints.PairwiseAllDifferent`1` — named by the curated implementation relationship (DSAExperimentation/Relations/Constraints/PairwiseAllDifferent.cs)
+- `DSAExperimentation.Relations.Constraints.PairwiseMaximumMultiplicity`1` — named by the curated implementation relationship (DSAExperimentation/Relations/Constraints/PairwiseMaximumMultiplicity.cs)
+- `DSAExperimentation.Relations.Constraints.SortedAllDifferent`1` — named by the curated implementation relationship (DSAExperimentation/Relations/Constraints/SortedAllDifferent.cs)
+- `DSAExperimentation.Relations.Constraints.SortedMaximumMultiplicity`1` — named by the curated implementation relationship (DSAExperimentation/Relations/Constraints/SortedMaximumMultiplicity.cs)
 
 ## Experiments
 

@@ -4,22 +4,25 @@ using Microsoft.CodeAnalysis.CSharp.Syntax;
 
 namespace DSAExperimentation.Tests.Architecture;
 
-// Program V's structural-tree rules, made executable: the mathematics tree has the five primitive
-// roots (Algebra, Category, Measure, Relation, Topology), dissolved field names never return as
-// folders, no file or type is named for a field instead of for what it is, no subject or contract is
-// duplicated between Domain/Mathematics and Algorithms, and a cross-structure relation uses an
-// interface witness rather than subclassing another folder's class.
+// The rules that keep the library filed by structure (Programs V and Y), made executable: in every family
+// but Domain, dissolved field names never return as folders and no file or type is named for a field
+// instead of for what it is; no contract is declared in two families; and a relation across structures
+// uses an interface witness rather than subclassing another folder's class. Domain is left out because
+// its folders are named for the parts of the world they describe.
 public sealed class ProgramVLayoutTests
 {
-    private static readonly string[] PrimitiveRoots = ["Algebra", "Category", "Measure", "Relation", "Topology"];
+    private static readonly string[] StructuralFamilies = [.. RepositoryTiers.Families.Except(["Domain"])];
 
     private static readonly string[] DissolvedFieldNames =
     [
-        "Codes", "Combinatorics", "Complexity", "Computability", "Constraints", "Convexity", "Differential",
-        "Economics", "ExtendedReals", "GameTheory", "Geometry", "Homotopy", "Lattices", "Logic", "Metrics",
-        "ModelTheory", "Modular", "NumberSystems", "NumberTheory", "Numerals", "Optimization", "Order",
-        "Polyominoes", "Probability", "ProofTheory", "SetTheory", "Surfaces", "Symmetry",
+        "Algebra", "Combinatorics", "Complexity", "Computability", "Convexity", "Differential",
+        "Economics", "GameTheory", "Geometry", "Homotopy", "Logic", "ModelTheory", "Modular", "NumberSystems", "NumberTheory", "Numerals", "Optimization", "Order",
+        "Polyominoes", "Probability", "ProofTheory", "SetTheory", "Symmetry", "Topology",
     ];
+
+    // A deque is a circular buffer open at both ends: it is the buffer, not something that uses one, and
+    // its subclasses only choose whether the buffer may grow.
+    private static readonly string[] SharedBases = ["CircularBuffer"];
 
     // A name that ends in a field of study, alone or as the holder of that field's facts. A file or a type
     // named this way says which subject its content came from, not what it is.
@@ -31,14 +34,14 @@ public sealed class ProgramVLayoutTests
 
     // The owner's exception (2026-12-23): a name stays when it is the name of the structure itself. A logic is
     // a language with its semantics or its decision procedure; a sequent calculus is a proof system; a Lawvere
-    // theory, a topological field theory, an RDF ontology, an incidence geometry and one spacetime's geometry
-    // are objects; K-theory is the invariant its type computes; a homotopy is a map.
+    // theory, a topological field theory, an RDF ontology and an incidence geometry are objects; K-theory is
+    // the invariant its type computes; a homotopy is a map; retrograde analysis is one algorithm's name.
     private static readonly string[] StructureNames =
     [
         "BelnapLogic", "CounterfactualLogic", "DefaultLogic", "DeonticLogic", "DescriptionLogic", "DoxasticLogic",
         "EpistemicLogic", "FreeLogic", "GroupTheory", "HoareLogic", "Homotopy", "ILawvereTheory",
         "IncidenceGeometryLaws", "IndependenceFriendlyLogic", "InfinitaryLogic", "KTheory", "LawvereTheory",
-        "LinearSequentCalculus", "MonoidTheory", "RdfOntology", "SchwarzschildGeometry", "TemporalLogic",
+        "LinearSequentCalculus", "MonoidTheory", "RdfOntology", "RetrogradeAnalysis", "TemporalLogic",
         "TopologicalFieldTheory",
     ];
 
@@ -51,31 +54,19 @@ public sealed class ProgramVLayoutTests
         RegexOptions.Compiled | RegexOptions.CultureInvariant);
 
     [Fact]
-    public void MathematicsTree_HasOnlyTheFivePrimitiveRoots()
+    public void DissolvedFieldNames_DoNotReturnAsFolders()
     {
-        var root = Path.Combine(RepositoryFiles.Root(), RepositoryCompilation.FrameworkProject, "Domain", "Mathematics");
-
-        Assert.Equal(
-            PrimitiveRoots.Order(StringComparer.Ordinal).ToArray(),
-            TopLevelDirectoriesWithSources(root).Order(StringComparer.Ordinal).ToArray());
-    }
-
-    [Fact]
-    public void DissolvedFieldNames_DoNotReturnAsMathematicsFolders()
-    {
-        var root = Path.Combine(RepositoryFiles.Root(), RepositoryCompilation.FrameworkProject, "Domain", "Mathematics");
-        var offences = FieldFolderOffences(root).ToList();
+        var offences = StructuralFamilies.SelectMany(family => FieldFolderOffences(FolderOfFamily(family))).ToList();
 
         Assert.True(offences.Count == 0, string.Join(Environment.NewLine, offences));
-        Assert.NotEmpty(FieldFolderOffencesFor(["Algebra", "Geometry"]));
-        Assert.NotEmpty(FieldFolderOffencesFor(["Algebra", "Rings", "NumberTheory"]));
+        Assert.NotEmpty(FieldFolderOffencesFor(["Operations", "Geometry"]));
+        Assert.NotEmpty(FieldFolderOffencesFor(["Operations", "Rings", "NumberTheory"]));
     }
 
     [Fact]
-    public void FieldNames_DoNotNameMathematicsFilesOrTypes()
+    public void FieldNames_DoNotNameFilesOrTypes()
     {
-        var root = Path.Combine(RepositoryFiles.Root(), RepositoryCompilation.FrameworkProject, "Domain", "Mathematics");
-        var names = MathematicsNames(root);
+        var names = StructuralFamilies.SelectMany(family => NamesIn(FolderOfFamily(family))).ToHashSet(StringComparer.Ordinal);
         var offences = FieldNamed(names);
 
         Assert.True(
@@ -88,23 +79,13 @@ public sealed class ProgramVLayoutTests
     }
 
     [Fact]
-    public void NoSubjectOrContract_IsDuplicatedAcrossMathematicsAndAlgorithms()
+    public void NoContract_IsDeclaredInTwoFamilies()
     {
-        var framework = Path.Combine(RepositoryFiles.Root(), RepositoryCompilation.FrameworkProject);
-        var mathematics = Path.Combine(framework, "Domain", "Mathematics");
-        var algorithms = Path.Combine(framework, "Algorithms");
+        var contracts = RepositoryTiers.Families.Select(family => InterfaceNamesIn(FolderOfFamily(family))).ToList();
+        var duplicates = DeclaredTwice(contracts);
 
-        var duplicateSubjects = TopLevelDirectoriesWithSources(mathematics)
-            .Intersect(TopLevelDirectoriesWithSources(algorithms), StringComparer.Ordinal)
-            .ToList();
-        Assert.True(duplicateSubjects.Count == 0, "Duplicate subject folders: " + string.Join(", ", duplicateSubjects));
-
-        var mathContracts = InterfaceNamesIn(mathematics);
-        var algorithmContracts = InterfaceNamesIn(algorithms);
-        var duplicateContracts = mathContracts.Intersect(algorithmContracts, StringComparer.Ordinal).ToList();
-        Assert.True(duplicateContracts.Count == 0, "Duplicate contracts: " + string.Join(", ", duplicateContracts));
-
-        Assert.Equal(["IBeta"], DuplicateContracts(["IAlpha", "IBeta"], ["IBeta", "IGamma"]));
+        Assert.True(duplicates.Count == 0, "Contracts declared in two families: " + string.Join(", ", duplicates));
+        Assert.Equal(["IBeta"], DeclaredTwice([["IAlpha", "IBeta"], ["IBeta", "IGamma"], ["IDelta"]]));
     }
 
     [Fact]
@@ -117,7 +98,7 @@ public sealed class ProgramVLayoutTests
         foreach (var tree in compilation.SyntaxTrees)
         {
             if (FolderOf(framework, tree.FilePath) is not { } folder
-                || !folder.StartsWith("Domain/Mathematics", StringComparison.Ordinal))
+                || folder.Split('/')[0] == "Domain")
             {
                 continue;
             }
@@ -136,7 +117,8 @@ public sealed class ProgramVLayoutTests
                 foreach (var reference in baseType.OriginalDefinition.DeclaringSyntaxReferences)
                 {
                     if (FolderOf(framework, reference.SyntaxTree.FilePath) is { } baseFolder
-                        && baseFolder != folder)
+                        && baseFolder != folder
+                        && !SharedBases.Contains(baseType.Name, StringComparer.Ordinal))
                     {
                         offences.Add($"{folder}: {type.Name} subclasses {baseType.Name} declared in {baseFolder}");
                     }
@@ -147,11 +129,14 @@ public sealed class ProgramVLayoutTests
         Assert.True(offences.Count == 0, string.Join(Environment.NewLine, offences));
     }
 
-    private static IReadOnlySet<string> MathematicsNames(string mathematicsRoot)
+    private static string FolderOfFamily(string family) =>
+        Path.Combine(RepositoryFiles.Root(), RepositoryCompilation.FrameworkProject, family);
+
+    private static IReadOnlySet<string> NamesIn(string root)
     {
         var names = new HashSet<string>(StringComparer.Ordinal);
 
-        foreach (var file in RepositoryFiles.SourceFilesIn(mathematicsRoot))
+        foreach (var file in RepositoryFiles.SourceFilesIn(root))
         {
             names.Add(Path.GetFileNameWithoutExtension(file.Path));
 
@@ -171,25 +156,18 @@ public sealed class ProgramVLayoutTests
             .Order(StringComparer.Ordinal)
             .ToList();
 
-    private static IReadOnlyList<string> TopLevelDirectoriesWithSources(string directory) =>
-        Directory.EnumerateDirectories(directory)
-            .Where(child => Directory.EnumerateFiles(child, "*.cs", SearchOption.AllDirectories).Any())
-            .Select(Path.GetFileName)
-            .OfType<string>()
-            .ToList();
-
-    private static IReadOnlyList<string> FieldFolderOffences(string mathematicsRoot)
+    private static IReadOnlyList<string> FieldFolderOffences(string root)
     {
         var offences = new List<string>();
 
-        foreach (var directory in Directory.EnumerateDirectories(mathematicsRoot, "*", SearchOption.AllDirectories))
+        foreach (var directory in Directory.EnumerateDirectories(root, "*", SearchOption.AllDirectories))
         {
             if (!Directory.EnumerateFiles(directory, "*.cs").Any())
             {
                 continue;
             }
 
-            var relative = Path.GetRelativePath(mathematicsRoot, directory).Replace('\\', '/');
+            var relative = Path.GetRelativePath(root, directory).Replace('\\', '/');
             offences.AddRange(FieldFolderOffencesFor(relative.Split('/', StringSplitOptions.RemoveEmptyEntries)));
         }
 
@@ -228,8 +206,14 @@ public sealed class ProgramVLayoutTests
         return names;
     }
 
-    private static IReadOnlyList<string> DuplicateContracts(IEnumerable<string> left, IEnumerable<string> right) =>
-        left.Intersect(right, StringComparer.Ordinal).Order(StringComparer.Ordinal).ToList();
+    private static IReadOnlyList<string> DeclaredTwice(IEnumerable<IEnumerable<string>> families) =>
+        families
+            .SelectMany(names => names.Distinct(StringComparer.Ordinal))
+            .GroupBy(name => name, StringComparer.Ordinal)
+            .Where(declarations => declarations.Count() > 1)
+            .Select(declarations => declarations.Key)
+            .Order(StringComparer.Ordinal)
+            .ToList();
 
     private static string? FolderOf(string library, string filePath)
     {

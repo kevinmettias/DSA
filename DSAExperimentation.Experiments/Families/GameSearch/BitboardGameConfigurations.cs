@@ -1,8 +1,8 @@
-using DSAExperimentation.Algorithms.Search.GameSearch;
-using DSAExperimentation.Algorithms.Search.GameSearch.PositionalGames;
 using DSAExperimentation.Domain.Games.PositionalGames;
 using DSAExperimentation.Domain.Games.PositionalGames.InARow;
 using DSAExperimentation.Experiments.Declarations;
+using DSAExperimentation.Transitions.Games;
+using DSAExperimentation.Transitions.Games.PositionalGames;
 
 namespace DSAExperimentation.Experiments.Families.GameSearch;
 

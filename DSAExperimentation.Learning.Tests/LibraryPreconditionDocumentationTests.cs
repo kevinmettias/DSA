@@ -13,7 +13,7 @@ public sealed partial class LibraryPreconditionDocumentationTests
             ["Precondition law: successors must produce a finite reachable set from start", "unchecked-precondition shape"],
         ["DSAExperimentation/Values/Numbers/Integers/LeastCommonMultiple.cs"] =
             ["Precondition law: the answer must fit in Integer", "wraps silently rather than throwing"],
-        ["DSAExperimentation/Algorithms/Search/Backtracking/Backtrack.cs"] =
+        ["DSAExperimentation/Recursion/Backtracking/Backtrack.cs"] =
             ["Precondition law", "Candidates must eventually stop offering legal"],
         ["DSAExperimentation/Transformations/Sorting/MergeSort.cs"] =
             ["No precondition law analogous to BinarySearch's sortedness", "postcondition, not an assumed input"],
@@ -57,9 +57,9 @@ public sealed partial class LibraryPreconditionDocumentationTests
             ["TOperation must be an abelian group", "Unenforced precondition law"],
         ["DSAExperimentation/Relations/Graphs/Acyclic/Orderings/TopologicalSort.cs"] =
             ["precondition is unenforced", "missing ancestor"],
-        ["DSAExperimentation/Algorithms/Search/DynamicProgramming/Memoizer.cs"] =
+        ["DSAExperimentation/Recursion/Recurrences/Memoizer.cs"] =
             ["Unchecked precondition", "well-founded"],
-        ["DSAExperimentation/Algorithms/Search/DynamicProgramming/DenseMemoizer.cs"] =
+        ["DSAExperimentation/Recursion/Recurrences/DenseMemoizer.cs"] =
             ["states must be well-founded", "IndexOutOfRangeException"],
         ["DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Binary/BinaryTreeTopology.cs"] =
             ["claim is the caller's precondition", "unique ancestry"],
@@ -131,13 +131,13 @@ public sealed partial class LibraryPreconditionDocumentationTests
             ["A vertex outside the universe is the caller's precondition"],
         ["DSAExperimentation/Relations/Graphs/Properties/DenseVertexSet.cs"] =
             ["the universe is the caller's precondition"],
-        ["DSAExperimentation/Domain/Mathematics/Relation/ProgramSemantics.cs"] =
+        ["DSAExperimentation/Relations/Orders/FixedPoints/ProgramSemantics.cs"] =
             ["weakest precondition for postcondition", "Weakest preconditions for while need a loop invariant"],
         ["DSAExperimentation/Operations/Semirings/FloatingMinPlus.cs"] =
             ["NaN is the caller's precondition violation, unchecked", "NaN stays the caller's precondition"],
         ["DSAExperimentation/Operations/Semirings/MaxTimes.cs"] =
             ["outside that range is the caller's precondition violation"],
-        ["DSAExperimentation/Algorithms/Geometry/ConvexHull.cs"] =
+        ["DSAExperimentation/Relations/Spaces/ConvexHull.cs"] =
             ["range precondition", "chain is built in one array"],
         ["DSAExperimentation/Relations/Graphs/Reducing/Reduce.Binary.cs"] =
             ["caller's trusted tree precondition", "cyclic graph satisfying the slot interface"],
@@ -145,9 +145,9 @@ public sealed partial class LibraryPreconditionDocumentationTests
             ["same precondition shape TopologicalSort.TrySort has"],
         ["DSAExperimentation/Relations/Graphs/ShortestPaths/DenseDistanceMatrix.cs"] =
             ["A dense universe answers a negative index for a vertex it does not have"],
-        ["DSAExperimentation/Algorithms/Search/BranchAndBound/BranchAndBoundSteps.cs"] =
+        ["DSAExperimentation/Recursion/BranchAndBound/BranchAndBoundSteps.cs"] =
             ["unchecked-precondition shape as BinarySearch's sortedness"],
-        ["DSAExperimentation/Algorithms/Search/GameSearch/SymmetricTranspositionTable.cs"] =
+        ["DSAExperimentation/Transitions/Games/SymmetricTranspositionTable.cs"] =
             ["a precondition the witness's per-game laws check, not this table"],
         ["DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Binary/Search/BinarySearchTree.cs"] =
             ["precondition", "Self-balancing is out of scope here"],

@@ -1,5 +1,5 @@
 using DSAExperimentation.Domain.Games.Tetris;
-using DSAExperimentation.Domain.Mathematics.Topology;
+using DSAExperimentation.Relations.Spaces.Lattices.Polyforms;
 
 namespace DSAExperimentation.Tests.Domain.Games.Tetris;
 

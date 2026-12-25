@@ -1,8 +1,6 @@
 using System.Collections.Immutable;
-using DSAExperimentation.Domain.Mathematics.Algebra;
-using DSAExperimentation.Algorithms.Search.DynamicProgramming;
-using DSAExperimentation.Algorithms.Search.GameSearch;
-using DSAExperimentation.Domain.Mathematics.Algebra.Game;
+using DSAExperimentation.Recursion.Recurrences;
+using DSAExperimentation.Transitions.Games;
 
 namespace DSAExperimentation.LeetCode.Solutions.DivisorGame;
 
@@ -34,7 +32,7 @@ internal static class DivisorGameSolution
         position % ParityDivisor == 0;
 
     // The rule named as Domain's impartial game: Alice, moving first, wins when the start's
-    // Grundy number, from Algorithms/Search/GameSearch, is not zero.
+    // Grundy number, from Transitions/Games, is not zero.
     public static bool CanAliceWinBySpragueGrundy(int position) =>
         SpragueGrundy.Number(new ProperDivisorSubtraction(position), position) != 0;
 

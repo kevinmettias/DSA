@@ -1,5 +1,4 @@
 using DSAExperimentation.Experiments.Declarations;
-using DSAExperimentation.Mechanisms.Allocation;
 using DSAExperimentation.Products.Sequences.Linked;
 using DSAExperimentation.Products.Sequences.Sorted;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Heaps;
@@ -9,6 +8,7 @@ using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Search.Ba
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Heaps;
 using DSAExperimentation.Relations.Orders.PriorityQueues;
+using DSAExperimentation.Transitions.Allocation;
 
 namespace DSAExperimentation.Experiments.Families.Allocation;
 

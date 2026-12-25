@@ -1,4 +1,4 @@
-using DSAExperimentation.Algorithms.Geometry;
+using DSAExperimentation.Relations.Spaces;
 
 namespace DSAExperimentation.LeetCode.Solutions.LargestTriangleArea;
 
@@ -13,7 +13,7 @@ namespace DSAExperimentation.LeetCode.Solutions.LargestTriangleArea;
 // interior vertex outward along the direction perpendicular to the opposite side
 // can only grow the triangle - so no candidate that could win is discarded.
 //
-// The hull is Algorithms.Geometry.ConvexHull - Andrew's monotone chain over
+// The hull is Relations.Spaces.ConvexHull - Andrew's monotone chain over
 // MergeSort - the same one ErectTheFenceSolution (LC 587) starts from. This problem
 // needs only the strict corners it returns; LC 587 goes on to fold in every point
 // collinear-and-between on an edge.

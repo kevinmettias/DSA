@@ -1,9 +1,9 @@
 using System.Numerics;
 
-using DSAExperimentation.Algorithms.Search.DynamicProgramming;
-using DSAExperimentation.Domain.Mathematics.Topology;
+using DSAExperimentation.Recursion.Recurrences;
 using DSAExperimentation.Relations.Graphs.Grids;
 using DSAExperimentation.Relations.Graphs.ShortestPaths;
+using DSAExperimentation.Relations.Spaces.Lattices;
 
 namespace DSAExperimentation.LeetCode.Solutions.MaximumNumberOfMovesToKillAllPawns;
 

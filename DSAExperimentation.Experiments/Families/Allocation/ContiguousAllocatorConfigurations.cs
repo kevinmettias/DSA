@@ -1,7 +1,7 @@
 using DSAExperimentation.Experiments.Declarations;
-using DSAExperimentation.Mechanisms.Allocation;
 using DSAExperimentation.Products.Sequences.Sorted;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Search.Augmented;
+using DSAExperimentation.Transitions.Allocation;
 
 namespace DSAExperimentation.Experiments.Families.Allocation;
 

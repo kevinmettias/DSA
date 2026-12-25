@@ -1,5 +1,3 @@
-using DSAExperimentation.Domain.Mathematics.Relation;
-
 namespace DSAExperimentation.Relations.Orders.PriorityQueues;
 
 /// <summary>The max-heap order: a larger element outranks a smaller one.</summary>

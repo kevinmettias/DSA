@@ -12,7 +12,7 @@ namespace DSAExperimentation.LeetCode.Solutions.MapSumPairs;
 // its children's already-folded sums - a node with no value contributes 0 of its
 // own, exactly SizeAlgebra's "1 + children.Sum()" shape with the constant traded
 // for the node's stored value. This answers LC677's sum(prefix) and nothing else,
-// which is why it lives beside the solution rather than in Algorithms/Folding.
+// which is why it lives beside the solution rather than with the tree folds.
 internal readonly struct SumValuesAlgebra : IFoldAlgebra<SumNode, int>
 {
     public int Empty => 0;

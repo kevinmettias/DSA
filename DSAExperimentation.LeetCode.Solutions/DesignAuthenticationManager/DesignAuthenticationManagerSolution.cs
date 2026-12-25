@@ -1,4 +1,4 @@
-using DSAExperimentation.Mechanisms.Timed;
+using DSAExperimentation.Transitions.Retention.Expiry;
 
 namespace DSAExperimentation.LeetCode.Solutions.DesignAuthenticationManager;
 

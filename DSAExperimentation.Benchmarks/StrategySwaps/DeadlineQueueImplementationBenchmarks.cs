@@ -1,6 +1,6 @@
 using DSAExperimentation.Experiments.Declarations;
 using DSAExperimentation.Experiments.Families.Timed;
-using DSAExperimentation.Mechanisms.Timed;
+using DSAExperimentation.Transitions.Scheduling.Deadlines;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
 

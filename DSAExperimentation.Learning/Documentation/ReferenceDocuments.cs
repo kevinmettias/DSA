@@ -99,7 +99,7 @@ internal static class ReferenceDocuments
 
     private static readonly IReadOnlyList<(string Path, string Role)> CodeEntryPoints =
     [
-        ("DSAExperimentation/", "The library: Values, Products, Relations, Operations, Transformations, Algorithms, Mechanisms and Domain"),
+        ("DSAExperimentation/", "The library: Values, Products, Relations, Operations, Transformations, Transitions, Recursion and Domain"),
         ("DSAExperimentation.LeetCode/", "LeetCode notation, answer rules and strategy attributes"),
         ("DSAExperimentation.LeetCode.Solutions/", "One folder per problem with its solution strategies"),
         ("DSAExperimentation.Experiments/", "Declared experiment families and closed configurations"),

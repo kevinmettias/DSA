@@ -1,6 +1,6 @@
 using DSAExperimentation.Experiments.Declarations;
 using DSAExperimentation.Experiments.Families.Allocation;
-using DSAExperimentation.Mechanisms.Allocation;
+using DSAExperimentation.Transitions.Allocation;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
 

@@ -1,5 +1,5 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Polynomials;
 using DSAExperimentation.Domain.Science.Chemistry;
+using DSAExperimentation.Operations.Semirings.Rings.Polynomials;
 using DSAExperimentation.Operations.Semirings.Rings.Residues;
 
 namespace DSAExperimentation.Tests.Domain.Science.Chemistry;

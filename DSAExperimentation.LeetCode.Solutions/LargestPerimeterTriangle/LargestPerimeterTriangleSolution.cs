@@ -1,4 +1,4 @@
-using DSAExperimentation.Domain.Mathematics.Topology;
+using DSAExperimentation.Relations.Spaces.Euclidean;
 using DSAExperimentation.Transformations.Sorting;
 
 namespace DSAExperimentation.LeetCode.Solutions.LargestPerimeterTriangle;
@@ -12,7 +12,7 @@ namespace DSAExperimentation.LeetCode.Solutions.LargestPerimeterTriangle;
 // composed strategy sorts first and then only ever inspects consecutive triples off
 // the top of the sorted run.
 //
-// The triangle inequality is the flat plane's (Domain/Mathematics/Geometry): the sorted scan
+// The triangle inequality is the flat plane's (Relations/Spaces): the sorted scan
 // asks EuclideanPolygons of its longest side. The brute-force baseline keeps its three
 // inequalities, which compile tighter in its triple loop than finding each triple's longest
 // side to ask, and its tests hold them to EuclideanPolygons (ARCHITECTURE §17.5).

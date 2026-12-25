@@ -1,4 +1,3 @@
-using DSAExperimentation.Algorithms.Geometry;
 using DSAExperimentation.Domain.Devices.Compass;
 using DSAExperimentation.Learning.Concepts;
 using DSAExperimentation.Learning.Model;
@@ -13,6 +12,7 @@ using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Paths;
 using DSAExperimentation.Relations.Graphs.Grids;
 using DSAExperimentation.Relations.Maps;
 using DSAExperimentation.Relations.Maps.Alphabets;
+using DSAExperimentation.Relations.Spaces;
 using DSAExperimentation.Transformations.Sorting;
 using DSAExperimentation.Values.Numbers.Integers;
 using DSAExperimentation.Values.Numbers.Integers.Binomials;
@@ -54,7 +54,7 @@ internal static class ComputationImplementations
         Relationship.Implements(
             typeof(ConvexHull),
             typeof(GeometricComputation),
-            "DSAExperimentation/Algorithms/Geometry/ConvexHull.cs"),
+            "DSAExperimentation/Relations/Spaces/ConvexHull.cs"),
         Relationship.Implements(
             typeof(Grid),
             typeof(GridTraversal),

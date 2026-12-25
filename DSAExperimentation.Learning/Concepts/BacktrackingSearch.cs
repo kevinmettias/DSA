@@ -1,7 +1,7 @@
-using DSAExperimentation.Algorithms.Search.Backtracking;
-using DSAExperimentation.Algorithms.Search.ExactCover;
 using DSAExperimentation.Benchmarks.ProblemSolutions;
 using DSAExperimentation.Learning.Model;
+using DSAExperimentation.Recursion.Backtracking;
+using DSAExperimentation.Relations.Constraints.ExactCovers;
 
 namespace DSAExperimentation.Learning.Concepts;
 

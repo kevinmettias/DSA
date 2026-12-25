@@ -1,5 +1,5 @@
 using System.Collections.Immutable;
-using DSAExperimentation.Domain.Mathematics.Algebra.Game;
+using DSAExperimentation.Transitions.Games;
 
 namespace DSAExperimentation.Domain.Devices.Jugs;
 

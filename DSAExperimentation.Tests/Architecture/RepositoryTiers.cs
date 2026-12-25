@@ -16,7 +16,7 @@ internal static class RepositoryTiers
 
     // Every family of the framework project, and the one place an architecture test reads them from.
     // LayeringTests refuses a file outside them, so a new family joins every rule here at once.
-    public static readonly string[] Families = ["Algorithms", "Domain", "Mechanisms", "Operations", "Products", "Relations", "Transformations", "Values"];
+    public static readonly string[] Families = ["Domain", "Operations", "Products", "Recursion", "Relations", "Transformations", "Transitions", "Values"];
 
     // The families that state facts every arm reads alike: a problem's world, the operations on its
     // values with their laws, and the values themselves. Every other family implements something a
@@ -27,6 +27,11 @@ internal static class RepositoryTiers
     private static readonly string[] LibraryNamespaces = [.. Families.Select(NamespaceOfFamily)];
 
     private static readonly string[] ImplementationNamespaces = [.. Families.Except(StatingFamilies).Select(NamespaceOfFamily)];
+
+    // The folders of the implementing families that hold only facts: the steps of a square grid, the squares
+    // a shape covers, when sides close into a polygon. They sit with the relations they state.
+    private static readonly string[] StatingNamespaces =
+        [.. new[] { "Relations.Spaces.Lattices", "Relations.Spaces.Euclidean" }.Select(NamespaceOfFamily)];
 
     public static string NamespaceOfFamily(string family) => $"{RepositoryCompilation.FrameworkProject}.{family}";
 
@@ -48,7 +53,8 @@ internal static class RepositoryTiers
     // A name a baseline may not use: a type or member of the implementation tiers that is neither a
     // contract nor a stated value.
     public static bool IsImplementation(ISymbol symbol)
-        => Array.Exists(ImplementationNamespaces, tier => IsIn(symbol, tier)) && !IsContract(symbol) && !IsStatedValue(symbol);
+        => Array.Exists(ImplementationNamespaces, tier => IsIn(symbol, tier)) && !Array.Exists(StatingNamespaces, facts => IsIn(symbol, facts))
+            && !IsContract(symbol) && !IsStatedValue(symbol);
 
     // An interface, or a member it declares: the contract a hand-written layer may implement.
     public static bool IsContract(ISymbol symbol)

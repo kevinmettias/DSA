@@ -5,7 +5,7 @@ namespace DSAExperimentation.Domain.Games.OctalGames;
 // remains as a number of non-empty heaps that the code's digit for the take allows. Leaving no heap means
 // the take empties the heap; one heap needs a counter to remain; two heaps need two, and the remainder
 // may split at any point, each unordered pair of sizes once. This is the game's *what* (ARCHITECTURE
-// §17.6); how a strategy values heaps or chooses a move is Algorithms/Search/GameSearch/OctalGames's.
+// §17.6); how a strategy values heaps or chooses a move is Transitions/Games/OctalGames's.
 /// <summary>The rules of an octal game: which takes from a heap are legal, and what each leaves.</summary>
 /// <typeparam name="TCode">The game's code, such as <see cref="Nim"/> or <see cref="Kayles"/>.</typeparam>
 public static class OctalGame<TCode>

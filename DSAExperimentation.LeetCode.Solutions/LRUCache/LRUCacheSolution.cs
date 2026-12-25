@@ -1,4 +1,4 @@
-using DSAExperimentation.Mechanisms.Caches;
+using DSAExperimentation.Transitions.Retention.Caches;
 
 namespace DSAExperimentation.LeetCode.Solutions.LRUCache;
 
@@ -16,7 +16,7 @@ namespace DSAExperimentation.LeetCode.Solutions.LRUCache;
 internal static class LRUCacheSolution
 {
     // The composed answer: this repo's own HashMap + DoublyLinkedList cache,
-    // already under direct test at Mechanisms/Caches/LruCache.
+    // already under direct test at Transitions/Retention/Caches/LruCache.
     public static ICache<int, int> CreateByLruCachePrimitive(int capacity) =>
         new LruCache<int, int>(capacity);
 

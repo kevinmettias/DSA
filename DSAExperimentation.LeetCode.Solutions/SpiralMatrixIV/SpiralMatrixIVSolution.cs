@@ -1,5 +1,5 @@
-using DSAExperimentation.Domain.Mathematics.Topology;
 using DSAExperimentation.Products.Sequences.Linked;
+using DSAExperimentation.Relations.Spaces.Lattices;
 
 namespace DSAExperimentation.LeetCode.Solutions.SpiralMatrixIV;
 

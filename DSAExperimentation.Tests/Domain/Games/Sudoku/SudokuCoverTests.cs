@@ -1,6 +1,5 @@
-using DSAExperimentation.Algorithms.Search.ExactCover;
 using DSAExperimentation.Domain.Games.Sudoku;
-using DSAExperimentation.Domain.Mathematics.Category.ExactCovers;
+using DSAExperimentation.Relations.Constraints.ExactCovers;
 using DSAExperimentation.Relations.Maps.Alphabets;
 using DSAExperimentation.Tests.Domain.Games.Sudoku.Fixtures;
 

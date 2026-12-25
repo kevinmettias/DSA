@@ -1,5 +1,5 @@
-using DSAExperimentation.Domain.Mathematics.Topology;
 using DSAExperimentation.LeetCode.Solutions.LargestPerimeterTriangle;
+using DSAExperimentation.Relations.Spaces.Euclidean;
 
 namespace DSAExperimentation.LeetCode.Solutions.Tests.LargestPerimeterTriangle;
 

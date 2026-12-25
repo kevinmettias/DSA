@@ -1,5 +1,5 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.EllipticCurves;
 using DSAExperimentation.Learning.Corpus;
+using DSAExperimentation.Operations.Monoids.Groups.EllipticCurves;
 
 namespace DSAExperimentation.Learning.Tests.Corpus;
 

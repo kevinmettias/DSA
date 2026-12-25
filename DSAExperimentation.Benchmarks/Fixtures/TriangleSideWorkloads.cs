@@ -1,4 +1,4 @@
-using DSAExperimentation.Domain.Mathematics.Topology;
+using DSAExperimentation.Relations.Spaces.Euclidean;
 
 namespace DSAExperimentation.Benchmarks.Fixtures;
 

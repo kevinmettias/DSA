@@ -20,7 +20,7 @@ public sealed partial class FolderCyclesTests
         [
             new("Domain/Games/Life", "Relations/Maps"),
             new("Products/Sequences/Searching", "Relations/Maps"),
-            new("Relations/Maps", "Domain/Mathematics/Geometry"),
+            new("Relations/Maps", "Domain/Games/Chess"),
         ]));
 
     [Fact]
@@ -45,15 +45,15 @@ public sealed partial class FolderCyclesTests
                 new("Products/Sequences/Searching", "Relations/Orders/Intervals"),
             ]));
 
-    // An algorithm may use a mechanism, and the mechanism may then not be built from that algorithm.
+    // A computation may use a mechanism, and the mechanism may then not be built from that computation.
     [Fact]
     public void AcrossFamilies_FindsACycleThroughAMechanism()
         => Assert.Contains(
-            "Relations/Graphs/Reducing -> Mechanisms/Scheduling -> Relations/Graphs/Reducing",
+            "Relations/Graphs/Reducing -> Transitions/Scheduling -> Relations/Graphs/Reducing",
             AcrossFamilies(
             [
-                new("Relations/Graphs/Reducing", "Mechanisms/Scheduling"),
-                new("Mechanisms/Scheduling", "Relations/Graphs/Reducing"),
+                new("Relations/Graphs/Reducing", "Transitions/Scheduling"),
+                new("Transitions/Scheduling", "Relations/Graphs/Reducing"),
             ]));
 
     // The way back runs through a second folder of the read family, so no single pair of folders

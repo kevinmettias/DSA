@@ -1,6 +1,6 @@
-using DSAExperimentation.Domain.Mathematics.Topology;
 using DSAExperimentation.Relations.Graphs.Grids;
 using DSAExperimentation.Relations.Graphs.ShortestPaths;
+using DSAExperimentation.Relations.Spaces.Lattices;
 
 using CellFrontier = DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps.Heap<
     (DSAExperimentation.Relations.Graphs.Grids.GridNode Node, int Priority),

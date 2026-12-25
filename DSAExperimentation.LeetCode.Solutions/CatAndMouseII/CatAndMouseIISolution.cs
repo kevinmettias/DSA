@@ -1,10 +1,8 @@
-using DSAExperimentation.Algorithms.Search.DynamicProgramming;
-using DSAExperimentation.Algorithms.Search.GameSearch;
 using DSAExperimentation.Domain.Games.Turns;
-using DSAExperimentation.Domain.Mathematics.Algebra;
-using DSAExperimentation.Domain.Mathematics.Algebra.Game;
-using DSAExperimentation.Domain.Mathematics.Topology;
+using DSAExperimentation.Recursion.Recurrences;
 using DSAExperimentation.Relations.Graphs.Grids;
+using DSAExperimentation.Relations.Spaces.Lattices;
+using DSAExperimentation.Transitions.Games;
 
 namespace DSAExperimentation.LeetCode.Solutions.CatAndMouseII;
 
@@ -64,7 +62,7 @@ internal static class CatAndMouseIISolution
     }
 
     // The game as Domain's game graph, valued backwards from the positions that end it by
-    // retrograde analysis (Algorithms/Search/GameSearch), as LeetCode's hint suggests. A position is where
+    // retrograde analysis (Transitions/Games), as LeetCode's hint suggests. A position is where
     // each animal stands and whose move it is, so play can come back to one. The recursions above
     // cut that off with a turn cap; here a position neither animal can force to an end is a draw,
     // and a draw is the cat's, since the mouse never reaches the food. The statement's 1,000 turns

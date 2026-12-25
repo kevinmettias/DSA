@@ -1,5 +1,5 @@
 using DSAExperimentation.Domain.Devices.Telephone;
-using DSAExperimentation.Algorithms.Search.Backtracking;
+using DSAExperimentation.Recursion.Backtracking;
 
 namespace DSAExperimentation.LeetCode.Solutions.LetterCombinationsOfAPhoneNumber;
 

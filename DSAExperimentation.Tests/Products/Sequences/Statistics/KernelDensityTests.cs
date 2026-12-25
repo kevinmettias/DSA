@@ -1,5 +1,5 @@
-using DSAExperimentation.Algorithms.RealFunctions.Quadrature;
 using DSAExperimentation.Products.Sequences.Statistics;
+using DSAExperimentation.Transformations.RealFunctions.Quadrature;
 
 namespace DSAExperimentation.Tests.Products.Sequences.Statistics;
 

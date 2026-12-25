@@ -1,6 +1,6 @@
-using DSAExperimentation.Domain.Mathematics.Relation;
 using DSAExperimentation.Operations.Semirings.Rings;
 using DSAExperimentation.Operations.Semirings.Rings.Fields;
+using DSAExperimentation.Relations.Orders;
 using DSAExperimentation.Values.Numbers.Integers;
 
 namespace DSAExperimentation.Values.Numbers.Fractions;

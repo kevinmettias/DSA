@@ -1,5 +1,5 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Lie;
 using DSAExperimentation.Domain.Science.Biology;
+using DSAExperimentation.Transformations.LinearMaps.Groups;
 
 namespace DSAExperimentation.Tests.Domain.Science.Biology;
 

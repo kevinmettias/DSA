@@ -1,5 +1,5 @@
 using System.Numerics;
-using DSAExperimentation.Domain.Mathematics.Relation;
+using DSAExperimentation.Relations.Orders;
 
 namespace DSAExperimentation.Operations.Semirings.Rings;
 

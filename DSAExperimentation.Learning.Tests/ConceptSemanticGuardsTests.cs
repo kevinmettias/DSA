@@ -183,9 +183,8 @@ public sealed class ConceptSemanticGuardsTests
         var memoizerPath = Path.Combine(
             TestRepository.Root(),
             "DSAExperimentation",
-            "Algorithms",
-            "Search",
-            "DynamicProgramming",
+            "Recursion",
+            "Recurrences",
             "Memoizer.cs");
         var memoizerSource = File.ReadAllText(memoizerPath);
         var conceptPath = Path.Combine(

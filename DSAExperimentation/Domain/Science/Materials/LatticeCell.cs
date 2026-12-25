@@ -1,5 +1,5 @@
 using System.Collections.Immutable;
-using DSAExperimentation.Domain.Mathematics.Algebra.Modules;
+using DSAExperimentation.Relations.Spaces.LatticeBases;
 
 namespace DSAExperimentation.Domain.Science.Materials;
 

@@ -1,6 +1,6 @@
 using System.Numerics;
 using DSAExperimentation.Domain.Games.Hex;
-using DSAExperimentation.Domain.Mathematics.Topology;
+using DSAExperimentation.Relations.Spaces.Lattices;
 
 namespace DSAExperimentation.Tests.Domain.Games.Hex;
 

@@ -1649,7 +1649,7 @@ investigations and eventual measurements.
     (`Z^n`, the triangular grid); Mastermind and Bulls and Cows on a `CodeBreaker` with guess strategies,
     `KnuthMinimax` among them.
   - Computation written inside its game, where a general family would serve:
-    1. *Minesweeper's inference* (`Algorithms/Search/GameSearch/Minesweeper/MinesweeperInference.cs`):
+    1. *Minesweeper's inference* (`Transitions/Games/Minesweeper/MinesweeperClues.cs`):
        boolean variables under cardinality constraints, the constraint graph split into independent
        parts, each part's satisfying assignments counted by weight with backtracking and pruning, the
        parts' count vectors convolved, and conditional counts per variable. Every step is general - the
@@ -1661,10 +1661,10 @@ investigations and eventual measurements.
        - Done (2026-12-07, owner: "extract Minesweeper's model counting as a general family"):
          `BooleanCardinalityConstraint` (`Domain/Mathematics/Constraints/`; exactly, at most, at least,
          between, a member listed twice counted twice) and `CardinalityModelCounting`/`CardinalityModels`
-         (`Algorithms/Search/ModelCounting/`): parts by `DisjointSet` (a constraint is a hyperedge, so no
+         (`Relations/Constraints/`): parts by `DisjointSet` (a constraint is a hyperedge, so no
          adjacency for `ConnectedComponents` is built), per-part backtracking with bounds pruning and
          long counts by weight, prefix/suffix convolution, free variables completed by binomials when a
-         total is asked. `MinesweeperInference` states the board as constraints and reads its answers
+         total is asked. `MinesweeperClues` states the board as constraints and reads its answers
          off the counts, its tests unchanged. Brute-force agreement on 400 random systems; seven
          mutations killed (ARCHITECTURE.md's decision log).
     2. *Go's groups and liberties* (`Domain/Games/Go/GoBoard.cs`): a flood fill of its own (a `HashSet`
@@ -2522,7 +2522,7 @@ and phase 5's experiment infrastructure later discovers, tests and measures them
       among the image's open choices is the image move. Mapping a move therefore needs the position it is played in.
       `DepthLimitedSearch` uses a remembered move only to order moves, so a wrong move map slows a search without
       changing a value: no value test can see it, and the law below must.
-    - *The boundary.* `IPositionSymmetry<TState>`, a static witness in `Algorithms/Search/GameSearch/` beside
+    - *The boundary.* `IPositionSymmetry<TState>`, a static witness in `Transitions/Games/` beside
       `ITranspositionTable`: `Order` (the group's size, symmetry 0 the identity), `Apply(state, symmetry)`,
       `Inverse(symmetry)`, `MapMove(state, move, symmetry)` (the move of `Apply(state, symmetry)` that is the image of
       `move` in `state`), and `Canonical(state, out symmetry)` (one representative of the state's orbit, and a symmetry
@@ -2546,8 +2546,8 @@ and phase 5's experiment infrastructure later discovers, tests and measures them
     - *Statuses.* Possible, not specified: Reversi under the square's group, Gomoku past 64 cells (`InARowGame`), Go.
       Excluded for now: Hex, whose board symmetry exchanges the players' colours, outside a symmetry that fixes the
       mover. Measurement deferred (the table's size and the search's time are item M's).
-    - Territory: the contract and the table in `Algorithms/Search/GameSearch/`; the two witnesses in
-      `Domain/Games/PositionalGames/InARow/`; new tests in `DSAExperimentation.Tests/Algorithms/Search/GameSearch/`
+    - Territory: the contract and the table in `Transitions/Games/`; the two witnesses in
+      `Domain/Games/PositionalGames/InARow/`; new tests in `DSAExperimentation.Tests/Transitions/Games/`
       beside `GameTreeSearchTests` (the contract suite over the witnesses on seeded reachable positions, the per-game
       laws, the search's values); ARCHITECTURE.md's decision log and §13's rows; this item. No change to `TableEntry`,
       `ITranspositionTable`, `DepthLimitedSearch`, `GameTreeSearch` or any game.
@@ -2636,7 +2636,7 @@ and phase 5's experiment infrastructure later discovers, tests and measures them
       `RetiringGenerations` states it. `PermanentHandleArena<Element, TSlots, TGenerations>` is the general arena under
       a retiring rule and a caller's scope, holding `GenerationalArena` rather than re-implementing it. Its constraint
       admits only a retiring rule, and its one constructor takes the scope.
-    - Territory: the three new types and `RetiringGenerations`' declaration in `Mechanisms/Allocation/Arenas/`;
+    - Territory: the three new types and `RetiringGenerations`' declaration in `Transitions/Allocation/Arenas/`;
       `IGenerationalArena`'s comment; one configuration in `GenerationalArenaLaws`; `PermanentHandleArenaTests`; the
       §13 row and §17.10's decision log; this item. `GenerationalArena.cs` does not change.
     - Done when: the arm passes the base arena laws and its own - scope on every handle, the default scope refused,
@@ -2821,7 +2821,7 @@ contract (§21.10), never as scaffolding.
     engine already in the library. `ISimplicialComplex` follows in a later item (a graph is its
     1-skeleton); the homology groups are the derived functors of Hom/⊗ — the model-category
     homotopy-invariant functors of abstract homotopy theory.
-  - Territory: `Domain/Mathematics/Algebra/Homology/` (or beside `Modules/`), the law suite, and the
+  - Territory: `Transformations/LinearMaps/ChainComplexes/` (or beside `Modules/`), the law suite, and the
     engine reusing `ResidueRingLinearSystem` — no new linear algebra.
   - Done when: a law suite holds `d² = 0` and a mutation of it is killed; the homology of a small known
     complex (a triangle, a cycle) is computed by the SNF engine and asserted against the known answer.
@@ -2855,7 +2855,7 @@ contract (§21.10), never as scaffolding.
   - Change: add the discrete Fourier transform and character table over a finite abelian group as an
     engine over `IAbelianGroup<T>` and `IField<T>`, with convolution via the DFT. Name it representation
     theory, not analysis.
-  - Territory: `Domain/Mathematics/Algebra/Harmonic/` (the finite, algebraic half only).
+  - Territory: `Transformations/LinearMaps/Fourier/` (the finite, algebraic half only).
   - Done when: the DFT inverts (`F ∘ F⁻¹ = identity`) on a known group and a convolution theorem holds;
     a mutation killed.
   - Must not: build continuous Fourier or name the folder "analysis"; claim results for non-abelian
@@ -2894,7 +2894,7 @@ contract (§21.10), never as scaffolding.
     (`IPrimeModulus`); the polynomial ring is itself an `ICommutativeRing` witness. The integer analog
     `PrimeFactorization` already exists, so this is its polynomial counterpart — the object both
     algebraic number theory and arithmetic geometry consume.
-  - Territory: `Domain/Mathematics/Algebra/Polynomials/` (the contract) and `Algorithms/` (the
+  - Territory: `Operations/Semirings/Rings/Polynomials/` (the contract) and `Algorithms/` (the
     factorization engine).
   - Done when: a law suite holds the polynomial-ring laws (associativity, distributivity, degree); a
     factorization over a small finite field matches the known factors and their multiplicities; a
@@ -2907,7 +2907,7 @@ contract (§21.10), never as scaffolding.
     witness, with pointwise addition and Dirichlet convolution as multiplication; Möbius inversion
     (μ ∗ 1 = ε) as the unit-group law. This is the algebraic core of analytic number theory that stays
     inside the repo's line.
-  - Territory: `Domain/Mathematics/Algebra/Dirichlet/` (or beside `Rings/`), and the law suite.
+  - Territory: `Values/Numbers/Integers/ArithmeticFunctions/` (or beside `Rings/`), and the law suite.
   - Done when: the ring laws hold (convolution is associative and commutative, ε is the identity, μ
     inverts 1); a known convolution (the divisor function as 1 ∗ 1) matches; a mutation killed.
   - Must not: build zeta functions, Dirichlet series or asymptotic estimates (analytic, out of scope).
@@ -2918,7 +2918,7 @@ contract (§21.10), never as scaffolding.
     representation, the Killing form, and the finite structure theory (root systems, weights, the Weyl
     group, Dynkin diagrams) as the computable shadow — a Dynkin diagram is a graph, reusing the graph
     framework.
-  - Territory: `Domain/Mathematics/Algebra/Lie/` and the law suite.
+  - Territory: `Operations/Modules/LieAlgebras/` and the law suite.
   - Done when: a law suite checks antisymmetry and Jacobi on a small known algebra (sl₂, gl₂); a mutation
     of each law is killed; a Dynkin diagram of small rank is produced.
   - Must not: build the infinite-dimensional or representation-theory classification beyond Dynkin
@@ -2928,7 +2928,7 @@ contract (§21.10), never as scaffolding.
   - Change: add `IMatrixLieGroup<TField>` (a subgroup of GLₙ with its Lie algebra of structure constants)
     for the classical groups (GLₙ, SOₙ, SUₙ, Spₙ) as witnesses, and model the exponential map / Lie
     functor as the relationship between a matrix Lie group and its Lie algebra.
-  - Territory: `Domain/Mathematics/Algebra/Lie/` and the law suite; the abstract `ILieGroup` over
+  - Territory: `Operations/Modules/LieAlgebras/` and the law suite; the abstract `ILieGroup` over
     `IManifold` stays in the analysis/continuous modeled list.
   - Done when: the classical groups' structure constants match the known Lie brackets; the
     exponential-map law holds on a small example; a mutation killed.
@@ -2961,7 +2961,7 @@ contract (§21.10), never as scaffolding.
     commutative monoid, the universal property as a documented law) and the engine that completes a
     finitely generated commutative monoid; the Euler characteristic and K₀ (of modules and bundles) as its
     named witnesses — the same construction U1's `IAbelianGroup` already is.
-  - Territory: `Domain/Mathematics/Algebra/Grothendieck/` (or beside `Groups/`), and the law suite.
+  - Territory: `Operations/Monoids/Groups/` (or beside `Groups/`), and the law suite.
   - Done when: the group-completion laws hold (a monoid homomorphism to a group factors through it); the
     Euler characteristic of a small chain complex matches its alternating rank sum; a mutation killed.
   - Must not: build higher K-theory or Bott periodicity (modeled, not computed); reimplement the abelian
@@ -2971,7 +2971,7 @@ contract (§21.10), never as scaffolding.
   - Change: add `IGroupAlgebra<TField, TGroup>` (the ring `K[G]`, so a representation is an `IModule`
     over it) and the semisimple-decomposition engine (a finite-dimensional semisimple algebra → its
     direct sum of matrix rings → its irreducibles and representation ring).
-  - Territory: `Domain/Mathematics/Algebra/Groups/` and the law suite; the representation ring is U16's
+  - Territory: `Operations/Modules/Algebras/` and the law suite; the representation ring is U16's
     group completion applied to the representation monoid, a witness rather than a new item.
   - Done when: the group-algebra laws hold (a group homomorphism, the module structure); the Wedderburn
     decomposition of a small semisimple algebra (the group algebra of S₃ over ℂ) yields its matrix-ring
@@ -2994,7 +2994,7 @@ contract (§21.10), never as scaffolding.
     `ICliffordAlgebra` (the universal algebra for a quadratic form, `v² = q(v)` as a checked law for
     finite-dimensional V); the finite multiplication-table engine; Spin(n) as a U13 witness, and the
     exterior algebra as Cl(V, 0).
-  - Territory: `Domain/Mathematics/Algebra/Clifford/` and the law suite.
+  - Territory: `Operations/Modules/Algebras/` and the law suite.
   - Done when: the relation `v² = q(v)` holds on a small example; the multiplication table of Cl(ℝ², q)
     matches the known structure; a mutation killed.
   - Must not: build spin geometry or Dirac operators (modeled, not computed); reimplement the matrix Lie
@@ -3118,7 +3118,7 @@ contract (§21.10), never as scaffolding.
     and U28's incidence structure; convex polytopes with the face lattice as a U8 poset and Euler's
     formula as a checked law; and geometry-of-numbers lattices as U1 discrete abelian groups. The convex
     hull, spatial indexes, polyominoes and the geometric lattice are already witnesses.
-  - Territory: `Domain/Mathematics/Geometry/` and `Algorithms/Geometry/`, the law suite.
+  - Territory: `Domain/Mathematics/Geometry/` and `Relations/Spaces/`, the law suite.
   - Done when: the Delaunay triangulation of a small point set is correct; a polytope's face lattice is a
     valid poset and Euler's formula holds; a mutation killed.
   - Must not: build continuous packings, coverings or the Kepler problem (modeled/documented);
@@ -3210,7 +3210,7 @@ contract (§21.10), never as scaffolding.
   - Change: add t-norms (min, product, Łukasiewicz) as monoids on a lattice (U1 + U8); MV-algebras as
     the algebraic semantics of Łukasiewicz logic (U2 + U31's sibling); fuzzy sets over a finite truth
     lattice. The continuous [0,1] stays modeled.
-  - Territory: `Domain/Mathematics/Algebra/Fuzzy/` (or beside `Lattices/`) and the law suite.
+  - Territory: `Relations/Orders/Lattices/` (or beside `Lattices/`) and the law suite.
   - Done when: a t-norm's monoid laws hold over a finite truth lattice; an MV-algebra's laws hold; a
     mutation killed.
   - Must not: build fuzzy sets over the continuous [0,1] interval (modeled, not computed); reimplement
@@ -3230,7 +3230,7 @@ contract (§21.10), never as scaffolding.
   - Change: add a field of sets (U2's Boolean algebra realized concretely) plus a finitely-additive
     measure (U1) with additivity as a *checkable* law, and the finite integral reusing U6's expectation.
     The σ-additive and Lebesgue content stays documented, as the modeled measure space already notes.
-  - Territory: `Domain/Mathematics/Measure/` (or beside `Probability/`) and the law suite.
+  - Territory: `Operations/Measures/` (or beside `Probability/`) and the law suite.
   - Done when: a finite field of sets is closed under the Boolean operations; a finitely-additive
     measure's additivity law holds; a mutation killed.
   - Must not: build σ-additivity, Lebesgue integration, or Radon–Nikodym (modeled/documented);
@@ -3256,7 +3256,7 @@ contract (§21.10), never as scaffolding.
     faces by dimension into U4's `IChainComplex` and sends its boundary maps through `FiniteChainHomology`
     (Smith normal form), so a complex's Betti numbers come from an engine already in the library. A graph
     is the complex's 1-skeleton.
-  - Territory: `Domain/Mathematics/Algebra/Homology/` (the contract) and `Algorithms/LinearAlgebra/` (the
+  - Territory: `Transformations/LinearMaps/ChainComplexes/` (the contract) and `Algorithms/LinearAlgebra/` (the
     adapter and engine), the law suite.
   - Done when: the boundary of a 2-simplex is a circle with Betti numbers [1,1] and the filled simplex a
     disk with [1,0,0], over several moduli; the downward closure of a single 2-face contains all seven
@@ -3284,7 +3284,7 @@ contract (§21.10), never as scaffolding.
     / `ClassNumber` for the reduced primitive positive-definite forms of a negative discriminant and their
     class number — the computable shadow of algebraic number theory's ideals and class groups, over
     U10/U11's rings.
-  - Territory: `Domain/Mathematics/Algebra/NumberFields/` and the law suite.
+  - Territory: `Operations/Semirings/Rings/Ideals/` and the law suite.
   - Done when: in Z[√-5] the ideals of norm ≤ 2 are O and P2 = (1,1,2), P2² = (2) is principal, and the
     norm is multiplicative on the enumerated ideals; the reduced forms of discriminant -20 are (1,0,5),
     (2,2,3) giving class number 2, and Z[i] has class number 1; a mutation killed.
@@ -3297,7 +3297,7 @@ contract (§21.10), never as scaffolding.
     y² = x³ + ax + b with a nonsingularity check (4a³ + 27b² ≠ 0), the chord/tangent `Add`, `Negate`,
     double-and-add `Multiply`, `Points` enumeration and `Order`. This is arithmetic geometry's computable
     shadow (the point group and point counting), building on U10/U11 and the finite fields.
-  - Territory: `Domain/Mathematics/Algebra/EllipticCurves/` and the law suite.
+  - Territory: `Operations/Monoids/Groups/EllipticCurves/` and the law suite.
   - Done when: y² = x³ - x over F_5 has 8 points including infinity; the group law is closed, commutative
     and associative on the whole small curve; doubling (2,1) gives (0,0) and 4·(2,1) is infinity; a
     mutation killed.
@@ -3339,7 +3339,7 @@ precede this subsection with their full specifications.
     axioms (weak equivalences, fibrations, cofibrations, lifting) as a documented law, with a
     projective resolution of a small module as the finite witness. These are the derived functors of
     homological algebra; their model-category home is homotopical algebra, which stays modeled.
-  - Territory: `Domain/Mathematics/Algebra/Homology/` (the contracts) and `Algorithms/` (the Tor/Ext
+  - Territory: `Transformations/LinearMaps/ChainComplexes/` (the contracts) and `Algorithms/` (the Tor/Ext
     engines over `ResidueRingLinearSystem`), the law suite.
   - Done when: a dg-algebra's differential law is checked and a mutation killed; Tor/Ext of a small
     module pair matches the known answer; a projective resolution is a chain complex satisfying the
@@ -3354,7 +3354,7 @@ precede this subsection with their full specifications.
     associative, commutative and Lie operads as witnesses (the Lie operad reusing U12's Jacobi law); an
     algebra-over-an-operad as a witness over U1's monoids and U12's Lie algebras. The (∞,1)-operad is
     the definitional refinement, registered below.
-  - Territory: `Domain/Mathematics/Algebra/Operads/` (or beside `Categories/`) and the law suite.
+  - Territory: `Operations/Operads/` (or beside `Categories/`) and the law suite.
   - Done when: the operad laws hold on a small finite operad; the associative operad's algebra is a
     monoid (its law suite re-uses U1's); a mutation killed.
   - Must not: build (∞,1)-operads or Koszul duality (modeled/documented — the Koszul dual is a named
@@ -3492,7 +3492,7 @@ precede this subsection with their full specifications.
     the metric only up to scale (angles survive, lengths do not), the weakest metric-like structure.
     Synthetic differential geometry — infinitesimals as nilpotents, `d² = 0` as an axiom over a topos
     (U47), making U4's chain-complex law the foundation of differential geometry rather than a computation. Tropical geometry — algebraic geometry over the existing `ISelectiveSemiring` (the tropical max-plus semiring), where a tropical curve is a metric graph: a field that reduces to the semiring (U1) and graph content rather than adding structure.
-  - Territory: `Domain/Mathematics/Geometry/` (Finsler, conformal, SDG) and `Domain/Mathematics/Topology/`
+  - Territory: `Domain/Mathematics/Geometry/` (Finsler, conformal, SDG) and `Relations/Spaces/`
     or beside `Categories/` (sheaves, locales), composing the lattice (U2/U9), topos (U47), chain-complex
     (U4) and Riemannian (U51) content; the sheaf gluing law witnesses the existing surface gluings.
   - Done when: a sheaf's sections glue uniquely on a small covering and a mutation that breaks the gluing
@@ -3932,7 +3932,7 @@ declared there.
 the mechanism settled:
 
 1. `Topology/ConvexHull.cs`, `Topology/Delaunay.cs`, `Topology/SimplexSolver.cs` → move to a new
-   `Algorithms/Geometry/` folder (subject-named, matching `Algorithms/Networking` and `Algorithms/Scheduling`);
+   `Relations/Spaces/` folder (subject-named, matching `Relations/Maps/Assignments` and `Relations/Orders/Schedules`);
    update each file's namespace to `DSAExperimentation.Algorithms.Geometry`, the layout guards' paths, and any
    references. Pure re-location — no semantics change.
 2. `Relation/IBooleanAlgebra.cs` + `Relation/IHeytingAlgebra.cs` → stay in Relation; add a `[Represents(...)]` (or a
@@ -4107,7 +4107,7 @@ confirmed empty by name in the library before being recorded. The families, in p
     request sequences and a mutation that worsens the ratio is caught; a strategy-swap experiment
     records ratio against cost.
   - Must not: build general adversarial/regret frameworks beyond MWU; reuse the concrete
-    `Mechanisms/Caches` eviction strategies (see W9) — paging is the abstract optimum comparison, not
+    `Transitions/Retention/Caches` eviction strategies (see W9) — paging is the abstract optimum comparison, not
     the concrete cache.
 
 - **W6. The classic structure gaps — partly done** (`1deda0c11`, `3aa7fac2a`); the R-tree is a BVH stand-in (see the worklist's Program W content audit).
@@ -4146,7 +4146,7 @@ confirmed empty by name in the library before being recorded. The families, in p
     and Freivalds' matrix-product verification (a randomized O(n²) check) as a worked example of a
     probabilistic correctness argument.
   - Territory: `Products/Sequences/` (majority, Welford, quickselect), `Relations/Maps/`
-    (robin-hood, sparse set as representation variants), a `Mechanisms/Scheduling/` family (a scheduler's
+    (robin-hood, sparse set as representation variants), a `Transitions/Scheduling/` family (a scheduler's
     rule hands out the next task the caller never named, §17.6b), and
     `Relations/Graphs/ShortestPaths/Grids/` (JPS, `Theta*`, `D* Lite`); `Algorithms/LinearAlgebra/`
     (Freivalds).
@@ -4178,13 +4178,13 @@ confirmed empty by name in the library before being recorded. The families, in p
     harness (the structure itself is the study).
 
 - **W10. Allocation and storage primitives — buddy allocator, segregated free lists, slot map — DONE** (`244410d62`).
-  - Change: extend the existing `Mechanisms/Allocation/` family (which already has first/best/
+  - Change: extend the existing `Transitions/Allocation/` family (which already has first/best/
     smallest-fit contiguous allocators, free-list and generational arenas, and segment pools) with the
     two classic allocators it lacks — a buddy allocator (powers-of-two splitting with coalescing) and
     segregated free lists (per-size-class free lists, the jemalloc/mimalloc pattern) — and add a slot
     map (a flat dense array plus a sparse index plus a free list, giving O(1) swap-remove with
     generation-checked keys), distinct from the existing generational arena.
-  - Territory: `Mechanisms/Allocation/` (buddy, segregated) and `Relations/Maps/` (slot
+  - Territory: `Transitions/Allocation/` (buddy, segregated) and `Relations/Maps/` (slot
     map), with the law suites.
   - Done when: the buddy allocator allocates and coalesces correctly and a mutation breaking coalescing
     is killed; segregated free lists return each request from the right size class; the slot map's
@@ -4199,10 +4199,10 @@ confirmed empty by name in the library before being recorded. The families, in p
     wing DSA does not have. Opening it is a cross-cutting decision (C# `Interlocked`/volatile
     discipline, a concurrency test strategy such as stress/loom-style checks where deterministic replay
     does not apply), not a routine item. Separately, cache eviction by policies that remember keys they
-    gave up: ARC, LIRS, 2Q, S3-FIFO, W-TinyLFU and CLOCK-Pro in `Mechanisms/Caches/`, with the segmented
+    gave up: ARC, LIRS, 2Q, S3-FIFO, W-TinyLFU and CLOCK-Pro in `Transitions/Retention/Caches/`, with the segmented
     LRU and CLOCK they build on.
   - Territory: a new `DataStructures/Concurrent/` (or `Mechanisms/`) family and a concurrency test
-    policy; unspecified until the owner rules. Eviction: `Mechanisms/Caches/` and
+    policy; unspecified until the owner rules. Eviction: `Transitions/Retention/Caches/` and
     `Relations/Maps/KeyedSegments.cs`.
   - Done when: the owner decides whether the concurrency wing opens and at what scope; until then that
     half is a placeholder, not work. Eviction, met: each policy gives up what a slow model of its paper
@@ -4219,9 +4219,9 @@ confirmed empty by name in the library before being recorded. The families, in p
     structural (laws hold as identities); floating-point solvers carry no such law, so their tests claim
     what ARCHITECTURE §18.6 says they may. The formula-bearing structural half (Riemannian metric/connection/curvature) is
     recorded as U51, not here.
-  - Territory: `Algorithms/Matrices/`, `Algorithms/RealFunctions/`, `Algorithms/VectorFields/`,
-    `Algorithms/ComplexFunctions/`, `Products/Sequences/{Filtering,Statistics}/`,
-    `Domain/Mathematics/Algebra/Harmonic/` and `Domain/Mathematics/Topology/GridLaplacian.cs`. None is
+  - Territory: `Transformations/LinearMaps/`, `Transformations/RealFunctions/`, `Transitions/VectorFields/`,
+    `Transformations/ComplexFunctions/`, `Products/Sequences/{Filtering,Statistics}/`,
+    `Transformations/LinearMaps/Fourier/` and `Relations/Graphs/Laplacian/GridLaplacian.cs`. None is
     under `Mechanisms/`: these are computations, with no rule of their own that a caller observes.
   - Done when: every family named above is computed by an engine whose choices are type arguments, held to
     §18.6; the library's own numerical one-offs read those engines. Met. B-splines were already in
@@ -4258,7 +4258,7 @@ confirmed empty by name in the library before being recorded. The families, in p
     order — the rule the caller observes is which nodes re-run and in what order. Each is defined from
     existing DSA/math: the log is a sequence, rebuilding is the graph fold, and propagation is
     topological sort (§15) over DAG reachability.
-  - Territory: `Mechanisms/Replay/` and `Mechanisms/ChangePropagation/` (or one `Mechanisms/DerivedState/`
+  - Territory: `Transitions/Histories/` and `Relations/Graphs/Acyclic/` (or one `Transitions/Histories/`
     family if they share a contract), composing `Products/Sequences`, the graph fold engines, and
     `Relations/Graphs/Acyclic/Orderings`; determinism as a `Domain/Computing` fact.
   - Done when: replay rebuilds a small deterministic computation from its log and a mutation that breaks
@@ -4278,7 +4278,7 @@ confirmed empty by name in the library before being recorded. The families, in p
     in structure-of-arrays columns, an archetype partitions entities by their component set, and a query
     is a join over the columns — the representation axis (§2) made a storage lesson.
   - Territory: `DataStructures/` for the LSM parts that hold what the caller stores (memtable, runs),
-    `Mechanisms/Storage/` for the rules the caller observes (compaction dropping superseded versions, WAL
+    `Transitions/Histories/` for the rules the caller observes (compaction dropping superseded versions, WAL
     truncation), and `DataStructures/`/`Mechanisms/` for the SoA/archetype store; all composing existing
     arenas, sorted structures, merge sort, and W2's bloom filter.
   - Done when: the LSM store's point lookups and range scans match an in-memory map on a seeded workload
@@ -4297,7 +4297,7 @@ confirmed empty by name in the library before being recorded. The families, in p
     strategy alternative; and sweep-and-prune — broad-phase culling by sorting interval endpoints. The
     support function is the capability each shape witnesses, so any convex shape that supplies it gets
     distance, intersection and penetration for free (§5 step 1).
-  - Territory: `Algorithms/Geometry/` (beside `ConvexHull`/`Delaunay`), composing the existing convex-hull
+  - Territory: `Relations/Spaces/` (beside `ConvexHull`/`Delaunay`), composing the existing convex-hull
     and linear-algebra primitives; no new `DataStructures/` representation (the simplex is scratch state).
   - Done when: GJK's distance matches a schoolbook exhaustive answer on small convex polytopes and a
     mutation that breaks the Minkowski-difference descent is killed; EPA's penetration depth and contact
@@ -4315,7 +4315,7 @@ confirmed empty by name in the library before being recorded. The families, in p
     acyclic-exact, conservative under cycles. Generational: partition objects by age on the law that most
     objects die young, collecting the nursery first — a performance law, not a correctness law. Each is
     "drops what no caller named" over the repo's own graph/sequence machinery, never the CLR's memory.
-  - Territory: `Mechanisms/Reclamation/` (or beside `Mechanisms/Allocation/`), composing
+  - Territory: `Transitions/Allocation/` (or beside `Transitions/Allocation/`), composing
     `Relations/Graphs/Connectivity`/`Traversal` for reachability and `Products/Sequences` for the
     work lists; a modeled object graph, not real memory (§17.6c).
   - Done when: mark-sweep drops exactly the unreachable and a mutation that keeps a reachable object is
@@ -4361,7 +4361,7 @@ confirmed empty by name in the library before being recorded. The families, in p
     state-space model, the rank/eigenvalue engine deferred to W12; the Kalman filter (a predict/update
     algorithm over the Gaussian machinery) and signal-flow graphs (Mason's gain formula, a graph
     algorithm) are the two small algorithms. Signal theory's remaining facts: the time-frequency uncertainty principle (a signal cannot be localized in both, a law over the entropy content), compressed sensing (sparse recovery via L1 minimization, over the convexity/optimization content), wavelets (the multiresolution transform, mostly the numerical wing's side), and the Hilbert/analytic-signal decomposition. Communication theory's remaining facts: channel models (AWGN, BSC, BEC) as transition-matrix facts over the probability content; the matched filter as correlation's detector; detection (MAP/ML, Neyman–Pearson) as Bayes; and multiple access (CDMA's Walsh codes, OFDM's FFT) as the orthogonal-code and Fourier content.
-  - Territory: `Algorithms/Codes/` (the engines, beside `Codes/ShannonEntropy`), composing the heaps,
+  - Territory: `Transformations/Codes/` (the engines, beside `Codes/ShannonEntropy`), composing the heaps,
     binary trees and the entropy fact.
   - Done when: Huffman's tree is optimal and a mutation that skips the two smallest frequencies is killed;
     arithmetic coding decodes what it encodes and a mutation that breaks the interval narrowing is killed;
@@ -4379,10 +4379,10 @@ confirmed empty by name in the library before being recorded. The families, in p
     analysis — the monotone framework (reaching definitions, liveness) as a fixpoint over a semilattice, a
     composition of the existing `AscendingFixedPoint` and the lattice content (U2/U9), with transfer
     functions as monotone maps. Disk scheduling — SCAN/C-SCAN/LOOK, the elevator mechanism: a request
-    queue run by a scan rule (a `Mechanisms/Scheduling/` policy, distinct from process scheduling).
+    queue run by a scan rule (a `Transitions/Scheduling/` policy, distinct from process scheduling).
     Deadlock detection — a cycle in a resource-allocation graph means deadlock, reducing to the existing
     `CycleDetection`.
-  - Territory: `Relations/Graphs/` (dominators, SSA, and dataflow over the CFG), `Mechanisms/Scheduling/`
+  - Territory: `Relations/Graphs/` (dominators, SSA, and dataflow over the CFG), `Transitions/Scheduling/`
     (disk scheduling), and `Relations/Graphs/` (deadlock as a cycle-detection witness); all composing the
     graph framework, `AscendingFixedPoint`, and the lattice content.
   - Done when: the dominator tree and dominance frontiers agree with a hand-computed CFG and a mutation
@@ -4444,7 +4444,7 @@ confirmed empty by name in the library before being recorded. The families, in p
     event-time with watermarks; session windows (a gap defines the boundary) are the distinct piece beside
     the existing `SlidingWindow`. Roaring bitmaps — the compressed runs/arrays/bitmap hybrid for columnar
     indexes, extending `Relations/Maps/Bitwise`.
-  - Territory: `Transformations/Sorting/` (external merge sort), `Algorithms/Codes/` or beside W19
+  - Territory: `Transformations/Sorting/` (external merge sort), `Transformations/Codes/` or beside W19
     (columnar encodings), `Products/Sequences/` (stream windowing), and
     `Relations/Maps/Bitwise/` (roaring bitmaps), composing the merge, columnar, window, and
     bitwise machinery.
@@ -4465,7 +4465,7 @@ confirmed empty by name in the library before being recorded. The families, in p
     linear algebra behind every triangle query; and implicit surfaces — signed distance functions (a
     surface as a scalar field's zero set) and marching cubes (the combinatorial grid extraction over
     `Grids`).
-  - Territory: `Algorithms/Geometry/` (beside `ConvexHull`/`Delaunay`), composing the convex hull, the
+  - Territory: `Relations/Spaces/` (beside `ConvexHull`/`Delaunay`), composing the convex hull, the
     grids, and the polynomial (Bernstein) content; the homogeneous-coordinate form composes U28's
     projective geometry.
   - Done when: de Casteljau's curve lies in its control polygon's convex hull and a mutation that breaks
@@ -4577,9 +4577,9 @@ implement a contract filed in `Capabilities/` and are where rule 1 wants them if
 65 are the ones to look at first. 202 static classes name a contract. **918 types and static classes name none**, so
 these rules cannot place them until someone says what they are. Drafting that is the first job for AI (below).
 
-Not settled: where `Measure/`, `Topology/` and `Category/` go. The first proposal is probability with
-`Operations/`, topology in `Relations/Spaces/`, and categories in `Relations/Graphs/` as graphs whose arrows
-compose. Batch 4 decides this from the contracts in those folders. None of the proofs depends on it.
+Settled by batch 4 (2026-12-25), as first proposed: a measure gives a combined value to parts, so probability is in
+`Operations/Measures/`; topology is in `Relations/Spaces/`; and a category is a graph whose arrows compose, so
+categories are in `Relations/Graphs/Categories/`.
 
 #### Words
 
@@ -4710,7 +4710,7 @@ use of the benchmarks from the library still fails.
 Done 2026-12-24 in `07a0d35a6`. The matrix, the allow-list and its companion test are gone; `LayeringTests` keeps
 one cycle check over the families. The one rule kept beside it, that nothing reads a mechanism, went the same day:
 the owner allowed algorithms and domain code to use `Mechanisms/`, as long as no two parts end up depending on each
-other, and a planted loop through `Mechanisms/Caches` fails like any other. For the other four families the question
+other, and a planted loop through `Transitions/Retention/Caches` fails like any other. For the other four families the question
 is open, and a test holds them back until it is answered. A planted read from `Products/Sequences/Searching` back into `Relations/Orders/Intervals` is
 named from both ends and fails. The planted use of the benchmarks turned out to be refused by MSBuild itself, as a
 circular project reference, so the test now holds the boundary it really guards: the library references no project
@@ -5226,6 +5226,36 @@ These were written several times and are written once now:
 | The inverse modulo a number | 3: one public, two private | `ModularInverse` |
 
 Left for the family of modules and matrices: elimination is still written once for each kind of number it runs over.
+
+**The computations, the mechanisms and the mathematics, moved 2026-12-25.** `Algorithms/`, `Mechanisms/` and
+`Domain/Mathematics/` are gone, 1,765 files in one step, because the mathematics of space and the computations over it
+read each other. The library's families are now the seven roots of the tree and `Domain/`. The numbers and what combines
+them moved in the commit before, with proof E.
+
+- **Orders, graphs and spaces are relations.** `Relations/Orders/` has the lattices, fixed points, ordinals and
+  preferences; `Relations/Structures/` the finite structures a formula is read in; `Relations/Graphs/` the Kripke frames,
+  automata, categories, proofs and typed terms, each at the kind of graph it is; `Relations/Constraints/` what a
+  constraint solver searches; `Relations/Spaces/` lattices of points, norms, convex sets, manifolds, complexes and forms.
+- **Modules and measures are operations.** An algebra, a Lie algebra and a representation are modules with one more
+  product. A distribution is a measure whose whole is 1, so entropy, estimates and tests are under `Operations/Measures/`.
+- **A linear map is a transformation**, and so are the Fourier transform, elimination, a quantum channel and a code.
+- **What has a state and a next state is a transition:** machines, chains, decision processes, protocols, games between
+  players, and the five mechanisms, which are allocation, histories, rate limiters, retention and scheduling.
+- **What says something about the world went to `Domain/`:** physics, economics, chemistry and media.
+
+What the move showed:
+
+- **Twelve files were named for a subject and held several unrelated types**, such as `ClassicLearning` and
+  `NetworkingAlgorithms`. Each type has its own file now, with the shape it is built from.
+- **`OnlineStatistics` repeated `RunningMoments`.** Its other two methods are `MajorityVote` and `Quickselect`.
+- **`ILieAlgebra` declared a class of matrices beside the contract**, which was the only cycle between two families.
+- **The rule about mechanisms names their folders now.** Being a transition is not enough to be a mechanism: a walk on a
+  graph's machine is a transition, and any family may read it. The five folders are the ones whose rule the caller sees.
+- **Fourteen methods of economics and physics wrote their own loop for something general.** The rule that a fact about
+  the world computes no algorithm read them for the first time. Two golden-section searches are one `GoldenSection`, the
+  option price is a `BernsteinPolynomial` as a Bézier curve is, the normal distribution is `StandardNormal`, the lists of
+  bundles, plans and basis elements are `BoundedTuples`, and the Ising model and the partition function are members of
+  `ExponentialFamily`. The rest call `Scan`, `HeapSelection`, `FiniteDifferences` and `RealMatrix`.
 
 #### Batch 5: domains, views and measurement
 

@@ -1,4 +1,4 @@
-using DSAExperimentation.Domain.Mathematics.Relation;
+using DSAExperimentation.Relations.Orders;
 
 namespace DSAExperimentation.Products.Sequences.Deques.Monotonic;
 

@@ -1,8 +1,8 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Harmonic;
-using DSAExperimentation.Domain.Mathematics.Algebra.Representations;
-using DSAExperimentation.Domain.Mathematics.Measure;
 using DSAExperimentation.Products.Sequences.Decoding;
 using DSAExperimentation.Products.Sequences.Matching;
+using DSAExperimentation.Transformations.LinearMaps;
+using DSAExperimentation.Transformations.LinearMaps.Fourier;
+using DSAExperimentation.Transformations.RealFunctions;
 using DSAExperimentation.Values.Numbers.Integers.Binomials;
 
 namespace DSAExperimentation.Domain.Science.Biology;

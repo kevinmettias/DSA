@@ -1,5 +1,5 @@
-using DSAExperimentation.Algorithms.Search.DynamicProgramming;
 using DSAExperimentation.Operations.Semirings.Rings.Residues;
+using DSAExperimentation.Recursion.Recurrences;
 
 namespace DSAExperimentation.LeetCode.Solutions.FindTheNumberOfPossibleWaysForAnEvent;
 

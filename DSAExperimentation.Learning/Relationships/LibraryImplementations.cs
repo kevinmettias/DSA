@@ -1,13 +1,12 @@
-using BranchAndBoundSearch = DSAExperimentation.Algorithms.Search.BranchAndBound.BranchAndBound;
-using DSAExperimentation.Algorithms.Search.Backtracking;
-using DSAExperimentation.Algorithms.Search.DynamicProgramming;
-using DSAExperimentation.Algorithms.Search.ExactCover;
-using DSAExperimentation.Algorithms.Search.GameSearch;
+using BranchAndBoundSearch = DSAExperimentation.Recursion.BranchAndBound.BranchAndBound;
 using DSAExperimentation.Learning.Concepts;
 using DSAExperimentation.Learning.Model;
 using DSAExperimentation.Products.Sequences.Deques.Monotonic;
 using DSAExperimentation.Products.Sequences.SlidingWindow;
 using DSAExperimentation.Products.Sequences.Text;
+using DSAExperimentation.Recursion.Backtracking;
+using DSAExperimentation.Recursion.Recurrences;
+using DSAExperimentation.Relations.Constraints.ExactCovers;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.DisjointSets;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Metrics;
@@ -19,8 +18,9 @@ using DSAExperimentation.Relations.Graphs.Traversal.BreadthFirst;
 using DSAExperimentation.Relations.Graphs.Traversal.DepthFirst;
 using DSAExperimentation.Relations.Orders.Frontiers;
 using DSAExperimentation.Relations.Orders.Prefixes;
+using DSAExperimentation.Transitions.Games;
 using RetrogradeConcept = DSAExperimentation.Learning.Concepts.RetrogradeAnalysis;
-using RetrogradeEngine = DSAExperimentation.Algorithms.Search.GameSearch.RetrogradeAnalysis;
+using RetrogradeEngine = DSAExperimentation.Transitions.Games.RetrogradeAnalysis;
 
 namespace DSAExperimentation.Learning.Relationships;
 
@@ -109,11 +109,11 @@ internal static class LibraryImplementations
         Relationship.Implements(
             typeof(Backtrack),
             typeof(BacktrackingSearch),
-            "DSAExperimentation/Algorithms/Search/Backtracking/Backtrack.cs"),
+            "DSAExperimentation/Recursion/Backtracking/Backtrack.cs"),
         Relationship.Implements(
             typeof(AlgorithmX),
             typeof(ExactCoverSearch),
-            "DSAExperimentation/Algorithms/Search/ExactCover/AlgorithmX.cs"),
+            "DSAExperimentation/Relations/Constraints/ExactCovers/AlgorithmX.cs"),
 
         // Prefix and suffix indexing: the word trie and the text's three indexes.
         Relationship.Implements(
@@ -141,41 +141,41 @@ internal static class LibraryImplementations
         Relationship.Implements(
             typeof(Memoizer),
             typeof(MemoizedRecurrence),
-            "DSAExperimentation/Algorithms/Search/DynamicProgramming/Memoizer.cs"),
+            "DSAExperimentation/Recursion/Recurrences/Memoizer.cs"),
         Relationship.Implements(
             typeof(DenseMemoizer),
             typeof(MemoizedRecurrence),
-            "DSAExperimentation/Algorithms/Search/DynamicProgramming/DenseMemoizer.cs"),
+            "DSAExperimentation/Recursion/Recurrences/DenseMemoizer.cs"),
         Relationship.Implements(
             typeof(Tabulation),
             typeof(MemoizedRecurrence),
-            "DSAExperimentation/Algorithms/Search/DynamicProgramming/Tabulation.cs"),
+            "DSAExperimentation/Recursion/Recurrences/Tabulation.cs"),
         Relationship.Implements(
             typeof(RollingTabulation),
             typeof(MemoizedRecurrence),
-            "DSAExperimentation/Algorithms/Search/DynamicProgramming/RollingTabulation.cs"),
+            "DSAExperimentation/Recursion/Recurrences/RollingTabulation.cs"),
         Relationship.Implements(
             typeof(BranchAndBoundSearch),
             typeof(BoundedOptimization),
-            "DSAExperimentation/Algorithms/Search/BranchAndBound/BranchAndBound.cs"),
+            "DSAExperimentation/Recursion/BranchAndBound/BranchAndBound.cs"),
 
         // Adversarial search: the forward engine, its window-pruned configuration, and the two
         // specialized values.
         Relationship.Implements(
             typeof(Negamax),
             typeof(AdversarialSearch),
-            "DSAExperimentation/Algorithms/Search/GameSearch/Negamax.cs"),
+            "DSAExperimentation/Transitions/Games/Negamax.cs"),
         Relationship.Implements(
             typeof(AlphaBeta),
             typeof(AdversarialSearch),
-            "DSAExperimentation/Algorithms/Search/GameSearch/AlphaBeta.cs"),
+            "DSAExperimentation/Transitions/Games/AlphaBeta.cs"),
         Relationship.Implements(
             typeof(RetrogradeEngine),
             typeof(RetrogradeConcept),
-            "DSAExperimentation/Algorithms/Search/GameSearch/RetrogradeAnalysis.cs"),
+            "DSAExperimentation/Transitions/Games/RetrogradeAnalysis.cs"),
         Relationship.Implements(
             typeof(SpragueGrundy),
             typeof(ImpartialGameValue),
-            "DSAExperimentation/Algorithms/Search/GameSearch/SpragueGrundy.cs"),
+            "DSAExperimentation/Transitions/Games/SpragueGrundy.cs"),
     ];
 }

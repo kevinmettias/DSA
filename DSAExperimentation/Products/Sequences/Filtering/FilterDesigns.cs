@@ -1,4 +1,4 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Harmonic;
+using DSAExperimentation.Transformations.LinearMaps.Fourier.Windows;
 
 namespace DSAExperimentation.Products.Sequences.Filtering;
 

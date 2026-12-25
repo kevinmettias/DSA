@@ -1,4 +1,4 @@
-using DSAExperimentation.Domain.Mathematics.Relation;
+using DSAExperimentation.Relations.Orders.Ordinals;
 using DSAExperimentation.Values.Numbers.ExtendedReals;
 using ShortScaleReadings = DSAExperimentation.Domain.Language.English.NumberNames.Readings.EnglishMathematicalReadings<
     DSAExperimentation.Domain.Language.English.NumberNames.Scales.ShortScale>;

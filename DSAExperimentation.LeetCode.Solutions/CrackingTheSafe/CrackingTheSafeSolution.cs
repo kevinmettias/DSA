@@ -1,5 +1,5 @@
 using System.Text;
-using DSAExperimentation.Algorithms.Search.Backtracking;
+using DSAExperimentation.Recursion.Backtracking;
 using DSAExperimentation.Relations.Maps;
 
 namespace DSAExperimentation.LeetCode.Solutions.CrackingTheSafe;

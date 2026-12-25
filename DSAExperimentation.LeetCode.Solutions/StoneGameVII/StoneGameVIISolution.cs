@@ -1,7 +1,5 @@
-using DSAExperimentation.Domain.Mathematics.Algebra;
-using DSAExperimentation.Algorithms.Search.DynamicProgramming;
-using DSAExperimentation.Algorithms.Search.GameSearch;
-using DSAExperimentation.Domain.Mathematics.Algebra.Game;
+using DSAExperimentation.Recursion.Recurrences;
+using DSAExperimentation.Transitions.Games;
 
 namespace DSAExperimentation.LeetCode.Solutions.StoneGameVII;
 
@@ -48,7 +46,7 @@ internal static class StoneGameVIISolution
             new ScoreDifferencesOverPrefix(prefix));
     }
 
-    // The rule named as Domain's alternating game, valued by Algorithms/Search/GameSearch's negamax:
+    // The rule named as Domain's alternating game, valued by Transitions/Games's negamax:
     // the recursion above, with the minimax and its memo the library's.
     public static int MaxScoreDifferenceByNegamax(int[] stones)
     {

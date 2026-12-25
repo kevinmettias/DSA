@@ -1,4 +1,3 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Homology;
 using DSAExperimentation.Operations.Semirings.Rings.Residues;
 
 namespace DSAExperimentation.Domain.Games.LightsOut;
@@ -11,7 +10,7 @@ namespace DSAExperimentation.Domain.Games.LightsOut;
 // state, so solving a board is solving M x = -b, where M's entry (i, j) counts how often button j
 // advances light i, and b is the board (Anderson and Feil, 1998). When the number of states is prime
 // the residues form a field and Gaussian elimination solves the system
-// (Algorithms/LinearAlgebra/ModularLinearSystem); this states the system and nothing about solving it.
+// (Transformations/LinearMaps/Elimination/ModularLinearSystem); this states the system and nothing about solving it.
 /// <summary>Lights Out with a number of light states: presses, and the linear system a board's solution solves.</summary>
 /// <typeparam name="TStates">How many states a light cycles through, such as <see cref="TwoStateLights"/>.</typeparam>
 public static class LightsOutRules<TStates>

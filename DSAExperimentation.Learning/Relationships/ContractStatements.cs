@@ -1,10 +1,10 @@
-using DSAExperimentation.Algorithms.Search.Backtracking;
-using DSAExperimentation.Algorithms.Search.BranchAndBound;
-using DSAExperimentation.Algorithms.Search.DynamicProgramming;
 using DSAExperimentation.Learning.Concepts;
 using DSAExperimentation.Learning.Model;
 using DSAExperimentation.Operations.Aggregation;
 using DSAExperimentation.Operations.Monoids;
+using DSAExperimentation.Recursion.Backtracking;
+using DSAExperimentation.Recursion.BranchAndBound;
+using DSAExperimentation.Recursion.Recurrences;
 using DSAExperimentation.Relations.Graphs;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps;
 using DSAExperimentation.Relations.Orders.OrderedSets;
@@ -58,15 +58,15 @@ internal static class ContractStatements
         Relationship.States(
             typeof(IRecurrence<,>),
             typeof(MemoizedRecurrence),
-            "DSAExperimentation/Algorithms/Search/DynamicProgramming/IRecurrence.cs"),
+            "DSAExperimentation/Recursion/Recurrences/IRecurrence.cs"),
         Relationship.States(
             typeof(IBacktrackingRules<,>),
             typeof(BacktrackingSearch),
-            "DSAExperimentation/Algorithms/Search/Backtracking/IBacktrackingRules.cs"),
+            "DSAExperimentation/Recursion/Backtracking/IBacktrackingRules.cs"),
         Relationship.States(
             typeof(IBranchAndBoundRules<,>),
             typeof(BoundedOptimization),
-            "DSAExperimentation/Algorithms/Search/BranchAndBound/IBranchAndBoundRules.cs"),
+            "DSAExperimentation/Recursion/BranchAndBound/IBranchAndBoundRules.cs"),
 
         // The algebraic laws are stated by the monoid chain's head.
         Relationship.States(

@@ -1,5 +1,6 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Representations;
 using DSAExperimentation.Domain.Science.Chemistry;
+using DSAExperimentation.Operations.Modules.Representations;
+using DSAExperimentation.Transformations.LinearMaps;
 
 namespace DSAExperimentation.Tests.Domain.Science.Chemistry;
 

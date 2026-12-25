@@ -1,5 +1,5 @@
 using DSAExperimentation.Domain.Games.Minesweeper;
-using DSAExperimentation.Domain.Mathematics.Topology;
+using DSAExperimentation.Relations.Spaces.Lattices;
 
 namespace DSAExperimentation.Tests.Domain.Games.Minesweeper;
 

@@ -1,4 +1,3 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Game;
 namespace DSAExperimentation.Domain.Games.Turns;
 
 // Two players taking turns, the first player first: the turn order of tic-tac-toe, Connect Four,

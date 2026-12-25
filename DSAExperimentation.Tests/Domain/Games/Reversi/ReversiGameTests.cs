@@ -1,6 +1,6 @@
-using DSAExperimentation.Algorithms.Search.GameSearch;
 using DSAExperimentation.Domain.Games.PositionalGames;
 using DSAExperimentation.Domain.Games.Reversi;
+using DSAExperimentation.Transitions.Games;
 
 namespace DSAExperimentation.Tests.Domain.Games.Reversi;
 

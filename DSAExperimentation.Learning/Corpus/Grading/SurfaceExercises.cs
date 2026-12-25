@@ -1,7 +1,6 @@
 using System.Globalization;
-using DSAExperimentation.Domain.Mathematics.Algebra.Homology;
-using DSAExperimentation.Domain.Mathematics.Topology;
 using DSAExperimentation.Operations.Semirings.Rings.Residues;
+using DSAExperimentation.Relations.Spaces.Complexes;
 
 namespace DSAExperimentation.Learning.Corpus.Grading;
 

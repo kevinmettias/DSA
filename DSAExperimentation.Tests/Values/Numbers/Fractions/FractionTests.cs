@@ -153,7 +153,7 @@ public sealed partial class FractionTests
 
     private static void AssertAgrees<TInteger, Integer>(
         BigInteger a, BigInteger b, BigInteger c, BigInteger d, Func<BigInteger, Integer> make, Func<Integer, BigInteger> read)
-        where TInteger : struct, IEuclideanRing<Integer>, DSAExperimentation.Domain.Mathematics.Relation.ITotalOrder<Integer>
+        where TInteger : struct, IEuclideanRing<Integer>, DSAExperimentation.Relations.Orders.ITotalOrder<Integer>
     {
         var (left, right) = (new Rational(a, b), new Rational(c, d));
         Fraction<TInteger, Integer> first = new(make(a), make(b)), second = new(make(c), make(d));

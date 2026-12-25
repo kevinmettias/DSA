@@ -1,4 +1,4 @@
-using DSAExperimentation.Domain.Mathematics.Relation;
+using DSAExperimentation.Relations.Orders.Ordinals;
 using DSAExperimentation.Tests.Values.Numbers.Systems.Fixtures;
 using DSAExperimentation.Values.Numbers.Systems;
 using Law = DSAExperimentation.Values.Numbers.Systems.AlgebraicLaws;

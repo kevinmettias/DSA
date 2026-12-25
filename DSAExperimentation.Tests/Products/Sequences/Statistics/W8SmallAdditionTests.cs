@@ -1,29 +1,13 @@
-using DSAExperimentation.Algorithms.Scheduling;
-using DSAExperimentation.Products.Sequences.Statistics;
 using DSAExperimentation.Relations.Maps;
+using DSAExperimentation.Relations.Orders.Schedules;
+using DSAExperimentation.Transformations.LinearMaps;
 
 namespace DSAExperimentation.Tests.Products.Sequences.Statistics;
 
-// W8 small additions: majority/Welford/quickselect match their references, sparse set and
-// robin-hood map satisfy the existing property contracts, weighted interval scheduling/EDF order
+// W8 small additions: sparse set and robin-hood map satisfy the existing property contracts, weighted interval scheduling/EDF order
 // known tasks, and Freivalds accepts a correct product and rejects a corrupted one.
 public sealed class W8SmallAdditionTests
 {
-    [Fact]
-    public void Majority_Welford_AndQuickSelect_MatchReferences()
-    {
-        Assert.Equal(7, OnlineStatistics.Majority([1, 7, 7, 2, 7]));
-        Assert.Null(OnlineStatistics.Majority([1, 2, 3]));
-        var (mean, variance) = OnlineStatistics.Welford([1.0, 2.0, 3.0, 4.0]);
-        Assert.Equal(2.5, mean, 12);
-        Assert.Equal(1.25, variance, 12);
-
-        var values = new[] { 9, 1, 8, 2, 7, 3, 6, 4, 5 };
-        Assert.Equal(5, OnlineStatistics.QuickSelect((int[])values.Clone(), 4));
-        Assert.Equal(1, OnlineStatistics.QuickSelect((int[])values.Clone(), 0));
-        Assert.Equal(9, OnlineStatistics.QuickSelect((int[])values.Clone(), 8));
-    }
-
     [Fact]
     public void SparseSetAndRobinHoodMap_SatisfyProperties()
     {

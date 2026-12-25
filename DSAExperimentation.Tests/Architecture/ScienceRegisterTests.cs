@@ -14,13 +14,12 @@ namespace DSAExperimentation.Tests.Architecture;
 // The two stay-cases, made mechanical, member by member: a member with NO loop is a closed-form fact; a
 // member that names a type or member of the repository's structure namespaces is a witness, and may compute
 // itself — its loop is the application, not a new algorithm. A member that loops WITHOUT naming one is a
-// self-contained algorithm, which belongs in Algorithms/ or nowhere, whatever the rest of its file uses.
+// self-contained algorithm, which belongs with the structure it works on or nowhere, whatever the rest of its file uses.
 public sealed class ScienceRegisterTests
 {
-    // Every family but Domain, of which only the mathematics describes structures.
+    // Every family but Domain, whose facts are about the world.
     private static readonly string[] RepoStructureNamespaces =
     [
-        "DSAExperimentation.Domain.Mathematics",
         .. RepositoryTiers.Families.Where(family => family != "Domain").Select(RepositoryTiers.NamespaceOfFamily),
     ];
 

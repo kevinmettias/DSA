@@ -1,6 +1,6 @@
 using DSAExperimentation.Products.Sequences.Deques;
 using DSAExperimentation.Products.Sequences.Deques.Queues;
-using DSAExperimentation.Tests.Mechanisms.Allocation;
+using DSAExperimentation.Tests.Transitions.Allocation;
 
 namespace DSAExperimentation.Tests.Products.Sequences.Deques.Queues;
 

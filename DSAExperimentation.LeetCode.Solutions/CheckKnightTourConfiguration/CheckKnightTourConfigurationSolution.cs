@@ -1,4 +1,4 @@
-using DSAExperimentation.Domain.Mathematics.Topology;
+using DSAExperimentation.Relations.Spaces.Lattices;
 
 namespace DSAExperimentation.LeetCode.Solutions.CheckKnightTourConfiguration;
 
@@ -17,7 +17,7 @@ namespace DSAExperimentation.LeetCode.Solutions.CheckKnightTourConfiguration;
 // in the first place: the move order is given, so this is fixed-shape index
 // arithmetic - the same call AvailableCapturesForRook and TransposeMatrix make.
 // The knight's jumps are the square lattice's L-shaped steps, GridDirections.LShaped
-// (Domain/Mathematics/Lattices); whether a move is one of them does not depend on
+// (Relations/Spaces/Lattices); whether a move is one of them does not depend on
 // the order they are listed in.
 [LeetCodeQuestion("check-knight-tour-configuration", LeetCodeAnswerOrder.AsWritten)]
 internal static class CheckKnightTourConfigurationSolution

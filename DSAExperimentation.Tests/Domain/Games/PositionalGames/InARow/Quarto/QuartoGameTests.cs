@@ -1,6 +1,6 @@
-using DSAExperimentation.Algorithms.Search.GameSearch;
 using DSAExperimentation.Domain.Games.PositionalGames.InARow;
 using DSAExperimentation.Domain.Games.PositionalGames.InARow.Quarto;
+using DSAExperimentation.Transitions.Games;
 
 namespace DSAExperimentation.Tests.Domain.Games.PositionalGames.InARow.Quarto;
 

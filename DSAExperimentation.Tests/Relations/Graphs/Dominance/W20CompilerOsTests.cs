@@ -1,7 +1,7 @@
-using DSAExperimentation.Mechanisms.Scheduling;
 using DSAExperimentation.Relations.Graphs.Acyclic.Orderings;
 using DSAExperimentation.Relations.Graphs.Dominance;
 using DSAExperimentation.Relations.Graphs.Reachability;
+using DSAExperimentation.Relations.Orders.Schedules;
 
 namespace DSAExperimentation.Tests.Relations.Graphs.Dominance;
 

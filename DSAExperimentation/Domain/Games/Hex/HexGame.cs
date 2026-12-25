@@ -1,7 +1,6 @@
 using System.Numerics;
 using DSAExperimentation.Domain.Computing.Binary;
-using DSAExperimentation.Domain.Mathematics.Algebra;
-using DSAExperimentation.Domain.Mathematics.Algebra.Game;
+using DSAExperimentation.Transitions.Games;
 
 namespace DSAExperimentation.Domain.Games.Hex;
 

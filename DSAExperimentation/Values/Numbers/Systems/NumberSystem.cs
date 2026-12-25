@@ -1,5 +1,5 @@
 using System.Collections.Immutable;
-using DSAExperimentation.Domain.Mathematics.Relation;
+using DSAExperimentation.Relations.Orders.Ordinals;
 
 namespace DSAExperimentation.Values.Numbers.Systems;
 

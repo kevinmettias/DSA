@@ -1,7 +1,7 @@
 using DSAExperimentation.Experiments.Declarations;
-using DSAExperimentation.Mechanisms.RateLimiters;
 using DSAExperimentation.Products.Sequences.Deques;
 using DSAExperimentation.Products.Sequences.Deques.Queues;
+using DSAExperimentation.Transitions.RateLimiters;
 
 namespace DSAExperimentation.Experiments.Families.Timed;
 

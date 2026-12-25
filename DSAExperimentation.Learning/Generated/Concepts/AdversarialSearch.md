@@ -138,12 +138,12 @@ the struct parameters that compile each game, evaluation and ordering into its o
 
 ### refines
 
-- Declared: [Impartial game value](ImpartialGameValue.md) refines [Adversarial search](AdversarialSearch.md) — DSAExperimentation/Algorithms/Search/GameSearch/SpragueGrundy.cs
-- Declared: [Retrograde analysis](RetrogradeAnalysis.md) refines [Adversarial search](AdversarialSearch.md) — DSAExperimentation/Algorithms/Search/GameSearch/RetrogradeAnalysis.cs
+- Declared: [Impartial game value](ImpartialGameValue.md) refines [Adversarial search](AdversarialSearch.md) — DSAExperimentation/Transitions/Games/SpragueGrundy.cs
+- Declared: [Retrograde analysis](RetrogradeAnalysis.md) refines [Adversarial search](AdversarialSearch.md) — DSAExperimentation/Transitions/Games/RetrogradeAnalysis.cs
 
 ### composes
 
-- Declared: [Adversarial search](AdversarialSearch.md) composes [Memoized recurrence](MemoizedRecurrence.md) — DSAExperimentation/Algorithms/Search/GameSearch/Negamax.cs
+- Declared: [Adversarial search](AdversarialSearch.md) composes [Memoized recurrence](MemoizedRecurrence.md) — DSAExperimentation/Transitions/Games/Negamax.cs
 
 Every edge between concepts: [the concept graph](../Relationships/README.md).
 
@@ -154,8 +154,8 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 - from: Adversarial search
 - to: Impartial game value
 - kind: refinement
-- implementations realizing Adversarial search: `DSAExperimentation.Algorithms.Search.GameSearch.Negamax`, `DSAExperimentation.Algorithms.Search.GameSearch.AlphaBeta`
-- implementations realizing Impartial game value: `DSAExperimentation.Algorithms.Search.GameSearch.SpragueGrundy`
+- implementations realizing Adversarial search: `DSAExperimentation.Transitions.Games.Negamax`, `DSAExperimentation.Transitions.Games.AlphaBeta`
+- implementations realizing Impartial game value: `DSAExperimentation.Transitions.Games.SpragueGrundy`
 - evidence: DSAExperimentation.Benchmarks.ProblemSolutions.NimGameBenchmarks
 
 ### The guarantee added
@@ -238,8 +238,8 @@ transposition table, depth limit or static evaluation state. A sum adds only O(k
 - from: Adversarial search
 - to: Retrograde analysis
 - kind: refinement
-- implementations realizing Adversarial search: `DSAExperimentation.Algorithms.Search.GameSearch.Negamax`, `DSAExperimentation.Algorithms.Search.GameSearch.AlphaBeta`
-- implementations realizing Retrograde analysis: `DSAExperimentation.Algorithms.Search.GameSearch.RetrogradeAnalysis`
+- implementations realizing Adversarial search: `DSAExperimentation.Transitions.Games.Negamax`, `DSAExperimentation.Transitions.Games.AlphaBeta`
+- implementations realizing Retrograde analysis: `DSAExperimentation.Transitions.Games.RetrogradeAnalysis`
 - evidence: DSAExperimentation.Benchmarks.StrategySwaps.RetrogradeAnalysisBenchmarks
 
 ### The guarantee added
@@ -322,8 +322,8 @@ queries cost O(1) instead of a search.
 - from: Memoized recurrence
 - to: Adversarial search
 - kind: composition
-- implementations realizing Memoized recurrence: `DSAExperimentation.Algorithms.Search.DynamicProgramming.Memoizer`, `DSAExperimentation.Algorithms.Search.DynamicProgramming.DenseMemoizer`, `DSAExperimentation.Algorithms.Search.DynamicProgramming.Tabulation`, `DSAExperimentation.Algorithms.Search.DynamicProgramming.RollingTabulation`
-- implementations realizing Adversarial search: `DSAExperimentation.Algorithms.Search.GameSearch.Negamax`
+- implementations realizing Memoized recurrence: `DSAExperimentation.Recursion.Recurrences.Memoizer`, `DSAExperimentation.Recursion.Recurrences.DenseMemoizer`, `DSAExperimentation.Recursion.Recurrences.Tabulation`, `DSAExperimentation.Recursion.Recurrences.RollingTabulation`
+- implementations realizing Adversarial search: `DSAExperimentation.Transitions.Games.Negamax`
 - evidence: DSAExperimentation.Benchmarks.ProblemSolutions.StoneGameIIIBenchmarks
 
 ### The guarantee added
@@ -407,8 +407,8 @@ caller-owned cache or graph structure are not built.
 A type's line names the curation that claims it, the derived count of enrolled
 strategies whose code reaches it, or both.
 
-- `DSAExperimentation.Algorithms.Search.GameSearch.AlphaBeta` — named by the curated implementation relationship (DSAExperimentation/Algorithms/Search/GameSearch/AlphaBeta.cs)
-- `DSAExperimentation.Algorithms.Search.GameSearch.Negamax` — named by the curated implementation relationship (DSAExperimentation/Algorithms/Search/GameSearch/Negamax.cs); reached by 6 enrolled strategies (derived)
+- `DSAExperimentation.Transitions.Games.AlphaBeta` — named by the curated implementation relationship (DSAExperimentation/Transitions/Games/AlphaBeta.cs)
+- `DSAExperimentation.Transitions.Games.Negamax` — named by the curated implementation relationship (DSAExperimentation/Transitions/Games/Negamax.cs); reached by 6 enrolled strategies (derived)
 
 ## Experiments
 

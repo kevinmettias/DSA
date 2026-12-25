@@ -1,4 +1,4 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Representations;
+using DSAExperimentation.Transformations.LinearMaps.Elimination;
 
 namespace DSAExperimentation.Relations.Graphs.Laplacian;
 

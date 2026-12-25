@@ -1,0 +1,29 @@
+namespace DSAExperimentation.Relations.Spaces.Incidences;
+
+// Finite geometry contracts: an affine space with a free transitive translation action, a symplectic
+// vector space with an alternating nondegenerate form, and incidence structures whose projective
+// plane axioms are checkable on finite point and line sets. Smooth manifolds and continuous
+// projective spaces remain modeled.
+/// <summary>An affine space with translation and difference operations.</summary>
+/// <typeparam name="TPoint">The point type.</typeparam>
+/// <typeparam name="TVector">The translation vector type.</typeparam>
+public interface IAffineSpace<TPoint, TVector>
+{
+    /// <summary>The vector difference target - origin.</summary>
+    /// <param name="target">The target point.</param>
+    /// <param name="origin">The origin point.</param>
+    /// <returns>The difference vector.</returns>
+    TVector Difference(TPoint target, TPoint origin);
+
+    /// <summary>Translates a point by a vector.</summary>
+    /// <param name="point">The base point.</param>
+    /// <param name="vector">The translation vector.</param>
+    /// <returns>The translated point.</returns>
+    TPoint Translate(TPoint point, TVector vector);
+
+    /// <summary>Adds two translation vectors.</summary>
+    /// <param name="left">One vector.</param>
+    /// <param name="right">The other vector.</param>
+    /// <returns>Their vector sum.</returns>
+    TVector Add(TVector left, TVector right);
+}

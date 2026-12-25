@@ -1,5 +1,5 @@
 using DSAExperimentation.Benchmarks.Fixtures;
-using DSAExperimentation.Mechanisms.Caches;
+using DSAExperimentation.Transitions.Retention.Caches;
 
 namespace DSAExperimentation.Benchmarks.Tests.Fixtures;
 

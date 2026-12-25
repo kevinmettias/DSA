@@ -708,9 +708,9 @@ reason (deciding what to dequeue next). This is a case where the untrusted tier'
 free of charge rather than as an added cost over the trusted tier — there is no `DagFold`-style
 faster sibling for this utility to skip down to, because there's nothing left to skip.
 
-### 15.3 When an `Algorithms/` folder and its class share a name
+### 15.3 When a folder and its class share a name
 
-Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#153-when-an-algorithms-folder-and-its-class-share-a-name).
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#153-when-a-folder-and-its-class-share-a-name).
 
 The topological sort was the one case: its folder and its class were both named `TopologicalSort`,
 with the clash §10.3 describes, and its tests reached the class through a differently named alias.

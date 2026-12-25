@@ -130,7 +130,7 @@ the steps bundle.
 
 ### alternative to
 
-- Declared: [Memoized recurrence](MemoizedRecurrence.md) alternative to [Bounded optimization](BoundedOptimization.md) — DSAExperimentation/Algorithms/Search/BranchAndBound/BranchAndBound.cs
+- Declared: [Memoized recurrence](MemoizedRecurrence.md) alternative to [Bounded optimization](BoundedOptimization.md) — DSAExperimentation/Recursion/BranchAndBound/BranchAndBound.cs
 
 Every edge between concepts: [the concept graph](../Relationships/README.md).
 
@@ -141,8 +141,8 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 - from: Memoized recurrence
 - to: Bounded optimization
 - kind: alternative implementation
-- implementations realizing Memoized recurrence: `DSAExperimentation.Algorithms.Search.DynamicProgramming.Memoizer`, `DSAExperimentation.Algorithms.Search.DynamicProgramming.DenseMemoizer`, `DSAExperimentation.Algorithms.Search.DynamicProgramming.Tabulation`, `DSAExperimentation.Algorithms.Search.DynamicProgramming.RollingTabulation`
-- implementations realizing Bounded optimization: `DSAExperimentation.Algorithms.Search.BranchAndBound.BranchAndBound`
+- implementations realizing Memoized recurrence: `DSAExperimentation.Recursion.Recurrences.Memoizer`, `DSAExperimentation.Recursion.Recurrences.DenseMemoizer`, `DSAExperimentation.Recursion.Recurrences.Tabulation`, `DSAExperimentation.Recursion.Recurrences.RollingTabulation`
+- implementations realizing Bounded optimization: `DSAExperimentation.Recursion.BranchAndBound.BranchAndBound`
 - evidence: DSAExperimentation.Benchmarks.ProblemSolutions.EditDistanceBenchmarks
 
 ### The guarantee added
@@ -238,8 +238,8 @@ The interface that states this concept in code, named by the curated states rela
 what the index derives from the code about it: the library types declaring it among their
 interfaces, and the contracts that refine it.
 
-- `DSAExperimentation.Algorithms.Search.BranchAndBound.IBranchAndBoundRules`2` — stated in `DSAExperimentation/Algorithms/Search/BranchAndBound/IBranchAndBoundRules.cs`
-  - implemented by `DSAExperimentation.Algorithms.Search.BranchAndBound.BranchAndBoundSteps`2`
+- `DSAExperimentation.Recursion.BranchAndBound.IBranchAndBoundRules`2` — stated in `DSAExperimentation/Recursion/BranchAndBound/IBranchAndBoundRules.cs`
+  - implemented by `DSAExperimentation.Recursion.BranchAndBound.BranchAndBoundSteps`2`
   - refined by none declared
 
 ## Implementations
@@ -247,7 +247,7 @@ interfaces, and the contracts that refine it.
 A type's line names the curation that claims it, the derived count of enrolled
 strategies whose code reaches it, or both.
 
-- `DSAExperimentation.Algorithms.Search.BranchAndBound.BranchAndBound` — named by the curated implementation relationship (DSAExperimentation/Algorithms/Search/BranchAndBound/BranchAndBound.cs)
+- `DSAExperimentation.Recursion.BranchAndBound.BranchAndBound` — named by the curated implementation relationship (DSAExperimentation/Recursion/BranchAndBound/BranchAndBound.cs)
 
 ## Experiments
 

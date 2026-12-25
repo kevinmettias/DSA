@@ -1,4 +1,4 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Game;
+using DSAExperimentation.Transitions.Games;
 
 namespace DSAExperimentation.Domain.Games.Go;
 

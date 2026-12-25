@@ -169,9 +169,8 @@ internal readonly record struct Relationship
     internal static Relationship States(Type contract, Type concept, string source) =>
         Stated(RelationshipEnd.LibraryType(RequireContract(contract)), concept, source);
 
-    // A curated implementation whose type is a Domain model: the constraint capabilities live in
-    // Domain/Mathematics/Constraints rather than a library tier, and a concept page's implementations
-    // section states them the same way.
+    // A curated implementation whose type is a Domain model, as the compass's rules are a state machine. A
+    // concept page's implementations section states them the same way.
     internal static Relationship ImplementsDomain(Type domainType, Type concept, string source) =>
         new(
             new RelationshipStatement(

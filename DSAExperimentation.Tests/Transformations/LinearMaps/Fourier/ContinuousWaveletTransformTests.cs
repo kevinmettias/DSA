@@ -1,0 +1,18 @@
+using DSAExperimentation.Transformations.LinearMaps.Fourier;
+
+namespace DSAExperimentation.Tests.Transformations.LinearMaps.Fourier;
+
+public sealed class ContinuousWaveletTransformTests
+{
+    [Fact]
+    public void ContinuousWaveletTransform_PeaksAtAnImpulseCenter()
+    {
+        double[] signal = [0, 0, 0, 0, 1, 0, 0, 0, 0];
+        var center = ContinuousWaveletTransform.MexicanHat(signal, 4, 1);
+        var offset = ContinuousWaveletTransform.MexicanHat(signal, 6, 1);
+
+        Assert.True(center > 0.99);
+        Assert.True(center > offset);
+        Assert.True(ContinuousWaveletTransform.MexicanHat(signal, 4, 2) < center);
+    }
+}

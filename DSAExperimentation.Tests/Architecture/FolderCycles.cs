@@ -5,7 +5,7 @@ namespace DSAExperimentation.Tests.Architecture;
 // The cycles FolderGraph's reads form across families. The library's families read one another
 // (ARCHITECTURE.md section 17.2); what keeps them families rather than one tangle is that no folder
 // reads itself back through another family. A cycle inside one family is not this rule's business:
-// Algorithms' walks, traversals and reductions form one today.
+// the walks, traversals and reductions of the graphs form one today.
 internal static class FolderCycles
 {
     // Every read that crosses a family and closes a cycle, each stated as that cycle, from the

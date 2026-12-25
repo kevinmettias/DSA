@@ -1,8 +1,8 @@
-using DSAExperimentation.Domain.Mathematics.Topology;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps;
 using DSAExperimentation.Relations.Graphs.Grids;
 using DSAExperimentation.Relations.Graphs.ShortestPaths;
 using DSAExperimentation.Relations.Orders.PriorityQueues;
+using DSAExperimentation.Relations.Spaces.Lattices;
 
 using RepoCellQueue = DSAExperimentation.Products.Sequences.Deques.Queues.Queue<(int Row, int Col)>;
 

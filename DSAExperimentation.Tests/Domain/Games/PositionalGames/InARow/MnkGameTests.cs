@@ -1,8 +1,8 @@
 using DSAExperimentation.Domain.Games.PositionalGames.InARow;
 using DSAExperimentation.Domain.Games.PositionalGames.InARow.TicTacToe;
-using DSAExperimentation.Domain.Mathematics.Topology;
+using DSAExperimentation.Relations.Spaces.Lattices;
 using DSAExperimentation.Tests.Domain.Games.PositionalGames.InARow.Fixtures;
-using DSAExperimentation.Algorithms.Search.GameSearch;
+using DSAExperimentation.Transitions.Games;
 
 namespace DSAExperimentation.Tests.Domain.Games.PositionalGames.InARow;
 

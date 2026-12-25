@@ -1,4 +1,4 @@
-using DSAExperimentation.Domain.Mathematics.Measure;
+using DSAExperimentation.Relations.Spaces.Forms;
 
 namespace DSAExperimentation.Domain.Science.Biochemistry;
 

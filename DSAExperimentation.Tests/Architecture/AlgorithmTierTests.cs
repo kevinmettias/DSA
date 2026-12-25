@@ -81,8 +81,8 @@ public sealed class AlgorithmTierTests
 
     [Theory]
     [InlineData("Products/Sequences")]
-    [InlineData("Algorithms/Search/GameSearch")]
-    [InlineData("Domain/Mathematics/Algebra")]
+    [InlineData("Transitions/Games")]
+    [InlineData("Operations/Modules")]
     public void TierOf_IsNoneOutsideTheGraphFamilies(string folder) => Assert.Null(TierOf(folder));
 
     [Fact]

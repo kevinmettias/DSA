@@ -1,7 +1,5 @@
-using DSAExperimentation.Algorithms.Search.GameSearch;
-using DSAExperimentation.Domain.Mathematics.Algebra;
 using DSAExperimentation.Experiments.Declarations;
-using DSAExperimentation.Domain.Mathematics.Algebra.Game;
+using DSAExperimentation.Transitions.Games;
 
 namespace DSAExperimentation.Experiments.Families.GameSearch;
 

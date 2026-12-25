@@ -1,5 +1,5 @@
 using System.Globalization;
-using DSAExperimentation.Algorithms.Symbolic;
+using DSAExperimentation.Products.Sequences.Decoding;
 
 namespace DSAExperimentation.Domain.Science.Chemistry;
 

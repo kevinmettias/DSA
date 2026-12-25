@@ -1,5 +1,5 @@
-using DSAExperimentation.Domain.Mathematics.Topology;
 using DSAExperimentation.Domain.Science.Time;
+using DSAExperimentation.Relations.Spaces;
 using DSAExperimentation.Values.Numbers.Fractions;
 
 namespace DSAExperimentation.Domain.Devices.Clock;

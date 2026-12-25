@@ -1,6 +1,6 @@
-using DSAExperimentation.Algorithms.Matrices.Spectra;
 using DSAExperimentation.Operations.Semirings;
 using DSAExperimentation.Relations.Graphs;
+using DSAExperimentation.Transformations.LinearMaps.Spectra;
 
 namespace DSAExperimentation.Relations.Graphs.Laplacian;
 

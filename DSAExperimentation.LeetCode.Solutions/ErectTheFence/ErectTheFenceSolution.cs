@@ -1,4 +1,4 @@
-using DSAExperimentation.Algorithms.Geometry;
+using DSAExperimentation.Relations.Spaces;
 
 namespace DSAExperimentation.LeetCode.Solutions.ErectTheFence;
 
@@ -10,7 +10,7 @@ namespace DSAExperimentation.LeetCode.Solutions.ErectTheFence;
 // Both strategies return that same point set. They differ only in how they find
 // the hull's candidate edges: the baseline tests every ordered pair of points as
 // a candidate hull line, the composed strategy takes the O(h) strict-corner edges
-// from Algorithms.Geometry.ConvexHull - Andrew's monotone chain over MergeSort. Both
+// from Relations.Spaces.ConvexHull - Andrew's monotone chain over MergeSort. Both
 // then run the identical collinearity/betweenness scan to fold in the boundary
 // points a strict hull would drop.
 //

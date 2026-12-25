@@ -1,6 +1,6 @@
 using DSAExperimentation.Experiments.Declarations;
 using DSAExperimentation.Experiments.Families.Timed;
-using DSAExperimentation.Mechanisms.RateLimiters;
+using DSAExperimentation.Transitions.RateLimiters;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
 

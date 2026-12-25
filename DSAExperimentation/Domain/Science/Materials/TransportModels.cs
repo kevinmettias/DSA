@@ -1,4 +1,5 @@
-using DSAExperimentation.Domain.Mathematics.Topology;
+using DSAExperimentation.Relations.Graphs.Laplacian;
+using DSAExperimentation.Transitions.VectorFields;
 
 namespace DSAExperimentation.Domain.Science.Materials;
 

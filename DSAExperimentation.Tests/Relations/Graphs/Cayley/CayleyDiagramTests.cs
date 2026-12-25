@@ -16,7 +16,7 @@ public sealed class CayleyDiagramTests
         var diagram = CayleyDiagram<Permutation>.Ball(group, 3);
 
         Assert.Equal(6, diagram.Elements.Count);
-        Assert.Equal([1, 2, 2, 1], CayleyGeometry.GrowthSeries(diagram, group.Identity));
+        Assert.Equal([1, 2, 2, 1], WordMetric.GrowthSeries(diagram, group.Identity));
         Assert.Equal(2, diagram.WordLength(group.Identity, Permutation.FromCycles(3, [0, 1, 2])));
         Assert.Equal(1, diagram.WordLength(group.Identity, Permutation.FromCycles(3, [0, 1])));
         Assert.Equal(0, diagram.WordLength(group.Identity, group.Identity));
@@ -28,15 +28,15 @@ public sealed class CayleyDiagramTests
         var group = new FreeGroup();
         var diagram = CayleyDiagram<string>.Ball(group, 2);
 
-        Assert.Equal([1, 4, 12], CayleyGeometry.GrowthSeries(diagram, group.Identity));
+        Assert.Equal([1, 4, 12], WordMetric.GrowthSeries(diagram, group.Identity));
         Assert.Equal(2, diagram.WordLength(group.Identity, "ab"));
         Assert.Equal(0, diagram.WordLength(group.Identity, group.Multiply("a", "A")));
-        Assert.True(CayleyGeometry.IsDeltaHyperbolic(diagram, 0));
+        Assert.True(WordMetric.IsDeltaHyperbolic(diagram, 0));
     }
 
     [Fact]
     public void S3CayleyGraph_SatisfiesFiniteHyperbolicityCheck() =>
-        Assert.True(CayleyGeometry.IsDeltaHyperbolic(CayleyDiagram<Permutation>.Ball(new S3Group(), 2), 1));
+        Assert.True(WordMetric.IsDeltaHyperbolic(CayleyDiagram<Permutation>.Ball(new S3Group(), 2), 1));
 
     private readonly struct Three : IPermutationDegree
     {

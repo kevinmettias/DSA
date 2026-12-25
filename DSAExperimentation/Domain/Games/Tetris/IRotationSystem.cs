@@ -1,5 +1,6 @@
 using System.Collections.Immutable;
-using DSAExperimentation.Domain.Mathematics.Topology;
+using DSAExperimentation.Relations.Spaces.Lattices;
+using DSAExperimentation.Relations.Spaces.Lattices.Polyforms;
 
 namespace DSAExperimentation.Domain.Games.Tetris;
 

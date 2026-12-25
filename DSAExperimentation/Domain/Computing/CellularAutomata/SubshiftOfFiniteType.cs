@@ -1,9 +1,9 @@
 using System.Numerics;
-using DSAExperimentation.Algorithms.Matrices.Spectra;
 using DSAExperimentation.Operations.Semirings;
 using DSAExperimentation.Relations.Graphs;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees;
 using DSAExperimentation.Relations.Graphs.Adjacency;
+using DSAExperimentation.Transformations.LinearMaps.Spectra;
 
 namespace DSAExperimentation.Domain.Computing.CellularAutomata;
 

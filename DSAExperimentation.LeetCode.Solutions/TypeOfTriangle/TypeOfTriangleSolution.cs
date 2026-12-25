@@ -1,4 +1,4 @@
-using DSAExperimentation.Domain.Mathematics.Topology;
+using DSAExperimentation.Relations.Spaces.Euclidean;
 using DSAExperimentation.Transformations.Sorting;
 
 namespace DSAExperimentation.LeetCode.Solutions.TypeOfTriangle;
@@ -11,7 +11,7 @@ namespace DSAExperimentation.LeetCode.Solutions.TypeOfTriangle;
 // pairwise as given, or sorted first so the inequality collapses to a single
 // comparison against the largest side.
 //
-// The triangle inequality is the flat plane's (Domain/Mathematics/Geometry): the sorted arm
+// The triangle inequality is the flat plane's (Relations/Spaces): the sorted arm
 // asks EuclideanPolygons of its largest side. The pairwise baseline keeps its three
 // inequalities, which compile tighter than finding the largest side to ask, and its tests hold
 // them to EuclideanPolygons (ARCHITECTURE §17.5). The four answer strings are LeetCode's.

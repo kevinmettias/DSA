@@ -137,7 +137,7 @@ class constraint that turns the aliasing law into a compile-time one.
 
 ### refines
 
-- Declared: [Exact cover search](ExactCoverSearch.md) refines [Backtracking search](BacktrackingSearch.md) — DSAExperimentation/Algorithms/Search/ExactCover/AlgorithmX.cs
+- Declared: [Exact cover search](ExactCoverSearch.md) refines [Backtracking search](BacktrackingSearch.md) — DSAExperimentation/Relations/Constraints/ExactCovers/AlgorithmX.cs
 
 Every edge between concepts: [the concept graph](../Relationships/README.md).
 
@@ -148,8 +148,8 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 - from: Backtracking search
 - to: Exact cover search
 - kind: refinement
-- implementations realizing Backtracking search: `DSAExperimentation.Algorithms.Search.Backtracking.Backtrack`
-- implementations realizing Exact cover search: `DSAExperimentation.Algorithms.Search.ExactCover.AlgorithmX`
+- implementations realizing Backtracking search: `DSAExperimentation.Recursion.Backtracking.Backtrack`
+- implementations realizing Exact cover search: `DSAExperimentation.Relations.Constraints.ExactCovers.AlgorithmX`
 - evidence: DSAExperimentation.Benchmarks.ProblemSolutions.SudokuSolverBenchmarks
 
 ### The guarantee added
@@ -239,8 +239,8 @@ The interface that states this concept in code, named by the curated states rela
 what the index derives from the code about it: the library types declaring it among their
 interfaces, and the contracts that refine it.
 
-- `DSAExperimentation.Algorithms.Search.Backtracking.IBacktrackingRules`2` — stated in `DSAExperimentation/Algorithms/Search/Backtracking/IBacktrackingRules.cs`
-  - implemented by `DSAExperimentation.Algorithms.Search.Backtracking.BacktrackingSteps`2`
+- `DSAExperimentation.Recursion.Backtracking.IBacktrackingRules`2` — stated in `DSAExperimentation/Recursion/Backtracking/IBacktrackingRules.cs`
+  - implemented by `DSAExperimentation.Recursion.Backtracking.BacktrackingSteps`2`
   - refined by none declared
 
 ## Implementations
@@ -248,7 +248,7 @@ interfaces, and the contracts that refine it.
 A type's line names the curation that claims it, the derived count of enrolled
 strategies whose code reaches it, or both.
 
-- `DSAExperimentation.Algorithms.Search.Backtracking.Backtrack` — named by the curated implementation relationship (DSAExperimentation/Algorithms/Search/Backtracking/Backtrack.cs); reached by 39 enrolled strategies (derived)
+- `DSAExperimentation.Recursion.Backtracking.Backtrack` — named by the curated implementation relationship (DSAExperimentation/Recursion/Backtracking/Backtrack.cs); reached by 39 enrolled strategies (derived)
 
 ## Experiments
 

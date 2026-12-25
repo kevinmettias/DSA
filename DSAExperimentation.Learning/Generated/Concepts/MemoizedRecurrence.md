@@ -142,16 +142,16 @@ only the run type that hands the memo to the recurrence and the dense cache's ar
 
 ### composes
 
-- Declared: [Adversarial search](AdversarialSearch.md) composes [Memoized recurrence](MemoizedRecurrence.md) — DSAExperimentation/Algorithms/Search/GameSearch/Negamax.cs
+- Declared: [Adversarial search](AdversarialSearch.md) composes [Memoized recurrence](MemoizedRecurrence.md) — DSAExperimentation/Transitions/Games/Negamax.cs
 
 ### represents
 
-- Declared: [Memoized recurrence](MemoizedRecurrence.md) represents [DAG fold](DagFold.md) — DSAExperimentation/Algorithms/Search/DynamicProgramming/Memoizer.cs
+- Declared: [Memoized recurrence](MemoizedRecurrence.md) represents [DAG fold](DagFold.md) — DSAExperimentation/Recursion/Recurrences/Memoizer.cs
 
 ### alternative to
 
-- Declared: [Memoized recurrence](MemoizedRecurrence.md) alternative to [Bounded optimization](BoundedOptimization.md) — DSAExperimentation/Algorithms/Search/BranchAndBound/BranchAndBound.cs
-- Declared: [Memoized recurrence](MemoizedRecurrence.md) alternative to [Shortest-path relaxation](ShortestPathRelaxation.md) — DSAExperimentation/Algorithms/Search/DynamicProgramming/Memoizer.cs
+- Declared: [Memoized recurrence](MemoizedRecurrence.md) alternative to [Bounded optimization](BoundedOptimization.md) — DSAExperimentation/Recursion/BranchAndBound/BranchAndBound.cs
+- Declared: [Memoized recurrence](MemoizedRecurrence.md) alternative to [Shortest-path relaxation](ShortestPathRelaxation.md) — DSAExperimentation/Recursion/Recurrences/Memoizer.cs
 
 Every edge between concepts: [the concept graph](../Relationships/README.md).
 
@@ -163,7 +163,7 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 - to: Memoized recurrence
 - kind: representation
 - implementations realizing DAG fold: `DSAExperimentation.Relations.Graphs.Acyclic.Folding.DagFold`
-- implementations realizing Memoized recurrence: `DSAExperimentation.Algorithms.Search.DynamicProgramming.Memoizer`, `DSAExperimentation.Algorithms.Search.DynamicProgramming.DenseMemoizer`, `DSAExperimentation.Algorithms.Search.DynamicProgramming.Tabulation`, `DSAExperimentation.Algorithms.Search.DynamicProgramming.RollingTabulation`
+- implementations realizing Memoized recurrence: `DSAExperimentation.Recursion.Recurrences.Memoizer`, `DSAExperimentation.Recursion.Recurrences.DenseMemoizer`, `DSAExperimentation.Recursion.Recurrences.Tabulation`, `DSAExperimentation.Recursion.Recurrences.RollingTabulation`
 - evidence: DSAExperimentation.Benchmarks.ProblemSolutions.ClimbingStairsBenchmarks
 
 ### The guarantee added
@@ -267,8 +267,8 @@ tabulation keeping only the window's memory; no explicit graph or edge storage i
 - from: Memoized recurrence
 - to: Adversarial search
 - kind: composition
-- implementations realizing Memoized recurrence: `DSAExperimentation.Algorithms.Search.DynamicProgramming.Memoizer`, `DSAExperimentation.Algorithms.Search.DynamicProgramming.DenseMemoizer`, `DSAExperimentation.Algorithms.Search.DynamicProgramming.Tabulation`, `DSAExperimentation.Algorithms.Search.DynamicProgramming.RollingTabulation`
-- implementations realizing Adversarial search: `DSAExperimentation.Algorithms.Search.GameSearch.Negamax`
+- implementations realizing Memoized recurrence: `DSAExperimentation.Recursion.Recurrences.Memoizer`, `DSAExperimentation.Recursion.Recurrences.DenseMemoizer`, `DSAExperimentation.Recursion.Recurrences.Tabulation`, `DSAExperimentation.Recursion.Recurrences.RollingTabulation`
+- implementations realizing Adversarial search: `DSAExperimentation.Transitions.Games.Negamax`
 - evidence: DSAExperimentation.Benchmarks.ProblemSolutions.StoneGameIIIBenchmarks
 
 ### The guarantee added
@@ -352,8 +352,8 @@ caller-owned cache or graph structure are not built.
 - from: Memoized recurrence
 - to: Bounded optimization
 - kind: alternative implementation
-- implementations realizing Memoized recurrence: `DSAExperimentation.Algorithms.Search.DynamicProgramming.Memoizer`, `DSAExperimentation.Algorithms.Search.DynamicProgramming.DenseMemoizer`, `DSAExperimentation.Algorithms.Search.DynamicProgramming.Tabulation`, `DSAExperimentation.Algorithms.Search.DynamicProgramming.RollingTabulation`
-- implementations realizing Bounded optimization: `DSAExperimentation.Algorithms.Search.BranchAndBound.BranchAndBound`
+- implementations realizing Memoized recurrence: `DSAExperimentation.Recursion.Recurrences.Memoizer`, `DSAExperimentation.Recursion.Recurrences.DenseMemoizer`, `DSAExperimentation.Recursion.Recurrences.Tabulation`, `DSAExperimentation.Recursion.Recurrences.RollingTabulation`
+- implementations realizing Bounded optimization: `DSAExperimentation.Recursion.BranchAndBound.BranchAndBound`
 - evidence: DSAExperimentation.Benchmarks.ProblemSolutions.EditDistanceBenchmarks
 
 ### The guarantee added
@@ -448,7 +448,7 @@ and an incumbent over the same optimization.
 - from: Memoized recurrence
 - to: Shortest-path relaxation
 - kind: alternative implementation
-- implementations realizing Memoized recurrence: `DSAExperimentation.Algorithms.Search.DynamicProgramming.Memoizer`, `DSAExperimentation.Algorithms.Search.DynamicProgramming.DenseMemoizer`, `DSAExperimentation.Algorithms.Search.DynamicProgramming.Tabulation`, `DSAExperimentation.Algorithms.Search.DynamicProgramming.RollingTabulation`
+- implementations realizing Memoized recurrence: `DSAExperimentation.Recursion.Recurrences.Memoizer`, `DSAExperimentation.Recursion.Recurrences.DenseMemoizer`, `DSAExperimentation.Recursion.Recurrences.Tabulation`, `DSAExperimentation.Recursion.Recurrences.RollingTabulation`
 - implementations realizing Shortest-path relaxation: `DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath`
 - evidence: DSAExperimentation.Benchmarks.StrategySwaps.ShortestPathHeuristicBenchmarks
 
@@ -541,8 +541,8 @@ The interface that states this concept in code, named by the curated states rela
 what the index derives from the code about it: the library types declaring it among their
 interfaces, and the contracts that refine it.
 
-- `DSAExperimentation.Algorithms.Search.DynamicProgramming.IRecurrence`2` — stated in `DSAExperimentation/Algorithms/Search/DynamicProgramming/IRecurrence.cs`
-  - implemented by `DSAExperimentation.Algorithms.Search.DynamicProgramming.DenseMemoizer+DenseMemoRun`1`, `DSAExperimentation.Algorithms.Search.DynamicProgramming.Memoizer+MapMemoRun`3`, `DSAExperimentation.Algorithms.Search.DynamicProgramming.Memoizer+MemoRun`2`, `DSAExperimentation.Algorithms.Search.DynamicProgramming.RollingTabulation+RingRun`1`, `DSAExperimentation.Algorithms.Search.DynamicProgramming.Tabulation+TableRun`1`, `DSAExperimentation.Algorithms.Search.GameSearch.Negamax+BestReply`3`, `DSAExperimentation.Algorithms.Search.GameSearch.SpragueGrundy+ExcludedOptions`2`
+- `DSAExperimentation.Recursion.Recurrences.IRecurrence`2` — stated in `DSAExperimentation/Recursion/Recurrences/IRecurrence.cs`
+  - implemented by `DSAExperimentation.Recursion.Recurrences.DenseMemoizer+DenseMemoRun`1`, `DSAExperimentation.Recursion.Recurrences.Memoizer+MapMemoRun`3`, `DSAExperimentation.Recursion.Recurrences.Memoizer+MemoRun`2`, `DSAExperimentation.Recursion.Recurrences.RollingTabulation+RingRun`1`, `DSAExperimentation.Recursion.Recurrences.Tabulation+TableRun`1`, `DSAExperimentation.Transitions.Games.Negamax+BestReply`3`, `DSAExperimentation.Transitions.Games.SpragueGrundy+ExcludedOptions`2`
   - refined by none declared
 
 ## Implementations
@@ -550,10 +550,10 @@ interfaces, and the contracts that refine it.
 A type's line names the curation that claims it, the derived count of enrolled
 strategies whose code reaches it, or both.
 
-- `DSAExperimentation.Algorithms.Search.DynamicProgramming.DenseMemoizer` — named by the curated implementation relationship (DSAExperimentation/Algorithms/Search/DynamicProgramming/DenseMemoizer.cs); reached by 1 enrolled strategies (derived)
-- `DSAExperimentation.Algorithms.Search.DynamicProgramming.Memoizer` — named by the curated implementation relationship (DSAExperimentation/Algorithms/Search/DynamicProgramming/Memoizer.cs); reached by 146 enrolled strategies (derived)
-- `DSAExperimentation.Algorithms.Search.DynamicProgramming.RollingTabulation` — named by the curated implementation relationship (DSAExperimentation/Algorithms/Search/DynamicProgramming/RollingTabulation.cs)
-- `DSAExperimentation.Algorithms.Search.DynamicProgramming.Tabulation` — named by the curated implementation relationship (DSAExperimentation/Algorithms/Search/DynamicProgramming/Tabulation.cs)
+- `DSAExperimentation.Recursion.Recurrences.DenseMemoizer` — named by the curated implementation relationship (DSAExperimentation/Recursion/Recurrences/DenseMemoizer.cs); reached by 1 enrolled strategies (derived)
+- `DSAExperimentation.Recursion.Recurrences.Memoizer` — named by the curated implementation relationship (DSAExperimentation/Recursion/Recurrences/Memoizer.cs); reached by 146 enrolled strategies (derived)
+- `DSAExperimentation.Recursion.Recurrences.RollingTabulation` — named by the curated implementation relationship (DSAExperimentation/Recursion/Recurrences/RollingTabulation.cs)
+- `DSAExperimentation.Recursion.Recurrences.Tabulation` — named by the curated implementation relationship (DSAExperimentation/Recursion/Recurrences/Tabulation.cs)
 
 ## Experiments
 

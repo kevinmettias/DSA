@@ -1,5 +1,5 @@
-using DSAExperimentation.Algorithms.Search.Backtracking;
-using DSAExperimentation.Algorithms.Search.DynamicProgramming;
+using DSAExperimentation.Recursion.Backtracking;
+using DSAExperimentation.Recursion.Recurrences;
 
 namespace DSAExperimentation.LeetCode.Solutions.PaintingAGridWithThreeDifferentColors;
 

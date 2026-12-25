@@ -1,4 +1,4 @@
-using DSAExperimentation.Mechanisms.Scheduling;
+using DSAExperimentation.Transitions.Scheduling;
 
 namespace DSAExperimentation.Learning.Practice;
 

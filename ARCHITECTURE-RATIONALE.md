@@ -93,7 +93,7 @@ Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#179-gate-compliance-notes-for-the
   as a literal in the witness member, as `EightPuzzle` does, and state them publicly as the witness
   members (`Players`, `Columns`, `Rows`, `InARow`), as `GridStep.QuarterTurnsPerTurn` stands behind
   `RotationOrder`. A solution that needs one reads the member.
-- **Two waivers in `Domain/Mathematics/Metrics`, each narrowed to its message.**
+- **Two waivers in `Relations/Spaces/Norms`, each narrowed to its message.**
   `check-abbreviations` reads the `Lp` of `LpNorm` and `LpNormTests` as an abbreviation; it is
   the norm family's mathematical name, as L1, L2 and L∞ are its members'.
   `check-doc-placement` pairs a member with an interface member by name alone, so it reads

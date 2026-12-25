@@ -1,9 +1,9 @@
-using DSAExperimentation.Domain.Mathematics.Topology;
 using DSAExperimentation.Products.Sequences.Searching;
 using DSAExperimentation.Relations.Graphs;
 using DSAExperimentation.Relations.Graphs.Connectivity;
 using DSAExperimentation.Relations.Graphs.Grids;
 using DSAExperimentation.Relations.Graphs.Reducing;
+using DSAExperimentation.Relations.Spaces.Lattices;
 using DSAExperimentation.Values;
 
 namespace DSAExperimentation.LeetCode.Solutions.LastDayWhereYouCanStillCross;

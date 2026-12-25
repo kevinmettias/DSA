@@ -1,5 +1,5 @@
-using DSAExperimentation.Algorithms.Geometry;
 using DSAExperimentation.Domain.Science.Materials;
+using DSAExperimentation.Relations.Spaces.LatticeBases;
 
 namespace DSAExperimentation.Tests.Domain.Science.Materials;
 
@@ -23,7 +23,7 @@ public sealed partial class BravaisLatticeTests
         foreach (var lattice in BravaisLattice.All)
         {
             var edges = LatticeCell.PrimitiveEdges(lattice.Centering);
-            var volume = DSAExperimentation.Domain.Mathematics.Category.CountingComplexity.Determinant(edges);
+            var volume = DSAExperimentation.Transitions.Machines.Reductions.CountingComplexity.Determinant(edges);
 
             Assert.Equal(8, lattice.PointsPerCell * Math.Abs(volume));
         }

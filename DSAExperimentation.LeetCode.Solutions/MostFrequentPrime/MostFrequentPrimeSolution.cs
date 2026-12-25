@@ -1,4 +1,4 @@
-using DSAExperimentation.Domain.Mathematics.Topology;
+using DSAExperimentation.Relations.Spaces.Lattices;
 using DSAExperimentation.Values.Numbers.Integers.PrimeNumbers;
 using DSAExperimentation.Values.Numbers.Notation;
 

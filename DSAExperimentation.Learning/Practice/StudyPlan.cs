@@ -1,6 +1,6 @@
 using DSAExperimentation.Learning.Model;
-using DSAExperimentation.Mechanisms.Scheduling;
-using DSAExperimentation.Mechanisms.Timed;
+using DSAExperimentation.Transitions.Scheduling;
+using DSAExperimentation.Transitions.Scheduling.Deadlines;
 
 namespace DSAExperimentation.Learning.Practice;
 

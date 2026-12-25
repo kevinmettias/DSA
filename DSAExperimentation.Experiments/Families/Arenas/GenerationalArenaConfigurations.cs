@@ -1,7 +1,7 @@
 using DSAExperimentation.Experiments.Declarations;
-using DSAExperimentation.Mechanisms.Allocation;
-using DSAExperimentation.Mechanisms.Allocation.Arenas;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps;
+using DSAExperimentation.Transitions.Allocation;
+using DSAExperimentation.Transitions.Allocation.Arenas;
 
 namespace DSAExperimentation.Experiments.Families.Arenas;
 

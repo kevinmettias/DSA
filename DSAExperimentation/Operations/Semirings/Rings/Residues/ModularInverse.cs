@@ -2,8 +2,8 @@ using DSAExperimentation.Values.Numbers.Integers;
 
 namespace DSAExperimentation.Operations.Semirings.Rings.Residues;
 
-// The multiplicative inverse modulo m. Modulo a prime, Fermat's little theorem (Domain/Mathematics/
-// Modular's IPrimeModulus states it) gives it as a^(p - 2), one modular exponentiation. Modulo any m,
+// The multiplicative inverse modulo m. Modulo a prime, Fermat's little theorem
+// (IPrimeModulus states it) gives it as a^(p - 2), one modular exponentiation. Modulo any m,
 // a residue has an inverse exactly when it is coprime to m, and the extended Euclidean algorithm finds
 // it: s a + t m = 1 makes s a = 1 modulo m. The two agree modulo a prime.
 /// <summary>Multiplicative inverses modulo a prime by Fermat, and modulo any number by the extended Euclidean algorithm.</summary>

@@ -1,7 +1,7 @@
 using DSAExperimentation.Domain.Games.LightsOut;
-using DSAExperimentation.Domain.Mathematics.Algebra.Homology;
-using DSAExperimentation.Domain.Mathematics.Topology;
 using DSAExperimentation.Operations.Semirings.Rings.Residues;
+using DSAExperimentation.Relations.Spaces.Lattices;
+using DSAExperimentation.Transformations.LinearMaps.Elimination;
 
 namespace DSAExperimentation.Tests.Domain.Games.LightsOut;
 

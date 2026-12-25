@@ -7,7 +7,7 @@ namespace DSAExperimentation.LeetCode.Solutions.HouseRobberIII;
 // best sum when this node's house IS taken (so its children must not be), NotRobbed
 // is the best sum when it isn't (so each child independently picks its own better
 // option). This algebra answers one LeetCode problem and nothing else, which is why
-// it lives beside the solution rather than in Algorithms/Folding.
+// it lives beside the solution rather than with the tree folds.
 internal readonly struct RobFoldAlgebra : IFoldAlgebra<BinaryTreeNode<int>, (int Robbed, int NotRobbed)>
 {
     public (int Robbed, int NotRobbed) Empty => (0, 0);
