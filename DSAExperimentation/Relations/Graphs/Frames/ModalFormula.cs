@@ -1,3 +1,4 @@
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms;
 using DSAExperimentation.Relations.Orders.Ordinals;
 
 namespace DSAExperimentation.Relations.Graphs.Frames;
@@ -5,7 +6,8 @@ namespace DSAExperimentation.Relations.Graphs.Frames;
 // Truth, atoms, negation, conjunction and necessity are the forms a formula can have, and every reader handles those five.
 // The other connectives are written in terms of them, so none can be read two ways.
 /// <summary>A formula of propositional modal logic; two formulas written alike are equal.</summary>
-public abstract record ModalFormula
+[TermFamily]
+public abstract partial record ModalFormula
 {
     /// <summary>The formula true at every world.</summary>
     public static ModalFormula True { get; } = new ModalTrue();
@@ -55,58 +57,12 @@ public abstract record ModalFormula
 
     /// <summary>The names of the atoms that occur in the formula, each once, in ordinal order.</summary>
     /// <returns>The atom names.</returns>
-    public IReadOnlyList<string> Atoms()
-    {
-        var names = new SortedSet<string>(StringComparer.Ordinal);
-        Collect(this);
-
-        return [.. names];
-
-        void Collect(ModalFormula formula)
-        {
-            switch (formula)
-            {
-                case ModalAtom atom:
-                    names.Add(atom.Name);
-                    break;
-                case ModalNot negation:
-                    Collect(negation.Inner);
-                    break;
-                case ModalAnd conjunction:
-                    Collect(conjunction.Left);
-                    Collect(conjunction.Right);
-                    break;
-                case ModalBox box:
-                    Collect(box.Inner);
-                    break;
-            }
-        }
-    }
+    public IReadOnlyList<string> Atoms() => [.. FreeNames().Order(StringComparer.Ordinal)];
 
     /// <summary>Whether an atom occurs anywhere in the formula.</summary>
     /// <param name="atom">The atom name.</param>
     /// <returns>True when it does.</returns>
-    public bool Mentions(string atom) => this switch
-    {
-        ModalAtom own => own.Name == atom,
-        ModalNot negation => negation.Inner.Mentions(atom),
-        ModalAnd conjunction => conjunction.Left.Mentions(atom) || conjunction.Right.Mentions(atom),
-        ModalBox box => box.Inner.Mentions(atom),
-        _ => false,
-    };
-
-    /// <summary>Puts a formula in place of every occurrence of an atom.</summary>
-    /// <param name="atom">The atom name.</param>
-    /// <param name="replacement">The formula to put there.</param>
-    /// <returns>The formula after the substitution.</returns>
-    public ModalFormula Substitute(string atom, ModalFormula replacement) => this switch
-    {
-        ModalAtom own when own.Name == atom => replacement,
-        ModalNot negation => Not(negation.Inner.Substitute(atom, replacement)),
-        ModalAnd conjunction => And(conjunction.Left.Substitute(atom, replacement), conjunction.Right.Substitute(atom, replacement)),
-        ModalBox box => Box(box.Inner.Substitute(atom, replacement)),
-        _ => this,
-    };
+    public bool Mentions(string atom) => FreeNames().Contains(atom);
 }
 
 /// <summary>The constant true.</summary>
@@ -114,7 +70,7 @@ public sealed record ModalTrue : ModalFormula;
 
 /// <summary>A propositional atom node.</summary>
 /// <param name="Name">The atom name.</param>
-public sealed record ModalAtom(string Name) : ModalFormula;
+public sealed record ModalAtom([Occurrence] string Name) : ModalFormula;
 
 /// <summary>A negation node.</summary>
 /// <param name="Inner">The negated formula.</param>

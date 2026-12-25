@@ -1,13 +1,15 @@
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms;
 using DSAExperimentation.Relations.Orders.FixedPoints;
 
 namespace DSAExperimentation.Relations.Graphs.Frames;
 
 /// <summary>A formula of propositional dynamic logic, which speaks about what programs do.</summary>
-public abstract record DynamicFormula;
+[TermFamily]
+public abstract partial record DynamicFormula;
 
 /// <summary>A fact that a state has or has not.</summary>
 /// <param name="Name">The fact's name.</param>
-public sealed record DynamicAtom(string Name) : DynamicFormula;
+public sealed record DynamicAtom([Occurrence] string Name) : DynamicFormula;
 
 /// <summary>Negation.</summary>
 /// <param name="Inner">The negated formula.</param>

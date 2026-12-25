@@ -19,26 +19,20 @@ public sealed class KripkeModel(
     /// <param name="state">The state index.</param>
     /// <param name="formula">The modal formula.</param>
     /// <returns>True when the state forces the formula.</returns>
-    public bool Forces(int state, ModalFormula formula)
-    {
-        ArgumentNullException.ThrowIfNull(formula);
-
-        return formula switch
-        {
-            ModalTrue => true,
-            ModalAtom atom => valuation(state, atom.Name),
-            ModalNot not => !Forces(state, not.Inner),
-            ModalAnd and => Forces(state, and.Left) && Forces(state, and.Right),
-            ModalBox box => Array.TrueForAll(accessibility[state], successor => Forces(successor, box.Inner)),
-            _ => throw new ArgumentException("Unknown modal formula.", nameof(formula)),
-        };
-    }
+    public bool Forces(int state, ModalFormula formula) => WhereForced(formula)[state];
 
     /// <summary>Whether a formula is valid at every state of the model.</summary>
     /// <param name="formula">The modal formula.</param>
     /// <returns>True when every state forces it.</returns>
-    public bool IsValid(ModalFormula formula) =>
-        Enumerable.Range(0, StateCount).All(state => Forces(state, formula));
+    public bool IsValid(ModalFormula formula) => Array.TrueForAll(WhereForced(formula), forced => forced);
+
+    // The answer for all states at once. A box asks about the states next to one, and with every state's answer at hand
+    // the formula below it is read once and not once for each path.
+    private bool[] WhereForced(ModalFormula formula)
+    {
+        ArgumentNullException.ThrowIfNull(formula);
+        return formula.Fold(new States(accessibility, valuation));
+    }
 
     // States start in one class for each valuation. A class is split while some of its states reach classes that others do not.
     // In the end two states share a class exactly when they are bisimilar, and then no formula tells them apart.
@@ -76,6 +70,21 @@ public sealed class KripkeModel(
     {
         var numbers = new Dictionary<string, int>(StringComparer.Ordinal);
         return [.. descriptions.Select(description => numbers.TryAdd(description, numbers.Count) ? numbers.Count - 1 : numbers[description])];
+    }
+
+    private sealed class States(IReadOnlyList<int[]> accessibility, Func<int, string, bool> valuation) : ModalFormula.IReading<bool[]>
+    {
+        public bool[] ModalTrue() => At(_ => true);
+
+        public bool[] ModalAtom(string name) => At(state => valuation(state, name));
+
+        public bool[] ModalNot(bool[] inner) => At(state => !inner[state]);
+
+        public bool[] ModalAnd(bool[] left, bool[] right) => At(state => left[state] && right[state]);
+
+        public bool[] ModalBox(bool[] inner) => At(state => Array.TrueForAll(accessibility[state], reached => inner[reached]));
+
+        private bool[] At(Func<int, bool> holds) => [.. Enumerable.Range(0, accessibility.Count).Select(holds)];
     }
 }
 

@@ -1,3 +1,5 @@
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms;
+
 namespace DSAExperimentation.Relations.Graphs.Frames;
 
 // The fixed-point theorem of de Jongh and Sambin. When every occurrence of p in A(p) lies under a box, GL has
@@ -60,13 +62,7 @@ public static class ModalFixedPoint
         }
     }
 
-    private static ModalFormula MapOutermostBoxes(ModalFormula formula, string atom, Func<ModalBox, ModalFormula> map) => formula switch
-    {
-        ModalNot negation => ModalFormula.Not(MapOutermostBoxes(negation.Inner, atom, map)),
-        ModalAnd conjunction => ModalFormula.And(
-            MapOutermostBoxes(conjunction.Left, atom, map),
-            MapOutermostBoxes(conjunction.Right, atom, map)),
-        ModalBox box when box.Mentions(atom) => map(box),
-        _ => formula,
-    };
+    private static ModalFormula MapOutermostBoxes(ModalFormula formula, string atom, Func<ModalBox, ModalFormula> map) =>
+        TermRecursion.Unfold<ModalFormula, ModalFormula>(formula, part =>
+            part is ModalBox box && box.Mentions(atom) ? TermRecursion.Finished(map(box)) : TermRecursion.Open(part));
 }

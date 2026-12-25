@@ -1,4 +1,5 @@
 using System.Text.RegularExpressions;
+using System.Xml.Linq;
 
 namespace DSAExperimentation.Tests.Architecture;
 
@@ -258,18 +259,38 @@ public sealed partial class LayeringTests
     // library back, which is the only direction MSBuild allows - would arrive under a name no rule
     // reads. The nine projects that reference the library cannot be referenced back: a reference to
     // the benchmarks is refused as a circular dependency (MSB4006), checked on 2026-12-24.
+    // A generator is not such a reference. It runs in the compiler, its assembly is not passed to the
+    // library, and what it writes joins the library's own half-written types.
     [Fact]
     public void TheLibrary_DependsOnNoProjectOrPackage()
     {
         var outsideDependencies = BuildFilesOf(RepositoryFiles.Root())
-            .Select(file => (Name: Path.GetFileName(file), Text: File.ReadAllText(file)))
-            .SelectMany(file => new[] { "ProjectReference", "PackageReference" }
-                .Where(item => file.Text.Contains(item, StringComparison.Ordinal))
-                .Select(item => $"{file.Name} adds a {item} to the library, whose names no family rule reads."))
+            .SelectMany(file => OutsideDependenciesOf(File.ReadAllText(file))
+                .Select(item => $"{Path.GetFileName(file)} adds {item} to the library, whose names no family rule reads."))
             .ToList();
 
         Assert.True(outsideDependencies.Count == 0, string.Join(Environment.NewLine, outsideDependencies));
     }
+
+    [Theory]
+    [InlineData("""<PackageReference Include="Some.Package" />""", 1)]
+    [InlineData("""<PackageReference Include="Some.Package" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />""", 1)]
+    [InlineData("""<ProjectReference Include="Other.csproj" />""", 1)]
+    [InlineData("""<ProjectReference Include="Other.csproj" OutputItemType="Analyzer" />""", 1)]
+    [InlineData("""<ProjectReference Include="Other.csproj" ReferenceOutputAssembly="false" />""", 1)]
+    [InlineData("""<ProjectReference Include="Other.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />""", 0)]
+    public void OutsideDependenciesOf_EveryReferenceButAGenerator_IsFound(string item, int expected)
+        => Assert.Equal(expected, OutsideDependenciesOf($"<Project><ItemGroup>{item}</ItemGroup></Project>").Count());
+
+    private static IEnumerable<string> OutsideDependenciesOf(string buildFile)
+        => XDocument.Parse(buildFile).Descendants()
+            .Where(item => item.Name.LocalName == "PackageReference"
+                || (item.Name.LocalName == "ProjectReference" && !IsGenerator(item)))
+            .Select(item => $"the {item.Name.LocalName} {item.Attribute("Include")?.Value}");
+
+    private static bool IsGenerator(XElement reference)
+        => reference.Attribute("OutputItemType")?.Value == "Analyzer"
+            && reference.Attribute("ReferenceOutputAssembly")?.Value == "false";
 
     // The family folder a framework file's path names directly, or null when it names none.
     private static string? FamilyOf(string relative)

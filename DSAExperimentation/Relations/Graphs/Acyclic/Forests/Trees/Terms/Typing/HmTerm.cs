@@ -1,16 +1,19 @@
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms;
+
 namespace DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing;
 
 /// <summary>A Hindley-Milner term.</summary>
-public abstract record HmTerm;
+[TermFamily]
+public abstract partial record HmTerm;
 
 /// <summary>A term variable.</summary>
 /// <param name="Name">The variable name.</param>
-public sealed record HmVar(string Name) : HmTerm;
+public sealed record HmVar([Occurrence] string Name) : HmTerm;
 
 /// <summary>A lambda abstraction.</summary>
 /// <param name="Parameter">The parameter name.</param>
 /// <param name="Body">The body term.</param>
-public sealed record HmLambda(string Parameter, HmTerm Body) : HmTerm;
+public sealed record HmLambda([Binds(nameof(Body))] string Parameter, HmTerm Body) : HmTerm;
 
 /// <summary>An application.</summary>
 /// <param name="Function">The function term.</param>
@@ -21,4 +24,4 @@ public sealed record HmApply(HmTerm Function, HmTerm Argument) : HmTerm;
 /// <param name="Name">The bound name.</param>
 /// <param name="Value">The bound expression.</param>
 /// <param name="Body">The body term.</param>
-public sealed record HmLet(string Name, HmTerm Value, HmTerm Body) : HmTerm;
+public sealed record HmLet([Binds(nameof(Body))] string Name, HmTerm Value, HmTerm Body) : HmTerm;

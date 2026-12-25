@@ -1,4 +1,5 @@
 using System.Collections.Immutable;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms;
 
 namespace DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing;
 
@@ -10,7 +11,7 @@ namespace DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing
 /// <summary>A term that belongs to a fixed point of a signature.</summary>
 /// <param name="Self">The name of the type within its own signature.</param>
 /// <param name="Constructors">The constructors, each a Π chain that ends in the name of the type.</param>
-public abstract record FixedPointTerm(string Self, ImmutableArray<DependentTerm> Constructors) : DependentTerm;
+public abstract record FixedPointTerm([Binds(nameof(Constructors))] string Self, ImmutableArray<DependentTerm> Constructors) : DependentTerm;
 
 /// <summary>An inductive type: the least fixed point of a signature.</summary>
 /// <param name="Self">The name of the type within its own signature.</param>

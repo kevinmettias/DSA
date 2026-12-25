@@ -56,15 +56,16 @@ public static class HindleyMilner
 
         private HmType Fresh() => new HmVariable(_nextVariable++);
 
-        public HmType Resolve(HmType type)
+        // Puts in every solved variable. What is put in may have solved variables of its own.
+        public HmType Resolve(HmType type) => TermRecursion.Unfold<HmType, HmType>(type, part =>
         {
-            return type switch
+            while (part is HmVariable variable && _substitution.TryGetValue(variable.Id, out var bound))
             {
-                HmVariable variable when _substitution.TryGetValue(variable.Id, out var bound) => Resolve(bound),
-                HmFunction function => new HmFunction(Resolve(function.From), Resolve(function.To)),
-                _ => type,
-            };
-        }
+                part = bound;
+            }
+
+            return TermRecursion.Open(part);
+        });
 
         private void Unify(HmType first, HmType second)
         {
@@ -79,7 +80,7 @@ public static class HindleyMilner
 
             if (first is HmVariable variable)
             {
-                if (Occurs(variable.Id, second))
+                if (second.FreeNames().Contains(variable.Id))
                 {
                     throw new InvalidOperationException("Occurs check failed.");
                 }
@@ -90,7 +91,7 @@ public static class HindleyMilner
 
             if (second is HmVariable otherVariable)
             {
-                if (Occurs(otherVariable.Id, first))
+                if (first.FreeNames().Contains(otherVariable.Id))
                 {
                     throw new InvalidOperationException("Occurs check failed.");
                 }
@@ -115,31 +116,11 @@ public static class HindleyMilner
             throw new InvalidOperationException("Type unification failed.");
         }
 
-        private bool Occurs(int variable, HmType type)
-        {
-            type = Resolve(type);
-            return type switch
-            {
-                HmVariable other => other.Id == variable,
-                HmFunction function => Occurs(variable, function.From) || Occurs(variable, function.To),
-                _ => false,
-            };
-        }
-
         private Scheme Generalize(IReadOnlyDictionary<string, Scheme> environment, HmType type)
         {
             type = Resolve(type);
-            var freeInEnvironment = new HashSet<int>();
-            foreach (var scheme in environment.Values)
-            {
-                var free = FreeVariables(Resolve(scheme.Type));
-                free.ExceptWith(scheme.Quantified);
-                freeInEnvironment.UnionWith(free);
-            }
-
-            var freeInType = FreeVariables(type);
-            freeInType.ExceptWith(freeInEnvironment);
-            return new Scheme([.. freeInType.Order()], type);
+            var freeInEnvironment = environment.Values.SelectMany(scheme => Resolve(scheme.Type).FreeNames().Except(scheme.Quantified));
+            return new Scheme([.. type.FreeNames().Except(freeInEnvironment).Order()], type);
         }
 
         private HmType Instantiate(Scheme scheme)
@@ -155,40 +136,7 @@ public static class HindleyMilner
                 replacements[quantified] = Fresh();
             }
 
-            return Replace(scheme.Type, replacements);
-        }
-
-        private HmType Replace(HmType type, IReadOnlyDictionary<int, HmType> replacements)
-        {
-            return type switch
-            {
-                HmVariable variable when replacements.TryGetValue(variable.Id, out var replacement) => replacement,
-                HmFunction function => new HmFunction(
-                    Replace(function.From, replacements),
-                    Replace(function.To, replacements)),
-                _ => type,
-            };
-        }
-
-        private HashSet<int> FreeVariables(HmType type)
-        {
-            var free = new HashSet<int>();
-            Collect(type, free);
-            return free;
-        }
-
-        private void Collect(HmType type, HashSet<int> free)
-        {
-            switch (type)
-            {
-                case HmVariable variable:
-                    free.Add(variable.Id);
-                    break;
-                case HmFunction function:
-                    Collect(function.From, free);
-                    Collect(function.To, free);
-                    break;
-            }
+            return scheme.Type.Substitute(replacements);
         }
     }
 }

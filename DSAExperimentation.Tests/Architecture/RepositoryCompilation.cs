@@ -1,4 +1,5 @@
 using System.Xml.Linq;
+using DSAExperimentation.Generators;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 
@@ -48,7 +49,7 @@ internal static class RepositoryCompilation
     {
         var root = RepositoryFiles.Root();
         var shared = SharedFrameworkReferences();
-        var framework = CompileProject(root, FrameworkProject, [FrameworkProject], shared);
+        var framework = WithGeneratedTerms(CompileProject(root, FrameworkProject, [FrameworkProject], shared));
         var conventions = CompileProject(root, ConventionsProject, [ConventionsProject], [.. shared, framework.ToMetadataReference()]);
         var solutions = CompileProject(
             root, SolutionProject, [SolutionProject], [.. shared, framework.ToMetadataReference(), conventions.ToMetadataReference()]);
@@ -67,6 +68,15 @@ internal static class RepositoryCompilation
             [.. MeasuredBenchmarkFiles.Select(file => Path.Combine(root, BenchmarkProject, file))]);
 
         return new CompiledProjects(framework, conventions, solutions, benchmarks);
+    }
+
+    // The library's own generator writes half of each family of terms, so the source on disk is not the whole library.
+    private static CSharpCompilation WithGeneratedTerms(CSharpCompilation library)
+    {
+        CSharpGeneratorDriver.Create([new TermFamilyGenerator().AsSourceGenerator()], parseOptions: ParseOptions)
+            .RunGeneratorsAndUpdateCompilation(library, out var completed, out _);
+
+        return (CSharpCompilation)completed;
     }
 
     // The runtime's own assemblies: those the host trusts from the folder System.Object loads from.

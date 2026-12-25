@@ -16,4 +16,12 @@
     <InternalsVisibleTo Include="DSAExperimentation.Benchmarks.Tests" />
   </ItemGroup>
 
+  <!-- Writes the parts, the names and the folds of each family of terms from its declaration. It runs in the compiler and
+       ships nothing into this assembly. -->
+  <ItemGroup>
+    <ProjectReference Include="..\DSAExperimentation.Generators\DSAExperimentation.Generators.csproj"
+                      OutputItemType="Analyzer"
+                      ReferenceOutputAssembly="false" />
+  </ItemGroup>
+
 </Project>

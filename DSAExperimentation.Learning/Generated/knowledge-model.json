@@ -157059,6 +157059,1028 @@
       "source": "declaration: generic constraint"
     },
     {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.BooleanAnd",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.INamedTerm\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.BooleanAnd",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.ITerm\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.BooleanAtom",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.INamedTerm\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.BooleanAtom",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.ITerm\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.BooleanFormula",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.INamedTerm\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.BooleanFormula",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.ITerm\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.BooleanFormula\u002BMapping\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.BooleanFormula\u002BIReading\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.BooleanFormula\u002BReader\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Folding.IFoldAlgebra\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.BooleanFormula\u002BRebuilder",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.BooleanFormula\u002BIReading\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.BooleanImply",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.INamedTerm\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.BooleanImply",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.ITerm\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.BooleanNot",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.INamedTerm\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.BooleanNot",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.ITerm\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.BooleanOr",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.INamedTerm\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.BooleanOr",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.ITerm\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.INamedTerm\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.ITerm\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.INamedTerm\u00602",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.INamedTerm\u00602",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.ITerm\u00601",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.ITerm\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Term",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.INamedTerm\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Term",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.ITerm\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.TermLayer\u00602",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.ITerm\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.TermNames",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.INamedTerm\u00602",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.TermNames\u002BDescent\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.ITreeSuccessors\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.TermNames\u002BDescent\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.IDagSuccessors\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.TermNames\u002BDescent\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.ISuccessors\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.TermNames\u002BDescent\u00602",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.INamedTerm\u00602",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.TermNames\u002BFreeNames\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Folding.IFoldAlgebra\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.TermNames\u002BFreeNames\u00602",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.INamedTerm\u00602",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.TermNames\u002BPlace\u00602",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.INamedTerm\u00602",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.TermNames\u002BPlaces\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.IChildren\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.TermNames\u002BPlaces\u00602",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.INamedTerm\u00602",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.TermNames\u002BRebuilding\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Folding.IFoldAlgebra\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.TermNames\u002BRebuilding\u00602",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.INamedTerm\u00602",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.TermNames\u002BReplacement\u00602",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.INamedTerm\u00602",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.TermNames\u002BScoped\u00602",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.INamedTerm\u00602",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.TermNames\u002BScoping\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Folding.IFoldAlgebra\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.TermNames\u002BScoping\u00602",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.INamedTerm\u00602",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.TermParts\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.IChildren\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.TermParts\u00601",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.ITerm\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.TermRecursion",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.ITerm\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.TermRecursion",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Graphs.Folding.IFoldAlgebra\u00602",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.TermRecursion\u002BCompletion\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Folding.IFoldAlgebra\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.TermRecursion\u002BCompletion\u00602",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.ITerm\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.TermRecursion\u002BGrowth\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.ITreeSuccessors\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.TermRecursion\u002BGrowth\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.IDagSuccessors\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.TermRecursion\u002BGrowth\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.ISuccessors\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.TermRecursion\u002BGrowth\u00602",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.ITerm\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.TermRecursion\u002BLayers\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.IChildren\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.TermRecursion\u002BLayers\u00602",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.ITerm\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.TermTree\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.ITreeSuccessors\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.TermTree\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.IDagSuccessors\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.TermTree\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.ISuccessors\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.TermTree\u00601",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.ITerm\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.Abstraction",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.INamedTerm\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.Abstraction",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.ITerm\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.Application",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.INamedTerm\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.Application",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.ITerm\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.CoinductiveObservation",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.INamedTerm\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.CoinductiveObservation",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.ITerm\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.CoinductiveType",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.INamedTerm\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.CoinductiveType",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.ITerm\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.CoinductiveUnfolding",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.INamedTerm\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.CoinductiveUnfolding",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.ITerm\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.DependentApply",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.INamedTerm\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.DependentApply",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.ITerm\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.DependentLambda",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.INamedTerm\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.DependentLambda",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.ITerm\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.DependentPi",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.INamedTerm\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.DependentPi",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.ITerm\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.DependentTerm",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.INamedTerm\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.DependentTerm",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.ITerm\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.DependentTerm\u002BMapping\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.DependentTerm\u002BIReading\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.DependentTerm\u002BReader\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Folding.IFoldAlgebra\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.DependentTerm\u002BRebuilder",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.DependentTerm\u002BIReading\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.DependentVariable",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.INamedTerm\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.DependentVariable",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.ITerm\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.FixedPointTerm",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.INamedTerm\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.FixedPointTerm",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.ITerm\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.HmApply",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.INamedTerm\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.HmApply",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.ITerm\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.HmConstant",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.INamedTerm\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.HmConstant",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.ITerm\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.HmFunction",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.INamedTerm\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.HmFunction",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.ITerm\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.HmLambda",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.INamedTerm\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.HmLambda",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.ITerm\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.HmLet",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.INamedTerm\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.HmLet",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.ITerm\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.HmTerm",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.INamedTerm\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.HmTerm",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.ITerm\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.HmTerm\u002BMapping\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.HmTerm\u002BIReading\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.HmTerm\u002BReader\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Folding.IFoldAlgebra\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.HmTerm\u002BRebuilder",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.HmTerm\u002BIReading\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.HmType",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.INamedTerm\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.HmType",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.ITerm\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.HmType\u002BMapping\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.HmType\u002BIReading\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.HmType\u002BReader\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Folding.IFoldAlgebra\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.HmType\u002BRebuilder",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.HmType\u002BIReading\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.HmVar",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.INamedTerm\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.HmVar",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.ITerm\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.HmVariable",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.INamedTerm\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.HmVariable",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.ITerm\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.InductionPrinciple",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.INamedTerm\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.InductionPrinciple",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.ITerm\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.InductiveConstructor",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.INamedTerm\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.InductiveConstructor",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.ITerm\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.InductiveType",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.INamedTerm\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.InductiveType",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.ITerm\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.LambdaTerm",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.INamedTerm\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.LambdaTerm",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.ITerm\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.LambdaTerm\u002BMapping\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.LambdaTerm\u002BIReading\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.LambdaTerm\u002BReader\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Folding.IFoldAlgebra\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.LambdaTerm\u002BRebuilder",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.LambdaTerm\u002BIReading\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.PolyAbs",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.INamedTerm\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.PolyAbs",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.ITerm\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.PolyApp",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.INamedTerm\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.PolyApp",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.ITerm\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.PolyArrow",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.INamedTerm\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.PolyArrow",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.ITerm\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.PolyConstant",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.INamedTerm\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.PolyConstant",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.ITerm\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.PolyForall",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.INamedTerm\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.PolyForall",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.ITerm\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.PolyTerm",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.INamedTerm\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.PolyTerm",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.ITerm\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.PolyTerm\u002BMapping\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.PolyTerm\u002BIReading\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.PolyTerm\u002BReader\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Folding.IFoldAlgebra\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.PolyTerm\u002BRebuilder",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.PolyTerm\u002BIReading\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.PolyType",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.INamedTerm\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.PolyType",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.ITerm\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.PolyType\u002BMapping\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.PolyType\u002BIReading\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.PolyType\u002BReader\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Folding.IFoldAlgebra\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.PolyType\u002BRebuilder",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.PolyType\u002BIReading\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.PolyTypeAbs",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.INamedTerm\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.PolyTypeAbs",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.ITerm\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.PolyTypeApp",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.INamedTerm\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.PolyTypeApp",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.ITerm\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.PolyVar",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.INamedTerm\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.PolyVar",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.ITerm\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.PolyVariable",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.INamedTerm\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.PolyVariable",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.ITerm\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.SystemF\u002BTypeNamesReading",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.PolyTerm\u002BIReading\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.Universe",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.INamedTerm\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.Universe",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.ITerm\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.Variable",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.INamedTerm\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.Variable",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.ITerm\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
       "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Traversal.BreadthFirst.LevelGroupedBreadthFirstTraversal",
       "kind": "requires",
       "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.ITreeSuccessors\u00602",
@@ -159549,6 +160571,216 @@
       "to": "DSAExperimentation.Relations.Graphs.Folding.IFoldAlgebra\u00602",
       "evidence": "Declared",
       "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Frames.DynamicAnd",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.INamedTerm\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Frames.DynamicAnd",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.ITerm\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Frames.DynamicAtom",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.INamedTerm\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Frames.DynamicAtom",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.ITerm\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Frames.DynamicBox",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.INamedTerm\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Frames.DynamicBox",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.ITerm\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Frames.DynamicFormula",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.INamedTerm\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Frames.DynamicFormula",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.ITerm\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Frames.DynamicFormula\u002BMapping\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Frames.DynamicFormula\u002BIReading\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Frames.DynamicFormula\u002BReader\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Folding.IFoldAlgebra\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Frames.DynamicFormula\u002BRebuilder",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Frames.DynamicFormula\u002BIReading\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Frames.DynamicModel\u002BStates",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Frames.DynamicFormula\u002BIReading\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Frames.DynamicNot",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.INamedTerm\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Frames.DynamicNot",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.ITerm\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Frames.KripkeModel\u002BStates",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Frames.ModalFormula\u002BIReading\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Frames.ModalAnd",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.INamedTerm\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Frames.ModalAnd",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.ITerm\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Frames.ModalAtom",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.INamedTerm\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Frames.ModalAtom",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.ITerm\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Frames.ModalBox",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.INamedTerm\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Frames.ModalBox",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.ITerm\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Frames.ModalFormula",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.INamedTerm\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Frames.ModalFormula",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.ITerm\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Frames.ModalFormula\u002BMapping\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Frames.ModalFormula\u002BIReading\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Frames.ModalFormula\u002BReader\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Folding.IFoldAlgebra\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Frames.ModalFormula\u002BRebuilder",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Frames.ModalFormula\u002BIReading\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Frames.ModalNot",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.INamedTerm\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Frames.ModalNot",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.ITerm\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Frames.ModalTrue",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.INamedTerm\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Frames.ModalTrue",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.ITerm\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
     },
     {
       "from": "DSAExperimentation.Relations.Graphs.Grids.CellChildren",
@@ -163954,9 +165186,114 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.Relations.Structures.AndConcept",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.INamedTerm\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Structures.AndConcept",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.ITerm\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
       "from": "DSAExperimentation.Relations.Structures.AndFormula",
       "kind": "implements",
       "to": "DSAExperimentation.Relations.Structures.IFormula",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Structures.AtomicConcept",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.INamedTerm\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Structures.AtomicConcept",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.ITerm\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Structures.BooleanValuedSemantics\u002BMasks",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.BooleanFormula\u002BIReading\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Structures.BottomConcept",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.INamedTerm\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Structures.BottomConcept",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.ITerm\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Structures.Concept",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.INamedTerm\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Structures.Concept",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.ITerm\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Structures.Concept\u002BMapping\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Structures.Concept\u002BIReading\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Structures.Concept\u002BReader\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Folding.IFoldAlgebra\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Structures.Concept\u002BRebuilder",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Structures.Concept\u002BIReading\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Structures.DescriptionLogic\u002BNegationNormalForm",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Structures.Concept\u002BIReading\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Structures.ExistsConcept",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.INamedTerm\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Structures.ExistsConcept",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.ITerm\u00601",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
     },
@@ -163996,6 +165333,27 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.Relations.Structures.ForallConcept",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.INamedTerm\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Structures.ForallConcept",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.ITerm\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Structures.ForcingRelation\u002BConditions",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.BooleanFormula\u002BIReading\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
       "from": "DSAExperimentation.Relations.Structures.IInstitution\u00605",
       "kind": "requires",
       "to": "DSAExperimentation.Relations.Graphs.Categories.ICategory\u00602",
@@ -164003,9 +165361,37 @@
       "source": "declaration: generic constraint"
     },
     {
+      "from": "DSAExperimentation.Relations.Structures.NotConcept",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.INamedTerm\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Structures.NotConcept",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.ITerm\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
       "from": "DSAExperimentation.Relations.Structures.NotFormula",
       "kind": "implements",
       "to": "DSAExperimentation.Relations.Structures.IFormula",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Structures.OrConcept",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.INamedTerm\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Structures.OrConcept",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.ITerm\u00601",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
     },
@@ -164027,6 +165413,20 @@
       "from": "DSAExperimentation.Relations.Structures.RelationFormula",
       "kind": "implements",
       "to": "DSAExperimentation.Relations.Structures.IFormula",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Structures.TopConcept",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.INamedTerm\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Structures.TopConcept",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.ITerm\u00601",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
     },
@@ -168417,6 +169817,12 @@
       "contract": "tree successors",
       "realization": "Validated",
       "basis": "Validated tree check over the DAG\u0027s validated relation."
+    },
+    {
+      "witness": "TermTree",
+      "contract": "tree successors",
+      "realization": "ConstructionPreserved",
+      "basis": "A term\u0027s parts are made before it and never change, so no term is inside itself; one object at two places is met twice."
     },
     {
       "witness": "StaticTreeSuccessors",

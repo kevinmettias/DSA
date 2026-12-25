@@ -1,11 +1,14 @@
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms;
+
 namespace DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing;
 
 /// <summary>A type in the Hindley-Milner system.</summary>
-public abstract record HmType;
+[TermFamily]
+public abstract partial record HmType;
 
 /// <summary>A unification type variable.</summary>
 /// <param name="Id">The variable identity.</param>
-public sealed record HmVariable(int Id) : HmType;
+public sealed record HmVariable([Occurrence] int Id) : HmType;
 
 /// <summary>A ground type constant.</summary>
 /// <param name="Name">The constant name.</param>

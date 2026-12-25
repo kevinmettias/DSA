@@ -1,4 +1,5 @@
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.DisjointSets;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms;
 
 namespace DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms;
 
@@ -33,14 +34,15 @@ public static class Unifier
         ArgumentNullException.ThrowIfNull(term);
         ArgumentNullException.ThrowIfNull(substitution);
 
-        if (term.IsVariable && substitution.TryGetValue(term.Symbol, out var replacement))
+        return TermRecursion.Unfold<Term, Term>(term, part =>
         {
-            return Apply(replacement, substitution);
-        }
+            while (part.IsVariable && substitution.TryGetValue(part.Symbol, out var replacement))
+            {
+                part = replacement;
+            }
 
-        return term.Arguments.Count == 0
-            ? term
-            : new Term(term.Symbol, term.Arguments.Select(argument => Apply(argument, substitution)).ToArray());
+            return TermRecursion.Open(part);
+        });
     }
 
     /// <summary>Checks that applying the substitution to its values changes nothing.</summary>
@@ -92,29 +94,13 @@ public static class Unifier
             return true;
         }
 
-        if (Occurs(variable, term, substitution))
+        if (TermNames.Free<Term, string>(term).Contains(variable))
         {
             return false;
         }
 
         substitution[variable] = term;
         return true;
-    }
-
-    private static bool Occurs(string variable, Term term, IReadOnlyDictionary<string, Term> substitution)
-    {
-        if (term.IsVariable)
-        {
-            if (term.Symbol == variable)
-            {
-                return true;
-            }
-
-            return substitution.TryGetValue(term.Symbol, out var replacement)
-                && Occurs(variable, replacement, substitution);
-        }
-
-        return term.Arguments.Any(argument => Occurs(variable, argument, substitution));
     }
 }
 

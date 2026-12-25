@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The library's own generator: it reads a family of terms marked TermFamily and writes what every family used to write
+       by hand, its parts, its names and its folds. A source generator runs inside the compiler, which loads only
+       netstandard2.0 analyzers, so this project overrides the workspace's net10.0 and asks for the current language, as
+       DSAExperimentation.Experiments.Generators does and for the same reasons. -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <IsRoslynComponent>true</IsRoslynComponent>
+    <EnforceExtendedAnalyzerRules>true</EnforceExtendedAnalyzerRules>
+    <IsPackable>false</IsPackable>
+    <NoWarn>$(NoWarn);RS2008</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" PrivateAssets="all" />
+  </ItemGroup>
+
+</Project>

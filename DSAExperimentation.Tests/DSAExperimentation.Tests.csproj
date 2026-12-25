@@ -32,6 +32,8 @@
     <ProjectReference Include="..\DSAExperimentation\DSAExperimentation.csproj" />
     <!-- Phase 5's declarations, which the law suites are checked against (P5.1) and later generated from (P5.2). -->
     <ProjectReference Include="..\DSAExperimentation.Experiments\DSAExperimentation.Experiments.csproj" />
+    <!-- The library's own generator, which the architecture tests run over the library's source as the build does. -->
+    <ProjectReference Include="..\DSAExperimentation.Generators\DSAExperimentation.Generators.csproj" />
   </ItemGroup>
 
   <!-- Phase 5's generator writes the law configurations of each class marked LawConfigurations from its family's

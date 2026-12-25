@@ -82,6 +82,8 @@ internal static class InvariantAssuranceCatalog
             "Validated tree check over the graph's immutable relation."),
         new("PositionalDagAsRightToLeftBinaryTree", "tree successors", InvariantRealization.Validated,
             "Validated tree check over the DAG's validated relation."),
+        new("TermTree", "tree successors", InvariantRealization.ConstructionPreserved,
+            "A term's parts are made before it and never change, so no term is inside itself; one object at two places is met twice."),
         new("StaticTreeSuccessors", "tree successors", InvariantRealization.Inherited,
             "Adds no check; carries the wrapped topology's realization."),
         new("StaticDagSuccessors", "DAG successors", InvariantRealization.Inherited,

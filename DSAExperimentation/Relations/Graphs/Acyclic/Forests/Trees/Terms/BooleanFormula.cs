@@ -1,7 +1,8 @@
 namespace DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms;
 
 /// <summary>A propositional formula with not, and, or, and implies.</summary>
-public abstract record BooleanFormula
+[TermFamily]
+public abstract partial record BooleanFormula
 {
     /// <summary>An atomic proposition.</summary>
     /// <param name="name">The proposition name.</param>
@@ -34,7 +35,7 @@ public abstract record BooleanFormula
 
 /// <summary>An atomic proposition.</summary>
 /// <param name="Name">Its name.</param>
-public sealed record BooleanAtom(string Name) : BooleanFormula;
+public sealed record BooleanAtom([Occurrence] string Name) : BooleanFormula;
 
 /// <summary>A negation.</summary>
 /// <param name="Inner">The negated formula.</param>

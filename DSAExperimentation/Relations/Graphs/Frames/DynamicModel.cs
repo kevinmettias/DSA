@@ -17,14 +17,11 @@ public sealed class DynamicModel(
     /// <summary>The states where a formula holds.</summary>
     /// <param name="formula">The formula.</param>
     /// <returns>For each state, whether the formula holds there.</returns>
-    public bool[] Holds(DynamicFormula formula) => formula switch
+    public bool[] Holds(DynamicFormula formula)
     {
-        DynamicAtom atom => facts[atom.Name],
-        DynamicNot negation => [.. Holds(negation.Inner).Select(holds => !holds)],
-        DynamicAnd conjunction => Both(Holds(conjunction.Left), Holds(conjunction.Right)),
-        DynamicBox box => AlwaysEndsIn(box.Program, Holds(box.After)),
-        _ => throw new ArgumentException("Unknown formula.", nameof(formula)),
-    };
+        ArgumentNullException.ThrowIfNull(formula);
+        return formula.Fold(new States(this, facts));
+    }
 
     /// <summary>The states from which a program can only end in given ones.</summary>
     /// <param name="program">The program.</param>
@@ -70,4 +67,15 @@ public sealed class DynamicModel(
         [.. Enumerable.Range(0, stateCount).Where(end => !AlwaysEndsIn(program, [.. Enumerable.Range(0, stateCount).Select(state => state != end)])[start])];
 
     private static bool[] Both(bool[] left, bool[] right) => [.. left.Zip(right, (first, second) => first && second)];
+
+    private sealed class States(DynamicModel model, IReadOnlyDictionary<string, bool[]> facts) : DynamicFormula.IReading<bool[]>
+    {
+        public bool[] DynamicAtom(string name) => facts[name];
+
+        public bool[] DynamicNot(bool[] inner) => [.. inner.Select(holds => !holds)];
+
+        public bool[] DynamicAnd(bool[] left, bool[] right) => Both(left, right);
+
+        public bool[] DynamicBox(DynamicProgram program, bool[] after) => model.AlwaysEndsIn(program, after);
+    }
 }

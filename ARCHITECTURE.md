@@ -893,6 +893,10 @@ This representation decision is in [ARCHITECTURE-REPRESENTATIONS.md](ARCHITECTUR
 
 This representation decision is in [ARCHITECTURE-REPRESENTATIONS.md](ARCHITECTURE-REPRESENTATIONS.md#1313-one-fenwick-tree-range-updates-are-the-point-tree-over-a-product-group).
 
+### 13.14 One fold for every family of terms: the family is described and its other half generated
+
+This representation decision is in [ARCHITECTURE-REPRESENTATIONS.md](ARCHITECTURE-REPRESENTATIONS.md#1314-one-fold-for-every-family-of-terms-the-family-is-described-and-its-other-half-generated).
+
 ## 14. Worked example: the three Storage/Operations decompositions
 
 This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#14-worked-example-the-three-storageoperations-decompositions).
@@ -995,6 +999,7 @@ under the shape it is built from and a computation with its contract:
 | 4. LeetCode solutions | `DSAExperimentation.LeetCode.Solutions/**`, and at its root `DSAExperimentation.LeetCode/**` (own projects) | One folder per problem, every strategy for it; at the root, LeetCode's own notation and answer rules (§17.11) |
 | 5. Harnesses | `DSAExperimentation.Tests/**` (the library's tiers), `DSAExperimentation.LeetCode.Solutions.Tests/**` and `DSAExperimentation.LeetCode.Tests/**` (tier 4), `DSAExperimentation.Benchmarks/**`, `DSAExperimentation.Benchmarks.Generators/**`, which writes the catalog benchmark classes at build time, and `DSAExperimentation.LeetCode.Harness/**`, what both harnesses share to run and judge the catalog's cases and to compare answers (§17.13) | Assertions and measurement, nothing else |
 | LeetCode catalog | `DSAExperimentation.LeetCode.Catalog/**` (own project), written only by `DSAExperimentation.LeetCode.Catalog.Sync` | What LeetCode says about each covered problem, and every case a harness runs on it, as a checked-in snapshot (§17.12). It reads no tier, and only harnesses read it |
+| Generated halves | `DSAExperimentation.Generators/**` (own project) | Reads each family of terms from its declaration in the library and writes the other half of its record: its parts, its names and its fold (§13.14). It runs in the compiler and gives the library no name to use |
 | Experiment declarations | `DSAExperimentation.Experiments/**` (own project) | Each strategy-swap family's configurations, declared once: the contract they state, and for each its closed type, construction, rung, role and status (phase 5, §17.10's decision log). It reads only the library; harnesses read it and hold it to their law suites and benchmark arms, `DSAExperimentation.Experiments.Generators` writes their law configurations and benchmark arms from it, and the Learning index exports their status, rung, role and per-family coverage |
 
 Domain is a peer of the structures and the computations, not a tier above them. The owner ruled it as
@@ -1344,7 +1349,8 @@ force that surface public or thread a dozen `InternalsVisibleTo` attributes thro
 Second, the families read one another, and a `ProjectReference` is all or nothing: it could not have
 expressed the matrix this replaced, and it cannot express that folders form no cycle. What it does
 express is the boundary that remains: the library references no project and no package, so every
-name it can write is its own, and `TheLibrary_DependsOnNoProjectOrPackage` holds it to that.
+name it can write is its own, and `TheLibrary_DependsOnNoProjectOrPackage` holds it to that. The one
+project it names is its generator (§13.14), which runs in the compiler and whose assembly it never sees.
 
 The test reads each file's code, with comments and string literals blanked, not only its `using`
 lines. A fully qualified `DSAExperimentation.Products.X`, a `using static` or alias, and a
@@ -2090,8 +2096,8 @@ unbound name answers with an error symbol and hides the reference a rule asked a
   `Products/`, `Recursion/`, `Relations/`, `Transformations/`, `Transitions/` or `Values/` — so a folder no rule
   judges fails instead of passing unread. Each file must also declare its namespace inside its own family, since every
   reference is read by the family its
-  namespace names. The library references no project and no package, so every name it can write is
-  its own. A root of Program Y's tree becomes a family as the first code is written in it, and
+  namespace names. The library references no project and no package but its own generator, so every
+  name it can write is its own. A root of Program Y's tree becomes a family as the first code is written in it, and
   `DataStructures/`, `Algorithms/` and `Mechanisms/` stopped being one when their last file moved. The LeetCode solutions have no row: they are a project of their
   own, so nothing they reference sits in the library beside them, and a row for them could never
   fail.

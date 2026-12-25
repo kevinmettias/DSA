@@ -1,4 +1,4 @@
-using System.Collections.Immutable;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms;
 
 namespace DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing;
 
@@ -12,12 +12,12 @@ public static partial class DependentTypeChecker
     private static DependentTerm TypeFixedPoint(IReadOnlyDictionary<string, DependentTerm> context, FixedPointTerm term)
     {
         var universe = UniverseOfSignature(context, term);
-        var names = new Names([.. context.Keys, .. FreeVariables(term), term.Self]);
+        var names = new Names([.. context.Keys, .. term.FreeNames(), term.Self]);
         return term switch
         {
             InductiveType or CoinductiveType => universe,
             InductiveConstructor constructor =>
-                Substitute(term.Constructors[constructor.Index], term.Self, TypeOfFamily(term)),
+                term.Constructors[constructor.Index].Substitute(term.Self, TypeOfFamily(term)),
             InductionPrinciple induction => TypeInduction(induction, names),
             CoinductiveObservation observation => TypeObservation(observation, names),
             CoinductiveUnfolding unfolding => TypeUnfolding(unfolding, names),
@@ -41,7 +41,7 @@ public static partial class DependentTypeChecker
         }
 
         var level = 0;
-        var names = new Names([.. context.Keys, .. FreeVariables(term), term.Self]);
+        var names = new Names([.. context.Keys, .. term.FreeNames(), term.Self]);
         foreach (var constructor in term.Constructors)
         {
             var inner = context;
@@ -51,7 +51,7 @@ public static partial class DependentTypeChecker
                 var local = inner;
                 foreach (var (name, domain) in domains)
                 {
-                    if (FreeVariables(domain).Contains(term.Self))
+                    if (domain.FreeNames().Contains(term.Self))
                     {
                         throw new InvalidOperationException("A type may only be asked for by its own constructors in strictly positive places.");
                     }
@@ -85,7 +85,7 @@ public static partial class DependentTypeChecker
                 (rest, argument) => new DependentPi(
                     names.Fresh("r"), argument.Under((name, domain, body) => new DependentPi(name, domain, body), child => Of(family, child)), rest));
             oneCase = Enumerable.Reverse(arguments).Aggregate(oneCase, (rest, argument) =>
-                new DependentPi(argument.Name, Substitute(argument.Type, induction.Self, type), rest));
+                new DependentPi(argument.Name, argument.Type.Substitute(induction.Self, type), rest));
             result = new DependentPi(names.Fresh("c"), oneCase, result);
         }
 
@@ -126,8 +126,8 @@ public static partial class DependentTypeChecker
     private static DependentTerm Shown(
         IReadOnlyList<Argument> arguments, int index, string self, DependentTerm type, Func<int, DependentTerm> earlier) =>
         Enumerable.Range(0, index).Aggregate(
-            Substitute(arguments[index].Type, self, type),
-            (term, other) => Substitute(term, arguments[other].Name, earlier(other)));
+            arguments[index].Type.Substitute(self, type),
+            (term, other) => term.Substitute(arguments[other].Name, earlier(other)));
 
     // One step of a function applied to one more argument, or null when it has to wait: for further arguments, or for a
     // value that is not yet a constructor or an unfolding.
@@ -153,7 +153,7 @@ public static partial class DependentTypeChecker
             return null;
         }
 
-        var names = new Names([.. FreeVariables(function), .. FreeVariables(value), induction.Self]);
+        var names = new Names([.. function.FreeNames(), .. value.FreeNames(), induction.Self]);
         var arguments = ArgumentsOf(induction.Constructors[constructor.Index], induction.Self, names);
         if (arguments.Count != parts.Count)
         {
@@ -165,7 +165,7 @@ public static partial class DependentTypeChecker
         return parts.Concat(results).Aggregate(given[constructor.Index + 1], (term, part) => new DependentApply(term, part));
 
         DependentTerm Filled(DependentTerm term) =>
-            arguments.Zip(parts).Aggregate(term, (filled, pair) => Substitute(filled, pair.First.Name, pair.Second));
+            arguments.Zip(parts).Aggregate(term, (filled, pair) => filled.Substitute(pair.First.Name, pair.Second));
     }
 
     // observation (unfolding S steps state) = step state, and where that is a new state, its unfolding.
@@ -177,7 +177,7 @@ public static partial class DependentTypeChecker
             return null;
         }
 
-        var names = new Names([.. FreeVariables(value), observation.Self]);
+        var names = new Names([.. value.FreeNames(), observation.Self]);
         var arguments = ArgumentsOf(observation.Constructors[0], observation.Self, names);
         if (given.Count != arguments.Count + 2)
         {
@@ -192,9 +192,9 @@ public static partial class DependentTypeChecker
         }
 
         var next = argument.Under((name, domain, body) => new DependentLambda(name, domain, body), child => new DependentApply(unfold, child));
-        next = Substitute(next, argument.Name, step);
+        next = next.Substitute(argument.Name, step);
         return Enumerable.Range(0, observation.Index).Aggregate(next, (term, earlier) =>
-            Substitute(term, arguments[earlier].Name, new DependentApply(given[earlier + 1], state)));
+            term.Substitute(arguments[earlier].Name, new DependentApply(given[earlier + 1], state)));
     }
 
     // A function and the arguments that it is applied to, in order.
@@ -235,18 +235,11 @@ public static partial class DependentTypeChecker
         {
             var name = names.Fresh(parameter);
             binders.Add((name, domain));
-            chain = Substitute(codomain, parameter, new DependentVariable(name));
+            chain = codomain.Substitute(parameter, new DependentVariable(name));
         }
 
         return binders;
     }
-
-    // Changes a signature under its own binder. The other data of the term stay.
-    private static FixedPointTerm WithSignature(FixedPointTerm term, string self, IEnumerable<DependentTerm> constructors) =>
-        term with { Self = self, Constructors = [.. constructors] };
-
-    // What is left of a term when its signature is taken away: its kind, and its index or level.
-    private static FixedPointTerm WithoutSignature(FixedPointTerm term) => WithSignature(term, string.Empty, []);
 
     // An argument of a constructor. A recursive one is a value of the type, or a function of the domains that gives one.
     private sealed record Argument(
@@ -268,12 +261,9 @@ public static partial class DependentTypeChecker
     {
         public string Fresh(string name)
         {
-            while (!taken.Add(name))
-            {
-                name += "'";
-            }
-
-            return name;
+            var fresh = TermNames.Fresh(name, taken);
+            taken.Add(fresh);
+            return fresh;
         }
     }
 }

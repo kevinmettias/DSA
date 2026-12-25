@@ -4,6 +4,7 @@
   <Project Path="DSAExperimentation.Benchmarks/DSAExperimentation.Benchmarks.csproj" />
   <Project Path="DSAExperimentation.Experiments/DSAExperimentation.Experiments.csproj" />
   <Project Path="DSAExperimentation.Experiments.Generators/DSAExperimentation.Experiments.Generators.csproj" />
+  <Project Path="DSAExperimentation.Generators/DSAExperimentation.Generators.csproj" />
   <Project Path="DSAExperimentation.Learning.Tests/DSAExperimentation.Learning.Tests.csproj" />
   <Project Path="DSAExperimentation.Learning/DSAExperimentation.Learning.csproj" />
   <Project Path="DSAExperimentation.LeetCode.Catalog.Sync/DSAExperimentation.LeetCode.Catalog.Sync.csproj" />

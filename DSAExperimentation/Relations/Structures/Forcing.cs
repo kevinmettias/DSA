@@ -38,16 +38,20 @@ public static class BooleanValuedSemantics
         ArgumentNullException.ThrowIfNull(formula);
         ArgumentNullException.ThrowIfNull(model);
 
-        return formula switch
-        {
-            BooleanAtom atom => model.ValueOf(atom.Name),
-            BooleanNot negation => (~Evaluate(negation.Inner, model)) & model.UniverseMask,
-            BooleanAnd conjunction => Evaluate(conjunction.Left, model) & Evaluate(conjunction.Right, model),
-            BooleanOr disjunction => Evaluate(disjunction.Left, model) | Evaluate(disjunction.Right, model),
-            BooleanImply implication => ((~Evaluate(implication.Left, model)) | Evaluate(implication.Right, model))
-                & model.UniverseMask,
-            _ => throw new InvalidOperationException("Unsupported Boolean formula."),
-        };
+        return formula.Fold(new Masks(model));
+    }
+
+    private sealed class Masks(BooleanValuedModel model) : BooleanFormula.IReading<int>
+    {
+        public int BooleanAtom(string name) => model.ValueOf(name);
+
+        public int BooleanNot(int inner) => ~inner & model.UniverseMask;
+
+        public int BooleanAnd(int left, int right) => left & right;
+
+        public int BooleanOr(int left, int right) => left | right;
+
+        public int BooleanImply(int left, int right) => (~left | right) & model.UniverseMask;
     }
 }
 
@@ -136,94 +140,39 @@ public static class ForcingRelation
         ArgumentNullException.ThrowIfNull(poset);
         ArgumentNullException.ThrowIfNull(atomic);
 
-        return formula switch
-        {
-            BooleanAtom atom => IsDenseBelow(condition, poset, stronger => IsUnderOneThatPutsIn(atomic[atom.Name], stronger, poset)),
-            BooleanNot negation => NoStrongerForces(negation.Inner, condition, poset, atomic),
-            BooleanAnd conjunction => Forces(conjunction.Left, condition, poset, atomic)
-                && Forces(conjunction.Right, condition, poset, atomic),
-            BooleanOr disjunction => IsDenseBelow(
-                condition,
-                poset,
-                stronger => Forces(disjunction.Left, stronger, poset, atomic) || Forces(disjunction.Right, stronger, poset, atomic)),
-            BooleanImply implication => ImplicationHolds(implication, condition, poset, atomic),
-            _ => throw new InvalidOperationException("Unsupported forcing formula."),
-        };
+        return formula.Fold(new Conditions(poset, atomic))[condition];
     }
 
-    private static bool IsDenseBelow(int condition, ForcingPoset poset, Func<int, bool> holds)
+    // The answer for all conditions at once, since every clause asks about the conditions below the one in question.
+    private sealed class Conditions(ForcingPoset poset, IReadOnlyDictionary<string, Func<int, bool>> atomic)
+        : BooleanFormula.IReading<bool[]>
     {
-        for (var stronger = 0; stronger < poset.Count; stronger++)
+        private readonly int[] _all = [.. Enumerable.Range(0, poset.Count)];
+
+        public bool[] BooleanAtom(string name)
         {
-            if (poset.StrongerOrEqual(stronger, condition) && !SomeStrongerHolds(stronger, poset, holds))
-            {
-                return false;
-            }
+            var isIn = At(condition => _all.Any(weaker => poset.StrongerOrEqual(condition, weaker) && atomic[name](weaker)));
+            return DenseBelow(stronger => isIn[stronger]);
         }
 
-        return true;
-    }
+        public bool[] BooleanNot(bool[] inner) => NowhereBelow(stronger => inner[stronger]);
 
-    private static bool SomeStrongerHolds(int condition, ForcingPoset poset, Func<int, bool> holds)
-    {
-        for (var stronger = 0; stronger < poset.Count; stronger++)
+        public bool[] BooleanAnd(bool[] left, bool[] right) => At(condition => left[condition] && right[condition]);
+
+        public bool[] BooleanOr(bool[] left, bool[] right) => DenseBelow(stronger => left[stronger] || right[stronger]);
+
+        public bool[] BooleanImply(bool[] left, bool[] right) => NowhereBelow(stronger => left[stronger] && !right[stronger]);
+
+        // Something holds on a set dense below a condition when nothing below it is without a condition below that has it.
+        private bool[] DenseBelow(Func<int, bool> holds)
         {
-            if (poset.StrongerOrEqual(stronger, condition) && holds(stronger))
-            {
-                return true;
-            }
+            var none = NowhereBelow(holds);
+            return NowhereBelow(stronger => none[stronger]);
         }
 
-        return false;
-    }
+        private bool[] NowhereBelow(Func<int, bool> holds) =>
+            At(condition => !_all.Any(stronger => poset.StrongerOrEqual(stronger, condition) && holds(stronger)));
 
-    private static bool IsUnderOneThatPutsIn(Func<int, bool> putsIn, int condition, ForcingPoset poset)
-    {
-        for (var weaker = 0; weaker < poset.Count; weaker++)
-        {
-            if (poset.StrongerOrEqual(condition, weaker) && putsIn(weaker))
-            {
-                return true;
-            }
-        }
-
-        return false;
-    }
-
-    private static bool NoStrongerForces(
-        BooleanFormula inner,
-        int condition,
-        ForcingPoset poset,
-        IReadOnlyDictionary<string, Func<int, bool>> atomic)
-    {
-        for (var stronger = 0; stronger < poset.Count; stronger++)
-        {
-            if (poset.StrongerOrEqual(stronger, condition)
-                && Forces(inner, stronger, poset, atomic))
-            {
-                return false;
-            }
-        }
-
-        return true;
-    }
-
-    private static bool ImplicationHolds(
-        BooleanImply implication,
-        int condition,
-        ForcingPoset poset,
-        IReadOnlyDictionary<string, Func<int, bool>> atomic)
-    {
-        for (var stronger = 0; stronger < poset.Count; stronger++)
-        {
-            if (poset.StrongerOrEqual(stronger, condition)
-                && Forces(implication.Left, stronger, poset, atomic)
-                && !Forces(implication.Right, stronger, poset, atomic))
-            {
-                return false;
-            }
-        }
-
-        return true;
+        private bool[] At(Func<int, bool> holds) => [.. _all.Select(holds)];
     }
 }

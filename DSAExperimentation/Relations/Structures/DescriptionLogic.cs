@@ -1,11 +1,14 @@
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms;
+
 namespace DSAExperimentation.Relations.Structures;
 
 /// <summary>Abstract concept expressions for description logic.</summary>
-public abstract record Concept;
+[TermFamily]
+public abstract partial record Concept;
 
 /// <summary>An atomic concept name.</summary>
 /// <param name="Name">The concept name.</param>
-public sealed record AtomicConcept(string Name) : Concept;
+public sealed record AtomicConcept([Occurrence] string Name) : Concept;
 
 /// <summary>The top concept.</summary>
 public sealed record TopConcept : Concept;
@@ -30,12 +33,12 @@ public sealed record OrConcept(Concept Left, Concept Right) : Concept;
 /// <summary>Existential role restriction ∃Role.Filler.</summary>
 /// <param name="Role">The role name.</param>
 /// <param name="Filler">The filler concept.</param>
-public sealed record ExistsConcept(string Role, Concept Filler) : Concept;
+public sealed record ExistsConcept([Label] string Role, Concept Filler) : Concept;
 
 /// <summary>Universal role restriction ∀Role.Filler.</summary>
 /// <param name="Role">The role name.</param>
 /// <param name="Filler">The filler concept.</param>
-public sealed record ForallConcept(string Role, Concept Filler) : Concept;
+public sealed record ForallConcept([Label] string Role, Concept Filler) : Concept;
 
 /// <summary>A finite ALC description-logic tableau for satisfiability and subsumption.</summary>
 public static class DescriptionLogic
@@ -62,7 +65,7 @@ public static class DescriptionLogic
     public static bool IsSatisfiable(Concept concept)
     {
         ArgumentNullException.ThrowIfNull(concept);
-        return Satisfiable([ToNnf(concept, negated: false)]);
+        return Satisfiable([concept.Fold(new NegationNormalForm()).Asserted]);
     }
 
     /// <summary>Decides concept subsumption C ⊑ D by checking C ∧ ¬D for unsatisfiability.</summary>
@@ -76,24 +79,29 @@ public static class DescriptionLogic
         return !IsSatisfiable(new AndConcept(subsumed, new NotConcept(super)));
     }
 
-    private static Nnf ToNnf(Concept concept, bool negated)
+    // A concept and its complement, each with "not" at the atoms only. The two are made together, since the complement of
+    // a concept is made from the complements of its parts.
+    private sealed class NegationNormalForm : Concept.IReading<(Nnf Asserted, Nnf Denied)>
     {
-        return concept switch
-        {
-            TopConcept => negated ? new NnfBottom() : new NnfTop(),
-            BottomConcept => negated ? new NnfTop() : new NnfBottom(),
-            AtomicConcept atom => new NnfAtom(atom.Name, !negated),
-            NotConcept negation => ToNnf(negation.Inner, !negated),
-            AndConcept conjunction when !negated => new NnfAnd(ToNnf(conjunction.Left, false), ToNnf(conjunction.Right, false)),
-            AndConcept conjunction => new NnfOr(ToNnf(conjunction.Left, true), ToNnf(conjunction.Right, true)),
-            OrConcept disjunction when !negated => new NnfOr(ToNnf(disjunction.Left, false), ToNnf(disjunction.Right, false)),
-            OrConcept disjunction => new NnfAnd(ToNnf(disjunction.Left, true), ToNnf(disjunction.Right, true)),
-            ExistsConcept exists when !negated => new NnfExists(exists.Role, ToNnf(exists.Filler, false)),
-            ExistsConcept exists => new NnfForall(exists.Role, ToNnf(exists.Filler, true)),
-            ForallConcept forall when !negated => new NnfForall(forall.Role, ToNnf(forall.Filler, false)),
-            ForallConcept forall => new NnfExists(forall.Role, ToNnf(forall.Filler, true)),
-            _ => throw new NotSupportedException("Unknown concept expression."),
-        };
+        public (Nnf Asserted, Nnf Denied) AtomicConcept(string name) => (new NnfAtom(name, true), new NnfAtom(name, false));
+
+        public (Nnf Asserted, Nnf Denied) TopConcept() => (new NnfTop(), new NnfBottom());
+
+        public (Nnf Asserted, Nnf Denied) BottomConcept() => (new NnfBottom(), new NnfTop());
+
+        public (Nnf Asserted, Nnf Denied) NotConcept((Nnf Asserted, Nnf Denied) inner) => (inner.Denied, inner.Asserted);
+
+        public (Nnf Asserted, Nnf Denied) AndConcept((Nnf Asserted, Nnf Denied) left, (Nnf Asserted, Nnf Denied) right) =>
+            (new NnfAnd(left.Asserted, right.Asserted), new NnfOr(left.Denied, right.Denied));
+
+        public (Nnf Asserted, Nnf Denied) OrConcept((Nnf Asserted, Nnf Denied) left, (Nnf Asserted, Nnf Denied) right) =>
+            (new NnfOr(left.Asserted, right.Asserted), new NnfAnd(left.Denied, right.Denied));
+
+        public (Nnf Asserted, Nnf Denied) ExistsConcept(string role, (Nnf Asserted, Nnf Denied) filler) =>
+            (new NnfExists(role, filler.Asserted), new NnfForall(role, filler.Denied));
+
+        public (Nnf Asserted, Nnf Denied) ForallConcept(string role, (Nnf Asserted, Nnf Denied) filler) =>
+            (new NnfForall(role, filler.Asserted), new NnfExists(role, filler.Denied));
     }
 
     private static bool Satisfiable(HashSet<Nnf> constraints)

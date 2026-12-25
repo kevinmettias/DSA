@@ -1039,3 +1039,58 @@ range configurations. That the point tree keeps no second component is read off 
 `FenwickIndexTests` holds the two trees to what the walks rely on: an update from a position reaches
 exactly the nodes whose ranges hold it, and a prefix reads each element up to it once, in as many
 nodes as the position has set bits.
+
+### 13.14 One fold for every family of terms: the family is described and its other half generated
+
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#1314-one-fold-for-every-family-of-terms-the-family-is-described-and-its-other-half-generated).
+
+A family of formulas or terms is an abstract record with a sealed record for each kind of node. Each family
+had its own recursion for every question asked of it: its free names, substitution, equality up to the
+names it binds, a normal form, a truth value. The recursions differed in the parts they went into and in
+the names those parts bind, which the declaration of the family already lists. C# has no type parameter
+that ranges over containers, so one recursion cannot be written over all of them directly. It is written
+over a contract, and a generator writes each family's side of the contract (Program Y, proof G).
+
+**The description is the declaration.** A family is marked `[TermFamily]`. A case's parts are its
+parameters of the family's type, alone or in an `ImmutableArray`. Four marks say what the types cannot:
+
+```csharp
+[TermFamily]
+public abstract partial record LambdaTerm;
+public sealed record Variable([Occurrence] string Name) : LambdaTerm;
+public sealed record Abstraction([Binds(nameof(Body))] string Parameter, SimpleType ParameterType, LambdaTerm Body) : LambdaTerm;
+public sealed record Application(LambdaTerm Function, LambdaTerm Argument) : LambdaTerm;
+```
+
+`[Occurrence]` is a name that stands for a term, `[Binds]` a name that the case binds and the parts it is
+bound in, and `[Label]` a value of the names' type that is no name of the family. The mark on the binder
+matters most: a fold that knew only the parts would call `x` free in `λx. x`.
+
+**What cannot be read does not build.** A parameter that holds parts in another container, a string without
+a mark in a family whose names are strings, a case that is not a sealed record, and a binder over something
+that is not a part are errors, `DSATERM001` for the family and `DSATERM002` for the case. The generated
+constructor is `private protected`, so another assembly cannot add a case that the generator never read.
+
+**What is written once.** `ITerm<TTerm>` gives a node's parts and puts others in their place, and
+`INamedTerm<TTerm, TName>` adds the names. Over the two:
+- `TermRecursion.Fold` is the library's `TreeFold` over the parts, and `Unfold` grows a term from a seed.
+  A layer gives the top node and the seeds of its parts, or a finished term that is not opened again.
+- `TermNames` has the free names, substitution of one name or of several at once, and equality up to
+  bound names. Substitution renames a binder when it would capture a name, and only then.
+
+All of them keep their stack on the heap, so a term nested 100,000 deep is read, changed and compared.
+
+**What is generated beside the contract.** Each family has an `IReading<TResult>` with a method for each
+case, and `Fold` takes one. A reading that lacks a case does not compile, where a `switch` over the cases
+answers a missing one when it is met. `Mapping<TResult>` is a reading that changes nodes on the way to
+another reading, so a map followed by a fold makes one pass.
+
+**When to use which.** An answer that is made from the answers for the parts is a reading. A change from
+the top down, such as a normal form, is an `Unfold`. A question whose answer depends on where the node
+stands, such as a type under an environment, stays a recursion of its own or becomes a reading into a
+function. `Term`, whose nodes hold a run of arguments and a symbol, states the contract by hand.
+
+`TermNamesTests` holds the one version to the three hand-written ones it replaced, on every term up to
+five nodes for the lambda terms and System F's types and up to four for the dependent terms, with
+replacements that would be captured. `TermLawsTests` checks each family's parts against the record's own
+constructor, read by reflection, and a planted family that hands its parts out in the wrong order fails.

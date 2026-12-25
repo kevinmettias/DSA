@@ -5078,6 +5078,27 @@ Done when:
 - a term nested 100,000 deep does not stop the process;
 - a map followed by a fold runs in one pass and gives the same answer.
 
+Done 2026-12-25. The library has a generator of its own, `DSAExperimentation.Generators`, and a family is described by
+its declaration and four marks (ARCHITECTURE.md §13.14). Ten families are described: `LambdaTerm`, `DependentTerm`,
+`PolyType`, `PolyTerm`, `HmType`, `HmTerm`, `BooleanFormula`, `ModalFormula`, `DynamicFormula` and `Concept`. `Term`
+states the same contract by hand. Free names and substitution are written once, in `TermNames`, and so is equality up to
+bound names, which `DependentTypeChecker` had by itself. The families and their readers lost 342 lines.
+
+The tests hold the one version to the three old ones on every term up to five nodes, four for the dependent terms. The
+old ones live on in the tests, as the reference.
+
+What the plan did not have:
+- A normal form is not a fold. It works from the top down, and a fold would normalize parts that are then thrown away.
+  `TermRecursion.Unfold` is for those, and `Normalize`, `Resolve` and the renaming in System F use it.
+- `LayeringTests` refused the generator, since it refused every project reference. A generator gives the library no name
+  to write, so the test now lets through a reference that is an analyzer and does not pass its assembly on.
+- The generated `==`, `GetHashCode` and `ToString` of a record still recurse, and so do the type checkers' `Infer`
+  methods. A very deep term can be folded, changed and compared by `TermNames`, and not by `==`.
+
+Left as they are: Presburger's formulas, whose rewriting simplifies as it rejoins the parts and is not a plain fold;
+`ArithmeticExpression` and `ExpressionNode`, which proof H replaces; and the other families, such as `FiniteFormula`,
+`PropositionalFormula`, `LinearFormula` and `SimpleType`, which keep the recursions they had.
+
 **H. One formula, several readings.** `HighLevelSynthesis` turns an `ArithmeticExpression` into gates, and
 `ExpressionEvaluator` has a second formula type of its own that it runs and compiles to instructions. One description
 takes the place of both.

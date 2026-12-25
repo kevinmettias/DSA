@@ -1,3 +1,5 @@
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms;
+
 namespace DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms;
 
 /// <summary>A directed term rewrite rule left → right with pattern variables.</summary>
@@ -19,7 +21,7 @@ public sealed class RewriteSystem
     public RewriteSystem(IReadOnlyList<RewriteRule> rules)
     {
         ArgumentNullException.ThrowIfNull(rules);
-        if (rules.Any(rule => rule.Left.IsVariable || Variables(rule.Right).Except(Variables(rule.Left)).Any()))
+        if (rules.Any(rule => rule.Left.IsVariable || TermNames.Free<Term, string>(rule.Right).Except(TermNames.Free<Term, string>(rule.Left)).Any()))
         {
             throw new ArgumentException(
                 "A left side must not be a variable and must contain every variable of its right side.", nameof(rules));
@@ -143,20 +145,11 @@ public sealed class RewriteSystem
 
             if (TryMatch(rule.Left, term, substitution))
             {
-                yield return Instantiate(rule.Right, substitution);
+                // The terms put in may have variables of the same names. Those belong to the rewritten term and stay.
+                yield return TermNames.Substitute(rule.Right, substitution);
             }
         }
     }
-
-    // Replaces the rule's variables once. The terms put in their place may have variables of the same names, which
-    // belong to the rewritten term and stay as they are.
-    private static Term Instantiate(Term pattern, Dictionary<string, Term> substitution) =>
-        pattern.IsVariable
-            ? substitution[pattern.Symbol]
-            : new Term(pattern.Symbol, [.. pattern.Arguments.Select(argument => Instantiate(argument, substitution))]);
-
-    private static IEnumerable<string> Variables(Term term) =>
-        term.IsVariable ? [term.Symbol] : term.Arguments.SelectMany(Variables);
 
     private static bool TryMatch(Term pattern, Term term, Dictionary<string, Term> substitution)
     {
