@@ -264,11 +264,13 @@ public sealed class SemiringLawTests
         Assert.Equal(2, PlusTimes<long>.Add(1, 1));
     }
 
-    // What a search may conclude rests on this number, so each witness's is pinned: 2^-53 for one rounded double.
+    // What a search may conclude rests on this number, so each witness's is pinned: 2^-53 for one rounded double, 2^-24
+    // for one rounded float.
     [Fact]
     public void MultiplyRoundoff_IsZeroExactlyWhereExtendingIsExact()
     {
         var oneRounding = Math.ScaleB(1, -53);
+        var oneFloatRounding = Math.ScaleB(1, -24);
 
         Assert.Equal(0, RoundoffOf<MinPlus<int>, int>());
         Assert.Equal(0, RoundoffOf<CheckedMinPlus<int>, int>());
@@ -277,6 +279,8 @@ public sealed class SemiringLawTests
         Assert.Equal(0, RoundoffOf<BooleanSemiring, bool>());
         Assert.Equal(oneRounding, RoundoffOf<FloatingMinPlus<double>, double>());
         Assert.Equal(oneRounding, RoundoffOf<MaxTimes<double>, double>());
+        Assert.Equal(oneFloatRounding, RoundoffOf<FloatingMinPlus<float>, float>());
+        Assert.Equal(oneFloatRounding, RoundoffOf<MaxTimes<float>, float>());
         Assert.Equal(oneRounding, RoundoffOf<LexicographicProduct<MinPlus<int>, FloatingMinPlus<double>, int, double>, (int, double)>());
         Assert.Equal(oneRounding, RoundoffOf<LexicographicProduct<FloatingMinPlus<double>, MinPlus<int>, double, int>, (double, int)>());
     }

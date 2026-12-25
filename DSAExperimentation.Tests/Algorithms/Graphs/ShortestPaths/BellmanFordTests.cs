@@ -93,6 +93,26 @@ public sealed partial class BellmanFordTests
         Assert.False(succeeded);
     }
 
+    // Listed from the far end, the path's edges are relaxed last edge first, so each of the |V| - 1 rounds improves one
+    // distance and only the round after them can show that nothing is left to improve.
+    [Fact]
+    public void TryComputeDistances_APathThatTakesEveryRound_IsNoNegativeCycle()
+    {
+        const int count = 8;
+        var path = Enumerable.Range(0, count).Select(position => new WeightedNode($"{position}")).ToArray();
+
+        for (var position = 0; position < count - 1; position++)
+        {
+            path[position].Edges.Add((-1, path[position + 1]));
+        }
+
+        var succeeded = BellmanFord.TryComputeDistances<WeightedNode, WeightedTopology, ListEdges<WeightedNode, int>, int>(
+            path.Reverse(), path[0], out var distances);
+
+        Assert.True(succeeded);
+        Assert.Equal(1 - count, distances[path[^1]]);
+    }
+
     // D/E's negative cycle is real, but D is omitted from `vertices`, so CollectEdges never
     // walks it and the cycle is never relaxed at all - the "can only under-report, never a
     // false positive" guarantee the doc comment states, proven directly rather than assumed.

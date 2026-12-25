@@ -77,6 +77,21 @@ public sealed class SemiringRelaxationTests
         }
     }
 
+    // The path 29 -> 28 -> ... -> 0 read from vertex 0 up: a round improves one value, so all 29 rounds improve one and
+    // only the round after them can show that nothing is left to improve.
+    [Fact]
+    public void FromSource_APathThatTakesEveryRound_IsSettled()
+    {
+        List<(int Weight, int Target)>[] adjacency = [[], .. Enumerable.Range(0, VertexCount - 1).Select(next => new List<(int, int)> { (-1, next) })];
+
+        var outcome = SemiringRelaxation.FromSource<MinPlus<int>, IntGraph, ArrayVertices<int>, int, IntEdges, int>(
+            new IntGraph(adjacency), Universe, VertexCount - 1, out var best);
+
+        Assert.Equal(RelaxationOutcome.Settled, outcome);
+        Assert.True(best.TryGetValue(0, out var farthest));
+        Assert.Equal(1 - VertexCount, farthest);
+    }
+
     private static List<(int Weight, int Target)>[] RandomGraph(Random random, int minWeight)
     {
         var adjacency = Enumerable.Range(0, VertexCount).Select(_ => new List<(int Weight, int Target)>()).ToArray();
