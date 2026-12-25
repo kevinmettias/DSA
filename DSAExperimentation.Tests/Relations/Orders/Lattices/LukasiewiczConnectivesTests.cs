@@ -8,8 +8,8 @@ public sealed class LukasiewiczConnectivesTests
     public void LukasiewiczConnectives_SatisfyDeMorganOnTheUnitInterval()
     {
 
-        Assert.Equal(0.25, LukasiewiczConnectives.TNorm(0.5, 0.75), 12);
-        Assert.Equal(1.0, LukasiewiczConnectives.TCoNorm(0.5, 0.75), 12);
-        Assert.Equal(0.25, LukasiewiczConnectives.Negation(0.75), 12);
+        Assert.Equal(0.25, LukasiewiczConnectives.TNorm(new(0.5), new(0.75)), 12);
+        Assert.Equal(1.0, LukasiewiczConnectives.TCoNorm(new(0.5), new(0.75)), 12);
+        Assert.Equal(0.25, LukasiewiczConnectives.Negation(new(0.75)), 12);
     }
 }

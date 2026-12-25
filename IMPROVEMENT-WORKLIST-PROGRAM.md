@@ -5327,15 +5327,27 @@ What the move showed:
   numbers became one file for each law. What had stood in several of them is stated once: the share that a decay leaves
   stood in seven, and the orbital speed, the rest energy and the constants each in two or three. A decay in a
   compartment and the neuron's voltage are now stepped exactly and not by Euler's rule. Ten functions that only
-  multiplied or divided two kinds are gone, because the operator between the kinds says the same. The flow network is
-  open.
+  multiplied or divided two kinds are gone, because the operator between the kinds says the same.
+
+  The flow network done 2026-12-25. `PotentialNetwork` finds the potentials of a graph whose branches conduct, over any
+  numbers and by any elimination. `FlowNetwork` gives it units, and the compiler refuses a network whose flow is not its
+  conductance times its difference. It is one type for walls, pipes, springs and circuits, those with coils, capacitors
+  and ideal amplifiers included. The nodal analysis, the amplifier network and the quadratic placement each had their own
+  equations; the first two are gone and the third asks the network.
 - **Coordinate systems and identities get types** where two could be confused. A probability gets one too: 29 checks
   that a number lies between 0 and 1 are spread over 17 files.
+
+  The numbers from 0 to 1 done 2026-12-25. `UnitInterval` checks a number once. It is named after the set and not after
+  probability, because degrees of truth, shares and places on a curve are the same numbers with the same products,
+  complements and mixtures. 25 files use it instead of checking for themselves, and fourteen of the old checks let
+  "not a number" pass. Coordinates and identities are open.
 - **The formulas of the domains use proof H's description**, starting with those that already have two uses, such as
   evaluating and differentiating.
 - **A type for each state of a lifecycle**, wherever the library has one: opened and closed, building and built. C#
   cannot stop a caller from keeping the object in its old state, so the old one refuses to be used and a test shows it.
-- Split `StrategyDimensionDeclarations.cs` (7,152 lines) by family and generate the combined list.
+- Split `StrategyDimensionDeclarations.cs` (7,152 lines) by family and generate the combined list. Done 2026-12-25: each
+  of the 79 families declares its dimensions in a file beside its configurations, and the list gathers those files by
+  itself.
 - Time construction, traversal, conversion and output separately in the tree benchmarks.
 - Generate the views named under *The tree*.
 

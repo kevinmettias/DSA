@@ -84,7 +84,7 @@ public sealed class DensityMatrixTests
             var before = DensityMatrix.TraceDistance(one, other);
             Assert.InRange(DensityMatrix.TraceDistance(DensityMatrix.PartialTrace(one, [2, 3], [1]), DensityMatrix.PartialTrace(other, [2, 3], [1])), 0, before + 1e-12);
             Assert.Equal(0.7 * before, DensityMatrix.TraceDistance(
-                DensityMatrixOperations.Depolarizing(one, 0.3), DensityMatrixOperations.Depolarizing(other, 0.3)), 12);
+                DensityMatrixOperations.Depolarizing(one, new(0.3)), DensityMatrixOperations.Depolarizing(other, new(0.3))), 12);
         }
 
         Assert.Equal(0.3, DensityMatrix.TraceDistance(Levels(0.5, 0.3, 0.2), Levels(0.2, 0.4, 0.4)), 12);

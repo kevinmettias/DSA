@@ -1,5 +1,6 @@
 using DSAExperimentation.Operations.Aggregation;
 using DSAExperimentation.Operations.Monoids;
+using DSAExperimentation.Values.Numbers;
 
 namespace DSAExperimentation.Domain.Science.Economics;
 
@@ -20,7 +21,7 @@ public sealed class SingleParameterMechanism
     /// <param name="probabilities">The positive probability of each value.</param>
     /// <param name="winning">The chance that each value wins.</param>
     public SingleParameterMechanism(
-        IReadOnlyList<double> values, IReadOnlyList<double> probabilities, IReadOnlyList<double> winning)
+        IReadOnlyList<double> values, IReadOnlyList<double> probabilities, IReadOnlyList<UnitInterval> winning)
     {
         ArgumentNullException.ThrowIfNull(values);
         ArgumentNullException.ThrowIfNull(probabilities);
@@ -41,8 +42,7 @@ public sealed class SingleParameterMechanism
             throw new ArgumentException("The probabilities must be positive and sum to one.", nameof(probabilities));
         }
 
-        if (winning.Any(chance => chance is < 0 or > 1)
-            || winning.Zip(winning.Skip(1)).Any(pair => pair.First > pair.Second))
+        if (winning.Zip(winning.Skip(1)).Any(pair => pair.First > pair.Second))
         {
             throw new ArgumentException(
                 "No payments make a mechanism truthful when a higher value wins less often.", nameof(winning));

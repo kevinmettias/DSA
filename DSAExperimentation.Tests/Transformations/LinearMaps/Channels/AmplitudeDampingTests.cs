@@ -14,7 +14,7 @@ public sealed class AmplitudeDampingTests
     [Fact]
     public void AmplitudeDamping_DecaysExcitationAndPreservesTrace()
     {
-        var damped = AmplitudeDamping.Apply(PureOne, 0.25);
+        var damped = AmplitudeDamping.Apply(PureOne, new(0.25));
 
         Assert.Equal(0.25, damped[0][0].Real, 12);
         Assert.Equal(0.75, damped[1][1].Real, 12);

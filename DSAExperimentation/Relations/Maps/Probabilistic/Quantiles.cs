@@ -1,3 +1,5 @@
+using DSAExperimentation.Values.Numbers;
+
 namespace DSAExperimentation.Relations.Maps.Probabilistic;
 
 // Every centroid takes up at most one unit of a scale that is steep near 0 and 1 (Dunning and Ertl, "Computing
@@ -56,13 +58,8 @@ public sealed class TDigestSketch : IQuantileSketch
     }
 
     /// <inheritdoc/>
-    public double Quantile(double probability)
+    public double Quantile(UnitInterval probability)
     {
-        if (probability < 0 || probability > 1)
-        {
-            throw new ArgumentOutOfRangeException(nameof(probability));
-        }
-
         if (_centroids.Count == 0)
         {
             return double.NaN;
@@ -175,13 +172,8 @@ public sealed class GreenwaldKhannaSketch : IQuantileSketch
     }
 
     /// <inheritdoc/>
-    public double Quantile(double probability)
+    public double Quantile(UnitInterval probability)
     {
-        if (probability < 0 || probability > 1)
-        {
-            throw new ArgumentOutOfRangeException(nameof(probability));
-        }
-
         if (_tuples.Count == 0)
         {
             return double.NaN;
@@ -283,13 +275,8 @@ public sealed class KllSketch : IQuantileSketch
     }
 
     /// <inheritdoc/>
-    public double Quantile(double probability)
+    public double Quantile(UnitInterval probability)
     {
-        if (probability < 0 || probability > 1)
-        {
-            throw new ArgumentOutOfRangeException(nameof(probability));
-        }
-
         if (_totalWeight == 0)
         {
             return double.NaN;

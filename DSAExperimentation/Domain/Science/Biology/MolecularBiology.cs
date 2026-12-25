@@ -1,3 +1,5 @@
+using DSAExperimentation.Values.Numbers;
+
 namespace DSAExperimentation.Domain.Science.Biology;
 
 /// <summary>The central dogma: DNA complement, transcription and translation by the standard code.</summary>
@@ -76,33 +78,32 @@ public static class MolecularBiology
 public static class PopulationGenetics
 {
     /// <summary>The Hardy-Weinberg frequencies (AA, Aa, aa) for allele frequency p.</summary>
-    /// <param name="dominantAlleleFrequency">The A allele frequency p in [0, 1].</param>
+    /// <param name="dominantAlleleFrequency">The A allele frequency p.</param>
     /// <returns>The three genotype frequencies.</returns>
-    public static (double HomozygousDominant, double Heterozygous, double HomozygousRecessive) HardyWeinberg(double dominantAlleleFrequency)
+    public static (UnitInterval HomozygousDominant, UnitInterval Heterozygous, UnitInterval HomozygousRecessive) HardyWeinberg(
+        UnitInterval dominantAlleleFrequency)
     {
-        if (dominantAlleleFrequency < 0.0 || dominantAlleleFrequency > 1.0)
-        {
-            throw new ArgumentOutOfRangeException(nameof(dominantAlleleFrequency));
-        }
-
-        var q = 1.0 - dominantAlleleFrequency;
-        return (dominantAlleleFrequency * dominantAlleleFrequency, 2.0 * dominantAlleleFrequency * q, q * q);
+        var recessive = dominantAlleleFrequency.Complement;
+        return (
+            dominantAlleleFrequency * dominantAlleleFrequency,
+            new UnitInterval(2.0 * dominantAlleleFrequency * recessive),
+            recessive * recessive);
     }
 
     // Every carrier of one of each passes on A half of the time.
     /// <summary>The frequency of the A allele in the next generation, when carriers have more or fewer children by what they carry.</summary>
-    /// <param name="dominantAlleleFrequency">The A allele frequency p in [0, 1].</param>
+    /// <param name="dominantAlleleFrequency">The A allele frequency p.</param>
     /// <param name="fitness">How many children a carrier of AA, of Aa and of aa has, beside the others.</param>
     /// <returns>The frequency.</returns>
     /// <exception cref="ArgumentOutOfRangeException">Nobody has children.</exception>
-    public static double AfterSelection(
-        double dominantAlleleFrequency, (double HomozygousDominant, double Heterozygous, double HomozygousRecessive) fitness)
+    public static UnitInterval AfterSelection(
+        UnitInterval dominantAlleleFrequency, (double HomozygousDominant, double Heterozygous, double HomozygousRecessive) fitness)
     {
         var (both, one, none) = HardyWeinberg(dominantAlleleFrequency);
         var (fromBoth, fromOne) = (both * fitness.HomozygousDominant, one * fitness.Heterozygous);
         var children = fromBoth + fromOne + (none * fitness.HomozygousRecessive);
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(children, nameof(fitness));
 
-        return (fromBoth + (fromOne / 2.0)) / children;
+        return UnitInterval.Share(fromBoth + (fromOne / 2.0), children);
     }
 }

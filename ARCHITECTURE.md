@@ -2945,8 +2945,9 @@ for phase 5's experiment infrastructure, which discovers, tests and measures the
   and compatibility requirements; a closed configuration names its template and selects one
   realization for every open or bound dimension. A template carries its own frontier rung, which need
   not equal its configuration's rung: `BinarySlotFold` is rung 5 while its closed experiment
-  configuration `BinaryFoldOverSlots` is rung 4. The model lives in `StrategyDimensionDeclarations`
-  in `DSAExperimentation.Experiments` and is exported by the coverage page and the relationship index;
+  configuration `BinaryFoldOverSlots` is rung 4. Each family states its part of the model in a
+  `FamilyDimensions` beside its configurations in `DSAExperimentation.Experiments`, and
+  `StrategyDimensionDeclarations` gathers them, so there is no combined list to keep. The model is exported by the coverage page and the relationship index;
   every declared family and configuration is modeled, and a test holds the model to that completeness.
   No library type is made to implement common dimension interfaces, so a dedicated structure can say
   that balancing is not applicable, with the reason, instead of exposing a no-op policy.

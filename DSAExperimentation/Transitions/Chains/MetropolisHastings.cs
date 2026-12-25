@@ -1,3 +1,5 @@
+using DSAExperimentation.Values.Numbers;
+
 namespace DSAExperimentation.Transitions.Chains;
 
 /// <summary>Finite-state Metropolis-Hastings sampling with symmetric cyclic proposals.</summary>
@@ -7,7 +9,7 @@ public static class MetropolisHastings
     /// <param name="currentTarget">The unnormalized target at the current state, positive.</param>
     /// <param name="proposedTarget">The unnormalized target at the proposal, nonnegative.</param>
     /// <returns>The acceptance probability.</returns>
-    public static double AcceptanceProbability(double currentTarget, double proposedTarget)
+    public static UnitInterval AcceptanceProbability(double currentTarget, double proposedTarget)
     {
         if (double.IsNaN(currentTarget) || currentTarget <= 0)
         {
@@ -19,7 +21,7 @@ public static class MetropolisHastings
             throw new ArgumentOutOfRangeException(nameof(proposedTarget));
         }
 
-        return Math.Min(1.0, proposedTarget / currentTarget);
+        return new UnitInterval(Math.Min(1.0, proposedTarget / currentTarget));
     }
 
     /// <summary>Runs a symmetric random-walk Metropolis chain on a finite cycle.</summary>

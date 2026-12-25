@@ -1,4 +1,5 @@
 using DSAExperimentation.Transformations.LinearMaps.Spectra;
+using DSAExperimentation.Values.Numbers;
 using DSAExperimentation.Values.Numbers.ComplexNumbers;
 
 namespace DSAExperimentation.Transformations.LinearMaps.Channels;
@@ -24,17 +25,11 @@ public static class DensityMatrixOperations
 
     /// <summary>The depolarizing channel ρ ↦ (1 − p)ρ + p·I/d, for a system of d levels.</summary>
     /// <param name="density">The density matrix.</param>
-    /// <param name="probability">The depolarizing probability in [0, 1].</param>
+    /// <param name="probability">The depolarizing probability.</param>
     /// <returns>The output density matrix.</returns>
-    public static Complex[][] Depolarizing(Complex[][] density, double probability)
+    public static Complex[][] Depolarizing(Complex[][] density, UnitInterval probability)
     {
         DensityMatrix.RequireSquare(density);
-
-        if (!(probability >= 0.0 && probability <= 1.0))
-        {
-            throw new ArgumentOutOfRangeException(nameof(probability), probability, "Probability must be in [0, 1].");
-        }
-
         var share = probability * density.Select((row, index) => row[index].Real).Sum() / density.Length;
 
         return [.. density.Select((row, first) => row.Select((entry, second) =>

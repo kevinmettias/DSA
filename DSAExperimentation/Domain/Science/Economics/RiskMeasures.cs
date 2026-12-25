@@ -1,3 +1,5 @@
+using DSAExperimentation.Values.Numbers;
+
 namespace DSAExperimentation.Domain.Science.Economics;
 
 /// <summary>Tail risk measures of an equally weighted sample of returns.</summary>
@@ -10,7 +12,7 @@ public static class RiskMeasures
     /// <param name="returns">The observed returns.</param>
     /// <param name="confidence">The confidence level in (0, 1), such as 0.95.</param>
     /// <returns>The return with the largest whole number of worse returns that the tail allows.</returns>
-    public static double ValueAtRisk(IReadOnlyList<double> returns, double confidence)
+    public static double ValueAtRisk(IReadOnlyList<double> returns, UnitInterval confidence)
     {
         ArgumentNullException.ThrowIfNull(returns);
         if (returns.Count == 0)
@@ -18,11 +20,7 @@ public static class RiskMeasures
             throw new ArgumentException("Returns must be nonempty.", nameof(returns));
         }
 
-        if (confidence <= 0.0 || confidence >= 1.0)
-        {
-            throw new ArgumentOutOfRangeException(nameof(confidence));
-        }
-
+        confidence.RequireInside(nameof(confidence));
         var sorted = returns.Order().ToArray();
         return sorted[Math.Min(WholeObservationsInTail(confidence, sorted.Length), sorted.Length - 1)];
     }
@@ -34,7 +32,7 @@ public static class RiskMeasures
     /// <param name="returns">The observed returns.</param>
     /// <param name="confidence">The confidence level in (0, 1).</param>
     /// <returns>The mean return over the tail, never better than the value at risk.</returns>
-    public static double ConditionalValueAtRisk(IReadOnlyList<double> returns, double confidence)
+    public static double ConditionalValueAtRisk(IReadOnlyList<double> returns, UnitInterval confidence)
     {
         var edge = ValueAtRisk(returns, confidence);
         var tail = (1.0 - confidence) * returns.Count;

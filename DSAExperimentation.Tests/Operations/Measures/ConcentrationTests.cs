@@ -23,7 +23,7 @@ public sealed class ConcentrationTests
     [InlineData(20, 0.25, 0.25, 0.056313514709472656)]
     [InlineData(50, 0.1, 0.2, 0.0004605084558150032)]
     public void ChernoffBernoulli_HasItsKnownValues(int samples, double probability, double deviation, double expected) =>
-        Assert.Equal(expected, Concentration.ChernoffBernoulli(samples, probability, deviation), 12);
+        Assert.Equal(expected, Concentration.ChernoffBernoulli(samples, new(probability), deviation), 12);
 
     // 2 e^-2 for a range of one; a range of two needs four times the samples for the same bound.
     [Fact]
@@ -62,7 +62,7 @@ public sealed class ConcentrationTests
                     var eitherSide = Share(weights, count =>
                         Math.Abs((8 * count) - (eighths * samples)) >= (8 * successes) - (eighths * samples));
 
-                    Assert.InRange(above, 0.0, Concentration.ChernoffBernoulli(samples, probability, deviation));
+                    Assert.InRange(above, 0.0, Concentration.ChernoffBernoulli(samples, new(probability), deviation));
                     Assert.InRange(above, 0.0, Concentration.Markov(probability, mean));
                     Assert.InRange(eitherSide, 0.0, Concentration.Hoeffding(samples, 1.0, deviation));
                     Assert.InRange(

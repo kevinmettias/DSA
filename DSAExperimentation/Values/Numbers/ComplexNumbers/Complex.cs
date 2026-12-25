@@ -19,7 +19,8 @@ namespace DSAExperimentation.Values.Numbers.ComplexNumbers;
 public readonly record struct Complex(double Real, double Imaginary) :
     IRoundedSemiring<Complex>,
     IAdditionOperators<Complex, Complex, Complex>, ISubtractionOperators<Complex, Complex, Complex>, IUnaryNegationOperators<Complex, Complex>,
-    IMultiplyOperators<Complex, Complex, Complex>, IDivisionOperators<Complex, Complex, Complex>
+    IMultiplyOperators<Complex, Complex, Complex>, IDivisionOperators<Complex, Complex, Complex>,
+    IAdditiveIdentity<Complex, Complex>, IMultiplicativeIdentity<Complex, Complex>
 {
     // The square of the bound on a product's error, in units of roundoff.
     private const double ProductRoundoffSquared = 5.0;
@@ -29,6 +30,12 @@ public readonly record struct Complex(double Real, double Imaginary) :
 
     /// <summary>The multiplicative identity, 1 + 0i.</summary>
     public static Complex One => new(1.0, 0.0);
+
+    /// <inheritdoc/>
+    static Complex IAdditiveIdentity<Complex, Complex>.AdditiveIdentity => Zero;
+
+    /// <inheritdoc/>
+    static Complex IMultiplicativeIdentity<Complex, Complex>.MultiplicativeIdentity => One;
 
     /// <summary>The imaginary unit, 0 + 1i, whose square is -1.</summary>
     public static Complex ImaginaryOne => new(0.0, 1.0);

@@ -1,4 +1,5 @@
 using DSAExperimentation.Domain.Computing.Pseudorandom;
+using DSAExperimentation.Values.Numbers;
 
 namespace DSAExperimentation.Operations.Measures;
 
@@ -11,32 +12,22 @@ public static class LimitTheorems
     private const double BerryEsseenFactor = 0.4748;
 
     /// <summary>The standard error of a Bernoulli sample mean: sqrt(p(1−p)/n).</summary>
-    /// <param name="probability">The success probability in [0, 1].</param>
+    /// <param name="probability">The success probability.</param>
     /// <param name="samples">The sample count.</param>
     /// <returns>The standard error.</returns>
-    public static double BernoulliStandardError(double probability, int samples)
+    public static double BernoulliStandardError(UnitInterval probability, int samples)
     {
-        if (probability < 0.0 || probability > 1.0)
-        {
-            throw new ArgumentOutOfRangeException(nameof(probability));
-        }
-
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(samples);
-        return Math.Sqrt(probability * (1.0 - probability) / samples);
+        return Math.Sqrt(probability * probability.Complement / samples);
     }
 
     /// <summary>Simulates an empirical Bernoulli mean with a deterministic PRNG.</summary>
-    /// <param name="probability">The success probability in [0, 1].</param>
+    /// <param name="probability">The success probability.</param>
     /// <param name="samples">The sample count.</param>
     /// <param name="seed">The deterministic seed.</param>
     /// <returns>The observed success fraction.</returns>
-    public static double SimulateBernoulliMean(double probability, int samples, ulong seed = 1)
+    public static UnitInterval SimulateBernoulliMean(UnitInterval probability, int samples, ulong seed = 1)
     {
-        if (probability < 0.0 || probability > 1.0)
-        {
-            throw new ArgumentOutOfRangeException(nameof(probability));
-        }
-
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(samples);
         var generator = new Pcg32(seed);
         var successes = 0;
@@ -49,7 +40,7 @@ public static class LimitTheorems
             }
         }
 
-        return successes / (double)samples;
+        return UnitInterval.Share(successes, samples);
     }
 
     /// <summary>Simulates the standardized sum of Bernoulli trials for a deterministic CLT witness.</summary>
@@ -59,15 +50,11 @@ public static class LimitTheorems
     /// <param name="seed">The deterministic seed.</param>
     /// <returns>The mean and variance of the standardized sums.</returns>
     public static (double Mean, double Variance) SimulateStandardizedBinomial(
-        int trials, double probability, int repetitions, ulong seed = 1)
+        int trials, UnitInterval probability, int repetitions, ulong seed = 1)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(trials);
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(repetitions);
-        if (probability <= 0.0 || probability >= 1.0)
-        {
-            throw new ArgumentOutOfRangeException(nameof(probability));
-        }
-
+        probability.RequireInside(nameof(probability));
         var generator = new Pcg32(seed);
         var scale = Math.Sqrt(trials * probability * (1.0 - probability));
         var mean = 0.0;
@@ -101,7 +88,7 @@ public static class LimitTheorems
     /// <param name="samples">The number of trials.</param>
     /// <param name="margin">The positive margin.</param>
     /// <returns>The exact binomial probability P(|X/n − p| ≥ margin).</returns>
-    public static double DeviationProbability(double probability, int samples, double margin)
+    public static double DeviationProbability(UnitInterval probability, int samples, double margin)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(margin);
         return Outside(BinomialProbabilities(probability, samples), samples * probability, samples * margin);
@@ -139,7 +126,7 @@ public static class LimitTheorems
     /// <param name="probability">The success probability, strictly between zero and one.</param>
     /// <param name="samples">The number of trials.</param>
     /// <returns>The supremum of |P(Z ≤ x) − Φ(x)|.</returns>
-    public static double DistanceToNormal(double probability, int samples) => DistanceToNormal(
+    public static double DistanceToNormal(UnitInterval probability, int samples) => DistanceToNormal(
         BinomialProbabilities(probability, samples), samples * probability, samples * probability * (1.0 - probability));
 
     /// <summary>The greatest gap between the distribution of a standardized sum of independent draws and the standard normal law.</summary>
@@ -234,14 +221,10 @@ public static class LimitTheorems
     }
 
     // Logarithms keep the first terms from underflowing when there are many trials.
-    private static double[] BinomialProbabilities(double probability, int samples)
+    private static double[] BinomialProbabilities(UnitInterval probability, int samples)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(samples);
-
-        if (!(probability is > 0.0 and < 1.0))
-        {
-            throw new ArgumentOutOfRangeException(nameof(probability));
-        }
+        probability.RequireInside(nameof(probability));
 
         var masses = new double[samples + 1];
         var logarithm = samples * Math.Log(1.0 - probability);

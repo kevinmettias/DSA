@@ -1,3 +1,5 @@
+using DSAExperimentation.Values.Numbers;
+
 namespace DSAExperimentation.Relations.Orders.Preferences;
 
 // Expected utility adds up utilities weighted by probabilities. Here outcomes are gains and losses from where the chooser
@@ -22,14 +24,13 @@ public readonly record struct ProspectPreference(
         outcome >= 0.0 ? Math.Pow(outcome, Curvature) : -LossAversion * Math.Pow(-outcome, Curvature);
 
     /// <summary>The weight of a probability, which is too large for a small one and too small for a large one.</summary>
-    /// <param name="probability">The probability, from 0 to 1.</param>
+    /// <param name="probability">The probability.</param>
     /// <param name="distortion">The exponent; 1 leaves the probability as it is.</param>
     /// <returns>The weight, from 0 to 1.</returns>
-    public static double Weight(double probability, double distortion)
+    public static double Weight(UnitInterval probability, double distortion)
     {
-        var chance = Math.Clamp(probability, 0.0, 1.0);
-        var against = Math.Pow(1.0 - chance, distortion);
-        var favour = Math.Pow(chance, distortion);
+        var against = Math.Pow(probability.Complement, distortion);
+        var favour = Math.Pow(probability, distortion);
 
         return favour / Math.Pow(favour + against, 1.0 / distortion);
     }
@@ -53,11 +54,11 @@ public readonly record struct ProspectPreference(
 
     private double FromTheExtreme(IEnumerable<(double Outcome, double Probability)> branches, double distortion)
     {
-        var (total, chance) = (0.0, 0.0);
+        var (total, chance) = (0.0, UnitInterval.Zero);
         foreach (var (outcome, probability) in branches)
         {
             var before = Weight(chance, distortion);
-            chance += probability;
+            chance = new UnitInterval(Math.Min(1.0, chance + probability));
             total += (Weight(chance, distortion) - before) * Value(outcome);
         }
 

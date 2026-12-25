@@ -14,7 +14,7 @@ public sealed class ProspectPreferenceTests
     [InlineData(0.0, 0.0)]
     [InlineData(1.0, 1.0)]
     public void Weight_FollowsTheMeasuredCurve(double probability, double expected) =>
-        Assert.Equal(expected, ProspectPreference.Weight(probability, 0.61), 9);
+        Assert.Equal(expected, ProspectPreference.Weight(new(probability), 0.61), 9);
 
     [Fact]
     public void Gambles_HaveTheValuesOfTheMeasuredMedians()

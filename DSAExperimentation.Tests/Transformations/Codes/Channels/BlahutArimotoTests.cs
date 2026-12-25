@@ -19,8 +19,8 @@ public sealed class BlahutArimotoTests
 
         Assert.All((double[])[0, 0.03, 0.11, 0.5, 0.9], chance =>
         {
-            Assert.Equal(InformationMeasures.BinarySymmetricCapacity(chance), BlahutArimoto.Capacity(CommunicationChannels.BinarySymmetric(chance)).LowerBound, 1e-9);
-            Assert.Equal(1 - chance, BlahutArimoto.Capacity(CommunicationChannels.BinaryErasure(chance)).LowerBound, 1e-9);
+            Assert.Equal(InformationMeasures.BinarySymmetricCapacity(new(chance)), BlahutArimoto.Capacity(CommunicationChannels.BinarySymmetric(new(chance))).LowerBound, 1e-9);
+            Assert.Equal(1 - chance, BlahutArimoto.Capacity(CommunicationChannels.BinaryErasure(new(chance))).LowerBound, 1e-9);
         });
         Assert.Equal(0, BlahutArimoto.Capacity([[0.3, 0.7], [0.3, 0.7]]).UpperBound, 1e-12);
         Assert.Throws<ArgumentException>(() => BlahutArimoto.Capacity([[0.3, 0.6]]));
@@ -56,7 +56,7 @@ public sealed class BlahutArimotoTests
                 var expected = Math.Min(wrong, chance);
 
                 Assert.Equal(expected, point.Distortion, 1e-6);
-                Assert.Equal(InformationMeasures.BinaryEntropy(chance) - InformationMeasures.BinaryEntropy(expected), point.Rate, 1e-6);
+                Assert.Equal(InformationMeasures.BinaryEntropy(new(chance)) - InformationMeasures.BinaryEntropy(new(expected)), point.Rate, 1e-6);
             }
         }
     }

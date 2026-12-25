@@ -7,8 +7,8 @@ public sealed class CommunicationChannelsTests
     [Fact]
     public void ChannelModels_AreStochasticTransitionMatrices()
     {
-        var bsc = CommunicationChannels.BinarySymmetric(0.1);
-        var bec = CommunicationChannels.BinaryErasure(0.2);
+        var bsc = CommunicationChannels.BinarySymmetric(new(0.1));
+        var bec = CommunicationChannels.BinaryErasure(new(0.2));
         var awgn = CommunicationChannels.AwgnQuantizedTransition([-1.0, 1.0], [-2.0, 0.0, 2.0], 0.5);
 
         Assert.True(CommunicationChannels.IsStochastic(bsc));

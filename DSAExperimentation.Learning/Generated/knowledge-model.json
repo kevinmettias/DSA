@@ -20363,6 +20363,27 @@
       "source": "declaration: generic constraint"
     },
     {
+      "from": "DSAExperimentation.Domain.Science.Laws.FlowNetwork\u00605",
+      "kind": "requires",
+      "to": "DSAExperimentation.Transformations.LinearMaps.Elimination.IElimination\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Laws.FlowNetwork\u00605",
+      "kind": "requires",
+      "to": "DSAExperimentation.Values.Quantities.IProduct\u00602",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Laws.FlowNetwork\u00605",
+      "kind": "requires",
+      "to": "DSAExperimentation.Values.Quantities.IQuantityKind",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
       "from": "DSAExperimentation.Domain.Science.Laws.Lever",
       "kind": "requires",
       "to": "DSAExperimentation.Values.Quantities.IQuantityKind",
@@ -20713,6 +20734,13 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.Domain.Science.Quantities.HydraulicConductance",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IQuantityKind",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
       "from": "DSAExperimentation.Domain.Science.Quantities.Inductance",
       "kind": "implements",
       "to": "DSAExperimentation.Values.Quantities.IProduct\u00602",
@@ -20994,6 +21022,27 @@
     },
     {
       "from": "DSAExperimentation.Domain.Science.Quantities.Temperature",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IQuantityKind",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.ThermalConductance",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IProduct\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.ThermalConductance",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Quantities.IQuantityKind",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Quantities.ThermalConductivity",
       "kind": "implements",
       "to": "DSAExperimentation.Values.Quantities.IQuantityKind",
       "evidence": "Declared",
@@ -162267,6 +162316,20 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.Relations.Graphs.Laplacian.PotentialNetwork\u00602",
+      "kind": "requires",
+      "to": "DSAExperimentation.Transformations.LinearMaps.Elimination.IElimination\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Laplacian.PotentialNetwork\u00602\u002BEquations",
+      "kind": "requires",
+      "to": "DSAExperimentation.Transformations.LinearMaps.Elimination.IElimination\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
       "from": "DSAExperimentation.Relations.Graphs.ListChildren\u00601",
       "kind": "implements",
       "to": "DSAExperimentation.Relations.Graphs.IChildren\u00601",
@@ -166824,6 +166887,27 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.Transformations.LinearMaps.Elimination.ComplexElimination",
+      "kind": "implements",
+      "to": "DSAExperimentation.Transformations.LinearMaps.Elimination.IElimination\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Transformations.LinearMaps.Elimination.ExactElimination\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Transformations.LinearMaps.Elimination.IElimination\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Transformations.LinearMaps.Elimination.ExactElimination\u00602",
+      "kind": "requires",
+      "to": "DSAExperimentation.Operations.Semirings.Rings.Fields.IField\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
       "from": "DSAExperimentation.Transformations.LinearMaps.Elimination.FieldElimination\u00602",
       "kind": "requires",
       "to": "DSAExperimentation.Operations.Semirings.Rings.Fields.IField\u00601",
@@ -166836,6 +166920,13 @@
       "to": "DSAExperimentation.Operations.Semirings.Rings.Residues.IPrimeModulus",
       "evidence": "Declared",
       "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Transformations.LinearMaps.Elimination.RealElimination",
+      "kind": "implements",
+      "to": "DSAExperimentation.Transformations.LinearMaps.Elimination.IElimination\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
     },
     {
       "from": "DSAExperimentation.Transformations.LinearMaps.Elimination.ResidueRingLinearSystem\u00601",

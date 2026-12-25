@@ -1,4 +1,5 @@
 using DSAExperimentation.Transformations.RealFunctions.Interpolation;
+using DSAExperimentation.Values.Numbers;
 
 namespace DSAExperimentation.Domain.Science.Economics;
 
@@ -24,8 +25,8 @@ public static class BinomialOptionPricing
             throw new ArgumentException("The up factor must exceed the down factor.");
         }
 
-        var probability = (1.0 + riskFreeRate - downFactor) / (upFactor - downFactor);
-        if (probability <= 0.0 || probability >= 1.0)
+        var probability = AssetPricing.RiskNeutralProbability(upFactor, downFactor, riskFreeRate);
+        if (probability is not (> 0.0 and < 1.0))
         {
             throw new ArgumentException("The no-arbitrage condition fails for these parameters.");
         }
@@ -33,6 +34,6 @@ public static class BinomialOptionPricing
         var payoffs = Enumerable.Range(0, steps + 1)
             .Select(rises => Math.Max(0.0, (spot * Math.Pow(upFactor, rises) * Math.Pow(downFactor, steps - rises)) - strike));
 
-        return BernsteinPolynomial.Evaluate([.. payoffs], probability) / Math.Pow(1.0 + riskFreeRate, steps);
+        return BernsteinPolynomial.Evaluate([.. payoffs], new UnitInterval(probability)) / Math.Pow(1.0 + riskFreeRate, steps);
     }
 }

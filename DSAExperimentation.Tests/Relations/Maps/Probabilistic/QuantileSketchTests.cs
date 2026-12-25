@@ -44,7 +44,7 @@ public sealed class QuantileSketchTests
                 {
                     var asked = Math.Max(1, (int)Math.Ceiling(percent / 100.0 * length));
                     Assert.InRange(
-                        RankError(sorted, sketch.Quantile(percent / 100.0), asked), 0, sketch.RankErrorBound);
+                        RankError(sorted, sketch.Quantile(new(percent / 100.0)), asked), 0, sketch.RankErrorBound);
                 }
             }
 
@@ -71,12 +71,12 @@ public sealed class QuantileSketchTests
 
         foreach (var quantile in new[] { 0.0005, 0.001, 0.01, 0.05, 0.1, 0.25, 0.5, 0.75, 0.9, 0.95, 0.99, 0.999, 0.9995 })
         {
-            var actual = (double)sorted.Count(value => value <= sketch.Quantile(quantile)) / Count;
+            var actual = (double)sorted.Count(value => value <= sketch.Quantile(new(quantile))) / Count;
             Assert.InRange(Math.Abs(ArcsineScale(actual) - ArcsineScale(quantile)) * Compression / 2, 0.0, 1.0);
         }
 
-        Assert.Equal(sorted[0], sketch.Quantile(0.0));
-        Assert.Equal(sorted[^1], sketch.Quantile(1.0));
+        Assert.Equal(sorted[0], sketch.Quantile(new(0.0)));
+        Assert.Equal(sorted[^1], sketch.Quantile(new(1.0)));
         Assert.InRange(sketch.CentroidCount, Compression / 2, 2 * Compression);
     }
 

@@ -7,8 +7,8 @@ public sealed class LargeDeviationsTests
     [Fact]
     public void CramerLegendreRate_MatchesBernoulliRateFunction()
     {
-        var legendre = LargeDeviations.LegendreRate(0.3, 0.5);
-        var closedForm = LargeDeviations.RateFunction(0.3, 0.5);
+        var legendre = LargeDeviations.LegendreRate(new(0.3), new(0.5));
+        var closedForm = LargeDeviations.RateFunction(new(0.3), new(0.5));
         Assert.Equal(closedForm, legendre, 3);
         Assert.True(closedForm > 0);
     }
@@ -24,12 +24,12 @@ public sealed class LargeDeviationsTests
     {
         var expected = (mean * Math.Log(mean / probability)) + ((1 - mean) * Math.Log((1 - mean) / (1 - probability)));
 
-        Assert.Equal(1.0, LargeDeviations.LegendreRate(mean, probability) / expected, 9);
+        Assert.Equal(1.0, LargeDeviations.LegendreRate(new(mean), new(probability)) / expected, 9);
     }
 
     [Fact]
     public void LogMomentGenerator_StaysFiniteForALargeTilt() =>
-        Assert.Equal(800 - Math.Log(2), LargeDeviations.LogMomentGenerator(800, 0.5), 9);
+        Assert.Equal(800 - Math.Log(2), LargeDeviations.LogMomentGenerator(800, new(0.5)), 9);
 
     // The theorem itself, on the exact chances that n dice show 4.5 or more on average: they are never above exp(−nI), and the
     // rate that they fall at comes as close to I as log(n)/n.
@@ -51,7 +51,7 @@ public sealed class LargeDeviationsTests
         }
 
         Assert.Equal(0, LargeDeviations.Rate(die, 3.5), 12);
-        Assert.Equal(LargeDeviations.RateFunction(0.3, 0.5), LargeDeviations.Rate([(0, 0.5), (1, 0.5)], 0.3), 12);
+        Assert.Equal(LargeDeviations.RateFunction(new(0.3), new(0.5)), LargeDeviations.Rate([(0, 0.5), (1, 0.5)], 0.3), 12);
         Assert.Throws<ArgumentException>(() => LargeDeviations.Rate(die, 7));
     }
 }

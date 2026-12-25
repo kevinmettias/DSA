@@ -3,7 +3,7 @@ using DSAExperimentation.Values.Quantities;
 
 namespace DSAExperimentation.Domain.Science.Laws;
 
-/// <summary>The forces of a fluid that streams past something.</summary>
+/// <summary>The forces between a fluid and what it streams past or through.</summary>
 public static class MovingFluids
 {
     /// <summary>How fast the lift of a thin wing grows with its angle, for each radian.</summary>
@@ -38,6 +38,24 @@ public static class MovingFluids
     /// <param name="angle">The angle between the wing and the stream.</param>
     /// <returns>The coefficient.</returns>
     public static double ThinWingLift(Quantity<Angle, double> angle) => LiftSlope * (angle / Units.Radian);
+
+    // The layers of a fluid that moves slowly slide along each other, the one at the wall stands still, and the one in the
+    // middle is the fastest. So twice the radius lets 16 times as much through.
+    /// <summary>What a round pipe lets through for each difference in pressure, while the fluid moves without eddies.</summary>
+    /// <param name="radius">The inner radius of the pipe.</param>
+    /// <param name="length">The length of the pipe.</param>
+    /// <param name="viscosity">How strongly the fluid resists being sheared.</param>
+    /// <returns>The conductance.</returns>
+    public static Quantity<HydraulicConductance, double> PipeConductance(
+        Quantity<Length, double> radius, Quantity<Length, double> length, Quantity<Viscosity, double> viscosity)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegative(radius.Value, nameof(radius));
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(length.Value, nameof(length));
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(viscosity.Value, nameof(viscosity));
+        var square = radius * radius;
+
+        return Math.PI / 8.0 * (square * (square / length) / viscosity);
+    }
 
     /// <summary>How much stronger the motion of a fluid is than its friction. Streams with the same number look alike.</summary>
     /// <param name="density">The density of the fluid.</param>

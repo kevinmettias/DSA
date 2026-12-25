@@ -1,3 +1,4 @@
+using DSAExperimentation.Values.Numbers;
 using DSAExperimentation.Values.Numbers.ComplexNumbers;
 
 namespace DSAExperimentation.Transformations.LinearMaps.Channels;
@@ -7,15 +8,11 @@ public static class AmplitudeDamping
 {
     /// <summary>Applies amplitude damping with decay probability gamma.</summary>
     /// <param name="density">The two-level density matrix.</param>
-    /// <param name="gamma">The decay probability in [0, 1].</param>
+    /// <param name="gamma">The decay probability.</param>
     /// <returns>The damped density matrix.</returns>
-    public static Complex[][] Apply(Complex[][] density, double gamma)
+    public static Complex[][] Apply(Complex[][] density, UnitInterval gamma)
     {
         ArgumentNullException.ThrowIfNull(density);
-        if (double.IsNaN(gamma) || gamma < 0 || gamma > 1)
-        {
-            throw new ArgumentOutOfRangeException(nameof(gamma));
-        }
 
         var root = Math.Sqrt(1 - gamma);
         var decay = Math.Sqrt(gamma);

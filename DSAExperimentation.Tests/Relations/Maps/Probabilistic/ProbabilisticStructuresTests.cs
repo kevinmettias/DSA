@@ -136,7 +136,7 @@ public sealed class ProbabilisticStructuresTests
                 sketch.Add(value);
             }
 
-            Assert.InRange(sketch.Quantile(0.5), 40, 60);
+            Assert.InRange(sketch.Quantile(new(0.5)), 40, 60);
         }
     }
 
@@ -155,14 +155,14 @@ public sealed class ProbabilisticStructuresTests
 
         Assert.True(tdigest.CentroidCount <= 16);
         Assert.True(TDigestSketch.Scale(0.25) < TDigestSketch.Scale(0.75));
-        Assert.InRange(tdigest.Quantile(0.5), 230, 270);
+        Assert.InRange(tdigest.Quantile(new(0.5)), 230, 270);
         Assert.True(gk.TupleCount < 501);
         Assert.True(gk.RankErrorBound <= 10);
-        Assert.InRange(gk.Quantile(0.5), 230, 270);
+        Assert.InRange(gk.Quantile(new(0.5)), 230, 270);
         Assert.True(kll.CompactionCount > 0);
         Assert.True(kll.LevelCount > 1);
         Assert.Equal(501, kll.TotalWeight);
-        Assert.InRange(kll.Quantile(0.5), 220, 280);
+        Assert.InRange(kll.Quantile(new(0.5)), 220, 280);
 
         var oddKll = new KllSketch(3);
         for (var value = 0; value <= 20; value++)
@@ -172,11 +172,11 @@ public sealed class ProbabilisticStructuresTests
 
         Assert.Equal(21, oddKll.TotalWeight);
         Assert.Equal(oddKll.TotalWeight, oddKll.WeightedLevelSum);
-        Assert.InRange(oddKll.Quantile(0.5), 5, 15);
+        Assert.InRange(oddKll.Quantile(new(0.5)), 5, 15);
 
         for (var probability = 0.1; probability <= 0.9; probability += 0.2)
         {
-            var quantile = gk.Quantile(probability);
+            var quantile = gk.Quantile(new(probability));
             var rankError = Math.Abs(quantile - (probability * 501));
             Assert.True(
                 rankError <= gk.RankErrorBound,

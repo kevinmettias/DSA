@@ -1,3 +1,5 @@
+using DSAExperimentation.Values.Numbers;
+
 namespace DSAExperimentation.Operations.Measures;
 
 // The chance that the average of n independent draws is x or beyond, on the side away from the mean, falls like exp(−n·I(x)).
@@ -21,12 +23,9 @@ public static class LargeDeviations
     /// <param name="theta">The tilting parameter θ.</param>
     /// <param name="probability">The success probability p in (0, 1).</param>
     /// <returns>The cumulant generating function.</returns>
-    public static double LogMomentGenerator(double theta, double probability)
+    public static double LogMomentGenerator(double theta, UnitInterval probability)
     {
-        if (!(probability > 0 && probability < 1))
-        {
-            throw new ArgumentOutOfRangeException(nameof(probability));
-        }
+        probability.RequireInside(nameof(probability));
 
         return theta > 0
             ? theta + Math.Log(probability + ((1 - probability) * Math.Exp(-theta)))
@@ -37,17 +36,10 @@ public static class LargeDeviations
     /// <param name="mean">The empirical mean x in (0, 1).</param>
     /// <param name="probability">The success probability p in (0, 1).</param>
     /// <returns>The large-deviation rate.</returns>
-    public static double LegendreRate(double mean, double probability)
+    public static double LegendreRate(UnitInterval mean, UnitInterval probability)
     {
-        if (!(mean > 0 && mean < 1))
-        {
-            throw new ArgumentOutOfRangeException(nameof(mean));
-        }
-
-        if (!(probability > 0 && probability < 1))
-        {
-            throw new ArgumentOutOfRangeException(nameof(probability));
-        }
+        mean.RequireInside(nameof(mean));
+        probability.RequireInside(nameof(probability));
 
         // The function is concave, and its slope at θ is the mean less the mean of the tilted distribution. That one grows
         // with θ, so halving an interval finds where the slope is zero. No two numbers that a double can hold strictly
@@ -66,17 +58,10 @@ public static class LargeDeviations
     /// <param name="mean">The empirical mean x in (0, 1).</param>
     /// <param name="probability">The success probability p in (0, 1).</param>
     /// <returns>The rate value.</returns>
-    public static double RateFunction(double mean, double probability)
+    public static double RateFunction(UnitInterval mean, UnitInterval probability)
     {
-        if (!(mean > 0 && mean < 1))
-        {
-            throw new ArgumentOutOfRangeException(nameof(mean));
-        }
-
-        if (!(probability > 0 && probability < 1))
-        {
-            throw new ArgumentOutOfRangeException(nameof(probability));
-        }
+        mean.RequireInside(nameof(mean));
+        probability.RequireInside(nameof(probability));
 
         return (mean * Math.Log(mean / probability))
             + ((1 - mean) * Math.Log((1 - mean) / (1 - probability)));

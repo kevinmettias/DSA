@@ -18,8 +18,8 @@ public sealed partial class KllSketchTests
             sketch.Add(index % 2);
         }
 
-        Assert.Equal(0, sketch.Quantile(0.01));
-        Assert.Equal(1, sketch.Quantile(0.99));
+        Assert.Equal(0, sketch.Quantile(new(0.01)));
+        Assert.Equal(1, sketch.Quantile(new(0.99)));
     }
 
     [Theory]
@@ -48,7 +48,7 @@ public sealed partial class KllSketchTests
             Assert.Equal(ItemCount, sketch.WeightedLevelSum);
             for (var probability = 0.05; probability < 1; probability += 0.05)
             {
-                Assert.InRange(sketch.Quantile(probability) - (probability * ItemCount), -bound, bound);
+                Assert.InRange(sketch.Quantile(new(probability)) - (probability * ItemCount), -bound, bound);
             }
         }
     }

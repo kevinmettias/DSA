@@ -20,14 +20,17 @@ public static class AlternatingCurrents
     public static Quantity<Resistance, TNumber> SeriesImpedance<TNumber>(
         Quantity<Resistance, TNumber> resistance, Quantity<Inductance, TNumber> inductance,
         Quantity<Capacitance, TNumber> capacitance, Quantity<Rate, TNumber> rate)
-        where TNumber : INumberBase<TNumber>
+        where TNumber : IAdditionOperators<TNumber, TNumber, TNumber>, IMultiplyOperators<TNumber, TNumber, TNumber>,
+            IDivisionOperators<TNumber, TNumber, TNumber>, IAdditiveIdentity<TNumber, TNumber>, IMultiplicativeIdentity<TNumber, TNumber>
     {
-        if (TNumber.IsZero(capacitance.Value) || TNumber.IsZero(rate.Value))
+        if (IsZero(capacitance.Value) || IsZero(rate.Value))
         {
             throw new ArgumentOutOfRangeException(nameof(rate), "Nothing passes a capacitor of no size, nor any capacitor without a change.");
         }
 
-        return resistance + (inductance * rate) + (TNumber.One / (capacitance * rate));
+        return resistance + (inductance * rate) + (TNumber.MultiplicativeIdentity / (capacitance * rate));
+
+        static bool IsZero(TNumber value) => EqualityComparer<TNumber>.Default.Equals(value, TNumber.AdditiveIdentity);
     }
 
     /// <summary>The power that goes from one end of a line to the other because the voltage there lags behind.</summary>

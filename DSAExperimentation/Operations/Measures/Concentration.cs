@@ -1,3 +1,5 @@
+using DSAExperimentation.Values.Numbers;
+
 namespace DSAExperimentation.Operations.Measures;
 
 /// <summary>Concentration inequalities: Markov, Chebyshev, Chernoff and Hoeffding bounds.</summary>
@@ -30,18 +32,13 @@ public static class Concentration
     /// <param name="probability">The success probability in (0, 1).</param>
     /// <param name="deviation">The positive deviation in (0, 1 − p).</param>
     /// <returns>The upper-tail bound.</returns>
-    public static double ChernoffBernoulli(int samples, double probability, double deviation)
+    public static double ChernoffBernoulli(int samples, UnitInterval probability, double deviation)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(samples);
-        if (probability <= 0.0 || probability >= 1.0 || deviation <= 0.0 || probability + deviation >= 1.0)
-        {
-            throw new ArgumentOutOfRangeException(nameof(deviation));
-        }
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(deviation);
+        var shifted = new UnitInterval(probability + deviation);
 
-        var shifted = probability + deviation;
-        var divergence = (shifted * Math.Log(shifted / probability))
-            + ((1.0 - shifted) * Math.Log((1.0 - shifted) / (1.0 - probability)));
-        return Math.Min(1.0, Math.Exp(-samples * divergence));
+        return Math.Min(1.0, Math.Exp(-samples * LargeDeviations.RateFunction(shifted, probability)));
     }
 
     /// <summary>Hoeffding's bound 2 exp(−2 n δ² / range²) for the sample mean of bounded variables.</summary>

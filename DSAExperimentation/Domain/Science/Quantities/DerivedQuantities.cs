@@ -114,6 +114,11 @@ public readonly partial struct Pressure;
 [Product<MassFlux, Length>]
 public readonly partial struct Viscosity;
 
+/// <summary>How much fluid passes in a time for each difference in pressure.</summary>
+[Quotient<VolumeFlow, Pressure>]
+[Quotient<Volume, Viscosity>]
+public readonly partial struct HydraulicConductance;
+
 // Energy.
 /// <summary>The work that a force does along a length.</summary>
 [Product<Force, Length>]
@@ -162,6 +167,15 @@ public readonly partial struct GravitationalCoupling;
 /// <summary>The energy for each kelvin that something warms by.</summary>
 [Quotient<Energy, Temperature>]
 public readonly partial struct HeatCapacity;
+
+/// <summary>How much heat passes in a time for each kelvin of difference.</summary>
+[Quotient<Power, Temperature>]
+[Product<HeatCapacity, Rate>]
+public readonly partial struct ThermalConductance;
+
+/// <summary>How well a material conducts heat, whatever its shape.</summary>
+[Quotient<ThermalConductance, Length>]
+public readonly partial struct ThermalConductivity;
 
 /// <summary>How many particles one mole has.</summary>
 [Reciprocal<Amount>]

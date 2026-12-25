@@ -1,18 +1,15 @@
+using DSAExperimentation.Values.Numbers;
+
 namespace DSAExperimentation.Transformations.Codes.Channels;
 
 /// <summary>Channel transition models for BSC, BEC and AWGN channels.</summary>
 public static class CommunicationChannels
 {
     /// <summary>Builds the two-by-two binary symmetric channel transition matrix.</summary>
-    /// <param name="crossoverProbability">The probability of flipping a bit, in [0, 1].</param>
+    /// <param name="crossoverProbability">The probability of flipping a bit.</param>
     /// <returns>The transition matrix from input rows to output columns.</returns>
-    public static double[][] BinarySymmetric(double crossoverProbability)
+    public static double[][] BinarySymmetric(UnitInterval crossoverProbability)
     {
-        if (double.IsNaN(crossoverProbability) || crossoverProbability < 0 || crossoverProbability > 1)
-        {
-            throw new ArgumentOutOfRangeException(nameof(crossoverProbability));
-        }
-
         return
         [
             [1 - crossoverProbability, crossoverProbability],
@@ -21,15 +18,10 @@ public static class CommunicationChannels
     }
 
     /// <summary>Builds the two-by-three binary erasure channel transition matrix with erasure last.</summary>
-    /// <param name="erasureProbability">The erasure probability, in [0, 1].</param>
+    /// <param name="erasureProbability">The erasure probability.</param>
     /// <returns>The transition matrix from input rows to output columns (0, 1, erasure).</returns>
-    public static double[][] BinaryErasure(double erasureProbability)
+    public static double[][] BinaryErasure(UnitInterval erasureProbability)
     {
-        if (double.IsNaN(erasureProbability) || erasureProbability < 0 || erasureProbability > 1)
-        {
-            throw new ArgumentOutOfRangeException(nameof(erasureProbability));
-        }
-
         return
         [
             [1 - erasureProbability, 0, erasureProbability],

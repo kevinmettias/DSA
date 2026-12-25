@@ -1036,7 +1036,8 @@
         "DSAExperimentation.Tests/Transitions/LinearSystems/TransferFunctionTests.cs",
         "DSAExperimentation.Tests/Transitions/LinearSystems/OpenLoopResponseTests.cs",
         "DSAExperimentation.Tests/Transitions/LinearSystems/RootLocusTests.cs",
-        "DSAExperimentation/Domain/Science/Laws/AlternatingCurrents.cs"
+        "DSAExperimentation/Domain/Science/Laws/AlternatingCurrents.cs",
+        "DSAExperimentation/Domain/Science/Laws/FlowNetwork.cs"
       ],
       "notes": "Nodal analysis, Mobius/Smith chart, symmetrical components, transfer matrices, AC series-RLC impedance and classical transfer-function/state-space/Kalman control analysis.",
       "tests": [
@@ -1044,7 +1045,7 @@
         "DSAExperimentation.Tests/Transitions/LinearSystems/TransferFunctionTests.cs",
         "DSAExperimentation.Tests/Transitions/LinearSystems/OpenLoopResponseTests.cs",
         "DSAExperimentation.Tests/Transitions/LinearSystems/RootLocusTests.cs",
-        "DSAExperimentation.Tests/Domain/Computing/Circuits/AmplifierNetworkTests.cs",
+        "DSAExperimentation.Tests/Domain/Science/Laws/FlowNetworkTests.cs",
         "DSAExperimentation.Tests/Domain/Science/Laws/AlternatingCurrentsTests.cs"
       ]
     },

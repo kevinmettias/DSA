@@ -1,4 +1,5 @@
 using DSAExperimentation.Transformations.RealFunctions.Interpolation;
+using DSAExperimentation.Values.Numbers;
 
 namespace DSAExperimentation.Relations.Spaces.Manifolds;
 
@@ -57,9 +58,9 @@ public static class BezierCurve
 {
     /// <summary>Evaluates a Bézier curve at a parameter in [0,1].</summary>
     /// <param name="controlPoints">The control polygon, at least one point.</param>
-    /// <param name="t">The curve parameter in [0,1].</param>
+    /// <param name="t">The curve parameter.</param>
     /// <returns>The curve point.</returns>
-    public static PlanarPoint Evaluate(IReadOnlyList<PlanarPoint> controlPoints, double t)
+    public static PlanarPoint Evaluate(IReadOnlyList<PlanarPoint> controlPoints, UnitInterval t)
     {
         ArgumentNullException.ThrowIfNull(controlPoints);
 
@@ -75,9 +76,9 @@ public static class BSplineCurve
     /// <summary>Evaluates a clamped uniform B-spline curve at a parameter in [0,1].</summary>
     /// <param name="controlPoints">The control points, at least one.</param>
     /// <param name="degree">The spline degree, from zero to one less than the control-point count.</param>
-    /// <param name="t">The curve parameter in [0,1].</param>
+    /// <param name="t">The curve parameter.</param>
     /// <returns>The curve point.</returns>
-    public static PlanarPoint Evaluate(IReadOnlyList<PlanarPoint> controlPoints, int degree, double t)
+    public static PlanarPoint Evaluate(IReadOnlyList<PlanarPoint> controlPoints, int degree, UnitInterval t)
     {
         ArgumentNullException.ThrowIfNull(controlPoints);
 
@@ -89,11 +90,6 @@ public static class BSplineCurve
         if (degree < 0 || degree >= controlPoints.Count)
         {
             throw new ArgumentOutOfRangeException(nameof(degree));
-        }
-
-        if (double.IsNaN(t) || t < 0.0 || t > 1.0)
-        {
-            throw new ArgumentOutOfRangeException(nameof(t));
         }
 
         var count = controlPoints.Count;

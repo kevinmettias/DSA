@@ -1,4 +1,5 @@
 using DSAExperimentation.Domain.Computing.Pseudorandom;
+using DSAExperimentation.Values.Numbers;
 
 namespace DSAExperimentation.Products.Sequences.Statistics;
 
@@ -33,10 +34,7 @@ public static class Bootstrap
         ArgumentOutOfRangeException.ThrowIfLessThan(samples.Count, 2, nameof(samples));
         ArgumentOutOfRangeException.ThrowIfLessThan(resamples, 2);
 
-        if (!(coverage > 0 && coverage < 1))
-        {
-            throw new ArgumentOutOfRangeException(nameof(coverage), "The coverage lies between 0 and 1.");
-        }
+        new UnitInterval(coverage).RequireInside(nameof(coverage));
 
         var random = new Pcg32(seed);
         var drawn = new double[samples.Count];

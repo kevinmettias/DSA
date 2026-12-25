@@ -17,7 +17,7 @@ public sealed class BiologyTests
     [Fact]
     public void PopulationGenetics_HardyWeinbergSumsToOne()
     {
-        var (aa, ab, bb) = PopulationGenetics.HardyWeinberg(0.3);
+        var (aa, ab, bb) = PopulationGenetics.HardyWeinberg(new(0.3));
 
         Assert.Equal(0.09, aa, 12);
         Assert.Equal(0.42, ab, 12);
@@ -28,8 +28,8 @@ public sealed class BiologyTests
     [Fact]
     public void AfterSelection_WhenCarriersDoBetter_RaisesTheFrequency()
     {
-        Assert.Equal(0.5, PopulationGenetics.AfterSelection(0.5, (1.0, 1.0, 1.0)), 12);
-        Assert.Equal(2.0 / 3.0, PopulationGenetics.AfterSelection(0.5, (1.0, 1.0, 0.0)), 12);
-        Assert.Throws<ArgumentOutOfRangeException>(() => PopulationGenetics.AfterSelection(0.5, (0.0, 0.0, 0.0)));
+        Assert.Equal(0.5, PopulationGenetics.AfterSelection(new(0.5), (1.0, 1.0, 1.0)), 12);
+        Assert.Equal(2.0 / 3.0, PopulationGenetics.AfterSelection(new(0.5), (1.0, 1.0, 0.0)), 12);
+        Assert.Throws<ArgumentOutOfRangeException>(() => PopulationGenetics.AfterSelection(new(0.5), (0.0, 0.0, 0.0)));
     }
 }

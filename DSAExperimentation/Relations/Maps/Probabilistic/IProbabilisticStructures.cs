@@ -1,3 +1,5 @@
+using DSAExperimentation.Values.Numbers;
+
 namespace DSAExperimentation.Relations.Maps.Probabilistic;
 
 /// <summary>A probabilistic membership filter: no false negatives, bounded false positives.</summary>
@@ -34,9 +36,9 @@ public interface IQuantileSketch
     void Add(double value);
 
     /// <summary>Estimates the value at a cumulative probability.</summary>
-    /// <param name="probability">The probability in [0, 1].</param>
+    /// <param name="probability">The probability.</param>
     /// <returns>The approximate quantile.</returns>
-    double Quantile(double probability);
+    double Quantile(UnitInterval probability);
 }
 
 /// <summary>A frequency sketch estimating item multiplicities.</summary>

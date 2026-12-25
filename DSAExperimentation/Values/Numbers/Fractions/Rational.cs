@@ -10,7 +10,8 @@ namespace DSAExperimentation.Values.Numbers.Fractions;
 public readonly record struct Rational :
     IField<Rational>, IComparable<Rational>, IComparisonOperators<Rational, Rational, bool>,
     IAdditionOperators<Rational, Rational, Rational>, ISubtractionOperators<Rational, Rational, Rational>, IUnaryNegationOperators<Rational, Rational>,
-    IMultiplyOperators<Rational, Rational, Rational>, IDivisionOperators<Rational, Rational, Rational>
+    IMultiplyOperators<Rational, Rational, Rational>, IDivisionOperators<Rational, Rational, Rational>,
+    IAdditiveIdentity<Rational, Rational>, IMultiplicativeIdentity<Rational, Rational>
 {
     private readonly BigInteger _denominatorLessOne;
 
@@ -44,6 +45,12 @@ public readonly record struct Rational :
 
     /// <summary>The multiplicative identity, 1.</summary>
     public static Rational One => new(BigInteger.One, BigInteger.One);
+
+    /// <inheritdoc/>
+    static Rational IAdditiveIdentity<Rational, Rational>.AdditiveIdentity => Identity;
+
+    /// <inheritdoc/>
+    static Rational IMultiplicativeIdentity<Rational, Rational>.MultiplicativeIdentity => One;
 
     /// <inheritdoc/>
     public static Rational Combine(Rational left, Rational right) => left + right;

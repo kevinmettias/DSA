@@ -1,24 +1,21 @@
+using DSAExperimentation.Values.Numbers;
+
 namespace DSAExperimentation.Operations.Measures.Entropy;
 
 /// <summary>Mutual information, the data-processing inequality, capacity and rate-distortion.</summary>
 public static class InformationMeasures
 {
     /// <summary>The binary entropy H_b(p) in bits.</summary>
-    /// <param name="probability">A probability in [0, 1].</param>
+    /// <param name="probability">The chance of one of the two outcomes.</param>
     /// <returns>The binary entropy.</returns>
-    public static double BinaryEntropy(double probability)
+    public static double BinaryEntropy(UnitInterval probability)
     {
-        if (probability < 0.0 || probability > 1.0 || double.IsNaN(probability))
-        {
-            throw new ArgumentOutOfRangeException(nameof(probability), probability, "Probability must be in [0, 1].");
-        }
-
-        if (probability == 0.0 || probability == 1.0)
+        if (!probability.IsInside)
         {
             return 0.0;
         }
 
-        return -probability * Math.Log2(probability) - ((1.0 - probability) * Math.Log2(1.0 - probability));
+        return -probability * Math.Log2(probability) - (probability.Complement.Value * Math.Log2(probability.Complement));
     }
 
     /// <summary>Computes the mutual information I(X; Y) from a finite joint distribution.</summary>
@@ -122,21 +119,13 @@ public static class InformationMeasures
     /// <summary>The capacity of the binary symmetric channel, 1 − H_b(p).</summary>
     /// <param name="crossoverProbability">The bit-flip probability.</param>
     /// <returns>The channel capacity in bits per channel use.</returns>
-    public static double BinarySymmetricCapacity(double crossoverProbability) =>
+    public static double BinarySymmetricCapacity(UnitInterval crossoverProbability) =>
         1.0 - BinaryEntropy(crossoverProbability);
 
     /// <summary>The capacity of the binary erasure channel, 1 − p.</summary>
     /// <param name="erasureProbability">The erasure probability.</param>
     /// <returns>The capacity in bits per channel use.</returns>
-    public static double BinaryErasureCapacity(double erasureProbability)
-    {
-        if (erasureProbability < 0.0 || erasureProbability > 1.0)
-        {
-            throw new ArgumentOutOfRangeException(nameof(erasureProbability));
-        }
-
-        return 1.0 - erasureProbability;
-    }
+    public static double BinaryErasureCapacity(UnitInterval erasureProbability) => erasureProbability.Complement;
 
     /// <summary>The rate-distortion function of the uniform binary source under Hamming distortion.</summary>
     /// <param name="distortion">The allowed distortion in [0, 0.5].</param>
@@ -148,6 +137,6 @@ public static class InformationMeasures
             throw new ArgumentOutOfRangeException(nameof(distortion), distortion, "Distortion must be in [0, 0.5].");
         }
 
-        return 1.0 - BinaryEntropy(distortion);
+        return 1.0 - BinaryEntropy(new UnitInterval(distortion));
     }
 }

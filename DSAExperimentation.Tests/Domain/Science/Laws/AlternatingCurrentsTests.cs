@@ -1,7 +1,7 @@
 using DSAExperimentation.Domain.Science.Laws;
 using DSAExperimentation.Domain.Science.Quantities;
+using DSAExperimentation.Values.Numbers.ComplexNumbers;
 using DSAExperimentation.Values.Quantities;
-using System.Numerics;
 
 namespace DSAExperimentation.Tests.Domain.Science.Laws;
 

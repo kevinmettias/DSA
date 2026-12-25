@@ -23,11 +23,11 @@ public sealed class InformationMeasuresTests
     [Fact]
     public void CapacityAndRateDistortion_HaveTheirKnownValues()
     {
-        Assert.Equal(1.0, InformationMeasures.BinarySymmetricCapacity(0.0), 12);
-        Assert.Equal(0.0, InformationMeasures.BinarySymmetricCapacity(0.5), 12);
-        Assert.Equal(1.0 - InformationMeasures.BinaryEntropy(0.1), InformationMeasures.BinarySymmetricCapacity(0.1), 12);
+        Assert.Equal(1.0, InformationMeasures.BinarySymmetricCapacity(new(0.0)), 12);
+        Assert.Equal(0.0, InformationMeasures.BinarySymmetricCapacity(new(0.5)), 12);
+        Assert.Equal(1.0 - InformationMeasures.BinaryEntropy(new(0.1)), InformationMeasures.BinarySymmetricCapacity(new(0.1)), 12);
         Assert.Equal(1.0, InformationMeasures.BinaryRateDistortion(0.0), 12);
         Assert.Equal(0.0, InformationMeasures.BinaryRateDistortion(0.5), 12);
-        Assert.Equal(0.75, InformationMeasures.BinaryErasureCapacity(0.25), 12);
+        Assert.Equal(0.75, InformationMeasures.BinaryErasureCapacity(new(0.25)), 12);
     }
 }

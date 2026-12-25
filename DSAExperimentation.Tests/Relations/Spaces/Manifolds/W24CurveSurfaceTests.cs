@@ -13,9 +13,9 @@ public sealed class W24CurveSurfaceTests
     {
         PlanarPoint[] curve = [new(0, 0), new(2, 4), new(6, 4), new(8, 0)];
 
-        Assert.Equal(new PlanarPoint(0, 0), BezierCurve.Evaluate(curve, 0.0));
-        Assert.Equal(new PlanarPoint(8, 0), BezierCurve.Evaluate(curve, 1.0));
-        AssertPlanarPoint(new PlanarPoint(4, 3), BezierCurve.Evaluate(curve, 0.5));
+        Assert.Equal(new PlanarPoint(0, 0), BezierCurve.Evaluate(curve, new(0.0)));
+        Assert.Equal(new PlanarPoint(8, 0), BezierCurve.Evaluate(curve, new(1.0)));
+        AssertPlanarPoint(new PlanarPoint(4, 3), BezierCurve.Evaluate(curve, new(0.5)));
 
         (int X, int Y)[] controls = [(0, 0), (4000, 8000), (8000, 8000), (12000, 0)];
         PlanarPoint[] hullControls = [new(0, 0), new(4000, 8000), new(8000, 8000), new(12000, 0)];
@@ -23,7 +23,7 @@ public sealed class W24CurveSurfaceTests
 
         foreach (var t in new[] { 0.25, 0.5, 0.75 })
         {
-            var sample = BezierCurve.Evaluate(hullControls, t);
+            var sample = BezierCurve.Evaluate(hullControls, new(t));
             Assert.True(sample.X >= 0 && sample.X <= 12000 && sample.Y >= 0 && sample.Y <= 8000);
             (int X, int Y)[] augmented = [.. controls, ((int)Math.Round(sample.X), (int)Math.Round(sample.Y))];
             Assert.Equal(expectedHull, ConvexHull.Corners(augmented));
@@ -35,9 +35,9 @@ public sealed class W24CurveSurfaceTests
     {
         PlanarPoint[] controlPoints = [new(0, 0), new(1, 1), new(2, 0)];
 
-        AssertPlanarPoint(new PlanarPoint(0, 0), BSplineCurve.Evaluate(controlPoints, 2, 0.0));
-        AssertPlanarPoint(new PlanarPoint(2, 0), BSplineCurve.Evaluate(controlPoints, 2, 1.0));
-        AssertPlanarPoint(new PlanarPoint(1, 0.5), BSplineCurve.Evaluate(controlPoints, 2, 0.5));
+        AssertPlanarPoint(new PlanarPoint(0, 0), BSplineCurve.Evaluate(controlPoints, 2, new(0.0)));
+        AssertPlanarPoint(new PlanarPoint(2, 0), BSplineCurve.Evaluate(controlPoints, 2, new(1.0)));
+        AssertPlanarPoint(new PlanarPoint(1, 0.5), BSplineCurve.Evaluate(controlPoints, 2, new(0.5)));
     }
 
     [Fact]

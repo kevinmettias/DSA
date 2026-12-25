@@ -1,4 +1,5 @@
 using DSAExperimentation.Domain.Science.Economics;
+using DSAExperimentation.Values.Numbers;
 
 namespace DSAExperimentation.Tests.Domain.Science.Economics;
 
@@ -11,7 +12,7 @@ public sealed class SingleParameterMechanismTests
     [Fact]
     public void PostedPrice_IsPaidByEveryoneWhoBuys()
     {
-        var mechanism = new SingleParameterMechanism(Values, Uniform, [0, 1, 1]);
+        var mechanism = new SingleParameterMechanism(Values, Uniform, Chances(0, 1, 1));
 
         AssertClose([0, 2, 2], mechanism.Payments());
         AssertClose([-1, 1, 3], mechanism.VirtualValues());
@@ -22,7 +23,7 @@ public sealed class SingleParameterMechanismTests
     [Fact]
     public void Payments_MakeTruthBestAndNoLargerOnesDo()
     {
-        var mechanism = new SingleParameterMechanism([1, 2, 5, 7], [0.1, 0.4, 0.3, 0.2], [0.1, 0.3, 0.3, 0.9]);
+        var mechanism = new SingleParameterMechanism([1, 2, 5, 7], [0.1, 0.4, 0.3, 0.2], Chances(0.1, 0.3, 0.3, 0.9));
         var payments = mechanism.Payments();
 
         // 1·0.1, then 2·0.3 − 0.1, the same again, and 7·0.9 − (0.1 + 0.9 + 0.6).
@@ -50,10 +51,10 @@ public sealed class SingleParameterMechanismTests
             from second in levels.Where(level => level >= first)
             from third in levels.Where(level => level >= second)
             from fourth in levels.Where(level => level >= third)
-            select new SingleParameterMechanism(values, probabilities, [first, second, third, fourth]).ExpectedRevenue();
-        var virtualValues = new SingleParameterMechanism(values, probabilities, [0, 0, 0, 0]).VirtualValues();
+            select new SingleParameterMechanism(values, probabilities, Chances(first, second, third, fourth)).ExpectedRevenue();
+        var virtualValues = new SingleParameterMechanism(values, probabilities, Chances(0, 0, 0, 0)).VirtualValues();
         var best = new SingleParameterMechanism(
-            values, probabilities, [.. virtualValues.Select(value => value > 0 ? 1.0 : 0.0)]);
+            values, probabilities, [.. virtualValues.Select(value => value > 0 ? UnitInterval.One : UnitInterval.Zero)]);
 
         // The posted price 4 sells to half of the buyers.
         Assert.Equal(2.0, best.ExpectedRevenue(), 12);
@@ -62,7 +63,9 @@ public sealed class SingleParameterMechanismTests
 
     [Fact]
     public void WinningLessOftenAtAHigherValue_IsRefused() =>
-        Assert.Throws<ArgumentException>(() => new SingleParameterMechanism(Values, Uniform, [1, 0, 1]));
+        Assert.Throws<ArgumentException>(() => new SingleParameterMechanism(Values, Uniform, Chances(1, 0, 1)));
+
+    private static UnitInterval[] Chances(params double[] chances) => [.. chances.Select(chance => new UnitInterval(chance))];
 
     private static void AssertClose(double[] expected, double[] actual)
     {

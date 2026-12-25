@@ -1271,15 +1271,15 @@
             "DSAExperimentation/Transitions/LinearSystems/TransferFunction.cs",
             "DSAExperimentation/Transitions/LinearSystems/OpenLoopResponse.cs",
             "DSAExperimentation/Transitions/LinearSystems/RootLocus.cs",
-            "DSAExperimentation/Domain/Computing/Circuits/AmplifierNetwork.cs"
+            "DSAExperimentation/Domain/Science/Laws/FlowNetwork.cs"
           ],
-          "symbol": "NodalAnalysis",
+          "symbol": "FlowNetwork",
           "tests": [
             "DSAExperimentation.Tests/Relations/Graphs/Acyclic/Circuits/CircuitTests.cs",
             "DSAExperimentation.Tests/Transitions/LinearSystems/TransferFunctionTests.cs",
             "DSAExperimentation.Tests/Transitions/LinearSystems/OpenLoopResponseTests.cs",
             "DSAExperimentation.Tests/Transitions/LinearSystems/RootLocusTests.cs",
-            "DSAExperimentation.Tests/Domain/Computing/Circuits/AmplifierNetworkTests.cs"
+            "DSAExperimentation.Tests/Domain/Science/Laws/FlowNetworkTests.cs"
           ],
           "testSymbol": "CircuitTests"
         },

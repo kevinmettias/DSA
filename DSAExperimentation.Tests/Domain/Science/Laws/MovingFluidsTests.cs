@@ -41,4 +41,16 @@ public sealed class MovingFluidsTests
         Assert.Equal(1.0 / Math.PI, ground / Thin, 12);
         Assert.Equal(Math.Exp(-0.5), elevated / ground, 12);
     }
+
+    // Water of 1 mPa·s in a tube of 1 mm radius and 1 m length, by hand: π·10⁻¹² / (8·10⁻³·1).
+    [Fact]
+    public void PipeConductance_OfTwiceTheRadius_IsSixteenTimesAsMuch()
+    {
+        var (radius, water) = (0.1 * Units.Centimetre, 1e-3 * (Units.Pascal * Units.Second));
+        var once = MovingFluids.PipeConductance(radius, Units.Metre, water);
+
+        Assert.Equal(1.0, once / (3.926990816987e-10 * (Units.CubicMetre / Units.Second / Units.Pascal)), 10);
+        Assert.Equal(16.0, MovingFluids.PipeConductance(2.0 * radius, Units.Metre, water) / once, 10);
+        Assert.Throws<ArgumentOutOfRangeException>(() => MovingFluids.PipeConductance(radius, default, water));
+    }
 }

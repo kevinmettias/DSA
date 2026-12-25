@@ -1,3 +1,5 @@
+using DSAExperimentation.Values.Numbers;
+
 namespace DSAExperimentation.Operations.Measures;
 
 // The Bernoulli exponential family's log-partition and Fisher information matrix. These are algebraic
@@ -8,7 +10,7 @@ public static class BernoulliFamily
     /// <summary>The Bernoulli family's probability at natural parameter theta.</summary>
     /// <param name="theta">The natural parameter.</param>
     /// <returns>p = 1 / (1 + e^-theta).</returns>
-    public static double BernoulliProbability(double theta) => 1.0 / (1.0 + Math.Exp(-theta));
+    public static UnitInterval BernoulliProbability(double theta) => new(1.0 / (1.0 + Math.Exp(-theta)));
 
     /// <summary>The Bernoulli log-partition function A(theta) = log(1 + e^theta).</summary>
     /// <param name="theta">The natural parameter.</param>

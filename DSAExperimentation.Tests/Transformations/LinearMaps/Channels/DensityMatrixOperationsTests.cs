@@ -11,7 +11,7 @@ public sealed class DensityMatrixOperationsTests
         Assert.Equal(0.0, DensityMatrixOperations.VonNeumannEntropy(DensityMatrixOperations.PureZero), 12);
         Assert.Equal(1.0, DensityMatrixOperations.VonNeumannEntropy(DensityMatrixOperations.MaximallyMixed), 12);
 
-        var depolarized = DensityMatrixOperations.Depolarizing(DensityMatrixOperations.PureZero, 1.0);
+        var depolarized = DensityMatrixOperations.Depolarizing(DensityMatrixOperations.PureZero, new(1.0));
         Assert.Equal(1.0, DensityMatrixOperations.VonNeumannEntropy(depolarized), 12);
         Assert.Equal(1.0, depolarized[0][0].Real + depolarized[1][1].Real, 12);
     }
@@ -27,7 +27,7 @@ public sealed class DensityMatrixOperationsTests
         var large = 1 - probability + small;
         var expected = -(large * Math.Log2(large)) - ((levels - 1) * small * Math.Log2(small));
 
-        Assert.Equal(expected, DensityMatrixOperations.VonNeumannEntropy(DensityMatrixOperations.Depolarizing(state, probability)), 12);
+        Assert.Equal(expected, DensityMatrixOperations.VonNeumannEntropy(DensityMatrixOperations.Depolarizing(state, new(probability))), 12);
     }
 
     // Entropies of parts that have nothing to do with one another add up. In general the entropies of two overlapping pairs make up

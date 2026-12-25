@@ -1,3 +1,4 @@
+using DSAExperimentation.Values.Numbers;
 using DSAExperimentation.Values.Numbers.Integers.Binomials;
 
 namespace DSAExperimentation.Transformations.RealFunctions.Interpolation;
@@ -11,13 +12,12 @@ public static class BernsteinPolynomial
 {
     /// <summary>Evaluates a polynomial by de Casteljau's recurrence.</summary>
     /// <param name="coefficients">The coefficients, one more than the degree.</param>
-    /// <param name="place">The place, from 0 to 1.</param>
+    /// <param name="place">The place.</param>
     /// <returns>The value.</returns>
-    public static double Evaluate(IReadOnlyList<double> coefficients, double place)
+    public static double Evaluate(IReadOnlyList<double> coefficients, UnitInterval place)
     {
         ArgumentNullException.ThrowIfNull(coefficients);
         ArgumentOutOfRangeException.ThrowIfZero(coefficients.Count, nameof(coefficients));
-        RequirePlace(place);
         double[] means = [.. coefficients];
 
         for (var trials = means.Length - 1; trials > 0; trials--)
@@ -33,12 +33,11 @@ public static class BernsteinPolynomial
 
     /// <summary>The values of the basis polynomials at a place.</summary>
     /// <param name="degree">The degree, at least 0.</param>
-    /// <param name="place">The place, from 0 to 1.</param>
+    /// <param name="place">The place.</param>
     /// <returns>The value of each of the degree + 1 basis polynomials.</returns>
-    public static IReadOnlyList<double> Basis(int degree, double place)
+    public static IReadOnlyList<double> Basis(int degree, UnitInterval place)
     {
         ArgumentOutOfRangeException.ThrowIfNegative(degree);
-        RequirePlace(place);
         var binomials = BinomialRow.Exact(degree);
 
         return
@@ -46,13 +45,5 @@ public static class BernsteinPolynomial
             .. Enumerable.Range(0, degree + 1).Select(index =>
                 (double)binomials[index] * Math.Pow(place, index) * Math.Pow(1.0 - place, degree - index)),
         ];
-    }
-
-    private static void RequirePlace(double place)
-    {
-        if (place is not (>= 0 and <= 1))
-        {
-            throw new ArgumentOutOfRangeException(nameof(place), place, "The place must be from 0 to 1.");
-        }
     }
 }

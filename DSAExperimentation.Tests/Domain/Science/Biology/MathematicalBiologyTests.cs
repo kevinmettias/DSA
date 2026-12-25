@@ -136,9 +136,17 @@ public sealed class MathematicalBiologyTests
         var felsenstein = SubstitutionModels.FelsensteinTransition([0.4, 0.3, 0.2, 0.1], 0.5);
         Assert.Equal(1.0, felsenstein[2, 0] + felsenstein[2, 1] + felsenstein[2, 2] + felsenstein[2, 3], 12);
 
-        var balance = PopulationGeneticsModels.SelectionMutationBalance(0.2, 0.5, 0.01);
+        // Selection takes 0.2 to 0.3 / 1.1 = 3/11, of which one in a hundred changes and as many of the others change back.
+        Assert.Equal(
+            ((0.99 * 3.0) + (0.01 * 8.0)) / 11.0,
+            PopulationGeneticsModels.SelectionMutationBalance(new(0.2), 0.5, new(0.01), steps: 1).Value,
+            12);
+
+        var balance = PopulationGeneticsModels.SelectionMutationBalance(new(0.2), 0.5, new(0.01));
+        // The balance p solves s·p² - (s - u·(2 + s))·p - u = 0 for the coefficient s and the rate u.
+        Assert.Equal(0.475 + Math.Sqrt((0.475 * 0.475) + 0.02), balance.Value, 10);
         Assert.InRange(balance, 0.0, 1.0);
-        Assert.InRange(PopulationGeneticsModels.SelectionMutationBalance(balance, 0.5, 0.01), balance - 1e-6, balance + 1e-6);
+        Assert.InRange(PopulationGeneticsModels.SelectionMutationBalance(balance, 0.5, new(0.01)), balance - 1e-6, balance + 1e-6);
 
         var wrightFisher = PopulationGeneticsModels.WrightFisherTransition(10, 3);
         Assert.Equal(11, wrightFisher.Length);

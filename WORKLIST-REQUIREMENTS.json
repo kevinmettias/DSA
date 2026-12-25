@@ -2076,19 +2076,19 @@
           "id": "r151",
           "sourceText": "nodal analysis reduces to solving the weighted Laplacian (`GraphLaplacian` + `ModularLinearSystem`), and the passives (R/L/C impedances) plus the ideal op-amp's virtual-ground rule are the small facts",
           "status": "covered",
-          "notes": "NodalAnalysis solves a resistive network through its grounded Laplacian. AmplifierNetwork solves any network of resistors, coils, capacitors and ideal operational amplifiers at one frequency.",
+          "notes": "PotentialNetwork finds the potentials of a graph whose branches conduct, from its weighted Laplacian. FlowNetwork gives it units, and over complex numbers it solves any network of resistors, coils, capacitors and ideal operational amplifiers at one frequency.",
           "evidence": [
-            "DSAExperimentation/Domain/Computing/Circuits/AmplifierNetwork.cs",
-            "DSAExperimentation/Domain/Computing/Circuits/AnalogCircuits.cs",
+            "DSAExperimentation/Domain/Science/Laws/FlowNetwork.cs",
+            "DSAExperimentation/Relations/Graphs/Laplacian/PotentialNetwork.cs",
             "DSAExperimentation/Transformations/LinearMaps/Elimination/LinearSystem.cs"
           ],
-          "symbol": "AmplifierNetwork",
+          "symbol": "FlowNetwork",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Computing/Circuits/AmplifierNetworkTests.cs",
+            "DSAExperimentation.Tests/Domain/Science/Laws/FlowNetworkTests.cs",
             "DSAExperimentation.Tests/Relations/Graphs/Acyclic/Circuits/CircuitTests.cs",
             "DSAExperimentation.Tests/Transformations/LinearMaps/Elimination/LinearSystemTests.cs"
           ],
-          "testSymbol": "AmplifierNetworkTests"
+          "testSymbol": "FlowNetworkTests"
         },
         {
           "id": "r152",

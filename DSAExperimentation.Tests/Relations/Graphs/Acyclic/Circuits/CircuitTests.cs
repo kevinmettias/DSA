@@ -132,18 +132,8 @@ public sealed class CircuitTests
     }
 
     [Fact]
-    public void AnalogFacts_SolveNodalCircuitApplyMobiusAndTransformSequences()
+    public void AnalogFacts_ApplyMobiusAndTransformSequences()
     {
-        var voltages = NodalAnalysis.SolveVoltages(
-            3,
-            [(0, 1, 1.0), (1, 2, 1.0), (2, 0, 1.0)],
-            [0.0, 1.0, 0.0],
-            ground: 0);
-
-        Assert.Equal(0.0, voltages[0], 12);
-        Assert.Equal(2.0 / 3.0, voltages[1], 12);
-        Assert.Equal(1.0 / 3.0, voltages[2], 12);
-
         var point = new Complex(1.0, 1.0);
         Assert.Equal(point, MobiusTransform.Apply(point, Complex.One, Complex.Zero, Complex.Zero, Complex.One));
         var inverted = MobiusTransform.Apply(point, Complex.Zero, Complex.One, Complex.One, Complex.Zero);

@@ -3,6 +3,7 @@ using DSAExperimentation.Products.Sequences.Matching;
 using DSAExperimentation.Transformations.LinearMaps;
 using DSAExperimentation.Transformations.LinearMaps.Fourier;
 using DSAExperimentation.Transformations.RealFunctions;
+using DSAExperimentation.Values.Numbers;
 using DSAExperimentation.Values.Numbers.Integers.Binomials;
 
 namespace DSAExperimentation.Domain.Science.Biology;
@@ -127,32 +128,23 @@ public static class RnaSecondaryStructure
 public static class PopulationGeneticsModels
 {
     /// <summary>Iterates selection with symmetric mutation to a single-allele fixed point.</summary>
-    /// <param name="initialFrequency">The initial allele frequency in [0, 1].</param>
+    /// <param name="initialFrequency">The initial allele frequency.</param>
     /// <param name="selectionCoefficient">The selection coefficient s.</param>
-    /// <param name="mutationRate">The symmetric mutation rate u in [0, 1].</param>
+    /// <param name="mutationRate">The symmetric mutation rate u.</param>
     /// <param name="steps">The number of recurrence steps, positive.</param>
     /// <returns>The allele frequency after the recurrence.</returns>
-    public static double SelectionMutationBalance(
-        double initialFrequency, double selectionCoefficient, double mutationRate, int steps = 10_000)
+    public static UnitInterval SelectionMutationBalance(
+        UnitInterval initialFrequency, double selectionCoefficient, UnitInterval mutationRate, int steps = 10_000)
     {
-        if (initialFrequency < 0 || initialFrequency > 1)
-        {
-            throw new ArgumentOutOfRangeException(nameof(initialFrequency));
-        }
-
-        if (mutationRate < 0 || mutationRate > 1)
-        {
-            throw new ArgumentOutOfRangeException(nameof(mutationRate));
-        }
-
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(steps);
         double NextGeneration(double frequency)
         {
-            var selected = frequency * (1 + selectionCoefficient) / (1 + (selectionCoefficient * frequency));
-            return selected + (mutationRate * (1 - (2 * selected)));
+            var favoured = frequency * (1 + selectionCoefficient);
+            var selected = UnitInterval.Share(favoured, favoured + (1 - frequency));
+            return mutationRate.Mixture(selected.Complement, selected);
         }
 
-        return ContractionIteration.Iterate(NextGeneration, initialFrequency, steps)[^1];
+        return new UnitInterval(ContractionIteration.Iterate(NextGeneration, initialFrequency.Value, steps)[^1]);
     }
 
     /// <summary>The binomial Wright-Fisher distribution for one generation.</summary>
@@ -179,10 +171,10 @@ public static class Coalescent
     /// <summary>The pairwise coalescence probability 1/(2N) per generation.</summary>
     /// <param name="diploidPopulationSize">The effective population size N, positive.</param>
     /// <returns>The coalescence probability.</returns>
-    public static double PairwiseCoalescenceProbability(int diploidPopulationSize)
+    public static UnitInterval PairwiseCoalescenceProbability(int diploidPopulationSize)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(diploidPopulationSize);
-        return 1.0 / (2.0 * diploidPopulationSize);
+        return UnitInterval.Share(1.0, 2.0 * diploidPopulationSize);
     }
 
     /// <summary>The expected pairwise time to coalescence 2N generations.</summary>
