@@ -1,4 +1,5 @@
 using System.Numerics;
+using DSAExperimentation.Values.Numbers;
 
 namespace DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
 
@@ -9,19 +10,22 @@ namespace DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
 // likely while every edge value lies in [0, 1], which is the condition SemiringPathSearch needs; a value
 // outside that range is the caller's precondition violation.
 //
-// Numeric domain: over a floating-point type the laws hold only up to rounding - a product of three
-// probabilities can differ in its last bits by grouping, and a long path's value can underflow to 0,
-// reading as no path - so its law tests use dyadic probabilities, whose products are exact.
+// Numeric domain: the values lie between 0 and 1, so the type is a floating one and extending a path rounds. A
+// product of three probabilities can differ in its last bits by grouping, and a long path's value can underflow
+// to 0, reading as no path. Its law tests use dyadic probabilities, whose products are exact.
 /// <summary>The max-times semiring over probabilities: Add is the maximum, Multiply the product; the most reliable path.</summary>
-/// <typeparam name="Element">A numeric type holding probabilities in [0, 1].</typeparam>
+/// <typeparam name="Element">A floating-point type holding probabilities in [0, 1].</typeparam>
 public readonly struct MaxTimes<Element> : ISelectiveSemiring<Element>
-    where Element : INumber<Element>
+    where Element : IFloatingPointIeee754<Element>
 {
     /// <summary>Probability zero: no path.</summary>
     public static Element Zero => Element.Zero;
 
     /// <summary>Probability one: the certain empty path.</summary>
     public static Element One => Element.One;
+
+    /// <summary>The rounding of one product.</summary>
+    public static double MultiplyRoundoff => RoundingError.Unit<Element>();
 
     /// <summary>The likelier of two probabilities.</summary>
     /// <param name="left">One probability.</param>

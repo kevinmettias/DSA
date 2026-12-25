@@ -67,18 +67,6 @@ public sealed class SemiringLawTests
 
     // Distance-then-hops pairs over the product's carrier: both components finite, or the pair Zero. A
     // pair with exactly one Zero component is not an element - Multiply collapses it and never makes one.
-    // For a floating element a sum past the maximum becomes infinity rather than the zero, so
-    // unreachability has two values (MinPlus' comment): the stated limit, not a law.
-    [Fact]
-    public void MinPlus_FloatingSumPastTheMaximum_IsInfinityNotTheZero()
-    {
-        var sum = MinPlus<double>.Multiply(1e308, 1e308);
-
-        Assert.Equal(double.PositiveInfinity, sum);
-        Assert.NotEqual(MinPlus<double>.Zero, sum);
-        Assert.Equal(MinPlus<double>.Zero, MinPlus<double>.Multiply(double.MaxValue, 1));
-    }
-
     [Fact]
     public void LexicographicMinPlusPair_SatisfiesTheSemiringLaws()
     {
@@ -137,8 +125,7 @@ public sealed class SemiringLawTests
     public void FloatingMinPlus_SatisfiesTheLaws_WhereEverySumIsExact() =>
         AssertLaws<FloatingMinPlus<double>, double>([-3, -0.5, 0, 1, 2.25, 7, double.PositiveInfinity]);
 
-    // Where MinPlus over a floating type reads an overflowing sum as a second, reachable infinity beside
-    // its MaxValue zero, the floating realization's zero is that infinity: unreachability has one value.
+    // The floating realization's zero is the infinity an overflowing sum becomes: unreachability has one value.
     [Fact]
     public void FloatingMinPlus_SumPastTheMaximum_IsItsOneZero()
     {
@@ -276,6 +263,26 @@ public sealed class SemiringLawTests
         Assert.False(typeof(IIdempotentSemiring<long>).IsAssignableFrom(typeof(PlusTimes<long>)));
         Assert.Equal(2, PlusTimes<long>.Add(1, 1));
     }
+
+    // What a search may conclude rests on this number, so each witness's is pinned: 2^-53 for one rounded double.
+    [Fact]
+    public void MultiplyRoundoff_IsZeroExactlyWhereExtendingIsExact()
+    {
+        var oneRounding = Math.ScaleB(1, -53);
+
+        Assert.Equal(0, RoundoffOf<MinPlus<int>, int>());
+        Assert.Equal(0, RoundoffOf<CheckedMinPlus<int>, int>());
+        Assert.Equal(0, RoundoffOf<ExtendedMinPlus<int>, AffinelyExtendedReal<int>>());
+        Assert.Equal(0, RoundoffOf<MaxMin<double>, double>());
+        Assert.Equal(0, RoundoffOf<BooleanSemiring, bool>());
+        Assert.Equal(oneRounding, RoundoffOf<FloatingMinPlus<double>, double>());
+        Assert.Equal(oneRounding, RoundoffOf<MaxTimes<double>, double>());
+        Assert.Equal(oneRounding, RoundoffOf<LexicographicProduct<MinPlus<int>, FloatingMinPlus<double>, int, double>, (int, double)>());
+        Assert.Equal(oneRounding, RoundoffOf<LexicographicProduct<FloatingMinPlus<double>, MinPlus<int>, double, int>, (double, int)>());
+    }
+
+    private static double RoundoffOf<TSemiring, Element>()
+        where TSemiring : struct, IIdempotentSemiring<Element> => TSemiring.MultiplyRoundoff;
 
     private static void AssertIdempotent<TSemiring, Element>(Element[] values)
         where TSemiring : struct, IIdempotentSemiring<Element> =>

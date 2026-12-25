@@ -1,3 +1,4 @@
+using System.Numerics;
 using DSAExperimentation.DataStructures.Graphs;
 using DSAExperimentation.Tests.DataStructures.Graphs.Fixtures;
 using DSAExperimentation.Algorithms.Graphs.ShortestPaths;
@@ -7,6 +8,22 @@ namespace DSAExperimentation.Tests.Algorithms.Graphs.ShortestPaths;
 
 public sealed partial class BellmanFordTests
 {
+    // Whether there is a negative cycle rests on exact sums (RoundedPathTests shows rounded ones reporting cycles that
+    // are not there), so every form refuses a weight that rounds.
+    [Fact]
+    public void TryComputeDistances_InEveryForm_TakesIntegerWeightsOnly()
+    {
+        var weights = typeof(BellmanFord).GetMethods()
+            .Where(method => method.Name == nameof(BellmanFord.TryComputeDistances))
+            .Select(method => method.GetGenericArguments().Single(parameter => parameter.Name == "TWeight"))
+            .ToList();
+
+        Assert.NotEmpty(weights);
+        Assert.All(weights, weight => Assert.Contains(
+            weight.GetGenericParameterConstraints(),
+            constraint => constraint.IsGenericType && constraint.GetGenericTypeDefinition() == typeof(IBinaryInteger<>)));
+    }
+
     [Fact]
     public void TryComputeDistances_SampleGraph_MatchesDijkstra()
     {

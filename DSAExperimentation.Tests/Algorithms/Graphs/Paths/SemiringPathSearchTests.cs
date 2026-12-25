@@ -148,20 +148,16 @@ public sealed class SemiringPathSearchTests
         }
     }
 
-    // A path whose length overflows a double: MinPlus over double reaches its end at positive infinity,
-    // a value that is not its MaxValue zero, so the vertex reads as reached; the floating realization's
-    // zero is that infinity, and the vertex stays unreached.
+    // A path whose length overflows a double ends at positive infinity, which is the floating realization's zero,
+    // so the vertex stays unreached.
     [Fact]
-    public void FromSource_AnOverflowingPath_IsUnreachedOnlyUnderTheFloatingRealization()
+    public void FromSource_AnOverflowingFloatingPath_IsUnreached()
     {
         var universe = new ArrayVertices<int>([0, 1, 2]);
         var chain = new DoubleGraph([[(1e308, 1)], [(1e308, 2)], []]);
 
-        var saturating = SemiringPathSearch.FromSource<MinPlus<double>, DoubleGraph, ArrayVertices<int>, int, DoubleEdges, double>(chain, universe, 0);
         var floating = SemiringPathSearch.FromSource<FloatingMinPlus<double>, DoubleGraph, ArrayVertices<int>, int, DoubleEdges, double>(chain, universe, 0);
 
-        Assert.True(saturating.TryGetValue(2, out var infinite));
-        Assert.Equal(double.PositiveInfinity, infinite);
         Assert.False(floating.TryGetValue(2, out _));
         Assert.True(floating.TryGetValue(1, out var oneEdge));
         Assert.Equal(1e308, oneEdge);

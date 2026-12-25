@@ -151,9 +151,7 @@ public sealed class AlgebraicPathClosureTests
     }
 
     // A path whose length overflows the type reads as unreachable: the cell keeps the floating
-    // realization's one zero. (Under MinPlus over double the closure's Add keeps the seeded MaxValue
-    // over the infinite sum, so its second infinity shows only in a search that seeds nothing:
-    // SemiringPathSearchTests.)
+    // realization's one zero.
     [Fact]
     public void Close_OverFloatingMinPlus_AnOverflowingPathIsItsOneZero()
     {

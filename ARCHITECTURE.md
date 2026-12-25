@@ -607,9 +607,9 @@ This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#12
 ## 13. Physical layout
 
 The three axes (§2) are the physical split. Every file in `DSAExperimentation/` lives under
-`DataStructures/`, `Algorithms/`, `Mechanisms/`, `Domain/` or `Relations/`, the first root of the
-tree Program Y is moving the library into (§17.2), and `DSAExperimentation.Tests/` mirrors them all
-(§7). The tiers above the library — the solutions and the harnesses — live in projects of their own
+`DataStructures/`, `Algorithms/`, `Mechanisms/`, `Domain/`, `Relations/` or `Values/`, the last two
+of them roots of the tree Program Y is moving the library into (§17.2), and
+`DSAExperimentation.Tests/` mirrors them all (§7). The tiers above the library — the solutions and the harnesses — live in projects of their own
 (§17).
 
 - **Every tier is organized by abstraction depth** (owner ruling 2026-12-05). A folder is a
@@ -984,15 +984,15 @@ are tier rules rather than naming conventions.
 ### 17.2 The tiers
 
 Bottom to top. The families of the library read one another, by the rule below the table, and every
-project above them reads the library and nothing above itself. `Relations/` is the first root of the
-tree Program Y is moving the library into, where a structure sits under the shape it is built from;
-new code goes straight there, and the first two rows are the roots it will leave behind:
+project above them reads the library and nothing above itself. `Relations/` and `Values/` are roots
+of the tree Program Y is moving the library into, where a structure sits under the shape it is built
+from; new code goes straight there, and the first two rows are the roots it will leave behind:
 
 | Tier | Location | Holds |
 | --- | --- | --- |
 | 1. Representation + Topology | `DSAExperimentation/DataStructures/**` | §2's first two axes |
 | 2. Operations | `DSAExperimentation/Algorithms/**` | §2's third axis |
-| The new tree | `DSAExperimentation/Relations/**` | Structures by the shape they are built from, one condition at a time: `Graphs/Acyclic/Forests/Trees/Binary/` holds the chain from a directed graph to a right-to-left binary tree (Program Y, proof A), and `Graphs/` the one weighted step a Markov chain, a weighted automaton and a matrix application all take (proof B). Batch 4 moves the rest of the library into this tree and its sibling roots |
+| The new tree | `DSAExperimentation/Relations/**`, `DSAExperimentation/Values/**` | Structures by the shape they are built from, one condition at a time: `Graphs/Acyclic/Forests/Trees/Binary/` holds the chain from a directed graph to a right-to-left binary tree (Program Y, proof A), and `Graphs/` the one weighted step a Markov chain, a weighted automaton and a matrix application all take (proof B); `Values/Numbers/` holds the number types and what their arithmetic promises (proof E). Batch 4 moves the rest of the library into this tree and its sibling roots |
 | 3. Domain | `DSAExperimentation/Domain/**` | What a problem says about its world, pulled out of the problems that say it: models, rules, constants (§17.6) |
 | Mechanisms | `DSAExperimentation/Mechanisms/**` | State run by a rule of its own that the caller observes — dropping what no caller named, or handing out what the caller never stored: the LRU and LFU caches, keys that expire, and an allocator of the smallest free number (§17.6b) |
 | 4. LeetCode solutions | `DSAExperimentation.LeetCode.Solutions/**`, and at its root `DSAExperimentation.LeetCode/**` (own projects) | One folder per problem, every strategy for it; at the root, LeetCode's own notation and answer rules (§17.11) |
@@ -2099,12 +2099,12 @@ unbound name answers with an error symbol and hides the reference a rule asked a
   whether the read is written in a `using` directive or inline in the code. One read is still
   withheld while the owner decides it: nothing reads a mechanism. A global using may name no family
   (§17.6a). Every file of the project must sit in a family folder — `DataStructures/`,
-  `Algorithms/`, `Mechanisms/`, `Domain/` or `Relations/` — so a folder no rule judges fails instead
+  `Algorithms/`, `Mechanisms/`, `Domain/`, `Relations/` or `Values/` — so a folder no rule judges fails instead
   of passing unread. Each file must also declare its namespace inside its own family, since every
   reference is read by the family its
   namespace names. The library references no project and no package, so every name it can write is
   its own. A root of Program Y's tree becomes a family as the first code is written in it, which is
-  how `Relations/` joined them. The LeetCode solutions have no row: they are a project of their
+  how `Relations/` and `Values/` joined them. The LeetCode solutions have no row: they are a project of their
   own, so nothing they reference sits in the library beside them, and a row for them could never
   fail.
 - **§17.7's "a harness holds assertions and workload sizing"** — `Tier5WitnessTests`. A type that
@@ -2182,6 +2182,13 @@ claims one of the things rounding leaves standing, and its name or comment says 
   its invariant, a transform followed by its inverse is the identity, each up to rounding.
 - **A value from outside.** A certified data set, a published table, a closed form: never a number the
   engine printed.
+
+Rounding spoils a conclusion sooner than a value. A sum of n terms is off by about n units of roundoff at
+most, but a yes or no that rests on two rounded values being equal can be wrong at once, and a computation
+that feeds its rounded results back in can multiply the error every time. An algorithm that takes a rounding
+type therefore says which of its answers need exact arithmetic, in one of three ways: it asks more of its
+input (`AlgebraicPathClosure` refuses an edge that improves a path), it accepts exact types only
+(`BellmanFord`), or it has an answer for "undecided" (`SemiringRelaxation`).
 
 A tolerance is a bound with a reason, not the number of decimals that happened to pass. A method that
 iterates returns what it measured, its residual or estimated error, and whether it got where it was asked

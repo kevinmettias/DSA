@@ -50,7 +50,7 @@ public sealed class ShortestPathNumericLimitTests
         Assert.Throws<OverflowException>(() =>
             SemiringPathSearch.FromSource<CheckedMinPlus<int>, IntGraph, ArrayVertices<int>, int, IntEdges, int>(graph, universe, 0));
         Assert.Throws<OverflowException>(() =>
-            SemiringRelaxation.TryFromSource<CheckedMinPlus<int>, IntGraph, ArrayVertices<int>, int, IntEdges, int>(graph, universe, 0, out _));
+            SemiringRelaxation.FromSource<CheckedMinPlus<int>, IntGraph, ArrayVertices<int>, int, IntEdges, int>(graph, universe, 0, out _));
     }
 
     // Within the type the checked forms answer exactly what the numeric forms answer, a negative edge
@@ -66,7 +66,7 @@ public sealed class ShortestPathNumericLimitTests
             nonNegative, universe, 0).TryGetValue(1, out var far));
         Assert.Equal(int.MaxValue - 3, far);
 
-        Assert.True(SemiringRelaxation.TryFromSource<CheckedMinPlus<int>, IntGraph, ArrayVertices<int>, int, IntEdges, int>(
+        Assert.Equal(RelaxationOutcome.Settled, SemiringRelaxation.FromSource<CheckedMinPlus<int>, IntGraph, ArrayVertices<int>, int, IntEdges, int>(
             negative, universe, 0, out var best));
         Assert.True(BellmanFord.TryComputeDistances<IntGraph, ArrayVertices<int>, int, IntEdges, int>(negative, universe, 0, out var distances));
         Assert.True(best.TryGetValue(2, out var throughNegative));

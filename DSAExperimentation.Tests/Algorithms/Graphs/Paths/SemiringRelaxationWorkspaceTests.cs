@@ -32,12 +32,12 @@ public sealed class SemiringRelaxationWorkspaceTests
         {
             best.Clear();
 
-            var settled = SemiringRelaxation.TryFromSource<MinPlus<int>, IntGraph, ArrayVertices<int>, int, IntEdges, int,
+            var outcome = SemiringRelaxation.FromSource<MinPlus<int>, IntGraph, ArrayVertices<int>, int, IntEdges, int,
                 StampedDenseVertexMap<int, int, ArrayVertices<int>>>(graph, Universe, source, best);
-            var expectedSettled = SemiringRelaxation.TryFromSource<MinPlus<int>, IntGraph, ArrayVertices<int>, int, IntEdges, int>(
+            var expectedOutcome = SemiringRelaxation.FromSource<MinPlus<int>, IntGraph, ArrayVertices<int>, int, IntEdges, int>(
                 graph, Universe, source, out var expected);
 
-            Assert.Equal(expectedSettled, settled);
+            Assert.Equal(expectedOutcome, outcome);
 
             for (var vertex = 0; vertex < VertexCount; vertex++)
             {
@@ -75,8 +75,8 @@ public sealed class SemiringRelaxationWorkspaceTests
         Assert.True(least < AllocationAllowanceBytes);
     }
 
-    private static bool Run(IntGraph graph, StampedDenseVertexMap<int, int, ArrayVertices<int>> best, int source) =>
-        SemiringRelaxation.TryFromSource<MinPlus<int>, IntGraph, ArrayVertices<int>, int, IntEdges, int,
+    private static RelaxationOutcome Run(IntGraph graph, StampedDenseVertexMap<int, int, ArrayVertices<int>> best, int source) =>
+        SemiringRelaxation.FromSource<MinPlus<int>, IntGraph, ArrayVertices<int>, int, IntEdges, int,
             StampedDenseVertexMap<int, int, ArrayVertices<int>>>(graph, Universe, source, best);
 
     // Non-negative weights with some zeros and repeats, so paths tie and improve over several rounds.

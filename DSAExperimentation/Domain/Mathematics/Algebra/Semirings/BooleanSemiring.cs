@@ -11,6 +11,9 @@ public readonly struct BooleanSemiring : ISelectiveSemiring<bool>
     /// <summary>True: every vertex reaches itself by the empty path.</summary>
     public static bool One => true;
 
+    /// <summary>0: extending is exact.</summary>
+    public static double MultiplyRoundoff => 0;
+
     /// <summary>Reachable along either way.</summary>
     /// <param name="left">One way.</param>
     /// <param name="right">The other way.</param>

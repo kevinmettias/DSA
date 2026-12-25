@@ -13,6 +13,9 @@ namespace DSAExperimentation.Algorithms.Graphs.ShortestPaths;
 // invented it - unlike BellmanFord.cs, a real descriptive name is available here that doesn't
 // collide with anything else in this folder.
 //
+// Weights are integers, as MinPlus asks: with rounded sums the closure's cells would drift wherever a cycle is worth
+// nothing, and a last digit lost on the diagonal would read as a negative cycle (AlgebraicPathClosure).
+//
 // This file is the entry point: the refinement itself is the semiring path closure
 // (AlgebraicPathClosure) over min-plus, whose saturating addition keeps an unreached cell or an
 // overflowing sum unreached, and this file reads the negative-cycle signal it leaves on the
@@ -41,7 +44,7 @@ public static class AllPairsShortestPaths
         where TNode : class
         where TTopology : struct, IEdgeTopology<TNode, TEdges, TWeight>
         where TEdges : struct, IEdges<TNode, TWeight>
-        where TWeight : INumber<TWeight>, IMinMaxValue<TWeight>
+        where TWeight : IBinaryInteger<TWeight>, IMinMaxValue<TWeight>
     {
         var dense = new ListDenseVertices<TNode>(vertices.ToList());
         var weighted = default(StaticWeightedSuccessors<TTopology, TNode, TEdges, TWeight>);
@@ -72,7 +75,7 @@ public static class AllPairsShortestPaths
         where TNode : class
         where TTopology : struct, IEdgeTopology<TNode, TEdges, TWeight>
         where TEdges : struct, IEdges<TNode, TWeight>
-        where TWeight : INumber<TWeight>, IMinMaxValue<TWeight>
+        where TWeight : IBinaryInteger<TWeight>, IMinMaxValue<TWeight>
         => TryComputeDistances<
             StaticWeightedSuccessors<TTopology, TNode, TEdges, TWeight>, TVertices, TNode, TEdges, TWeight>(
             default, vertices, out distances);
@@ -100,7 +103,7 @@ public static class AllPairsShortestPaths
         where TVertices : struct, IDenseVertices<TNode>
         where TNode : notnull
         where TEdges : struct, IEdges<TNode, TWeight>
-        where TWeight : INumber<TWeight>, IMinMaxValue<TWeight>
+        where TWeight : IBinaryInteger<TWeight>, IMinMaxValue<TWeight>
     {
         var matrix = DenseDistanceMatrix.BuildInitialMatrix<TWeighted, TNode, TEdges, TWeight, TVertices>(
             weighted, vertices);
@@ -113,7 +116,7 @@ public static class AllPairsShortestPaths
     }
 
     private static bool HasNegativeDiagonal<TWeight>(TWeight[,] matrix, int count)
-        where TWeight : INumber<TWeight>, IMinMaxValue<TWeight>
+        where TWeight : IBinaryInteger<TWeight>, IMinMaxValue<TWeight>
     {
         for (var i = 0; i < count; i++)
         {
@@ -168,7 +171,7 @@ public static class AllPairsShortestPaths
         TVertices vertices, TWeight[,] matrix)
         where TVertex : notnull
         where TVertices : struct, IVertices<TVertex>
-        where TWeight : INumber<TWeight>, IMinMaxValue<TWeight>
+        where TWeight : IBinaryInteger<TWeight>, IMinMaxValue<TWeight>
     {
         var distances = new Dictionary<(TVertex From, TVertex To), TWeight>();
 

@@ -91044,6 +91044,13 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.CourseScheduleIV.CourseScheduleIVSolution.CheckIfPrerequisiteByFloydWarshall",
       "kind": "uses",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Semirings.IIdempotentSemiring\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.CourseScheduleIV.CourseScheduleIVSolution.CheckIfPrerequisiteByFloydWarshall",
+      "kind": "uses",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Semirings.ISemiring\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
@@ -100985,6 +100992,13 @@
       "from": "DSAExperimentation.LeetCode.Solutions.FindTheCityWithTheSmallestNumberOfNeighborsAtAThresholdDistance.FindTheCityWithTheSmallestNumberOfNeighborsAtAThresholdDistanceSolution.FindCityByFloydWarshall",
       "kind": "uses",
       "to": "DSAExperimentation.DataStructures.Graphs.StaticWeightedSuccessors\u00604",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.FindTheCityWithTheSmallestNumberOfNeighborsAtAThresholdDistance.FindTheCityWithTheSmallestNumberOfNeighborsAtAThresholdDistanceSolution.FindCityByFloydWarshall",
+      "kind": "uses",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Semirings.IIdempotentSemiring\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -126338,6 +126352,13 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.MinimumCostToConvertStringI.MinimumCostToConvertStringISolution.MinimumCostByAllPairsShortestPaths",
       "kind": "uses",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Semirings.IIdempotentSemiring\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumCostToConvertStringI.MinimumCostToConvertStringISolution.MinimumCostByAllPairsShortestPaths",
+      "kind": "uses",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Semirings.ISemiring\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
@@ -126444,6 +126465,13 @@
       "from": "DSAExperimentation.LeetCode.Solutions.MinimumCostToConvertStringII.MinimumCostToConvertStringIISolution.MinimumCostByAllPairsShortestPaths",
       "kind": "uses",
       "to": "DSAExperimentation.DataStructures.Graphs.StaticWeightedSuccessors\u00604",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumCostToConvertStringII.MinimumCostToConvertStringIISolution.MinimumCostByAllPairsShortestPaths",
+      "kind": "uses",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Semirings.IIdempotentSemiring\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -133947,6 +133975,13 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.NetworkDelayTime.NetworkDelayTimeSolution.MinutesToReachAllByFloydWarshall",
       "kind": "uses",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Semirings.IIdempotentSemiring\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.NetworkDelayTime.NetworkDelayTimeSolution.MinutesToReachAllByFloydWarshall",
+      "kind": "uses",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Semirings.ISemiring\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
@@ -137133,6 +137168,13 @@
       "from": "DSAExperimentation.LeetCode.Solutions.NumberOfPossibleSetsOfClosingBranches.NumberOfPossibleSetsOfClosingBranchesSolution.CountClosingSetsByAllPairsShortestPaths",
       "kind": "uses",
       "to": "DSAExperimentation.DataStructures.Graphs.StaticWeightedSuccessors\u00604",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.NumberOfPossibleSetsOfClosingBranches.NumberOfPossibleSetsOfClosingBranchesSolution.CountClosingSetsByAllPairsShortestPaths",
+      "kind": "uses",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Semirings.IIdempotentSemiring\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },

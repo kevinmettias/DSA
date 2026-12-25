@@ -24,7 +24,7 @@ public sealed class SemiringRelaxationTests
     private static readonly ArrayVertices<int> Universe = new([.. Enumerable.Range(0, VertexCount)]);
 
     [Fact]
-    public void TryFromSource_OverMinPlus_IsBellmanFord()
+    public void FromSource_OverMinPlus_IsBellmanFord()
     {
         var random = new Random(Seed);
         var verdicts = new HashSet<bool>();
@@ -33,15 +33,15 @@ public sealed class SemiringRelaxationTests
         {
             var (weighted, source) = (new IntGraph(RandomGraph(random, MinWeight)), random.Next(VertexCount));
 
-            var converged = SemiringRelaxation.TryFromSource<MinPlus<int>, IntGraph, ArrayVertices<int>, int, IntEdges, int>(
+            var outcome = SemiringRelaxation.FromSource<MinPlus<int>, IntGraph, ArrayVertices<int>, int, IntEdges, int>(
                 weighted, Universe, source, out var best);
             var reference = BellmanFord.TryComputeDistances<IntGraph, ArrayVertices<int>, int, IntEdges, int>(
                 weighted, Universe, source, out var distances);
 
-            Assert.Equal(reference, converged);
-            verdicts.Add(converged);
+            Assert.Equal(reference ? RelaxationOutcome.Settled : RelaxationOutcome.CycleImproves, outcome);
+            verdicts.Add(reference);
 
-            if (!converged)
+            if (!reference)
             {
                 continue;
             }
@@ -57,7 +57,7 @@ public sealed class SemiringRelaxationTests
     }
 
     [Fact]
-    public void TryFromSource_OverMaxMin_ConvergesToTheWidestPaths()
+    public void FromSource_OverMaxMin_ConvergesToTheWidestPaths()
     {
         var random = new Random(Seed);
 
@@ -65,7 +65,7 @@ public sealed class SemiringRelaxationTests
         {
             var (weighted, source) = (new IntGraph(RandomGraph(random, 1)), random.Next(VertexCount));
 
-            Assert.True(SemiringRelaxation.TryFromSource<MaxMin<int>, IntGraph, ArrayVertices<int>, int, IntEdges, int>(
+            Assert.Equal(RelaxationOutcome.Settled, SemiringRelaxation.FromSource<MaxMin<int>, IntGraph, ArrayVertices<int>, int, IntEdges, int>(
                 weighted, Universe, source, out var best));
             var widest = SemiringPathSearch.FromSource<MaxMin<int>, IntGraph, ArrayVertices<int>, int, IntEdges, int>(weighted, Universe, source);
 

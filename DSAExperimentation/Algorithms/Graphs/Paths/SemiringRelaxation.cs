@@ -12,6 +12,11 @@ namespace DSAExperimentation.Algorithms.Graphs.Paths;
 // a repeated vertex can reach is found; a further round that still improves one means a cycle improves
 // a path, and the result is not final - under min-plus, a negative cycle.
 //
+// That last step is a proof only where Multiply is exact. Where it rounds, a cycle worth nothing can gain a last
+// digit on every round, so further improvement is answered with Undecided and never with CycleImproves. The values
+// are still good to rounding when no cycle improves a path: each is the rounded value of one path, added up edge by
+// edge, and no error is fed back into itself the way it is between AlgebraicPathClosure's cells.
+//
 // Exact without SemiringPathSearch's condition: extending a path may make it better - a negative edge
 // under min-plus - as long as no cycle reachable from the source does so. Max-min, or-and and max-times
 // over probabilities never improve by a cycle, so they always converge.
@@ -29,10 +34,10 @@ public static class SemiringRelaxation
     /// <param name="source">The vertex every path starts at, whose value is the semiring's One.</param>
     /// <param name="best">
     /// Receives each vertex the source reaches with its best path value; an unreached vertex has no value. Not
-    /// final when the method returns false.
+    /// final unless the method answers <see cref="RelaxationOutcome.Settled"/>.
     /// </param>
-    /// <returns>True when no cycle reachable from the source improves a path; false when one does.</returns>
-    public static bool TryFromSource<TSemiring, TWeighted, TVertices, TVertex, TEdges, Element>(
+    /// <returns>Whether the values are final, a cycle improves a path without end, or rounding leaves that open.</returns>
+    public static RelaxationOutcome FromSource<TSemiring, TWeighted, TVertices, TVertex, TEdges, Element>(
         TWeighted weighted, TVertices vertices, TVertex source, out DenseVertexMap<TVertex, Element, TVertices> best)
         where TSemiring : struct, ISelectiveSemiring<Element>
         where TWeighted : struct, IWeightedSuccessors<TVertex, TEdges, Element>
@@ -42,7 +47,7 @@ public static class SemiringRelaxation
     {
         best = new DenseVertexMap<TVertex, Element, TVertices>(vertices);
 
-        return TryFromSource<TSemiring, TWeighted, TVertices, TVertex, TEdges, Element, DenseVertexMap<TVertex, Element, TVertices>>(
+        return FromSource<TSemiring, TWeighted, TVertices, TVertex, TEdges, Element, DenseVertexMap<TVertex, Element, TVertices>>(
             weighted, vertices, source, best);
     }
 
@@ -62,10 +67,11 @@ public static class SemiringRelaxation
     /// <param name="source">The vertex every path starts at, whose value is the semiring's One.</param>
     /// <param name="best">
     /// A map with no value set, which the search fills: each vertex the source reaches gets its best path value,
-    /// and an unreached vertex stays unset. Not final when the method returns false.
+    /// and an unreached vertex stays unset. Not final unless the method answers
+    /// <see cref="RelaxationOutcome.Settled"/>.
     /// </param>
-    /// <returns>True when no cycle reachable from the source improves a path; false when one does.</returns>
-    public static bool TryFromSource<TSemiring, TWeighted, TVertices, TVertex, TEdges, Element, TBest>(
+    /// <returns>Whether the values are final, a cycle improves a path without end, or rounding leaves that open.</returns>
+    public static RelaxationOutcome FromSource<TSemiring, TWeighted, TVertices, TVertex, TEdges, Element, TBest>(
         TWeighted weighted, TVertices vertices, TVertex source, TBest best)
         where TSemiring : struct, ISelectiveSemiring<Element>
         where TWeighted : struct, IWeightedSuccessors<TVertex, TEdges, Element>
@@ -80,11 +86,16 @@ public static class SemiringRelaxation
         {
             if (!TryRelaxAll<TSemiring, TWeighted, TVertices, TVertex, TEdges, Element, TBest>(weighted, vertices, best))
             {
-                return true;
+                return RelaxationOutcome.Settled;
             }
         }
 
-        return !TryRelaxAll<TSemiring, TWeighted, TVertices, TVertex, TEdges, Element, TBest>(weighted, vertices, best);
+        if (!TryRelaxAll<TSemiring, TWeighted, TVertices, TVertex, TEdges, Element, TBest>(weighted, vertices, best))
+        {
+            return RelaxationOutcome.Settled;
+        }
+
+        return TSemiring.MultiplyRoundoff > 0 ? RelaxationOutcome.Undecided : RelaxationOutcome.CycleImproves;
     }
 
     // One round over every vertex's edges, in the universe's order; true when any value improved.

@@ -11,6 +11,10 @@ namespace DSAExperimentation.Algorithms.Graphs.ShortestPaths;
 // negative weights and, as a direct consequence of the same round-bound, detect a negative
 // cycle rather than loop or mis-answer.
 //
+// Weights are integers, because the answer to "is there a negative cycle?" rests on exact sums. With rounded ones a
+// cycle worth nothing can gain a last digit on every round and pass for a negative one. A floating weight goes through
+// SemiringRelaxation over FloatingMinPlus, which can also answer that it is undecided.
+//
 // Path sums must fit TWeight, as in ShortestPath: the relaxation adds unchecked, so an integer sum
 // past either end of the type wraps - past the maximum to a large negative distance, past the
 // minimum to a large positive one - and the comparison then trusts the wrapped value.
@@ -53,7 +57,7 @@ public static class BellmanFord
         where TNode : class
         where TTopology : struct, IEdgeTopology<TNode, TEdges, TWeight>
         where TEdges : struct, IEdges<TNode, TWeight>
-        where TWeight : INumber<TWeight>
+        where TWeight : IBinaryInteger<TWeight>
         => TryComputeDistancesCore<
             StaticWeightedSuccessors<TTopology, TNode, TEdges, TWeight>, TNode, TEdges, TWeight>(
             default, vertices, source, out distances);
@@ -74,7 +78,7 @@ public static class BellmanFord
         where TNode : class
         where TTopology : struct, IEdgeTopology<TNode, TEdges, TWeight>
         where TEdges : struct, IEdges<TNode, TWeight>
-        where TWeight : INumber<TWeight>
+        where TWeight : IBinaryInteger<TWeight>
         => TryComputeDistances<
             StaticWeightedSuccessors<TTopology, TNode, TEdges, TWeight>, TVertices, TNode, TEdges, TWeight>(
             default, vertices, source, out distances);
@@ -96,7 +100,7 @@ public static class BellmanFord
         where TVertices : struct, IVertices<TVertex>
         where TVertex : notnull
         where TEdges : struct, IEdges<TVertex, TWeight>
-        where TWeight : INumber<TWeight>
+        where TWeight : IBinaryInteger<TWeight>
         => TryComputeDistancesCore<TWeighted, TVertex, TEdges, TWeight>(
             weighted, VertexEnumeration.Of<TVertex, TVertices>(vertices), source, out distances);
 
@@ -105,7 +109,7 @@ public static class BellmanFord
         where TWeighted : struct, IWeightedSuccessors<TVertex, TEdges, TWeight>
         where TVertex : notnull
         where TEdges : struct, IEdges<TVertex, TWeight>
-        where TWeight : INumber<TWeight>
+        where TWeight : IBinaryInteger<TWeight>
     {
         var vertexList = vertices.ToList();
         var edges = WeightedEdgeCollection.Collect<TWeighted, TVertex, TEdges, TWeight>(weighted, vertexList);
@@ -132,7 +136,7 @@ public static class BellmanFord
     private static bool TryRelaxAll<TVertex, TWeight>(
         List<(TVertex From, TVertex To, TWeight Weight)> edges, Dictionary<TVertex, TWeight> distances)
         where TVertex : notnull
-        where TWeight : INumber<TWeight>
+        where TWeight : IBinaryInteger<TWeight>
     {
         var improved = false;
 

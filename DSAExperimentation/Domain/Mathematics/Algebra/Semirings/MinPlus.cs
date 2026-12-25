@@ -15,23 +15,23 @@ namespace DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
 // M - 1, so associativity fails. A sum that passes the minimum also saturates to M, so a very short
 // path reads as unreachable. Both are pinned by SemiringLawTests as the stated limit, not as a law.
 //
-// For a floating Element, checked() has no effect: a sum past the maximum by more than rounding
-// becomes positive infinity, not Zero, so unreachability then has two values and a reader testing
-// equality with Zero takes the infinite one for a reachable vertex - SemiringPathSearch does, since it
-// seeds nothing. (The closure behind AllPairsShortestPaths seeds every cell with Zero, and its Add keeps
-// that MaxValue over the infinite sum, so an upward overflow never reaches its ToDistances.) Pinned by
-// SemiringLawTests and SemiringPathSearchTests; FloatingMinPlus is the realization with infinity as its
-// zero (the ledger's G6, option (b)).
+// The integer constraint stands for a law and not for an operation the code uses: it is the one constraint C#
+// has that rules rounding out. Over a floating type the sum would round, so extending would no longer be
+// associative, and one past the maximum would become infinity, a second value for unreachable beside Zero.
+// FloatingMinPlus is the realization for those types, with infinity as its zero (the ledger's G6, option (b)).
 /// <summary>The min-plus semiring: Add is the minimum, Multiply is addition saturating at the type's maximum.</summary>
-/// <typeparam name="Element">A numeric type whose maximum value stands for an unreachable distance.</typeparam>
+/// <typeparam name="Element">An integer type whose maximum value stands for an unreachable distance.</typeparam>
 public readonly struct MinPlus<Element> : ISelectiveSemiring<Element>
-    where Element : INumber<Element>, IMinMaxValue<Element>
+    where Element : IBinaryInteger<Element>, IMinMaxValue<Element>
 {
     /// <summary>The type's maximum value, standing for an unreachable distance.</summary>
     public static Element Zero => Element.MaxValue;
 
     /// <summary>Zero: the length of the empty path.</summary>
     public static Element One => Element.Zero;
+
+    /// <summary>0: extending is exact.</summary>
+    public static double MultiplyRoundoff => 0;
 
     /// <summary>The smaller of two distances.</summary>
     /// <param name="left">One distance.</param>

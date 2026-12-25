@@ -39,7 +39,7 @@ public sealed class NumericRealizationComparisonTests
             var saturating = SemiringPathSearch.FromSource<MinPlus<int>, IntGraph, ArrayVertices<int>, int, IntEdges, int>(weighted, Universe, source);
             var checkedSearch = SemiringPathSearch.FromSource<CheckedMinPlus<int>, IntGraph, ArrayVertices<int>, int, IntEdges, int>(weighted, Universe, source);
             Assert.True(BellmanFord.TryComputeDistances<IntGraph, ArrayVertices<int>, int, IntEdges, int>(weighted, Universe, source, out var bellmanFord));
-            Assert.True(SemiringRelaxation.TryFromSource<CheckedMinPlus<int>, IntGraph, ArrayVertices<int>, int, IntEdges, int>(weighted, Universe, source, out var relaxed));
+            Assert.Equal(RelaxationOutcome.Settled, SemiringRelaxation.FromSource<CheckedMinPlus<int>, IntGraph, ArrayVertices<int>, int, IntEdges, int>(weighted, Universe, source, out var relaxed));
 
             for (var vertex = 0; vertex < VertexCount; vertex++)
             {
@@ -69,14 +69,14 @@ public sealed class NumericRealizationComparisonTests
         var dijkstra = ShortestPath.DijkstraByDecreaseKey<IntGraph, ArrayVertices<int>, int, IntEdges, int>(weighted, Chain, 0);
         BellmanFord.TryComputeDistances<IntGraph, ArrayVertices<int>, int, IntEdges, int>(weighted, Chain, 0, out var bellmanFord);
         var saturating = SemiringPathSearch.FromSource<MinPlus<int>, IntGraph, ArrayVertices<int>, int, IntEdges, int>(weighted, Chain, 0);
-        SemiringRelaxation.TryFromSource<MinPlus<int>, IntGraph, ArrayVertices<int>, int, IntEdges, int>(weighted, Chain, 0, out var relaxed);
+        SemiringRelaxation.FromSource<MinPlus<int>, IntGraph, ArrayVertices<int>, int, IntEdges, int>(weighted, Chain, 0, out var relaxed);
 
         Assert.True(dijkstra.TryGetValue(2, out var wrapped) && wrapped < 0);
         Assert.True(bellmanFord.TryGetValue(2, out var wrappedAgain) && wrappedAgain < 0);
         Assert.False(saturating.TryGetValue(2, out _));
         Assert.False(relaxed.TryGetValue(2, out _));
         Assert.Throws<OverflowException>(() => SemiringPathSearch.FromSource<CheckedMinPlus<int>, IntGraph, ArrayVertices<int>, int, IntEdges, int>(weighted, Chain, 0));
-        Assert.Throws<OverflowException>(() => SemiringRelaxation.TryFromSource<CheckedMinPlus<int>, IntGraph, ArrayVertices<int>, int, IntEdges, int>(weighted, Chain, 0, out _));
+        Assert.Throws<OverflowException>(() => SemiringRelaxation.FromSource<CheckedMinPlus<int>, IntGraph, ArrayVertices<int>, int, IntEdges, int>(weighted, Chain, 0, out _));
     }
 
     private static List<(int Weight, int Target)>[] RandomGraph(Random random)

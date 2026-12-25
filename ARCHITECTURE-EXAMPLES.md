@@ -712,7 +712,9 @@ Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#16-worked-example-bellmanford-and
 
 `Algorithms/Graphs/ShortestPaths/` holds two siblings of `ShortestPath.cs` that relax its
 non-negative-edge-weight law (§7) rather than assume it, and report a negative cycle rather than
-silently mis-answer. Both reuse `ShortestPath.cs`'s `IEdgeTopology`/`IEdges` contracts unchanged,
+silently mis-answer. Both take integer weights only, because that report rests on exact sums: with
+rounded ones a cycle worth nothing can pass for a negative one, so a floating weight goes through
+`SemiringRelaxation`, which can also answer that it is undecided (§18.6). Both reuse `ShortestPath.cs`'s `IEdgeTopology`/`IEdges` contracts unchanged,
 so neither is here for its Representation/Topology choice — what they settle is §15.3's naming
 question, landing on a different answer for each file, and a failure-reporting distinction that
 neither `ShortestPath.cs` nor `TopologicalSort` needs on its own.

@@ -30,7 +30,7 @@ internal static class DenseDistanceMatrix
         where TVertices : struct, IDenseVertices<TNode>
         where TNode : notnull
         where TEdges : struct, IEdges<TNode, TWeight>
-        where TWeight : INumber<TWeight>, IMinMaxValue<TWeight>
+        where TWeight : IBinaryInteger<TWeight>, IMinMaxValue<TWeight>
     {
         var count = vertices.Count;
         var matrix = new TWeight[count, count];
@@ -57,7 +57,7 @@ internal static class DenseDistanceMatrix
         where TVertices : struct, IDenseVertices<TNode>
         where TNode : notnull
         where TEdges : struct, IEdges<TNode, TWeight>
-        where TWeight : INumber<TWeight>, IMinMaxValue<TWeight>
+        where TWeight : IBinaryInteger<TWeight>, IMinMaxValue<TWeight>
     {
         var from = vertices.IndexOf(vertex);
         var neighbors = weighted.Successors(vertex);
@@ -74,7 +74,7 @@ internal static class DenseDistanceMatrix
         TWeight[,] matrix, TVertices vertices, PendingEdge<TNode, TWeight> edge)
         where TVertices : struct, IDenseVertices<TNode>
         where TNode : notnull
-        where TWeight : INumber<TWeight>, IMinMaxValue<TWeight>
+        where TWeight : IBinaryInteger<TWeight>, IMinMaxValue<TWeight>
     {
         if (edge.Weight == TWeight.MaxValue)
         {
@@ -104,5 +104,5 @@ internal static class DenseDistanceMatrix
     // because this is the only type that constructs or reads one.
     private readonly record struct PendingEdge<TNode, TWeight>(int From, TWeight Weight, TNode Neighbor)
         where TNode : notnull
-        where TWeight : INumber<TWeight>, IMinMaxValue<TWeight>;
+        where TWeight : IBinaryInteger<TWeight>, IMinMaxValue<TWeight>;
 }

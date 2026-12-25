@@ -21,6 +21,9 @@ public readonly struct MaxMin<Element> : ISelectiveSemiring<Element>
     /// <summary>The type's maximum value: the unlimited capacity of the empty path.</summary>
     public static Element One => Element.MaxValue;
 
+    /// <summary>0: extending is exact.</summary>
+    public static double MultiplyRoundoff => 0;
+
     /// <summary>The wider of two capacities.</summary>
     /// <param name="left">One capacity.</param>
     /// <param name="right">The other capacity.</param>

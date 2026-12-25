@@ -28,6 +28,9 @@ public readonly struct LexicographicProduct<TFirst, TSecond, First, Second> : IS
     /// <summary>Both components' One: the empty path.</summary>
     public static (First First, Second Second) One => (TFirst.One, TSecond.One);
 
+    /// <summary>The larger rounding of the two components.</summary>
+    public static double MultiplyRoundoff => Math.Max(TFirst.MultiplyRoundoff, TSecond.MultiplyRoundoff);
+
     /// <summary>The pair the first component selects, or on a tie there, the pair the second selects.</summary>
     /// <param name="left">One pair.</param>
     /// <param name="right">The other pair.</param>

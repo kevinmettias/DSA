@@ -28,6 +28,9 @@ public readonly struct CheckedMinPlus<Element> : ISelectiveSemiring<Element>
     /// <summary>Zero: the length of the empty path.</summary>
     public static Element One => Element.Zero;
 
+    /// <summary>0: extending is exact.</summary>
+    public static double MultiplyRoundoff => 0;
+
     /// <summary>The smaller of two distances.</summary>
     /// <param name="left">One distance.</param>
     /// <param name="right">The other distance.</param>

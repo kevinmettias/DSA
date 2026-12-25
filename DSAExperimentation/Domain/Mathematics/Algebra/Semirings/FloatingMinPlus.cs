@@ -1,4 +1,5 @@
 using System.Numerics;
+using DSAExperimentation.Values.Numbers;
 
 namespace DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
 
@@ -6,8 +7,8 @@ namespace DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
 // choose-the-minimum, extend-by-addition semiring as MinPlus, over an IEEE 754 type, with positive
 // infinity as its zero. IEEE addition already keeps infinity absorbing - +∞ plus any finite value is +∞
 // - so Multiply is plain addition and needs no test, and unreachability has exactly one value: a sum past
-// the type's maximum rounds to +∞, which is Zero, where MinPlus over a floating type reads such a sum as
-// a second, reachable infinity beside its MaxValue zero.
+// the type's maximum rounds to +∞, which is Zero. MinPlus takes integers only: over a floating type its
+// MaxValue zero would stand beside a second, reachable infinity.
 //
 // Numeric domain: finite values and +∞. NaN is the caller's precondition violation, unchecked: it
 // propagates through both operations, so with it among the values the laws fail; -∞ is refused (below).
@@ -35,6 +36,9 @@ public readonly struct FloatingMinPlus<Element> : ISelectiveSemiring<Element>
 
     /// <summary>Zero: the length of the empty path.</summary>
     public static Element One => Element.Zero;
+
+    /// <summary>The rounding of one addition.</summary>
+    public static double MultiplyRoundoff => RoundingError.Unit<Element>();
 
     /// <summary>The smaller of two distances.</summary>
     /// <param name="left">One distance.</param>
