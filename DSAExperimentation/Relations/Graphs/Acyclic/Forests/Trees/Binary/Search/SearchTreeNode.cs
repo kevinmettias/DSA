@@ -12,20 +12,11 @@ namespace DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Searc
 /// <param name="balance">The balance word the policy gave the new leaf.</param>
 /// <param name="summary">The leaf's summary, the value's own, which is what a refresh computes for a node with no children.</param>
 public sealed class SearchTreeNode<TValue, TSummary>(TValue value, int balance, TSummary summary)
-    : IBinaryChildLinks<SearchTreeNode<TValue, TSummary>>
+    : BinaryNode<SearchTreeNode<TValue, TSummary>, TValue>(value)
 {
-    /// <summary>Gets the value the node holds; a removal that splices a successor into the node replaces it.</summary>
-    public TValue Value { get; internal set; } = value;
-
     /// <summary>Gets or sets the balance word, read and written only by the tree's balance policy.</summary>
     public int Balance { get; set; } = balance;
 
     /// <summary>Gets the summary of the subtree rooted here, kept by the tree's rotator.</summary>
     public TSummary Summary { get; internal set; } = summary;
-
-    /// <inheritdoc/>
-    public SearchTreeNode<TValue, TSummary>? Left { get; set; }
-
-    /// <inheritdoc/>
-    public SearchTreeNode<TValue, TSummary>? Right { get; set; }
 }

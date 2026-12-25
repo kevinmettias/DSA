@@ -13,7 +13,7 @@ public sealed class RunningTotalRingLimiter : ISlidingWindowLimiter
     private readonly int _limit;
     private readonly int _windowLength;
     private readonly int[] _admissionsBySlot;
-    private long _latest = long.MinValue;
+    private ForwardTime _time = new();
     private int _total;
 
     /// <summary>Creates the limiter with no admissions in its window.</summary>
@@ -30,11 +30,6 @@ public sealed class RunningTotalRingLimiter : ISlidingWindowLimiter
     /// <inheritdoc/>
     public bool TryAdmit(int now)
     {
-        if (now < _latest)
-        {
-            throw new ArgumentOutOfRangeException(nameof(now), now, RateLimiterMessages.TimeRunsBackwards);
-        }
-
         ExpireUpTo(now);
 
         if (_total >= _limit)
@@ -51,7 +46,7 @@ public sealed class RunningTotalRingLimiter : ISlidingWindowLimiter
     // slot of a moment a whole window older, which has left the window.
     private void ExpireUpTo(int now)
     {
-        var lastKept = Math.Max(_latest, (long)now - _windowLength);
+        var lastKept = Math.Max(_time.AdvanceTo(now), (long)now - _windowLength);
 
         for (var moment = lastKept + 1; moment <= now; moment++)
         {
@@ -59,8 +54,6 @@ public sealed class RunningTotalRingLimiter : ISlidingWindowLimiter
             _total -= _admissionsBySlot[slot];
             _admissionsBySlot[slot] = 0;
         }
-
-        _latest = now;
     }
 
     private int SlotOf(long moment) => (int)LeastResidue.Of(moment, _windowLength);

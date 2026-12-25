@@ -1,19 +1,20 @@
 using DSAExperimentation.Products.Sequences.Arrays;
 using DSAExperimentation.Relations.Graphs;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps;
 using DSAExperimentation.Relations.Graphs.Properties;
-using DSAExperimentation.Relations.Maps;
+using DSAExperimentation.Relations.Orders.PriorityQueues.Indexed;
 using DSAExperimentation.Relations.Orders.PriorityQueues;
 
 namespace DSAExperimentation.Tests.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps;
 
-// The keyed indexed heap (B4): IndexedHeap's law with its per-key state in property maps. Under random
-// pushes, updates, pops and lookups it answers exactly as IndexedHeap does - over hashed maps and over
-// dense ones - including which key pops among equal priorities. Its keys need no dense numbering: a
+// The composed indexed heap (B4): IndexedHeap's law with every dimension open. Under random pushes, updates, pops and
+// lookups it answers exactly as IndexedHeap does - over every kind of buffer and map of positions, with every sift -
+// including which key pops among equal priorities. Its keys need no dense numbering: a
 // decrease-key Dijkstra over string vertices, its heap on hashed maps, finds the distances repeated
 // relaxation finds. A key present is refused by Push and an absent one by Update, and Clear empties the
 // heap for reuse.
-public sealed class KeyedIndexedHeapTests
+public sealed partial class ComposedIndexedHeapTests
 {
     private const int Seed = 2026;
     private const int Keys = 40;
@@ -22,15 +23,14 @@ public sealed class KeyedIndexedHeapTests
     private const int MostVertices = 15;
 
     [Fact]
-    public void RandomOperations_AnswerAsIndexedHeap_OverHashedAndDenseMaps()
+    public void RandomOperations_AnswerAsIndexedHeap_WithEveryStorageMapAndSift()
     {
-        AssertAgrees(new KeyedIndexedHeap<int, int, MinHeapOrder<int>, GrowableIndexedBuffer<int>, HashVertexMap<int, int>, HashVertexMap<int, int>>(
-            new(), new(), new()));
-
-        var universe = new IndexVertices(Keys);
-        AssertAgrees(new KeyedIndexedHeap<int, int, MinHeapOrder<int>, FixedIndexedBuffer<int>,
-            DenseVertexMap<int, int, IndexVertices>, DenseVertexMap<int, int, IndexVertices>>(
-            new(new int[Keys]), new(universe), new(universe)));
+        AssertAgrees(new ComposedIndexedHeap<int, int, MinHeapOrder<int>, BinaryHeapIndex, GrowableIndexedBuffer<(int Key, int Priority)>, HashVertexMap<int, int>, SwapSift>(
+            default, new(), new()));
+        AssertAgrees(new ComposedIndexedHeap<int, int, MinHeapOrder<int>, BinaryHeapIndex, FixedIndexedBuffer<(int Key, int Priority)>, DenseVertexMap<int, int, DenseRangeVertices>, HoleSift>(
+            default, new(new (int, int)[Keys]), new(new(Keys))));
+        AssertAgrees(new ComposedIndexedHeap<int, int, MinHeapOrder<int>, BinaryHeapIndex, SegmentedIndexedBuffer<(int Key, int Priority)>, StampedDenseVertexMap<int, int, DenseRangeVertices>, BottomUpSift>(
+            default, new(2), new(new(Keys))));
     }
 
     [Fact]
@@ -52,8 +52,8 @@ public sealed class KeyedIndexedHeapTests
     [Fact]
     public void PushAndUpdate_RefuseAKeyPresentOrAbsent_AndClearEmptiesForReuse()
     {
-        var heap = new KeyedIndexedHeap<string, int, MinHeapOrder<int>, GrowableIndexedBuffer<string>, HashVertexMap<string, int>, HashVertexMap<string, int>>(
-            new(), new(), new());
+        var heap = new ComposedIndexedHeap<string, int, MinHeapOrder<int>, BinaryHeapIndex, GrowableIndexedBuffer<(string Key, int Priority)>, HashVertexMap<string, int>, HoleSift>(
+            default, new(), new());
         heap.Push("a", 3);
         heap.Push("b", 1);
 
@@ -71,19 +71,16 @@ public sealed class KeyedIndexedHeapTests
     }
 
     [Fact]
-    public void AKeyBufferThatIsNotEmpty_IsRefused()
+    public void ABufferThatIsNotEmpty_IsRefused()
     {
-        var keys = new GrowableIndexedBuffer<int>();
-        keys.Add(1);
+        var entries = new GrowableIndexedBuffer<(int Key, int Priority)>();
+        entries.Add((1, 1));
 
-        Assert.Throws<ArgumentException>(() => new KeyedIndexedHeap<int, int, MinHeapOrder<int>, GrowableIndexedBuffer<int>, HashVertexMap<int, int>, HashVertexMap<int, int>>(
-            keys, new(), new()));
+        Assert.Throws<ArgumentException>(() => new ComposedIndexedHeap<int, int, MinHeapOrder<int>, BinaryHeapIndex, GrowableIndexedBuffer<(int Key, int Priority)>, HashVertexMap<int, int>, SwapSift>(
+            default, entries, new()));
     }
 
-    private static void AssertAgrees<TKeys, TPositions, TPriorities>(KeyedIndexedHeap<int, int, MinHeapOrder<int>, TKeys, TPositions, TPriorities> keyed)
-        where TKeys : struct, IIndexedBuffer<int>
-        where TPositions : struct, IPropertyMap<int, int>
-        where TPriorities : struct, IPropertyMap<int, int>
+    private static void AssertAgrees(IIndexedPriorityQueue<int, int, MinHeapOrder<int>> keyed)
     {
         var random = new Random(Seed);
         var model = new IndexedHeap<int, MinHeapOrder<int>>(Keys);
@@ -123,8 +120,8 @@ public sealed class KeyedIndexedHeapTests
 
     private static Dictionary<string, int> Dijkstra(List<(string From, string To, int Weight)> edges)
     {
-        var heap = new KeyedIndexedHeap<string, int, MinHeapOrder<int>, GrowableIndexedBuffer<string>, HashVertexMap<string, int>, HashVertexMap<string, int>>(
-            new(), new(), new());
+        var heap = new ComposedIndexedHeap<string, int, MinHeapOrder<int>, BinaryHeapIndex, GrowableIndexedBuffer<(string Key, int Priority)>, HashVertexMap<string, int>, HoleSift>(
+            default, new(), new());
         var settled = new Dictionary<string, int>();
         heap.Push("v0", 0);
 
@@ -170,14 +167,5 @@ public sealed class KeyedIndexedHeapTests
         }
 
         return distances;
-    }
-
-    private readonly struct IndexVertices(int count) : IDenseVertices<int>
-    {
-        public int Count => count;
-
-        public int VertexAt(int index) => index;
-
-        public int IndexOf(int vertex) => vertex;
     }
 }

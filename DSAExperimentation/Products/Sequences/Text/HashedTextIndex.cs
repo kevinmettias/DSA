@@ -1,5 +1,5 @@
+using DSAExperimentation.Products.Sequences.Searching;
 using DSAExperimentation.Products.Sequences.Substrings;
-using DSAExperimentation.Values;
 
 namespace DSAExperimentation.Products.Sequences.Text;
 
@@ -38,21 +38,15 @@ public sealed class HashedTextIndex : ICountingSubstringIndex, ILocatingSubstrin
     /// <inheritdoc/>
     public SubstringOccurrence FindLongestRepeat()
     {
-        var (shortest, longest, best) = (1, _text.Length - 1, SubstringOccurrence.Empty);
+        var best = SubstringOccurrence.Empty;
+        var lengths = new SearchRange<int>(1, _text.Length);
 
-        while (shortest <= longest)
+        while (lengths.IsOpen)
         {
-            var length = shortest + ((longest - shortest) / AlgorithmConstants.HalvingFactor);
-
-            if (TryRepeatOfLength(length, out var start))
-            {
-                best = new(start, length);
-                shortest = length + 1;
-            }
-            else
-            {
-                longest = length - 1;
-            }
+            var length = lengths.Middle;
+            var isRepeated = TryRepeatOfLength(length, out var start);
+            best = isRepeated ? new(start, length) : best;
+            lengths = lengths.Narrowed(length, !isRepeated);
         }
 
         return best;

@@ -1,11 +1,11 @@
+using DSAExperimentation.Relations.Orders.PriorityQueues.Indexed;
 using DSAExperimentation.Relations.Orders.PriorityQueues;
 using DSAExperimentation.Tests.Relations.Graphs.Fixtures;
 
-namespace DSAExperimentation.Tests.Relations.Orders.PriorityQueues;
+namespace DSAExperimentation.Tests.Relations.Orders.PriorityQueues.Indexed;
 
-// The decrease-key queue's laws (IIndexedPriorityQueue; program S, S2), held by both sides of its key
-// identity dimension: IndexedHeap (dense int keys, arrays) under both orders, and KeyedIndexedHeap over
-// hashed and over stamped dense maps. A present key is refused by Push and an absent one by Update and
+// The decrease-key queue's laws (IIndexedPriorityQueue; program S, S2), held by every queue the family declares:
+// the dense heap, the ordinary heap over a buffer that knows where its keys are, the scan, and an ordered set. A present key is refused by Push and an absent one by Update and
 // PriorityOf; under random pushes, updates, pops and lookups each answers as a dictionary of priorities
 // does - every pop a key of the best priority held - and Clear empties it for reuse.
 public abstract class IndexedPriorityQueueContractTests<TQueue, TOrder>

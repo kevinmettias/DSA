@@ -22,7 +22,11 @@ public sealed class ProgramVLayoutTests
 
     // A deque is a circular buffer open at both ends: it is the buffer, not something that uses one, and
     // its subclasses only choose whether the buffer may grow.
-    private static readonly string[] SharedBases = ["CircularBuffer"];
+    //
+    // A node of a binary tree is a value and two children before anything else is kept in it, and a color or a priority is
+    // what a balance adds. The loops over nodes are written once for every node class, and there a field of a base class is
+    // read directly where a member of an interface is looked up each time.
+    private static readonly string[] SharedBases = ["CircularBuffer", "BinaryNode", "ColoredNode", "PriorityNode"];
 
     // A name that ends in a field of study, alone or as the holder of that field's facts. A file or a type
     // named this way says which subject its content came from, not what it is.

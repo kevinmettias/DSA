@@ -23,8 +23,6 @@ public sealed class ComposedOrderStatisticTree<TValue, TComparer, TBalance, TAug
     where TBalance : struct, ISearchTreeBalance
     where TAugment : struct, ICountingAugmentation<TValue, TSummary>
 {
-    private const string CountsDisagreeMessage = "The augmentation's counts disagree with the tree's shape.";
-
     private readonly TComparer _comparer;
 
     /// <inheritdoc/>
@@ -62,29 +60,7 @@ public sealed class ComposedOrderStatisticTree<TValue, TComparer, TBalance, TAug
     public TValue Select(int rank)
     {
         RequireMemberRank(rank);
-        var node = Tree.Root;
-
-        while (node is not null)
-        {
-            var below = CountOf(node.Left);
-
-            if (rank == below)
-            {
-                return node.Value;
-            }
-
-            if (rank < below)
-            {
-                node = node.Left;
-            }
-            else
-            {
-                rank -= below + 1;
-                node = node.Right;
-            }
-        }
-
-        throw new InvalidOperationException(CountsDisagreeMessage);
+        return SearchTreeDescent.AtRank<SearchTreeNode<TValue, TSummary>, TValue, SummaryCount>(Tree.Root, rank).Value;
     }
 
     private void RequireMemberRank(int rank)
@@ -96,26 +72,12 @@ public sealed class ComposedOrderStatisticTree<TValue, TComparer, TBalance, TAug
     }
 
     /// <inheritdoc/>
-    public int RankOf(TValue value)
+    public int RankOf(TValue value) =>
+        SearchTreeDescent.RankOf<SearchTreeNode<TValue, TSummary>, TValue, TComparer, SummaryCount>(Tree.Root, value, _comparer);
+
+    private readonly struct SummaryCount : ISubtreeCount<SearchTreeNode<TValue, TSummary>>
     {
-        var rank = 0;
-        var node = Tree.Root;
-
-        while (node is not null)
-        {
-            if (_comparer.Compare(value, node.Value) <= 0)
-            {
-                node = node.Left;
-                continue;
-            }
-
-            rank += CountOf(node.Left) + 1;
-            node = node.Right;
-        }
-
-        return rank;
+        public static int CountOf(SearchTreeNode<TValue, TSummary>? subtree) =>
+            TAugment.CountOf(SearchTreeRotator<TValue, TSummary, TBalance, TAugment>.SummaryOf(subtree));
     }
-
-    private static int CountOf(SearchTreeNode<TValue, TSummary>? node) =>
-        TAugment.CountOf(SearchTreeRotator<TValue, TSummary, TBalance, TAugment>.SummaryOf(node));
 }

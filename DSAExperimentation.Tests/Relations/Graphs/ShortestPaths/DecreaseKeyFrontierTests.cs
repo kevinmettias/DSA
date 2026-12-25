@@ -3,26 +3,29 @@ using DSAExperimentation.Relations.Graphs;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps;
 using DSAExperimentation.Relations.Graphs.Properties;
 using DSAExperimentation.Relations.Graphs.ShortestPaths;
+using DSAExperimentation.Relations.Orders.PriorityQueues.Indexed;
 using DSAExperimentation.Relations.Orders.PriorityQueues;
 using DSAExperimentation.Tests.Relations.Graphs.Fixtures;
 
-using HashedFrontier = DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps.KeyedIndexedHeap<
+using HashedFrontier = DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps.ComposedIndexedHeap<
     int, int, DSAExperimentation.Relations.Orders.PriorityQueues.MinHeapOrder<int>,
-    DSAExperimentation.Products.Sequences.Arrays.GrowableIndexedBuffer<int>,
+    DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.BinaryHeapIndex,
+    DSAExperimentation.Products.Sequences.Arrays.GrowableIndexedBuffer<(int Key, int Priority)>,
     DSAExperimentation.Relations.Graphs.Properties.HashVertexMap<int, int>,
-    DSAExperimentation.Relations.Graphs.Properties.HashVertexMap<int, int>>;
+    DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps.HoleSift>;
 using IntEdges = DSAExperimentation.Relations.Graphs.ListEdges<int, int>;
-using StampedFrontier = DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps.KeyedIndexedHeap<
+using StampedFrontier = DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps.ComposedIndexedHeap<
     int, int, DSAExperimentation.Relations.Orders.PriorityQueues.MinHeapOrder<int>,
-    DSAExperimentation.Products.Sequences.Arrays.GrowableIndexedBuffer<int>,
+    DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.BinaryHeapIndex,
+    DSAExperimentation.Products.Sequences.Arrays.GrowableIndexedBuffer<(int Key, int Priority)>,
     DSAExperimentation.Relations.Graphs.Properties.StampedDenseVertexMap<int, int, DSAExperimentation.Tests.Relations.Graphs.Fixtures.ArrayVertices<int>>,
-    DSAExperimentation.Relations.Graphs.Properties.StampedDenseVertexMap<int, int, DSAExperimentation.Tests.Relations.Graphs.Fixtures.ArrayVertices<int>>>;
+    DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps.SwapSift>;
 
 namespace DSAExperimentation.Tests.Relations.Graphs.ShortestPaths;
 
 // Decrease-key Dijkstra with its frontier as a dimension (program S, S7). On random directed graphs, zero
 // weights and ties included, every IIndexedPriorityQueue keyed by the universe's index - IndexedHeap, and
-// KeyedIndexedHeap over hashed and over stamped dense maps - gives the distances the lazy Dijkstra gives,
+// ComposedIndexedHeap over hashed and over stamped dense maps - gives the distances the lazy Dijkstra gives,
 // an independent search with a stale-entry skip and no decrease-key, as does the closed form over a fresh
 // IndexedHeap; distances are unique, so the order equal priorities pop in cannot matter. A frontier the
 // search leaves empty is reused for every source of a graph, and one already holding a key is refused.
@@ -48,8 +51,8 @@ public sealed partial class DecreaseKeyFrontierTests
 
             AssertSameDistances(expected, ShortestPath.DijkstraByDecreaseKey<IntGraph, ArrayVertices<int>, int, IntEdges, int>(weighted, Universe, source));
             AssertSameDistances(expected, Search(weighted, source, new IndexedHeap<int, MinHeapOrder<int>>(VertexCount)));
-            AssertSameDistances(expected, Search(weighted, source, new HashedFrontier(new(), new(), new())));
-            AssertSameDistances(expected, Search(weighted, source, new StampedFrontier(new(), new(Universe), new(Universe))));
+            AssertSameDistances(expected, Search(weighted, source, new HashedFrontier(default, new(), new())));
+            AssertSameDistances(expected, Search(weighted, source, new StampedFrontier(default, new(), new(Universe))));
         }
     }
 
@@ -58,7 +61,7 @@ public sealed partial class DecreaseKeyFrontierTests
     {
         var weighted = new IntGraph(RandomGraph(new Random(Seed + 1)));
         var indexed = new IndexedHeap<int, MinHeapOrder<int>>(VertexCount);
-        var stamped = new StampedFrontier(new(), new(Universe), new(Universe));
+        var stamped = new StampedFrontier(default, new(), new(Universe));
 
         for (var source = 0; source < VertexCount; source++)
         {
@@ -75,7 +78,7 @@ public sealed partial class DecreaseKeyFrontierTests
     public void AFrontierAlreadyHoldingAKey_IsRefused()
     {
         var weighted = new IntGraph(RandomGraph(new Random(Seed + 2)));
-        var frontier = new HashedFrontier(new(), new(), new());
+        var frontier = new HashedFrontier(default, new(), new());
         frontier.Push(1, 0);
 
         Assert.Throws<ArgumentException>(() => Search(weighted, 0, frontier));

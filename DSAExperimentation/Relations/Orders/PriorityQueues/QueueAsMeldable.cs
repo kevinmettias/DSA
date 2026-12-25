@@ -31,12 +31,7 @@ public sealed class QueueAsMeldable<Element, TOrder, TQueue> : IMeldablePriority
     /// <inheritdoc/>
     public void Meld(QueueAsMeldable<Element, TOrder, TQueue> other)
     {
-        ArgumentNullException.ThrowIfNull(other);
-
-        if (ReferenceEquals(other, this))
-        {
-            throw new ArgumentException(QueueWorkspace.SelfMeldMessage, nameof(other));
-        }
+        QueueWorkspace.RequireAnother(this, other);
 
         if (other._queue.Count > _queue.Count)
         {

@@ -3,6 +3,7 @@ using DSAExperimentation.Relations.Graphs;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps;
 using DSAExperimentation.Relations.Graphs.Properties;
 using DSAExperimentation.Relations.Graphs.Searching;
+using DSAExperimentation.Relations.Orders.PriorityQueues.Indexed;
 using DSAExperimentation.Relations.Orders.PriorityQueues;
 
 namespace DSAExperimentation.Relations.Graphs.Paths;
@@ -27,9 +28,9 @@ namespace DSAExperimentation.Relations.Graphs.Paths;
 // The frontier is a strategy surface (program S, S2): the search is written once against
 // IIndexedPriorityQueue and a keying that turns a vertex into its frontier key. The dense overloads key by
 // the universe's index over IndexedHeap, as before, and the dense frontier form (S7) over any queue keyed
-// by that index - a KeyedIndexedHeap on stamped dense maps, say, cleared in O(1) between searches;
+// by that index - a ComposedIndexedHeap over stamped positions, say, cleared in O(1) between searches;
 // FromSourceByKey keys a vertex by itself, so a graph whose vertices have no dense numbering runs over a
-// KeyedIndexedHeap on hashed maps, or any other implementation of the contract.
+// ComposedIndexedHeap over hashed positions, or any other implementation of the contract.
 /// <summary>Single-source best path values over a selective semiring: shortest, widest or reachable, by one search.</summary>
 public static class SemiringPathSearch
 {
@@ -134,7 +135,7 @@ public static class SemiringPathSearch
     }
 
     // The keyed form (S2): no universe; each vertex is its own frontier key, so the frontier is any
-    // IIndexedPriorityQueue over vertices - a KeyedIndexedHeap on hashed maps for a vertex type with no dense
+    // IIndexedPriorityQueue over vertices - a ComposedIndexedHeap over hashed positions for a vertex type with no dense
     // numbering. The workspace rule applies as for the dense form: the frontier starts empty and the map
     // with no value set, and on return the frontier is empty again.
     /// <summary>

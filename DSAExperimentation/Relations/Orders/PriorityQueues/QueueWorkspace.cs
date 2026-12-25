@@ -20,6 +20,17 @@ internal static class QueueWorkspace
         }
     }
 
+    // Refuses to meld a queue with nothing or with itself.
+    internal static void RequireAnother(object queue, object other)
+    {
+        ArgumentNullException.ThrowIfNull(other);
+
+        if (ReferenceEquals(other, queue))
+        {
+            throw new ArgumentException(SelfMeldMessage, nameof(other));
+        }
+    }
+
     // Refuses a position outside a heap's complete tree, which ICompleteTreeHeap.ElementAt reads.
     internal static void RequirePosition(int position, int count)
     {

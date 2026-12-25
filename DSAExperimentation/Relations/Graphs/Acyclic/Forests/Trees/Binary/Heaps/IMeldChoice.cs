@@ -6,19 +6,21 @@ namespace DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Heaps
 // is back. The leftist heap descends right and swaps by rank, the skew heap descends right and swaps
 // always, and the randomized heap tosses a coin and repairs nothing.
 //
-// A third difference is not here, because the contract leaves it open: the three dedicated heaps do not all
-// pass the same tree first on a push, which is what decides two elements of equal priority, and IPriorityQueue
-// says in its own words that the order within one priority is each implementation's to choose.
-//
 // Both are instance members, not static ones as a priority order's are, because a choice may keep state:
 // the coin is one generator carried from merge to merge, and copying it would repeat its sequence. A heap
 // therefore holds its choice and hands it to the merge by reference. A choice with no state is a struct
 // with no fields, which costs nothing to hold or to pass.
 /// <summary>Which child a merge descends into, and what it repairs on the way back up.</summary>
-/// <typeparam name="TNode">The node type the merge walks.</typeparam>
-public interface IMeldChoice<TNode>
-    where TNode : class
+/// <typeparam name="TNode">The node the merge walks, which holds what the repair reads.</typeparam>
+/// <typeparam name="TElement">The element a node holds.</typeparam>
+public interface IMeldChoice<TNode, TElement>
+    where TNode : BinaryNode<TNode, TElement>
 {
+    /// <summary>Makes a node of the kind this choice repairs.</summary>
+    /// <param name="value">The element it holds.</param>
+    /// <returns>The node, without children.</returns>
+    static abstract TNode NodeOf(TElement value);
+
     /// <summary>Chooses the child the rest of the merge goes into, for the node about to be descended.</summary>
     /// <returns>true to descend into the right child; false into the left.</returns>
     bool DescendsRight();

@@ -1,3 +1,5 @@
+using DSAExperimentation.Products.Sequences.Searching;
+
 namespace DSAExperimentation.Operations.Measures.Hypotheses;
 
 /// <summary>
@@ -41,21 +43,15 @@ public static class PacLearning
             enough = checked(enough * 2);
         }
 
-        while (enough - tooFew > 1)
-        {
-            var middle = tooFew + ((enough - tooFew) / 2);
+        var samples = new SearchRange<long>(tooFew + 1, enough);
 
-            if (LogFailureBound(middle, epsilon, vcDimension) > target)
-            {
-                tooFew = middle;
-            }
-            else
-            {
-                enough = middle;
-            }
+        while (samples.IsOpen)
+        {
+            var middle = samples.Middle;
+            samples = samples.Narrowed(middle, LogFailureBound(middle, epsilon, vcDimension) <= target);
         }
 
-        return enough;
+        return samples.First;
     }
 
     /// <summary>

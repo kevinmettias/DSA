@@ -1,6 +1,10 @@
+using DSAExperimentation.Products.Sequences.Arrays;
+using DSAExperimentation.Relations.Graphs;
+using DSAExperimentation.Relations.Graphs.Properties;
+using DSAExperimentation.Relations.Orders.PriorityQueues.Indexed;
 using DSAExperimentation.Relations.Orders.PriorityQueues;
 
-namespace DSAExperimentation.Tests.Relations.Orders.PriorityQueues;
+namespace DSAExperimentation.Tests.Relations.Orders.PriorityQueues.Indexed;
 
 // ScanIndexedQueue, the scanned queue, under the minimum order: each member once; the indexed priority queue's contract suite holds
 // the laws.
@@ -92,5 +96,6 @@ public sealed partial class ScanIndexedQueueTests
         return keys;
     }
 
-    private static IIndexedPriorityQueue<int, int, MinHeapOrder<int>> Build() => new ScanIndexedQueue<int, MinHeapOrder<int>>(Capacity);
+    private static IIndexedPriorityQueue<int, int, MinHeapOrder<int>> Build() => new ScanIndexedQueue<int, int, MinHeapOrder<int>, FixedIndexedBuffer<(int Key, int Priority)>, DenseVertexMap<int, int, DenseRangeVertices>>(
+            new(new (int, int)[Capacity]), new(new(Capacity)));
 }

@@ -24,7 +24,7 @@ public sealed class ExpiringSet<TKey> : IExpiringSet<TKey>
     private readonly HashMap<TKey, int> _expiryByKey = new();
     private readonly Products.Sequences.Deques.Queues.Queue<(TKey Key, int Expiry)> _livesByExpiry = new();
     private readonly int _timeToLive;
-    private int _latest = int.MinValue;
+    private ForwardTime _time = new();
 
     // How many lives the queue holds when the next start lets the ended ones go.
     private int _crowded = FewestCrowded;
@@ -44,7 +44,7 @@ public sealed class ExpiringSet<TKey> : IExpiringSet<TKey>
     /// <exception cref="ArgumentOutOfRangeException"><paramref name="now"/> is earlier than a time named before.</exception>
     public void Set(TKey key, int now)
     {
-        Advance(now);
+        _time.AdvanceTo(now);
         StartLife(key, now);
     }
 
@@ -55,7 +55,7 @@ public sealed class ExpiringSet<TKey> : IExpiringSet<TKey>
     /// <exception cref="ArgumentOutOfRangeException"><paramref name="now"/> is earlier than a time named before.</exception>
     public bool TryRenew(TKey key, int now)
     {
-        Advance(now);
+        _time.AdvanceTo(now);
 
         if (!_expiryByKey.TryGetValue(key, out var expiry) || expiry <= now)
         {
@@ -72,21 +72,9 @@ public sealed class ExpiringSet<TKey> : IExpiringSet<TKey>
     /// <exception cref="ArgumentOutOfRangeException"><paramref name="now"/> is earlier than a time named before.</exception>
     public int CountAlive(int now)
     {
-        Advance(now);
+        _time.AdvanceTo(now);
         LetEndedLivesGo(now);
         return _expiryByKey.Count;
-    }
-
-    // Time runs forwards: a call naming an earlier moment than one before it is the caller's bug, and
-    // the queue's expiry order depends on it.
-    private void Advance(int now)
-    {
-        if (now < _latest)
-        {
-            throw new ArgumentOutOfRangeException(nameof(now), now, TimedConstants.TimeRunsBackwardsMessage);
-        }
-
-        _latest = now;
     }
 
     private void LetEndedLivesGo(int now)

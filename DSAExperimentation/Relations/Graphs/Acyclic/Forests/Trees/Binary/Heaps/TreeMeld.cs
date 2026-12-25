@@ -23,9 +23,9 @@ internal static class TreeMeld
     // Merges two heap-ordered trees and returns the root of the result; both arguments are consumed.
     internal static TNode? Merge<TNode, TElement, TOrder, TChoice>(
         TNode? left, TNode? right, ref TChoice choice, List<(TNode Node, bool Right)> path)
-        where TNode : class, IMeldNode<TNode, TElement>
+        where TNode : BinaryNode<TNode, TElement>
         where TOrder : struct, IHeapOrder<TElement>
-        where TChoice : struct, IMeldChoice<TNode>
+        where TChoice : struct, IMeldChoice<TNode, TElement>
     {
         path.Clear();
 

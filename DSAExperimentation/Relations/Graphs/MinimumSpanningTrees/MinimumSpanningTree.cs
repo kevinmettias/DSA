@@ -4,6 +4,7 @@ using DSAExperimentation.Relations.Graphs.Acyclic.Forests.DisjointSets;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps;
 using DSAExperimentation.Relations.Graphs.Properties;
 using DSAExperimentation.Relations.Graphs.Searching;
+using DSAExperimentation.Relations.Orders.PriorityQueues.Indexed;
 using DSAExperimentation.Relations.Orders.PriorityQueues;
 
 namespace DSAExperimentation.Relations.Graphs.MinimumSpanningTrees;

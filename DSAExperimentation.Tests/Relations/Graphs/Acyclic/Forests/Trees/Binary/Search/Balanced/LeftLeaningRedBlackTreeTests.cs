@@ -2,7 +2,7 @@ using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Search.Ba
 
 namespace DSAExperimentation.Tests.Relations.Graphs.Acyclic.Forests.Trees.Binary.Search.Balanced;
 
-// The review's search-tree family, the red-black configuration in its insert-only left-leaning form:
+// The review's search-tree family, the red-black configuration in its left-leaning form:
 // BST membership and the height bound every insertion order must respect.
 public sealed partial class LeftLeaningRedBlackTreeTests
 {

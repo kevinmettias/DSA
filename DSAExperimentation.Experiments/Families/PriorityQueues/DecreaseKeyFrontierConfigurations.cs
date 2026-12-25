@@ -1,9 +1,12 @@
 using DSAExperimentation.Experiments.Declarations;
+using DSAExperimentation.Products.Sequences.Arrays;
 using DSAExperimentation.Relations.Graphs;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps;
 using DSAExperimentation.Relations.Graphs.Adjacency;
+using DSAExperimentation.Relations.Graphs.Properties;
 using DSAExperimentation.Relations.Graphs.ShortestPaths;
+using DSAExperimentation.Relations.Orders.PriorityQueues.Indexed;
 using DSAExperimentation.Relations.Orders.PriorityQueues;
 
 namespace DSAExperimentation.Experiments.Families.PriorityQueues;
@@ -73,7 +76,7 @@ public static class DecreaseKeyFrontierConfigurations
     {
         /// <inheritdoc/>
         public static long Total(TreeHeapBinaryStrategy strategy, CompressedWeightedGraph<int> graph, int vertexCount) =>
-            DistanceTotal(graph, vertexCount, new IndexedTreeHeap<int, MinHeapOrder<int>, BinaryHeapIndex>(vertexCount, default));
+            DistanceTotal(graph, vertexCount, Composed<BinaryHeapIndex>(vertexCount, default));
     }
 
     /// <summary>The tree heap over the 4-ary shape strategy.</summary>
@@ -81,7 +84,7 @@ public static class DecreaseKeyFrontierConfigurations
     {
         /// <inheritdoc/>
         public static long Total(TreeHeapFourAryStrategy strategy, CompressedWeightedGraph<int> graph, int vertexCount) =>
-            DistanceTotal(graph, vertexCount, new IndexedTreeHeap<int, MinHeapOrder<int>, DaryHeapIndex>(vertexCount, new(FourAry)));
+            DistanceTotal(graph, vertexCount, Composed<DaryHeapIndex>(vertexCount, new(FourAry)));
     }
 
     /// <summary>The tree heap over the 16-ary shape strategy.</summary>
@@ -89,7 +92,7 @@ public static class DecreaseKeyFrontierConfigurations
     {
         /// <inheritdoc/>
         public static long Total(TreeHeapSixteenAryStrategy strategy, CompressedWeightedGraph<int> graph, int vertexCount) =>
-            DistanceTotal(graph, vertexCount, new IndexedTreeHeap<int, MinHeapOrder<int>, DaryHeapIndex>(vertexCount, new(SixteenAry)));
+            DistanceTotal(graph, vertexCount, Composed<DaryHeapIndex>(vertexCount, new(SixteenAry)));
     }
 
     /// <summary>The scanned queue strategy.</summary>
@@ -97,8 +100,14 @@ public static class DecreaseKeyFrontierConfigurations
     {
         /// <inheritdoc/>
         public static long Total(ScanStrategy strategy, CompressedWeightedGraph<int> graph, int vertexCount) =>
-            DistanceTotal(graph, vertexCount, new ScanIndexedQueue<int, MinHeapOrder<int>>(vertexCount));
+            DistanceTotal(graph, vertexCount, new ScanIndexedQueue<int, int, MinHeapOrder<int>, FixedIndexedBuffer<(int Key, int Priority)>, DenseVertexMap<int, int, DenseRangeVertices>>(
+                new(new (int, int)[vertexCount]), new(new(vertexCount))));
     }
+
+    private static ComposedIndexedHeap<int, int, MinHeapOrder<int>, TTree, FixedIndexedBuffer<(int Key, int Priority)>, DenseVertexMap<int, int, DenseRangeVertices>, SwapSift>
+        Composed<TTree>(int keys, TTree tree)
+        where TTree : struct, ICompleteTreeIndex =>
+        new(tree, new(new (int, int)[keys]), new(new(keys)));
 
     // Dijkstra from vertex 0 with the given frontier, every reached vertex's distance summed.
     private static long DistanceTotal<TFrontier>(CompressedWeightedGraph<int> graph, int vertexCount, TFrontier frontier)

@@ -1,5 +1,3 @@
-using DSAExperimentation.Transitions.Retention.Expiry;
-
 namespace DSAExperimentation.Transitions.Scheduling.Deadlines;
 
 // A deadline schedule in nothing but a list (program S; the problem-minimal arm of IDeadlineQueue): scheduling appends,
@@ -13,7 +11,7 @@ public sealed class ScanDeadlineQueue<TItem> : IDeadlineQueue<TItem>
     private const int NoEntry = -1;
 
     private readonly List<(TItem Item, int Deadline)> _entries = [];
-    private int _latest = int.MinValue;
+    private ForwardTime _time = new();
 
     /// <inheritdoc/>
     public int Count => _entries.Count;
@@ -21,14 +19,14 @@ public sealed class ScanDeadlineQueue<TItem> : IDeadlineQueue<TItem>
     /// <inheritdoc/>
     public void Schedule(TItem item, int deadline, int now)
     {
-        Advance(now);
+        _time.AdvanceTo(now);
         _entries.Add((item, deadline));
     }
 
     /// <inheritdoc/>
     public bool TryTake(int now, out TItem item)
     {
-        Advance(now);
+        _time.AdvanceTo(now);
         var earliest = EarliestPosition();
 
         if (earliest == NoEntry || _entries[earliest].Deadline > now)
@@ -64,15 +62,5 @@ public sealed class ScanDeadlineQueue<TItem> : IDeadlineQueue<TItem>
         }
 
         return earliest;
-    }
-
-    private void Advance(int now)
-    {
-        if (now < _latest)
-        {
-            throw new ArgumentOutOfRangeException(nameof(now), now, TimedConstants.TimeRunsBackwardsMessage);
-        }
-
-        _latest = now;
     }
 }

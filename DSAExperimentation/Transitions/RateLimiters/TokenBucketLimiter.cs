@@ -29,24 +29,13 @@ public sealed class TokenBucketLimiter(int burst, int unitsPerToken) : ITokenBuc
 
     private int _tokens = burst;
     private int _unitsTowardsToken;
-    private int _latest;
-    private bool _started;
+    private ForwardTime _time = new();
 
     /// <inheritdoc/>
     public bool TryAdmit(int now)
     {
-        if (_started && now < _latest)
-        {
-            throw new ArgumentOutOfRangeException(nameof(now), now, RateLimiterMessages.TimeRunsBackwards);
-        }
-
-        if (_started)
-        {
-            Refill(now);
-        }
-
-        _started = true;
-        _latest = now;
+        // At the first event the bucket is full, and a full one gains nothing however long it waited.
+        Refill(now - (long)_time.AdvanceTo(now));
 
         if (_tokens == 0)
         {
@@ -59,11 +48,11 @@ public sealed class TokenBucketLimiter(int burst, int unitsPerToken) : ITokenBuc
 
     // Whole tokens for every unitsPerToken units elapsed. Below the burst the remainder stays, so a
     // caller that polls more often than a token takes still earns one on schedule; when the burst caps
-    // the refill the remainder goes, since a full bucket earns nothing. The elapsed span is computed in
-    // long so a jump across the whole int range still refills.
-    private void Refill(int now)
+    // the refill the remainder goes, since a full bucket earns nothing. The elapsed span is a long, so a
+    // jump across the whole int range still refills.
+    private void Refill(long elapsed)
     {
-        var total = _unitsTowardsToken + (long)now - _latest;
+        var total = _unitsTowardsToken + elapsed;
         var gained = total / _unitsPerToken;
         _unitsTowardsToken = (int)(total % _unitsPerToken);
 

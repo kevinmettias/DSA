@@ -1,5 +1,5 @@
+using DSAExperimentation.Products.Sequences.Searching;
 using DSAExperimentation.Relations.Maps.Bitwise;
-using DSAExperimentation.Values;
 
 namespace DSAExperimentation.Relations.Orders.BitPatternSets;
 
@@ -14,44 +14,30 @@ internal static class BitPatternRuns
     // The first index whose value, as unsigned, is at least the target.
     public static int LowerBound(List<int> values, uint target)
     {
-        var (low, high) = (0, values.Count);
+        var indices = new SearchRange<int>(0, values.Count);
 
-        while (low < high)
+        while (indices.IsOpen)
         {
-            var middle = low + ((high - low) / AlgorithmConstants.HalvingFactor);
-
-            if ((uint)values[middle] < target)
-            {
-                low = middle + 1;
-            }
-            else
-            {
-                high = middle;
-            }
+            var middle = indices.Middle;
+            indices = indices.Narrowed(middle, (uint)values[middle] >= target);
         }
 
-        return low;
+        return indices.First;
     }
 
     // The first index in [low, high) at which the bit is set; every value there shares the bits above it, so the unset
     // ones come first.
     public static int FirstWithBit(List<int> values, int low, int high, int bit)
     {
-        while (low < high)
-        {
-            var middle = low + ((high - low) / AlgorithmConstants.HalvingFactor);
+        var indices = new SearchRange<int>(low, high);
 
-            if (BitOf(values[middle], bit) == 0)
-            {
-                low = middle + 1;
-            }
-            else
-            {
-                high = middle;
-            }
+        while (indices.IsOpen)
+        {
+            var middle = indices.Middle;
+            indices = indices.Narrowed(middle, BitOf(values[middle], bit) != 0);
         }
 
-        return low;
+        return indices.First;
     }
 
     // The index of the value whose XOR with the given one is largest, in a nonempty array: from the top bit down, the

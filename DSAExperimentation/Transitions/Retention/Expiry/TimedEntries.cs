@@ -3,109 +3,82 @@ using DSAExperimentation.Transitions.Scheduling.Deadlines;
 
 namespace DSAExperimentation.Transitions.Retention.Expiry;
 
-// The expiration family's shared machinery (the architecture review of 2026-12-04, its Mechanisms
-// family): a key-value map whose entries lapse a fixed time after their life was last renewed, with
-// the hash map holding the values and the deadline queue holding one entry per life so a purge takes
-// every lapsed life without scanning the map. TtlCache and IdleCache differ only in what renews a
-// life - a set alone, or a set or a successful read - so the store states both reads and each cache
-// decides which one its rule uses, instead of both carrying the same purge, saturated expiry and
-// stale-entry skip.
+// What a cache or a set of lapsing keys does when its lives wait in a deadline queue: each entry holds its value and the
+// moment it lapses, and every start of a life schedules the key. TtlCache, IdleCache and QueueExpirySet are this body; they
+// differ in what a value is and in which call starts a life again.
 //
-// Internal by design: the two caches are the stated configurations, and this is the body they share.
-// A renewal schedules a new life and overwrites the key's expiry; the earlier entry stays in the
-// queue as a stale entry the purge skips by comparing the recorded expiry with the map's current one.
-// Time is passed in, never read (§17.6c), and must not run backwards - the deadline queue enforces it.
-// An expiry saturates rather than wrapping.
-internal sealed class TimedEntries<TKey, TValue>
+// A deadline queue cannot move what it holds, so a life that was started again leaves its earlier turn behind. A turn that
+// comes up therefore ends its key only when the key's own moment has come too. A key's moment never moves earlier, so
+// whichever of its turns comes up first, the key goes in the same purge.
+//
+// Time is passed in, never read (§17.6c), and must not run backwards; the deadline queue refuses it. The queue may refuse a
+// deadline as well - a bucketed one refuses any beyond its horizon - so a life is scheduled before it is recorded, and a
+// refused one changes nothing.
+internal sealed class TimedEntries<TKey, TValue, TLives>(int timeToLive, TLives lives)
     where TKey : notnull
+    where TLives : IDeadlineQueue<TKey>
 {
-    private readonly HashMap<TKey, TValue> _values = new();
-    private readonly HashMap<TKey, int> _expiryByKey = new();
-    private readonly DeadlineQueue<Life> _lives = new();
-    private readonly int _timeToLive;
+    private readonly HashMap<TKey, (TValue Value, int Expiry)> _entries = new();
 
-    internal TimedEntries(int timeToLive) => _timeToLive = timeToLive;
-
-    // Reads a key's value without renewing its life: the TTL rule.
+    // Reads a key's value without starting its life again.
     internal bool TryGetValue(TKey key, int now, out TValue value)
     {
         Purge(now);
-        return _values.TryGetValue(key, out value);
+        var alive = _entries.TryGetValue(key, out var entry);
+        value = entry.Value;
+        return alive;
     }
 
-    // Reads a key's value and renews its life on a hit: the idle rule.
-    internal bool TryGetAndRenew(TKey key, int now, out TValue value)
+    // Reads a key's value and starts its life again when it is alive.
+    internal bool TryRenew(TKey key, int now, out TValue value)
     {
-        Purge(now);
-
-        if (!_values.TryGetValue(key, out value))
+        if (!TryGetValue(key, now, out value))
         {
             return false;
         }
 
-        Renew(key, now);
+        Start(key, value, now);
         return true;
     }
 
-    // Stores a value and starts (or restarts) its life now, whether or not it was alive.
+    // Stores a value and starts its key's life, whether or not the key was alive.
     internal void Set(TKey key, TValue value, int now)
     {
         Purge(now);
-        _values.Set(key, value);
-        Renew(key, now);
+        Start(key, value, now);
     }
 
-    // Counts the entries still alive now, letting every lapsed one go.
+    // Counts the entries alive now.
     internal int Count(int now)
     {
         Purge(now);
-        return _values.Count;
+        return _entries.Count;
     }
 
-    // Forgets every lapsed entry now, the explicit-cleanup form of the eviction-timing axis, and
-    // reports how many entries it forgot.
-    internal int PurgeNow(int now) => Purge(now);
-
-    // Forgets a key before its life would end, leaving its queued life to be skipped at purge.
-    internal bool Remove(TKey key)
+    // Lets every key go whose life has ended, and says how many went.
+    internal int Purge(int now)
     {
-        var removed = _values.TryRemove(key);
-        _expiryByKey.TryRemove(key);
-        return removed;
-    }
+        var gone = 0;
 
-    // Schedules a new life for a key and makes it the current one; an earlier queued life for the same
-    // key becomes stale, which the purge detects by the recorded expiry not matching.
-    private void Renew(TKey key, int now)
-    {
-        var expiry = ExpiryOf(now);
-        _expiryByKey.Set(key, expiry);
-        _lives.Schedule(new Life(key, expiry), expiry, now);
-    }
-
-    // Takes every life whose expiry has arrived and forgets its key, unless a later renewal replaced
-    // that life - the recorded expiry no longer matching is exactly the renewal case. Returns how many
-    // entries it forgot.
-    private int Purge(int now)
-    {
-        var forgotten = 0;
-
-        while (_lives.TryTake(now, out var life))
+        while (lives.TryTake(now, out var key))
         {
-            if (_expiryByKey.TryGetValue(life.Key, out var expiry) && expiry == life.Expiry)
+            if (_entries.TryGetValue(key, out var entry) && entry.Expiry <= now)
             {
-                _expiryByKey.TryRemove(life.Key);
-                _values.TryRemove(life.Key);
-                forgotten++;
+                _entries.TryRemove(key);
+                gone++;
             }
         }
 
-        return forgotten;
+        return gone;
     }
 
-    // An expiry saturates rather than wrapping: a time so close to the int's end that the life would
-    // overflow lives until the end of time instead of lapsing at once.
-    private int ExpiryOf(int now) => ExpiryTimes.After(now, _timeToLive);
+    // Lets a key go before its life ends; its turn in the queue will find nothing to end.
+    internal bool Remove(TKey key) => _entries.TryRemove(key);
 
-    private readonly record struct Life(TKey Key, int Expiry);
+    private void Start(TKey key, TValue value, int now)
+    {
+        var expiry = ExpiryTimes.After(now, timeToLive);
+        lives.Schedule(key, expiry, now);
+        _entries.Set(key, (value, expiry));
+    }
 }

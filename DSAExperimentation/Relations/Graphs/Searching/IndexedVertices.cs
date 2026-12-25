@@ -1,4 +1,5 @@
 using DSAExperimentation.Relations.Graphs.Properties;
+using DSAExperimentation.Relations.Orders.PriorityQueues.Indexed;
 using DSAExperimentation.Relations.Orders.PriorityQueues;
 
 namespace DSAExperimentation.Relations.Graphs.Searching;

@@ -10,14 +10,12 @@ namespace DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary;
 // SinglyLinkedListNode already establish.
 /// <summary>A mutable binary tree node holding a value and an optional left and right child.</summary>
 /// <param name="value">The node's initial value.</param>
-public sealed class BinaryTreeNode<TValue>(TValue value) : IBinaryChildLinks<BinaryTreeNode<TValue>>
+public sealed class BinaryTreeNode<TValue>(TValue value) : BinaryNode<BinaryTreeNode<TValue>, TValue>(value)
 {
-    /// <summary>The value this node holds.</summary>
-    public TValue Value { get; set; } = value;
-
-    /// <summary>The left child, or null when there is none.</summary>
-    public BinaryTreeNode<TValue>? Left { get; set; }
-
-    /// <summary>The right child, or null when there is none.</summary>
-    public BinaryTreeNode<TValue>? Right { get; set; }
+    /// <summary>The value this node holds, which anyone may replace.</summary>
+    public new TValue Value
+    {
+        get => base.Value;
+        set => base.Value = value;
+    }
 }

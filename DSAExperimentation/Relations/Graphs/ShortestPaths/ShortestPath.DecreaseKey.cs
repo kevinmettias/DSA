@@ -1,3 +1,4 @@
+using DSAExperimentation.Relations.Orders.PriorityQueues.Indexed;
 using System.Numerics;
 using DSAExperimentation.Relations.Graphs;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps;
@@ -17,7 +18,7 @@ namespace DSAExperimentation.Relations.Graphs.ShortestPaths;
 // for every Dijkstra here.
 //
 // The frontier is a dimension of its own (program S, S7): the second form takes any empty
-// IIndexedPriorityQueue keyed by the universe's index - IndexedHeap with its arrays, KeyedIndexedHeap with
+// IIndexedPriorityQueue keyed by the universe's index - IndexedHeap with its arrays, ComposedIndexedHeap with
 // its per-key state in caller-chosen property maps - and the first is that form closed over a fresh
 // IndexedHeap, as it always was.
 public static partial class ShortestPath

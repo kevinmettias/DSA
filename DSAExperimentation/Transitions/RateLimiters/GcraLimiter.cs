@@ -14,9 +14,10 @@ public sealed class GcraLimiter : ITokenBucketLimiter
 
     private readonly long _unitsPerToken;
     private readonly long _tolerance;
-    private long _theoreticalArrival;
-    private int _latest;
-    private bool _started;
+
+    // Before the first event nothing is owed: the time lies as far back as leaves room for the tolerance.
+    private long _theoreticalArrival = long.MinValue / 2;
+    private ForwardTime _time = new();
 
     /// <summary>Creates a limiter that admits a burst at once and then one event per interval.</summary>
     /// <param name="burst">The most events admitted at once, at least 1.</param>
@@ -40,20 +41,14 @@ public sealed class GcraLimiter : ITokenBucketLimiter
     /// <inheritdoc/>
     public bool TryAdmit(int now)
     {
-        if (_started && now < _latest)
-        {
-            throw new ArgumentOutOfRangeException(nameof(now), now, RateLimiterMessages.TimeRunsBackwards);
-        }
+        _time.AdvanceTo(now);
 
-        var arrival = _started ? _theoreticalArrival : now;
-        (_latest, _started) = (now, true);
-
-        if (now < arrival - _tolerance)
+        if (now < _theoreticalArrival - _tolerance)
         {
             return false;
         }
 
-        _theoreticalArrival = Math.Max(arrival, now) + _unitsPerToken;
+        _theoreticalArrival = Math.Max(_theoreticalArrival, now) + _unitsPerToken;
         return true;
     }
 }

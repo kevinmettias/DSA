@@ -1,4 +1,4 @@
-using DSAExperimentation.Values;
+using DSAExperimentation.Products.Sequences.Searching;
 
 namespace DSAExperimentation.Relations.Orders.Frontiers;
 
@@ -49,23 +49,15 @@ public sealed class StaircaseFrontier : IParetoFrontier<(int X, int Y)>
     // The first stair whose X exceeds x, or Count: a binary search over the stairs' rising X.
     private int FirstWithXAbove(int x)
     {
-        var (low, high) = (0, _stairs.Count);
+        var stairs = new SearchRange<int>(0, _stairs.Count);
 
-        while (low < high)
+        while (stairs.IsOpen)
         {
-            var middle = low + ((high - low) / AlgorithmConstants.HalvingFactor);
-
-            if (_stairs[middle].X <= x)
-            {
-                low = middle + 1;
-            }
-            else
-            {
-                high = middle;
-            }
+            var middle = stairs.Middle;
+            stairs = stairs.Narrowed(middle, _stairs[middle].X > x);
         }
 
-        return low;
+        return stairs.First;
     }
 
     // The first stair whose X is at least x: the stair just before the first with X above x, when its X is x itself.

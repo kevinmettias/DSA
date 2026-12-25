@@ -1,6 +1,7 @@
 using DSAExperimentation.Benchmarks.ProblemSolutions;
 using DSAExperimentation.Learning.Model;
 using DSAExperimentation.Products.Sequences.Searching;
+using DSAExperimentation.Products.Sequences.Sorted;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Search.Balanced;
 
 namespace DSAExperimentation.Learning.Concepts;
@@ -101,6 +102,7 @@ internal sealed record OrderedSet : Concept
     // searched by bisection, which drops the tree's nodes, links and rebalancing. The closest-nodes experiment
     // is the evidence: it flattens a search tree to its sorted order once and bisects it per query, against a
     // rescan per query; a per-query tree descent is the arm it lacks, which waits for the measurement round.
+    // SortedArraySet is the ordered set that this leaves: every question it answers is a bisection.
     public static SpecializationRecord ToLowerBoundSearch { get; } = new(
         RelationshipEnd.Concept(typeof(OrderedSet)),
         RelationshipEnd.Concept(typeof(LowerBoundSearch)),
@@ -109,6 +111,7 @@ internal sealed record OrderedSet : Concept
                 RelationshipEnd.LibraryType(typeof(AvlTree<>)),
                 RelationshipEnd.LibraryType(typeof(Treap<>)),
                 RelationshipEnd.LibraryType(typeof(LeftLeaningRedBlackTree<>)),
+                RelationshipEnd.LibraryType(typeof(SortedArraySet<>)),
             ],
             [RelationshipEnd.LibraryType(typeof(BinarySearch))]),
         typeof(ClosestNodesQueriesInABinarySearchTreeBenchmarks),

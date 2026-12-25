@@ -37,7 +37,7 @@ public sealed class ComposedSearchTree<TValue, TComparer, TBalance, TAugment, TS
     internal SearchTreeNode<TValue, TSummary>? Root { get; private set; }
 
     // The longest root-to-leaf path in nodes, by a walk: zero for an empty tree.
-    internal int Height => HeightOf(Root);
+    internal int Height => SearchTreeExtremes.HeightOf(Root);
 
     /// <summary>Creates an empty tree over an order and a balance policy.</summary>
     /// <param name="comparer">The order the tree keeps.</param>
@@ -61,24 +61,7 @@ public sealed class ComposedSearchTree<TValue, TComparer, TBalance, TAugment, TS
     }
 
     /// <inheritdoc/>
-    public bool Has(TValue value)
-    {
-        var node = Root;
-
-        while (node is not null)
-        {
-            var order = _comparer.Compare(value, node.Value);
-
-            if (order == 0)
-            {
-                return true;
-            }
-
-            node = order < 0 ? node.Left : node.Right;
-        }
-
-        return false;
-    }
+    public bool Has(TValue value) => SearchTreeDescent.Find(Root, value, _comparer) is not null;
 
     /// <inheritdoc/>
     public bool TryDelete(TValue value)
@@ -94,33 +77,10 @@ public sealed class ComposedSearchTree<TValue, TComparer, TBalance, TAugment, TS
     }
 
     /// <inheritdoc/>
-    public bool TryGetMinimum(out TValue value) => TryRead(SearchTreeExtremes.Leftmost(Root), out value);
+    public bool TryGetMinimum(out TValue value) => SearchTreeExtremes.TryLeast(Root, out value);
 
     /// <inheritdoc/>
-    public bool TryGetMaximum(out TValue value) => TryRead(SearchTreeExtremes.Rightmost(Root), out value);
-
-    private static bool TryRead(SearchTreeNode<TValue, TSummary>? node, out TValue value)
-    {
-        if (node is null)
-        {
-            // The TryGet contract: value means nothing when this returns false.
-            value = default!;
-            return false;
-        }
-
-        value = node.Value;
-        return true;
-    }
-
-    private static int HeightOf(SearchTreeNode<TValue, TSummary>? node)
-    {
-        if (node is null)
-        {
-            return 0;
-        }
-
-        return 1 + Math.Max(HeightOf(node.Left), HeightOf(node.Right));
-    }
+    public bool TryGetMaximum(out TValue value) => SearchTreeExtremes.TryGreatest(Root, out value);
 
     private SearchTreeNode<TValue, TSummary> Insert(SearchTreeNode<TValue, TSummary>? node, TValue value, out bool added)
     {

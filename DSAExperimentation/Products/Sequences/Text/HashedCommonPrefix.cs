@@ -1,5 +1,5 @@
+using DSAExperimentation.Products.Sequences.Searching;
 using DSAExperimentation.Products.Sequences.Substrings;
-using DSAExperimentation.Values;
 
 namespace DSAExperimentation.Products.Sequences.Text;
 
@@ -30,22 +30,16 @@ public sealed class HashedCommonPrefix : ICommonPrefixQueries
     {
         RangeBounds.ValidateIndex(firstSuffix, Length, CommonPrefixConstants.PositionMessage);
         RangeBounds.ValidateIndex(secondSuffix, Length, CommonPrefixConstants.PositionMessage);
-        var (shared, unshared) = (0, Length - Math.Max(firstSuffix, secondSuffix) + 1);
 
-        while (unshared - shared > 1)
+        // The first length at which they differ is one past the longest that they share.
+        var lengths = new SearchRange<int>(1, Length - Math.Max(firstSuffix, secondSuffix) + 1);
+
+        while (lengths.IsOpen)
         {
-            var middle = shared + ((unshared - shared) / AlgorithmConstants.HalvingFactor);
-
-            if (_hash.Hash(firstSuffix, middle) == _hash.Hash(secondSuffix, middle))
-            {
-                shared = middle;
-            }
-            else
-            {
-                unshared = middle;
-            }
+            var middle = lengths.Middle;
+            lengths = lengths.Narrowed(middle, _hash.Hash(firstSuffix, middle) != _hash.Hash(secondSuffix, middle));
         }
 
-        return shared;
+        return lengths.First - 1;
     }
 }

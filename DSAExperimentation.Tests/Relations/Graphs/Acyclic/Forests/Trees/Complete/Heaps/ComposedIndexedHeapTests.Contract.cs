@@ -1,12 +1,16 @@
+using DSAExperimentation.Products.Sequences.Arrays;
+using DSAExperimentation.Relations.Graphs;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps;
+using DSAExperimentation.Relations.Graphs.Properties;
+using DSAExperimentation.Relations.Orders.PriorityQueues.Indexed;
 using DSAExperimentation.Relations.Orders.PriorityQueues;
 
 namespace DSAExperimentation.Tests.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps;
 
-// IndexedTreeHeap, the general tree heap over a 3-ary shape, under the minimum order: each member once; the indexed priority queue's contract suite holds
-// the laws.
-public sealed partial class IndexedTreeHeapTests
+// The composed indexed heap over a 3-ary shape and an array of positions, under the minimum order: each member once; the
+// indexed priority queue's contract suite holds the laws.
+public sealed partial class ComposedIndexedHeapTests
 {
     private const int Capacity = 8;
 
@@ -94,5 +98,7 @@ public sealed partial class IndexedTreeHeapTests
         return keys;
     }
 
-    private static IIndexedPriorityQueue<int, int, MinHeapOrder<int>> Build() => new IndexedTreeHeap<int, MinHeapOrder<int>, DaryHeapIndex>(Capacity, new(3));
+    private static IIndexedPriorityQueue<int, int, MinHeapOrder<int>> Build() =>
+        new ComposedIndexedHeap<int, int, MinHeapOrder<int>, DaryHeapIndex, FixedIndexedBuffer<(int Key, int Priority)>,
+            DenseVertexMap<int, int, DenseRangeVertices>, HoleSift>(new(3), new(new (int, int)[Capacity]), new(new(Capacity)));
 }

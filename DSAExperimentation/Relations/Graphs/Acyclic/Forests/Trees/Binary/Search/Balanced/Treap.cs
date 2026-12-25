@@ -12,19 +12,16 @@ namespace DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Searc
 // the expected height O(log n) for any insertion order; like BinarySearchTree, nothing enforces the
 // bound, and an adversarial priority stream could degrade it, which is the caller's precondition.
 //
-// Insert keeps the BST order by comparing and the heap order by rotating a child above its parent
-// when its priority is smaller; delete merges the two subtrees by priority. Both are recursive - a
-// tree of the expected height is shallow enough, as BinarySearchTree's own comment states for its
-// delete - and the rotations are the shared primitive's.
+// The steps are PriorityLinks', which the treaps that also keep a size or a largest end share. They are
+// recursive: a tree of the expected height is shallow enough.
 /// <summary>A search tree ordered by a comparer and kept balanced by random priorities, via shared rotations.</summary>
 /// <typeparam name="TValue">The value type, ordered by a comparer.</typeparam>
 public sealed class Treap<TValue> : IRemovableOrderedSet<TValue>
     where TValue : IComparable<TValue>
 {
     private readonly IComparer<TValue> _comparer;
-    private readonly Random _random;
-    private TreapNode? _root;
-    private int _count;
+    private readonly PriorityLinks<PlainNode, TValue, NothingKept> _links;
+    private PlainNode? _root;
 
     /// <summary>Creates an empty treap ordered by the value's own comparison, drawing priorities from a stream.</summary>
     /// <param name="random">The stream node priorities are drawn from.</param>
@@ -39,191 +36,49 @@ public sealed class Treap<TValue> : IRemovableOrderedSet<TValue>
     public Treap(IComparer<TValue> comparer, Random random)
     {
         _comparer = comparer;
-        _random = random;
+        _links = new(comparer, random);
     }
 
     /// <summary>The number of values in the treap.</summary>
-    public int Count => _count;
+    public int Count { get; private set; }
 
     /// <summary>Adds a value, unless the treap already holds one its comparer finds equal.</summary>
     /// <param name="value">The value to add.</param>
     public void Insert(TValue value)
     {
-        _root = Insert(_root, value, out var added);
-
-        if (added)
-        {
-            _count++;
-        }
+        _root = _links.Inserted(_root, value, out var added);
+        Count += added ? 1 : 0;
     }
 
     /// <summary>Tells whether the treap holds a value its comparer finds equal.</summary>
     /// <param name="value">The value to look for.</param>
     /// <returns>true when it is present; false otherwise.</returns>
-    public bool Has(TValue value)
-    {
-        var node = _root;
-
-        while (node is not null)
-        {
-            var order = _comparer.Compare(value, node.Value);
-
-            if (order == 0)
-            {
-                return true;
-            }
-
-            node = order < 0 ? node.Left : node.Right;
-        }
-
-        return false;
-    }
+    public bool Has(TValue value) => SearchTreeDescent.Find(_root, value, _comparer) is not null;
 
     /// <summary>Removes a value the comparer finds equal, keeping the remaining order and heap.</summary>
     /// <param name="value">The value to remove.</param>
     /// <returns>true when a value was removed; false when the treap held none.</returns>
     public bool TryDelete(TValue value)
     {
-        _root = Delete(_root, value, out var removed);
-
-        if (removed)
-        {
-            _count--;
-        }
-
+        _root = _links.Removed(_root, value, out var removed);
+        Count -= removed ? 1 : 0;
         return removed;
     }
 
-    // The BST insert, then the one rotation that restores the heap order when the new child outranks
-    // its parent - the subtree the rotation returns is the new root of this position.
-    private TreapNode Insert(TreapNode? node, TValue value, out bool added)
-    {
-        if (node is null)
-        {
-            added = true;
-            return new TreapNode(value, _random.Next());
-        }
-
-        var order = _comparer.Compare(value, node.Value);
-
-        if (order == 0)
-        {
-            added = false;
-            return node;
-        }
-
-        if (order < 0)
-        {
-            node.Left = Insert(node.Left, value, out added);
-
-            if (added && node.Left!.Priority < node.Priority)
-            {
-                return BinaryTreeRotations.RotateRight(node);
-            }
-        }
-        else
-        {
-            node.Right = Insert(node.Right, value, out added);
-
-            if (added && node.Right!.Priority < node.Priority)
-            {
-                return BinaryTreeRotations.RotateLeft(node);
-            }
-        }
-
-        return node;
-    }
-
-    private TreapNode? Delete(TreapNode? node, TValue value, out bool removed)
-    {
-        if (node is null)
-        {
-            removed = false;
-            return null;
-        }
-
-        var order = _comparer.Compare(value, node.Value);
-
-        if (order < 0)
-        {
-            node.Left = Delete(node.Left, value, out removed);
-            return node;
-        }
-
-        if (order > 0)
-        {
-            node.Right = Delete(node.Right, value, out removed);
-            return node;
-        }
-
-        removed = true;
-        return Merge(node.Left, node.Right);
-    }
-
-    // Joins two subtrees whose every left value precedes every right value, keeping the heap order:
-    // the smaller-priority root stands above and the other subtree merges into the side it belongs.
-    private static TreapNode? Merge(TreapNode? left, TreapNode? right)
-    {
-        if (left is null)
-        {
-            return right;
-        }
-
-        if (right is null)
-        {
-            return left;
-        }
-
-        if (left.Priority < right.Priority)
-        {
-            left.Right = Merge(left.Right, right);
-            return left;
-        }
-
-        right.Left = Merge(left, right.Left);
-        return right;
-    }
+    /// <inheritdoc/>
+    public bool TryGetMinimum(out TValue value) => SearchTreeExtremes.TryLeast(_root, out value);
 
     /// <inheritdoc/>
-    public bool TryGetMinimum(out TValue value)
-    {
-        var node = SearchTreeExtremes.Leftmost(_root);
+    public bool TryGetMaximum(out TValue value) => SearchTreeExtremes.TryGreatest(_root, out value);
 
-        if (node is null)
+    private sealed class PlainNode(TValue value) : PriorityNode<PlainNode, TValue>(value);
+
+    private readonly struct NothingKept : ISearchNodeKind<PlainNode, TValue>
+    {
+        public static PlainNode Leaf(TValue value) => new(value);
+
+        public static void Refresh(PlainNode node)
         {
-            // The TryGet contract: value means nothing when this returns false.
-            value = default!;
-            return false;
         }
-
-        value = node.Value;
-        return true;
-    }
-
-    /// <inheritdoc/>
-    public bool TryGetMaximum(out TValue value)
-    {
-        var node = SearchTreeExtremes.Rightmost(_root);
-
-        if (node is null)
-        {
-            // The TryGet contract: value means nothing when this returns false.
-            value = default!;
-            return false;
-        }
-
-        value = node.Value;
-        return true;
-    }
-
-    private sealed class TreapNode(TValue value, int priority) : IBinaryChildLinks<TreapNode>
-    {
-        public TValue Value { get; } = value;
-
-        public int Priority { get; } = priority;
-
-        public TreapNode? Left { get; set; }
-
-        public TreapNode? Right { get; set; }
     }
 }

@@ -1,6 +1,7 @@
 using DSAExperimentation.Operations.Semirings;
 using DSAExperimentation.Products.Sequences.Arrays;
 using DSAExperimentation.Relations.Graphs;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps;
 using DSAExperimentation.Relations.Graphs.Paths;
 using DSAExperimentation.Relations.Graphs.Properties;
@@ -13,10 +14,10 @@ namespace DSAExperimentation.Tests.Relations.Graphs.Paths;
 
 // The semiring search's frontier as a strategy surface (program S, S2): written once against
 // IIndexedPriorityQueue and a keying, it runs over a dense universe with IndexedHeap, as before, and keyed
-// by the vertices themselves with KeyedIndexedHeap on hashed maps, for vertices with no dense numbering.
+// by the vertices themselves with ComposedIndexedHeap on hashed maps, for vertices with no dense numbering.
 // On random graphs, the same graph read with string vertices finds, under min-plus and max-min, exactly the
 // values the dense search finds; a frontier that already holds a key is refused. The dense frontier form
-// (S7) runs keyed by the universe's index over a KeyedIndexedHeap on stamped dense maps, with the same
+// (S7) runs keyed by the universe's index over a ComposedIndexedHeap on stamped dense maps, with the same
 // frontier and a stamped best-value map reused for every graph, and finds the same values again; it too
 // refuses a frontier that already holds a key.
 public sealed partial class SemiringPathSearchByKeyTests
@@ -53,7 +54,7 @@ public sealed partial class SemiringPathSearchByKeyTests
         frontier.Push("v1", 0);
 
         Assert.Throws<ArgumentException>(() =>
-            SemiringPathSearch.FromSourceByKey<MinPlus<int>, NamedGraph, string, StringEdges, int, KeyedIndexedHeap<string, int, SemiringOrder<MinPlus<int>, int>, GrowableIndexedBuffer<string>, HashVertexMap<string, int>, HashVertexMap<string, int>>, HashVertexMap<string, int>>(
+            SemiringPathSearch.FromSourceByKey<MinPlus<int>, NamedGraph, string, StringEdges, int, ComposedIndexedHeap<string, int, SemiringOrder<MinPlus<int>, int>, BinaryHeapIndex, GrowableIndexedBuffer<(string Key, int Priority)>, HashVertexMap<string, int>, HoleSift>, HashVertexMap<string, int>>(
                 new NamedGraph([[], []]), "v0", frontier, new HashVertexMap<string, int>()));
     }
 
@@ -61,14 +62,14 @@ public sealed partial class SemiringPathSearchByKeyTests
     public void ADenseFrontierHoldingAKey_IsRefused()
     {
         // The graph has no edges, so the search would never push the held key itself.
-        var frontier = new KeyedIndexedHeap<int, int, SemiringOrder<MinPlus<int>, int>, GrowableIndexedBuffer<int>, HashVertexMap<int, int>, HashVertexMap<int, int>>(
-            new(), new(), new());
+        var frontier = new ComposedIndexedHeap<int, int, SemiringOrder<MinPlus<int>, int>, BinaryHeapIndex, GrowableIndexedBuffer<(int Key, int Priority)>, HashVertexMap<int, int>, HoleSift>(
+            default, new(), new());
         frontier.Push(1, 0);
         var edgeless = Enumerable.Range(0, VertexCount).Select(_ => new List<(int Weight, int Target)>()).ToArray();
 
         Assert.Throws<ArgumentException>(() =>
             SemiringPathSearch.FromSource<MinPlus<int>, IntGraph, ArrayVertices<int>, int, IntEdges, int,
-                KeyedIndexedHeap<int, int, SemiringOrder<MinPlus<int>, int>, GrowableIndexedBuffer<int>, HashVertexMap<int, int>, HashVertexMap<int, int>>,
+                ComposedIndexedHeap<int, int, SemiringOrder<MinPlus<int>, int>, BinaryHeapIndex, GrowableIndexedBuffer<(int Key, int Priority)>, HashVertexMap<int, int>, HoleSift>,
                 HashVertexMap<int, int>>(new IntGraph(edgeless), Universe, 0, frontier, new HashVertexMap<int, int>()));
     }
 
@@ -84,7 +85,7 @@ public sealed partial class SemiringPathSearchByKeyTests
             var dense = SemiringPathSearch.FromSource<TSemiring, IntGraph, ArrayVertices<int>, int, IntEdges, int>(new IntGraph(adjacency), Universe, source);
             var keyed = new HashVertexMap<string, int>();
 
-            SemiringPathSearch.FromSourceByKey<TSemiring, NamedGraph, string, StringEdges, int, KeyedIndexedHeap<string, int, SemiringOrder<TSemiring, int>, GrowableIndexedBuffer<string>, HashVertexMap<string, int>, HashVertexMap<string, int>>, HashVertexMap<string, int>>(
+            SemiringPathSearch.FromSourceByKey<TSemiring, NamedGraph, string, StringEdges, int, ComposedIndexedHeap<string, int, SemiringOrder<TSemiring, int>, BinaryHeapIndex, GrowableIndexedBuffer<(string Key, int Priority)>, HashVertexMap<string, int>, HoleSift>, HashVertexMap<string, int>>(
                 new NamedGraph(adjacency), Name(source), Frontier<TSemiring>(), keyed);
 
             for (var vertex = 0; vertex < VertexCount; vertex++)
@@ -99,9 +100,9 @@ public sealed partial class SemiringPathSearchByKeyTests
         where TSemiring : struct, ISelectiveSemiring<int>
     {
         var random = new Random(Seed + 1);
-        var frontier = new KeyedIndexedHeap<int, int, SemiringOrder<TSemiring, int>, GrowableIndexedBuffer<int>,
-            StampedDenseVertexMap<int, int, ArrayVertices<int>>, StampedDenseVertexMap<int, int, ArrayVertices<int>>>(
-            new(), new(Universe), new(Universe));
+        var frontier = new ComposedIndexedHeap<int, int, SemiringOrder<TSemiring, int>, BinaryHeapIndex, GrowableIndexedBuffer<(int Key, int Priority)>,
+            StampedDenseVertexMap<int, int, ArrayVertices<int>>, SwapSift>(
+            default, new(), new(Universe));
         var best = new StampedDenseVertexMap<int, int, ArrayVertices<int>>(Universe);
 
         for (var graph = 0; graph < Graphs; graph++)
@@ -112,8 +113,8 @@ public sealed partial class SemiringPathSearchByKeyTests
             best.Clear();
 
             SemiringPathSearch.FromSource<TSemiring, IntGraph, ArrayVertices<int>, int, IntEdges, int,
-                KeyedIndexedHeap<int, int, SemiringOrder<TSemiring, int>, GrowableIndexedBuffer<int>,
-                    StampedDenseVertexMap<int, int, ArrayVertices<int>>, StampedDenseVertexMap<int, int, ArrayVertices<int>>>,
+                ComposedIndexedHeap<int, int, SemiringOrder<TSemiring, int>, BinaryHeapIndex, GrowableIndexedBuffer<(int Key, int Priority)>,
+                    StampedDenseVertexMap<int, int, ArrayVertices<int>>, SwapSift>,
                 StampedDenseVertexMap<int, int, ArrayVertices<int>>>(new IntGraph(adjacency), Universe, source, frontier, best);
 
             Assert.Equal(0, frontier.Count);
@@ -126,9 +127,9 @@ public sealed partial class SemiringPathSearchByKeyTests
         }
     }
 
-    private static KeyedIndexedHeap<string, int, SemiringOrder<TSemiring, int>, GrowableIndexedBuffer<string>, HashVertexMap<string, int>, HashVertexMap<string, int>> Frontier<TSemiring>()
+    private static ComposedIndexedHeap<string, int, SemiringOrder<TSemiring, int>, BinaryHeapIndex, GrowableIndexedBuffer<(string Key, int Priority)>, HashVertexMap<string, int>, HoleSift> Frontier<TSemiring>()
         where TSemiring : struct, ISelectiveSemiring<int> =>
-        new(new(), new(), new());
+        new(default, new(), new());
 
     private static string Name(int vertex) => $"v{vertex}";
 

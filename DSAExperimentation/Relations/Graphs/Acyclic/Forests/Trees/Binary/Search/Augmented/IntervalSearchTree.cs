@@ -1,3 +1,5 @@
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Search.Balanced;
+
 namespace DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Search.Augmented;
 
 // The review's search-tree family (the architecture review of 2026-12-04) lists the interval search
@@ -43,7 +45,7 @@ public sealed class IntervalSearchTree<TValue>
             throw new ArgumentOutOfRangeException(nameof(end), end, ReversedIntervalMessage);
         }
 
-        _root = Insert(_root, new IntervalNode(start, end, value, _random.Next()));
+        _root = Insert(_root, new IntervalNode(start, end, value) { Priority = _random.Next() });
         _count++;
     }
 
@@ -104,12 +106,7 @@ public sealed class IntervalSearchTree<TValue>
         ? "."
         : $"({ShapeOf(node.Left)} {node.Start}-{node.End}#{node.Value}^{node.MaxEnd} {ShapeOf(node.Right)})";
 
-    private static int MaxEndOf(IntervalNode? node) => node?.MaxEnd ?? int.MinValue;
-
-    private static void Refresh(IntervalNode node) =>
-        node.MaxEnd = Math.Max(node.End, Math.Max(MaxEndOf(node.Left), MaxEndOf(node.Right)));
-
-    private IntervalNode Insert(IntervalNode? node, IntervalNode added)
+    private static IntervalNode Insert(IntervalNode? node, IntervalNode added)
     {
         if (node is null)
         {
@@ -119,47 +116,30 @@ public sealed class IntervalSearchTree<TValue>
         if (added.Start < node.Start)
         {
             node.Left = Insert(node.Left, added);
-        }
-        else
-        {
-            node.Right = Insert(node.Right, added);
+            return PriorityLinks<IntervalNode, TValue, LargestEndKept>.AfterLeft(node);
         }
 
-        Refresh(node);
-
-        if (node.Left is not null && node.Left.Priority < node.Priority)
-        {
-            var pivot = BinaryTreeRotations.RotateRight(node);
-            Refresh(node);
-            Refresh(pivot);
-            return pivot;
-        }
-
-        if (node.Right is not null && node.Right.Priority < node.Priority)
-        {
-            var pivot = BinaryTreeRotations.RotateLeft(node);
-            Refresh(node);
-            Refresh(pivot);
-            return pivot;
-        }
-
-        return node;
+        node.Right = Insert(node.Right, added);
+        return PriorityLinks<IntervalNode, TValue, LargestEndKept>.AfterRight(node);
     }
 
-    private sealed class IntervalNode(int start, int end, TValue value, int priority) : IBinaryChildLinks<IntervalNode>
+    private sealed class IntervalNode(int start, int end, TValue value) : PriorityNode<IntervalNode, TValue>(value)
     {
         public int Start { get; } = start;
 
         public int End { get; } = end;
 
-        public TValue Value { get; } = value;
-
-        public int Priority { get; } = priority;
-
         public int MaxEnd { get; set; } = end;
+    }
 
-        public IntervalNode? Left { get; set; }
+    private readonly struct LargestEndKept : ISearchNodeKind<IntervalNode, TValue>
+    {
+        // An interval is more than the value stored with it, so the tree makes its nodes itself.
+        public static IntervalNode Leaf(TValue value) => throw new NotSupportedException();
 
-        public IntervalNode? Right { get; set; }
+        public static void Refresh(IntervalNode node) =>
+            node.MaxEnd = Math.Max(node.End, Math.Max(MaxEndOf(node.Left), MaxEndOf(node.Right)));
+
+        private static int MaxEndOf(IntervalNode? node) => node?.MaxEnd ?? int.MinValue;
     }
 }

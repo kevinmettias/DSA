@@ -1,21 +1,15 @@
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Heaps;
 using DSAExperimentation.Relations.Orders.PriorityQueues;
 
 namespace DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Heaps;
 
-// A meldable priority queue that is nothing but a merge and a choice (Program Y, proof D). Push merges a
-// new node into the root, pop merges the root's two children, and meld merges the two roots and empties
-// the other heap: the three callers of the merge that LeftistHeap, SkewHeap and RandomizedMeldableHeap
-// each have a copy of. Composed with RankedMeld, SwappedMeld or CoinMeld it is each of those three, which
-// the tests check by comparing both the elements released and the shape of the tree they are released
-// from.
+// A meldable priority queue that is nothing but a merge and a choice (Program Y, proof D). The queue is MeldedTree's and the
+// merge is TreeMeld's, and composed with RankedMeld, SwappedMeld or CoinMeld it is a leftist, a skew or a randomized heap.
+// LeftistHeap, SkewHeap and RandomizedMeldableHeap each write that one merge by hand for speed, and the tests check that
+// they build the same tree.
 //
-// The node type is a parameter and not a field layout, because the rank is a node's business: composed
-// with SwappedMeld over MeldNode, a skew heap stores no rank, and the compiler, not a comment, is what
-// refuses RankedMeld over a node that has none.
-//
-// What the dedicated classes do that this does not is read their own representation: the randomized heap
-// reports its height so a test can see the coin's balance. A composed heap exposes its shape instead, by
-// the same internal reader every one of them uses.
+// The node type is a parameter, because the rank is a node's business: a skew heap is composed over MeldNode and stores no
+// rank, and the compiler, not a comment, is what refuses RankedMeld over a node that has none.
 /// <summary>A mergeable heap over a static priority order, built from one merge and one choice.</summary>
 /// <typeparam name="Element">The element type stored in the heap.</typeparam>
 /// <typeparam name="TOrder">The static priority ordering: minimum-first or maximum-first.</typeparam>
@@ -24,90 +18,61 @@ namespace DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Heaps
 public sealed class MeldableHeap<Element, TOrder, TNode, TChoice>
     : IMeldablePriorityQueue<Element, TOrder, MeldableHeap<Element, TOrder, TNode, TChoice>>
     where TOrder : struct, IHeapOrder<Element>
-    where TNode : class, IMeldNode<TNode, Element>
-    where TChoice : struct, IMeldChoice<TNode>
+    where TNode : BinaryNode<TNode, Element>
+    where TChoice : struct, IMeldChoice<TNode, Element>
 {
-    // The nodes passed on the way down, lent to every merge so that none of them allocates.
-    private readonly List<(TNode Node, bool Right)> _path = [];
-
-    private TChoice _choice;
-    private TNode? _root;
+    private MeldedTree<Element, TNode, ChosenMeld> _tree;
 
     /// <summary>Creates an empty heap whose choice is its own default.</summary>
     public MeldableHeap()
+        : this(default)
     {
     }
 
     /// <summary>Creates an empty heap from a choice, for one that starts from a state of its own.</summary>
     /// <param name="choice">The choice, such as a coin seeded by the caller.</param>
-    public MeldableHeap(TChoice choice) => _choice = choice;
+    public MeldableHeap(TChoice choice) => _tree = new(new(choice));
 
     /// <summary>The number of elements in the heap.</summary>
-    public int Count { get; private set; }
+    public int Count => _tree.Count;
 
     /// <summary>Adds an element by merging a node holding it into the heap.</summary>
     /// <param name="item">The element to add.</param>
-    public void Push(Element item)
-    {
-        _root = Merge(_root, TNode.Of(item));
-        Count++;
-    }
+    public void Push(Element item) => _tree.Push(item);
 
     /// <summary>Reads the highest-priority element without removing it.</summary>
     /// <param name="item">The highest-priority element, or <c>default</c> when the heap is empty.</param>
     /// <returns>true when the heap holds an element; false when it is empty.</returns>
-    public bool TryPeek(out Element item)
-    {
-        if (_root is null)
-        {
-            // presumption: allow -- item is only meaningful when this returns true,
-            // the standard TryGetValue/TryParse out-parameter contract this mirrors.
-            item = default!;
-            return false;
-        }
-
-        item = _root.Value;
-        return true;
-    }
+    public bool TryPeek(out Element item) => _tree.TryPeek(out item);
 
     /// <summary>Removes the highest-priority element by merging the root's two children.</summary>
     /// <param name="item">The removed element, or <c>default</c> when the heap is empty.</param>
     /// <returns>true when an element was removed; false when the heap is empty.</returns>
-    public bool TryPop(out Element item)
-    {
-        if (_root is not { } root)
-        {
-            // presumption: allow -- item is only meaningful when this returns true,
-            // the standard TryGetValue/TryParse out-parameter contract this mirrors.
-            item = default!;
-            return false;
-        }
-
-        item = root.Value;
-        _root = Merge(root.Left, root.Right);
-        Count--;
-        return true;
-    }
+    public bool TryPop(out Element item) => _tree.TryPop(out item);
 
     /// <inheritdoc/>
     public void Meld(MeldableHeap<Element, TOrder, TNode, TChoice> other)
     {
-        ArgumentNullException.ThrowIfNull(other);
-
-        if (ReferenceEquals(other, this))
-        {
-            throw new ArgumentException(QueueWorkspace.SelfMeldMessage, nameof(other));
-        }
-
-        _root = Merge(_root, other._root);
-        Count += other.Count;
-        other._root = null;
-        other.Count = 0;
+        QueueWorkspace.RequireAnother(this, other);
+        _tree.TakeFrom(ref other._tree);
     }
 
     // The tree as text, so that a test can say this heap has the shape its dedicated class builds.
-    internal string Shape() => HeapShape.Of(_root, node => (node.Left, node.Right, (object?)node.Value));
+    internal string Shape() => HeapShape.Of(_tree.Root);
 
-    private TNode? Merge(TNode? left, TNode? right) =>
-        TreeMeld.Merge<TNode, Element, TOrder, TChoice>(left, right, ref _choice, _path);
+    private struct ChosenMeld(TChoice choice) : ITreeMeld<TNode, Element>
+    {
+        // The nodes passed on the way down, lent to every merge so that none of them allocates.
+        private readonly List<(TNode Node, bool Right)> _path = [];
+        private TChoice _choice = choice;
+
+        public static TNode NodeOf(Element value) => TChoice.NodeOf(value);
+
+        public static Element ValueOf(TNode node) => node.Value;
+
+        public TNode? Merge(TNode? first, TNode? second) =>
+            TreeMeld.Merge<TNode, Element, TOrder, TChoice>(first, second, ref _choice, _path);
+
+        public TNode? WithoutRoot(TNode root) => Merge(root.Left, root.Right);
+    }
 }

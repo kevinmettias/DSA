@@ -65,10 +65,13 @@ reaches the same bound by sampling levels of a sorted linked list instead.
 
 ## General implementation
 
-The search trees satisfy the contracts at their level: `BinarySearchTree`, `AvlTree` and `Treap` are
-removable ordered sets, `LeftLeaningRedBlackTree` is an insert-only ordered set, and `OrderStatisticTreap`
-answers select and rank as well. The balanced trees share `BinaryTreeRotations`, and every tree answers
-the extremes through `SearchTreeExtremes`. The order is a dimension of `AvlTree<TValue, TComparer>`, whose
+The search trees satisfy the contracts at their level: `BinarySearchTree`, `AvlTree`, `Treap` and
+`LeftLeaningRedBlackTree` are removable ordered sets, and `OrderStatisticTreap` and
+`OrderStatisticLeftLeaningRedBlackTree` answer select and rank as well. Every tree finds, ranks and selects
+through `SearchTreeDescent` and answers the extremes through `SearchTreeExtremes`. The balanced trees share
+`BinaryTreeRotations`, and a tree that also keeps sizes shares every step with the one that does not: the
+treaps link through `PriorityLinks` and the red-black trees through `LeftLeaningLinks`, each told what a
+node keeps about its subtree. The order is a dimension of `AvlTree<TValue, TComparer>`, whose
 comparer is a struct type argument - `NaturalOrderComparer` compiles the value's own comparison inline,
 `RuntimeComparer` carries a comparer object - while the other trees take a comparer object. One contract
 suite holds every tree to a sorted-set model under random inserts, deletes and lookups, extremes included,
@@ -82,8 +85,7 @@ or a sorted array once the set stops changing. Within the search trees, the bala
 height is bounded and what each node stores - nothing, a height, a random priority or a colour - and with
 it whether the bound is worst-case or expected. The order decides which way each comparison sends a search
 and whether it compiles inline or is called through an object. The augmentation decides which questions
-beyond membership the realization answers, such as rank and selection from subtree sizes. Deletion support
-decides between the insert-only and the removable contracts.
+beyond membership the realization answers, such as rank and selection from subtree sizes.
 
 ## Failure conditions
 
@@ -96,8 +98,7 @@ a rotation reports wrong ranks while membership still works.
 
 Beside the search trees the library has one realization that is not a tree, `SkipList`, held by the
 same contract suite - the evidence that the contract does not depend on a tree; a B-tree would be another
-realization under the same contracts, not another concept. The left-leaning red-black tree is
-insert-only in the library, so it satisfies `IOrderedSet` and not the removable contract. The trees take
+realization under the same contracts, not another concept. The trees take
 the order as a comparer object except the AVL tree, which takes it as a type argument; the AVL tree
 represents the family for that dimension until measurement shows whether the others should follow. A hash
 set answers membership in expected O(1) without answering order at all, which is why it is not an ordered

@@ -4970,6 +4970,15 @@ and the comparisons above use distinct elements.
 `HeapShape` sat in `DataStructures/Graphs/Dags/Trees/Heaps/` rather than beside the merge, because the dedicated
 heaps lived there and `DataStructures` must not read `Relations`. Batch 4 moved both beside the merge.
 
+Changed 2026-12-25. The four heaps still wrote the queue around the merge themselves: the root, the count, push, peek,
+pop and meld. That is now `MeldedTree` over an `ITreeMeld`, for the pairing heap as well, and each class keeps only its
+merge. The nodes are the classes `MeldNode` and `RankedMeldNode` over the shared `BinaryNode`; the two node interfaces
+named above are gone. Every push now merges the new node second, so on equal priorities all of them keep the element
+already there above, and the difference described above between the composed and the dedicated heaps no longer exists.
+A test for that found a defect both leftist heaps shared, which comparing them with each other could not show: a new
+node's rank was 0 where a node without children has rank 1, so an only child could stay on the right.
+`TheRankRepair_KeepsEveryNodeLeftist` now reads the ranks themselves.
+
 **E. Numbers from parts.** An integer of any size is built from an indexed sequence of machine words. `Rational` is
 built from any integer type that states the needed laws, instead of only `BigInteger`. Both then go into proof B. A
 fixed-point number is built from its storage and scale, and its operations from rounding and overflow, beside the
@@ -5336,6 +5345,35 @@ table and a compressed matrix can each stand on either side.
 - **What stays apart.** `RiemannianCurvature` lowers an index with a sum of its own until its metrics are rewritten. A solver
   that updates a block in place, such as a factorization, is not a product into a new matrix.
 - **Timing owed.** `RealMatrix.Product` skips a factor of 0 and goes through the shared loop, unmeasured.
+
+**Families whose members were copies, 2026-12-25.** A family can have many configurations and still be one mechanism written
+out several times. A search for loops that two library files share found that in searches, trees, queues and everything timed.
+What is special is now what is general with one part swapped, wherever the parts allow it.
+
+- **Halving a range is one step.** `SearchRange` holds the positions still open and narrows them by an answer. Thirteen
+  searches had their own low, high and middle. They keep their own loops: the step is a value, so the question asked in each
+  round stays a direct call.
+- **A search tree is a node, a way down and a way to relink.** `BinaryNode` is the node. `SearchTreeDescent` finds, ranks and
+  selects in every tree. `LeftLeaningLinks` and `PriorityLinks` insert and remove for the plain and the order-statistic form
+  alike, and what a tree keeps below each node is a parameter (`ISearchNodeKind`). `LeftLeaningRedBlackTree` could only insert,
+  and can remove now, because its order-statistic form could.
+- **An indexed heap is a heap.** The heap sits on a buffer that records where each key is as entries are written
+  (`KeyedEntries`), so any tree shape and any sift serve. Two indexed heaps with sifts of their own are gone. `IndexedHeap`
+  stays as the dense version written by hand.
+- **An ordered set is an indexed queue** (`OrderedSetAsIndexedQueue`), so Dijkstra's frontier can be any balanced tree or a
+  skip list.
+- **An expiring set is an indexed queue** whose priorities are the moments its keys lapse at (`IndexedExpirySet`). A deadline
+  queue cannot move an item, so what waits in one skips the turns of keys that moved on; that is one body now
+  (`TimedEntries`), where two caches and a set each had it. `DeadlineQueue` is `PriorityDeadlineQueue` over the heap.
+- **Time only moves on**, and `ForwardTime` says so for twelve structures that each checked it.
+- **A melding heap is a merge.** `MeldedTree` is the queue around it for the pairing, leftist, skew, randomized and composed
+  heaps. The merges written by hand stay.
+- **What sharing found.** A leaf of the leftist heap had rank 0 and not 1, so a single child could stay on the right. The
+  left-leaning tree reddened its root before a removal for no effect.
+- **What stays apart.** `ExpiringSet` knows that every life is of one length, so a plain queue holds them in order. The
+  smallest-first dense heap and the merges by hand are the versions the composed ones are compared with.
+- **Timing owed.** `BinarySearch` on `SearchRange`, the shared descents and links, `DaryHeap`, `ComposedIndexedHeap`, the melding
+  heaps and the caches, each against the code before.
 
 **The computations, the mechanisms and the mathematics, moved 2026-12-25.** `Algorithms/`, `Mechanisms/` and
 `Domain/Mathematics/` are gone, 1,765 files in one step, because the mathematics of space and the computations over it

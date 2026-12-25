@@ -229,6 +229,12 @@ precondition law, like sortedness (§9.1). It stays a separate class rather than
 method, and `LowerBound` is not re-expressed through it: for a reference-type element the rule would
 be shared generic code, and every probe would pay the runtime lookup §12.4 measured.
 
+What the two share is one level down. `SearchRange<Integer>` is the step that every halving search
+repeats: the middle, and what is left once the middle has answered. The caller writes the three-line
+loop and asks its own question in it, so the shared part never sees an element and there is nothing
+to look up. The text indexes, the sorted edge list, the staircase frontier, the bit-pattern sets,
+the rank and select vector and the candidate moves narrow the same range.
+
 ## 10. Worked example: `Relations/Graphs/Acyclic/Forests`
 
 Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#10-worked-example-relationsgraphsacyclicforests).
@@ -375,12 +381,10 @@ correctness law, not a performance one, and one only a read/write contract can e
 
 Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#113-no-searchrange-style-mutable-cursor-and-no-witness-for-the-comparer).
 
-`SortBounds` is an immutable `readonly record struct`, not a mutable struct narrowed in place by
-`ref` the way `BinarySearch`'s `SearchRange` is. The difference is structural, not stylistic:
-`BinarySearch` narrows *one shared* range across loop iterations; `MergeSort`'s recursion splits
-into *two independent, non-shared* sub-ranges per call, so there is nothing for a shared,
-in-place-mutated cursor to buy — inventing one anyway would be pattern-mimicry without the
-underlying need. `SortBounds` exists purely as this repo's standard "group related parameters
+`SortBounds` is an immutable `readonly record struct`, and it is not `SearchRange`. The difference is
+structural, not stylistic: a search keeps *one* of the two halves and goes on with it, so its range
+carries the step that chooses; `MergeSort`'s recursion goes on with *both* halves, each on its own, so
+there is nothing to choose and nothing for such a step to do. `SortBounds` exists purely as this repo's standard "group related parameters
 into a type" recipe (§6), reducing `SortRange`/`Merge`/`MergeRunsIntoBuffer`/
 `CopyBufferIntoSequence` back under the parameter-count gate's limit.
 

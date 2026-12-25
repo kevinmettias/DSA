@@ -1,5 +1,4 @@
 using System.Numerics;
-using DSAExperimentation.Values;
 
 namespace DSAExperimentation.Products.Sequences.Searching;
 
@@ -10,12 +9,12 @@ namespace DSAExperimentation.Products.Sequences.Searching;
 // caller gets a position, not a sentinel, and FirstTrue(0, n - 1, rule) reads exactly like LowerBound
 // over n entries.
 //
-// Not a BinarySearch method, though the loop is the same ten lines: BinarySearch's laws are a sorted
+// Not a BinarySearch method, though both narrow a SearchRange: BinarySearch's laws are a sorted
 // IRandomAccessSequence and a comparer, and this has neither - no sequence, only an interval stated
 // by two numbers, and a rule whose one law is monotonicity (see IMonotonePredicate). LowerBound could
 // be written as FirstTrue over a "not before target" rule, and would answer the same; it is not,
 // because for a reference-type element that rule is shared generic code, and every probe would pay
-// the runtime lookup §12.4 measured, where BoundSearch keeps the comparison inline.
+// the runtime lookup §12.4 measured. So the two share the step and not the loop.
 //
 // Generic over the integer type so a range that outgrows int - a time bound of 10^14, a budget summed
 // over 10^5 stations - is searched in long rather than truncated to fit an index. Each value type
@@ -95,34 +94,22 @@ public static class MonotonePredicateSearch
         }
     }
 
-    // The first candidate in [low, high] whose answer is the one sought, or high + 1. The window is
-    // half-open, [first, pastLast), so it closes exactly when the two meet and no probe is wasted on
-    // a candidate already ruled out.
+    // The first candidate in [low, high] whose answer is the one sought, or high + 1.
     private static Integer FirstWhere<Integer, TPredicate>(
         Integer low, Integer high, TPredicate predicate, Boundary boundary)
         where Integer : IBinaryInteger<Integer>
         where TPredicate : struct, IMonotonePredicate<Integer>
     {
-        var halving = Integer.CreateTruncating(AlgorithmConstants.HalvingFactor);
         var soughtAnswer = boundary is Boundary.FirstHolding;
-        var first = low;
-        var pastLast = high + Integer.One;
+        var range = new SearchRange<Integer>(low, high + Integer.One);
 
-        while (first < pastLast)
+        while (range.IsOpen)
         {
-            var mid = first + ((pastLast - first) / halving);
-
-            if (predicate.IsSatisfiedBy(mid) == soughtAnswer)
-            {
-                pastLast = mid;
-            }
-            else
-            {
-                first = mid + Integer.One;
-            }
+            var middle = range.Middle;
+            range = range.Narrowed(middle, predicate.IsSatisfiedBy(middle) == soughtAnswer);
         }
 
-        return first;
+        return range.First;
     }
 
     // Which answer the walk is looking for the first of. FirstTrue wants the first candidate the rule

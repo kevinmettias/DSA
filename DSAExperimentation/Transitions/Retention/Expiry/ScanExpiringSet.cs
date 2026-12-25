@@ -13,7 +13,7 @@ public sealed class ScanExpiringSet<TKey> : IExpiringSet<TKey>
 
     private readonly List<(TKey Key, int Expiry)> _lives = [];
     private readonly int _timeToLive;
-    private int _latest = int.MinValue;
+    private ForwardTime _time = new();
 
     /// <summary>Creates an empty set whose keys each live for a fixed time.</summary>
     /// <param name="timeToLive">How long a key lives after its life starts, at least 1.</param>
@@ -27,7 +27,7 @@ public sealed class ScanExpiringSet<TKey> : IExpiringSet<TKey>
     /// <inheritdoc/>
     public void Set(TKey key, int now)
     {
-        Advance(now);
+        _time.AdvanceTo(now);
         var position = PositionOf(key);
 
         if (position == NotHeld)
@@ -42,7 +42,7 @@ public sealed class ScanExpiringSet<TKey> : IExpiringSet<TKey>
     /// <inheritdoc/>
     public bool TryRenew(TKey key, int now)
     {
-        Advance(now);
+        _time.AdvanceTo(now);
         var position = PositionOf(key);
 
         if (position == NotHeld || _lives[position].Expiry <= now)
@@ -57,7 +57,7 @@ public sealed class ScanExpiringSet<TKey> : IExpiringSet<TKey>
     /// <inheritdoc/>
     public int CountAlive(int now)
     {
-        Advance(now);
+        _time.AdvanceTo(now);
         var kept = 0;
 
         // Compacts the living entries to the front in place, so a count allocates nothing.
@@ -71,16 +71,6 @@ public sealed class ScanExpiringSet<TKey> : IExpiringSet<TKey>
 
         _lives.RemoveRange(kept, _lives.Count - kept);
         return _lives.Count;
-    }
-
-    private void Advance(int now)
-    {
-        if (now < _latest)
-        {
-            throw new ArgumentOutOfRangeException(nameof(now), now, TimedConstants.TimeRunsBackwardsMessage);
-        }
-
-        _latest = now;
     }
 
     private int PositionOf(TKey key)

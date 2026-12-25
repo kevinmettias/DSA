@@ -131,24 +131,7 @@ public sealed class BinarySearchTree<TValue> : IRemovableOrderedSet<TValue>
     /// <summary>Checks whether the tree holds a value its comparer finds equal to a given one.</summary>
     /// <param name="value">The value to look for.</param>
     /// <returns><c>true</c> when an equal value is in the tree; otherwise <c>false</c>.</returns>
-    public bool Has(TValue value)
-    {
-        var node = _root;
-
-        while (node is not null)
-        {
-            var comparison = _comparer.Compare(value, node.Value);
-
-            if (comparison == 0)
-            {
-                return true;
-            }
-
-            node = comparison < 0 ? node.Left : node.Right;
-        }
-
-        return false;
-    }
+    public bool Has(TValue value) => SearchTreeDescent.Find(_root, value, _comparer) is not null;
 
     // A node with at most one child gives its place to that child. One with two takes the value of
     // its in-order successor, the least of the right subtree, which has no left child and is
@@ -222,34 +205,8 @@ public sealed class BinarySearchTree<TValue> : IRemovableOrderedSet<TValue>
     }
 
     /// <inheritdoc/>
-    public bool TryGetMinimum(out TValue value)
-    {
-        var node = SearchTreeExtremes.Leftmost(_root);
-
-        if (node is null)
-        {
-            // The TryGet contract: value means nothing when this returns false.
-            value = default!;
-            return false;
-        }
-
-        value = node.Value;
-        return true;
-    }
+    public bool TryGetMinimum(out TValue value) => SearchTreeExtremes.TryLeast(_root, out value);
 
     /// <inheritdoc/>
-    public bool TryGetMaximum(out TValue value)
-    {
-        var node = SearchTreeExtremes.Rightmost(_root);
-
-        if (node is null)
-        {
-            // The TryGet contract: value means nothing when this returns false.
-            value = default!;
-            return false;
-        }
-
-        value = node.Value;
-        return true;
-    }
+    public bool TryGetMaximum(out TValue value) => SearchTreeExtremes.TryGreatest(_root, out value);
 }

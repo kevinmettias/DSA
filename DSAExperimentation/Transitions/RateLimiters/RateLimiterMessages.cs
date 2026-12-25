@@ -1,8 +1,8 @@
 namespace DSAExperimentation.Transitions.RateLimiters;
 
-/// <summary>The messages the rate limiter family's shared refusal carries.</summary>
+/// <summary>What more than one rate limiter says when it refuses.</summary>
 internal static class RateLimiterMessages
 {
-    /// <summary>The refusal both configurations state when time runs backwards.</summary>
-    internal const string TimeRunsBackwards = "Time must not run backwards.";
+    /// <summary>The refusal of every sliding-window limiter given a window of no length.</summary>
+    internal const string WindowTooShort = "A window must be at least one unit long.";
 }

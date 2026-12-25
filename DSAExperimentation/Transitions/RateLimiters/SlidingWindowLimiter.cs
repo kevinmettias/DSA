@@ -17,13 +17,12 @@ namespace DSAExperimentation.Transitions.RateLimiters;
 public sealed class SlidingWindowLimiter(int limit, int windowLength) : ISlidingWindowLimiter
 {
     private const string LimitMessage = "A limiter must admit at least one event per window.";
-    private const string WindowMessage = "A window must be at least one unit long.";
 
     private readonly int _limit = limit >= 1 ? limit : throw new ArgumentOutOfRangeException(nameof(limit), limit, LimitMessage);
-    private readonly int _windowLength = windowLength >= 1 ? windowLength : throw new ArgumentOutOfRangeException(nameof(windowLength), windowLength, WindowMessage);
+    private readonly int _windowLength = windowLength >= 1 ? windowLength : throw new ArgumentOutOfRangeException(nameof(windowLength), windowLength, RateLimiterMessages.WindowTooShort);
     private readonly int[] _admissionsBySlot = new int[windowLength];
     private readonly int[] _momentBySlot = new int[windowLength];
-    private int _latest = int.MinValue;
+    private ForwardTime _time = new();
 
     /// <summary>Admits an event at a named moment when the window still has room.</summary>
     /// <param name="now">The current time, no earlier than any time named before.</param>
@@ -31,12 +30,7 @@ public sealed class SlidingWindowLimiter(int limit, int windowLength) : ISliding
     /// <exception cref="ArgumentOutOfRangeException"><paramref name="now"/> is earlier than a time named before.</exception>
     public bool TryAdmit(int now)
     {
-        if (now < _latest)
-        {
-            throw new ArgumentOutOfRangeException(nameof(now), now, RateLimiterMessages.TimeRunsBackwards);
-        }
-
-        _latest = now;
+        _time.AdvanceTo(now);
         var slot = SlotOf(now);
 
         if (_momentBySlot[slot] != now)

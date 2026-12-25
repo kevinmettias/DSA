@@ -1,4 +1,5 @@
 using System.Numerics;
+using DSAExperimentation.Products.Sequences.Searching;
 
 namespace DSAExperimentation.Relations.Maps.Bitwise;
 
@@ -68,31 +69,23 @@ public sealed class RankSelectBitVector
             return -1;
         }
 
-        var low = 0;
-        var high = _words.Length;
+        var holders = new SearchRange<int>(0, _words.Length);
 
-        while (low < high)
+        while (holders.IsOpen)
         {
-            var middle = (low + high) / 2;
-
-            if (_prefix[middle + 1] < rank)
-            {
-                low = middle + 1;
-            }
-            else
-            {
-                high = middle;
-            }
+            var middle = holders.Middle;
+            holders = holders.Narrowed(middle, _prefix[middle + 1] >= rank);
         }
 
-        var remaining = rank - _prefix[low];
-        var word = _words[low];
+        var holder = holders.First;
+        var remaining = rank - _prefix[holder];
+        var word = _words[holder];
 
         for (var bit = 0; bit < 64; bit++)
         {
             if (((word >> bit) & 1UL) != 0 && --remaining == 0)
             {
-                return (low * 64) + bit;
+                return (holder * 64) + bit;
             }
         }
 

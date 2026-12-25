@@ -13,7 +13,9 @@ using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Segment;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Arithmetic;
 using DSAExperimentation.Relations.Graphs.Automata;
 using DSAExperimentation.Relations.Graphs.Paths;
+using DSAExperimentation.Relations.Graphs.Searching;
 using DSAExperimentation.Tests.Operations.Fixtures;
+using DSAExperimentation.Transformations.LinearMaps;
 using DSAExperimentation.Transitions.Chains;
 
 namespace DSAExperimentation.Tests.Operations;
@@ -68,6 +70,7 @@ public sealed partial class LawStrengthTests
         [typeof(SegmentTree<,,,>).Name] = Strength.Rounded,
         [$"{nameof(SegmentTreeBuild)}.{nameof(SegmentTreeBuild.Fill)}"] = Strength.Rounded,
         [$"{nameof(RepeatedCombination)}.{nameof(RepeatedCombination.Of)}"] = Strength.Rounded,
+        [$"{nameof(MatrixProduct)}.{nameof(MatrixProduct.Of)}"] = Strength.Rounded,
         [$"{nameof(MarkovChains)}.{nameof(MarkovChains.Step)}"] = Strength.Rounded,
         [$"{nameof(MarkovChains)}.{nameof(MarkovChains.After)}"] = Strength.Rounded,
         [$"{nameof(MarkovChains)}.{nameof(MarkovChains.Stationary)}"] = Strength.Rounded,
@@ -89,13 +92,19 @@ public sealed partial class LawStrengthTests
         [typeof(Evaluation<,>).Name] = Strength.Operations,
         [$"{nameof(StackProgram)}.{nameof(StackProgram.Run)}"] = Strength.Operations,
 
+        [typeof(SemiringProduct<,>).Name] = Strength.Operations,
+        [typeof(TensorWeights<,,,>).Name] = Strength.Operations,
         [typeof(UnitEdges<,,>).Name] = Strength.Operations,
         [typeof(UnitWeights<,,,>).Name] = Strength.Operations,
+        [$"{nameof(WeightedComposition)}.{nameof(WeightedComposition.From)}"] = Strength.Rounded,
+        [$"{nameof(WeightedComposition)}.{nameof(WeightedComposition.AddFrom)}"] = Strength.Rounded,
+        [$"{nameof(WeightedComposition)}.{nameof(WeightedComposition.Ways)}"] = Strength.Operations,
         [$"{nameof(WeightedStep)}.{nameof(WeightedStep.Over)}"] = Strength.Operations,
         [$"{nameof(WeightedStep)}.{nameof(WeightedStep.AddOver)}"] = Strength.Operations,
         [$"{nameof(WeightedStep)}.{nameof(WeightedStep.Back)}"] = Strength.Operations,
         [$"{nameof(WeightedStep)}.{nameof(WeightedStep.AddBack)}"] = Strength.Operations,
         [$"{nameof(WeightedStep)}.{nameof(WeightedStep.OverEveryPair)}"] = Strength.Operations,
+        [$"{nameof(WeightedStep)}.{nameof(WeightedStep.Spread)}"] = Strength.Operations,
         [$"{nameof(WeightedStep)}.{nameof(WeightedStep.BackOverEveryPair)}"] = Strength.Operations,
         [$"{nameof(WeightedStep)}.{nameof(WeightedStep.AddBackOverEveryPair)}"] = Strength.Operations,
     };

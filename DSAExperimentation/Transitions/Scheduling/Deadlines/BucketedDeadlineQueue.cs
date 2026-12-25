@@ -1,4 +1,3 @@
-using DSAExperimentation.Transitions.Retention.Expiry;
 using DSAExperimentation.Values.Numbers.Integers;
 
 namespace DSAExperimentation.Transitions.Scheduling.Deadlines;
@@ -25,7 +24,7 @@ public sealed class BucketedDeadlineQueue<TItem> : IDeadlineQueue<TItem>
     private readonly Queue<TItem> _ready = new();
     private readonly int _horizon;
     private readonly int _capacity;
-    private int _latest = int.MinValue;
+    private ForwardTime _time = new();
     private int _pending;
 
     /// <summary>Creates an empty queue whose deadlines may lie at most a given distance ahead.</summary>
@@ -108,14 +107,10 @@ public sealed class BucketedDeadlineQueue<TItem> : IDeadlineQueue<TItem>
     // so a fuller sweep than the ring would only re-read empty buckets.
     private void Advance(int now)
     {
-        if (now < _latest)
-        {
-            throw new ArgumentOutOfRangeException(nameof(now), now, TimedConstants.TimeRunsBackwardsMessage);
-        }
+        var latest = (long)_time.AdvanceTo(now);
+        var end = Math.Min(now, latest + _capacity);
 
-        var end = Math.Min((long)now, (long)_latest + _capacity);
-
-        for (var moment = (long)_latest + 1; moment <= end; moment++)
+        for (var moment = latest + 1; moment <= end; moment++)
         {
             var bucket = _buckets[BucketOf(moment)];
 
@@ -124,8 +119,6 @@ public sealed class BucketedDeadlineQueue<TItem> : IDeadlineQueue<TItem>
                 _ready.Enqueue(item);
             }
         }
-
-        _latest = now;
     }
 
     private int BucketOf(long moment) => (int)LeastResidue.Of(moment, _capacity);

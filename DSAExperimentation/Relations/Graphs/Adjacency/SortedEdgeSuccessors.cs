@@ -1,5 +1,5 @@
+using DSAExperimentation.Products.Sequences.Searching;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees;
-using DSAExperimentation.Values;
 
 namespace DSAExperimentation.Relations.Graphs.Adjacency;
 
@@ -23,23 +23,15 @@ public readonly struct SortedEdgeSuccessors(int[] sources, int[] targets) : ISuc
     // The first edge whose source is at least the vertex, or the edge count.
     private int FirstAtLeast(int vertex)
     {
-        var (low, high) = (0, sources.Length);
+        var edges = new SearchRange<int>(0, sources.Length);
 
-        while (low < high)
+        while (edges.IsOpen)
         {
-            var middle = low + ((high - low) / AlgorithmConstants.HalvingFactor);
-
-            if (sources[middle] < vertex)
-            {
-                low = middle + 1;
-            }
-            else
-            {
-                high = middle;
-            }
+            var middle = edges.Middle;
+            edges = edges.Narrowed(middle, sources[middle] >= vertex);
         }
 
-        return low;
+        return edges.First;
     }
 
     /// <summary>Sorts a directed edge list by source, keeping each source's targets in edge order.</summary>

@@ -1,5 +1,5 @@
+using DSAExperimentation.Products.Sequences.Searching;
 using DSAExperimentation.Products.Sequences.Substrings;
-using DSAExperimentation.Values;
 
 namespace DSAExperimentation.Products.Sequences.Text;
 
@@ -117,24 +117,15 @@ public sealed class SuffixArrayIndex : ICountingSubstringIndex, ILocatingSubstri
     // reach a threshold are a tail of the array.
     private int FirstRankFrom(ReadOnlySpan<char> pattern, int threshold)
     {
-        var low = 0;
-        var high = _text.Length;
+        var ranks = new SearchRange<int>(0, _text.Length);
 
-        while (low < high)
+        while (ranks.IsOpen)
         {
-            var middle = low + ((high - low) / AlgorithmConstants.HalvingFactor);
-
-            if (ComparePrefix(SuffixArray.Suffixes[middle], pattern) < threshold)
-            {
-                low = middle + 1;
-            }
-            else
-            {
-                high = middle;
-            }
+            var middle = ranks.Middle;
+            ranks = ranks.Narrowed(middle, ComparePrefix(SuffixArray.Suffixes[middle], pattern) >= threshold);
         }
 
-        return low;
+        return ranks.First;
     }
 
     // A suffix against the pattern over the pattern's length: negative when it sorts before every

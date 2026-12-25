@@ -14,7 +14,7 @@ namespace DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Hea
 public sealed class HeapWindow<Key, TOrder> : IWindowAggregate<Key>
     where TOrder : struct, IHeapOrder<Key>
 {
-    private readonly Heap<(int Position, Key Key), WindowEntryOrder<Key, TOrder>> _heap = new();
+    private readonly Heap<(int Position, Key Key), EntryOrder<int, Key, TOrder>> _heap = new();
     private int _firstPosition = int.MinValue;
 
     /// <inheritdoc/>

@@ -1,5 +1,4 @@
 using DSAExperimentation.Relations.Orders.PriorityQueues;
-using DSAExperimentation.Transitions.Retention.Expiry;
 
 namespace DSAExperimentation.Transitions.Scheduling.Deadlines;
 
@@ -17,7 +16,7 @@ public sealed class PriorityDeadlineQueue<TItem, TQueue> : IDeadlineQueue<TItem>
 
     private readonly TQueue _entries;
     private long _nextSequence;
-    private int _latest = int.MinValue;
+    private ForwardTime _time = new();
 
     /// <inheritdoc/>
     public int Count => _entries.Count;
@@ -40,14 +39,14 @@ public sealed class PriorityDeadlineQueue<TItem, TQueue> : IDeadlineQueue<TItem>
     /// <inheritdoc/>
     public void Schedule(TItem item, int deadline, int now)
     {
-        Advance(now);
+        _time.AdvanceTo(now);
         _entries.Push(new DeadlineEntry<TItem>(item, deadline, _nextSequence++));
     }
 
     /// <inheritdoc/>
     public bool TryTake(int now, out TItem item)
     {
-        Advance(now);
+        _time.AdvanceTo(now);
 
         if (!_entries.TryPeek(out var earliest) || earliest.Deadline > now)
         {
@@ -60,15 +59,5 @@ public sealed class PriorityDeadlineQueue<TItem, TQueue> : IDeadlineQueue<TItem>
         _entries.TryPop(out earliest);
         item = earliest.Item;
         return true;
-    }
-
-    private void Advance(int now)
-    {
-        if (now < _latest)
-        {
-            throw new ArgumentOutOfRangeException(nameof(now), now, TimedConstants.TimeRunsBackwardsMessage);
-        }
-
-        _latest = now;
     }
 }

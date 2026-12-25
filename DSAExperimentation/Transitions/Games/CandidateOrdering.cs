@@ -1,3 +1,5 @@
+using DSAExperimentation.Products.Sequences.Searching;
+
 namespace DSAExperimentation.Transitions.Games;
 
 // The whole game's ordering with the moves that are no candidates left out and the rest renumbered as
@@ -42,11 +44,11 @@ public readonly struct CandidateOrdering<TGame, TOrdering, TCandidates, TState>(
     // The candidate that is a move, or -1 when none is.
     private int CandidateOf(TState state, int move, int count)
     {
-        var (low, high) = (0, count - 1);
+        var range = new SearchRange<int>(0, count);
 
-        while (low <= high)
+        while (range.IsOpen)
         {
-            var middle = low + ((high - low) >> 1);
+            var middle = range.Middle;
             var found = candidates.MoveOf(state, middle);
 
             if (found == move)
@@ -54,7 +56,7 @@ public readonly struct CandidateOrdering<TGame, TOrdering, TCandidates, TState>(
                 return middle;
             }
 
-            (low, high) = found < move ? (middle + 1, high) : (low, middle - 1);
+            range = range.Narrowed(middle, found > move);
         }
 
         return -1;

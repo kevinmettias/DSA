@@ -1,13 +1,15 @@
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps;
 using DSAExperimentation.Relations.Graphs.MinimumSpanningTrees;
+using DSAExperimentation.Relations.Orders.PriorityQueues.Indexed;
 using DSAExperimentation.Relations.Orders.PriorityQueues;
 using DSAExperimentation.Tests.Relations.Graphs.Fixtures;
 
-using HashedFrontier = DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps.KeyedIndexedHeap<
+using HashedFrontier = DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps.ComposedIndexedHeap<
     int, int, DSAExperimentation.Relations.Orders.PriorityQueues.MinHeapOrder<int>,
-    DSAExperimentation.Products.Sequences.Arrays.GrowableIndexedBuffer<int>,
+    DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.BinaryHeapIndex,
+    DSAExperimentation.Products.Sequences.Arrays.GrowableIndexedBuffer<(int Key, int Priority)>,
     DSAExperimentation.Relations.Graphs.Properties.HashVertexMap<int, int>,
-    DSAExperimentation.Relations.Graphs.Properties.HashVertexMap<int, int>>;
+    DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps.HoleSift>;
 using IntEdges = DSAExperimentation.Relations.Graphs.ListEdges<int, int>;
 using IntGraph = DSAExperimentation.Relations.Graphs.Adjacency.WeightedAdjacencyArray<int>;
 
@@ -17,7 +19,7 @@ namespace DSAExperimentation.Tests.Relations.Graphs.MinimumSpanningTrees;
 // not, with tied weights, both forests have the same edge count and the same total weight (ties may pick
 // different edges), and every edge they return is a real edge of the graph at its real weight, with no
 // cycle among them. The frontier is a dimension of its own (program S, S7): a caller-supplied
-// IndexedHeap, reused across graphs, and a KeyedIndexedHeap over hashed maps each grow a forest that holds
+// IndexedHeap, reused across graphs, and a ComposedIndexedHeap over hashed maps each grow a forest that holds
 // to the same, and a frontier already holding a key is refused.
 public sealed class PrimTests
 {
@@ -77,7 +79,7 @@ public sealed class PrimTests
             var kruskal = MinimumSpanningTree.Kruskal<IntGraph, ArrayVertices<int>, int, IntEdges, int>(weighted, universe);
 
             AssertSpansLikeKruskal(adjacency, kruskal, PrimThrough(weighted, universe, reused));
-            AssertSpansLikeKruskal(adjacency, kruskal, PrimThrough(weighted, universe, new HashedFrontier(new(), new(), new())));
+            AssertSpansLikeKruskal(adjacency, kruskal, PrimThrough(weighted, universe, new HashedFrontier(default, new(), new())));
             Assert.Equal(0, reused.Count);
         }
     }

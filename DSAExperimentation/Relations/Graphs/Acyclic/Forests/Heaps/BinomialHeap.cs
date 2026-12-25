@@ -86,12 +86,7 @@ public sealed class BinomialHeap<Element, TOrder> : IMeldablePriorityQueue<Eleme
     /// <inheritdoc/>
     public void Meld(BinomialHeap<Element, TOrder> other)
     {
-        ArgumentNullException.ThrowIfNull(other);
-
-        if (ReferenceEquals(other, this))
-        {
-            throw new ArgumentException(QueueWorkspace.SelfMeldMessage, nameof(other));
-        }
+        QueueWorkspace.RequireAnother(this, other);
 
         foreach (var tree in other._trees)
         {

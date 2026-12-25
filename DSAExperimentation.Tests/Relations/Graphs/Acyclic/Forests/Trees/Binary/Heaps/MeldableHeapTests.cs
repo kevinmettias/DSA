@@ -1,5 +1,6 @@
 using System.Reflection;
 
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Heaps;
 using DSAExperimentation.Relations.Orders.PriorityQueues;
 
@@ -16,31 +17,80 @@ public sealed class MeldableHeapTests
     private static readonly int[] Pushed = [50, 10, 90, 30, 70, 20, 80, 40, 60, 5, 95, 35, 65, 15, 85];
     private static readonly int[] Melded = [45, 25, 75, 55, 11, 99, 1];
 
-    private static MeldableHeap<int, MinHeapOrder<int>, RankedMeldNode<int>, RankedMeld<RankedMeldNode<int>, int>>
+    // The same numbers with only five priorities among them, so that nearly every merge meets a tie.
+    private static readonly Ticket[] PushedTickets = [.. Pushed.Select(TicketOf)];
+    private static readonly Ticket[] MeldedTickets = [.. Melded.Select(TicketOf)];
+
+    private static MeldableHeap<int, MinHeapOrder<int>, RankedMeldNode<int>, RankedMeld<int>>
         Leftist => new();
 
-    private static MeldableHeap<int, MinHeapOrder<int>, MeldNode<int>, SwappedMeld<MeldNode<int>, int>> Skew => new();
+    private static MeldableHeap<int, MinHeapOrder<int>, MeldNode<int>, SwappedMeld<int>> Skew => new();
 
-    private static MeldableHeap<int, MinHeapOrder<int>, MeldNode<int>, CoinMeld<MeldNode<int>>> Coin => new();
+    private static MeldableHeap<int, MinHeapOrder<int>, MeldNode<int>, CoinMeld<int>> Coin => new();
 
     // The leftist heap is its rank repair and nothing else.
     [Fact]
     public void TheHeapComposedWithTheRankRepair_IsTheLeftistHeap() =>
         TheSameOperations(
-            () => new LeftistHeap<int, MinHeapOrder<int>>(), () => Leftist, heap => heap.Shape(), heap => heap.Shape());
+            () => new LeftistHeap<Ticket, ByKey>(),
+            () => new MeldableHeap<Ticket, ByKey, RankedMeldNode<Ticket>, RankedMeld<Ticket>>(),
+            heap => heap.Shape(),
+            heap => heap.Shape());
+
+    // What makes a heap leftist, at every node and after every push and pop: no right child has a greater rank than the left
+    // one, and the rank a node keeps is the one its children give it. A leaf counts as one node, so a single child is on the
+    // left.
+    [Fact]
+    public void TheRankRepair_KeepsEveryNodeLeftist()
+    {
+        List<(RankedMeldNode<int> Node, bool Right)> path = [];
+        RankedMeld<int> choice = default;
+        RankedMeldNode<int>? root = null;
+
+        foreach (var item in Pushed.Concat(Melded))
+        {
+            root = TreeMeld.Merge<RankedMeldNode<int>, int, MinHeapOrder<int>, RankedMeld<int>>(root, new(item), ref choice, path);
+            CheckedRank(root);
+        }
+
+        while (root is not null)
+        {
+            root = TreeMeld.Merge<RankedMeldNode<int>, int, MinHeapOrder<int>, RankedMeld<int>>(root.Left, root.Right, ref choice, path);
+            CheckedRank(root);
+        }
+    }
+
+    private static int CheckedRank(RankedMeldNode<int>? node)
+    {
+        if (node is null)
+        {
+            return 0;
+        }
+
+        var (left, right) = (CheckedRank(node.Left), CheckedRank(node.Right));
+        Assert.True(left >= right);
+        Assert.Equal(right + 1, node.Rank);
+        return node.Rank;
+    }
 
     // The skew heap is its unconditional swap and nothing else.
     [Fact]
     public void TheHeapComposedWithTheUnconditionalSwap_IsTheSkewHeap() =>
         TheSameOperations(
-            () => new SkewHeap<int, MinHeapOrder<int>>(), () => Skew, heap => heap.Shape(), heap => heap.Shape());
+            () => new SkewHeap<Ticket, ByKey>(),
+            () => new MeldableHeap<Ticket, ByKey, MeldNode<Ticket>, SwappedMeld<Ticket>>(),
+            heap => heap.Shape(),
+            heap => heap.Shape());
 
     // The randomized heap is its coin and nothing else, down to the sequence the coin draws: the composed
     // heap starts from the same seed and asks for one flip per level of each merge, in the same order.
     [Fact]
     public void TheHeapComposedWithTheCoin_IsTheRandomizedMeldableHeap() =>
         TheSameOperations(
-            () => new RandomizedMeldableHeap<int, MinHeapOrder<int>>(), () => Coin, heap => heap.Shape(), heap => heap.Shape());
+            () => new RandomizedMeldableHeap<Ticket, ByKey>(),
+            () => new MeldableHeap<Ticket, ByKey, MeldNode<Ticket>, CoinMeld<Ticket>>(),
+            heap => heap.Shape(),
+            heap => heap.Shape());
 
     // The plan asks that the skew heap still store no rank, and a comment would not be worth much: the node
     // a skew heap is composed over declares no rank at all, so there is nowhere for one to be kept, and the
@@ -100,31 +150,30 @@ public sealed class MeldableHeapTests
         Assert.Equal(ascending, Drain(Filled(Coin)));
         Assert.Equal(
             descending,
-            Drain(Filled(new MeldableHeap<int, MaxHeapOrder<int>, RankedMeldNode<int>, RankedMeld<RankedMeldNode<int>, int>>())));
-        Assert.Equal(descending, Drain(Filled(new MeldableHeap<int, MaxHeapOrder<int>, MeldNode<int>, SwappedMeld<MeldNode<int>, int>>())));
-        Assert.Equal(descending, Drain(Filled(new MeldableHeap<int, MaxHeapOrder<int>, MeldNode<int>, CoinMeld<MeldNode<int>>>())));
+            Drain(Filled(new MeldableHeap<int, MaxHeapOrder<int>, RankedMeldNode<int>, RankedMeld<int>>())));
+        Assert.Equal(descending, Drain(Filled(new MeldableHeap<int, MaxHeapOrder<int>, MeldNode<int>, SwappedMeld<int>>())));
+        Assert.Equal(descending, Drain(Filled(new MeldableHeap<int, MaxHeapOrder<int>, MeldNode<int>, CoinMeld<int>>())));
     }
 
-    // Two elements of equal priority are the one place a composed heap is not its dedicated class, so it is
-    // recorded rather than hidden. The composed merge asks for strict priority, and asks it of the tree
-    // arriving, so the element already there stays above; the dedicated skew and randomized heaps push by
-    // merging the new node as the first tree, so theirs rises. IPriorityQueue fixes the order of the
-    // priorities released and leaves the order within one of them to each implementation, which is why
-    // both are allowed - and why the tests above use distinct elements.
+    // IPriorityQueue leaves the order within one priority to each queue. These leave the element already there above the one
+    // that arrives, whichever merge they are made of.
     [Fact]
-    public void OnEqualPriorities_TheComposedHeapKeepsTheElementAlreadyThereAbove()
+    public void OnEqualPriorities_TheElementAlreadyThereStaysAbove()
     {
-        var composed = new MeldableHeap<Ticket, ByKey, MeldNode<Ticket>, SwappedMeld<MeldNode<Ticket>, Ticket>>();
-        var dedicated = new SkewHeap<Ticket, ByKey>();
+        const string firstAbove = "(1a (1b . .) .)";
 
-        foreach (var ticket in new Ticket[] { new(1, "a"), new(1, "b") })
-        {
-            composed.Push(ticket);
-            dedicated.Push(ticket);
-        }
+        Assert.Equal(firstAbove, FirstThenSecond(new LeftistHeap<Ticket, ByKey>()).Shape());
+        Assert.Equal(firstAbove, FirstThenSecond(new SkewHeap<Ticket, ByKey>()).Shape());
+        Assert.Equal(firstAbove, FirstThenSecond(new MeldableHeap<Ticket, ByKey, MeldNode<Ticket>, SwappedMeld<Ticket>>()).Shape());
+        Assert.Contains("(1b . .)", FirstThenSecond(new RandomizedMeldableHeap<Ticket, ByKey>()).Shape(), StringComparison.Ordinal);
+    }
 
-        Assert.Equal("(1a (1b . .) .)", composed.Shape());
-        Assert.Equal("(1b (1a . .) .)", dedicated.Shape());
+    private static THeap FirstThenSecond<THeap>(THeap heap)
+        where THeap : IPriorityQueue<Ticket, ByKey>
+    {
+        heap.Push(new(1, "a"));
+        heap.Push(new(1, "b"));
+        return heap;
     }
 
     private static THeap Filled<THeap>(THeap heap)
@@ -141,8 +190,8 @@ public sealed class MeldableHeapTests
     private static MeldableHeap<int, TOrder, TNode, TChoice> Filled<TOrder, TNode, TChoice>(
         MeldableHeap<int, TOrder, TNode, TChoice> heap)
         where TOrder : struct, IHeapOrder<int>
-        where TNode : class, IMeldNode<TNode, int>
-        where TChoice : struct, IMeldChoice<TNode>
+        where TNode : BinaryNode<TNode, int>
+        where TChoice : struct, IMeldChoice<TNode, int>
     {
         foreach (var item in Pushed)
         {
@@ -171,12 +220,12 @@ public sealed class MeldableHeapTests
     // The same operations on both heaps, with the tree compared after each one.
     private static void TheSameOperations<TFirst, TSecond>(
         Func<TFirst> first, Func<TSecond> second, Func<TFirst, string> firstShape, Func<TSecond, string> secondShape)
-        where TFirst : IMeldablePriorityQueue<int, MinHeapOrder<int>, TFirst>
-        where TSecond : IMeldablePriorityQueue<int, MinHeapOrder<int>, TSecond>
+        where TFirst : IMeldablePriorityQueue<Ticket, ByKey, TFirst>
+        where TSecond : IMeldablePriorityQueue<Ticket, ByKey, TSecond>
     {
         var (dedicated, composed) = (first(), second());
 
-        foreach (var item in Pushed)
+        foreach (var item in PushedTickets)
         {
             dedicated.Push(item);
             composed.Push(item);
@@ -194,7 +243,7 @@ public sealed class MeldableHeapTests
 
         var (dedicatedOther, composedOther) = (first(), second());
 
-        foreach (var item in Melded)
+        foreach (var item in MeldedTickets)
         {
             dedicatedOther.Push(item);
             composedOther.Push(item);
@@ -219,13 +268,13 @@ public sealed class MeldableHeapTests
     // The merge writes nothing on the way down: it reads the two roots, asks the choice which way to go and
     // records where it went, and every child it sets is set on the way back up. So an order that throws while it
     // is being asked leaves both heaps exactly as they were - the composed heap raises its count and empties the
-    // melded heap only after the merge has returned. The three dedicated classes make no such promise, which is
+    // melded heap only after the merge has returned. The merges written by hand change the trees as they descend, which is
     // why this is tested of the composed one.
     [Fact]
     public void AnOrderThatThrowsWhileDescending_LeavesBothHeapsAsTheyWere()
     {
-        var heap = new MeldableHeap<int, Explosive, MeldNode<int>, SwappedMeld<MeldNode<int>, int>>();
-        var other = new MeldableHeap<int, Explosive, MeldNode<int>, SwappedMeld<MeldNode<int>, int>>();
+        var heap = new MeldableHeap<int, Explosive, MeldNode<int>, SwappedMeld<int>>();
+        var other = new MeldableHeap<int, Explosive, MeldNode<int>, SwappedMeld<int>>();
 
         heap.Push(1);
         heap.Push(2);
@@ -255,6 +304,8 @@ public sealed class MeldableHeapTests
                 ? throw new InvalidOperationException("This element refuses to be compared.")
                 : candidate < incumbent;
     }
+
+    private static Ticket TicketOf(int number) => new(number / 20, $"/{number}");
 
     // An element whose priority is its key alone, so that two of equal priority can still be told apart in
     // a written-out tree.

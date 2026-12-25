@@ -117,18 +117,19 @@ public static class BinarySearch
     public static int? Find<Element, TSequence>(TSequence sequence, Element target, IComparer<Element> comparer)
         where TSequence : struct, IRandomAccessSequence<Element>
     {
-        var range = new SearchRange(0, sequence.Length - 1);
+        var range = new SearchRange<int>(0, sequence.Length);
 
-        while (range.Low <= range.High)
+        while (range.IsOpen)
         {
-            var step = ProbeMidpoint(sequence, target, comparer, range);
+            var middle = range.Middle;
+            var comparison = comparer.Compare(sequence.Get(middle), target);
 
-            if (step.Found is not null)
+            if (comparison == 0)
             {
-                return step.Found;
+                return middle;
             }
 
-            range = step.NextRange;
+            range = range.Narrowed(middle, comparison > 0);
         }
 
         return null;
@@ -196,26 +197,16 @@ public static class BinarySearch
         TSequence sequence, Element target, IComparer<Element> comparer, BoundKind kind)
         where TSequence : struct, IRandomAccessSequence<Element>
     {
-        var low = 0;
-        var high = sequence.Length;
+        var range = new SearchRange<int>(0, sequence.Length);
 
-        while (low < high)
+        while (range.IsOpen)
         {
-            var mid = low + ((high - low) / AlgorithmConstants.HalvingFactor);
-            var comparison = comparer.Compare(sequence.Get(mid), target);
-            var isBeforeTarget = kind == BoundKind.Lower ? comparison < 0 : comparison <= 0;
-
-            if (isBeforeTarget)
-            {
-                low = mid + 1;
-            }
-            else
-            {
-                high = mid;
-            }
+            var middle = range.Middle;
+            var comparison = comparer.Compare(sequence.Get(middle), target);
+            range = range.Narrowed(middle, kind == BoundKind.Lower ? comparison >= 0 : comparison > 0);
         }
 
-        return low;
+        return range.First;
     }
 
     private enum BoundKind
@@ -223,27 +214,4 @@ public static class BinarySearch
         Lower,
         Upper,
     }
-
-    // Evaluates one bisection step: compares the midpoint to target, and either
-    // returns it (found) or narrows range toward whichever half target must be in if
-    // the sortedness precondition holds.
-    private static BisectionStep ProbeMidpoint<Element, TSequence>(
-        TSequence sequence, Element target, IComparer<Element> comparer, SearchRange range)
-        where TSequence : struct, IRandomAccessSequence<Element>
-    {
-        // low + (high-low)/2, not (low+high)/2, so this never overflows.
-        var mid = range.Low + ((range.High - range.Low) / AlgorithmConstants.HalvingFactor);
-        var comparison = comparer.Compare(sequence.Get(mid), target);
-
-        if (comparison == 0)
-        {
-            return new BisectionStep(mid, range);
-        }
-
-        return comparison < 0
-            ? new BisectionStep(null, range with { Low = mid + 1 })
-            : new BisectionStep(null, range with { High = mid - 1 });
-    }
-
-    private readonly record struct BisectionStep(int? Found, SearchRange NextRange);
 }

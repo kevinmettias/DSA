@@ -51,12 +51,7 @@ public sealed class ScanMeldQueue<Element, TOrder> : IMeldablePriorityQueue<Elem
     /// <inheritdoc/>
     public void Meld(ScanMeldQueue<Element, TOrder> other)
     {
-        ArgumentNullException.ThrowIfNull(other);
-
-        if (ReferenceEquals(other, this))
-        {
-            throw new ArgumentException(QueueWorkspace.SelfMeldMessage, nameof(other));
-        }
+        QueueWorkspace.RequireAnother(this, other);
 
         _items.AddRange(other._items);
         other._items.Clear();

@@ -23,12 +23,11 @@ namespace DSAExperimentation.Transitions.RateLimiters;
 public sealed class SlidingWindowLogLimiter<TLog> : ISlidingWindowLimiter
     where TLog : class, IBoundedQueue<int>
 {
-    private const string WindowMessage = "A window must be at least one unit long.";
     private const string LogMessage = "The admission log must start empty.";
 
     private readonly TLog _log;
     private readonly int _windowLength;
-    private int _latest = int.MinValue;
+    private ForwardTime _time = new();
 
     /// <summary>Creates a limiter that admits at most the log's capacity of events in any window.</summary>
     /// <param name="log">An empty bounded queue; its capacity, at least 1, is the most admissions a window holds.</param>
@@ -45,7 +44,7 @@ public sealed class SlidingWindowLogLimiter<TLog> : ISlidingWindowLimiter
         _log = log;
         _windowLength = windowLength >= 1
             ? windowLength
-            : throw new ArgumentOutOfRangeException(nameof(windowLength), windowLength, WindowMessage);
+            : throw new ArgumentOutOfRangeException(nameof(windowLength), windowLength, RateLimiterMessages.WindowTooShort);
     }
 
     /// <summary>Admits an event at a moment when the window ending there has room, recording it.</summary>
@@ -54,12 +53,7 @@ public sealed class SlidingWindowLogLimiter<TLog> : ISlidingWindowLimiter
     /// <exception cref="ArgumentOutOfRangeException"><paramref name="now"/> is earlier than a moment already passed.</exception>
     public bool TryAdmit(int now)
     {
-        if (now < _latest)
-        {
-            throw new ArgumentOutOfRangeException(nameof(now), now, RateLimiterMessages.TimeRunsBackwards);
-        }
-
-        _latest = now;
+        _time.AdvanceTo(now);
 
         // An admission at moment m is inside the window ending at now while m > now - windowLength,
         // computed in long so the law holds at the int extremes too.

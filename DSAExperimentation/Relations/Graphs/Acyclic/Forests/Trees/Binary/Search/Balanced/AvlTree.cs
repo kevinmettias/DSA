@@ -98,24 +98,7 @@ public sealed class AvlTree<TValue, TComparer> : IRemovableOrderedSet<TValue>
     /// <summary>Tells whether the tree holds a value its comparer finds equal.</summary>
     /// <param name="value">The value to look for.</param>
     /// <returns>true when it is present; false otherwise.</returns>
-    public bool Has(TValue value)
-    {
-        var node = _root;
-
-        while (node is not null)
-        {
-            var order = _comparer.Compare(value, node.Value);
-
-            if (order == 0)
-            {
-                return true;
-            }
-
-            node = order < 0 ? node.Left : node.Right;
-        }
-
-        return false;
-    }
+    public bool Has(TValue value) => SearchTreeDescent.Find(_root, value, _comparer) is not null;
 
     /// <summary>Removes a value the comparer finds equal, keeping the heights balanced.</summary>
     /// <param name="value">The value to remove.</param>
@@ -263,45 +246,13 @@ public sealed class AvlTree<TValue, TComparer> : IRemovableOrderedSet<TValue>
     }
 
     /// <inheritdoc/>
-    public bool TryGetMinimum(out TValue value)
-    {
-        var node = SearchTreeExtremes.Leftmost(_root);
-
-        if (node is null)
-        {
-            // The TryGet contract: value means nothing when this returns false.
-            value = default!;
-            return false;
-        }
-
-        value = node.Value;
-        return true;
-    }
+    public bool TryGetMinimum(out TValue value) => SearchTreeExtremes.TryLeast(_root, out value);
 
     /// <inheritdoc/>
-    public bool TryGetMaximum(out TValue value)
+    public bool TryGetMaximum(out TValue value) => SearchTreeExtremes.TryGreatest(_root, out value);
+
+    private sealed class AvlNode(TValue value) : BinaryNode<AvlNode, TValue>(value)
     {
-        var node = SearchTreeExtremes.Rightmost(_root);
-
-        if (node is null)
-        {
-            // The TryGet contract: value means nothing when this returns false.
-            value = default!;
-            return false;
-        }
-
-        value = node.Value;
-        return true;
-    }
-
-    private sealed class AvlNode(TValue value) : IBinaryChildLinks<AvlNode>
-    {
-        public TValue Value { get; set; } = value;
-
         public int Height { get; set; } = 1;
-
-        public AvlNode? Left { get; set; }
-
-        public AvlNode? Right { get; set; }
     }
 }

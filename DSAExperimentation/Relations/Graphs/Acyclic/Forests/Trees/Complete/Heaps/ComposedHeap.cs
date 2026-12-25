@@ -9,8 +9,8 @@ namespace DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Hea
 // growable, segmented), and the maintenance operation (IHeapMaintenance: swap, hole or bottom-up sift).
 // Push appends and sifts up; pop moves the last element to the root and sifts down.
 //
-// It sits beside the heaps that eliminate dimensions rather than replacing them: DaryHeap is this heap
-// with the maintenance written in (the swap sift), BinaryHeap writes the binary shape and its sift by hand
+// ComposedIndexedHeap is this heap over a buffer that records where each key is, and DaryHeap this heap with
+// the swap sift. The heaps that eliminate dimensions sit beside it: BinaryHeap writes the binary shape and its sift by hand
 // over open storage and order, and Heap writes everything by hand over its own array. All satisfy
 // IPriorityQueue, the substitution boundary they are verified and, when measurement reopens, compared
 // under, and ICompleteTreeHeap over their shape - configured binary, the narrower binary-heap contract
@@ -62,6 +62,20 @@ public sealed class ComposedHeap<Element, TOrder, TTree, TStorage, TMaintenance>
     {
         _store.Add(item);
         TMaintenance.SiftUp<Element, TOrder, TTree, TStorage>(_tree, _store, _store.Count - 1);
+    }
+
+    /// <summary>Puts another element at a position and moves it to where it belongs, in O(log n).</summary>
+    /// <param name="position">A level-order position, from 0 to <c>Count - 1</c>.</param>
+    /// <param name="item">The element that takes the place of the one there.</param>
+    /// <exception cref="ArgumentOutOfRangeException"><paramref name="position"/> is negative or not below <c>Count</c>.</exception>
+    public void Replace(int position, Element item)
+    {
+        QueueWorkspace.RequirePosition(position, _store.Count);
+        _store.Set(position, item);
+
+        // Only one of the two moves anything: an element that rose left one of its ancestors in its place.
+        TMaintenance.SiftUp<Element, TOrder, TTree, TStorage>(_tree, _store, position);
+        TMaintenance.SiftDown<Element, TOrder, TTree, TStorage>(_tree, _store, position);
     }
 
     /// <inheritdoc/>

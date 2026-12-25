@@ -3671,8 +3671,8 @@
     },
     {
       "check": "check-boolean-predicate",
-      "path": "DSAExperimentation/Relations/Orders/PriorityQueues/IIndexedPriorityQueue.cs",
-      "reason": "Contains is the membership name every BCL collection and IndexedHeap, which predates the contract, already use; the contract names the shared surface of IndexedHeap and KeyedIndexedHeap (program S, S2), and Prim, decrease-key Dijkstra and the semiring search call it. Renaming it on the contract would rename a public member of both heaps and their callers for a question every C# reader already reads as yes or no.",
+      "path": "DSAExperimentation/Relations/Orders/PriorityQueues/Indexed/IIndexedPriorityQueue.cs",
+      "reason": "Contains is the membership name every BCL collection and IndexedHeap, which predates the contract, already use; the contract names the shared surface of IndexedHeap and ComposedIndexedHeap (program S, S2), and Prim, decrease-key Dijkstra and the semiring search call it. Renaming it on the contract would rename a public member of both heaps and their callers for a question every C# reader already reads as yes or no.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
@@ -4238,42 +4238,35 @@
     },
     {
       "check": "check-presumption",
-      "path": "DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Complete/Heaps/IndexedTreeHeap.cs",
-      "reason": "TryPeek's default! is the standard TryGetValue/TryParse out-parameter contract (only meaningful when the method returns true), the same member Heap.cs and IndexedHeap have; IIndexedPriorityQueue declares the out parameter without MaybeNullWhen, so the implementation cannot annotate it, and the presumption is named inline.",
-      "owner": "@kmettias",
-      "expires": "2027-05-01"
-    },
-    {
-      "check": "check-presumption",
-      "path": "DSAExperimentation/Relations/Orders/PriorityQueues/ScanIndexedQueue.cs",
+      "path": "DSAExperimentation/Relations/Orders/PriorityQueues/Indexed/ScanIndexedQueue.cs",
       "reason": "TryPeek's default! is the standard TryGetValue/TryParse out-parameter contract (only meaningful when the method returns true), the same member Heap.cs and IndexedHeap have; IIndexedPriorityQueue declares the out parameter without MaybeNullWhen, so the implementation cannot annotate it, and the presumption is named inline.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Complete/Heaps/IndexedTreeHeap.cs",
+      "path": "DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Complete/Heaps/ComposedIndexedHeap.cs",
       "reason": "The nine public declarations are IIndexedPriorityQueue's eight members - Count, Contains, PriorityOf, Push, Update, TryPeek, TryPop, Clear - and the constructor: one queue's surface, the contract IndexedHeap states, which a split would only scatter.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation/Relations/Orders/PriorityQueues/ScanIndexedQueue.cs",
+      "path": "DSAExperimentation/Relations/Orders/PriorityQueues/Indexed/ScanIndexedQueue.cs",
       "reason": "The nine public declarations are IIndexedPriorityQueue's eight members - Count, Contains, PriorityOf, Push, Update, TryPeek, TryPop, Clear - and the constructor: one queue's surface, the contract IndexedHeap states, which a split would only scatter.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation.Tests/Relations/Graphs/Acyclic/Forests/Trees/Complete/Heaps/IndexedTreeHeapTests.cs",
+      "path": "DSAExperimentation.Tests/Relations/Graphs/Acyclic/Forests/Trees/Complete/Heaps/ComposedIndexedHeapTests.Contract.cs",
       "reason": "One test per member of IIndexedPriorityQueue, each named for the member it holds, so a failing member names itself: the nine public declarations are those eight tests and the class.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation.Tests/Relations/Orders/PriorityQueues/ScanIndexedQueueTests.cs",
+      "path": "DSAExperimentation.Tests/Relations/Orders/PriorityQueues/Indexed/ScanIndexedQueueTests.cs",
       "reason": "One test per member of IIndexedPriorityQueue, each named for the member it holds, so a failing member names itself: the nine public declarations are those eight tests and the class.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
@@ -4308,22 +4301,15 @@
     },
     {
       "check": "check-boolean-predicate",
-      "path": "DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Complete/Heaps/IndexedTreeHeap.cs",
-      "reason": "`Contains` is not this file's to choose: it is declared by `IIndexedPriorityQueue`, which IndexedHeap and KeyedIndexedHeap implement under the same name, and every finding this covers is this class implementing that interface member, as DesignHashSetSolution.cs's waiver states for its own contract.",
+      "path": "DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Complete/Heaps/ComposedIndexedHeap.cs",
+      "reason": "`Contains` is not this file's to choose: it is declared by `IIndexedPriorityQueue`, which IndexedHeap and ComposedIndexedHeap implement under the same name, and every finding this covers is this class implementing that interface member, as DesignHashSetSolution.cs's waiver states for its own contract.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-boolean-predicate",
-      "path": "DSAExperimentation/Relations/Orders/PriorityQueues/ScanIndexedQueue.cs",
-      "reason": "`Contains` is not this file's to choose: it is declared by `IIndexedPriorityQueue`, which IndexedHeap and KeyedIndexedHeap implement under the same name, and every finding this covers is this class implementing that interface member, as DesignHashSetSolution.cs's waiver states for its own contract.",
-      "owner": "@kmettias",
-      "expires": "2027-05-01"
-    },
-    {
-      "check": "check-function-cohesion",
-      "path": "DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Complete/Heaps/IndexedTreeHeap.cs",
-      "reason": "check-function-cohesion's own doc calls this rule advisory: 'two clusters over different locals may still be one idea, and extraction has a cost that can outweigh the gain.' BestChildOrSelf finds the children's range and then the best of the node and its children over that range; the loop reads both, so the clusters are one search, and splitting the range out would put a two-line helper between a sift-down and its comparison.",
+      "path": "DSAExperimentation/Relations/Orders/PriorityQueues/Indexed/ScanIndexedQueue.cs",
+      "reason": "`Contains` is not this file's to choose: it is declared by `IIndexedPriorityQueue`, which IndexedHeap and ComposedIndexedHeap implement under the same name, and every finding this covers is this class implementing that interface member, as DesignHashSetSolution.cs's waiver states for its own contract.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },

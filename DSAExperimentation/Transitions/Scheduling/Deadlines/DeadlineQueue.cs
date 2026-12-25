@@ -1,5 +1,4 @@
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps;
-using DSAExperimentation.Transitions.Retention.Expiry;
 
 namespace DSAExperimentation.Transitions.Scheduling.Deadlines;
 
@@ -17,53 +16,22 @@ namespace DSAExperimentation.Transitions.Scheduling.Deadlines;
 /// <typeparam name="TItem">The scheduled item's type.</typeparam>
 public sealed class DeadlineQueue<TItem> : IDeadlineQueue<TItem>
 {
-    private readonly Heap<DeadlineEntry<TItem>, DeadlineOrder<TItem>> _entries = new();
-    private long _nextSequence;
-    private int _latest = int.MinValue;
+    private readonly PriorityDeadlineQueue<TItem, Heap<DeadlineEntry<TItem>, DeadlineOrder<TItem>>> _queue = new(new());
 
     /// <summary>The number of items scheduled and not yet taken, due or not.</summary>
-    public int Count => _entries.Count;
+    public int Count => _queue.Count;
 
     /// <summary>Schedules an item to be due at a deadline, at a moment the caller names.</summary>
     /// <param name="item">The item to schedule.</param>
     /// <param name="deadline">The moment the item is due.</param>
     /// <param name="now">The current time, no earlier than any time named before.</param>
     /// <exception cref="ArgumentOutOfRangeException"><paramref name="now"/> is earlier than a time named before.</exception>
-    public void Schedule(TItem item, int deadline, int now)
-    {
-        Advance(now);
-        _entries.Push(new DeadlineEntry<TItem>(item, deadline, _nextSequence++));
-    }
+    public void Schedule(TItem item, int deadline, int now) => _queue.Schedule(item, deadline, now);
 
     /// <summary>Takes the earliest item whose deadline has arrived.</summary>
     /// <param name="now">The current time, no earlier than any time named before.</param>
     /// <param name="item">The taken item when one is due; otherwise <c>default</c>.</param>
     /// <returns>true when an item was due and is now removed; false, changing nothing, when none is due.</returns>
     /// <exception cref="ArgumentOutOfRangeException"><paramref name="now"/> is earlier than a time named before.</exception>
-    public bool TryTake(int now, out TItem item)
-    {
-        Advance(now);
-
-        if (!_entries.TryPeek(out var earliest) || earliest.Deadline > now)
-        {
-            // presumption: allow -- item is only meaningful when this returns true,
-            // the standard TryGetValue/TryParse out-parameter contract this mirrors.
-            item = default!;
-            return false;
-        }
-
-        _entries.TryPop(out earliest);
-        item = earliest.Item;
-        return true;
-    }
-
-    private void Advance(int now)
-    {
-        if (now < _latest)
-        {
-            throw new ArgumentOutOfRangeException(nameof(now), now, TimedConstants.TimeRunsBackwardsMessage);
-        }
-
-        _latest = now;
-    }
+    public bool TryTake(int now, out TItem item) => _queue.TryTake(now, out item);
 }

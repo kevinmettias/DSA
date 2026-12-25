@@ -39,16 +39,7 @@ public sealed class LeaseSet<TKey>(int leaseLength)
     /// <param name="now">The current time, no earlier than any time named before.</param>
     /// <returns>true when the key was leased and its lease started again; false otherwise.</returns>
     /// <exception cref="ArgumentOutOfRangeException"><paramref name="now"/> is earlier than a time named before.</exception>
-    public bool TryRenew(TKey key, int now)
-    {
-        if (!_leases.TryGetValue(key, now, out _))
-        {
-            return false;
-        }
-
-        _leases.Set(key, true, now);
-        return true;
-    }
+    public bool TryRenew(TKey key, int now) => _leases.TryRenew(key, now);
 
     /// <summary>Ends a live lease early, so the key is free from now on.</summary>
     /// <param name="key">The key whose lease to end.</param>

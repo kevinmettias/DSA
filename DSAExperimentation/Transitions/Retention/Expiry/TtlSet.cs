@@ -24,16 +24,7 @@ public sealed class TtlSet<TKey>(int timeToLive) : IExpiringSet<TKey>
     /// <param name="now">The current time, no earlier than any time named before.</param>
     /// <returns>true when the key was alive and its life started again; false otherwise.</returns>
     /// <exception cref="ArgumentOutOfRangeException"><paramref name="now"/> is earlier than a time named before.</exception>
-    public bool TryRenew(TKey key, int now)
-    {
-        if (!_lives.TryGetValue(key, now, out _))
-        {
-            return false;
-        }
-
-        _lives.Set(key, true, now);
-        return true;
-    }
+    public bool TryRenew(TKey key, int now) => _lives.TryRenew(key, now);
 
     /// <summary>Counts the keys still alive now, letting every lapsed one go.</summary>
     /// <param name="now">The current time, no earlier than any time named before.</param>

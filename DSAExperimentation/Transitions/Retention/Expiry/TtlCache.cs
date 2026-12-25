@@ -1,3 +1,5 @@
+using DSAExperimentation.Transitions.Scheduling.Deadlines;
+
 namespace DSAExperimentation.Transitions.Retention.Expiry;
 
 // The review's expiration family (the architecture review of 2026-12-04, its Mechanisms family) names
@@ -18,7 +20,7 @@ namespace DSAExperimentation.Transitions.Retention.Expiry;
 public sealed class TtlCache<TKey, TValue>
     where TKey : notnull
 {
-    private readonly TimedEntries<TKey, TValue> _entries;
+    private readonly TimedEntries<TKey, TValue, DeadlineQueue<TKey>> _entries;
 
     /// <summary>Creates an empty cache whose entries each live for a fixed time.</summary>
     /// <param name="timeToLive">How long an entry lives after it is set, at least 1.</param>
@@ -26,7 +28,7 @@ public sealed class TtlCache<TKey, TValue>
     public TtlCache(int timeToLive)
     {
         ArgumentOutOfRangeException.ThrowIfLessThan(timeToLive, 1);
-        _entries = new TimedEntries<TKey, TValue>(timeToLive);
+        _entries = new(timeToLive, new());
     }
 
     /// <summary>Stores a value under a key and starts its life now, whether or not it was alive.</summary>
@@ -35,6 +37,12 @@ public sealed class TtlCache<TKey, TValue>
     /// <param name="now">The current time, no earlier than any time named before.</param>
     /// <exception cref="ArgumentOutOfRangeException"><paramref name="now"/> is earlier than a time named before.</exception>
     public void Set(TKey key, TValue value, int now) => _entries.Set(key, value, now);
+
+    /// <summary>Restarts a live key's life, keeping its value.</summary>
+    /// <param name="key">The key to renew.</param>
+    /// <param name="now">The current moment, never earlier than one already named.</param>
+    /// <returns>true when the key was alive; false when it is absent or lapsed.</returns>
+    public bool TryRenew(TKey key, int now) => _entries.TryRenew(key, now, out _);
 
     /// <summary>Reads a key's value, unless its life has ended.</summary>
     /// <param name="key">The key to read.</param>
@@ -54,7 +62,7 @@ public sealed class TtlCache<TKey, TValue>
     /// <param name="now">The current time, no earlier than any time named before.</param>
     /// <returns>How many entries were forgotten.</returns>
     /// <exception cref="ArgumentOutOfRangeException"><paramref name="now"/> is earlier than a time named before.</exception>
-    public int Purge(int now) => _entries.PurgeNow(now);
+    public int Purge(int now) => _entries.Purge(now);
 
     /// <summary>Forgets a key before its life would end, leaving its queued life to be skipped at purge.</summary>
     /// <param name="key">The key to forget.</param>

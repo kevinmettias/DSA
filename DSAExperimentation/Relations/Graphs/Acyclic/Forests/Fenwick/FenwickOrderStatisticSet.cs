@@ -1,4 +1,5 @@
 using DSAExperimentation.Operations.Monoids.Groups;
+using DSAExperimentation.Products.Sequences.Searching;
 using DSAExperimentation.Relations.Orders.OrderedSets;
 
 namespace DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick;
@@ -74,15 +75,16 @@ public sealed class FenwickOrderStatisticSet : IOrderStatisticSet<int>
             throw new ArgumentOutOfRangeException(nameof(rank), rank, OrderStatisticConstants.RankMessage);
         }
 
-        var (low, high) = (0, _present.Length - 1);
+        // The last value has every member up to it, so it needs no question.
+        var values = new SearchRange<int>(0, _present.Length - 1);
 
-        while (low < high)
+        while (values.IsOpen)
         {
-            var middle = low + ((high - low) / 2);
-            (low, high) = _counts.PrefixQuery(middle) > rank ? (low, middle) : (middle + 1, high);
+            var middle = values.Middle;
+            values = values.Narrowed(middle, _counts.PrefixQuery(middle) > rank);
         }
 
-        return low;
+        return values.First;
     }
 
     /// <inheritdoc/>

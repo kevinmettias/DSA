@@ -1,6 +1,5 @@
 using DSAExperimentation.Products.Sequences;
 using DSAExperimentation.Products.Sequences.Searching;
-using DSAExperimentation.Values;
 
 namespace DSAExperimentation.LeetCode.Solutions.FindInMountainArray;
 
@@ -67,32 +66,21 @@ internal static class FindInMountainArraySolution
     private static int FindPeakIndex(int[] mountain)
     {
         var sequence = new OffsetSequence<int>(mountain, start: 0, mountain.Length);
-        var range = new SearchRange(0, mountain.Length - 1);
+        var range = new SearchRange<int>(0, mountain.Length - 1);
 
-        while (range.Low < range.High)
+        while (range.IsOpen)
         {
-            var mid = range.Low + ((range.High - range.Low) / AlgorithmConstants.HalvingFactor);
-
-            range = IsStillClimbing(sequence, mid)
-                ? NarrowToUpperHalf(range, mid)
-                : NarrowToLowerHalf(range, mid);
+            var middle = range.Middle;
+            range = range.Narrowed(middle, !IsStillClimbing(sequence, middle));
         }
 
-        return range.Low;
+        return range.First;
     }
 
     // The predicate the peak bisection converges on, read off the slot and its
     // neighbour: still rising puts the peak at mid or beyond it.
     private static bool IsStillClimbing(OffsetSequence<int> sequence, int mid)
         => sequence.Get(mid) < sequence.Get(mid + 1);
-
-    // Which half survives the comparison - the upper one starts past mid, the lower
-    // one keeps mid, since mid is only known to be below the peak.
-    private static SearchRange NarrowToUpperHalf(SearchRange range, int mid)
-        => range with { Low = mid + 1 };
-
-    private static SearchRange NarrowToLowerHalf(SearchRange range, int mid)
-        => range with { High = mid };
 
     // The window's local index is not the array's index; the window's start has to
     // come back on.

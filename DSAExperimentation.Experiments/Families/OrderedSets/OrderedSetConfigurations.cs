@@ -65,9 +65,9 @@ public static class OrderedSetConfigurations
     [Configuration("SortedArray", Rung.ProblemMinimal, ConfigurationRole.ProblemMinimal, ConfigurationStatus.Verified, Benchmarked = true)]
     public static SortedArraySet<int> SortedArray() => new();
 
-    /// <summary>The left-leaning red-black tree, insertions only.</summary>
+    /// <summary>The left-leaning red-black tree.</summary>
     /// <returns>An empty set.</returns>
-    [Configuration("LeftLeaningRedBlackTree", Rung.FullySpecialized, ConfigurationRole.Dedicated, ConfigurationStatus.Verified, LawSuite = "OrderedSetContractTests")]
+    [Configuration("LeftLeaningRedBlackTree", Rung.FullySpecialized, ConfigurationRole.Dedicated, ConfigurationStatus.Verified)]
     public static LeftLeaningRedBlackTree<int> LeftLeaningRedBlackTree() => new();
 
     /// <summary>The order-statistic treap.</summary>

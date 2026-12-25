@@ -82,6 +82,15 @@ public sealed partial class ExpiringSetImplementationBenchmarksTests
 
     [Theory]
     [MemberData(nameof(Lifetimes))]
+    public void LivesInIndexedHeap_AnswersTheQueueOfLives(int timeToLive)
+    {
+        var harness = BuildHarness(timeToLive);
+
+        Assert.Equal(harness.Dedicated(), harness.LivesInIndexedHeap());
+    }
+
+    [Theory]
+    [MemberData(nameof(Lifetimes))]
     public void ScannedList_AnswersTheQueueOfLives(int timeToLive)
     {
         var harness = BuildHarness(timeToLive);

@@ -1,3 +1,4 @@
+using DSAExperimentation.Relations.Orders.PriorityQueues.Indexed;
 using DSAExperimentation.Relations.Orders.PriorityQueues;
 
 namespace DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps;
@@ -8,8 +9,8 @@ namespace DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Hea
 // Dijkstra's textbook forms ask of their queue: the frontier holds each vertex once, at its best known
 // priority, so it never grows past the vertex count and never carries a stale entry to skip.
 //
-// It is the dense-key implementation of IIndexedPriorityQueue (S2), beside KeyedIndexedHeap for keys of
-// any type. It is not a witness of IPriorityQueue: that relation releases every element pushed, duplicates
+// It is ComposedIndexedHeap specialized to dense int keys, the binary tree and the swap sift, written by
+// hand over three arrays. It is not a witness of IPriorityQueue: that relation releases every element pushed, duplicates
 // included, while this one keeps one priority per key and an update replaces it. The order is the static
 // TOrder over the priority, as for every heap here.
 /// <summary>A binary heap over integer keys, each held once, whose priorities can be updated in place.</summary>
@@ -18,10 +19,6 @@ namespace DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Hea
 public sealed class IndexedHeap<TPriority, TOrder> : IIndexedPriorityQueue<int, TPriority, TOrder>
     where TOrder : struct, IHeapOrder<TPriority>
 {
-    private const int Absent = -1;
-    private const string PresentMessage = "The key is already in the heap.";
-    private const string AbsentMessage = "The key is not in the heap.";
-
     private readonly int[] _keyAt;
     private readonly int[] _positionOf;
     private readonly TPriority[] _priorityOf;
@@ -35,7 +32,7 @@ public sealed class IndexedHeap<TPriority, TOrder> : IIndexedPriorityQueue<int, 
         _keyAt = new int[capacity];
         _positionOf = new int[capacity];
         _priorityOf = new TPriority[capacity];
-        Array.Fill(_positionOf, Absent);
+        Array.Fill(_positionOf, IndexedQueueConstants.Absent);
     }
 
     /// <summary>The number of keys in the heap.</summary>
@@ -49,7 +46,7 @@ public sealed class IndexedHeap<TPriority, TOrder> : IIndexedPriorityQueue<int, 
     {
         for (var position = 0; position < Count; position++)
         {
-            _positionOf[_keyAt[position]] = Absent;
+            _positionOf[_keyAt[position]] = IndexedQueueConstants.Absent;
         }
 
         Count = 0;
@@ -58,13 +55,13 @@ public sealed class IndexedHeap<TPriority, TOrder> : IIndexedPriorityQueue<int, 
     /// <summary>Decides whether a key is in the heap.</summary>
     /// <param name="key">A key from 0 below the capacity.</param>
     /// <returns>true when the key is held; otherwise false.</returns>
-    public bool Contains(int key) => _positionOf[key] != Absent;
+    public bool Contains(int key) => _positionOf[key] != IndexedQueueConstants.Absent;
 
     /// <summary>Reads the priority a held key carries.</summary>
     /// <param name="key">A key in the heap.</param>
     /// <returns>Its current priority.</returns>
     /// <exception cref="ArgumentException"><paramref name="key"/> is not in the heap.</exception>
-    public TPriority PriorityOf(int key) => Contains(key) ? _priorityOf[key] : throw new ArgumentException(AbsentMessage, nameof(key));
+    public TPriority PriorityOf(int key) => Contains(key) ? _priorityOf[key] : throw new ArgumentException(IndexedQueueConstants.KeyAbsentMessage, nameof(key));
 
     /// <summary>Adds a key with a priority, in O(log n).</summary>
     /// <param name="key">A key from 0 below the capacity, not already in the heap.</param>
@@ -74,7 +71,7 @@ public sealed class IndexedHeap<TPriority, TOrder> : IIndexedPriorityQueue<int, 
     {
         if (Contains(key))
         {
-            throw new ArgumentException(PresentMessage, nameof(key));
+            throw new ArgumentException(IndexedQueueConstants.KeyPresentMessage, nameof(key));
         }
 
         _priorityOf[key] = priority;
@@ -91,7 +88,7 @@ public sealed class IndexedHeap<TPriority, TOrder> : IIndexedPriorityQueue<int, 
     {
         if (!Contains(key))
         {
-            throw new ArgumentException(AbsentMessage, nameof(key));
+            throw new ArgumentException(IndexedQueueConstants.KeyAbsentMessage, nameof(key));
         }
 
         _priorityOf[key] = priority;
@@ -132,7 +129,7 @@ public sealed class IndexedHeap<TPriority, TOrder> : IIndexedPriorityQueue<int, 
 
         Count--;
         Place(_keyAt[Count], 0);
-        _positionOf[key] = Absent;
+        _positionOf[key] = IndexedQueueConstants.Absent;
 
         if (Count > 0)
         {

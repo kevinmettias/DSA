@@ -1,4 +1,4 @@
-namespace DSAExperimentation.Relations.Orders.PriorityQueues;
+namespace DSAExperimentation.Relations.Orders.PriorityQueues.Indexed;
 
 // The decrease-key queue as a substitution boundary (program S, S2; ARCHITECTURE 21.9 as revised): a
 // priority queue over keys, each held at most once, whose priority can be read and changed in place -
@@ -6,9 +6,9 @@ namespace DSAExperimentation.Relations.Orders.PriorityQueues;
 // pushed, duplicates included, and has no notion of a key, so this is a separate relation, not its
 // refinement.
 //
-// Two implementations sit on either side of the key-identity dimension: IndexedHeap, whose keys are dense
-// ints and whose per-key state is arrays (identity eliminated to an index), and KeyedIndexedHeap, whose
-// keys are any type and whose per-key state is caller-chosen property maps (identity open). A shared
+// The queues over any key keep their (key, priority) entries in KeyedEntries, a buffer that knows where each
+// key is: ComposedIndexedHeap in heap order and ScanIndexedQueue in none. IndexedHeap is the first of them
+// specialized to dense int keys, its per-key state in arrays (identity eliminated to an index). A shared
 // contract suite holds both to the laws below, and an algorithm written against the contract
 // (SemiringPathSearch's keyed form) runs over either.
 //
