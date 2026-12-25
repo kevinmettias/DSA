@@ -4771,19 +4771,33 @@ it always meant - as many entries in as there are columns, as many out as there 
 is the one check all three maps make, so no two of them can disagree about what a wrong-sized workspace is. Every
 caller in the repository already passed exactly sized spans, so nothing but a mistake is refused.
 
-Ten whole-matrix loops are not callers yet, and should be listed rather than left to read as finished:
-`GraphLaplacian.HeatStep`'s one explicit heat step; `ReplicatorDynamics.Step`'s fitness of each strategy, in
-`Algebra/Game/PartizanGames.cs`; both directions of the channel update in `Algebra/LinearCode/BlahutArimoto.cs`;
-the four state and observation products in `Algebra/Representations/StateSpaceModel.cs`;
-`MatrixDifferentialOperator.Apply` in `Topology/ModelContracts.cs`; and the flat-array product over `Rational` in
-`Algebra/Representations/StandardModel.cs`. Most of them hold a `double[][]`, which `Freivalds`' private
-`RowWeights` already presents as a relation, so a shared jagged view beside `ArrayWeights` would serve them where
-they sit, with no family moving: that is the next work in this batch, not batch 4's. Two of them need more than a
-view, and knowing which is the point of listing them: `StateSpaceModel` adds two products into one answer, which
-`Back` cannot do while it assigns the total rather than accumulating it, and `BlahutArimoto`'s second direction
-weighs each edge by a quantity read from both its ends, so the relation it steps over is a derived one. The
-triangular solve in `SchurDecomposition` and the partial sums in `LinearSystem` are *not* this step and stay as
-they are: they read a value the same pass is still computing.
+Eleven further whole-matrix loops were found and ten of them converted, which needed two things the step had
+not got. A table written as an array of rows is what most of the repository holds, so `JaggedWeights` reads one,
+and a table written as a single list row after row, as the electroweak generators are, is `StridedWeights`;
+between them and `ArrayWeights` the three shapes C# has for a table are one relation, which their test shows by
+reading the same rectangular table through all three. Neither shape can say for itself what a matrix must be, so
+both check it when they are made: a row of the wrong length, a null row, or a list that is not one weight per
+pair is refused there rather than by whichever index later runs past its row.
+
+The second thing is that *adding into what the answer holds* is the step, and `Over` and `Back` are that step
+begun from `Zero` - which is why they clear the answer first. `AddOver` and `AddBack` begin from what is there,
+each source's total continuing in the answer's own entry, so `A·state + B·input` is two readings into one answer
+that associate exactly as the single loop over both matrices did, with no joined vector to build and no second
+vector to add afterwards. `StateSpaceModel`'s four products are now four such readings, and
+`GraphLaplacian.HeatStep`, `ReplicatorDynamics.Step`, `MatrixDifferentialOperator.Apply`, both of
+`StandardModel.SquaredMasses` - the vacuum carried by each generator, and the energies that generators take each
+other to - and the first direction of `BlahutArimoto`'s channel update are the rest. Each sums in the order its
+own loop did.
+
+One is left, with a reason worth keeping: `BlahutArimoto`'s second direction computes
+`source[from] * fits[from][symbol] / totals[from]`, and a relation whose weight is `fits[from][symbol] /
+totals[from]` would have the step multiply the source's value by that quotient instead of dividing the product
+by the total. Over doubles those are not the same number in the last digit, and the loop is inside a convergence
+test, so converting it would move where the algorithm stops. It needs the division expressed as part of the
+algebra, not as part of the relation. The triangular solve in `SchurDecomposition` and the partial sums in
+`LinearSystem` are *not* this step either, and stay as they are: they read a value the same pass is still
+computing. `Freivalds` keeps a view of its own, because it reads 32-bit entries as the wider number its sums are
+taken in, which is not what `JaggedWeights` does.
 
 One measurement is owed on a quiet machine: `ConjugateGradient` over `SparseMatrix` before and after, since the
 step is now its inner loop. The reading was taken on a busy machine and is not worth recording.

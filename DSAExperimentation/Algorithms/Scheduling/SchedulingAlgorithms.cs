@@ -89,15 +89,17 @@ public static class Freivalds
     }
 
     // Mx, one weighted step read backwards over the matrix as a relation from its rows to its columns
-    // (WeightedStep, Program Y proof B). The shapes are checked above, so every row is as long as the
-    // vector, and the entries are read as the wider number the sums are taken in.
+    // (WeightedStep, Program Y proof B). A jagged array with no rows cannot say how wide it is, so the
+    // width comes from the vector, and the entries are read as the wider number the sums are taken in.
     private static Int128[] Apply(int[][] matrix, Int128[] vector) =>
-        WeightedStep.BackOverEveryPair<PlusTimes<Int128>, Int128, RowWeights>(new(matrix, vector.Length), vector);
+        WeightedStep.BackOverEveryPair<PlusTimes<Int128>, Int128, WideWeights>(new(matrix, vector.Length), vector);
 
-    // The rows of whole numbers as a table of weights in the wider type, read in place. How wide the table
-    // is comes from the caller, because a matrix with no rows cannot say it, and a product of a matrix
-    // with no rows is the empty answer rather than a mistake.
-    private readonly struct RowWeights(int[][] rows, int columns) : IWeightMatrix<Int128>
+    // The rows of whole numbers as a table of weights in the wider type, read in place. JaggedWeights
+    // reads rows of exactly the weights it answers with, which these are not: the whole point here is
+    // that a 32-bit entry is read as the wider number, so that nothing overflows before the sum does.
+    // How wide the table is comes from the caller, because a matrix with no rows cannot say it, and a
+    // product of a matrix with no rows is the empty answer rather than a mistake.
+    private readonly struct WideWeights(int[][] rows, int columns) : IWeightMatrix<Int128>
     {
         public int SourceCount => rows.Length;
 

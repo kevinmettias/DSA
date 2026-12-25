@@ -1,3 +1,6 @@
+using DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
+using DSAExperimentation.Relations.Graphs;
+
 namespace DSAExperimentation.Domain.Mathematics.Topology;
 
 // Model contracts for continuous and discrete evolution: a vector field supplies the ODE
@@ -50,24 +53,16 @@ public readonly struct ExponentialGrowthField : IVectorField<double>
 public sealed class MatrixDifferentialOperator(double[][] matrix) : IDifferentialOperator<double[]>
 {
     /// <inheritdoc/>
+    /// <exception cref="ArgumentException">A row of the matrix is not as long as the field.</exception>
     public double[] Apply(double[] field)
     {
         ArgumentNullException.ThrowIfNull(field);
-        var result = new double[matrix.Length];
 
-        for (var row = 0; row < matrix.Length; row++)
-        {
-            var sum = 0.0;
-
-            for (var column = 0; column < field.Length; column++)
-            {
-                sum += matrix[row][column] * field[column];
-            }
-
-            result[row] = sum;
-        }
-
-        return result;
+        // One weighted step read backwards over the matrix as a relation from its rows to its columns
+        // (WeightedStep, Program Y proof B). Reading the rows as a relation is what checks that each is
+        // as long as the field, which this loop used to leave to whichever index ran past its row.
+        return WeightedStep.BackOverEveryPair<PlusTimes<double>, double, JaggedWeights<double>>(
+            new(matrix, field.Length), field);
     }
 }
 

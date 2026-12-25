@@ -1,6 +1,8 @@
 using System.Numerics;
 using DSAExperimentation.Domain.Computing.FloatingPoint;
 using DSAExperimentation.Domain.Mathematics.Algebra.Lie;
+using DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
+using DSAExperimentation.Relations.Graphs;
 
 namespace DSAExperimentation.Domain.Mathematics.Algebra.Representations;
 
@@ -103,41 +105,25 @@ public sealed class StateSpaceModel
             throw new ArgumentException("State or input vector has the wrong length.");
         }
 
+        // A·state + B·input and C·state + D·input are each two weighted steps read backwards into one
+        // answer, which is what adding into what is there is for: the second matrix continues the first
+        // one's sum in the same order rather than being added to it afterwards, so each entry is summed
+        // exactly as one loop over both matrices was (WeightedStep, Program Y proof B). The vectors are
+        // copied into spans because the step reads a span and a caller may hand over any list.
+        double[] states = [.. state];
+        double[] inputs = [.. input];
         var nextState = new double[StateCount];
-        for (var row = 0; row < StateCount; row++)
-        {
-            var value = 0.0;
-            for (var column = 0; column < StateCount; column++)
-            {
-                value += _a[row][column] * state[column];
-            }
-
-            for (var column = 0; column < InputCount; column++)
-            {
-                value += _b[row][column] * input[column];
-            }
-
-            nextState[row] = value;
-        }
-
         var output = new double[OutputCount];
-        for (var row = 0; row < OutputCount; row++)
-        {
-            var value = 0.0;
-            for (var column = 0; column < StateCount; column++)
-            {
-                value += _c[row][column] * state[column];
-            }
-
-            for (var column = 0; column < InputCount; column++)
-            {
-                value += _d[row][column] * input[column];
-            }
-
-            output[row] = value;
-        }
+        Add(_a, states, nextState);
+        Add(_b, inputs, nextState);
+        Add(_c, states, output);
+        Add(_d, inputs, output);
 
         return (nextState, output);
+
+        static void Add(double[][] matrix, ReadOnlySpan<double> vector, Span<double> into) =>
+            WeightedStep.AddBackOverEveryPair<PlusTimes<double>, double, JaggedWeights<double>>(
+                new(matrix, vector.Length), vector, into);
     }
 
     /// <summary>

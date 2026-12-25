@@ -1,5 +1,6 @@
 using DSAExperimentation.Domain.Mathematics.Algebra.Lie;
 using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
+using DSAExperimentation.Relations.Graphs;
 
 namespace DSAExperimentation.Domain.Mathematics.Algebra.Representations;
 
@@ -35,13 +36,23 @@ public static class StandardModel
     /// <returns>The symmetric matrix, in units of the squared vacuum value v² with φ⁰ = v/√2.</returns>
     public static Rational[][] SquaredMasses(Rational weak, Rational hypercharge)
     {
+        // Each generator carries the vacuum somewhere, which is one weighted step read backwards over
+        // the generator as a relation on the four real fields: its weights lie in one list, row after
+        // row (WeightedStep, Program Y proof B). Rational reaches the step as the semiring every ring is.
+        Rational[] vacuum = [.. HiggsVacuum];
         Rational[][] moved =
         [
-            .. ElectroweakGenerators.Select((matrix, index) => Enumerable.Range(0, HiggsVacuum.Count).Select(row => (index < 3 ? weak : hypercharge)
-                * HiggsVacuum.Select((entry, column) => matrix[(row * HiggsVacuum.Count) + column] * entry).Aggregate((Rational)0, Rational.Combine)).ToArray()),
+            .. ElectroweakGenerators.Select((matrix, index) =>
+                Carried(new StridedWeights<Rational>(matrix, HiggsVacuum.Count, HiggsVacuum.Count), vacuum)
+                    .Select(entry => (index < 3 ? weak : hypercharge) * entry).ToArray()),
         ];
 
-        // The energy |Dφ|² is half the squared mass for each real field, and |φ|² is half of v².
-        return [.. moved.Select(left => moved.Select(right => left.Zip(right, Rational.Multiply).Aggregate((Rational)0, Rational.Combine)).ToArray())];
+        // The energy |Dφ|² is half the squared mass for each real field, and |φ|² is half of v². Each
+        // row of the answer is where the moved generators take one of them, which is the same step again.
+        return [.. moved.Select(right => Carried(new JaggedWeights<Rational>(moved, HiggsVacuum.Count), right))];
+
+        static Rational[] Carried<TMatrix>(TMatrix generator, Rational[] vector)
+            where TMatrix : struct, IWeightMatrix<Rational> =>
+            WeightedStep.BackOverEveryPair<RingSemiring<Rational, Rational>, Rational, TMatrix>(generator, vector);
     }
 }

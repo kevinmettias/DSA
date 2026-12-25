@@ -1,5 +1,7 @@
 using DSAExperimentation.Algorithms.Matrices.Spectra;
 using DSAExperimentation.DataStructures.Graphs;
+using DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
+using DSAExperimentation.Relations.Graphs;
 
 namespace DSAExperimentation.Algorithms.Graphs.Laplacian;
 
@@ -74,16 +76,15 @@ public static class GraphLaplacian
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(deltaTime);
         var next = new double[temperatures.Length];
 
-        for (var row = 0; row < temperatures.Length; row++)
+        // L T, one weighted step read backwards over the Laplacian as a relation from its rows to its
+        // columns (WeightedStep, Program Y proof B). The flux is gathered in the answer's own array and
+        // then turned into the next temperature in place, so the step costs no second vector.
+        WeightedStep.BackOverEveryPair<PlusTimes<double>, double, JaggedWeights<double>>(
+            new(laplacian, temperatures.Length), temperatures, next);
+
+        for (var row = 0; row < next.Length; row++)
         {
-            var flux = 0.0;
-
-            for (var column = 0; column < temperatures.Length; column++)
-            {
-                flux += laplacian[row][column] * temperatures[column];
-            }
-
-            next[row] = temperatures[row] - deltaTime * flux;
+            next[row] = temperatures[row] - (deltaTime * next[row]);
         }
 
         return next;

@@ -233,11 +233,96 @@ public sealed class WeightedStepTests
     public void ATableOfADifferentSizeFromTheVector_IsRefused() =>
         Assert.Throws<ArgumentException>(() => Dense(new Rational[3, 3], [Rational.One, Zero]));
 
-    private static Rational[] Sparse(IEnumerable<(int From, int To, Rational Weight)> edges, Rational[] vector)
+    // The same relation written in the three shapes C# has for a table: a two-dimensional array, an array
+    // of rows, and one list row after row. They are one relation, so both directions agree on all three,
+    // and the answers are the ones worked out by hand for the rectangular relation above. A table read
+    // with its two indices swapped would answer differently here, which is what a rectangular, unequal
+    // table is for: in a symmetric one a transposed reading hides.
+    [Fact]
+    public void ATableWrittenInThreeShapes_IsOneRelation()
     {
-        var adjacency = new List<(Rational Weight, int Target)>[vector.Length];
+        var table = new Rational[3, 2];
+        (table[0, 0], table[0, 1]) = (new(1, 2), Rational.One);
+        table[1, 1] = new(1, 3);
+        table[2, 0] = new(2, 5);
+        Rational[][] rows = [[new(1, 2), Rational.One], [Zero, new(1, 3)], [new(2, 5), Zero]];
+        Rational[] flat = [new(1, 2), Rational.One, Zero, new(1, 3), new(2, 5), Zero];
+        Rational[] sources = [Rational.One, new(1, 2), new(1, 4)];
+        Rational[] targets = [new(1, 3), Rational.One];
+        var jagged = new JaggedWeights<Rational>(rows, 2);
+        var strided = new StridedWeights<Rational>(flat, 3, 2);
 
-        for (var vertex = 0; vertex < vector.Length; vertex++)
+        Assert.Equal([new(3, 5), new(7, 6)], Dense(table, sources));
+        Assert.Equal(Dense(table, sources), Push(jagged, sources));
+        Assert.Equal(Dense(table, sources), Push(strided, sources));
+        Assert.Equal([new(7, 6), new(1, 3), new(2, 15)], DenseBack(table, targets));
+        Assert.Equal(DenseBack(table, targets), Pull(jagged, targets));
+        Assert.Equal(DenseBack(table, targets), Pull(strided, targets));
+    }
+
+    // What the two shapes cannot say for themselves is checked when they are made, rather than by whatever
+    // index runs past its row. An array of rows cannot say how wide it is when it has none, so the width
+    // is given: a relation with no sources and five targets reads a vector of five into no answer at all.
+    [Fact]
+    public void ATableThatIsNotRectangular_IsRefused()
+    {
+        Rational[][] ragged = [[Rational.One, Rational.One], [Rational.One]];
+
+        Assert.Throws<ArgumentException>(() => new JaggedWeights<Rational>(ragged, 2));
+        Assert.Throws<ArgumentException>(() => new JaggedWeights<Rational>([[Rational.One]], 2));
+        Assert.Throws<ArgumentException>(() => new StridedWeights<Rational>([Rational.One, Rational.One, Rational.One], 2, 2));
+        Assert.Throws<ArgumentNullException>(() => new JaggedWeights<Rational>(null!, 0));
+        Assert.Empty(Pull(new JaggedWeights<Rational>([], 5), [Zero, Zero, Zero, Zero, Zero]));
+    }
+
+    // Adding into what the answer holds continues each source's total in the same order, so two relations
+    // read into one answer give what one relation holding both their edges gives. Read back from
+    // (1, 1/2, 1/4): the first relation's 0 to 1 at 1/2 and 1 to 2 at 1/3 are worth 1/4 and 1/12, and the
+    // second's 0 to 1 at 1/4 and 2 to 0 at 1 add 1/8 at 0 and 1 at 2. Pushed, the two give 1/4 at 0 from
+    // the second, 1/2 and 1/4 at 1 from the parallel edges, and 1/6 at 2 from the first.
+    [Fact]
+    public void ASecondRelationAddedIn_ContinuesTheFirstOnesTotals()
+    {
+        var first = Relation([(0, 1, new Rational(1, 2)), (1, 2, new Rational(1, 3))], 3);
+        var second = Relation([(0, 1, new Rational(1, 4)), (2, 0, Rational.One)], 3);
+        var both = Relation(
+            [(0, 1, new Rational(1, 2)), (1, 2, new Rational(1, 3)), (0, 1, new Rational(1, 4)), (2, 0, Rational.One)], 3);
+        Rational[] vector = [Rational.One, new(1, 2), new(1, 4)];
+        var (reached, gathered) = (new Rational[3], new Rational[3]);
+
+        ReadBack(first, vector, reached);
+        AddReadBack(second, vector, reached);
+        Push(first, vector, gathered);
+        AddPush(second, vector, gathered);
+
+        Assert.Equal([new(3, 8), new(1, 12), Rational.One], reached);
+        Assert.Equal([new(1, 4), new(3, 4), new(1, 6)], gathered);
+        Assert.Equal(reached, Reading(both, vector, ReadBack));
+        Assert.Equal(gathered, Reading(both, vector, Push));
+    }
+
+    // A table says how many sources and targets it has, so a span of any other length is the caller's
+    // mistake rather than a part of the table to read or leave, as it is for a linear map.
+    [Fact]
+    public void ATableReadIntoASpanOfTheWrongLength_IsRefused()
+    {
+        var strided = new StridedWeights<Rational>([new(1, 2), Rational.One, Zero, new(1, 3), new(2, 5), Zero], 3, 2);
+        Rational[] targets = [new(1, 3), Rational.One];
+
+        Assert.Throws<ArgumentException>(() => Pull(strided, targets, new Rational[2]));
+        Assert.Throws<ArgumentException>(() => Pull(strided, targets, new Rational[4]));
+        Assert.Throws<ArgumentException>(() => Pull(strided, [new(1, 3)], new Rational[3]));
+    }
+
+    private static Rational[] Sparse(IEnumerable<(int From, int To, Rational Weight)> edges, Rational[] vector) =>
+        WeightedStep.Over<RingSemiring<Rational, Rational>, Rational, ListEdges<int, Rational>, WeightedAdjacencyArray<Rational>>(
+            Relation(edges, vector.Length), vector, vector.Length);
+
+    private static WeightedAdjacencyArray<Rational> Relation(IEnumerable<(int From, int To, Rational Weight)> edges, int vertexCount)
+    {
+        var adjacency = new List<(Rational Weight, int Target)>[vertexCount];
+
+        for (var vertex = 0; vertex < vertexCount; vertex++)
         {
             adjacency[vertex] = [];
         }
@@ -247,8 +332,46 @@ public sealed class WeightedStepTests
             adjacency[from].Add((weight, to));
         }
 
-        return WeightedStep.Over<RingSemiring<Rational, Rational>, Rational, ListEdges<int, Rational>, WeightedAdjacencyArray<Rational>>(
-            new(adjacency), vector, vector.Length);
+        return new(adjacency);
+    }
+
+    private static Rational[] Push<TMatrix>(TMatrix matrix, Rational[] vector)
+        where TMatrix : struct, IWeightMatrix<Rational> =>
+        WeightedStep.OverEveryPair<RingSemiring<Rational, Rational>, Rational, TMatrix>(matrix, vector);
+
+    private static Rational[] Pull<TMatrix>(TMatrix matrix, Rational[] vector)
+        where TMatrix : struct, IWeightMatrix<Rational> =>
+        WeightedStep.BackOverEveryPair<RingSemiring<Rational, Rational>, Rational, TMatrix>(matrix, vector);
+
+    private static void Pull<TMatrix>(TMatrix matrix, Rational[] vector, Rational[] into)
+        where TMatrix : struct, IWeightMatrix<Rational> =>
+        WeightedStep.BackOverEveryPair<RingSemiring<Rational, Rational>, Rational, TMatrix>(matrix, vector, into);
+
+    private static void ReadBack(WeightedAdjacencyArray<Rational> relation, Rational[] vector, Rational[] into) =>
+        WeightedStep.Back<RingSemiring<Rational, Rational>, Rational, ListEdges<int, Rational>, WeightedAdjacencyArray<Rational>>(
+            relation, vector, into);
+
+    private static void AddReadBack(WeightedAdjacencyArray<Rational> relation, Rational[] vector, Rational[] into) =>
+        WeightedStep.AddBack<RingSemiring<Rational, Rational>, Rational, ListEdges<int, Rational>, WeightedAdjacencyArray<Rational>>(
+            relation, vector, into);
+
+    private static void Push(WeightedAdjacencyArray<Rational> relation, Rational[] vector, Rational[] into) =>
+        WeightedStep.Over<RingSemiring<Rational, Rational>, Rational, ListEdges<int, Rational>, WeightedAdjacencyArray<Rational>>(
+            relation, vector, into);
+
+    private static void AddPush(WeightedAdjacencyArray<Rational> relation, Rational[] vector, Rational[] into) =>
+        WeightedStep.AddOver<RingSemiring<Rational, Rational>, Rational, ListEdges<int, Rational>, WeightedAdjacencyArray<Rational>>(
+            relation, vector, into);
+
+    private static Rational[] Reading(
+        WeightedAdjacencyArray<Rational> relation,
+        Rational[] vector,
+        Action<WeightedAdjacencyArray<Rational>, Rational[], Rational[]> step)
+    {
+        var answer = new Rational[vector.Length];
+        step(relation, vector, answer);
+
+        return answer;
     }
 
     private static Rational[] Dense(Rational[,] table, Rational[] vector) =>

@@ -1,3 +1,6 @@
+using DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
+using DSAExperimentation.Relations.Graphs;
+
 namespace DSAExperimentation.Domain.Mathematics.Algebra.Game;
 
 /// <summary>The outcome class of a finite partizan game.</summary>
@@ -232,17 +235,15 @@ public static class ReplicatorDynamics
         ArgumentNullException.ThrowIfNull(population);
         ArgumentNullException.ThrowIfNull(payoffs);
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(deltaTime);
-        var fitness = new double[population.Length];
+        // Each strategy's fitness is its row of payoffs extended by how common each opponent is: one
+        // weighted step read backwards over the payoff matrix (WeightedStep, Program Y proof B).
+        var fitness = WeightedStep.BackOverEveryPair<PlusTimes<double>, double, JaggedWeights<double>>(
+            new(payoffs, population.Length), population);
         var average = 0.0;
 
-        for (var first = 0; first < population.Length; first++)
+        for (var strategy = 0; strategy < population.Length; strategy++)
         {
-            for (var second = 0; second < population.Length; second++)
-            {
-                fitness[first] += payoffs[first][second] * population[second];
-            }
-
-            average += population[first] * fitness[first];
+            average += population[strategy] * fitness[strategy];
         }
 
         var next = new double[population.Length];

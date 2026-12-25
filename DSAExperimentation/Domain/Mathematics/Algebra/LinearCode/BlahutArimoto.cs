@@ -1,3 +1,6 @@
+using DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
+using DSAExperimentation.Relations.Graphs;
+
 namespace DSAExperimentation.Domain.Mathematics.Algebra.LinearCode;
 
 /// <summary>How much a channel can carry.</summary>
@@ -79,7 +82,10 @@ public static class BlahutArimoto
 
         for (var step = 1; ; step++)
         {
-            double[] totals = [.. fits.Select(row => row.Zip(used, (fit, share) => fit * share).Sum())];
+            // What each source's fits are worth under the shares in use: one weighted step read
+            // backwards over the fits as a relation from sources to symbols (WeightedStep, proof B).
+            var totals = WeightedStep.BackOverEveryPair<PlusTimes<double>, double, JaggedWeights<double>>(
+                new(fits, used.Length), used);
             double[] change = [.. Enumerable.Range(0, used.Length).Select(symbol => Enumerable.Range(0, source.Count).Sum(from => source[from] * fits[from][symbol] / totals[from]))];
             double[] next = [.. used.Zip(change, (share, factor) => share * factor)];
 
