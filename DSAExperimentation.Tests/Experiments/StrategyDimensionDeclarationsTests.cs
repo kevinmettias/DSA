@@ -11,24 +11,26 @@ namespace DSAExperimentation.Tests.Experiments;
 // every configuration of a modeled family has its template and selected realizations.
 public sealed class StrategyDimensionDeclarationsTests
 {
-    // The retention dimension's vocabulary is closed (program Y, proof C): a realization outside the seven
-    // settings would be a name only one structure could carry, and the dimension could not then say that two of
-    // them keep results in the same way.
-    [Fact]
-    public void EveryRetentionRealization_IsOneOfTheSettings()
+    // Both vocabularies are closed (program Y, proof C): a realization outside its set would be a name only one
+    // structure could carry, and the dimension could not then say that two of them keep results in the same way.
+    [Theory]
+    [InlineData(StrategyDimension.Retention)]
+    [InlineData(StrategyDimension.Refresh)]
+    public void EveryRealizationOfAKeepingDimension_IsOneOfItsSettings(StrategyDimension dimension)
     {
+        var settings = dimension == StrategyDimension.Retention ? RetentionSettings.All : RefreshSettings.All;
         var declared = StrategyDimensionDeclarations.Templates
             .SelectMany(template => template.Dimensions)
-            .Where(dimension => dimension.Dimension == StrategyDimension.Retention)
-            .SelectMany(dimension => dimension.ValidRealizations)
+            .Where(declaredDimension => declaredDimension.Dimension == dimension)
+            .SelectMany(declaredDimension => declaredDimension.ValidRealizations)
             .Concat(StrategyDimensionDeclarations.Configurations
                 .SelectMany(configuration => configuration.Selections)
-                .Where(selection => selection.Dimension == StrategyDimension.Retention)
+                .Where(selection => selection.Dimension == dimension)
                 .Select(selection => selection.Realization))
             .ToList();
 
         Assert.NotEmpty(declared);
-        Assert.All(declared, realization => Assert.Contains(realization, RetentionSettings.All));
+        Assert.All(declared, realization => Assert.Contains(realization, settings));
     }
 
     [Fact]

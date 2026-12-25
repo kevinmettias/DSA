@@ -58494,6 +58494,13 @@
     {
       "from": "DSAExperimentation.Experiments.Families.RangeQueries.PointAddRangeQueryConfigurations.AccumulatingBottomUp",
       "kind": "configuration dimension",
+      "to": "Refresh=update in place",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.RangeQueries.PointAddRangeQueryConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.RangeQueries.PointAddRangeQueryConfigurations.AccumulatingBottomUp",
+      "kind": "configuration dimension",
       "to": "Retention=keep some",
       "evidence": "Declared",
       "source": "experiment declaration: DSAExperimentation.Experiments.Families.RangeQueries.PointAddRangeQueryConfigurations"
@@ -58572,6 +58579,13 @@
       "from": "DSAExperimentation.Experiments.Families.RangeQueries.PointAddRangeQueryConfigurations.AccumulatingSegmentTree",
       "kind": "configuration dimension",
       "to": "Execution=point assign as point add",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.RangeQueries.PointAddRangeQueryConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.RangeQueries.PointAddRangeQueryConfigurations.AccumulatingSegmentTree",
+      "kind": "configuration dimension",
+      "to": "Refresh=update in place",
       "evidence": "Declared",
       "source": "experiment declaration: DSAExperimentation.Experiments.Families.RangeQueries.PointAddRangeQueryConfigurations"
     },
@@ -58662,6 +58676,13 @@
     {
       "from": "DSAExperimentation.Experiments.Families.RangeQueries.PointAddRangeQueryConfigurations.AccumulatingSumSegmentTree",
       "kind": "configuration dimension",
+      "to": "Refresh=update in place",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.RangeQueries.PointAddRangeQueryConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.RangeQueries.PointAddRangeQueryConfigurations.AccumulatingSumSegmentTree",
+      "kind": "configuration dimension",
       "to": "Retention=keep some",
       "evidence": "Declared",
       "source": "experiment declaration: DSAExperimentation.Experiments.Families.RangeQueries.PointAddRangeQueryConfigurations"
@@ -58740,6 +58761,13 @@
       "from": "DSAExperimentation.Experiments.Families.RangeQueries.PointAddRangeQueryConfigurations.Fenwick",
       "kind": "configuration dimension",
       "to": "Execution=low-bit prefix update and query",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.RangeQueries.PointAddRangeQueryConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.RangeQueries.PointAddRangeQueryConfigurations.Fenwick",
+      "kind": "configuration dimension",
+      "to": "Refresh=update in place",
       "evidence": "Declared",
       "source": "experiment declaration: DSAExperimentation.Experiments.Families.RangeQueries.PointAddRangeQueryConfigurations"
     },
@@ -58830,7 +58858,7 @@
     {
       "from": "DSAExperimentation.Experiments.Families.RangeQueries.PointAddRangeQueryConfigurations.PlainArray",
       "kind": "configuration dimension",
-      "to": "Retention=recompute",
+      "to": "Retention=keep nothing",
       "evidence": "Declared",
       "source": "experiment declaration: DSAExperimentation.Experiments.Families.RangeQueries.PointAddRangeQueryConfigurations"
     },
@@ -58908,6 +58936,13 @@
       "from": "DSAExperimentation.Experiments.Families.RangeQueries.PointAddRangeQueryConfigurations.SqrtBlocks",
       "kind": "configuration dimension",
       "to": "Execution=block update and block/edge scan",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.RangeQueries.PointAddRangeQueryConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.RangeQueries.PointAddRangeQueryConfigurations.SqrtBlocks",
+      "kind": "configuration dimension",
+      "to": "Refresh=update in place",
       "evidence": "Declared",
       "source": "experiment declaration: DSAExperimentation.Experiments.Families.RangeQueries.PointAddRangeQueryConfigurations"
     },
@@ -58992,6 +59027,13 @@
       "from": "DSAExperimentation.Experiments.Families.RangeQueries.PointAddRangeQueryConfigurations.SumFenwick",
       "kind": "configuration dimension",
       "to": "Execution=low-bit prefix update and query",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.RangeQueries.PointAddRangeQueryConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.RangeQueries.PointAddRangeQueryConfigurations.SumFenwick",
+      "kind": "configuration dimension",
+      "to": "Refresh=update in place",
       "evidence": "Declared",
       "source": "experiment declaration: DSAExperimentation.Experiments.Families.RangeQueries.PointAddRangeQueryConfigurations"
     },
@@ -59943,6 +59985,13 @@
     {
       "from": "DSAExperimentation.Experiments.Families.RangeQueries.RangeAddRangeQueryConfigurations.DifferencesInFenwickTrees",
       "kind": "configuration dimension",
+      "to": "Refresh=update in place",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.RangeQueries.RangeAddRangeQueryConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.RangeQueries.RangeAddRangeQueryConfigurations.DifferencesInFenwickTrees",
+      "kind": "configuration dimension",
       "to": "Retention=keep some",
       "evidence": "Declared",
       "source": "experiment declaration: DSAExperimentation.Experiments.Families.RangeQueries.RangeAddRangeQueryConfigurations"
@@ -60021,6 +60070,13 @@
       "from": "DSAExperimentation.Experiments.Families.RangeQueries.RangeAddRangeQueryConfigurations.DifferencesInSqrtBlocks",
       "kind": "configuration dimension",
       "to": "Execution=difference prefix queries",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.RangeQueries.RangeAddRangeQueryConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.RangeQueries.RangeAddRangeQueryConfigurations.DifferencesInSqrtBlocks",
+      "kind": "configuration dimension",
+      "to": "Refresh=update in place",
       "evidence": "Declared",
       "source": "experiment declaration: DSAExperimentation.Experiments.Families.RangeQueries.RangeAddRangeQueryConfigurations"
     },
@@ -60111,6 +60167,13 @@
     {
       "from": "DSAExperimentation.Experiments.Families.RangeQueries.RangeAddRangeQueryConfigurations.DifferencesInSumFenwickTrees",
       "kind": "configuration dimension",
+      "to": "Refresh=update in place",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.RangeQueries.RangeAddRangeQueryConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.RangeQueries.RangeAddRangeQueryConfigurations.DifferencesInSumFenwickTrees",
+      "kind": "configuration dimension",
       "to": "Retention=keep some",
       "evidence": "Declared",
       "source": "experiment declaration: DSAExperimentation.Experiments.Families.RangeQueries.RangeAddRangeQueryConfigurations"
@@ -60195,7 +60258,14 @@
     {
       "from": "DSAExperimentation.Experiments.Families.RangeQueries.RangeAddRangeQueryConfigurations.LazySegment",
       "kind": "configuration dimension",
-      "to": "Retention=update late",
+      "to": "Refresh=update late",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.RangeQueries.RangeAddRangeQueryConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.RangeQueries.RangeAddRangeQueryConfigurations.LazySegment",
+      "kind": "configuration dimension",
+      "to": "Retention=keep some",
       "evidence": "Declared",
       "source": "experiment declaration: DSAExperimentation.Experiments.Families.RangeQueries.RangeAddRangeQueryConfigurations"
     },
@@ -60279,7 +60349,7 @@
     {
       "from": "DSAExperimentation.Experiments.Families.RangeQueries.RangeAddRangeQueryConfigurations.PlainArray",
       "kind": "configuration dimension",
-      "to": "Retention=recompute",
+      "to": "Retention=keep nothing",
       "evidence": "Declared",
       "source": "experiment declaration: DSAExperimentation.Experiments.Families.RangeQueries.RangeAddRangeQueryConfigurations"
     },
@@ -60357,6 +60427,13 @@
       "from": "DSAExperimentation.Experiments.Families.RangeQueries.RangeAddRangeQueryConfigurations.RangeFenwick",
       "kind": "configuration dimension",
       "to": "Execution=difference prefix queries",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.RangeQueries.RangeAddRangeQueryConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.RangeQueries.RangeAddRangeQueryConfigurations.RangeFenwick",
+      "kind": "configuration dimension",
+      "to": "Refresh=update in place",
       "evidence": "Declared",
       "source": "experiment declaration: DSAExperimentation.Experiments.Families.RangeQueries.RangeAddRangeQueryConfigurations"
     },
@@ -60441,6 +60518,13 @@
       "from": "DSAExperimentation.Experiments.Families.RangeQueries.RangeAddRangeQueryConfigurations.SumRangeFenwick",
       "kind": "configuration dimension",
       "to": "Execution=difference prefix queries",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.RangeQueries.RangeAddRangeQueryConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.RangeQueries.RangeAddRangeQueryConfigurations.SumRangeFenwick",
+      "kind": "configuration dimension",
+      "to": "Refresh=update in place",
       "evidence": "Declared",
       "source": "experiment declaration: DSAExperimentation.Experiments.Families.RangeQueries.RangeAddRangeQueryConfigurations"
     },

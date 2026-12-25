@@ -4803,9 +4803,12 @@ One measurement is owed on a quiet machine: `ConjugateGradient` over `SparseMatr
 step is now its inner loop. The reading was taken on a busy machine and is not worth recording.
 
 **C. From recomputing to keeping results.** Direct fold, prefix sums, Fenwick tree, segment tree and sparse table
-become versions of one question that differ in what they keep. *What is kept* becomes a declared strategy
-dimension: recompute, remember on request, compute ahead, keep some, update in place, update late, keep old
-versions. The fold itself is separated from what it combines.
+become versions of one question that differ in what they keep. *What is kept* becomes declared strategy
+dimensions - two, not one, because it is two questions. How much is kept: nothing, an answer once it has been
+asked for, some answers, every answer ahead. When a kept result is brought up to date: with the change, at the
+next query that needs it, or never, the old version kept beside the new one. The seven settings this plan first
+listed ran the two together, so a Fenwick tree and a lazy segment tree looked like different settings when they
+differ only in the second question. The fold itself is separated from what it combines.
 
 Done when:
 - after any sequence of updates, each version that supports updates answers as a rebuilt one does;
@@ -4849,13 +4852,19 @@ so a reversed fold is invisible to it. All three files were restored and compare
 Amended 2026-12-24, on review. Two gaps were closed. The retention dimension's values were free text, one per
 structure, so hardly any two structures could share one and the dimension could not say that two versions keep
 results in the same way - a Fenwick tree's totals and a sqrt block's are the same setting under two names. The
-settings are now the closed set the plan names, in `RetentionSettings`: recompute, remember on request, compute
-ahead, keep some, update in place, update late, keep old versions. Each template binds one and the per-structure
-wording stays beside it as the explanation, and `EveryRetentionRealization_IsOneOfTheSettings` keeps the
-vocabulary closed. Four of the seven have no structure in these two families: *remember on request* is a memoized
-computation, *compute ahead* is `PrefixSums` and `SparseTable`, which answer `IRangeQuery` and are in neither
-declared family, *update in place* is the setting a structure would bind beside *keep some* were a template to
-bind two, and *keep old versions* is a persistent structure. They are open.
+settings are now closed sets - and two of them, because what is kept is two questions. The plan's seven ran them
+together: a Fenwick tree bound *keep some* and a lazy segment tree *update late*, though both keep some and
+differ only in when they bring it up to date. `RetentionSettings` is how much (keep nothing, remember on request,
+keep some, compute ahead) and `RefreshSettings` is when (update in place, update late, keep old versions). Each
+template binds one of each, a template that keeps nothing marks the second not applicable, the per-structure
+wording stays beside both as the explanation, and the declarations name the constants rather than repeating the
+words, so a rename cannot miss one. `EveryRealizationOfAKeepingDimension_IsOneOfItsSettings` keeps both closed.
+
+Three settings are realized by no structure in these two families, and the reason differs. *Compute ahead* exists
+and is in no declared family: `PrefixSums` and `SparseTable` answer the same `IRangeQuery` as `FoldedRange` and
+neither declared family holds that contract. *Keep old versions* is the same case, `PersistentHashMap`.
+*Remember on request* is genuinely open - a memoized computation is the structure that would bind it, and
+comparing one with a range structure is what the dimension is for.
 
 The second gap was in the refusal. The done-when says the types refuse joining strings where an inverse or
 idempotence is needed; that was true but nothing held it, and loosening `SparseTable` to `IMonoid` compiles

@@ -36,8 +36,11 @@ public enum StrategyDimension
     /// <summary>The per-node summary an augmented structure maintains.</summary>
     Augmentation,
 
-    /// <summary>What is kept between a change and a query, from nothing to every answer.</summary>
+    /// <summary>How much of the answer is kept between a change and a query, from nothing to all of it.</summary>
     Retention,
+
+    /// <summary>When a kept result is brought up to date.</summary>
+    Refresh,
 
     /// <summary>Temporary workspace the computation allocates.</summary>
     Workspace,
@@ -46,38 +49,45 @@ public enum StrategyDimension
     Execution,
 }
 
-// The settings of the retention dimension, as a closed set (program Y, proof C). Free text named what each
-// structure keeps and could therefore not say that two structures keep results in the same way: a Fenwick tree's
-// "low-bit block totals" and a sqrt block's "values and block totals" are the same setting under two names. These
-// seven are the settings themselves, and the per-structure wording stays beside each one as its explanation. A
-// memoized computation and a range structure can then be compared, which is what the dimension is for.
-/// <summary>The settings of the retention dimension: what a version does with results between changes.</summary>
+// What is kept is two questions, not one (program Y, proof C, as reviewed). The first version of this dimension
+// held the plan's seven settings in one closed set, and a Fenwick tree then said "keep some" while a lazy segment
+// tree said "update late" - both keep some, and they differ only in the second question, which one value could not
+// show. How much is kept and when it is brought up to date are therefore separate dimensions, each with its own
+// closed set. The per-structure wording stays beside each as its explanation; before these sets it was the whole
+// value, which meant hardly any two structures could share one.
+/// <summary>The settings of the retention dimension: how much of the answer a version keeps.</summary>
 public static class RetentionSettings
 {
     /// <summary>Nothing is kept; every answer is computed when it is asked for.</summary>
-    public const string Recompute = "recompute";
+    public const string Nothing = "keep nothing";
 
     /// <summary>An answer is computed once when first asked for, then kept.</summary>
-    public const string RememberOnRequest = "remember on request";
-
-    /// <summary>Every answer is computed before any is asked for.</summary>
-    public const string ComputeAhead = "compute ahead";
+    public const string OnceAsked = "remember on request";
 
     /// <summary>Some answers are kept, and the rest are combined from them.</summary>
-    public const string KeepSome = "keep some";
+    public const string Some = "keep some";
 
+    /// <summary>Every answer is computed before any is asked for.</summary>
+    public const string Every = "compute ahead";
+
+    /// <summary>Every setting, which is the whole vocabulary of the dimension.</summary>
+    public static IReadOnlyList<string> All { get; } = [Nothing, OnceAsked, Some, Every];
+}
+
+/// <summary>The settings of the refresh dimension: when a kept result is brought up to date.</summary>
+public static class RefreshSettings
+{
     /// <summary>What is kept is brought up to date as part of the change.</summary>
-    public const string UpdateInPlace = "update in place";
+    public const string WithTheChange = "update in place";
 
-    /// <summary>What is kept records the change and is brought up to date when a query needs it.</summary>
-    public const string UpdateLate = "update late";
+    /// <summary>The change is recorded, and what is kept is brought up to date when a query needs it.</summary>
+    public const string AtTheNextQuery = "update late";
 
-    /// <summary>A change keeps the old answers beside the new ones.</summary>
+    /// <summary>A change keeps the old answers beside the new ones, so nothing is brought up to date.</summary>
     public const string KeepOldVersions = "keep old versions";
 
     /// <summary>Every setting, which is the whole vocabulary of the dimension.</summary>
-    public static IReadOnlyList<string> All { get; } =
-        [Recompute, RememberOnRequest, ComputeAhead, KeepSome, UpdateInPlace, UpdateLate, KeepOldVersions];
+    public static IReadOnlyList<string> All { get; } = [WithTheChange, AtTheNextQuery, KeepOldVersions];
 }
 
 /// <summary>What an implementation template does with one strategy dimension (ARCHITECTURE 21.10).</summary>
