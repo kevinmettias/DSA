@@ -4715,6 +4715,79 @@ Done when:
 - from (1/2, 1/4, 1/4), with edges 0→1 twice at 1/4, 0→2 at 1/2, 1→2 at 1 and 2→2 at 1, one step gives
   (0, 1/4, 3/4).
 
+Done 2026-12-24. `Relations/Graphs/WeightedStep` is the step. A weighted relation runs from a set of sources to a
+set of targets, which need not be the same set, so `IWeightMatrix` counts the two apart and a square relation is
+the special case: `ArrayWeights` over a rectangular array is a relation between two sets of different sizes. The
+step has two directions, because the edges can only be read forwards while the value may be read from either end
+of one: `Over` extends each source's value by the edge's weight and gathers what arrives at each target, and
+`Back` extends the edge's weight by the target's value and keeps the total at the source - in that order, which
+matters wherever `Multiply` does not commute. Where it commutes, `Back` is `Over` over the relation read
+backwards, which the agreement test checks by transposing each of its tables. `OverEveryPair` and
+`BackOverEveryPair` read a table through `DenseWeights` and `MatrixRow`, which present an `IWeightMatrix` as the
+edges of a graph; the sparse reading needs no new type, because `WeightedAdjacencyArray` already is one list of
+weighted out-edges per vertex. `UnitWeights` and `UnitEdges` present a graph with no weights as the weighted graph
+whose every edge weighs `One`, so counting ways is the same step.
+
+Ten call sites became callers, seven of them copies of the loop that the plan's own words - "matrix application"
+- had not yet reached. The two that reach furthest are `DenseMap.Apply` and `SparseMatrix.Apply`, through which
+every Krylov method and every vector field in the repository reads its matrix. The other eight are
+`MarkovChains.Step` over a private `ChainMatrix`; the silent closure inside
+`WeightedTransducer.Weigh`; `WeightedAutomaton.Evaluate`, which now groups its transitions by symbol when the
+automaton is made and takes one step per symbol over that symbol's edges instead of one pass over every edge per
+symbol; `KalmanFilter.Times` and `Freivalds`' `Apply`, both rectangular pulls, the second over whole numbers read
+as the wider type its sums are taken in; `MathematicalChemistry.Image` and `MolecularVibrations.Move`, which carry
+a point by a symmetry operation; and `SubshiftOfFiniteType.StepBack`, a sparse pull over edges of weight `One`
+counting how many words each block begins. Each sums in the same order as the loop it replaces, so the
+floating-point results are unchanged bit for bit. `WeightedAutomaton` is the one exception, and it is worth
+knowing: it now adds in the order of the source states rather than the order the transitions were given, so with
+doubles the last digit of a result can differ; exact types are unaffected.
+
+`MarkovChains.Step`, `After` and `AbsorptionProbability` each gained a second form taking any weighted
+successors, so a chain that can list the transitions out of a state iterates without being asked about every
+pair, which the plan's complaint was about. `SemiringRelaxation` and `SemiringPathSearch` are not callers and
+should not be: they improve a value in place under a selective semiring and read what the same round has already
+improved, which is a different computation that happens to use the same edges. They do already supply those edges
+through `IWeightedSuccessors`, which is the contract the step took rather than inventing another.
+
+`Rational` reaches the step through `RingSemiring`, a new adapter in `Algebra/Rings/` saying what was true and
+unusable before: every ring is a semiring, with the group's `Identity` as the `Zero` that annihilates. It is held
+to the semiring laws over five fractions in `SemiringLawTests`.
+
+The four conditions are met in `WeightedStepTests`: the recorded example gives (0, 1/4, 3/4) with both parallel
+edges counted; the two readings agree on all 19,683 weighted graphs on three vertices with weights 0, 1/2 and 1,
+and a table is shown to hold only the *sum* of two parallel edges, which is why the sparse reading is not the
+dense one with its zeroes left out; on a path of 64 states the counting edge view is asked about 63 edges and the
+counting table about 4,096 pairs, and the same path through `MarkovChains.After` reads 3 x 63 transitions for
+three steps; and five steps of [[1/2, 1/2], [1/4, 3/4]] from (1, 0) give exactly 171/512, which is the closed form
+1/3 + (2/3)(1/4)^5 and not a second run of the step. A rectangular relation of three sources and two targets is
+pushed and read back with values worked out by hand, and reading it the wrong way round is refused. Two planted
+mistakes - accumulating replaced by overwriting, and a row one entry short - fail 11 of the 16 tests over the step
+and its callers.
+
+Taking the step made one thing plain about `ILinearMap` that had been left to each caller: the step writes one
+answer per entry of the span it is given, so a map handed a shorter image than it has rows would have answered
+about fewer rows without saying so, and a longer one would have read past the vector. The contract now says what
+it always meant - as many entries in as there are columns, as many out as there are rows - and `MapShape.Require`
+is the one check all three maps make, so no two of them can disagree about what a wrong-sized workspace is. Every
+caller in the repository already passed exactly sized spans, so nothing but a mistake is refused.
+
+Ten whole-matrix loops are not callers yet, and should be listed rather than left to read as finished:
+`GraphLaplacian.HeatStep`'s one explicit heat step; `ReplicatorDynamics.Step`'s fitness of each strategy, in
+`Algebra/Game/PartizanGames.cs`; both directions of the channel update in `Algebra/LinearCode/BlahutArimoto.cs`;
+the four state and observation products in `Algebra/Representations/StateSpaceModel.cs`;
+`MatrixDifferentialOperator.Apply` in `Topology/ModelContracts.cs`; and the flat-array product over `Rational` in
+`Algebra/Representations/StandardModel.cs`. Most of them hold a `double[][]`, which `Freivalds`' private
+`RowWeights` already presents as a relation, so a shared jagged view beside `ArrayWeights` would serve them where
+they sit, with no family moving: that is the next work in this batch, not batch 4's. Two of them need more than a
+view, and knowing which is the point of listing them: `StateSpaceModel` adds two products into one answer, which
+`Back` cannot do while it assigns the total rather than accumulating it, and `BlahutArimoto`'s second direction
+weighs each edge by a quantity read from both its ends, so the relation it steps over is a derived one. The
+triangular solve in `SchurDecomposition` and the partial sums in `LinearSystem` are *not* this step and stay as
+they are: they read a value the same pass is still computing.
+
+One measurement is owed on a quiet machine: `ConjugateGradient` over `SparseMatrix` before and after, since the
+step is now its inner loop. The reading was taken on a busy machine and is not worth recording.
+
 **C. From recomputing to keeping results.** Direct fold, prefix sums, Fenwick tree, segment tree and sparse table
 become versions of one question that differ in what they keep. *What is kept* becomes a declared strategy
 dimension: recompute, remember on request, compute ahead, keep some, update in place, update late, keep old

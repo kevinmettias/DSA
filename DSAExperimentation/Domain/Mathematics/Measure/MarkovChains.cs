@@ -1,12 +1,24 @@
+using DSAExperimentation.DataStructures.Graphs;
 using DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
+using DSAExperimentation.Relations.Graphs;
 
 namespace DSAExperimentation.Domain.Mathematics.Measure;
 
 // Vector and absorption computations over a finite Markov chain using only its semiring's Add and
-// Multiply: Step applies one transition matrix row by row, After applies it a number of times, and
-// AbsorptionProbability reads one absorbing state's mass after a bounded number of steps. A
-// distribution vector is a finite array of TValue with one entry per state; the engines allocate a
-// fresh array per step and never mutate the caller's vector. Many steps need not come close to a
+// Multiply: Step takes the shared weighted step (WeightedStep, Program Y proof B) over the chain's
+// transition matrix, After applies it a number of times, and AbsorptionProbability reads one absorbing
+// state's mass after a bounded number of steps.
+//
+// An IMarkovChain says nothing about which states are connected, so a step over it asks for every pair.
+// Each of the three therefore has a second form taking any weighted successors, for a chain that can list
+// the transitions out of a state, which then pays for the transitions it has rather than for the square of
+// its states. The two forms are the same step read two ways and agree wherever both can be used. What
+// belongs to the chain and not to the step is the rule that a row of probabilities adds up to one, which
+// only Stationary needs and only Stationary checks.
+//
+// A distribution vector is a finite array of TValue with one entry per state. The caller's vector is
+// never written to: a single step answers in a fresh array, and many steps use two that take turns, so
+// the number of steps does not decide how much is allocated. Many steps need not come close to a
 // distribution that a step leaves alone: a chain that alternates between two states never settles.
 // Stationary solves for that distribution instead, which takes division, so it is for probabilities.
 /// <summary>Semiring-generic Markov-chain iteration and absorption, and the stationary distribution.</summary>
@@ -31,22 +43,25 @@ public static class MarkovChains
             throw new ArgumentException("The distribution has one entry per state.", nameof(distribution));
         }
 
-        var next = new TValue[chain.StateCount];
+        return WeightedStep.OverEveryPair<TSemiring, TValue, ChainMatrix<TSemiring, TValue>>(new(chain), distribution);
+    }
 
-        for (var to = 0; to < next.Length; to++)
-        {
-            next[to] = TSemiring.Zero;
-        }
+    /// <summary>Advances a distribution by one step over the transitions a chain can list.</summary>
+    /// <typeparam name="TSemiring">The semiring of transition weights.</typeparam>
+    /// <typeparam name="TValue">The distribution value type.</typeparam>
+    /// <typeparam name="TEdges">The view over one state's transitions.</typeparam>
+    /// <typeparam name="TTransitions">The chain asked which transitions leave a state.</typeparam>
+    /// <param name="transitions">The chain's transitions, whose states are the positions of the distribution.</param>
+    /// <param name="distribution">The current state distribution, one value per state.</param>
+    /// <returns>The distribution after one step.</returns>
+    public static TValue[] Step<TSemiring, TValue, TEdges, TTransitions>(TTransitions transitions, TValue[] distribution)
+        where TSemiring : struct, ISemiring<TValue>
+        where TEdges : struct, IEdges<int, TValue>
+        where TTransitions : struct, IWeightedSuccessors<int, TEdges, TValue>
+    {
+        ArgumentNullException.ThrowIfNull(distribution);
 
-        for (var from = 0; from < distribution.Length; from++)
-        {
-            for (var to = 0; to < next.Length; to++)
-            {
-                next[to] = TSemiring.Add(next[to], TSemiring.Multiply(distribution[from], chain.Transition(from, to)));
-            }
-        }
-
-        return next;
+        return WeightedStep.Over<TSemiring, TValue, TEdges, TTransitions>(transitions, distribution, distribution.Length);
     }
 
     /// <summary>Iterates a starting distribution through the transition matrix.</summary>
@@ -63,11 +78,58 @@ public static class MarkovChains
         ArgumentOutOfRangeException.ThrowIfNegative(steps);
         ArgumentNullException.ThrowIfNull(initial);
 
+        return Iterated<TSemiring, TValue, MatrixRow<ChainMatrix<TSemiring, TValue>, TValue>, DenseWeights<ChainMatrix<TSemiring, TValue>, TValue>>(
+            new(new(chain)), initial, steps, chain.StateCount);
+    }
+
+    /// <summary>Iterates a starting distribution through the transitions a chain can list.</summary>
+    /// <typeparam name="TSemiring">The semiring of transition weights.</typeparam>
+    /// <typeparam name="TValue">The distribution value type.</typeparam>
+    /// <typeparam name="TEdges">The view over one state's transitions.</typeparam>
+    /// <typeparam name="TTransitions">The chain asked which transitions leave a state.</typeparam>
+    /// <param name="transitions">The chain's transitions, whose states are the positions of the distribution.</param>
+    /// <param name="initial">The starting distribution.</param>
+    /// <param name="steps">How many transition steps to take, zero or more.</param>
+    /// <returns>The distribution after the given number of steps.</returns>
+    public static TValue[] After<TSemiring, TValue, TEdges, TTransitions>(
+        TTransitions transitions, TValue[] initial, int steps)
+        where TSemiring : struct, ISemiring<TValue>
+        where TEdges : struct, IEdges<int, TValue>
+        where TTransitions : struct, IWeightedSuccessors<int, TEdges, TValue>
+    {
+        ArgumentOutOfRangeException.ThrowIfNegative(steps);
+        ArgumentNullException.ThrowIfNull(initial);
+
+        return Iterated<TSemiring, TValue, TEdges, TTransitions>(transitions, initial, steps, initial.Length);
+    }
+
+    // The steps themselves, over two arrays that take turns: each step writes into the one it is not
+    // reading, so a hundred steps allocate two vectors and not a hundred. The caller's own vector is
+    // never written to.
+    private static TValue[] Iterated<TSemiring, TValue, TEdges, TTransitions>(
+        TTransitions transitions, TValue[] initial, int steps, int stateCount)
+        where TSemiring : struct, ISemiring<TValue>
+        where TEdges : struct, IEdges<int, TValue>
+        where TTransitions : struct, IWeightedSuccessors<int, TEdges, TValue>
+    {
+        if (initial.Length != stateCount)
+        {
+            throw new ArgumentException("The distribution has one entry per state.", nameof(initial));
+        }
+
         var current = (TValue[])initial.Clone();
+
+        if (steps == 0)
+        {
+            return current;
+        }
+
+        var other = new TValue[stateCount];
 
         for (var step = 0; step < steps; step++)
         {
-            current = Step(chain, current);
+            WeightedStep.Over<TSemiring, TValue, TEdges, TTransitions>(transitions, current, other);
+            (current, other) = (other, current);
         }
 
         return current;
@@ -167,6 +229,19 @@ public static class MarkovChains
         return recurrent;
     }
 
+    // The chain's transition matrix as the square table the shared step reads. It is a struct over the
+    // chain, so reading an entry is the chain's own Transition call and nothing more.
+    private readonly struct ChainMatrix<TSemiring, TValue>(IMarkovChain<TSemiring, TValue> chain)
+        : IWeightMatrix<TValue>
+        where TSemiring : struct, ISemiring<TValue>
+    {
+        public int SourceCount => chain.StateCount;
+
+        public int TargetCount => chain.StateCount;
+
+        public TValue Weight(int from, int to) => chain.Transition(from, to);
+    }
+
     /// <summary>Finds the probability mass in one state after a bounded number of steps.</summary>
     /// <typeparam name="TSemiring">The semiring of transition weights.</typeparam>
     /// <typeparam name="TValue">The distribution value type.</typeparam>
@@ -187,5 +262,31 @@ public static class MarkovChains
         }
 
         return After(chain, initial, steps)[state];
+    }
+
+    /// <summary>Finds the mass in one state after a bounded number of steps over listed transitions.</summary>
+    /// <typeparam name="TSemiring">The semiring of transition weights.</typeparam>
+    /// <typeparam name="TValue">The distribution value type.</typeparam>
+    /// <typeparam name="TEdges">The view over one state's transitions.</typeparam>
+    /// <typeparam name="TTransitions">The chain asked which transitions leave a state.</typeparam>
+    /// <param name="transitions">The chain's transitions, whose states are the positions of the distribution.</param>
+    /// <param name="initial">The starting distribution.</param>
+    /// <param name="state">The state whose mass is read, such as an absorbing state.</param>
+    /// <param name="steps">How many transition steps to take.</param>
+    /// <returns>The mass at <paramref name="state"/> after <paramref name="steps"/> steps.</returns>
+    public static TValue AbsorptionProbability<TSemiring, TValue, TEdges, TTransitions>(
+        TTransitions transitions, TValue[] initial, int state, int steps)
+        where TSemiring : struct, ISemiring<TValue>
+        where TEdges : struct, IEdges<int, TValue>
+        where TTransitions : struct, IWeightedSuccessors<int, TEdges, TValue>
+    {
+        ArgumentNullException.ThrowIfNull(initial);
+
+        if ((uint)state >= (uint)initial.Length)
+        {
+            throw new ArgumentOutOfRangeException(nameof(state));
+        }
+
+        return After<TSemiring, TValue, TEdges, TTransitions>(transitions, initial, steps)[state];
     }
 }

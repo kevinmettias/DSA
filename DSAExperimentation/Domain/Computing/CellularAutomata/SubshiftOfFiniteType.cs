@@ -1,5 +1,9 @@
 using System.Numerics;
 using DSAExperimentation.Algorithms.Matrices.Spectra;
+using DSAExperimentation.DataStructures.Graphs.Adjacency;
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees;
+using DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
+using DSAExperimentation.Relations.Graphs;
 
 namespace DSAExperimentation.Domain.Computing.CellularAutomata;
 
@@ -156,7 +160,17 @@ public sealed class SubshiftOfFiniteType
     private IEnumerable<int[]> Followers(int[] block) =>
         Enumerable.Range(0, _symbolCount).Where(symbol => Avoids([.. block, symbol])).Select(symbol => (int[])[.. block[1..], symbol]);
 
-    private BigInteger[] StepBack(BigInteger[] counts) => [.. _next.Select(successors => Sum(successors.Select(next => counts[next])))];
+    // How many words each block begins: the sum over the blocks that may follow it of how many words
+    // those begin. That is one weighted step read backwards over the graph of blocks, whose edges all
+    // weigh One (WeightedStep, Program Y proof B), so no table of ones is built and only the edges the
+    // graph has are read.
+    private BigInteger[] StepBack(BigInteger[] counts) =>
+        WeightedStep.Back<
+            PlusTimes<BigInteger>,
+            BigInteger,
+            UnitEdges<PlusTimes<BigInteger>, BigInteger, OffsetChildren>,
+            UnitWeights<PlusTimes<BigInteger>, BigInteger, OffsetChildren, AdjacencyArraySuccessors>>(
+            new(new(_next)), counts, _next.Length);
 
     private HashSet<int> ReachableFrom(int start)
     {

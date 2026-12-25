@@ -1,7 +1,15 @@
+using DSAExperimentation.DataStructures.Graphs;
+using DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
+using DSAExperimentation.Relations.Graphs;
+
 namespace DSAExperimentation.Algorithms.Matrices.Maps;
 
 // Compressed rows, as CompressedSuccessors keeps a graph: the entries that are not 0 laid end to end, row
-// after row, with where each row starts. An application reads each entry once.
+// after row, with where each row starts. An application reads each entry once: it is one weighted step
+// read backwards over the kept entries as the edges of a relation from the rows to the columns
+// (WeightedStep, Program Y proof B), so the matrix pays for the entries it keeps and not for its shape.
+// The rows are presented through two views of their own rather than through CompressedWeightedGraph,
+// which is square and would refuse a column the matrix has no row for.
 /// <summary>A matrix of which only the entries that are not 0 are kept.</summary>
 public sealed class SparseMatrix : ILinearMap
 {
@@ -59,17 +67,23 @@ public sealed class SparseMatrix : ILinearMap
     /// <inheritdoc/>
     public void Apply(ReadOnlySpan<double> vector, Span<double> image)
     {
-        for (var row = 0; row < Rows; row++)
-        {
-            var sum = 0.0;
+        MapShape.Require(Rows, Columns, vector, image);
+        WeightedStep.Back<PlusTimes<double>, double, KeptEntries, KeptRows>(new(this), vector, image);
+    }
 
-            for (var index = _starts[row]; index < _starts[row + 1]; index++)
-            {
-                sum += _values[index] * vector[_columns[index]];
-            }
+    // One row's kept entries as weighted edges, read in place from the runs. The run is found once, when
+    // the row is asked for, so reading an entry is two array reads and nothing else.
+    private readonly struct KeptEntries(double[] values, int[] columns, int start, int count) : IEdges<int, double>
+    {
+        public int Count => count;
 
-            image[row] = sum;
-        }
+        public (double Data, int Target) Get(int index) => (values[start + index], columns[start + index]);
+    }
+
+    private readonly struct KeptRows(SparseMatrix matrix) : IWeightedSuccessors<int, KeptEntries, double>
+    {
+        public KeptEntries Successors(int row) =>
+            new(matrix._values, matrix._columns, matrix._starts[row], matrix._starts[row + 1] - matrix._starts[row]);
     }
 
     /// <summary>Reads the diagonal.</summary>

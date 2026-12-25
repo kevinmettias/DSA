@@ -8,9 +8,11 @@ using DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups;
 using DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Permutations;
 using DSAExperimentation.Domain.Mathematics.Algebra.Polynomials;
 using DSAExperimentation.Domain.Mathematics.Algebra.Representations;
+using DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
 using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 using DSAExperimentation.Domain.Mathematics.Topology;
 using DSAExperimentation.Domain.Science.Biochemistry;
+using DSAExperimentation.Relations.Graphs;
 using Complex = System.Numerics.Complex;
 
 namespace DSAExperimentation.Domain.Science.Chemistry;
@@ -518,8 +520,9 @@ public static class SymmetryAdaptedLinearCombination
 
     private static int Image(double[,] operation, double[] atom, IReadOnlyList<double[]> atoms)
     {
-        double[] moved = [.. Enumerable.Range(0, PointGroupModels.SpatialDimension).Select(row =>
-            Enumerable.Range(0, PointGroupModels.SpatialDimension).Sum(column => operation[row, column] * atom[column]))];
+        // Carrying the atom by the operation is one weighted step read backwards over the operation's
+        // matrix (WeightedStep, Program Y proof B), summed over the columns in order as before.
+        var moved = WeightedStep.BackOverEveryPair<PlusTimes<double>, double, ArrayWeights<double>>(new(operation), atom);
         var image = atoms.Count == 0 ? -1 : Enumerable.Range(0, atoms.Count).FirstOrDefault(
             other => moved.Zip(atoms[other], (own, there) => Math.Abs(own - there)).Max() <= Tolerance, -1);
 

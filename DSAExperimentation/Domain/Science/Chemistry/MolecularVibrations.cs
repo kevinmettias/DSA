@@ -1,5 +1,7 @@
 using DSAExperimentation.Domain.Mathematics.Algebra.Representations;
+using DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
 using DSAExperimentation.Domain.Mathematics.Measure;
+using DSAExperimentation.Relations.Graphs;
 
 namespace DSAExperimentation.Domain.Science.Chemistry;
 
@@ -59,8 +61,10 @@ public static class MolecularVibrations
         return (fixedAtoms * trace) - trace - (RealMatrix.Determinant(operation) * (trace - idleAxis));
     }
 
+    // Moving a position by the operation is one weighted step read backwards over the operation's matrix
+    // (WeightedStep, Program Y proof B), summed over the columns in order as before.
     private static double[] Move(double[,] operation, double[] position) =>
-        [.. Enumerable.Range(0, position.Length).Select(row => Enumerable.Range(0, position.Length).Sum(column => operation[row, column] * position[column]))];
+        WeightedStep.BackOverEveryPair<PlusTimes<double>, double, ArrayWeights<double>>(new(operation), position);
 
     private static double[] Displacement(double[] from, double[] to) => [.. to.Zip(from, (end, start) => end - start)];
 

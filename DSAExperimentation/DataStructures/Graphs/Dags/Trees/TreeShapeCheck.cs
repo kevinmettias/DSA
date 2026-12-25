@@ -88,8 +88,6 @@ internal static class TreeShapeCheck
         return root;
     }
 
-    // Each vertex's parent, -1 where no edge reaches it. Finding them is what checks single parentage, which is
-    // the one condition PositionalForest adds, so proof A's chain calls this and nothing else for it.
     // The parent step of an array of parents, -1 for a root, so that the root finder above reads the array
     // without holding it and cannot write to it.
     private readonly struct ArrayParents(int[] parentOf) : IParentStep<int>
@@ -102,6 +100,8 @@ internal static class TreeShapeCheck
         }
     }
 
+    // Each vertex's parent, -1 where no edge reaches it. Finding them is what checks single parentage, which is
+    // the one condition PositionalForest adds, so proof A's chain calls this and nothing else for it.
     internal static int[] ParentsOf(int count, IReadOnlyList<(int Parent, int Child)> edges, string parameterName)
     {
         var parentOf = Enumerable.Repeat(-1, count).ToArray();

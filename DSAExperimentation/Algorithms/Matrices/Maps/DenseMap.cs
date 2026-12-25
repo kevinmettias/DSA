@@ -1,5 +1,12 @@
+using DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
+using DSAExperimentation.Relations.Graphs;
+
 namespace DSAExperimentation.Algorithms.Matrices.Maps;
 
+// Applying it is one weighted step read backwards over the matrix as a relation from its rows to its
+// columns, in the semiring of ordinary sums and products (WeightedStep, Program Y proof B). The step's
+// workspace form writes into the caller's span, so an iterative method that applies the map a thousand
+// times allocates nothing for it.
 /// <summary>A matrix with every entry written out, as a map.</summary>
 /// <param name="matrix">The entries, which are read as they are at each application.</param>
 public readonly struct DenseMap(double[,] matrix) : ILinearMap
@@ -13,16 +20,11 @@ public readonly struct DenseMap(double[,] matrix) : ILinearMap
     /// <inheritdoc/>
     public void Apply(ReadOnlySpan<double> vector, Span<double> image)
     {
-        for (var row = 0; row < Rows; row++)
-        {
-            var sum = 0.0;
-
-            for (var column = 0; column < Columns; column++)
-            {
-                sum += matrix[row, column] * vector[column];
-            }
-
-            image[row] = sum;
-        }
+        MapShape.Require(Rows, Columns, vector, image);
+        WeightedStep.Back<
+            PlusTimes<double>,
+            double,
+            MatrixRow<ArrayWeights<double>, double>,
+            DenseWeights<ArrayWeights<double>, double>>(new(new(matrix)), vector, image);
     }
 }

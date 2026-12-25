@@ -42,6 +42,18 @@ public sealed class SchedulingAlgorithmsTests
         Assert.Throws<ArgumentException>(() => Freivalds.Verify(wide, wide, [[1, 2], [3, 4]], 5));
     }
 
+    // On the left, a matrix with no rows has a product with no rows, whatever it multiplies, and the claim
+    // that it has is right. A jagged array with no rows cannot say how wide it is, so the width comes from
+    // the vector. On the right it is not a product at all: the left matrix's columns have no rows to meet.
+    [Fact]
+    public void AProductWithNoRows_IsVerified_AndAMatrixWithNoRowsOnTheRight_IsRefused()
+    {
+        int[][] tall = [[1, 2], [3, 4], [5, 6]];
+
+        Assert.True(Freivalds.Verify([], tall, [], 1));
+        Assert.Throws<ArgumentException>(() => Freivalds.Verify(tall, [], [[], [], []], 1));
+    }
+
     // 2¹⁶ · 2¹⁶ is 0 to a 32-bit number, and so is the product claimed here.
     [Fact]
     public void Freivalds_DoesNotLoseHighBits()

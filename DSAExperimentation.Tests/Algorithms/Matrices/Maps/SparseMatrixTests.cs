@@ -4,6 +4,17 @@ namespace DSAExperimentation.Tests.Algorithms.Matrices.Maps;
 
 public sealed class SparseMatrixTests
 {
+    // The same rule as every other map: as many entries in as there are columns, as many out as rows.
+    [Fact]
+    public void AWorkspaceOfTheWrongLength_IsRefused()
+    {
+        var sparse = SparseMatrix.Of(2, 3, [(0, 1, 2.0), (1, 2, 3.0)]);
+
+        Assert.Throws<ArgumentException>(() => sparse.Apply([1, 1, 1], new double[1]));
+        Assert.Throws<ArgumentException>(() => sparse.Apply([1, 1, 1], new double[3]));
+        Assert.Throws<ArgumentException>(() => sparse.Apply([1, 1], new double[2]));
+    }
+
     [Fact]
     public void Apply_AgreesWithTheMatrixWrittenOut()
     {

@@ -12,7 +12,8 @@ public interface ILinearMap
     int Columns { get; }
 
     /// <summary>Applies the map to a vector.</summary>
-    /// <param name="vector">The vector.</param>
-    /// <param name="image">Receives the image; it must not overlap the vector.</param>
+    /// <param name="vector">The vector, with one entry per column.</param>
+    /// <param name="image">Receives the image, one entry per row; it must not overlap the vector.</param>
+    /// <exception cref="ArgumentException">Either span is of the wrong length, or the two overlap.</exception>
     void Apply(ReadOnlySpan<double> vector, Span<double> image);
 }

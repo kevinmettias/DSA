@@ -42,6 +42,7 @@ public sealed class GridLaplacian : ILinearMap
     /// <inheritdoc/>
     public void Apply(ReadOnlySpan<double> vector, Span<double> image)
     {
+        MapShape.Require(Rows, Columns, vector, image);
         var around = NeighborCount;
 
         for (var cell = 0; cell < Rows; cell++)

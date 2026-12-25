@@ -992,7 +992,7 @@ new code goes straight there, and the first two rows are the roots it will leave
 | --- | --- | --- |
 | 1. Representation + Topology | `DSAExperimentation/DataStructures/**` | §2's first two axes |
 | 2. Operations | `DSAExperimentation/Algorithms/**` | §2's third axis |
-| The new tree | `DSAExperimentation/Relations/**` | Structures by the shape they are built from, one condition at a time: `Graphs/Acyclic/Forests/Trees/Binary/` holds the chain from a directed graph to a right-to-left binary tree (Program Y, proof A). Batch 4 moves the rest of the library into this tree and its sibling roots |
+| The new tree | `DSAExperimentation/Relations/**` | Structures by the shape they are built from, one condition at a time: `Graphs/Acyclic/Forests/Trees/Binary/` holds the chain from a directed graph to a right-to-left binary tree (Program Y, proof A), and `Graphs/` the one weighted step a Markov chain, a weighted automaton and a matrix application all take (proof B). Batch 4 moves the rest of the library into this tree and its sibling roots |
 | 3. Domain | `DSAExperimentation/Domain/**` | What a problem says about its world, pulled out of the problems that say it: models, rules, constants (§17.6) |
 | Mechanisms | `DSAExperimentation/Mechanisms/**` | State run by a rule of its own that the caller observes — dropping what no caller named, or handing out what the caller never stored: the LRU and LFU caches, keys that expire, and an allocator of the smallest free number (§17.6b) |
 | 4. LeetCode solutions | `DSAExperimentation.LeetCode.Solutions/**`, and at its root `DSAExperimentation.LeetCode/**` (own projects) | One folder per problem, every strategy for it; at the root, LeetCode's own notation and answer rules (§17.11) |

@@ -1,3 +1,6 @@
+using DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
+using DSAExperimentation.Relations.Graphs;
+
 namespace DSAExperimentation.Algorithms.Scheduling;
 
 /// <summary>Weighted interval scheduling and the earliest-deadline order.</summary>
@@ -85,6 +88,21 @@ public static class Freivalds
         return true;
     }
 
+    // Mx, one weighted step read backwards over the matrix as a relation from its rows to its columns
+    // (WeightedStep, Program Y proof B). The shapes are checked above, so every row is as long as the
+    // vector, and the entries are read as the wider number the sums are taken in.
     private static Int128[] Apply(int[][] matrix, Int128[] vector) =>
-        [.. matrix.Select(row => row.Zip(vector).Aggregate(Int128.Zero, (sum, pair) => sum + (pair.First * pair.Second)))];
+        WeightedStep.BackOverEveryPair<PlusTimes<Int128>, Int128, RowWeights>(new(matrix, vector.Length), vector);
+
+    // The rows of whole numbers as a table of weights in the wider type, read in place. How wide the table
+    // is comes from the caller, because a matrix with no rows cannot say it, and a product of a matrix
+    // with no rows is the empty answer rather than a mistake.
+    private readonly struct RowWeights(int[][] rows, int columns) : IWeightMatrix<Int128>
+    {
+        public int SourceCount => rows.Length;
+
+        public int TargetCount => columns;
+
+        public Int128 Weight(int from, int to) => rows[from][to];
+    }
 }

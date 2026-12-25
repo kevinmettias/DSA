@@ -1,5 +1,6 @@
 using System.Numerics;
 
+using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 using DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
 using DSAExperimentation.Domain.Mathematics.Algebra.ExtendedReal;
 
@@ -55,6 +56,14 @@ public sealed class SemiringLawTests
 
     [Fact]
     public void BooleanSemiring_SatisfiesTheSemiringLaws() => AssertLaws<BooleanSemiring, bool>(BoolValues);
+
+    // Every ring is a semiring, and RingSemiring says so: the ring's addition chooses, its multiplication
+    // extends, and its additive identity is the Zero that annihilates. Over exact fractions nothing
+    // rounds, so a law that failed here would be the adapter's doing and not the arithmetic's.
+    [Fact]
+    public void RingSemiring_SatisfiesTheSemiringLaws() =>
+        AssertLaws<RingSemiring<Rational, Rational>, Rational>(
+            [new(-3, 2), Rational.Identity, new(1, 3), Rational.One, new(7, 5)]);
 
     // Distance-then-hops pairs over the product's carrier: both components finite, or the pair Zero. A
     // pair with exactly one Zero component is not an element - Multiply collapses it and never makes one.

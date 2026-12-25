@@ -1,3 +1,4 @@
+using DSAExperimentation.DataStructures.Graphs;
 using DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
 using DSAExperimentation.Domain.Mathematics.Measure;
 
@@ -58,6 +59,57 @@ public sealed class MarkovChainTests
 
         Assert.Equal(0.5, MarkovChains.AbsorptionProbability(chain, [0.0, 1.0], 0, 1), 12);
         Assert.Equal(0.75, MarkovChains.AbsorptionProbability(chain, [0.0, 1.0], 0, 2), 12);
+    }
+
+    // A chain that can list the transitions out of a state reaches every engine, not only one step, and
+    // pays for the transitions it has: three steps along a path of 64 states read three times its 63
+    // transitions, where a chain that can only be asked about pairs would be asked 3 x 4,096 times. The
+    // mass arrives where the path leads, which is the same answer the dense reading gives.
+    [Fact]
+    public void AChainThatListsItsTransitions_IteratesWithoutBeingAskedAboutEveryPair()
+    {
+        const int states = 64;
+        const int steps = 3;
+        var transitions = new List<(double Weight, int Target)>[states];
+
+        for (var state = 0; state < states; state++)
+        {
+            transitions[state] = state + 1 < states ? [(1.0, state + 1)] : [];
+        }
+
+        var start = new double[states];
+        start[0] = 1.0;
+        var reads = new int[1];
+        var counted = new CountingTransitions(transitions, reads);
+        var after = MarkovChains.After<PlusTimes<double>, double, CountingEdges, CountingTransitions>(counted, start, steps);
+
+        Assert.Equal(1.0, after[steps]);
+        Assert.Equal(1.0, start[0]);
+        Assert.Equal(steps * (states - 1), reads[0]);
+        Assert.Equal(
+            1.0,
+            MarkovChains.AbsorptionProbability<PlusTimes<double>, double, CountingEdges, CountingTransitions>(
+                counted, start, steps, steps));
+    }
+
+    // One state's transitions, counting how often one is read, so the test can say what the iteration costs.
+    private readonly struct CountingEdges(List<(double Weight, int Target)> transitions, int[] reads)
+        : IEdges<int, double>
+    {
+        public int Count => transitions.Count;
+
+        public (double Data, int Target) Get(int index)
+        {
+            reads[0]++;
+
+            return (transitions[index].Weight, transitions[index].Target);
+        }
+    }
+
+    private readonly struct CountingTransitions(List<(double Weight, int Target)>[] transitions, int[] reads)
+        : IWeightedSuccessors<int, CountingEdges, double>
+    {
+        public CountingEdges Successors(int state) => new(transitions[state], reads);
     }
 
     private sealed class TableChain(double[][] rows) : IMarkovChain<PlusTimes<double>, double>

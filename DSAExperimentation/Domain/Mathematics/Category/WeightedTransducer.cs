@@ -1,4 +1,5 @@
 using DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
+using DSAExperimentation.Relations.Graphs;
 
 namespace DSAExperimentation.Domain.Mathematics.Category;
 
@@ -68,7 +69,10 @@ public sealed class WeightedTransducer<TWeight, TSemiring>
                     }
                 }
 
-                weights[past, done] = [.. Enumerable.Range(0, _stateCount).Select(to => Sum(from => TSemiring.Multiply(here[from], _silent[from, to])))];
+                // Following the edges that neither read nor write is one weighted step over the table of
+                // all such ways (WeightedStep, Program Y proof B): every pair has an entry, so the step
+                // reads them all.
+                weights[past, done] = WeightedStep.OverEveryPair<TSemiring, TWeight, ArrayWeights<TWeight>>(new(_silent), here);
             }
         }
 

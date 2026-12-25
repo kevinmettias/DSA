@@ -3486,6 +3486,20 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.Algorithms.Matrices.Maps.SparseMatrix\u002BKeptEntries",
+      "kind": "implements",
+      "to": "DSAExperimentation.DataStructures.Graphs.IEdges\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Algorithms.Matrices.Maps.SparseMatrix\u002BKeptRows",
+      "kind": "implements",
+      "to": "DSAExperimentation.DataStructures.Graphs.IWeightedSuccessors\u00603",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
       "from": "DSAExperimentation.Algorithms.Partitions.KeyedPartitionReadings",
       "kind": "requires",
       "to": "DSAExperimentation.DataStructures.Capabilities.Partitions.IKeyedDisjointSets\u00601",
@@ -27447,6 +27461,27 @@
       "source": "declaration: generic constraint"
     },
     {
+      "from": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.TreeShapeCheck",
+      "kind": "requires",
+      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.IParentStep\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.TreeShapeCheck\u002BArrayParents",
+      "kind": "implements",
+      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.IParentStep\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.TreeShapeCheck\u002BArrayParents",
+      "kind": "implements",
+      "to": "DSAExperimentation.DataStructures.Graphs.ITrySuccessor\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
       "from": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.AlphabetSlotsEnumerator\u00603",
       "kind": "requires",
       "to": "DSAExperimentation.DataStructures.Associative.Alphabets.IAlphabet",
@@ -34587,6 +34622,20 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.RingSemiring\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Semirings.ISemiring\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.RingSemiring\u00602",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.IRing\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
       "from": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.SquareExceeds",
       "kind": "implements",
       "to": "DSAExperimentation.Algorithms.Sequences.Searching.IMonotonePredicate\u00601",
@@ -35211,6 +35260,27 @@
     },
     {
       "from": "DSAExperimentation.Domain.Mathematics.Measure.MarkovChains",
+      "kind": "requires",
+      "to": "DSAExperimentation.DataStructures.Graphs.IEdges\u00602",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Measure.MarkovChains",
+      "kind": "requires",
+      "to": "DSAExperimentation.DataStructures.Graphs.IWeightedSuccessors\u00603",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Measure.MarkovChains",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Semirings.ISemiring\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Measure.MarkovChains\u002BChainMatrix\u00602",
       "kind": "requires",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Semirings.ISemiring\u00601",
       "evidence": "Declared",
@@ -165013,6 +165083,12 @@
       "basis": "Reads the validated positional DAG."
     },
     {
+      "witness": "PositionalForest",
+      "contract": "parent step",
+      "realization": "Validated",
+      "basis": "Finding every vertex\u0027s parent is the single-parentage check; the DAG\u0027s graph exposes no mutation."
+    },
+    {
       "witness": "PositionalGraphAsRightToLeftBinaryTree",
       "contract": "tree successors",
       "realization": "Validated",
@@ -165053,6 +165129,12 @@
       "contract": "tree successors",
       "realization": "Inherited",
       "basis": "Adds no check; carries the slots source\u0027s realization."
+    },
+    {
+      "witness": "PositionalRightToLeftBinaryTree",
+      "contract": "tree successors",
+      "realization": "Inherited",
+      "basis": "Binds a child order and checks nothing; carries the chain below it, which validated every condition."
     },
     {
       "witness": "RestrictedPathSuccessors",

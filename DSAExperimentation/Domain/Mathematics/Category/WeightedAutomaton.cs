@@ -1,23 +1,55 @@
+using DSAExperimentation.DataStructures.Graphs;
+using DSAExperimentation.DataStructures.Graphs.Adjacency;
 using DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
+using DSAExperimentation.Relations.Graphs;
 
 namespace DSAExperimentation.Domain.Mathematics.Category;
 
+// Reading a symbol is one weighted step over the transitions that carry that symbol (WeightedStep,
+// Program Y proof B), so the edges are grouped by their symbol once, when the automaton is made, and a
+// word of n symbols takes n steps over the edges of its own symbols instead of n passes over all of them.
+// A symbol the automaton has no transition for leaves every state with the semiring's Zero, which is what
+// a step over no edges gives, so no case of its own is needed.
 /// <summary>A semiring-weighted automaton over a finite alphabet.</summary>
 /// <typeparam name="TWeight">The weight type.</typeparam>
 /// <typeparam name="TSemiring">The semiring witness.</typeparam>
 public sealed class WeightedAutomaton<TWeight, TSemiring>
     where TSemiring : struct, ISemiring<TWeight>
 {
-    private readonly IReadOnlyList<(int From, char Symbol, int To, TWeight Weight)> _edges;
+    private readonly Dictionary<char, List<(TWeight Weight, int Target)>[]> _bySymbol = [];
+    private readonly List<(TWeight Weight, int Target)>[] _noEdges;
     private readonly int _stateCount;
 
     /// <summary>Creates a weighted automaton from its edges.</summary>
     /// <param name="stateCount">The number of states.</param>
     /// <param name="edges">The weighted transitions.</param>
+    /// <exception cref="ArgumentOutOfRangeException">A transition leaves or enters a state the automaton has not got.</exception>
     public WeightedAutomaton(int stateCount, IReadOnlyList<(int From, char Symbol, int To, TWeight Weight)> edges)
     {
+        ArgumentOutOfRangeException.ThrowIfNegative(stateCount);
+        ArgumentNullException.ThrowIfNull(edges);
         _stateCount = stateCount;
-        _edges = edges;
+        _noEdges = States();
+
+        foreach (var (from, symbol, to, weight) in edges)
+        {
+            if ((uint)from >= (uint)stateCount || (uint)to >= (uint)stateCount)
+            {
+                throw new ArgumentOutOfRangeException(
+                    nameof(edges), (from, to), "A transition leaves or enters a state the automaton has not got.");
+            }
+
+            if (!_bySymbol.TryGetValue(symbol, out var leaving))
+            {
+                leaving = States();
+                _bySymbol.Add(symbol, leaving);
+            }
+
+            leaving[from].Add((weight, to));
+        }
+
+        List<(TWeight Weight, int Target)>[] States() =>
+            [.. Enumerable.Range(0, stateCount).Select(_ => new List<(TWeight Weight, int Target)>())];
     }
 
     /// <summary>Evaluates the total weight of all accepting paths for an input word.</summary>
@@ -30,33 +62,14 @@ public sealed class WeightedAutomaton<TWeight, TSemiring>
         ArgumentNullException.ThrowIfNull(input);
         ArgumentNullException.ThrowIfNull(finalWeights);
         var current = new TWeight[_stateCount];
-        for (var state = 0; state < _stateCount; state++)
-        {
-            current[state] = TSemiring.Zero;
-        }
-
+        Array.Fill(current, TSemiring.Zero);
         current[initial] = TSemiring.One;
 
         foreach (var symbol in input)
         {
-            var next = new TWeight[_stateCount];
-            for (var state = 0; state < _stateCount; state++)
-            {
-                next[state] = TSemiring.Zero;
-            }
-
-            foreach (var (from, edgeSymbol, to, weight) in _edges)
-            {
-                if (edgeSymbol != symbol)
-                {
-                    continue;
-                }
-
-                var product = TSemiring.Multiply(current[from], weight);
-                next[to] = TSemiring.Add(next[to], product);
-            }
-
-            current = next;
+            var leaving = _bySymbol.TryGetValue(symbol, out var found) ? found : _noEdges;
+            current = WeightedStep.Over<TSemiring, TWeight, ListEdges<int, TWeight>, WeightedAdjacencyArray<TWeight>>(
+                new(leaving), current, _stateCount);
         }
 
         var total = TSemiring.Zero;
