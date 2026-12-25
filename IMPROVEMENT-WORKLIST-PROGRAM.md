@@ -4812,6 +4812,40 @@ Done when:
 - joining strings, where order matters, works in the versions that need only a monoid, and the types refuse it in
   those that need an inverse or idempotence.
 
+Done 2026-12-24. The audit found the family's weakest version missing and its weakest algebra unreachable. Every
+member kept something - prefix sums keep every prefix, the sparse table every power-of-two window, a Fenwick tree
+one total per low-bit range, blocks one per block, a segment tree a tree of partial combinations - and the
+nearest thing to keeping nothing, `PointAddArray`, demands `ICommutativeMonoid`, because accumulating into a
+position out of order is what its `Add` means. So no version of the family could be named over an operation that
+merely combines: the ladder `IMonoid` heads had, below the segment tree, nothing to stand on.
+
+`FoldedRange` is that version: the values alone, every query folded when it is asked for, every update one
+write, and a bare `IMonoid`. `Concatenation` is the witness that shows what the bound is worth - joining strings
+is associative with the empty string as identity, does not commute, has no inverse and is not idempotent, so
+`PrefixSums`, `FenwickTree` and `SparseTable` cannot be named over it at all. The refusal is the compiler's,
+which is the strongest form it can take, and `FoldedRange` and both segment trees accept it.
+
+The fold is separated from what it combines on both sides. `RangeReadings` is written against `IRangeQuery` and
+nothing else: `OverWindows` and `FirstWindowWhere` never call `Combine`, because a window's combined value
+arrives already combined, so a reading names neither the algebra nor what the structure keeps. The same two
+readings run over the folded range, the prefix sums, both segment trees, both Fenwick trees, the blocks and the
+plain array, and over the sparse table under an idempotent operation.
+
+What is kept is now a declared dimension rather than a thing read off the storage: `StrategyDimension.Retention`,
+declared on the ten templates of the two sequence range-query families and selected by each of their fourteen
+configurations - the values alone, low-bit block totals, values and block totals, difference prefixes in two
+trees, totals kept with updates kept late, the backing tree's combinations. The rectangle families state it
+when their templates are next revised; there retention and storage still say the same thing, and a dimension
+that repeats another carries nothing.
+
+`RetainedUpdatesTests` is the acceptance: thirteen elements, which is neither a power of two nor a multiple of a
+block size, forty updates from a stated seed, and after every one of them all 91 ranges compared against a
+`FoldedRange` rebuilt from the values as they now are - 3,640 answers for each of the fourteen updatable
+versions. Three mistakes planted proved the comparison rather than the arithmetic: a dropped block total failed
+the accumulating versions; a window read one element short failed four readings; and the fold reversed failed
+both string tests and no numeric one, which is the whole reason the string witness is there - addition commutes,
+so a reversed fold is invisible to it. All three files were restored and compared byte for byte.
+
 **D. One merge for three heaps.** `LeftistHeap`, `SkewHeap` and `RandomizedMeldableHeap` each contain the same
 merge. They differ in which child they descend into (right, or a coin toss) and in the repair afterwards (swap by
 rank, always swap, none). One shared merge takes those two choices.

@@ -36,6 +36,9 @@ public enum StrategyDimension
     /// <summary>The per-node summary an augmented structure maintains.</summary>
     Augmentation,
 
+    /// <summary>What is kept between a change and a query, from nothing to every answer.</summary>
+    Retention,
+
     /// <summary>Temporary workspace the computation allocates.</summary>
     Workspace,
 

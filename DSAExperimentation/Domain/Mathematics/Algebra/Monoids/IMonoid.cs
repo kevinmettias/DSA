@@ -4,7 +4,8 @@ namespace DSAExperimentation.Domain.Mathematics.Algebra.Monoids;
 // unchanged. It heads the one chain every range structure in DataStructures draws its element algebra from, each
 // structure demanding exactly the position its own arithmetic needs:
 //
-//   IMonoid                  SegmentTree         merge two adjacent ranges' values
+//   IMonoid                  FoldedRange,        merge two adjacent ranges' values
+//                            SegmentTree
 //   - IGroup                 (none yet)          + Invert: a combination can be undone
 //     - IAbelianGroup        FenwickTree,        + commuting: a range is a difference of prefixes
 //                            PrefixSums

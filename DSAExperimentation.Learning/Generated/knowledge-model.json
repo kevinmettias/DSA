@@ -3521,6 +3521,13 @@
       "source": "declaration: generic constraint"
     },
     {
+      "from": "DSAExperimentation.Algorithms.Ranges.RangeReadings",
+      "kind": "requires",
+      "to": "DSAExperimentation.DataStructures.Capabilities.RangeQueries.IRangeQuery\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
       "from": "DSAExperimentation.Algorithms.RealFunctions.Interpolation.ClampedSlopes",
       "kind": "implements",
       "to": "DSAExperimentation.Algorithms.RealFunctions.Interpolation.ISlopeRule",
@@ -29344,6 +29351,27 @@
       "source": "declaration: generic constraint"
     },
     {
+      "from": "DSAExperimentation.DataStructures.Sequences.Aggregates.FoldedRange\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.DataStructures.Capabilities.RangeQueries.IPointAssignRangeQuery\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.DataStructures.Sequences.Aggregates.FoldedRange\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.DataStructures.Capabilities.RangeQueries.IRangeQuery\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.DataStructures.Sequences.Aggregates.FoldedRange\u00602",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.IMonoid\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
       "from": "DSAExperimentation.DataStructures.Sequences.Aggregates.MatrixPrefixSums\u00602",
       "kind": "implements",
       "to": "DSAExperimentation.DataStructures.Capabilities.RangeQueries.IRectangleQuery\u00601",
@@ -33260,6 +33288,20 @@
       "from": "DSAExperimentation.Domain.Mathematics.Algebra.Modulus.IPrimeModulus",
       "kind": "implements",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Modulus.IModulus",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Concatenation",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.IMonoid\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Concatenation",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
     },
@@ -58424,6 +58466,13 @@
     {
       "from": "DSAExperimentation.Experiments.Families.RangeQueries.PointAddRangeQueryConfigurations.AccumulatingBottomUp",
       "kind": "configuration dimension",
+      "to": "Retention=the backing tree\u0027s combinations",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.RangeQueries.PointAddRangeQueryConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.RangeQueries.PointAddRangeQueryConfigurations.AccumulatingBottomUp",
+      "kind": "configuration dimension",
       "to": "Storage=bottom-up segment tree",
       "evidence": "Declared",
       "source": "experiment declaration: DSAExperimentation.Experiments.Families.RangeQueries.PointAddRangeQueryConfigurations"
@@ -58495,6 +58544,13 @@
       "from": "DSAExperimentation.Experiments.Families.RangeQueries.PointAddRangeQueryConfigurations.AccumulatingSegmentTree",
       "kind": "configuration dimension",
       "to": "Execution=point assign as point add",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.RangeQueries.PointAddRangeQueryConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.RangeQueries.PointAddRangeQueryConfigurations.AccumulatingSegmentTree",
+      "kind": "configuration dimension",
+      "to": "Retention=the backing tree\u0027s combinations",
       "evidence": "Declared",
       "source": "experiment declaration: DSAExperimentation.Experiments.Families.RangeQueries.PointAddRangeQueryConfigurations"
     },
@@ -58578,6 +58634,13 @@
     {
       "from": "DSAExperimentation.Experiments.Families.RangeQueries.PointAddRangeQueryConfigurations.AccumulatingSumSegmentTree",
       "kind": "configuration dimension",
+      "to": "Retention=the backing tree\u0027s combinations",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.RangeQueries.PointAddRangeQueryConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.RangeQueries.PointAddRangeQueryConfigurations.AccumulatingSumSegmentTree",
+      "kind": "configuration dimension",
       "to": "Storage=sum segment tree",
       "evidence": "Declared",
       "source": "experiment declaration: DSAExperimentation.Experiments.Families.RangeQueries.PointAddRangeQueryConfigurations"
@@ -58649,6 +58712,13 @@
       "from": "DSAExperimentation.Experiments.Families.RangeQueries.PointAddRangeQueryConfigurations.Fenwick",
       "kind": "configuration dimension",
       "to": "Execution=low-bit prefix update and query",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.RangeQueries.PointAddRangeQueryConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.RangeQueries.PointAddRangeQueryConfigurations.Fenwick",
+      "kind": "configuration dimension",
+      "to": "Retention=low-bit block totals",
       "evidence": "Declared",
       "source": "experiment declaration: DSAExperimentation.Experiments.Families.RangeQueries.PointAddRangeQueryConfigurations"
     },
@@ -58732,6 +58802,13 @@
     {
       "from": "DSAExperimentation.Experiments.Families.RangeQueries.PointAddRangeQueryConfigurations.PlainArray",
       "kind": "configuration dimension",
+      "to": "Retention=the values alone",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.RangeQueries.PointAddRangeQueryConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.RangeQueries.PointAddRangeQueryConfigurations.PlainArray",
+      "kind": "configuration dimension",
       "to": "Storage=plain array",
       "evidence": "Declared",
       "source": "experiment declaration: DSAExperimentation.Experiments.Families.RangeQueries.PointAddRangeQueryConfigurations"
@@ -58809,6 +58886,13 @@
     {
       "from": "DSAExperimentation.Experiments.Families.RangeQueries.PointAddRangeQueryConfigurations.SqrtBlocks",
       "kind": "configuration dimension",
+      "to": "Retention=values and block totals",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.RangeQueries.PointAddRangeQueryConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.RangeQueries.PointAddRangeQueryConfigurations.SqrtBlocks",
+      "kind": "configuration dimension",
       "to": "Storage=sqrt-decomposed blocks",
       "evidence": "Declared",
       "source": "experiment declaration: DSAExperimentation.Experiments.Families.RangeQueries.PointAddRangeQueryConfigurations"
@@ -58880,6 +58964,13 @@
       "from": "DSAExperimentation.Experiments.Families.RangeQueries.PointAddRangeQueryConfigurations.SumFenwick",
       "kind": "configuration dimension",
       "to": "Execution=low-bit prefix update and query",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.RangeQueries.PointAddRangeQueryConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.RangeQueries.PointAddRangeQueryConfigurations.SumFenwick",
+      "kind": "configuration dimension",
+      "to": "Retention=specialised low-bit block totals",
       "evidence": "Declared",
       "source": "experiment declaration: DSAExperimentation.Experiments.Families.RangeQueries.PointAddRangeQueryConfigurations"
     },
@@ -59824,6 +59915,13 @@
     {
       "from": "DSAExperimentation.Experiments.Families.RangeQueries.RangeAddRangeQueryConfigurations.DifferencesInFenwickTrees",
       "kind": "configuration dimension",
+      "to": "Retention=a difference pair",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.RangeQueries.RangeAddRangeQueryConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.RangeQueries.RangeAddRangeQueryConfigurations.DifferencesInFenwickTrees",
+      "kind": "configuration dimension",
       "to": "Storage=fenwick trees",
       "evidence": "Declared",
       "source": "experiment declaration: DSAExperimentation.Experiments.Families.RangeQueries.RangeAddRangeQueryConfigurations"
@@ -59895,6 +59993,13 @@
       "from": "DSAExperimentation.Experiments.Families.RangeQueries.RangeAddRangeQueryConfigurations.DifferencesInSqrtBlocks",
       "kind": "configuration dimension",
       "to": "Execution=difference prefix queries",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.RangeQueries.RangeAddRangeQueryConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.RangeQueries.RangeAddRangeQueryConfigurations.DifferencesInSqrtBlocks",
+      "kind": "configuration dimension",
+      "to": "Retention=a difference pair",
       "evidence": "Declared",
       "source": "experiment declaration: DSAExperimentation.Experiments.Families.RangeQueries.RangeAddRangeQueryConfigurations"
     },
@@ -59978,6 +60083,13 @@
     {
       "from": "DSAExperimentation.Experiments.Families.RangeQueries.RangeAddRangeQueryConfigurations.DifferencesInSumFenwickTrees",
       "kind": "configuration dimension",
+      "to": "Retention=a difference pair",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.RangeQueries.RangeAddRangeQueryConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.RangeQueries.RangeAddRangeQueryConfigurations.DifferencesInSumFenwickTrees",
+      "kind": "configuration dimension",
       "to": "Storage=sum fenwick trees",
       "evidence": "Declared",
       "source": "experiment declaration: DSAExperimentation.Experiments.Families.RangeQueries.RangeAddRangeQueryConfigurations"
@@ -60049,6 +60161,13 @@
       "from": "DSAExperimentation.Experiments.Families.RangeQueries.RangeAddRangeQueryConfigurations.LazySegment",
       "kind": "configuration dimension",
       "to": "Execution=lazy propagation updates",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.RangeQueries.RangeAddRangeQueryConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.RangeQueries.RangeAddRangeQueryConfigurations.LazySegment",
+      "kind": "configuration dimension",
+      "to": "Retention=totals kept, updates kept late",
       "evidence": "Declared",
       "source": "experiment declaration: DSAExperimentation.Experiments.Families.RangeQueries.RangeAddRangeQueryConfigurations"
     },
@@ -60132,6 +60251,13 @@
     {
       "from": "DSAExperimentation.Experiments.Families.RangeQueries.RangeAddRangeQueryConfigurations.PlainArray",
       "kind": "configuration dimension",
+      "to": "Retention=the values alone",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.RangeQueries.RangeAddRangeQueryConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.RangeQueries.RangeAddRangeQueryConfigurations.PlainArray",
+      "kind": "configuration dimension",
       "to": "Storage=plain array",
       "evidence": "Declared",
       "source": "experiment declaration: DSAExperimentation.Experiments.Families.RangeQueries.RangeAddRangeQueryConfigurations"
@@ -60209,6 +60335,13 @@
     {
       "from": "DSAExperimentation.Experiments.Families.RangeQueries.RangeAddRangeQueryConfigurations.RangeFenwick",
       "kind": "configuration dimension",
+      "to": "Retention=difference prefixes in two trees",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.RangeQueries.RangeAddRangeQueryConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.RangeQueries.RangeAddRangeQueryConfigurations.RangeFenwick",
+      "kind": "configuration dimension",
       "to": "Storage=two fenwick arrays",
       "evidence": "Declared",
       "source": "experiment declaration: DSAExperimentation.Experiments.Families.RangeQueries.RangeAddRangeQueryConfigurations"
@@ -60280,6 +60413,13 @@
       "from": "DSAExperimentation.Experiments.Families.RangeQueries.RangeAddRangeQueryConfigurations.SumRangeFenwick",
       "kind": "configuration dimension",
       "to": "Execution=difference prefix queries",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.RangeQueries.RangeAddRangeQueryConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.RangeQueries.RangeAddRangeQueryConfigurations.SumRangeFenwick",
+      "kind": "configuration dimension",
+      "to": "Retention=specialised difference prefixes",
       "evidence": "Declared",
       "source": "experiment declaration: DSAExperimentation.Experiments.Families.RangeQueries.RangeAddRangeQueryConfigurations"
     },

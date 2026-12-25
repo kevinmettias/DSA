@@ -962,6 +962,7 @@ public static class StrategyDimensionDeclarations
             NotApplicable(StrategyDimension.Balance, "Fenwick index arithmetic is fixed; no balancing policy"),
             Bound(StrategyDimension.Access, "a range is read at its two endpoints", "range endpoints"),
             Bound(StrategyDimension.Algebra, "addition with inverses supports the difference transform", "addition group with difference"),
+            Bound(StrategyDimension.Retention, "the two trees keep the difference transform's prefixes, so a range of deltas is two writes", "difference prefixes in two trees"),
             Bound(StrategyDimension.Workspace, "the two Fenwick arrays are the storage", "two fenwick arrays"),
             Bound(StrategyDimension.Execution, "range update as difference points and prefix sums at the endpoints", "difference prefix queries")),
         Template(
@@ -974,6 +975,7 @@ public static class StrategyDimensionDeclarations
             NotApplicable(StrategyDimension.Balance, "a segment tree's shape is fixed by index arithmetic; no balancing policy"),
             Bound(StrategyDimension.Access, "a range is read at its two endpoints", "range endpoints"),
             Bound(StrategyDimension.Algebra, "addition monoid with a lazy range addition tag", "addition monoid"),
+            Bound(StrategyDimension.Retention, "each node keeps its range's total and a pending delta pushed down only when a query descends", "totals kept, updates kept late"),
             Bound(StrategyDimension.Workspace, "the tree and its lazy tags are the storage", "tree and lazy tags"),
             Bound(StrategyDimension.Execution, "propagate lazy tags and combine segment sums", "lazy propagation updates")),
         Template(
@@ -986,6 +988,7 @@ public static class StrategyDimensionDeclarations
             NotApplicable(StrategyDimension.Balance, "the backing structure's shape is fixed by its own representation; no balancing policy"),
             Bound(StrategyDimension.Access, "a range is read at its two endpoints", "range endpoints"),
             Bound(StrategyDimension.Algebra, "addition with inverses supports the difference transform", "addition group with difference"),
+            Bound(StrategyDimension.Retention, "the pair keeps the difference transform; which structure holds each is the storage dimension", "a difference pair"),
             Bound(StrategyDimension.Workspace, "two backing structures hold the difference coefficients", "pair of backing structures"),
             Bound(StrategyDimension.Execution, "range update as difference points and prefix queries", "difference prefix queries")),
         Template(
@@ -998,6 +1001,7 @@ public static class StrategyDimensionDeclarations
             NotApplicable(StrategyDimension.Balance, "Fenwick index arithmetic is fixed; no balancing policy"),
             Bound(StrategyDimension.Access, "a range is read at its two endpoints", "range endpoints"),
             Bound(StrategyDimension.Algebra, "addition with inverses supports the difference transform", "addition group with difference"),
+            Bound(StrategyDimension.Retention, "two specialised prefix arrays keep the difference transform", "specialised difference prefixes"),
             Bound(StrategyDimension.Workspace, "the two prefix arrays are the storage", "two specialised prefix arrays"),
             Bound(StrategyDimension.Execution, "range update and range sum by low-bit prefix walks", "difference prefix queries")),
         Template(
@@ -1010,6 +1014,7 @@ public static class StrategyDimensionDeclarations
             NotApplicable(StrategyDimension.Balance, "a plain array has no structure to balance"),
             Bound(StrategyDimension.Access, "a range is read at its two endpoints", "range endpoints"),
             Bound(StrategyDimension.Algebra, "addition accumulates each element", "addition"),
+            Bound(StrategyDimension.Retention, "nothing beyond the values; a range of deltas is written into every element it covers", "the values alone"),
             Bound(StrategyDimension.Workspace, "the plain array is the storage", "plain array"),
             Bound(StrategyDimension.Execution, "write every element of the range", "write each element of the range")),
 
@@ -1024,6 +1029,7 @@ public static class StrategyDimensionDeclarations
             NotApplicable(StrategyDimension.Balance, "Fenwick index arithmetic is fixed; no balancing policy"),
             Bound(StrategyDimension.Access, "a point update and prefix range endpoints are read", "index and prefix"),
             Bound(StrategyDimension.Algebra, "addition monoid combines the blocks", "addition monoid"),
+            Bound(StrategyDimension.Retention, "one total per low-bit aligned range, so a prefix is a logarithmic walk", "low-bit block totals"),
             Bound(StrategyDimension.Workspace, "the Fenwick array is the storage", "fenwick array"),
             Bound(StrategyDimension.Execution, "low-bit prefix update and query", "low-bit prefix update and query")),
         Template(
@@ -1036,6 +1042,7 @@ public static class StrategyDimensionDeclarations
             NotApplicable(StrategyDimension.Balance, "Fenwick index arithmetic is fixed; no balancing policy"),
             Bound(StrategyDimension.Access, "a point update and prefix range endpoints are read", "index and prefix"),
             Bound(StrategyDimension.Algebra, "addition combines the blocks", "addition"),
+            Bound(StrategyDimension.Retention, "one specialised sum per low-bit aligned range", "specialised low-bit block totals"),
             Bound(StrategyDimension.Workspace, "the specialised Fenwick array is the storage", "specialised fenwick array"),
             Bound(StrategyDimension.Execution, "low-bit prefix update and query", "low-bit prefix update and query")),
         Template(
@@ -1048,6 +1055,7 @@ public static class StrategyDimensionDeclarations
             NotApplicable(StrategyDimension.Balance, "the accumulating tree's shape is fixed by index arithmetic; no balancing policy"),
             Bound(StrategyDimension.Access, "a point update and prefix range endpoints are read", "index and range"),
             Bound(StrategyDimension.Algebra, "addition combines the stored partial aggregates", "addition"),
+            Bound(StrategyDimension.Retention, "the backing tree's partial combinations; the adapter keeps nothing of its own", "the backing tree's combinations"),
             Bound(StrategyDimension.Workspace, "the backing tree is the storage", "backing tree"),
             Bound(StrategyDimension.Execution, "point assign as a point add through the accumulating tree", "point assign as point add")),
         Template(
@@ -1060,6 +1068,7 @@ public static class StrategyDimensionDeclarations
             NotApplicable(StrategyDimension.Balance, "blocks are fixed-size ranges; no balancing policy"),
             Bound(StrategyDimension.Access, "a point update and prefix range endpoints are read", "index and range"),
             Bound(StrategyDimension.Algebra, "addition combines the block sums", "addition"),
+            Bound(StrategyDimension.Retention, "the values and one total per fixed-size block", "values and block totals"),
             Bound(StrategyDimension.Workspace, "the blocks and their sums are the storage", "blocks and block sums"),
             Bound(StrategyDimension.Execution, "update the block sum and scan the range's edge blocks", "block update and block/edge scan")),
         Template(
@@ -1072,6 +1081,7 @@ public static class StrategyDimensionDeclarations
             NotApplicable(StrategyDimension.Balance, "a plain array has no structure to balance"),
             Bound(StrategyDimension.Access, "a point update and prefix range endpoints are read", "index and range"),
             Bound(StrategyDimension.Algebra, "addition accumulates the scanned values", "addition"),
+            Bound(StrategyDimension.Retention, "nothing beyond the values; every query folds its range", "the values alone"),
             Bound(StrategyDimension.Workspace, "the plain array is the storage", "plain array"),
             Bound(StrategyDimension.Execution, "update the element and scan the range", "update element and scan range")),
 
@@ -3682,6 +3692,7 @@ public static class StrategyDimensionDeclarations
             Select(StrategyDimension.Storage, "two fenwick arrays"),
             Select(StrategyDimension.Access, "range endpoints"),
             Select(StrategyDimension.Algebra, "addition group with difference"),
+            Select(StrategyDimension.Retention, "difference prefixes in two trees"),
             Select(StrategyDimension.Workspace, "two fenwick arrays"),
             Select(StrategyDimension.Execution, "difference prefix queries")),
         Configure(
@@ -3690,6 +3701,7 @@ public static class StrategyDimensionDeclarations
             Select(StrategyDimension.Storage, "segment tree array with lazy tags"),
             Select(StrategyDimension.Access, "range endpoints"),
             Select(StrategyDimension.Algebra, "addition monoid"),
+            Select(StrategyDimension.Retention, "totals kept, updates kept late"),
             Select(StrategyDimension.Workspace, "tree and lazy tags"),
             Select(StrategyDimension.Execution, "lazy propagation updates")),
         Configure(
@@ -3698,6 +3710,7 @@ public static class StrategyDimensionDeclarations
             Select(StrategyDimension.Storage, "fenwick trees"),
             Select(StrategyDimension.Access, "range endpoints"),
             Select(StrategyDimension.Algebra, "addition group with difference"),
+            Select(StrategyDimension.Retention, "a difference pair"),
             Select(StrategyDimension.Workspace, "pair of backing structures"),
             Select(StrategyDimension.Execution, "difference prefix queries")),
         Configure(
@@ -3706,6 +3719,7 @@ public static class StrategyDimensionDeclarations
             Select(StrategyDimension.Storage, "sum fenwick trees"),
             Select(StrategyDimension.Access, "range endpoints"),
             Select(StrategyDimension.Algebra, "addition group with difference"),
+            Select(StrategyDimension.Retention, "a difference pair"),
             Select(StrategyDimension.Workspace, "pair of backing structures"),
             Select(StrategyDimension.Execution, "difference prefix queries")),
         Configure(
@@ -3714,6 +3728,7 @@ public static class StrategyDimensionDeclarations
             Select(StrategyDimension.Storage, "sqrt blocks"),
             Select(StrategyDimension.Access, "range endpoints"),
             Select(StrategyDimension.Algebra, "addition group with difference"),
+            Select(StrategyDimension.Retention, "a difference pair"),
             Select(StrategyDimension.Workspace, "pair of backing structures"),
             Select(StrategyDimension.Execution, "difference prefix queries")),
         Configure(
@@ -3722,6 +3737,7 @@ public static class StrategyDimensionDeclarations
             Select(StrategyDimension.Storage, "two specialised prefix arrays"),
             Select(StrategyDimension.Access, "range endpoints"),
             Select(StrategyDimension.Algebra, "addition group with difference"),
+            Select(StrategyDimension.Retention, "specialised difference prefixes"),
             Select(StrategyDimension.Workspace, "two specialised prefix arrays"),
             Select(StrategyDimension.Execution, "difference prefix queries")),
         Configure(
@@ -3730,6 +3746,7 @@ public static class StrategyDimensionDeclarations
             Select(StrategyDimension.Storage, "plain array"),
             Select(StrategyDimension.Access, "range endpoints"),
             Select(StrategyDimension.Algebra, "addition"),
+            Select(StrategyDimension.Retention, "the values alone"),
             Select(StrategyDimension.Workspace, "plain array"),
             Select(StrategyDimension.Execution, "write each element of the range")),
 
@@ -3740,6 +3757,7 @@ public static class StrategyDimensionDeclarations
             Select(StrategyDimension.Storage, "fenwick array"),
             Select(StrategyDimension.Access, "index and prefix"),
             Select(StrategyDimension.Algebra, "addition monoid"),
+            Select(StrategyDimension.Retention, "low-bit block totals"),
             Select(StrategyDimension.Workspace, "fenwick array"),
             Select(StrategyDimension.Execution, "low-bit prefix update and query")),
         Configure(
@@ -3748,6 +3766,7 @@ public static class StrategyDimensionDeclarations
             Select(StrategyDimension.Storage, "specialised fenwick array"),
             Select(StrategyDimension.Access, "index and prefix"),
             Select(StrategyDimension.Algebra, "addition"),
+            Select(StrategyDimension.Retention, "specialised low-bit block totals"),
             Select(StrategyDimension.Workspace, "specialised fenwick array"),
             Select(StrategyDimension.Execution, "low-bit prefix update and query")),
         Configure(
@@ -3756,6 +3775,7 @@ public static class StrategyDimensionDeclarations
             Select(StrategyDimension.Storage, "segment tree"),
             Select(StrategyDimension.Access, "index and range"),
             Select(StrategyDimension.Algebra, "addition"),
+            Select(StrategyDimension.Retention, "the backing tree's combinations"),
             Select(StrategyDimension.Workspace, "backing tree"),
             Select(StrategyDimension.Execution, "point assign as point add")),
         Configure(
@@ -3764,6 +3784,7 @@ public static class StrategyDimensionDeclarations
             Select(StrategyDimension.Storage, "sum segment tree"),
             Select(StrategyDimension.Access, "index and range"),
             Select(StrategyDimension.Algebra, "addition"),
+            Select(StrategyDimension.Retention, "the backing tree's combinations"),
             Select(StrategyDimension.Workspace, "backing tree"),
             Select(StrategyDimension.Execution, "point assign as point add")),
         Configure(
@@ -3772,6 +3793,7 @@ public static class StrategyDimensionDeclarations
             Select(StrategyDimension.Storage, "bottom-up segment tree"),
             Select(StrategyDimension.Access, "index and range"),
             Select(StrategyDimension.Algebra, "addition"),
+            Select(StrategyDimension.Retention, "the backing tree's combinations"),
             Select(StrategyDimension.Workspace, "backing tree"),
             Select(StrategyDimension.Execution, "point assign as point add")),
         Configure(
@@ -3780,6 +3802,7 @@ public static class StrategyDimensionDeclarations
             Select(StrategyDimension.Storage, "sqrt-decomposed blocks"),
             Select(StrategyDimension.Access, "index and range"),
             Select(StrategyDimension.Algebra, "addition"),
+            Select(StrategyDimension.Retention, "values and block totals"),
             Select(StrategyDimension.Workspace, "blocks and block sums"),
             Select(StrategyDimension.Execution, "block update and block/edge scan")),
         Configure(
@@ -3788,6 +3811,7 @@ public static class StrategyDimensionDeclarations
             Select(StrategyDimension.Storage, "plain array"),
             Select(StrategyDimension.Access, "index and range"),
             Select(StrategyDimension.Algebra, "addition"),
+            Select(StrategyDimension.Retention, "the values alone"),
             Select(StrategyDimension.Workspace, "plain array"),
             Select(StrategyDimension.Execution, "update element and scan range")),
 
