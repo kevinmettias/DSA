@@ -14,7 +14,7 @@ Repository-wide documentation map: [DOCUMENTS.md](DOCUMENTS.md).
 ## Documents
 
 - [IMPROVEMENT-WORKLIST.md](IMPROVEMENT-WORKLIST.md) — Active ledger: open work, owner queue, open programmes and recorded objectives (3108 lines).
-- [IMPROVEMENT-WORKLIST-PROGRAM.md](IMPROVEMENT-WORKLIST-PROGRAM.md) — Programme records: detailed programme specifications and decision records (4929 lines).
+- [IMPROVEMENT-WORKLIST-PROGRAM.md](IMPROVEMENT-WORKLIST-PROGRAM.md) — Programme records: detailed programme specifications and decision records (4950 lines).
 - [IMPROVEMENT-WORKLIST-HISTORY.md](IMPROVEMENT-WORKLIST-HISTORY.md) — History: closed phase ledgers and loop decisions (20780 lines).
 
 ## Active worklist
@@ -300,14 +300,14 @@ Repository-wide documentation map: [DOCUMENTS.md](DOCUMENTS.md).
 - [Guarantees carried by types](IMPROVEMENT-WORKLIST-PROGRAM.md#guarantees-carried-by-types) (line 4617)
 - [Defects found on the way](IMPROVEMENT-WORKLIST-PROGRAM.md#defects-found-on-the-way) (line 4645)
 - [Batch 1: take down the walls](IMPROVEMENT-WORKLIST-PROGRAM.md#batch-1-take-down-the-walls) (line 4661)
-- [Batch 2: prove it six times](IMPROVEMENT-WORKLIST-PROGRAM.md#batch-2-prove-it-six-times) (line 4669)
-- [Batch 3: make nomos see it](IMPROVEMENT-WORKLIST-PROGRAM.md#batch-3-make-nomos-see-it) (line 4735)
-- [Batch 4: move one family at a time](IMPROVEMENT-WORKLIST-PROGRAM.md#batch-4-move-one-family-at-a-time) (line 4744)
-- [Batch 5: domains, views and measurement](IMPROVEMENT-WORKLIST-PROGRAM.md#batch-5-domains-views-and-measurement) (line 4753)
-- [How progress is counted](IMPROVEMENT-WORKLIST-PROGRAM.md#how-progress-is-counted) (line 4765)
-- [Where AI fits](IMPROVEMENT-WORKLIST-PROGRAM.md#where-ai-fits) (line 4770)
-- [Where each proposed rule went](IMPROVEMENT-WORKLIST-PROGRAM.md#where-each-proposed-rule-went) (line 4792)
-- [Where this plan departs from the discussion](IMPROVEMENT-WORKLIST-PROGRAM.md#where-this-plan-departs-from-the-discussion) (line 4911)
+- [Batch 2: prove it six times](IMPROVEMENT-WORKLIST-PROGRAM.md#batch-2-prove-it-six-times) (line 4677)
+- [Batch 3: make nomos see it](IMPROVEMENT-WORKLIST-PROGRAM.md#batch-3-make-nomos-see-it) (line 4756)
+- [Batch 4: move one family at a time](IMPROVEMENT-WORKLIST-PROGRAM.md#batch-4-move-one-family-at-a-time) (line 4765)
+- [Batch 5: domains, views and measurement](IMPROVEMENT-WORKLIST-PROGRAM.md#batch-5-domains-views-and-measurement) (line 4774)
+- [How progress is counted](IMPROVEMENT-WORKLIST-PROGRAM.md#how-progress-is-counted) (line 4786)
+- [Where AI fits](IMPROVEMENT-WORKLIST-PROGRAM.md#where-ai-fits) (line 4791)
+- [Where each proposed rule went](IMPROVEMENT-WORKLIST-PROGRAM.md#where-each-proposed-rule-went) (line 4813)
+- [Where this plan departs from the discussion](IMPROVEMENT-WORKLIST-PROGRAM.md#where-this-plan-departs-from-the-discussion) (line 4932)
 
 ## Programme item index
 

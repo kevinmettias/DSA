@@ -4666,6 +4666,14 @@ file moves.
 Done when both former exceptions pass without a list; a planted cycle between two families fails; and a planted
 use of the benchmarks from the library still fails.
 
+Done 2026-12-24 in `07a0d35a6`. The matrix, the allow-list and its companion test are gone; `LayeringTests` keeps
+one cycle check over the families and one named rule, that nothing reads a mechanism, which the owner has still to
+decide. A planted read from `Algorithms/Sequences/Searching` back into `DataStructures/Associative/Intervals` is
+named from both ends and fails. The planted use of the benchmarks turned out to be refused by MSBuild itself, as a
+circular project reference, so the test now holds the boundary it really guards: the library references no project
+and no package, so every name it can write is its own. The matrix and both exceptions are recorded in
+ARCHITECTURE-HISTORY.md §17.2.
+
 #### Batch 2: prove it six times
 
 New code goes straight into the new tree. Existing dedicated versions stay and pass the same law suites.
@@ -4681,6 +4689,19 @@ Done when:
 - a vertex with two parents passes as a DAG and fails as a forest;
 - a tree with three children is usable before the limit of two is applied;
 - a parent that counts its calls shows that each step uses the one before it.
+
+Done 2026-12-24. The chain is `PositionalGraph`, `PositionalDag`, then five new types in the new tree under
+`Relations/Graphs/Acyclic/Forests/`: `PositionalForest` (at most one parent), `Trees/PositionalRootedTree` (one
+root), `Trees/PositionalBinaryTree` (no third child), `Trees/Binary/PositionalSidedBinaryTree` (the two children
+named left and right) and `Trees/Binary/PositionalRightToLeftBinaryTree`, which checks nothing and binds the
+order. The arity step is a file beside the trees rather than in `Binary/`, because `Binary/` is the folder for two
+*named* positions, which is the step after it. Every count is produced by a Python enumeration written apart from
+the code: 4,096 → 543 → 125 → 64 → 60 as the conditions are added, and over the same 64 trees with their edges
+placed at positions drawn from 0, 1 and 2, the 1,320 placements the graph allows reduce to 1,296 with no third
+child and 336 that use the two sides alone, which is 4! × 14. The step from a forest to a rooted tree takes
+`IParentStep`, so a counting parent step with no graph behind it stands in for the forest and shows one question
+per vertex and no edge read. `PositionalDagAsRightToLeftBinaryTree` stays and agrees with the chain on all 60
+trees, vertex by vertex.
 
 **B. One weighted step.** `y[v]` combines `x[u] ⊗ w(u,v)` over the edges into `v`, for any semiring. Graph search,
 matrix application and Markov chains supply the edges and the algebra. `MarkovChains.Step` becomes a caller, and

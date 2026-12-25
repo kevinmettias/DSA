@@ -61,7 +61,9 @@ Every data structure in this repo is designed along three independent axes:
 The axes are also the physical layout. Representation and Topology files live under
 `DSAExperimentation/DataStructures/`, together with any Operations type hardwired to one of this
 repo's Representations (§5 step 7); every other Operations type lives under
-`DSAExperimentation/Algorithms/`. §13 says where within each.
+`DSAExperimentation/Algorithms/`. §13 says where within each. Program Y is moving both into one tree
+whose folders are the shapes themselves, rooted in `DSAExperimentation/Relations/` and its siblings,
+where a structure sits under what it is built from; new code goes there (§17.2).
 
 The same rule governs mathematics and the DSA capability layer. A contract is a contract whether it
 is `ISuccessors`, `IMonoid` or `ILinearCode`; what distinguishes them is a declared **role**, never a
@@ -605,9 +607,10 @@ This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#12
 ## 13. Physical layout
 
 The three axes (§2) are the physical split. Every file in `DSAExperimentation/` lives under
-`DataStructures/`, `Algorithms/`, `Mechanisms/` or `Domain/`, and `DSAExperimentation.Tests/`
-mirrors all four (§7). The tiers above the library — the solutions and the harnesses — live in
-projects of their own (§17).
+`DataStructures/`, `Algorithms/`, `Mechanisms/`, `Domain/` or `Relations/`, the first root of the
+tree Program Y is moving the library into (§17.2), and `DSAExperimentation.Tests/` mirrors them all
+(§7). The tiers above the library — the solutions and the harnesses — live in projects of their own
+(§17).
 
 - **Every tier is organized by abstraction depth** (owner ruling 2026-12-05). A folder is a
   contract and a subfolder refines it, so the top of each tier holds its most general foundations
@@ -980,13 +983,16 @@ are tier rules rather than naming conventions.
 
 ### 17.2 The tiers
 
-Bottom to top. The four families of the library read one another, by the rule below the table, and
-every project above them reads the library and nothing above itself:
+Bottom to top. The families of the library read one another, by the rule below the table, and every
+project above them reads the library and nothing above itself. `Relations/` is the first root of the
+tree Program Y is moving the library into, where a structure sits under the shape it is built from;
+new code goes straight there, and the first two rows are the roots it will leave behind:
 
 | Tier | Location | Holds |
 | --- | --- | --- |
 | 1. Representation + Topology | `DSAExperimentation/DataStructures/**` | §2's first two axes |
 | 2. Operations | `DSAExperimentation/Algorithms/**` | §2's third axis |
+| The new tree | `DSAExperimentation/Relations/**` | Structures by the shape they are built from, one condition at a time: `Graphs/Acyclic/Forests/Trees/Binary/` holds the chain from a directed graph to a right-to-left binary tree (Program Y, proof A). Batch 4 moves the rest of the library into this tree and its sibling roots |
 | 3. Domain | `DSAExperimentation/Domain/**` | What a problem says about its world, pulled out of the problems that say it: models, rules, constants (§17.6) |
 | Mechanisms | `DSAExperimentation/Mechanisms/**` | State run by a rule of its own that the caller observes — dropping what no caller named, or handing out what the caller never stored: the LRU and LFU caches, keys that expire, and an allocator of the smallest free number (§17.6b) |
 | 4. LeetCode solutions | `DSAExperimentation.LeetCode.Solutions/**`, and at its root `DSAExperimentation.LeetCode/**` (own projects) | One folder per problem, every strategy for it; at the root, LeetCode's own notation and answer rules (§17.11) |
@@ -1003,8 +1009,8 @@ its contracts, witnesses and engines follow the declared-role hybrid rule (§13.
 or mirrored subject folder survives there.
 
 **The families read one another, and their folders form no cycle across families** (owner,
-2026-12-24, Program Y). DataStructures, Algorithms, Domain and Mechanisms are families and not a
-stack: a structure defined by what sets it apart from its parent uses that parent, wherever the
+2026-12-24, Program Y). DataStructures, Algorithms, Domain, Mechanisms and Relations are families
+and not a stack: a structure defined by what sets it apart from its parent uses that parent, wherever
 parent sits. One rule is left to hold them apart. A folder may not read itself back through another
 family, because a folder that does has split one subject in two, and neither half is the family the
 other reads. `LayeringTests` and `FolderCycles` check it (§17.6a).
@@ -2092,11 +2098,13 @@ unbound name answers with an error symbol and hides the reference a rule asked a
   another, and their folders may form no cycle across families (`FolderGraph`, `FolderCycles`),
   whether the read is written in a `using` directive or inline in the code. One read is still
   withheld while the owner decides it: nothing reads a mechanism. A global using may name no family
-  (§17.6a). Every file of the project must sit in `DataStructures/`, `Algorithms/`, `Mechanisms/`
-  or `Domain/`, so a folder no rule judges fails instead of passing unread. Each file must also
-  declare its namespace inside its own family, since every reference is read by the family its
+  (§17.6a). Every file of the project must sit in a family folder — `DataStructures/`,
+  `Algorithms/`, `Mechanisms/`, `Domain/` or `Relations/` — so a folder no rule judges fails instead
+  of passing unread. Each file must also declare its namespace inside its own family, since every
+  reference is read by the family its
   namespace names. The library references no project and no package, so every name it can write is
-  its own. The LeetCode solutions have no row: they are a project of their
+  its own. A root of Program Y's tree becomes a family as the first code is written in it, which is
+  how `Relations/` joined them. The LeetCode solutions have no row: they are a project of their
   own, so nothing they reference sits in the library beside them, and a row for them could never
   fail.
 - **§17.7's "a harness holds assertions and workload sizing"** — `Tier5WitnessTests`. A type that

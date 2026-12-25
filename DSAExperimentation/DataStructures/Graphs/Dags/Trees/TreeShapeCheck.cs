@@ -54,19 +54,55 @@ internal static class TreeShapeCheck
 
     // The one vertex no edge reaches, after refusing an edge outside the vertices or a vertex reached twice.
     private static int SingleRootOf(int count, IReadOnlyList<(int Parent, int Child)> edges)
-    {
-        var parentOf = ParentsOf(count, edges);
-        var roots = Enumerable.Range(0, count).Where(vertex => parentOf[vertex] < 0).ToList();
+        => RootOfParents(count, new ArrayParents(ParentsOf(count, edges, nameof(edges))), nameof(edges));
 
-        if (roots.Count != 1)
+    // The one vertex a parent step answers for with no parent. Program Y's proof A asks for this step alone, over
+    // a structure that already knows each vertex's parent, so that a rooted tree adds the single root and looks
+    // for single parentage no second time. It takes the parent step and not any one structure: a forest is what
+    // it needs, and a test can hand it a counting one to show it asks each vertex once and reads no edge.
+    internal static int RootOfParents<TParents>(int count, TParents parents, string parameterName)
+        where TParents : IParentStep<int>
+    {
+        var root = -1;
+
+        for (var vertex = 0; vertex < count; vertex++)
         {
-            throw new ArgumentException(RootCountMessage, nameof(edges));
+            if (parents.TryNext(vertex, out _))
+            {
+                continue;
+            }
+
+            if (root >= 0)
+            {
+                throw new ArgumentException(RootCountMessage, parameterName);
+            }
+
+            root = vertex;
         }
 
-        return roots[0];
+        if (root < 0)
+        {
+            throw new ArgumentException(RootCountMessage, parameterName);
+        }
+
+        return root;
     }
 
-    private static int[] ParentsOf(int count, IReadOnlyList<(int Parent, int Child)> edges)
+    // Each vertex's parent, -1 where no edge reaches it. Finding them is what checks single parentage, which is
+    // the one condition PositionalForest adds, so proof A's chain calls this and nothing else for it.
+    // The parent step of an array of parents, -1 for a root, so that the root finder above reads the array
+    // without holding it and cannot write to it.
+    private readonly struct ArrayParents(int[] parentOf) : IParentStep<int>
+    {
+        public bool TryNext(int vertex, out int next)
+        {
+            next = parentOf[vertex];
+
+            return next >= 0;
+        }
+    }
+
+    internal static int[] ParentsOf(int count, IReadOnlyList<(int Parent, int Child)> edges, string parameterName)
     {
         var parentOf = Enumerable.Repeat(-1, count).ToArray();
 
@@ -74,12 +110,12 @@ internal static class TreeShapeCheck
         {
             if ((uint)parent >= (uint)count || (uint)child >= (uint)count)
             {
-                throw new ArgumentException(OutOfRangeMessage, nameof(edges));
+                throw new ArgumentException(OutOfRangeMessage, parameterName);
             }
 
             if (parentOf[child] >= 0)
             {
-                throw new ArgumentException(TwoParentsMessage, nameof(edges));
+                throw new ArgumentException(TwoParentsMessage, parameterName);
             }
 
             parentOf[child] = parent;
