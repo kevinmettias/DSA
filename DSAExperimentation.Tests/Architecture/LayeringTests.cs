@@ -2,14 +2,10 @@ using System.Text.RegularExpressions;
 
 namespace DSAExperimentation.Tests.Architecture;
 
-// Enforces ARCHITECTURE.md section 17.2: the library's families - DataStructures, Algorithms,
-// Domain and Mechanisms - read one another, and their folders form no cycle across families. A
-// folder that reads itself back through another family has split one subject in two, and neither
-// half is the family the other reads.
-//
-// One read sits below as a named rule of its own, because the owner has not yet decided it: nothing
-// reads a mechanism. The matrix of permitted reads that preceded all this is in
-// ARCHITECTURE-HISTORY.md section 17.2.
+// Enforces ARCHITECTURE.md section 17.2: the library's families read one another, Mechanisms like
+// any other, and their folders form no cycle across families. A folder that reads itself back
+// through another family has split one subject in two, and neither half is the family the other
+// reads. The matrix of permitted reads that preceded this is in ARCHITECTURE-HISTORY.md section 17.2.
 //
 // This is a test and not a project-per-family split for two reasons the split could not answer:
 // several designs depend on single-assembly encapsulation - the walk engines and visit guards stay
@@ -44,14 +40,9 @@ public sealed partial class LayeringTests
 
     private const string RootNamespace = "DSAExperimentation";
 
-    // The one read the families do not make, pending the owner's decision: nothing reads a
-    // mechanism. A mechanism composes any structure, algorithm or domain fact (section 17.6b), and
-    // nothing reads one back, so that opening this later deletes one rule and nothing else.
-    private const string ReadByNobody = "Mechanisms";
-
-    // DataStructures, Algorithms, Domain and Mechanisms read one another, which leaves a loop
-    // between them to rule out: a folder that reads itself back through another family has split
-    // one subject across two families, and neither half is the family the other reads.
+    // The families read one another, which leaves a loop between them to rule out: a folder that
+    // reads itself back through another family has split one subject across two families, and
+    // neither half is the family the other reads.
     [Fact]
     public void Families_FormNoCycleOfFolders()
     {
@@ -61,26 +52,9 @@ public sealed partial class LayeringTests
         Assert.True(cycles.Count == 0, report);
     }
 
-    // The rule beside the cycle check, while the owner has it open: a mechanism applies a rule of
-    // its own whose effect the caller observes, and a structure, an algorithm or a domain fact that
-    // read one would carry that effect into a family whose types do not have it.
-    [Fact]
-    public void NoFamily_ReadsAMechanism()
-    {
-        var offences = FamilyFiles()
-            .Where(file => file.Family != ReadByNobody)
-            .SelectMany(file => ReferencesIn(RepositoryFiles.CodeOf(File.ReadAllText(file.FullPath)))
-                .Where(reference => reference.Family == ReadByNobody)
-                .Select(reference =>
-                    $"{file.RelativePath}: {file.Family} references {reference.Target}, and nothing reads a mechanism (ARCHITECTURE.md section 17.2)."))
-            .ToList();
-
-        Assert.True(offences.Count == 0, string.Join(Environment.NewLine, offences));
-    }
-
     // A global using puts its namespace in scope for every file in the project, so a file could
-    // read that family with nothing in its own code to show it: a read neither the cycle check nor
-    // the rule above could see.
+    // read that family with nothing in its own code to show it: a read the cycle check could not
+    // see.
     [Fact]
     public void GlobalUsings_NameNoFamily()
     {
@@ -180,12 +154,12 @@ public sealed partial class LayeringTests
     public void ReferencesIn_IgnoresWhatOnlyLooksLikeAFamilyName(string source)
         => Assert.Empty(ReferencesIn(RepositoryFiles.CodeOf(source)));
 
-    // NoFamily_ReadsAMechanism reports nothing today, so one case states what it would report.
+    // No family reads a mechanism today, so one case states that the cycle check would see the read.
     [Fact]
     public void ReferencesIn_FindsAReadOfAMechanism()
         => Assert.Contains(
             ReferencesIn(RepositoryFiles.CodeOf("var cache = new DSAExperimentation.Mechanisms.Caches.LruCache<int, int>(2);")),
-            reference => reference.Family == ReadByNobody);
+            reference => reference.Family == "Mechanisms");
 
     [Theory]
     [MemberData(nameof(GlobalUsingsByFile))]

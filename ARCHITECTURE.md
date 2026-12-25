@@ -1010,19 +1010,17 @@ its contracts, witnesses and engines follow the declared-role hybrid rule (§13.
 or mirrored subject folder survives there.
 
 **The families read one another, and their folders form no cycle across families** (owner,
-2026-12-24, Program Y). DataStructures, Algorithms, Domain, Mechanisms and Relations are families
-and not a stack: a structure defined by what sets it apart from its parent uses that parent, wherever
-parent sits. One rule is left to hold them apart. A folder may not read itself back through another
+2026-12-24, Program Y). DataStructures, Algorithms, Domain, Mechanisms, Operations, Relations and
+Values are families and not a stack: a structure defined by what sets it apart from its parent uses
+that parent, wherever the parent sits. One rule is left to hold them apart. A folder may not read itself back through another
 family, because a folder that does has split one subject in two, and neither half is the family the
 other reads. `LayeringTests` and `FolderCycles` check it (§17.6a).
 
-**One read stays withheld, and the owner has not yet decided it: nothing reads a mechanism.** A
-mechanism composes any structure, algorithm or domain fact, and nothing reads one back.
-`LayeringTests` keeps this as a named rule beside the cycle check, so that opening it is the
-deletion of one thing. Two rules about mechanisms hold either way: a domain type holds no mechanism
-(§17.6b), which is about what a mechanism means, and nothing below the harness touches the machine
-(§17.6c). How the matrix of permitted reads that preceded this went, and the two exceptions it
-needed, is in [ARCHITECTURE-HISTORY.md](ARCHITECTURE-HISTORY.md) §17.2.
+**A mechanism is used like any other part** (owner, 2026-12-24). A mechanism composes any structure,
+algorithm or domain fact, and algorithms, structures and domain code may use a mechanism. The cycle
+check covers `Mechanisms/` like every other family, and nothing below the harness touches the machine
+(§17.6c). The matrix of permitted reads that came before, its two exceptions, and the one rule that
+briefly outlived it are in [ARCHITECTURE-HISTORY.md](ARCHITECTURE-HISTORY.md) §17.2.
 
 Mechanisms has a name and no number. It arrived after code across the repo had begun citing tiers
 by number, so it sits between tiers 3 and 4 without renumbering either, and "tier 3", "tier 4" and
@@ -1265,8 +1263,8 @@ rejoins Representation when it is hardwired to one" precedent (§13.5) that keep
 **What Domain is for.** It isolates a domain's concepts and logic from any one LeetCode problem:
 what a problem says about its world is named, tested once and shared by every problem about the
 same thing, the treatment algorithms already get. It is not an orthogonality rule, so a Domain type
-may compose data structures and algorithms freely; it holds no mechanism, which is machinery that
-may consume Domain's facts (§17.6b). Inside a problem, Domain holds the
+may compose data structures and algorithms freely, and a mechanism too, unless that mechanism is
+built from the same Domain folder (§17.2, §17.6b). Inside a problem, Domain holds the
 *what* and the solution's strategies the *how*: a witness that serves one problem's strategies stays
 in its folder (§17.3). LeetCode's own notation and answer conventions — its array encodings of
 trees and lists, `LeetCodeAnswer`'s `-1` — stay at the LeetCode tier's root, because they are facts
@@ -1355,7 +1353,7 @@ one"*, which stops being true the moment its consumers are a different assembly.
 force that surface public or thread a dozen `InternalsVisibleTo` attributes through the tree.
 
 Second, the families read one another, and a `ProjectReference` is all or nothing: it could not have
-expressed the matrix this replaced, and it cannot express the one read still withheld. What it does
+expressed the matrix this replaced, and it cannot express that folders form no cycle. What it does
 express is the boundary that remains: the library references no project and no package, so every
 name it can write is its own, and `TheLibrary_DependsOnNoProjectOrPackage` holds it to that.
 
@@ -1368,8 +1366,8 @@ judged more strictly, because they put a namespace in scope for every tier at on
 MSBuild reads for the project: its project file, a `Directory.Build` file, or
 `Directory.Packages.props`, which NuGet imports into every project whether or not central package
 management is on. A global using may name no family. It would put that family in scope for every
-file with nothing in any file's code to show the read, so neither the cycle check below nor the one
-withheld read could see it. All of this reads a family off the namespace a name is written in, so
+file with nothing in any file's code to show the read, so the cycle check below could not see it. All
+of this reads a family off the namespace a name is written in, so
 every file must also declare its namespace inside its own family: a type an `Algorithms/` file
 declared in a `DataStructures` namespace, in the root namespace or in none would reach
 `DataStructures` files by its simple name, with no family written anywhere for the test to read.
@@ -1435,11 +1433,10 @@ instead would be evicting, and so a mechanism. `Memoizer` is not one either — 
 discarded when the call returns — and nor is `MonotonicDeque`, whose dominance drop is its window
 order deciding what the front can reach, with the caller naming the window through `EvictBefore`.
 
-Mechanisms is a family beside the others (§17.2), and the one read still withheld is the way back
-into them: nothing reads a mechanism, pending the owner's decision. A mechanism may compose any
-structure or algorithm and read any of Domain's facts. A domain type holds no mechanism: Domain states what is true of a
-world whatever machinery runs it, and a mechanism is machinery. No domain type held one when Domain
-became a peer (2026-11-02). Design problems that bury a mechanism under their rules
+Mechanisms is a family beside the others (§17.2). A mechanism may compose any structure or algorithm
+and read any of Domain's facts, and an algorithm, a structure or domain code may use a mechanism, as
+long as the two folders do not end up reading each other. What uses one takes on its rule: the
+effect the caller observes is then part of that type's own contract, and its summary says so. Design problems that bury a mechanism under their rules
 contribute it here when the problem is split (§17.6, §17.10), as LC 1797 gave up its expiry and LC
 1845 and LC 2336 their allocator. There is no tier for code that holds part of the machine itself;
 §17.6c keeps the tiers below the harness free of it.
@@ -2095,10 +2092,9 @@ is compiled only in `ProblemSolutions/` and `Fixtures/`, which bind to nothing o
 but its attributes. `RepositoryCompilationTests` fails if any of the three has an error, since an
 unbound name answers with an error symbol and hides the reference a rule asked about.
 
-- **§17.2's families** — `LayeringTests`: the four families of `DSAExperimentation` read one
-  another, and their folders may form no cycle across families (`FolderGraph`, `FolderCycles`),
-  whether the read is written in a `using` directive or inline in the code. One read is still
-  withheld while the owner decides it: nothing reads a mechanism. A global using may name no family
+- **§17.2's families** — `LayeringTests`: the families of `DSAExperimentation` read one another,
+  and their folders may form no cycle across families (`FolderGraph`, `FolderCycles`), whether the
+  read is written in a `using` directive or inline in the code. A global using may name no family
   (§17.6a). Every file of the project must sit in a family folder — `DataStructures/`,
   `Algorithms/`, `Mechanisms/`, `Domain/`, `Operations/`, `Relations/` or `Values/` — so a folder no rule
   judges fails instead of passing unread. Each file must also declare its namespace inside its own family, since every

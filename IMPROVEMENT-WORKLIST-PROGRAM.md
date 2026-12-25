@@ -4706,8 +4706,9 @@ Done when both former exceptions pass without a list; a planted cycle between tw
 use of the benchmarks from the library still fails.
 
 Done 2026-12-24 in `07a0d35a6`. The matrix, the allow-list and its companion test are gone; `LayeringTests` keeps
-one cycle check over the families and one named rule, that nothing reads a mechanism, which the owner has still to
-decide. A planted read from `Algorithms/Sequences/Searching` back into `DataStructures/Associative/Intervals` is
+one cycle check over the families. The one rule kept beside it, that nothing reads a mechanism, went the same day:
+the owner allowed algorithms and domain code to use `Mechanisms/`, as long as no two parts end up depending on each
+other, and a planted loop through `Mechanisms/Caches` fails like any other. A planted read from `Algorithms/Sequences/Searching` back into `DataStructures/Associative/Intervals` is
 named from both ends and fails. The planted use of the benchmarks turned out to be refused by MSBuild itself, as a
 circular project reference, so the test now holds the boundary it really guards: the library references no project
 and no package, so every name it can write is its own. The matrix and both exceptions are recorded in
@@ -5014,8 +5015,9 @@ and `SortedByTheirOwnOrder` is the property - which is as far as the general typ
 the value alone and a comparer arrives at run time. `VerifiedTests` states the other limit rather than hiding it:
 the general type checks and does not copy, so a write through the caller's array outlives the check, where the
 same write cannot reach the run. Both live in families the library may read - `Verified` under `DataStructures/Values/`
-and the property beside the search - because `NoFamily_ReadsAMechanism` means a type under `Mechanisms/` could be
-reached by the tests alone.
+and the property beside the search. When this was placed, `NoFamily_ReadsAMechanism` meant that a type under
+`Mechanisms/` could be reached by the tests alone. That rule is gone (batch 1), so batch 4 decides where `Verified`
+belongs on its own merits.
 
 Owed on a quiet machine, beside the `ConjugateGradient` timing: the cost of establishing the guarantee measured
 apart from the cost of searching - the check on every call, the check once, the sort, and the maintained order,

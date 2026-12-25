@@ -289,8 +289,17 @@ test failed once a file's code no longer named its namespace, so an entry could 
 Program Y withdrew the matrix (owner, 2026-12-24): a structure defined by what sets it apart from its
 parent uses that parent wherever the parent sits, so both edges are ordinary uses and the exception
 list is gone. What the matrix refused and the cycle check that replaced it does not is exactly that
-read, from DataStructures to Algorithms. One row of the matrix survives as a rule of its own, because
-the owner has not yet decided it: nothing reads a mechanism.
+read, from DataStructures to Algorithms.
+
+One row of the matrix briefly outlived it as a rule of its own, `NoFamily_ReadsAMechanism`, until the
+owner had decided about it. The reason given was that a mechanism applies a rule whose effect the caller
+observes, so a type that used one would carry that effect into a family whose types do not have it. With
+it stood an older sentence of §17.6b: a domain type holds no mechanism, because Domain states what is
+true of a world whatever machinery runs it. No type of any family read one while the rule stood, but it
+shaped new code. `Verified<TValue, TProperty>` went under `DataStructures/Values/` because under
+`Mechanisms/` only the tests could have reached it. The owner allowed the read the same day, for
+algorithms and domain code, as long as no two parts end up depending on each other. The cycle check holds
+that condition, so the rule and the sentence both went. Nothing was moved for it.
 
 ### §17.6 The criterion that first got `Domain/` wrong
 
