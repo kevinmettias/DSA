@@ -2,8 +2,8 @@ using System.Text.RegularExpressions;
 
 namespace DSAExperimentation.Tests.Architecture;
 
-// Enforces ARCHITECTURE.md section 17.2: the library's families read one another, Mechanisms like
-// any other, and their folders form no cycle across families. A folder that reads itself back
+// Enforces ARCHITECTURE.md section 17.2: the library's families read one another, and their folders
+// form no cycle across families. A folder that reads itself back
 // through another family has split one subject in two, and neither half is the family the other
 // reads. The matrix of permitted reads that preceded this is in ARCHITECTURE-HISTORY.md section 17.2.
 //
@@ -50,6 +50,22 @@ public sealed partial class LayeringTests
         var report = string.Join(Environment.NewLine, cycles);
 
         Assert.True(cycles.Count == 0, report);
+    }
+
+    // The owner allowed algorithms and domain code to use a mechanism, and was not asked about these four families yet.
+    // This goes, or stays, with the answer.
+    [Fact]
+    public void AFamilyNotYetAllowedTo_ReadsNoMechanism()
+    {
+        string[] undecided = ["DataStructures", "Operations", "Relations", "Values"];
+        var offences = FamilyFiles()
+            .Where(file => undecided.Contains(file.Family))
+            .SelectMany(file => ReferencesIn(RepositoryFiles.CodeOf(File.ReadAllText(file.FullPath)))
+                .Where(reference => reference.Family == "Mechanisms")
+                .Select(reference => $"{file.RelativePath} references {reference.Target}, which is not decided for {file.Family} (ARCHITECTURE.md section 17.2)."))
+            .ToList();
+
+        Assert.True(offences.Count == 0, string.Join(Environment.NewLine, offences));
     }
 
     // A global using puts its namespace in scope for every file in the project, so a file could
@@ -154,7 +170,7 @@ public sealed partial class LayeringTests
     public void ReferencesIn_IgnoresWhatOnlyLooksLikeAFamilyName(string source)
         => Assert.Empty(ReferencesIn(RepositoryFiles.CodeOf(source)));
 
-    // No family reads a mechanism today, so one case states that the cycle check would see the read.
+    // No family reads a mechanism today, so one case states that the checks above would see the read.
     [Fact]
     public void ReferencesIn_FindsAReadOfAMechanism()
         => Assert.Contains(

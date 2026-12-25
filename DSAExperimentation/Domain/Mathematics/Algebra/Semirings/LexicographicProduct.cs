@@ -10,20 +10,25 @@ namespace DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
 // A pair with either component at its semiring's Zero is no path at all, so Multiply collapses it to the
 // pair Zero: a saturated min-plus distance with a finite hop count must not read as a path. The
 // product's elements are therefore the pairs with neither component Zero, and the pair Zero itself;
-// Add and Multiply never leave that set. The product
-// is a semiring when the first semiring's Multiply is cancellative on the values in use (min-plus over
-// finite distances is: a + c = b + c gives a = b); the law tests check the pairs this library ships.
+// Add and Multiply never leave that set.
 //
-// So the first semiring has to be exact, and only the first. Rounding loses cancellation: over doubles 1 + 1e-17 and
-// 1 + 2e-17 are both 1, so a longer path ties with a shorter one, and the second component then decides a tie that is
-// not there. The second component decides nothing after it, so there a rounded value is off by a little and no more.
+// The product is a semiring only when the first semiring is cancellative, so its type asks for that. Otherwise a step
+// can make two first components equal after one of them was chosen, and the second component then decides a tie that was
+// not there. Widths under max-min show it: of (3, 5) and (2, 1) the first is chosen, and a step of (1, 1) leaves it at
+// (1, 6), while the path that was dropped would now be (1, 2). Rounding does the same: over doubles 1 + 1e-17 and
+// 1 + 2e-17 are both 1. The second component decides nothing after it, so there a rounded value is off by a little and
+// no more.
+//
+// Numeric domain: the second semiring's Multiply must not make Zero out of two values that are not. MinPlus does where
+// a sum leaves the type, and the pair that was chosen is then lost together with the one it was chosen over.
+// CheckedMinPlus refuses such a sum instead. SemiringLawTests pins both.
 /// <summary>The lexicographic product of two selective semirings: chosen by the first component, ties by the second.</summary>
-/// <typeparam name="TFirst">The semiring that decides first, whose laws are exact.</typeparam>
+/// <typeparam name="TFirst">The semiring that decides first, which keeps different values different.</typeparam>
 /// <typeparam name="TSecond">The semiring that settles a tie in the first.</typeparam>
 /// <typeparam name="First">The first component's value type.</typeparam>
 /// <typeparam name="Second">The second component's value type.</typeparam>
 public readonly struct LexicographicProduct<TFirst, TSecond, First, Second> : ISelectiveSemiring<(First First, Second Second)>
-    where TFirst : struct, ISelectiveSemiring<First>, ISemiring<First>
+    where TFirst : struct, ISelectiveSemiring<First>, ICancellativeSemiring<First>
     where TSecond : struct, ISelectiveSemiring<Second>
 {
     /// <summary>Both components' Zero: no path.</summary>

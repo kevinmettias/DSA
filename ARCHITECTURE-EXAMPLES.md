@@ -421,14 +421,19 @@ semirings have the same three rungs: `ISemiringOperations` ← `IRoundedSemiring
 
 | It | So it asks for | Which are |
 | --- | --- | --- |
-| combines in one fixed order | the operations | `FoldedRange`, `WeightedStep`, `UnitWeights` |
-| groups the values its own way, each used once | the laws up to rounding | `SegmentTree`, `BottomUpSegmentTree`, `Scan`, `ExceptSelf`, `MarkovChains`, `WeightedAutomaton` |
+| combines in one fixed order | the operations | `FoldedRange`, `ScanWindow`, `WeightedStep`, `UnitWeights` |
+| groups the values its own way, each used once | the laws up to rounding | `SegmentTree`, `BottomUpSegmentTree`, `TwoStackWindow`, `Scan`, `ExceptSelf`, `MarkovChains`, `WeightedAutomaton` |
 | takes a part out again by subtracting, or draws a yes or no from comparing two results | the exact laws | `PrefixSums`, the Fenwick trees, `LexicographicProduct`'s first component, `WeightedTransducer` |
 
 The structures with no operation to pass in, such as `SumFenwickTree`, say the same through their element
 type: `IBinaryInteger` is the one constraint C# has that rules rounding out, and it stands for that law and
-not for an operation the code uses. `LawStrengthTests` tries every structure of the table with a witness of
-each strength.
+not for an operation the code uses. `LawStrengthTests` tries the structures of the table with a witness of
+each strength, and finds by reflection every type and method of the library that accepts less than an exact law,
+so a new one fails until somebody has said why it may.
+
+A law can also be missing from an exact algebra. `LexicographicProduct` needs a step to keep different first
+components different, and max-min is exact and does not: widths 3 and 2 are both 1 after a step of width 1. So
+the first component is an `ICancellativeSemiring`, which adds only that law.
 
 **A group that does not commute (F4).** `IGroup` is the link between the monoid and the abelian
 group: an inverse for every element, with no promise that `Combine` commutes. No range structure

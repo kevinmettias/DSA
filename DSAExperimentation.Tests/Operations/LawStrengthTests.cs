@@ -1,4 +1,6 @@
 using System.Numerics;
+using System.Reflection;
+using DSAExperimentation.Algorithms.Graphs.Paths;
 using DSAExperimentation.Algorithms.Sequences.Scans;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests;
@@ -8,8 +10,10 @@ using DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups;
 using DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
 using DSAExperimentation.Domain.Mathematics.Category;
 using DSAExperimentation.Domain.Mathematics.Measure;
+using DSAExperimentation.Domain.Mathematics.Topology;
 using DSAExperimentation.Operations.Monoids;
 using DSAExperimentation.Operations.Semirings;
+using DSAExperimentation.Relations.Graphs;
 using DSAExperimentation.Tests.Operations.Fixtures;
 
 namespace DSAExperimentation.Tests.Operations;
@@ -34,8 +38,9 @@ public sealed class LawStrengthTests
             { typeof(FoldedRange<,>), Strength.Operations },
             { typeof(SegmentTree<,>), Strength.Rounded },
             { typeof(BottomUpSegmentTree<,>), Strength.Rounded },
-            { typeof(ScanWindow<,>), Strength.Exact },
-            { typeof(TwoStackWindow<,>), Strength.Exact },
+            { typeof(ScanWindow<,>), Strength.Operations },
+            { typeof(TwoStackWindow<,>), Strength.Rounded },
+            // These two subtract nothing. They need an operation that commutes, and that contract has no rounded form yet.
             { typeof(PointAddArray<,>), Strength.Exact },
             { typeof(SqrtBlocks<,>), Strength.Exact },
             { typeof(PrefixSums<,>), Strength.Exact },
@@ -55,6 +60,38 @@ public sealed class LawStrengthTests
             { typeof(Scan), nameof(Scan.ExclusiveFromRight), Strength.Rounded },
             { typeof(ExceptSelf), nameof(ExceptSelf.Combine), Strength.Rounded },
         };
+
+    // The others that accept less than an exact law. They take a graph or a table beside the algebra, or an algebra that
+    // chooses, so they are not closed over the witnesses here, and the strength is read off the constraint.
+    private static readonly Dictionary<string, Strength> ReadOffTheConstraint = new()
+    {
+        [typeof(SegmentTree<,,,>).Name] = Strength.Rounded,
+        [$"{nameof(SegmentTreeBuild)}.{nameof(SegmentTreeBuild.Fill)}"] = Strength.Rounded,
+        [$"{nameof(MarkovChains)}.{nameof(MarkovChains.Step)}"] = Strength.Rounded,
+        [$"{nameof(MarkovChains)}.{nameof(MarkovChains.After)}"] = Strength.Rounded,
+        [$"{nameof(MarkovChains)}.{nameof(MarkovChains.Stationary)}"] = Strength.Rounded,
+        [$"{nameof(MarkovChains)}.{nameof(MarkovChains.AbsorptionProbability)}"] = Strength.Rounded,
+
+        // Choosing is exact in these, and extending may round. The closure refuses an edge that improves a path when it
+        // does, and the relaxation can answer that it cannot tell.
+        [$"{nameof(AlgebraicPathClosure)}.{nameof(AlgebraicPathClosure.Close)}"] = Strength.Rounded,
+        [$"{nameof(SemiringPathSearch)}.{nameof(SemiringPathSearch.FromSource)}"] = Strength.Rounded,
+        [$"{nameof(SemiringPathSearch)}.{nameof(SemiringPathSearch.FromSourceByKey)}"] = Strength.Rounded,
+        [$"{nameof(SemiringRelaxation)}.{nameof(SemiringRelaxation.FromSource)}"] = Strength.Rounded,
+        [$"{nameof(TropicalPolynomial)}.{nameof(TropicalPolynomial.EvaluatePolynomial)}"] = Strength.Rounded,
+        [typeof(SemiringOrder<,>).Name] = Strength.Rounded,
+        [typeof(LexicographicProduct<,,,>).Name] = Strength.Rounded,
+
+        [typeof(UnitEdges<,,>).Name] = Strength.Operations,
+        [typeof(UnitWeights<,,,>).Name] = Strength.Operations,
+        [$"{nameof(WeightedStep)}.{nameof(WeightedStep.Over)}"] = Strength.Operations,
+        [$"{nameof(WeightedStep)}.{nameof(WeightedStep.AddOver)}"] = Strength.Operations,
+        [$"{nameof(WeightedStep)}.{nameof(WeightedStep.Back)}"] = Strength.Operations,
+        [$"{nameof(WeightedStep)}.{nameof(WeightedStep.AddBack)}"] = Strength.Operations,
+        [$"{nameof(WeightedStep)}.{nameof(WeightedStep.OverEveryPair)}"] = Strength.Operations,
+        [$"{nameof(WeightedStep)}.{nameof(WeightedStep.BackOverEveryPair)}"] = Strength.Operations,
+        [$"{nameof(WeightedStep)}.{nameof(WeightedStep.AddBackOverEveryPair)}"] = Strength.Operations,
+    };
 
     // Structures and witnesses with no operation to pass in: the constraint on the number type is all they can say.
     public static TheoryData<Type> ForIntegersAlone =>
@@ -93,6 +130,19 @@ public sealed class LawStrengthTests
             type.GetGenericArguments()[0].GetGenericParameterConstraints(),
             constraint => constraint.IsGenericType && constraint.GetGenericTypeDefinition() == typeof(IBinaryInteger<>));
 
+    // Accepting less than an exact law is a decision, so whatever does it is named above. One that asks for an exact law
+    // needs no entry, because it cannot be given a witness that is too weak.
+    [Fact]
+    public void EveryTypeAndMethod_ThatAcceptsLessThanAnExactLaw_IsListed()
+    {
+        var listed = ReadOffTheConstraint
+            .Concat(Structures.Select(row => KeyValuePair.Create(((Type)row[0]).Name, (Strength)row[1])))
+            .Concat(Computations.Select(row => KeyValuePair.Create($"{((Type)row[0]).Name}.{row[1]}", (Strength)row[2])))
+            .Where(entry => entry.Value != Strength.Exact);
+
+        Assert.Equal(Lines(listed), Lines(AcceptingLessThanAnExactLaw()));
+    }
+
     // The weakest witness must have no more than it claims, or the table above would prove nothing.
     [Fact]
     public void Combine_OfTheWitnessWithOperationsAlone_IsNotAssociative()
@@ -110,6 +160,49 @@ public sealed class LawStrengthTests
         Assert.Equal(10, range.Query(0, 2));
         Assert.Equal(0, range.Query(1, 2));
     }
+
+    private static IEnumerable<KeyValuePair<string, Strength>> AcceptingLessThanAnExactLaw()
+    {
+        const BindingFlags declared = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Instance | BindingFlags.DeclaredOnly;
+
+        foreach (var type in typeof(IMagma<>).Assembly.GetTypes().Where(type => !type.IsNestedPrivate && !type.Name.Contains('<')))
+        {
+            if (WeakestAlgebraOf(type.GetGenericArguments()) is { } ofType and not Strength.Exact)
+            {
+                yield return KeyValuePair.Create(type.Name, ofType);
+            }
+
+            foreach (var method in type.GetMethods(declared).Where(method => !method.IsPrivate && !method.Name.Contains('<')))
+            {
+                if (WeakestAlgebraOf(method.GetGenericArguments()) is { } ofMethod and not Strength.Exact)
+                {
+                    yield return KeyValuePair.Create($"{type.Name}.{method.Name}", ofMethod);
+                }
+            }
+        }
+    }
+
+    // The least any parameter that stands for an algebra asks for, or nothing where no parameter does.
+    private static Strength? WeakestAlgebraOf(Type[] parameters) => parameters
+        .Where(parameter => parameter.IsGenericParameter)
+        .Select(parameter => parameter.GetGenericParameterConstraints().Where(IsAlgebra).Select(StrengthOf).ToList())
+        .Where(strengths => strengths.Count > 0)
+        .Min(strengths => (Strength?)strengths.Max());
+
+    private static Strength StrengthOf(Type contract)
+    {
+        var claims = contract.GetInterfaces().Prepend(contract).Where(type => type.IsGenericType).Select(type => type.GetGenericTypeDefinition()).ToHashSet();
+
+        if (claims.Contains(typeof(ISemigroup<>)) || claims.Contains(typeof(ISemiring<>)))
+        {
+            return Strength.Exact;
+        }
+
+        return claims.Contains(typeof(IRoundedMonoid<>)) || claims.Contains(typeof(IRoundedSemiring<>)) ? Strength.Rounded : Strength.Operations;
+    }
+
+    private static string Lines(IEnumerable<KeyValuePair<string, Strength>> entries) =>
+        string.Join(Environment.NewLine, entries.Select(entry => $"{entry.Key}: {entry.Value}").Distinct().Order(StringComparer.Ordinal));
 
     private static void AssertAcceptsFrom(Strength needed, Action<Type> close)
     {

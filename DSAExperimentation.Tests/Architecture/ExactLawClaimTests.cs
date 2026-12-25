@@ -2,8 +2,12 @@ using System.Numerics;
 using System.Reflection;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment;
 using DSAExperimentation.Domain.Mathematics.Algebra.CStar;
+using DSAExperimentation.Domain.Mathematics.Algebra.Dirichlet;
+using DSAExperimentation.Domain.Mathematics.Algebra.Grothendieck;
 using DSAExperimentation.Domain.Mathematics.Algebra.Monoids;
+using DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups;
 using DSAExperimentation.Domain.Mathematics.Algebra.Representations;
+using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 using DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
 
 namespace DSAExperimentation.Tests.Architecture;
@@ -22,6 +26,19 @@ public sealed class ExactLawClaimTests
     // These give back one of their arguments, so nothing is ever rounded.
     private static readonly Type[] OnlyChoose = [typeof(MaxMin<>), typeof(Maximum<>), typeof(Minimum<>), typeof(RangeAssignMaxOperation<>)];
 
+    // Over more than one type: these take their laws from the exact algebra they are given, and round only if it does.
+    private static readonly Type[] TakeTheirLaws =
+    [
+        typeof(ArithmeticFunctionRing<,>),
+        typeof(DirectProduct<,,,>),
+        typeof(GaussianExtension<,>),
+        typeof(GrothendieckGroup<,>),
+        typeof(MultiplicativeCommutativeMonoid<,>),
+        typeof(MultiplicativeGroup<,>),
+        typeof(MultiplicativeMonoid<,>),
+        typeof(RingSemiring<,>),
+    ];
+
     private static readonly Type[] Heads = [typeof(ISemigroup<>), typeof(ISemiring<>)];
 
     [Fact]
@@ -33,6 +50,19 @@ public sealed class ExactLawClaimTests
     [Fact]
     public void GenericTypes_ThatClaimAnExactLawOverDouble_OnlyChoose() =>
         Assert.Equal(Names(OnlyChoose), Names(LibraryTypes().Where(ClaimsOverDouble)));
+
+    // A type over several types cannot be tried on double without knowing what the others are, so each is named here once
+    // somebody has looked at it.
+    [Fact]
+    public void GenericTypes_OverMoreThanOneType_TakeTheirLawsFromAnExactAlgebra()
+    {
+        var several = LibraryTypes().Where(type => type.GetGenericArguments().Length > 1).ToList();
+
+        Assert.Equal(Names(TakeTheirLaws), Names(several));
+        Assert.All(several, type => Assert.Contains(
+            type.GetGenericArguments(),
+            parameter => parameter.GetGenericParameterConstraints().Any(constraint => constraint.IsGenericType && ClaimsOver(constraint).Any())));
+    }
 
     private static IEnumerable<Type> LibraryTypes() =>
         typeof(ISemigroup<>).Assembly.GetTypes().Where(type => type is { IsInterface: false, IsAbstract: false } && ClaimsOver(type).Any());

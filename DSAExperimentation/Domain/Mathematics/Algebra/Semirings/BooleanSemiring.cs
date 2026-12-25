@@ -3,7 +3,7 @@ namespace DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
 // The Boolean semiring: Add is or, Multiply is and, so a closure over it is reachability - Warshall's
 // transitive closure, the special case Floyd's algorithm generalized.
 /// <summary>The Boolean semiring: Add is logical or, Multiply is logical and; reachability.</summary>
-public readonly struct BooleanSemiring : ISelectiveSemiring<bool>, ISemiring<bool>
+public readonly struct BooleanSemiring : ISelectiveSemiring<bool>, ICancellativeSemiring<bool>
 {
     /// <summary>False: not reachable.</summary>
     public static bool Zero => false;

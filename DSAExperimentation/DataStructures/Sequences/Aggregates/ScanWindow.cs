@@ -1,17 +1,18 @@
 using System.Diagnostics.CodeAnalysis;
 using DSAExperimentation.DataStructures.Capabilities.Windows;
-using DSAExperimentation.Domain.Mathematics.Algebra.Monoids;
+using DSAExperimentation.Operations.Monoids;
 
 namespace DSAExperimentation.DataStructures.Sequences.Aggregates;
 
 // The problem-minimal sliding window (program S, rung 7; IWindowAggregate): every key in the window kept in arrival
 // order and combined afresh at each peek - O(1) to push, amortized O(1) to evict (the evicted prefix is dropped
-// once it is half the list), O(window) to peek, no totals kept. What wins when the window is narrow.
+// once it is half the list), O(window) to peek, no totals kept. What wins when the window is narrow. Each peek
+// combines from the oldest key to the newest, one after the other, so the operation needs no law.
 /// <summary>A sliding window whose keys are combined afresh at each peek.</summary>
 /// <typeparam name="Key">The key type.</typeparam>
-/// <typeparam name="TOperation">The monoid the window's keys combine under.</typeparam>
+/// <typeparam name="TOperation">The operation the window's keys combine under, oldest first.</typeparam>
 public sealed class ScanWindow<Key, TOperation> : IWindowAggregate<Key>
-    where TOperation : struct, IMonoid<Key>
+    where TOperation : struct, IUnitalMagma<Key>
 {
     private readonly List<(int Position, Key Key)> _entries = [];
     private int _first;

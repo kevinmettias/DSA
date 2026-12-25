@@ -21,7 +21,7 @@ namespace DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
 // FloatingMinPlus is the realization for those types, with infinity as its zero (the ledger's G6, option (b)).
 /// <summary>The min-plus semiring: Add is the minimum, Multiply is addition saturating at the type's maximum.</summary>
 /// <typeparam name="Element">An integer type whose maximum value stands for an unreachable distance.</typeparam>
-public readonly struct MinPlus<Element> : ISelectiveSemiring<Element>, ISemiring<Element>
+public readonly struct MinPlus<Element> : ISelectiveSemiring<Element>, ICancellativeSemiring<Element>
     where Element : IBinaryInteger<Element>, IMinMaxValue<Element>
 {
     /// <summary>The type's maximum value, standing for an unreachable distance.</summary>

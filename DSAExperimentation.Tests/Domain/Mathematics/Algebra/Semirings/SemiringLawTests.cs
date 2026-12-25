@@ -291,6 +291,46 @@ public sealed class SemiringLawTests
         Assert.Equal(0, RoundoffOf<LexicographicProduct<MinPlus<int>, MinPlus<int>, int, int>, (int, int)>());
     }
 
+    // The law that the interface adds, on every value of the type's edge too: a sum that is not Zero was not saturated.
+    [Fact]
+    public void Multiply_OfEveryCancellativeSemiring_KeepsDifferentValuesDifferent()
+    {
+        int[] throughBothEdges = [int.MinValue, int.MinValue + 1, -10, -1, 0, 1, 10, int.MaxValue - 1, int.MaxValue];
+
+        AssertCancellative<MinPlus<int>, int>(throughBothEdges);
+        AssertCancellative<CheckedMinPlus<int>, int>(IntValues);
+        AssertCancellative<BooleanSemiring, bool>(BoolValues);
+    }
+
+    // Both are exact, and in both a step can make two different values equal, so neither can decide first in a product:
+    // of the pairs (3, 5) and (2, 1) the first is chosen, and after a step (1, 1) the one that was dropped is better.
+    [Fact]
+    public void LexicographicProduct_WhoseFirstComponentForgetsADifference_DoesNotCompile()
+    {
+        var infinity = AffinelyExtendedReal<int>.NegativeInfinity;
+
+        Assert.Equal(MaxMin<int>.Multiply(3, 1), MaxMin<int>.Multiply(2, 1));
+        Assert.Equal(ExtendedMinPlus<int>.Multiply(new(1), infinity), ExtendedMinPlus<int>.Multiply(new(2), infinity));
+
+        Assert.Throws<ArgumentException>(() =>
+            typeof(LexicographicProduct<,,,>).MakeGenericType(typeof(MaxMin<int>), typeof(MinPlus<int>), typeof(int), typeof(int)));
+        Assert.Throws<ArgumentException>(() =>
+            typeof(LexicographicProduct<,,,>).MakeGenericType(
+                typeof(ExtendedMinPlus<int>), typeof(MinPlus<int>), typeof(AffinelyExtendedReal<int>), typeof(int)));
+    }
+
+    // The stated limit, not a law: where the second component's sum leaves the type it becomes Zero, and takes the
+    // chosen pair with it although the other pair still has a value. The checked semiring refuses that sum.
+    [Fact]
+    public void LexicographicProduct_WhoseSecondComponentSaturates_LosesTheChosenPair()
+    {
+        const int nearMaximum = int.MaxValue - 1;
+
+        Assert.Equal((int.MaxValue, int.MaxValue), ChosenThenExtended<MinPlus<int>>((1, nearMaximum), (2, 1), (0, 5)));
+        Assert.Equal((2, 6), ExtendedThenChosen<MinPlus<int>>((1, nearMaximum), (2, 1), (0, 5)));
+        Assert.Throws<OverflowException>(() => ChosenThenExtended<CheckedMinPlus<int>>((1, nearMaximum), (2, 1), (0, 5)));
+    }
+
     // The product needs to know that two paths tie, and over doubles paths of 1 + 1e-17 and 1 + 2e-17 tie although the
     // first is shorter. The second component would then decide, and could pick the longer one.
     [Fact]
@@ -306,6 +346,37 @@ public sealed class SemiringLawTests
 
     private static double RoundoffOf<TSemiring, Element>()
         where TSemiring : struct, IIdempotentSemiring<Element> => TSemiring.MultiplyRoundoff;
+
+    private static (int First, int Second) ChosenThenExtended<TSecond>((int First, int Second) left, (int First, int Second) right, (int First, int Second) step)
+        where TSecond : struct, ISelectiveSemiring<int> =>
+        LexicographicProduct<MinPlus<int>, TSecond, int, int>.Multiply(
+            LexicographicProduct<MinPlus<int>, TSecond, int, int>.Add(left, right), step);
+
+    private static (int First, int Second) ExtendedThenChosen<TSecond>((int First, int Second) left, (int First, int Second) right, (int First, int Second) step)
+        where TSecond : struct, ISelectiveSemiring<int> =>
+        LexicographicProduct<MinPlus<int>, TSecond, int, int>.Add(
+            LexicographicProduct<MinPlus<int>, TSecond, int, int>.Multiply(left, step),
+            LexicographicProduct<MinPlus<int>, TSecond, int, int>.Multiply(right, step));
+
+    // For values a and b that differ, and any step: the results differ, or both are Zero, whichever side the step is on.
+    private static void AssertCancellative<TSemiring, Element>(Element[] values)
+        where TSemiring : struct, ICancellativeSemiring<Element>
+    {
+        foreach (var a in values)
+        {
+            foreach (var b in values.Where(other => !EqualityComparer<Element>.Default.Equals(a, other)))
+            {
+                Assert.All(values, step =>
+                {
+                    AssertDifferentOrZero(TSemiring.Multiply(a, step), TSemiring.Multiply(b, step));
+                    AssertDifferentOrZero(TSemiring.Multiply(step, a), TSemiring.Multiply(step, b));
+                });
+            }
+        }
+
+        static void AssertDifferentOrZero(Element left, Element right) =>
+            Assert.False(EqualityComparer<Element>.Default.Equals(left, right) && !EqualityComparer<Element>.Default.Equals(left, TSemiring.Zero));
+    }
 
     private static void AssertIdempotent<TSemiring, Element>(Element[] values)
         where TSemiring : struct, IIdempotentSemiring<Element> =>

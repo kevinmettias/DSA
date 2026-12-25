@@ -18,6 +18,8 @@ namespace DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
 // checked: past either end of the number type it throws OverflowException rather than wrapping, so every
 // value Multiply returns is exact, and the laws hold wherever both sides return. Over BigInteger no sum
 // is refused, and the laws hold everywhere.
+//
+// It is not an ICancellativeSemiring: every finite distance extended by -∞ is -∞, so two different ones become equal.
 /// <summary>The min-plus semiring over the affinely extended integers: exact finite distances, with +∞ as Zero.</summary>
 /// <typeparam name="TNumber">The integer type of the finite distances; none of its values is reserved.</typeparam>
 public readonly struct ExtendedMinPlus<TNumber> : ISelectiveSemiring<AffinelyExtendedReal<TNumber>>, ISemiring<AffinelyExtendedReal<TNumber>>

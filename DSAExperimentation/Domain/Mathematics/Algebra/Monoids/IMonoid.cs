@@ -6,9 +6,11 @@ namespace DSAExperimentation.Domain.Mathematics.Algebra.Monoids;
 // unchanged, both exactly. It belongs to the one chain every range structure in DataStructures draws its element
 // algebra from, each structure demanding exactly the position its own arithmetic needs:
 //
-//   IUnitalMagma             FoldedRange         combine in one fixed order, no law needed
-//   IRoundedMonoid           SegmentTree, Scan   group adjacent ranges freely, exactly or up to rounding
-//   IMonoid                  TwoStackWindow      the same, exactly
+//   IUnitalMagma             FoldedRange,        combine in one fixed order, no law needed
+//                            ScanWindow
+//   IRoundedMonoid           SegmentTree,        group adjacent ranges freely, exactly or up to rounding
+//                            TwoStackWindow
+//   IMonoid                  (none yet)          the same, exactly
 //   - IGroup                 (none yet)          + Invert: a combination can be undone
 //     - IAbelianGroup        FenwickTree,        + commuting: a range is a difference of prefixes
 //                            PrefixSums

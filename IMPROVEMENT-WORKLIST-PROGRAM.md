@@ -4693,9 +4693,11 @@ Repaired in `68fcaa4e0`, each with a test that failed before:
   and `StaticSphereSpacetimeMetric` had a radius of 0.
 - `PanelQuadrature` computed the width of the whole range, which overflows for the widest one.
 
-Found on 2026-12-24 and not repaired yet; proof E repairs it first: the error of `AlgebraicPathClosure` over rounding
-numbers, described under *Numbers*. Nothing in the library or the solutions calls it that way today, only tests with
-weights that are safe.
+Repaired in `1c93d470c`, with tests that failed before: the error of `AlgebraicPathClosure` over rounding numbers,
+described under *Numbers*. It now refuses an edge that improves a path when extending rounds. The same commit repairs a
+second one found beside it: `BellmanFord` and `SemiringRelaxation` reported a negative cycle over doubles in 20 graphs of
+20 that have none. The first takes integers only, and the second can answer that it cannot tell. Nothing in the library
+or the solutions had called any of the three that way.
 
 #### Batch 1: take down the walls
 
@@ -4708,7 +4710,8 @@ use of the benchmarks from the library still fails.
 Done 2026-12-24 in `07a0d35a6`. The matrix, the allow-list and its companion test are gone; `LayeringTests` keeps
 one cycle check over the families. The one rule kept beside it, that nothing reads a mechanism, went the same day:
 the owner allowed algorithms and domain code to use `Mechanisms/`, as long as no two parts end up depending on each
-other, and a planted loop through `Mechanisms/Caches` fails like any other. A planted read from `Algorithms/Sequences/Searching` back into `DataStructures/Associative/Intervals` is
+other, and a planted loop through `Mechanisms/Caches` fails like any other. For the other four families the question
+is open, and a test holds them back until it is answered. A planted read from `Algorithms/Sequences/Searching` back into `DataStructures/Associative/Intervals` is
 named from both ends and fails. The planted use of the benchmarks turned out to be refused by MSBuild itself, as a
 circular project reference, so the test now holds the boundary it really guards: the library references no project
 and no package, so every name it can write is its own. The matrix and both exceptions are recorded in
@@ -4980,6 +4983,25 @@ Done when:
   ways to overflow, and no call is left in the compiled code;
 - the depth of each composition is recorded.
 
+The laws are done, 2026-12-24 (`22e67ca36` and the commits around it). The rest of E is open: the integer from words,
+`Rational` over any integer type, the fixed-point number from parts, and the chain computed in both.
+
+There are three rungs and not two: the operation alone, its laws up to a stated error, and its laws exactly
+(ARCHITECTURE-EXAMPLES.md §11.4). The exact contracts derive from the rounded ones and answer 0 for the error, so
+everything that takes a rounded law takes an exact one. Each operation of a semiring states its own error, because
+min-plus chooses exactly and extends with rounding. The tests use 0.1, 0.2, 0.3, 0.7 and 1.1 and compare with the
+fraction each double stands for. `LawStrengthTests` tries the structures with a witness of each strength, where making
+the closed type fails as the compiler would, and finds by reflection whatever else accepts less than an exact law.
+
+Trying the strengths out showed three things the plan did not have:
+- Few structures need the exact laws. A tree, a scan, a window of two stacks and a Markov chain only regroup. What
+  subtracts, or compares two results to decide something, needs them.
+- Exact is not one law but a set, and a structure can need one that an exact algebra lacks: `LexicographicProduct`
+  needs a step to keep different values different, and max-min does not.
+- A contract with no rounded form forces its users to ask for more than they need. A commutative monoid, a field, a
+  vector space and a C*-algebra have none yet. Two structures ask for too much because of it (`PointAddArray`,
+  `SqrtBlocks`), and four types claim an exact law over doubles that is false; `ExactLawClaimTests` lists those.
+
 **F. One guarantee, obtained several ways.** Binary search needs sorted input. It can be checked on every call, checked
 once and kept in a type, created by sorting, maintained through every change, or promised by the caller. LeetCode
 problems usually promise it, so their shortest solution and the library's can share the search.
@@ -5016,8 +5038,8 @@ the value alone and a comparer arrives at run time. `VerifiedTests` states the o
 the general type checks and does not copy, so a write through the caller's array outlives the check, where the
 same write cannot reach the run. Both live in families the library may read - `Verified` under `DataStructures/Values/`
 and the property beside the search. When this was placed, `NoFamily_ReadsAMechanism` meant that a type under
-`Mechanisms/` could be reached by the tests alone. That rule is gone (batch 1), so batch 4 decides where `Verified`
-belongs on its own merits.
+`Mechanisms/` could be reached by the tests alone. Algorithms may use one now (batch 1), so batch 4 decides where
+`Verified` belongs on its own merits.
 
 Owed on a quiet machine, beside the `ConjugateGradient` timing: the cost of establishing the guarantee measured
 apart from the cost of searching - the check on every call, the check once, the sort, and the maintained order,

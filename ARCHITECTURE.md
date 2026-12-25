@@ -1016,9 +1016,10 @@ that parent, wherever the parent sits. One rule is left to hold them apart. A fo
 family, because a folder that does has split one subject in two, and neither half is the family the
 other reads. `LayeringTests` and `FolderCycles` check it (§17.6a).
 
-**A mechanism is used like any other part** (owner, 2026-12-24). A mechanism composes any structure,
-algorithm or domain fact, and algorithms, structures and domain code may use a mechanism. The cycle
-check covers `Mechanisms/` like every other family, and nothing below the harness touches the machine
+**Algorithms and domain code may use a mechanism** (owner, 2026-12-24), as a mechanism may compose any
+structure, algorithm or domain fact. The cycle check covers `Mechanisms/` like every other family.
+Whether DataStructures, Operations, Relations and Values may use one is open: the owner has not been
+asked, and `LayeringTests` refuses it until then. Nothing below the harness touches the machine
 (§17.6c). The matrix of permitted reads that came before, its two exceptions, and the one rule that
 briefly outlived it are in [ARCHITECTURE-HISTORY.md](ARCHITECTURE-HISTORY.md) §17.2.
 
@@ -1434,8 +1435,8 @@ discarded when the call returns — and nor is `MonotonicDeque`, whose dominance
 order deciding what the front can reach, with the caller naming the window through `EvictBefore`.
 
 Mechanisms is a family beside the others (§17.2). A mechanism may compose any structure or algorithm
-and read any of Domain's facts, and an algorithm, a structure or domain code may use a mechanism, as
-long as the two folders do not end up reading each other. What uses one takes on its rule: the
+and read any of Domain's facts, and an algorithm or domain code may use a mechanism, as long as the
+two folders do not end up reading each other; for the other families this is open. What uses one takes on its rule: the
 effect the caller observes is then part of that type's own contract, and its summary says so. Design problems that bury a mechanism under their rules
 contribute it here when the problem is split (§17.6, §17.10), as LC 1797 gave up its expiry and LC
 1845 and LC 2336 their allocator. There is no tier for code that holds part of the machine itself;
@@ -2094,7 +2095,8 @@ unbound name answers with an error symbol and hides the reference a rule asked a
 
 - **§17.2's families** — `LayeringTests`: the families of `DSAExperimentation` read one another,
   and their folders may form no cycle across families (`FolderGraph`, `FolderCycles`), whether the
-  read is written in a `using` directive or inline in the code. A global using may name no family
+  read is written in a `using` directive or inline in the code. DataStructures, Operations, Relations
+  and Values read no mechanism while that is undecided. A global using may name no family
   (§17.6a). Every file of the project must sit in a family folder — `DataStructures/`,
   `Algorithms/`, `Mechanisms/`, `Domain/`, `Operations/`, `Relations/` or `Values/` — so a folder no rule
   judges fails instead of passing unread. Each file must also declare its namespace inside its own family, since every

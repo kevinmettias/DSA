@@ -299,7 +299,8 @@ true of a world whatever machinery runs it. No type of any family read one while
 shaped new code. `Verified<TValue, TProperty>` went under `DataStructures/Values/` because under
 `Mechanisms/` only the tests could have reached it. The owner allowed the read the same day, for
 algorithms and domain code, as long as no two parts end up depending on each other. The cycle check holds
-that condition, so the rule and the sentence both went. Nothing was moved for it.
+that condition, so the sentence went, and of the rule only the part about the four families the owner had
+not been asked about stayed. Nothing was moved for it.
 
 ### §17.6 The criterion that first got `Domain/` wrong
 
@@ -3991,6 +3992,11 @@ values unless that measures slower than making and unmaking moves. The foundatio
   - *Integers by constraint.* `IBinaryInteger` stands for "nothing rounds" where a type has no operation to
     pass in. Every caller of the ones that now have it used `int` or `long`; ten calls of the ordinary sum
     and product over `double` changed to `FloatingPlusTimes` and nothing else.
+  - *An exact law can still be the wrong law.* `LexicographicProduct` said in a comment that its first
+    semiring must be cancellative and asked only for an exact one, so it accepted max-min: widths 3 and 2 are
+    both 1 after a step of width 1, and a tie-break by length could keep the longer path. A review of these
+    commits found it. `ICancellativeSemiring` is that law, and `ExtendedMinPlus` lacks it as well, because
+    minus infinity absorbs every distance.
   - *What stays false.* `ComplexField`, `QubitVectorSpace`, `ComplexNumbersCStar` and `ComplexPairCStar` claim
     exact laws over doubles. A field and a C*-algebra have no rounded form in the library yet, and no
     structure that relies on an exact law takes them. `ExactLawClaimTests` lists them and refuses a fifth.

@@ -1,6 +1,6 @@
 using System.Diagnostics.CodeAnalysis;
 using DSAExperimentation.DataStructures.Capabilities.Windows;
-using DSAExperimentation.Domain.Mathematics.Algebra.Monoids;
+using DSAExperimentation.Operations.Monoids;
 
 namespace DSAExperimentation.DataStructures.Sequences.Aggregates;
 
@@ -9,12 +9,13 @@ namespace DSAExperimentation.DataStructures.Sequences.Aggregates;
 // front stack keeps at each entry the total from it to the newest entry it holds, and when the front runs out the
 // back is moved over, totalling as it goes. Each key is moved once, so a push, an eviction and a peek are amortized
 // O(1) for any monoid - a sum, a product, a greatest common divisor - where the monotonic deque serves only a
-// combination that picks one of its arguments.
+// combination that picks one of its arguments. An evicted key leaves with the totals that held it and is never
+// subtracted, so the laws may hold up to rounding: a peek of n keys is off by at most a chain of n - 1 operations.
 /// <summary>A sliding window kept as two stacks of running totals under any monoid.</summary>
 /// <typeparam name="Key">The key type.</typeparam>
 /// <typeparam name="TOperation">The monoid the window's keys combine under.</typeparam>
 public sealed class TwoStackWindow<Key, TOperation> : IWindowAggregate<Key>
-    where TOperation : struct, IMonoid<Key>
+    where TOperation : struct, IRoundedMonoid<Key>
 {
     // Oldest last: each entry's total runs from its key to the newest key in this stack.
     private readonly List<(int Position, Key Key, Key Total)> _front = [];

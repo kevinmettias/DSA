@@ -1,5 +1,6 @@
 using DSAExperimentation.DataStructures.Sequences.Aggregates;
 using DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups;
+using DSAExperimentation.Tests.Operations.Fixtures;
 
 namespace DSAExperimentation.Tests.DataStructures.Sequences.Aggregates;
 
@@ -26,6 +27,18 @@ public sealed partial class ScanWindowTests
         window.EvictBefore(1);
 
         Assert.True(window.TryPeek(out var sum) && sum == 6);
+    }
+
+    // An operation with no law: a sum that stops at 100. From the left 90, 90, -90 is 10, and grouped the other way 90.
+    [Fact]
+    public void TryPeek_WithOperationsAlone_CombinesFromTheOldestKey()
+    {
+        var window = new ScanWindow<long, StoppingSum>();
+        window.Push(0, 90);
+        window.Push(1, 90);
+        window.Push(2, -90);
+
+        Assert.True(window.TryPeek(out var sum) && sum == 10);
     }
 
     [Fact]
