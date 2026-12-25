@@ -148,7 +148,7 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 - to: Strongly connected components
 - kind: refinement
 - implementations realizing Equivalence partition: `DSAExperimentation.Relations.Graphs.Acyclic.Forests.DisjointSets.DisjointSet`, `DSAExperimentation.Relations.Graphs.Acyclic.Forests.DisjointSets.KeyedDisjointSet`1`
-- implementations realizing Strongly connected components: `DSAExperimentation.Relations.Graphs.Connectivity.StronglyConnectedComponents`
+- implementations realizing Strongly connected components: `DSAExperimentation.Relations.Graphs.Connectivity.StronglyConnectedComponents`, `DSAExperimentation.Relations.Graphs.Connectivity.CycleContraction`
 - evidence: DSAExperimentation.Benchmarks.ProblemSolutions.LongestCycleInAGraphBenchmarks
 
 ### The guarantee added
@@ -234,6 +234,7 @@ keyed map, and no copy of the reversed adjacency.
 A type's line names the curation that claims it, the derived count of enrolled
 strategies whose code reaches it, or both.
 
+- `DSAExperimentation.Relations.Graphs.Connectivity.CycleContraction` — reached by 0 enrolled strategies (derived)
 - `DSAExperimentation.Relations.Graphs.Connectivity.StronglyConnectedComponents` — named by the curated implementation relationship (DSAExperimentation/Relations/Graphs/Connectivity/StronglyConnectedComponents.cs); reached by 4 enrolled strategies (derived)
 
 ## Experiments

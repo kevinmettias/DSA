@@ -44,6 +44,8 @@ namespace DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries;
 //
 // No Topology witness: its store is hashed and keeps no order, so the compiler withholds
 // TrieNodeTopology, which asks for an ordered store, as it does from every hashed trie (§13.8).
+//
+// SuffixTrie is the same index before it is compressed: an ordinary trie that holds every suffix.
 /// <summary>
 /// The compressed trie of every suffix of a fixed text, built from its suffix array at construction.
 /// </summary>

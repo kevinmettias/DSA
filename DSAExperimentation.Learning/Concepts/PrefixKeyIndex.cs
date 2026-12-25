@@ -22,7 +22,8 @@ internal sealed record PrefixKeyIndex : Concept
     // index is built, so every substring is a prefix of some key and a pattern is answered in time
     // proportional to its own length. Trie and EdgeMapTrie are the general prefix indexes;
     // SuffixArrayIndex, SuffixTree and SuffixAutomaton are the refined representations, exercised by
-    // SubstringIndexBenchmarks.
+    // SubstringIndexBenchmarks. SuffixTrie is the general one given those keys: a Trie of the suffixes,
+    // quadratic in the text, which the other three make smaller.
     public static SpecializationRecord ToSuffixTextIndex { get; } = new(
         RelationshipEnd.Concept(typeof(PrefixKeyIndex)),
         RelationshipEnd.Concept(typeof(SuffixTextIndex)),
@@ -35,6 +36,7 @@ internal sealed record PrefixKeyIndex : Concept
                 RelationshipEnd.LibraryType(typeof(SuffixArrayIndex)),
                 RelationshipEnd.LibraryType(typeof(SuffixTree)),
                 RelationshipEnd.LibraryType(typeof(SuffixAutomaton)),
+                RelationshipEnd.LibraryType(typeof(SuffixTrie<>)),
             ]),
         typeof(SubstringIndexBenchmarks),
         SpecializationKind.Refinement);

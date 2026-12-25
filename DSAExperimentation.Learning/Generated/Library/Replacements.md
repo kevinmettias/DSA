@@ -608,13 +608,13 @@ Asked for by `PeriodReadings`.
 
 [Products/Sequences/Substrings](../../../DSAExperimentation/Products/Sequences/Substrings)
 
-- `ICountingSubstringIndex`: `HashedTextIndex`, `SuffixArrayIndex`, `SuffixAutomaton`, `SuffixTree`
+- `ICountingSubstringIndex`: `HashedTextIndex`, `SuffixArrayIndex`, `SuffixAutomaton`, `SuffixTree`, `SuffixTrie`
 
 ## `ILocatingSubstringIndex`
 
 [Products/Sequences/Substrings](../../../DSAExperimentation/Products/Sequences/Substrings)
 
-- `ILocatingSubstringIndex`: `HashedTextIndex`, `SuffixArrayIndex`, `SuffixTree`
+- `ILocatingSubstringIndex`: `HashedTextIndex`, `SuffixArrayIndex`, `SuffixTree`, `SuffixTrie`
 
 ## `ILongestRepeatIndex`
 
@@ -626,7 +626,7 @@ Asked for by `PeriodReadings`.
 
 [Products/Sequences/Substrings](../../../DSAExperimentation/Products/Sequences/Substrings)
 
-- `ISubstringIndex`: `HashedTextIndex`, `SuffixArrayIndex`, `SuffixAutomaton`, `SuffixTree`
+- `ISubstringIndex`: `HashedTextIndex`, `SuffixArrayIndex`, `SuffixAutomaton`, `SuffixTree`, `SuffixTrie`
 
 ## `IAllDifferent`
 
@@ -646,7 +646,7 @@ Asked for by `PeriodReadings`.
 
 - `ICoverVisitor`: `CoverCount`, `FirstCover`
 
-Asked for by `AlgorithmX`.
+Asked for by `AlgorithmX`, `CoverBacktracking`, `PartialCover`.
 
 ## `IExactCoverProblem`
 
@@ -654,7 +654,7 @@ Asked for by `AlgorithmX`.
 
 - `IExactCoverProblem`: `NQueensCover`, `PolyformTiling`, `SudokuCover`
 
-Asked for by `AlgorithmX`, `DancingLinks`, `ExactCover`.
+Asked for by `AlgorithmX`, `CoverBacktracking`, `DancingLinks`, `ExactCover`, `PartialCover`.
 
 ## `ILatinSquare`
 
@@ -670,7 +670,7 @@ Asked for by `LatinSquare`.
 
 - `IDisjointSets`: `DisjointSet`, `QuickFind`, `ReachabilityPartition`, `SignedSizeForest`, `UnionFindForest`
 
-Asked for by `IndexedDisjointSets`, `MinimumSpanningTree`, `PartitionReadings`.
+Asked for by `CycleContraction`, `EdgeUnions`, `IndexedDisjointSets`, `MinimumSpanningTree`, `PartitionReadings`.
 
 ## `IKeyedDisjointSets`
 
@@ -684,10 +684,10 @@ Asked for by `KeyedPartitionReadings`.
 
 [Relations/Graphs](../../../DSAExperimentation/Relations/Graphs)
 
-- `IChildren<int>`: `BitRowChildren`, `BoundedTreeChildren`, `IndexRangeChildren`, `NeighborChildren`, `OffsetChildren`, `PositionalChildren`, `RightToLeftBinaryChildren`
+- `IChildren<int>`: `BitRowChildren`, `BoundedTreeChildren`, `IndexRangeChildren`, `NeighborChildren`, `NumberedMoveChildren`, `OffsetChildren`, `PositionalChildren`, `RightToLeftBinaryChildren`
 - `IChildren<·>`: `ChildSlotsChildren`, `EdgeTargets`, `LinkedSuccessorsChildren`, `ListChildren`, `ReversedChildren`, `SparseArrayChildren`, `StateChildren`, `TermParts`, `TransitionChildren`, `TrieNodeChildren`
 
-Asked for by `AllRootToLeafPaths`, `BidirectionalDistance`, `BipartiteCheck`, `BoundedDepthFirstWalk`, `BoundedReduce`, `BoundedTreeSuccessors`, `BreadthFirstDistances`, `BreadthFirstPath`, `BreadthFirstReduceOrder`, `BreadthFirstTraversal`, `BreadthFirstWalk`, `BridgesAndArticulationPoints`, `CheckedFold`, `CompressedPredecessors`, `ConnectedComponents`, `CountedStepEdges`, `CountedSteps`, `DagFold`, `DepthFirstReduceOrder`, `DepthFirstTraversal`, `DepthFirstWalk`, `FewestSteps`, `FoldIteration`, `FoldRecursion`, `GraphEccentricity`, `GraphLaplacian`, `GraphPathCategory`, `HomotopyGroups`, `HopDistanceReadings`, `IBinaryTree`, `IChildOrder`, `IDagSuccessors`, `IDagTopology`, `IFoldEvaluationStrategy`, `IFrameCursor`, `IGraphTopology`, `IPredecessors`, `IReduceOrderStrategy`, `IRightToLeftBinaryTree`, `IRightToLeftTree`, `ISuccessors`, `ITreeSuccessors`, `ITreeTopology`, `InOrderReduceOrder`, `IndexedFrameCursor`, `IterativeFoldEvaluation`, `LevelGroupedBreadthFirstTraversal`, `LowestCommonAncestor`, `MaterializedFrameCursor`, `NaturalChildOrder`, `OrderedFrameCursor`, `PositionalDagSuccessors`, `PositionalGraphSuccessors`, `RecursiveFoldEvaluation`, `Reduce`, `ReverseChildOrder`, `ReversedSuccessors`, `RightToLeftBinaryTreeViews`, `ScannedPredecessors`, `StaticDagSuccessors`, `StaticGraphSuccessors`, `StaticTreeSuccessors`, `StronglyConnectedComponents`, `SuccessorsAsPredecessors`, `TopDownTraversal`, `TopDownWalk`, `TopologicalSort`, `TreeFoldRecursion`, `TreeFold`, `TreeMetrics`, `UnitEdges`, `UnitWeights`.
+Asked for by `AllRootToLeafPaths`, `BidirectionalDistance`, `BipartiteCheck`, `BoundedDepthFirstWalk`, `BoundedReduce`, `BoundedTreeSuccessors`, `BreadthFirstDistances`, `BreadthFirstPath`, `BreadthFirstReduceOrder`, `BreadthFirstTraversal`, `BreadthFirstWalk`, `BridgesAndArticulationPoints`, `CheckedFold`, `CompressedPredecessors`, `ConnectedComponents`, `CountedStepEdges`, `CountedSteps`, `CycleContraction`, `DagFold`, `DepthFirstReduceOrder`, `DepthFirstTraversal`, `DepthFirstWalk`, `EdgeUnions`, `FewestSteps`, `FoldIteration`, `FoldRecurrence`, `FoldRecursion`, `GraphEccentricity`, `GraphLaplacian`, `GraphPathCategory`, `HomotopyGroups`, `HopDistanceReadings`, `IBinaryTree`, `IChildOrder`, `IDagSuccessors`, `IDagTopology`, `IFoldEvaluationStrategy`, `IFrameCursor`, `IGraphTopology`, `IPredecessors`, `IReduceOrderStrategy`, `IRightToLeftBinaryTree`, `IRightToLeftTree`, `ISuccessors`, `ITreeSuccessors`, `ITreeTopology`, `InOrderReduceOrder`, `IndexedFrameCursor`, `IterativeFoldEvaluation`, `LevelGroupedBreadthFirstTraversal`, `LowestCommonAncestor`, `MaterializedFrameCursor`, `NaturalChildOrder`, `OrderedFrameCursor`, `PositionalDagSuccessors`, `PositionalGraphSuccessors`, `RecurrenceFold`, `RecursiveFoldEvaluation`, `Reduce`, `RetrogradeAnalysis`, `ReverseChildOrder`, `ReversedSuccessors`, `RightToLeftBinaryTreeViews`, `ScannedPredecessors`, `StaticDagSuccessors`, `StaticGraphSuccessors`, `StaticTreeSuccessors`, `StronglyConnectedComponents`, `SuccessorsAsPredecessors`, `TopDownTraversal`, `TopDownWalk`, `TopologicalSort`, `TreeFoldRecursion`, `TreeFold`, `TreeMetrics`, `UnitEdges`, `UnitWeights`.
 
 ## `IDenseVertices`
 
@@ -696,7 +696,7 @@ Asked for by `AllRootToLeafPaths`, `BidirectionalDistance`, `BipartiteCheck`, `B
 - `IDenseVertices<int>`: `BinaryTreeFormVertices`, `DaryHeapVertices`, `DenseRangeVertices`, `FenwickVertices`, `HeapArrayVertices`, `ParentArrayVertices`, `PositionalGraphVertices`, `SegmentTreeVertices`
 - `IDenseVertices<·>`: `CayleyVertices`, `StateSpaceVertices`
 
-Asked for by `AllPairsShortestPaths`, `BreadthFirstDistances`, `BridgesAndArticulationPoints`, `CheckedFold`, `ConnectedComponents`, `DagFold`, `DenseDistanceMatrix`, `DenseKeying`, `DenseVertexMap`, `DenseVertexSet`, `GraphEccentricity`, `MinimumSpanningTree`, `PackedDenseVertexSet`, `Reduce`, `ReversedSuccessors`, `SemiringPathSearch`, `SemiringRelaxation`, `ShortestPath`, `SparseDenseVertexSet`, `StampedDenseVertexMap`, `StampedDenseVertexSet`, `StronglyConnectedComponents`.
+Asked for by `AllPairsShortestPaths`, `BreadthFirstDistances`, `BridgesAndArticulationPoints`, `CheckedFold`, `ConnectedComponents`, `CycleContraction`, `DagFold`, `DenseDistanceMatrix`, `DenseKeying`, `DenseVertexMap`, `DenseVertexSet`, `EdgeUnions`, `GraphEccentricity`, `MinimumSpanningTree`, `PackedDenseVertexSet`, `Reduce`, `ReversedSuccessors`, `SemiringPathSearch`, `SemiringRelaxation`, `ShortestPath`, `SparseDenseVertexSet`, `StampedDenseVertexMap`, `StampedDenseVertexSet`, `StronglyConnectedComponents`.
 
 ## `IEdges`
 
@@ -704,7 +704,7 @@ Asked for by `AllPairsShortestPaths`, `BreadthFirstDistances`, `BridgesAndArticu
 
 - `IEdges<int, ·>`: `CompressedWeightedEdges`, `MatrixRow`, `UnitEdges`
 
-Asked for by `AllPairsShortestPaths`, `BellmanFord`, `DenseDistanceMatrix`, `EdgeTargets`, `EdgeTopologyAsGraphTopology`, `GraphSearch`, `IEdgeTopology`, `IWeightedSuccessors`, `IdaStar`, `MarkovChains`, `MinimumSpanningTree`, `SemiringPathSearch`, `SemiringRelaxation`, `ShortestPath`, `StaticWeightedSuccessors`, `WeightedComposition`, `WeightedEdgeCollection`, `WeightedStep`, `WeightedSuccessorsAsSuccessors`, `ZeroOneBreadthFirstDistances`.
+Asked for by `AllPairsShortestPaths`, `BellmanFord`, `DenseDistanceMatrix`, `EdgeTargets`, `EdgeTopologyAsGraphTopology`, `GraphSearch`, `IEdgeTopology`, `IWeightedSuccessors`, `IdaStar`, `MarkovChains`, `MinimumSpanningTree`, `SemiringPathSearch`, `SemiringRelaxation`, `ShortestPath`, `ShortestWalk`, `StaticWeightedSuccessors`, `WeightedComposition`, `WeightedEdgeCollection`, `WeightedStep`, `WeightedSuccessorsAsSuccessors`, `ZeroOneBreadthFirstDistances`.
 
 ## `ISuccessors`
 
@@ -719,7 +719,7 @@ Asked for by `AllPairsShortestPaths`, `BellmanFord`, `DenseDistanceMatrix`, `Edg
 - `ISuccessors<·, ListChildren<·>>`: `CayleySuccessors`, `ListedSuccessors`
 - `ISuccessors<·, ·>`: `StaticDagSuccessors`, `StaticGraphSuccessors`, `StaticTreeSuccessors`
 
-Asked for by `BidirectionalDistance`, `BipartiteCheck`, `BoundedDepthFirstWalk`, `BreadthFirstDistances`, `BreadthFirstPath`, `BreadthFirstReduceOrder`, `BreadthFirstWalk`, `BridgesAndArticulationPoints`, `CarriedFrameCursor`, `CheckedFold`, `CompressedPredecessors`, `ConnectedComponents`, `CountedSteps`, `DepthFirstReduceOrder`, `DepthFirstWalk`, `FewestSteps`, `FoldIteration`, `FoldRecursion`, `GraphEccentricity`, `GraphLaplacian`, `GraphPathCategory`, `HeapByTopology`, `HopDistanceReadings`, `IFrameCursor`, `IReduceOrderStrategy`, `InOrderReduceOrder`, `IndexedFrameCursor`, `MaterializedFrameCursor`, `OrderedFrameCursor`, `ResumedFrameCursor`, `ReversedSuccessors`, `ScannedPredecessors`, `StronglyConnectedComponents`, `SuccessorsAsPredecessors`, `TopDownWalk`, `TopologicalSort`, `UnitWeights`.
+Asked for by `BidirectionalDistance`, `BipartiteCheck`, `BoundedDepthFirstWalk`, `BreadthFirstDistances`, `BreadthFirstPath`, `BreadthFirstReduceOrder`, `BreadthFirstWalk`, `BridgesAndArticulationPoints`, `CarriedFrameCursor`, `CheckedFold`, `CompressedPredecessors`, `ConnectedComponents`, `CountedSteps`, `CycleContraction`, `DepthFirstReduceOrder`, `DepthFirstWalk`, `EdgeUnions`, `FewestSteps`, `FoldIteration`, `FoldRecurrence`, `FoldRecursion`, `GraphEccentricity`, `GraphLaplacian`, `GraphPathCategory`, `HeapByTopology`, `HopDistanceReadings`, `IFrameCursor`, `IReduceOrderStrategy`, `InOrderReduceOrder`, `IndexedFrameCursor`, `MaterializedFrameCursor`, `OrderedFrameCursor`, `ResumedFrameCursor`, `ReversedSuccessors`, `ScannedPredecessors`, `StronglyConnectedComponents`, `SuccessorsAsPredecessors`, `TopDownWalk`, `TopologicalSort`, `UnitWeights`.
 
 ## `ITrySuccessor`
 
@@ -757,7 +757,7 @@ Asked for by `DenseWeights`, `MatrixProduct`, `MatrixRow`, `StandardModel`, `Wei
 - `IDagSuccessors<·, ChildSlotsChildren<·, ·>>`: `SlotTreeAsBinaryTree`, `SlotTreeSuccessors`
 - `IDagSuccessors<·, ·>`: `StaticDagSuccessors`, `StaticTreeSuccessors`
 
-Asked for by `DagFold`.
+Asked for by `DagFold`, `RecurrenceFold`.
 
 ## `IChainAlgebra`
 
@@ -830,7 +830,7 @@ Asked for by `BinaryTreeRotations`, `SearchTreeExtremes`.
 - `IBinaryChildSlotsSource<int, PositionalSlots>`: `PositionalDagAsRightToLeftBinaryTree`, `PositionalGraphAsRightToLeftBinaryTree`, `PositionalRightToLeftBinaryTree`
 - `IBinaryChildSlotsSource<·, ·>`: `SlotTreeAsBinaryTree`, `SlotTreeAsRightToLeftBinaryTree`
 
-Asked for by `BinarySlotFold`, `IBinaryOrderStrategy`, `InOrderSlotReduceOrder`, `InOrderSlotsRecursion`, `Reduce`, `SlotTreeAsBinaryTree`, `SlotTreeAsRightToLeftBinaryTree`, `SlotTreeSuccessors`.
+Asked for by `BinarySlotFold`, `IBinaryOrderStrategy`, `InOrderSlotReduceOrder`, `InOrderSlotsRecursion`, `Reduce`, `SlotTreeAsBinaryTree`, `SlotTreeAsRightToLeftBinaryTree`, `SlotTreeFold`, `SlotTreeSuccessors`.
 
 ## `IBinaryChildSlots`
 
@@ -838,7 +838,7 @@ Asked for by `BinarySlotFold`, `IBinaryOrderStrategy`, `InOrderSlotReduceOrder`,
 
 - `IBinaryChildSlots<int>`: `BinaryTreeFormSlots`, `BoundedTreeSlots`, `HeapArraySlots`, `PositionalSlots`, `RightToLeftBinarySlots`
 
-Asked for by `BinarySlotFold`, `ChildSlotCompaction`, `ChildSlotsChildren`, `IBinaryChildSlotsSource`, `IBinaryOrderStrategy`, `IBinaryTree`, `IRightToLeftBinaryTree`, `InOrderSlotReduceOrder`, `InOrderSlotsRecursion`, `Reduce`, `RightToLeftBinaryTreeViews`, `SlotTreeAsBinaryTree`, `SlotTreeAsRightToLeftBinaryTree`, `SlotTreeSuccessors`.
+Asked for by `BinarySlotFold`, `ChildSlotCompaction`, `ChildSlotsChildren`, `IBinaryChildSlotsSource`, `IBinaryOrderStrategy`, `IBinaryTree`, `IRightToLeftBinaryTree`, `InOrderSlotReduceOrder`, `InOrderSlotsRecursion`, `Reduce`, `RightToLeftBinaryTreeViews`, `SlotTreeAsBinaryTree`, `SlotTreeAsRightToLeftBinaryTree`, `SlotTreeFold`, `SlotTreeSuccessors`.
 
 ## `IBinaryTree`
 
@@ -901,7 +901,7 @@ Asked for by `ComposedHeap`, `ComposedIndexedHeap`.
 
 - `IFoldEvaluationStrategy<·>`: `IterativeFoldEvaluation`, `RecursiveFoldEvaluation`
 
-Asked for by `TreeFold`.
+Asked for by `SlotTreeFold`, `TreeFold`.
 
 ## `INamedTerm`
 
@@ -1002,7 +1002,7 @@ Asked for by `MinCut`.
 
 - `IFoldAlgebra<·, int>`: `HeightAlgebra`, `SizeAlgebra`
 
-Asked for by `CheckedFold`, `DagFold`, `FoldIteration`, `FoldRecursion`, `IFoldEvaluationStrategy`, `IterativeFoldEvaluation`, `RecursiveFoldEvaluation`, `TermRecursion`, `TreeFoldRecursion`, `TreeFold`.
+Asked for by `CheckedFold`, `DagFold`, `FoldIteration`, `FoldRecurrence`, `FoldRecursion`, `IFoldEvaluationStrategy`, `IterativeFoldEvaluation`, `RecurrenceFold`, `RecursiveFoldEvaluation`, `TermRecursion`, `TreeFoldRecursion`, `TreeFold`.
 
 ## `IFoldMemo`
 
@@ -1175,7 +1175,7 @@ Asked for by `BoundedDepthFirstWalk`, `BreadthFirstReduceOrder`, `BreadthFirstWa
 
 - `IPropertyMap<·, ·>`: `AssociationList`, `DenseVertexMap`, `HashMapVertexMap`, `ProbingVertexMap`, `Relations/Graphs/Properties/HashVertexMap<TVertex, TValue, TIdentity>`, `Relations/Graphs/Properties/HashVertexMap<TVertex, TValue>`, `SortedArrayMap`, `StampedDenseVertexMap`
 
-Asked for by `ComposedIndexedHeap`, `IndexedDisjointSets`, `KeyedEntries`, `MapReadings`, `Memoizer`, `PropertyMapTranspositionTable`, `ScanIndexedQueue`.
+Asked for by `ComposedIndexedHeap`, `IndexedDisjointSets`, `KeyedEntries`, `MapReadings`, `Memoizer`, `Negamax`, `PropertyMapTranspositionTable`, `ScanIndexedQueue`.
 
 ## `IPropertySet`
 

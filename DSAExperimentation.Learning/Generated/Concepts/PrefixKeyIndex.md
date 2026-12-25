@@ -146,7 +146,7 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 - to: Suffix text index
 - kind: refinement
 - implementations realizing Prefix key index: `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.Trie`2`, `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.EdgeMapTrie`1`
-- implementations realizing Suffix text index: `DSAExperimentation.Products.Sequences.Text.SuffixArrayIndex`, `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.SuffixTree`, `DSAExperimentation.Relations.Graphs.Automata.SuffixAutomaton`
+- implementations realizing Suffix text index: `DSAExperimentation.Products.Sequences.Text.SuffixArrayIndex`, `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.SuffixTree`, `DSAExperimentation.Relations.Graphs.Automata.SuffixAutomaton`, `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.SuffixTrie`1`
 - evidence: DSAExperimentation.Benchmarks.StrategySwaps.SubstringIndexBenchmarks
 
 ### The guarantee added

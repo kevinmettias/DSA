@@ -1,32 +1,18 @@
+using DSAExperimentation.Relations.Graphs.Properties;
 using DSAExperimentation.Relations.Maps;
 
 namespace DSAExperimentation.Recursion.Recurrences;
 
-// Conceptually a memoized recurrence evaluates a dependency DAG once per state, but this
-// implementation is not an IFoldAlgebra over DagFold and does not reuse its engine. The
-// conceptual relationship is a representation, not code composition: Memoizer has its own
-// recurrence interpreter and memo storage. The original rationale was that both fold engines
-// walked a static topology witness with no channel to a runtime value, while a recurrence's
-// sub-states are arbitrary caller logic that usually depends on the call's input (a Fibonacci-
-// shaped, knapsack-shaped or edit-distance-shaped recurrence shares no closed catalogue this
-// library could enumerate). The contextual successor witnesses added later give successor walks
-// a value carrying runtime context, so a suitable generalized fold engine could implement some
-// recurrences; demand-driven recurrences may still need child dependencies that cannot be
-// enumerated before evaluation, which is why the separate interpreter remains a deliberate
-// choice rather than a claim that code composition is impossible. An instance IFoldAlgebra can
-// carry input only into Combine, after the topology has chosen the children. So this is written
-// directly, the same "bespoke, take the varying part as an ordinary parameter" move
-// LCA/Dijkstra already make.
+// A recurrence says how a state is worked out, and asks for the sub-states it turns out to need while doing so.
+// A fold (DagFold) is the case where a state's sub-states are listed before any of them is asked for:
+// FoldRecurrence states any fold as a recurrence, and RecurrenceFold evaluates it here. The other direction
+// does not hold: a recurrence may look at one result before it knows which state to ask for next.
 //
-// DepthFirstSearch.cs is the closer precedent, not Fold/Reduce: it's generic over a
-// bare Func with no Representation axis at all, because the space of valid
-// successor relations is open-ended, not a set this library enumerates itself
-// (§9.2/§12.1's discriminator). A DP recurrence is the same shape - "Operations plus
-// an open-runtime-object law, with no Representation axis at all," the mirror image
-// of DynamicArray (§12.2) - so Memoize needs no new Representation/Topology file
-// either: what it needs is a name for that open bucket, which IRecurrence supplies.
+// It has no Representation axis, for DepthFirstSearch's reason (§9.2/§12.1's discriminator): the space of
+// recurrences is open-ended, not a set this library enumerates itself. What varies is the recurrence, a named
+// type, and the memo, a property map. DenseMemoizer is this over an array instead of a dictionary.
 //
-// The cache is a plain BCL Dictionary<TState,TResult>, not this repo's own HashMap -
+// The default cache is a plain BCL Dictionary<TState,TResult>, not this repo's own HashMap -
 // per §16.5's own test ("lifetime and ownership, not 'is this a TKey-to-int map'"),
 // the cache here is built at the top of one Memoize call and discarded when it
 // returns, never constructed by or exposed to the caller across multiple calls, the
@@ -89,12 +75,7 @@ public static class Memoizer
         IRecurrence<TState, TResult> recurrence,
         IEqualityComparer<TState> comparer)
         where TState : notnull
-    {
-        var cache = new Dictionary<TState, TResult>(comparer);
-        var run = new MemoRun<TState, TResult>(cache, recurrence);
-
-        return run.Replay(start, run);
-    }
+        => Memoize(start, recurrence, new HashVertexMap<TState, TResult>(new Dictionary<TState, TResult>(comparer)));
 
     // The memo as the caller's property map (the review of cc92615f, item 3): identity-indexed storage
     // with no graph, so a hashed, dense or stamped map serves - a dense map over an int state space
@@ -118,7 +99,7 @@ public static class Memoizer
         where TState : notnull
         where TMemo : struct, IPropertyMap<TState, TResult>
     {
-        var run = new MapMemoRun<TState, TResult, TMemo>(memo, recurrence);
+        var run = new MemoRun<TState, TResult, TMemo>(memo, recurrence);
         return run.Replay(start, run);
     }
 
@@ -127,28 +108,7 @@ public static class Memoizer
     // That is also why `rest` goes unread here - a run is already the recursion, and
     // taking it from the parameter instead would let a caller's wrapper redirect a
     // branch past the memo.
-    private sealed class MemoRun<TState, TResult>(
-        Dictionary<TState, TResult> cache,
-        IRecurrence<TState, TResult> recurrence) : IRecurrence<TState, TResult>
-        where TState : notnull
-    {
-        public TResult Replay(TState state, IRecurrence<TState, TResult> rest)
-        {
-            if (cache.TryGetValue(state, out var cached))
-            {
-                return cached;
-            }
-
-            var computed = recurrence.Replay(state, this);
-            cache[state] = computed;
-
-            return computed;
-        }
-    }
-
-    // MemoRun over the caller's property map: the same recursion, the cache read and written through the
-    // map's contract.
-    private sealed class MapMemoRun<TState, TResult, TMemo>(
+    private sealed class MemoRun<TState, TResult, TMemo>(
         TMemo memo,
         IRecurrence<TState, TResult> recurrence) : IRecurrence<TState, TResult>
         where TState : notnull

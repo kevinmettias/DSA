@@ -5451,6 +5451,26 @@ What the move showed:
 - Time construction, traversal, conversion and output separately in the tree benchmarks.
 - Generate the views named under *The tree*.
 
+#### Batch 6: derivations that run, and results that follow a change
+
+From the owner's discussion of 2026-12-25 about recursive strategies, refined where it looked only one step ahead.
+
+- **A special case is built once from its general case.** The learning pages say which mechanism specializes which. That
+  claim now has to be shown in code: the special case is the general one with one part exchanged.
+
+  Done 2026-12-25. Of twenty such pairs nine shared nothing before, and none is apart now. A fold is a recurrence over its
+  vertices (`FoldRecurrence`) and a recurrence is a fold over its states (`RecurrenceFold`). Shortest walks are a
+  recurrence over the edges left (`ShortestWalk`). Exhaustive search is branch and bound without a bound
+  (`ExhaustiveSearch`), and exact covers come from plain backtracking (`CoverBacktracking`). Components come from uniting
+  the ends of edges (`EdgeUnions`), and strongly connected ones from contracting cycles (`CycleContraction`). A binary fold
+  is a tree fold over slots (`SlotTreeFold`), a suffix tree starts as a plain trie (`SuffixTrie`), and backward induction
+  is a deeper and deeper search (`IterativeDeepening`). The dedicated versions stay, because they are faster, and tests
+  hold them against the derivation. Two guards refuse a new pair that shares nothing or is not compared.
+- **A result follows a change of its input.** The original computation stays the definition. What keeps its result up to
+  date is a strategy that can be exchanged, checked against the original and valued by measurement.
+- **One derivative, stated by the function itself.** Metrics, Lagrangians and brackets state a function once, and its
+  derivative follows from it.
+
 #### How progress is counted
 
 Four counts, never merged into one score: steps built from their parent; steps usable on their own; parts swapped

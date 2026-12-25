@@ -93,6 +93,7 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 - `BoundedTranspositionTable`: answers `ITranspositionTable`; takes `ITableReplacement`, `IVertexIdentity`; built from `TableEntry`
 - `CandidateGame`: answers `IAlternatingGame`; takes `ICandidateMoves`, `ITransition`
 - `CandidateOrdering`: answers `IMoveOrdering`; takes `ICandidateMoves`, `ITransition`; built from `SearchRange`
+- `ClockedGame`: answers `IAlternatingGame`; takes `IGameGraph`; part of `IterativeDeepening`
 - `CooperativeGame`
 - `DeeperReplaces`: answers `ITableReplacement`; built from `TableEntry`
 - `DepthLimitedSearch`: takes `IAlternatingGame`, `ICutoffRule`, `IMoveOrdering`, `IStaticEvaluation`, `ITranspositionTable`; built from `SearchWindow`, `TableEntry`; part of `AlphaBeta`, `GameTreeSearch`, `Negamax`
@@ -100,7 +101,7 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 - `ExtensiveGameNode`: part of `ExtensiveGames`
 - `ExtensiveGames`: built from `ExtensiveGameNode`
 - `FewestMoves`: takes `IMovesLeft`, `ITransition`; part of `TwoPhaseCubeSolver`
-- `GameOutcome`: part of `RetrogradeAnalysis`, `SolvedGame`
+- `GameOutcome`: part of `IterativeDeepening`, `RetrogradeAnalysis`, `SolvedGame`
 - `GameTreeSearch`: takes `IAlternatingGame`, `ICutoffRule`, `IMoveOrdering`, `IStaticEvaluation`, `ITranspositionTable`; built from `DepthLimitedSearch`
 - `IAlternatingGame`: refines `ITransition`
 - `ICandidateMoves`
@@ -115,21 +116,24 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 - `ITableReplacement`
 - `ITransition`
 - `ITranspositionTable`
+- `IterativeDeepening`: takes `IGameGraph`; built from `ClockedGame`, `GameOutcome`, `Negamax`, `Relations/Graphs/Properties/HashVertexMap<TVertex, TValue>`, `SolvedGame`
 - `MinimumExcludant`: part of `OctalGrundyTable`, `SpragueGrundy`, `TakeAndBreakGrundyTable`
 - `MoveNumberOrder`: answers `IMoveOrdering`; part of `Negamax`
-- `Negamax`: takes `IAlternatingGame`, `IRecurrence`, `IStaticEvaluation`; built from `DepthLimitedSearch`, `Memoizer`, `MoveNumberOrder`, `NoCutoff`, `NoTranspositions`
+- `Negamax`: takes `IAlternatingGame`, `IPropertyMap`, `IRecurrence`, `IStaticEvaluation`; built from `DepthLimitedSearch`, `Memoizer`, `MoveNumberOrder`, `NoCutoff`, `NoTranspositions`; part of `IterativeDeepening`
 - `NoCutoff`: answers `ICutoffRule`; part of `Negamax`
 - `NoTranspositions`: answers `ITranspositionTable`; built from `TableEntry`; part of `AlphaBeta`, `Negamax`
+- `NumberedMoveChildren`: answers `IChildren`; takes `IGameGraph`; part of `NumberedMoves`, `RetrogradeAnalysis`
+- `NumberedMoves`: answers `ISuccessors`; takes `IGameGraph`; built from `NumberedMoveChildren`; part of `RetrogradeAnalysis`
 - `PartizanGame`
 - `PartizanOutcome`
 - `PropertyMapTranspositionTable`: answers `ITranspositionTable`; takes `IPropertyMap`; built from `TableEntry`
 - `RepeatedGame`
 - `ReplicatorDynamics`: built from `FloatingPlusTimes`, `JaggedWeights`, `WeightedStep`
-- `RetrogradeAnalysis`: takes `IGameGraph`; built from `GameOutcome`, `ListChildren`, `ReversedSuccessors`, `SolvedGame`
+- `RetrogradeAnalysis`: takes `IChildren`, `IGameGraph`, `IPredecessors`; built from `CompressedPredecessors`, `DenseRangeVertices`, `GameOutcome`, `ListChildren`, `NumberedMoveChildren`, `NumberedMoves`, `OffsetChildren`, `ReversedSuccessors`, `SolvedGame`
 - `ScaledGame`: answers `IAlternatingGame`; takes `ITransition`
 - `ScoreBound`: part of `TableEntry`
 - `SearchWindow`: part of `DepthLimitedSearch`, `TableEntry`
-- `SolvedGame`: built from `GameOutcome`; part of `RetrogradeAnalysis`
+- `SolvedGame`: built from `GameOutcome`; part of `IterativeDeepening`, `RetrogradeAnalysis`
 - `SpragueGrundy`: takes `IImpartialGame`, `IRecurrence`; built from `Memoizer`, `MinimumExcludant`
 - `StochasticGame`: built from `MatrixGame`, `NormalFormGames`, `StochasticGameSolution`
 - `StochasticGameSolution`: part of `StochasticGame`

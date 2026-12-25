@@ -21,13 +21,17 @@ internal sealed record BacktrackingSearch : Concept
     // over dancing links chooses rows from the sparsest uncovered primary column, compiling the legal
     // choice and its undo into cover-and-restore. Backtrack is the general primitive; AlgorithmX is
     // the refined engine over ExactCover's problem model, and SudokuSolverBenchmarks exercises its
-    // ExactCover arm.
+    // ExactCover arm. CoverBacktracking is Backtrack given the same problems: it makes the choices
+    // Algorithm X makes, in the same order, without its links.
     public static SpecializationRecord ToExactCoverSearch { get; } = new(
         RelationshipEnd.Concept(typeof(BacktrackingSearch)),
         RelationshipEnd.Concept(typeof(ExactCoverSearch)),
         new SpecializationImplementations(
             [RelationshipEnd.LibraryType(typeof(Backtrack))],
-            [RelationshipEnd.LibraryType(typeof(AlgorithmX))]),
+            [
+                RelationshipEnd.LibraryType(typeof(AlgorithmX)),
+                RelationshipEnd.LibraryType(typeof(CoverBacktracking)),
+            ]),
         typeof(SudokuSolverBenchmarks),
         SpecializationKind.Refinement);
 

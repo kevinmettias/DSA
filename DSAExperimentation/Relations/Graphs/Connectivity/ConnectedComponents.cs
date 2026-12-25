@@ -17,6 +17,8 @@ namespace DSAExperimentation.Relations.Graphs.Connectivity;
 // overloads hand it default(StaticGraphSuccessors<...>) and the universe is enumerated into the
 // enumerable body. The vertex is TVertex : notnull, so the visited set is keyed by
 // EqualityComparer<TVertex>.Default with no box.
+//
+// EdgeUnions finds the same components without a walk, by uniting the two ends of every edge.
 /// <summary>Counts, or reduces one by one, the connected components of an undirected graph stored as symmetric adjacency.</summary>
 public static class ConnectedComponents
 {

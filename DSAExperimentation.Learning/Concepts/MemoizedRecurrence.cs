@@ -41,8 +41,10 @@ internal sealed record MemoizedRecurrence : Concept
 
     // The shortest-path alternative (ARCHITECTURE 21.4): the same optimum over a state space is
     // stated two ways - a state's result from its sub-states' results by a memoized recurrence, or
-    // the least cost from a source over weighted transitions by shortest-path relaxation. Neither
-    // builds on the other; ShortestPathHeuristicBenchmarks measures the refined engine's arms.
+    // the least cost from a source over weighted transitions by shortest-path relaxation. ShortestWalk
+    // is the recurrence asked for a path: a graph may have cycles and a recurrence may not, so its state
+    // is a vertex with the edges still allowed. ShortestPathHeuristicBenchmarks measures the refined
+    // engine's arms.
     public static SpecializationRecord ToShortestPathRelaxation { get; } = new(
         RelationshipEnd.Concept(typeof(MemoizedRecurrence)),
         RelationshipEnd.Concept(typeof(ShortestPathRelaxation)),
@@ -53,7 +55,10 @@ internal sealed record MemoizedRecurrence : Concept
                 RelationshipEnd.LibraryType(typeof(Tabulation)),
                 RelationshipEnd.LibraryType(typeof(RollingTabulation)),
             ],
-            [RelationshipEnd.LibraryType(typeof(ShortestPath))]),
+            [
+                RelationshipEnd.LibraryType(typeof(ShortestPath)),
+                RelationshipEnd.LibraryType(typeof(ShortestWalk)),
+            ]),
         typeof(ShortestPathHeuristicBenchmarks),
         SpecializationKind.AlternativeImplementation);
 
@@ -61,7 +66,8 @@ internal sealed record MemoizedRecurrence : Concept
     // space can be found exactly by evaluating each state's recurrence once, or by a best-bound-first
     // search with an admissible lower bound and an incumbent pruning partial states; the recurrence
     // is right for a small space, branch-and-bound for one too large to enumerate.
-    // EditDistanceBenchmarks exercises the recurrence side.
+    // ExhaustiveSearch takes the same rules with no bound and values each state once through Memoizer,
+    // so it says what the pruned search must find. EditDistanceBenchmarks exercises the recurrence side.
     public static SpecializationRecord ToBoundedOptimization { get; } = new(
         RelationshipEnd.Concept(typeof(MemoizedRecurrence)),
         RelationshipEnd.Concept(typeof(BoundedOptimization)),
@@ -72,7 +78,10 @@ internal sealed record MemoizedRecurrence : Concept
                 RelationshipEnd.LibraryType(typeof(Tabulation)),
                 RelationshipEnd.LibraryType(typeof(RollingTabulation)),
             ],
-            [RelationshipEnd.LibraryType(typeof(BranchAndBound))]),
+            [
+                RelationshipEnd.LibraryType(typeof(BranchAndBound)),
+                RelationshipEnd.LibraryType(typeof(ExhaustiveSearch)),
+            ]),
         typeof(EditDistanceBenchmarks),
         SpecializationKind.AlternativeImplementation);
 

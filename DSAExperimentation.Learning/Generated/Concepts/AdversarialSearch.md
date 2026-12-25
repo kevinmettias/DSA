@@ -239,7 +239,7 @@ transposition table, depth limit or static evaluation state. A sum adds only O(k
 - to: Retrograde analysis
 - kind: refinement
 - implementations realizing Adversarial search: `DSAExperimentation.Transitions.Games.Negamax`, `DSAExperimentation.Transitions.Games.AlphaBeta`
-- implementations realizing Retrograde analysis: `DSAExperimentation.Transitions.Games.RetrogradeAnalysis`
+- implementations realizing Retrograde analysis: `DSAExperimentation.Transitions.Games.RetrogradeAnalysis`, `DSAExperimentation.Transitions.Games.IterativeDeepening`
 - evidence: DSAExperimentation.Benchmarks.StrategySwaps.RetrogradeAnalysisBenchmarks
 
 ### The guarantee added

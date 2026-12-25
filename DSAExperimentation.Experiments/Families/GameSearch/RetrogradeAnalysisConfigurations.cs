@@ -3,9 +3,11 @@ using DSAExperimentation.Transitions.Games;
 
 namespace DSAExperimentation.Experiments.Families.GameSearch;
 
-// The retrograde-analysis experiment (program S; phase 5): one take-away game valued twice - with the predecessors laid
-// out by hand in two flat arrays, RetrogradeAnalysis's shipped form, and with each position's predecessors read from
-// the shared ReversedSuccessors over the game's moves and its numbered positions. The experiment has no generic
+// The retrograde-analysis experiment (program S; phase 5): one take-away game valued twice by one backward induction -
+// with the predecessors laid out in two flat arrays, RetrogradeAnalysis's shipped form, and with each position's
+// predecessors read from the shared ReversedSuccessors, both over the game's moves between position numbers. The first
+// keeps the name it was measured under, from when the solver laid the arrays out itself; CompressedPredecessors does it
+// now. The experiment has no generic
 // contract suite of its own; its harness tests hold the arms to one another, so both configurations are admitted to the
 // benchmark alone.
 /// <summary>The retrograde-analysis family's configurations and their solve strategies.</summary>
@@ -26,7 +28,7 @@ public static class RetrogradeAnalysisConfigurations
         static abstract SolvedGame Solve(TSelf strategy, TakeAwayGame game);
     }
 
-    /// <summary>The hand-laid predecessor arrays, the baseline.</summary>
+    /// <summary>The predecessors in two flat arrays, the baseline.</summary>
     /// <returns>The strategy value.</returns>
     [Configuration("HandLaidPredecessors", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Admitted, Benchmarked = true, Baseline = true, Reason = NoLawSuite)]
     public static HandLaidPredecessorsStrategy HandLaidPredecessors() => default;
@@ -36,7 +38,7 @@ public static class RetrogradeAnalysisConfigurations
     [Configuration("ReversedSuccessors", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Admitted, Benchmarked = true, Reason = NoLawSuite)]
     public static ReversedSuccessorsStrategy ReversedSuccessors() => default;
 
-    /// <summary>The hand-laid predecessor strategy.</summary>
+    /// <summary>The strategy that reads the predecessors from two flat arrays.</summary>
     public readonly struct HandLaidPredecessorsStrategy : IRetrogradeStrategy<HandLaidPredecessorsStrategy>
     {
         /// <inheritdoc/>

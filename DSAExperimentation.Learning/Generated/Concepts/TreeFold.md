@@ -232,7 +232,7 @@ child results.
 - to: Binary-tree fold
 - kind: refinement
 - implementations realizing Tree fold: `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Folding.TreeFold`
-- implementations realizing Binary-tree fold: `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Folding.BinarySlotFold`
+- implementations realizing Binary-tree fold: `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Folding.BinarySlotFold`, `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Folding.SlotTreeFold`
 - evidence: DSAExperimentation.Benchmarks.StrategySwaps.BinaryTreeFoldFormBenchmarks
 
 ### The guarantee added

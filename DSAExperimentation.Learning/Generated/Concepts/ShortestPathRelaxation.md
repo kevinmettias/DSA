@@ -249,7 +249,7 @@ instead of O(1). A* can save states explored, and the predecessor map for a path
 - to: Shortest-path relaxation
 - kind: alternative implementation
 - implementations realizing Memoized recurrence: `DSAExperimentation.Recursion.Recurrences.Memoizer`, `DSAExperimentation.Recursion.Recurrences.DenseMemoizer`, `DSAExperimentation.Recursion.Recurrences.Tabulation`, `DSAExperimentation.Recursion.Recurrences.RollingTabulation`
-- implementations realizing Shortest-path relaxation: `DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath`
+- implementations realizing Shortest-path relaxation: `DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath`, `DSAExperimentation.Recursion.Recurrences.ShortestWalk`
 - evidence: DSAExperimentation.Benchmarks.StrategySwaps.ShortestPathHeuristicBenchmarks
 
 ### The guarantee added
@@ -340,6 +340,7 @@ frontier and distance map over the same optimization.
 A type's line names the curation that claims it, the derived count of enrolled
 strategies whose code reaches it, or both.
 
+- `DSAExperimentation.Recursion.Recurrences.ShortestWalk` — reached by 0 enrolled strategies (derived)
 - `DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath` — named by the curated implementation relationship (DSAExperimentation/Relations/Graphs/ShortestPaths/ShortestPath.cs); reached by 26 enrolled strategies (derived)
 
 ## Experiments

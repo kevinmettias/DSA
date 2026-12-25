@@ -23,14 +23,15 @@ namespace DSAExperimentation.Recursion.BranchAndBound;
 // the incumbent is discarded, since it cannot improve on an equal objective either. The frontier is
 // any priority queue over ByPriorityOrder - the binary heap unless the caller chooses another - so a
 // state popped with the least bound is the next one a best-bound-first search takes.
+//
+// ExhaustiveSearch answers the same question over the same rules with nothing pruned, and is what this one's
+// answers are checked against.
 /// <summary>
 /// Minimizes an objective over a finite state space, pruning every state whose admissible bound
 /// cannot beat the best complete solution found.
 /// </summary>
 public static class BranchAndBound
 {
-    private const string IncompleteInitialSolutionMessage = "The initial solution the steps name is not complete.";
-
     /// <summary>Finds the complete state with the lowest objective reachable from a start state.</summary>
     /// <typeparam name="TState">The state type.</typeparam>
     /// <typeparam name="TScore">The objective's type, smaller being better.</typeparam>
@@ -98,7 +99,7 @@ public static class BranchAndBound
         where TRules : struct, IBranchAndBoundRules<TState, TScore>
     {
         QueueWorkspace.RequireEmptyFrontier(frontier.Count, nameof(frontier));
-        var seeded = Seeded<TState, TScore, TRules>(start, rules);
+        var seeded = Incumbent.At<TState, TScore, TRules>(start, rules);
         frontier.Push((start, rules.Bound(start)));
 
         return Drain<TState, TScore, TFrontier, TRules>(rules, frontier, seeded);
@@ -107,7 +108,7 @@ public static class BranchAndBound
     // Draws partial states lowest bound first, skipping any whose bound cannot beat the incumbent, keeping a
     // complete state that improves on it and expanding the rest.
     private static BranchAndBoundResult<TState, TScore> Drain<TState, TScore, TFrontier, TRules>(
-        TRules rules, TFrontier frontier, Incumbent<TState, TScore> best)
+        TRules rules, TFrontier frontier, BranchAndBoundResult<TState, TScore> best)
         where TState : notnull
         where TScore : IComparable<TScore>, IMinMaxValue<TScore>
         where TFrontier : class, IPriorityQueue<(TState State, TScore Bound), ByPriorityOrder<TState, TScore>>
@@ -122,7 +123,7 @@ public static class BranchAndBound
 
             if (rules.IsComplete(next.State))
             {
-                best = Kept<TState, TScore, TRules>(rules, next.State, best);
+                best = Incumbent.Better<TState, TScore, TRules>(rules, next.State, best);
                 continue;
             }
 
@@ -132,42 +133,6 @@ public static class BranchAndBound
             }
         }
 
-        return new BranchAndBoundResult<TState, TScore>(best.Found, best.Objective, best.Best);
+        return best;
     }
-
-    // The better of the incumbent and a complete state, which replaces it only when its objective is strictly lower.
-    private static Incumbent<TState, TScore> Kept<TState, TScore, TRules>(TRules rules, TState complete, Incumbent<TState, TScore> best)
-        where TScore : IComparable<TScore>, IMinMaxValue<TScore>
-        where TRules : struct, IBranchAndBoundRules<TState, TScore>
-    {
-        var objective = rules.Evaluate(complete);
-        var improves = objective.CompareTo(best.Objective) < 0;
-
-        return improves ? new Incumbent<TState, TScore>(objective, complete, true) : best;
-    }
-
-    // The incumbent the search starts from: the rules' initial solution when they name one, which must be
-    // complete; otherwise the objective type's maximum, with the start state standing in as the best until a
-    // complete one is found - the result's Solution is only meaningful when Found is true, so the placeholder
-    // is never read as an answer.
-    private static Incumbent<TState, TScore> Seeded<TState, TScore, TRules>(TState start, TRules rules)
-        where TState : notnull
-        where TScore : IComparable<TScore>, IMinMaxValue<TScore>
-        where TRules : struct, IBranchAndBoundRules<TState, TScore>
-    {
-        if (!rules.TryGetInitialSolution(out var initial))
-        {
-            return new(TScore.MaxValue, start, false);
-        }
-
-        if (!rules.IsComplete(initial))
-        {
-            throw new ArgumentException(IncompleteInitialSolutionMessage, nameof(rules));
-        }
-
-        return new(rules.Evaluate(initial), initial, true);
-    }
-
-    // The best complete state found so far and its objective; Best is only an answer when Found is true.
-    private readonly record struct Incumbent<TState, TScore>(TScore Objective, TState Best, bool Found);
 }

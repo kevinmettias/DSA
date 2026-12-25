@@ -30,15 +30,18 @@ internal sealed record DagFold : Concept
     // The memoized-recurrence representation (ARCHITECTURE 21.4): mathematically a recurrence's
     // sub-state dependency graph is evaluated like a DAG's nodes, once per state, and the memoized
     // recurrence presents that dependency evaluation through its recurrence interpreter and cache.
-    // The relationship is conceptual, not implementation composition: Memoizer writes its own
-    // recurrence walk and memo storage and does not reuse DagFold, and a generalized fold engine
-    // could implement some recurrences but demand-driven dependencies are not always enumerable
-    // before evaluation. ClimbingStairsBenchmarks exercises its MemoizedRecurrence arm.
+    // Of the two the recurrence is the wider: it may choose its next sub-state from an earlier one's
+    // answer, while a fold's children are listed before any is valued. So the fold is what can be built
+    // from the other, and RecurrenceFold is Memoizer given a fold; DagFold keeps a walk of its own,
+    // which is checked against it. ClimbingStairsBenchmarks exercises its MemoizedRecurrence arm.
     public static SpecializationRecord ToMemoizedRecurrence { get; } = new(
         RelationshipEnd.Concept(typeof(DagFold)),
         RelationshipEnd.Concept(typeof(MemoizedRecurrence)),
         new SpecializationImplementations(
-            [RelationshipEnd.LibraryType(typeof(DSAExperimentation.Relations.Graphs.Acyclic.Folding.DagFold))],
+            [
+                RelationshipEnd.LibraryType(typeof(DSAExperimentation.Relations.Graphs.Acyclic.Folding.DagFold)),
+                RelationshipEnd.LibraryType(typeof(RecurrenceFold)),
+            ],
             [
                 RelationshipEnd.LibraryType(typeof(Memoizer)),
                 RelationshipEnd.LibraryType(typeof(DenseMemoizer)),

@@ -21,6 +21,8 @@ namespace DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Foldi
 // and a shared vertex is folded once per path. A validated tree capability (IBinaryTree or ITreeTopology)
 // is the stronger composite guarantee where the caller has one; this engine keeps slot access apart so
 // it can also serve as a fold over a trusted tree whose slots are the only capability named.
+//
+// SlotTreeFold gives the same answers by handing TreeFold the slots, the empty ones included, as vertices.
 /// <summary>Folds a binary tree bottom-up, combining each node with its left and right results by name.</summary>
 public static class BinarySlotFold
 {

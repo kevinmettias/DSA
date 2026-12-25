@@ -37,12 +37,16 @@ internal sealed record TreeFold : Concept
 
     // The binary-tree fold as a library rung (program S, S5): arity bound to two positions, the children view
     // and the span algebra eliminated; its evidence is the fold-form experiment, whose slot arm now runs it.
+    // SlotTreeFold is TreeFold over the two positions themselves, each a child even where it is empty.
     public static SpecializationRecord ToBinaryTreeFold { get; } = new(
         RelationshipEnd.Concept(typeof(TreeFold)),
         RelationshipEnd.Concept(typeof(BinaryTreeFold)),
         new SpecializationImplementations(
             [RelationshipEnd.LibraryType(typeof(DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Folding.TreeFold))],
-            [RelationshipEnd.LibraryType(typeof(DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Folding.BinarySlotFold))]),
+            [
+                RelationshipEnd.LibraryType(typeof(DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Folding.BinarySlotFold)),
+                RelationshipEnd.LibraryType(typeof(DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Folding.SlotTreeFold)),
+            ]),
         typeof(DSAExperimentation.Benchmarks.StrategySwaps.BinaryTreeFoldFormBenchmarks),
         SpecializationKind.Refinement);
 

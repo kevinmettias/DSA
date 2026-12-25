@@ -194,7 +194,7 @@ probes or the O(1) auxiliary state.
 - from: Ordered set
 - to: Lower bound over a sorted array
 - kind: reduction
-- implementations realizing Ordered set: `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Search.Balanced.AvlTree`1`, `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Search.Balanced.Treap`1`, `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Search.Balanced.LeftLeaningRedBlackTree`1`
+- implementations realizing Ordered set: `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Search.Balanced.AvlTree`1`, `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Search.Balanced.Treap`1`, `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Search.Balanced.LeftLeaningRedBlackTree`1`, `DSAExperimentation.Products.Sequences.Sorted.SortedArraySet`1`
 - implementations realizing Lower bound over a sorted array: `DSAExperimentation.Products.Sequences.Searching.BinarySearch`
 - evidence: DSAExperimentation.Benchmarks.ProblemSolutions.ClosestNodesQueriesInABinarySearchTreeBenchmarks
 

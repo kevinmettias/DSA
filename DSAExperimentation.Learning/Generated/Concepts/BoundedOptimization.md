@@ -142,7 +142,7 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 - to: Bounded optimization
 - kind: alternative implementation
 - implementations realizing Memoized recurrence: `DSAExperimentation.Recursion.Recurrences.Memoizer`, `DSAExperimentation.Recursion.Recurrences.DenseMemoizer`, `DSAExperimentation.Recursion.Recurrences.Tabulation`, `DSAExperimentation.Recursion.Recurrences.RollingTabulation`
-- implementations realizing Bounded optimization: `DSAExperimentation.Recursion.BranchAndBound.BranchAndBound`
+- implementations realizing Bounded optimization: `DSAExperimentation.Recursion.BranchAndBound.BranchAndBound`, `DSAExperimentation.Recursion.BranchAndBound.ExhaustiveSearch`
 - evidence: DSAExperimentation.Benchmarks.ProblemSolutions.EditDistanceBenchmarks
 
 ### The guarantee added
@@ -248,6 +248,7 @@ A type's line names the curation that claims it, the derived count of enrolled
 strategies whose code reaches it, or both.
 
 - `DSAExperimentation.Recursion.BranchAndBound.BranchAndBound` — named by the curated implementation relationship (DSAExperimentation/Recursion/BranchAndBound/BranchAndBound.cs)
+- `DSAExperimentation.Recursion.BranchAndBound.ExhaustiveSearch` — reached by 0 enrolled strategies (derived)
 
 ## Experiments
 

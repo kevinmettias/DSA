@@ -39,6 +39,8 @@ namespace DSAExperimentation.Relations.Graphs.Connectivity;
 // every component not reachable from another node already listed, or that component is
 // silently absent from the result - there is no reverse-adjacency contract anywhere in
 // Graph/Contracts that could notice a missing one.
+//
+// CycleContraction finds the same components by uniting the vertices of each cycle its walk closes.
 /// <summary>Strongly connected components of a directed graph, by Tarjan's algorithm.</summary>
 public static partial class StronglyConnectedComponents
 {

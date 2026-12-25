@@ -219,9 +219,12 @@ IBinarySplit<TVertex>                              a full binary tree's two chil
   the reverse of `ISuccessors`, promising the view holds exactly the vertices whose successors
   include the vertex. [`ReversedSuccessors.cs`](DSAExperimentation/Relations/Graphs/ReversedSuccessors.cs)
   is its witness: built once from a forward successor value and a dense `IDenseVertices`, each
-  predecessor list laid out by the vertices' own indices. Three consumers read it in phase 2's
-  experiment arms beside their hand-built inversions (§21.6): `RetrogradeAnalysis.SolveByPredecessors`
-  over the game's moves and numbered positions, LC 2876's `CountVisitedNodesByReversedSuccessors` over
+  predecessor list laid out by the vertices' own indices.
+  [`CompressedPredecessors.cs`](DSAExperimentation/Relations/Graphs/Adjacency/CompressedPredecessors.cs) is a second,
+  laid out in two flat arrays. `RetrogradeAnalysis` works back along whichever it is given: `Solve` takes the
+  compressed one, `SolveByPredecessors` the reversed one, and a game that can work out its own takes neither.
+  Two more consumers read the reversed one in phase 2's
+  experiment arms beside their hand-built inversions (§21.6): LC 2876's `CountVisitedNodesByReversedSuccessors` over
   the existing adjacency topology and `FunctionalVertices`, and LC 2203's
   `MinimumWeightByReversedSuccessors`, whose `ReverseWeightedSuccessors` reads each backward edge's
   weight from the predecessor's own forward edges because the reverse view carries none. Each arm is

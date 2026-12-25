@@ -12,18 +12,27 @@ Only a test that puts another part in its place shows that.
 
 Each [specialization record](../Specializations/README.md), with the shortest way from one side's code to the other's.
 
-- The special one is built from the general one: 2
-- The general one is built from the special one: 1
+- The special one is built from the general one: 10
+- The general one is built from the special one: 2
 - Both are built from one part: 8
-- Written apart: 9
+- Written apart: 0
 
 ### The special one is built from the general one
 
+- [Adversarial search](../Concepts/AdversarialSearch.md) to [Retrograde analysis](../Concepts/RetrogradeAnalysis.md) (refinement): `IterativeDeepening` → `Negamax`
+- [Backtracking search](../Concepts/BacktrackingSearch.md) to [Exact cover search](../Concepts/ExactCoverSearch.md) (refinement): `CoverBacktracking` → `Backtrack`
+- [Equivalence partition](../Concepts/PartitionMaintenance.md) to [Connected components](../Concepts/ReachabilityComponents.md) (refinement): `EdgeUnions` → `DisjointSet`
+- [Equivalence partition](../Concepts/PartitionMaintenance.md) to [Strongly connected components](../Concepts/MutualReachabilityComponents.md) (refinement): `CycleContraction` → `DisjointSet`
 - [Memoized recurrence](../Concepts/MemoizedRecurrence.md) to [Adversarial search](../Concepts/AdversarialSearch.md) (composition): `Negamax` → `Memoizer`
+- [Memoized recurrence](../Concepts/MemoizedRecurrence.md) to [Bounded optimization](../Concepts/BoundedOptimization.md) (alternative implementation): `ExhaustiveSearch` → `Memoizer`
+- [Memoized recurrence](../Concepts/MemoizedRecurrence.md) to [Shortest-path relaxation](../Concepts/ShortestPathRelaxation.md) (alternative implementation): `ShortestWalk` → `Memoizer`
+- [Prefix key index](../Concepts/PrefixKeyIndex.md) to [Suffix text index](../Concepts/SuffixTextIndex.md) (refinement): `SuffixTrie` → `Relations/Graphs/Acyclic/Forests/Trees/Tries/Trie<TStore, TValue>`
+- [Tree fold](../Concepts/TreeFold.md) to [Binary-tree fold](../Concepts/BinaryTreeFold.md) (refinement): `SlotTreeFold` → `TreeFold`
 - [Tree fold](../Concepts/TreeFold.md) to [Range aggregation](../Concepts/RangeAggregation.md) (composition): `Relations/Graphs/Acyclic/Forests/Trees/Binary/Segment/SegmentTree<Element, TOperation>` → `Relations/Graphs/Acyclic/Forests/Trees/Binary/Segment/SegmentTree<Element, TUpdate, TOperation, TAction>` → `BinaryCutFold`
 
 ### The general one is built from the special one
 
+- [DAG fold](../Concepts/DagFold.md) to [Memoized recurrence](../Concepts/MemoizedRecurrence.md) (representation): `RecurrenceFold` → `Memoizer`
 - [Ordered set](../Concepts/OrderedSet.md) to [Lower bound over a sorted array](../Concepts/LowerBoundSearch.md) (reduction): `SortedArraySet` → `BinarySearch`
 
 ### Both are built from one part
@@ -37,18 +46,6 @@ Each [specialization record](../Specializations/README.md), with the shortest wa
 - [Priority queue](../Concepts/PriorityQueue.md) to [Binary heap](../Concepts/BinaryHeap.md) (representation): `QueueWorkspace`
 - [Range aggregation](../Concepts/RangeAggregation.md) to [Prefix difference](../Concepts/PrefixDifference.md) (refinement): `RangeBounds`
 
-### Written apart
-
-- [Adversarial search](../Concepts/AdversarialSearch.md) to [Retrograde analysis](../Concepts/RetrogradeAnalysis.md) (refinement)
-- [Backtracking search](../Concepts/BacktrackingSearch.md) to [Exact cover search](../Concepts/ExactCoverSearch.md) (refinement)
-- [DAG fold](../Concepts/DagFold.md) to [Memoized recurrence](../Concepts/MemoizedRecurrence.md) (representation)
-- [Equivalence partition](../Concepts/PartitionMaintenance.md) to [Connected components](../Concepts/ReachabilityComponents.md) (refinement)
-- [Equivalence partition](../Concepts/PartitionMaintenance.md) to [Strongly connected components](../Concepts/MutualReachabilityComponents.md) (refinement)
-- [Memoized recurrence](../Concepts/MemoizedRecurrence.md) to [Bounded optimization](../Concepts/BoundedOptimization.md) (alternative implementation)
-- [Memoized recurrence](../Concepts/MemoizedRecurrence.md) to [Shortest-path relaxation](../Concepts/ShortestPathRelaxation.md) (alternative implementation)
-- [Prefix key index](../Concepts/PrefixKeyIndex.md) to [Suffix text index](../Concepts/SuffixTextIndex.md) (refinement)
-- [Tree fold](../Concepts/TreeFold.md) to [Binary-tree fold](../Concepts/BinaryTreeFold.md) (refinement)
-
 ## The answers to one contract
 
 The types that can take each other's place, where at least two of them do work of their own: a loop or a recursion
@@ -56,7 +53,7 @@ in their own code. One of these is *together* with the others when it is built f
 another is built from too, and *apart* when it shares nothing. Apart is right where the ways are different ones. It is
 also what a copied loop looks like, so this is where to look for one.
 
-63 families: 102 types together, 98 apart.
+63 families: 104 types together, 98 apart.
 
 - `IWindowAggregate` (`IWindowAggregate<·>`): 0 together, 5 apart; apart `BoundedMonotonicWindow`, `HeapWindow`, `MonotonicDeque`, `ScanWindow`, `TwoStackWindow`
 - `ISuccessors` (`ISuccessors<int, OffsetChildren>`): 0 together, 5 apart; shared `FenwickForestLayout`; apart `AdjacencyArraySuccessors`, `CompressedSuccessors`, `HeapArraySuccessors`, `ParentArraySuccessors`, `SortedEdgeSuccessors`
@@ -93,7 +90,7 @@ also what a copied loop looks like, so this is where to look for one.
 - `ITimeVaryingField` (`ITimeVaryingField`): 0 together, 2 apart; apart `MapField`, `MassActionField`
 - `IPointAssignRangeQuery` (`IPointAssignRangeQuery<·>`): 2 together, 1 apart; shared `RangeBounds`, `Relations/Graphs/Acyclic/Forests/Trees/Binary/Segment/SegmentTree<Element, TUpdate, TOperation, TAction>`; apart `FoldedRange`
 - `IRangeQuery` (`IRangeQuery<·>`): 10 together, 1 apart; shared `RangeBounds`, `Relations/Graphs/Acyclic/Forests/Trees/Binary/Segment/SegmentTree<Element, TUpdate, TOperation, TAction>`; apart `FoldedRange`
-- `ICountingSubstringIndex` (`ICountingSubstringIndex`): 3 together, 1 apart; shared `SearchRange`, `SuffixArray`; apart `SuffixAutomaton`
+- `ICountingSubstringIndex` (`ICountingSubstringIndex`): 4 together, 1 apart; shared `SearchRange`, `SuffixArray`, `TrieWalk`; apart `SuffixAutomaton`
 - `IHeapMaintenance` (`IHeapMaintenance`): 3 together, 1 apart; shared `HeapChildren`; apart `WalkSift`
 - `IRemovableOrderedSet` (`IRemovableOrderedSet<·>`): 3 together, 1 apart; shared `LeftLeaningLinks`, `PriorityLinks`, `SearchTreeDescent`, `SearchTreeExtremes`, `SearchTreeRotator`; apart `SkipList`
 - `IPriorityQueue` (`IPriorityQueue<·, ·>`): 10 together, 1 apart; shared `HeapArrayIndex`, `HeapArray`, `HeapShape`, `MeldedTree`, `QueueWorkspace`; apart `BucketQueue`
@@ -106,7 +103,7 @@ also what a copied loop looks like, so this is where to look for one.
 - `IRangeAddRangeQuery` (`IRangeAddRangeQuery<·>`): 3 together, 0 apart; shared `RangeBounds`
 - `IRectangleQuery` (`IRectangleQuery<·>`): 6 together, 0 apart; shared `MatrixShape`
 - `ICommonPrefixQueries` (`ICommonPrefixQueries`): 2 together, 0 apart; shared `RangeBounds`
-- `ILocatingSubstringIndex` (`ILocatingSubstringIndex`): 3 together, 0 apart; shared `SearchRange`, `SuffixArray`
+- `ILocatingSubstringIndex` (`ILocatingSubstringIndex`): 4 together, 0 apart; shared `SearchRange`, `SuffixArray`, `TrieWalk`
 - `ILowestCommonAncestors` (`ILowestCommonAncestors`): 3 together, 0 apart; shared `PreOrderTour`, `TourDepths`
 - `ICompleteTreeHeap` (`ICompleteTreeHeap<·, ·, BinaryHeapIndex>`): 2 together, 0 apart; shared `QueueWorkspace`
 - `IRegex` (`IRegex`): 2 together, 0 apart; shared `RegexNode`

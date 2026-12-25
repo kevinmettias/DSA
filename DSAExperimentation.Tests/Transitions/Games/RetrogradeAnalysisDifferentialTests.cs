@@ -25,11 +25,15 @@ public sealed partial class RetrogradeAnalysisDifferentialTests
             var expected = FixedPointOutcomes(edges);
             var solved = RetrogradeAnalysis.Solve<TokenGraphGame, int>(game);
             var byPredecessors = RetrogradeAnalysis.SolveByPredecessors<TokenGraphGame, int>(game);
+            var deepened = IterativeDeepening.Solve<TokenGraphGame, int>(game);
 
             for (var position = 0; position < edges.Length; position++)
             {
                 Assert.Equal(expected[position], solved.OutcomeOf(position));
                 Assert.Equal(expected[position], byPredecessors.OutcomeOf(position));
+                Assert.Equal(expected[position], deepened.OutcomeOf(position));
+                Assert.Equal(solved.MovesToEnd(position), byPredecessors.MovesToEnd(position));
+                Assert.Equal(solved.MovesToEnd(position), deepened.MovesToEnd(position));
             }
         }
     }

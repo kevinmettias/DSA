@@ -1,4 +1,6 @@
+using System.Text.RegularExpressions;
 using DSAExperimentation.Learning.Library;
+using DSAExperimentation.Learning.Model;
 using DSAExperimentation.Learning.Pages;
 using DSAExperimentation.Operations.Monoids;
 using DSAExperimentation.Recursion.Recurrences;
@@ -9,6 +11,7 @@ using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Heaps;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Heaps;
 using DSAExperimentation.Relations.Graphs.Adjacency;
+using DSAExperimentation.Relations.Graphs.Connectivity;
 using DSAExperimentation.Relations.Graphs.Reducing;
 using DSAExperimentation.Relations.Graphs.ShortestPaths;
 using DSAExperimentation.Transitions.Games;
@@ -17,22 +20,6 @@ namespace DSAExperimentation.Learning.Tests.Library;
 
 public sealed class LibraryPagesTests
 {
-    // The special cases that share no code with their general case. Each is there because nobody has built it from the
-    // general one yet, or because it is a different method for the same answers. Whoever builds one of them takes it off this
-    // list, and a new record that is written apart has to be put on it.
-    private static readonly string[] WrittenApart =
-    [
-        "AdversarialSearch to RetrogradeAnalysis",
-        "BacktrackingSearch to ExactCoverSearch",
-        "DagFold to MemoizedRecurrence",
-        "MemoizedRecurrence to BoundedOptimization",
-        "MemoizedRecurrence to ShortestPathRelaxation",
-        "PartitionMaintenance to MutualReachabilityComponents",
-        "PartitionMaintenance to ReachabilityComponents",
-        "PrefixKeyIndex to SuffixTextIndex",
-        "TreeFold to BinaryTreeFold",
-    ];
-
     private static readonly Lazy<LibraryMap> Map = new(() => LibraryMap.Read(typeof(Reduce).Assembly));
     private static readonly Lazy<IReadOnlyList<GeneratedPage>> Pages = new(() => LibraryPages.Render(TestRepository.Root()));
 
@@ -85,14 +72,33 @@ public sealed class LibraryPagesTests
         Assert.Equal("IEdges<·, ·>", TypeText.Written(typeof(IEdges<,>)));
     }
 
+    // A new record whose two sides share nothing needs the special case built once from the general one, slowly if need be:
+    // that is what says which strategy the general one is given, and what the fast version is checked against.
     [Fact]
-    public void SpecialCases_WrittenApartFromTheirGeneralCase_AreTheListedOnes() =>
-        Assert.Equal(
-            WrittenApart,
-            SpecializationIndex.Records()
-                .Where(record => DerivationPage.LinkOf(Map.Value, record).Kind == DerivationPage.LinkKind.Apart)
-                .Select(record => $"{record.From.Type.Name} to {record.To.Type.Name}")
-                .Order(StringComparer.Ordinal));
+    public void SpecialCases_AllShareCodeWithTheirGeneralCase() =>
+        Assert.Empty(SpecializationIndex.Records()
+            .Where(record => DerivationPage.LinkOf(Map.Value, record).Kind == DerivationPage.LinkKind.Apart)
+            .Select(record => $"{record.From.Type.Name} to {record.To.Type.Name}"));
+
+    // The version built from the other side is worth having only while a test holds the dedicated ones to it, so for each
+    // pair there is a test file that names both, or a family's list of configurations, which one law suite runs.
+    [Fact]
+    public void SpecialCases_BuiltFromTheGeneralCase_AreTestedBesideTheDedicatedVersions()
+    {
+        string[] tests =
+        [
+            .. Directory.EnumerateFiles(TestRepository.FolderOf("DSAExperimentation.Tests"), "*.cs", SearchOption.AllDirectories)
+                .Concat(Directory.EnumerateFiles(
+                    TestRepository.FolderOf("DSAExperimentation.Experiments"), "*Configurations.cs", SearchOption.AllDirectories))
+                .Select(File.ReadAllText),
+        ];
+        var pairs = SpecializationIndex.Records().SelectMany(DerivedAndDedicated).Distinct().ToList();
+
+        Assert.Contains((typeof(EdgeUnions), typeof(ConnectedComponents)), pairs);
+        Assert.Empty(pairs
+            .Where(pair => !tests.Any(test => Names(test, pair.Derived) && Names(test, pair.Dedicated)))
+            .Select(pair => $"{pair.Derived.Name} and {pair.Dedicated.Name}"));
+    }
 
     // A search of a game tree is a recurrence over its positions that remembers its answers, and not the other way round.
     [Fact]
@@ -118,6 +124,37 @@ public sealed class LibraryPagesTests
         Assert.True(Of(typeof(QuickFind)).Repeats);
         Assert.True(Of(typeof(LeftistHeap<,>)).Repeats);
         Assert.False(Of(typeof(DaryHeap<,,,>)).Repeats);
+    }
+
+    // On the side that is built from the other: each version that is, beside each that is not.
+    private static IEnumerable<(Type Derived, Type Dedicated)> DerivedAndDedicated(SpecializationRecord record)
+    {
+        var (general, special) = (LibraryTypes(record.FromImplementations), LibraryTypes(record.ToImplementations));
+
+        return DerivationPage.LinkOf(Map.Value, record).Kind switch
+        {
+            DerivationPage.LinkKind.SpecialUsesGeneral => Pairs(special, general),
+            DerivationPage.LinkKind.GeneralUsesSpecial => Pairs(general, special),
+            _ => [],
+        };
+    }
+
+    private static IEnumerable<(Type Derived, Type Dedicated)> Pairs(List<Type> side, List<Type> other)
+    {
+        var derived = side.Where(type => other.Exists(part => Derivation.Way(Map.Value, type, part) is not null)).ToList();
+
+        return derived.SelectMany(_ => side.Except(derived), (built, dedicated) => (built, dedicated));
+    }
+
+    private static List<Type> LibraryTypes(IReadOnlyList<RelationshipEnd> ends) =>
+        [.. ends.Where(end => end.Kind == RelationshipEndKind.LibraryType).Select(end => end.Type)];
+
+    // Looking for the letters first leaves the slower question, whether they are a whole word, to the few files that have them.
+    private static bool Names(string source, Type type)
+    {
+        var name = type.Name.Split('`')[0];
+
+        return source.Contains(name, StringComparison.Ordinal) && Regex.IsMatch(source, $@"\b{name}\b");
     }
 
     private static LibraryType Of(Type type) => Map.Value.Types.Single(entry => entry.Type == type);

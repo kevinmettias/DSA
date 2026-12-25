@@ -194,11 +194,11 @@ public sealed class ConceptSemanticGuardsTests
             "MemoizedRecurrence.md");
         var conceptText = File.ReadAllText(conceptPath);
 
-        Assert.Contains("conceptual relationship is a representation, not code composition", memoizerSource, StringComparison.Ordinal);
-        Assert.Contains("does not reuse its engine", memoizerSource, StringComparison.Ordinal);
-        Assert.Contains("contextual successor witnesses", memoizerSource, StringComparison.Ordinal);
-        Assert.Contains("demand-driven recurrences", memoizerSource, StringComparison.Ordinal);
+        Assert.Contains("FoldRecurrence states any fold as a recurrence", memoizerSource, StringComparison.Ordinal);
+        Assert.Contains("a recurrence may look at one result before it knows which state to ask for next", memoizerSource, StringComparison.Ordinal);
+        Assert.DoesNotContain("DagFold.Fold", memoizerSource, StringComparison.Ordinal);
         Assert.Contains("not implementation composition", conceptText, StringComparison.Ordinal);
+        Assert.Contains("`RecurrenceFold`", conceptText, StringComparison.Ordinal);
         Assert.Contains("Demand-driven recurrences", conceptText, StringComparison.Ordinal);
 
         Assert.Contains(

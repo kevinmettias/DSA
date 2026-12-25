@@ -10,26 +10,33 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 
 [Recursion/Backtracking](../../../DSAExperimentation/Recursion/Backtracking)
 
-- `Backtrack`: takes `IBacktrackingRules`; built from `BacktrackingSteps`
+- `Backtrack`: takes `IBacktrackingRules`; built from `BacktrackingSteps`; part of `CoverBacktracking`
 - `BacktrackingSteps`: answers `IBacktrackingRules`; part of `Backtrack`
+- `CoverBacktracking`: takes `ICoverVisitor`, `IExactCoverProblem`; built from `Backtrack`, `PartialCover`
 - `IBacktrackingRules`
+- `PartialCover`: takes `ICoverVisitor`, `IExactCoverProblem`; part of `CoverBacktracking`
 
 ## Recursion/BranchAndBound
 
 [Recursion/BranchAndBound](../../../DSAExperimentation/Recursion/BranchAndBound)
 
-- `BranchAndBound`: takes `IBranchAndBoundRules`, `IPriorityQueue`; built from `BranchAndBoundResult`, `BranchAndBoundSteps`, `ByPriorityOrder`, `Heap`, `QueueWorkspace`
-- `BranchAndBoundResult`: part of `BranchAndBound`
-- `BranchAndBoundSteps`: answers `IBranchAndBoundRules`; part of `BranchAndBound`
+- `BranchAndBound`: takes `IBranchAndBoundRules`, `IPriorityQueue`; built from `BranchAndBoundResult`, `BranchAndBoundSteps`, `ByPriorityOrder`, `Heap`, `Incumbent`, `QueueWorkspace`
+- `BranchAndBoundResult`: part of `BranchAndBound`, `ExhaustiveSearch`, `Incumbent`
+- `BranchAndBoundSteps`: answers `IBranchAndBoundRules`; part of `BranchAndBound`, `ExhaustiveSearch`
+- `ExhaustiveSearch`: takes `IBranchAndBoundRules`, `IRecurrence`; built from `BranchAndBoundResult`, `BranchAndBoundSteps`, `Incumbent`, `Memoizer`
 - `IBranchAndBoundRules`
+- `Incumbent`: takes `IBranchAndBoundRules`; built from `BranchAndBoundResult`; part of `BranchAndBound`, `ExhaustiveSearch`
 
 ## Recursion/Recurrences
 
 [Recursion/Recurrences](../../../DSAExperimentation/Recursion/Recurrences)
 
-- `DenseMemoizer`: takes `IRecurrence`
+- `DenseMemoizer`: built from `DenseRangeVertices`, `DenseVertexMap`, `Memoizer`
+- `FoldRecurrence`: answers `IRecurrence`; takes `IChildren`, `IFoldAlgebra`, `ISuccessors`; part of `RecurrenceFold`
 - `IRecurrence`
-- `Memoizer`: takes `IPropertyMap`, `IRecurrence`; part of `Negamax`, `SpragueGrundy`
+- `Memoizer`: takes `IPropertyMap`, `IRecurrence`; built from `Relations/Graphs/Properties/HashVertexMap<TVertex, TValue>`; part of `DenseMemoizer`, `ExhaustiveSearch`, `Negamax`, `RecurrenceFold`, `ShortestWalk`, `SpragueGrundy`
+- `RecurrenceFold`: takes `IChildren`, `IDagSuccessors`, `IFoldAlgebra`; built from `FoldRecurrence`, `Memoizer`
 - `RollingTabulation`: takes `IRecurrence`
+- `ShortestWalk`: takes `IEdges`, `IRecurrence`, `IWeightedSuccessors`; built from `Memoizer`
 - `Tabulation`: takes `IRecurrence`
 

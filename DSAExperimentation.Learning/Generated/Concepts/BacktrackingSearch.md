@@ -149,7 +149,7 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 - to: Exact cover search
 - kind: refinement
 - implementations realizing Backtracking search: `DSAExperimentation.Recursion.Backtracking.Backtrack`
-- implementations realizing Exact cover search: `DSAExperimentation.Relations.Constraints.ExactCovers.AlgorithmX`
+- implementations realizing Exact cover search: `DSAExperimentation.Relations.Constraints.ExactCovers.AlgorithmX`, `DSAExperimentation.Recursion.Backtracking.CoverBacktracking`
 - evidence: DSAExperimentation.Benchmarks.ProblemSolutions.SudokuSolverBenchmarks
 
 ### The guarantee added
@@ -240,7 +240,7 @@ what the index derives from the code about it: the library types declaring it am
 interfaces, and the contracts that refine it.
 
 - `DSAExperimentation.Recursion.Backtracking.IBacktrackingRules`2` — stated in `DSAExperimentation/Recursion/Backtracking/IBacktrackingRules.cs`
-  - implemented by `DSAExperimentation.Recursion.Backtracking.BacktrackingSteps`2`
+  - implemented by `DSAExperimentation.Recursion.Backtracking.BacktrackingSteps`2`, `DSAExperimentation.Recursion.Backtracking.CoverBacktracking+Rules`1`
   - refined by none declared
 
 ## Implementations

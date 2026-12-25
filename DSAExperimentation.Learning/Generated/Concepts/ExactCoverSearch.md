@@ -148,7 +148,7 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 - to: Exact cover search
 - kind: refinement
 - implementations realizing Backtracking search: `DSAExperimentation.Recursion.Backtracking.Backtrack`
-- implementations realizing Exact cover search: `DSAExperimentation.Relations.Constraints.ExactCovers.AlgorithmX`
+- implementations realizing Exact cover search: `DSAExperimentation.Relations.Constraints.ExactCovers.AlgorithmX`, `DSAExperimentation.Recursion.Backtracking.CoverBacktracking`
 - evidence: DSAExperimentation.Benchmarks.ProblemSolutions.SudokuSolverBenchmarks
 
 ### The guarantee added
@@ -237,6 +237,7 @@ the recursion's span.
 A type's line names the curation that claims it, the derived count of enrolled
 strategies whose code reaches it, or both.
 
+- `DSAExperimentation.Recursion.Backtracking.CoverBacktracking` — reached by 0 enrolled strategies (derived)
 - `DSAExperimentation.Relations.Constraints.ExactCovers.AlgorithmX` — named by the curated implementation relationship (DSAExperimentation/Relations/Constraints/ExactCovers/AlgorithmX.cs); reached by 3 enrolled strategies (derived)
 
 ## Experiments

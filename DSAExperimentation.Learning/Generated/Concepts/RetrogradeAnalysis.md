@@ -138,7 +138,7 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 - to: Retrograde analysis
 - kind: refinement
 - implementations realizing Adversarial search: `DSAExperimentation.Transitions.Games.Negamax`, `DSAExperimentation.Transitions.Games.AlphaBeta`
-- implementations realizing Retrograde analysis: `DSAExperimentation.Transitions.Games.RetrogradeAnalysis`
+- implementations realizing Retrograde analysis: `DSAExperimentation.Transitions.Games.RetrogradeAnalysis`, `DSAExperimentation.Transitions.Games.IterativeDeepening`
 - evidence: DSAExperimentation.Benchmarks.StrategySwaps.RetrogradeAnalysisBenchmarks
 
 ### The guarantee added
@@ -221,6 +221,7 @@ queries cost O(1) instead of a search.
 A type's line names the curation that claims it, the derived count of enrolled
 strategies whose code reaches it, or both.
 
+- `DSAExperimentation.Transitions.Games.IterativeDeepening` — reached by 0 enrolled strategies (derived)
 - `DSAExperimentation.Transitions.Games.RetrogradeAnalysis` — named by the curated implementation relationship (DSAExperimentation/Transitions/Games/RetrogradeAnalysis.cs); reached by 1 enrolled strategies (derived)
 
 ## Experiments

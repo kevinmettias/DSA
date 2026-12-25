@@ -31,6 +31,7 @@ public sealed partial class BranchAndBoundDifferentialTests
 
             Assert.Equal(expected.HasValue, result.Found);
             Assert.Equal(expected ?? 0, -result.Objective);
+            Assert.Equal(result.Objective, ExhaustiveSearch.Search((Index: 0, Weight: 0, Value: 0), Knapsack(items, capacity)).Objective);
         }
     }
 

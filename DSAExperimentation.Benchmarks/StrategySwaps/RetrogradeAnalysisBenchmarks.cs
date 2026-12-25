@@ -4,10 +4,10 @@ using DSAExperimentation.Transitions.Games;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
 
-// One take-away game valued twice: with the predecessors laid out by hand in two flat arrays, which
-// is RetrogradeAnalysis's shipped form, and with each position's predecessors read from the shared
-// ReversedSuccessors over the game's moves and its numbered positions. The game is built in setup,
-// so the row is what the two reverse relations cost and nothing else.
+// One take-away game valued twice by one backward induction: with the predecessors in two flat
+// arrays, which is RetrogradeAnalysis's shipped form, and with each position's predecessors read from
+// the shared ReversedSuccessors. The game is built in setup, so the row is what the two reverse
+// relations cost and nothing else.
 // Its arms are generated from RetrogradeAnalysisConfigurations (phase 5): one per configuration declared
 // benchmarked, each Arm over the solve strategy, the declared baseline marked so; this class keeps the game.
 [ArmConfigurations(typeof(RetrogradeAnalysisConfigurations))]

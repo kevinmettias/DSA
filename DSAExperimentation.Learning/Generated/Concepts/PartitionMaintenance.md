@@ -148,7 +148,7 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 - to: Connected components
 - kind: refinement
 - implementations realizing Equivalence partition: `DSAExperimentation.Relations.Graphs.Acyclic.Forests.DisjointSets.DisjointSet`, `DSAExperimentation.Relations.Graphs.Acyclic.Forests.DisjointSets.KeyedDisjointSet`1`
-- implementations realizing Connected components: `DSAExperimentation.Relations.Graphs.Connectivity.ConnectedComponents`
+- implementations realizing Connected components: `DSAExperimentation.Relations.Graphs.Connectivity.ConnectedComponents`, `DSAExperimentation.Relations.Graphs.Connectivity.EdgeUnions`
 - evidence: DSAExperimentation.Benchmarks.StrategySwaps.ConnectedComponentsOrderBenchmarks
 
 ### The guarantee added
@@ -234,7 +234,7 @@ discovers them.
 - to: Strongly connected components
 - kind: refinement
 - implementations realizing Equivalence partition: `DSAExperimentation.Relations.Graphs.Acyclic.Forests.DisjointSets.DisjointSet`, `DSAExperimentation.Relations.Graphs.Acyclic.Forests.DisjointSets.KeyedDisjointSet`1`
-- implementations realizing Strongly connected components: `DSAExperimentation.Relations.Graphs.Connectivity.StronglyConnectedComponents`
+- implementations realizing Strongly connected components: `DSAExperimentation.Relations.Graphs.Connectivity.StronglyConnectedComponents`, `DSAExperimentation.Relations.Graphs.Connectivity.CycleContraction`
 - evidence: DSAExperimentation.Benchmarks.ProblemSolutions.LongestCycleInAGraphBenchmarks
 
 ### The guarantee added

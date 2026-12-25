@@ -21,7 +21,8 @@ internal sealed record AdversarialSearch : Concept
     // backward from the positions the rules decide, giving every position's outcome and best-play
     // length before play begins and classifying cycles as draws. Negamax and AlphaBeta are the forward
     // search's implementations; RetrogradeAnalysis is the refined engine, and
-    // RetrogradeAnalysisBenchmarks is its evidence.
+    // RetrogradeAnalysisBenchmarks is its evidence. IterativeDeepening is the way from one to the
+    // other: Negamax under a growing move limit, which RetrogradeAnalysis is checked against.
     public static SpecializationRecord ToRetrogradeAnalysis { get; } = new(
         RelationshipEnd.Concept(typeof(AdversarialSearch)),
         RelationshipEnd.Concept(typeof(DSAExperimentation.Learning.Concepts.RetrogradeAnalysis)),
@@ -30,7 +31,10 @@ internal sealed record AdversarialSearch : Concept
                 RelationshipEnd.LibraryType(typeof(Negamax)),
                 RelationshipEnd.LibraryType(typeof(AlphaBeta)),
             ],
-            [RelationshipEnd.LibraryType(typeof(DSAExperimentation.Transitions.Games.RetrogradeAnalysis))]),
+            [
+                RelationshipEnd.LibraryType(typeof(DSAExperimentation.Transitions.Games.RetrogradeAnalysis)),
+                RelationshipEnd.LibraryType(typeof(IterativeDeepening)),
+            ]),
         typeof(RetrogradeAnalysisBenchmarks),
         SpecializationKind.Refinement);
 

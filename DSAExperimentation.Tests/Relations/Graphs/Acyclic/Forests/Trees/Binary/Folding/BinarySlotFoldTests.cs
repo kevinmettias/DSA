@@ -14,6 +14,7 @@ public sealed partial class BinarySlotFoldTests
     private const int Seed = 2026;
     private const int Trees = 300;
     private const int MostNodes = 40;
+    private const int DeepTree = 200_000;
 
     [Fact]
     public void RandomTrees_HeightAndSize_AgreeWithTheTreeFold()
@@ -43,12 +44,38 @@ public sealed partial class BinarySlotFoldTests
         {
             var root = RandomTree(random);
             Assert.Equal(HandShape(root), Fold<Shape, string>(root));
+            Assert.Equal(HandShape(root), FoldOverSlots<Shape, string>(root));
+            Assert.Equal(HandShape(root), FoldOverSlotsIteratively<Shape, string>(root));
         }
 
         var leftOnly = new BinaryTreeNode<int>(1) { Left = new BinaryTreeNode<int>(2) };
         var rightOnly = new BinaryTreeNode<int>(1) { Right = new BinaryTreeNode<int>(2) };
         Assert.NotEqual(Fold<Shape, string>(leftOnly), Fold<Shape, string>(rightOnly));
     }
+
+    // The fold over the slots takes the tree fold's iterative evaluation, which a recursion of its own would not.
+    [Fact]
+    public void FoldIteratively_ATreeTooDeepForTheCallStack_IsFolded()
+    {
+        var root = new BinaryTreeNode<int>(0);
+        var deepest = root;
+
+        for (var depth = 1; depth < DeepTree; depth++)
+        {
+            deepest.Right = new BinaryTreeNode<int>(depth);
+            deepest = deepest.Right;
+        }
+
+        Assert.Equal(DeepTree, FoldOverSlotsIteratively<Size, int>(root));
+    }
+
+    private static TResult FoldOverSlots<TAlgebra, TResult>(BinaryTreeNode<int> root)
+        where TAlgebra : struct, IBinarySlotFoldAlgebra<BinaryTreeNode<int>, TResult> =>
+        SlotTreeFold.Fold<BinaryTreeSlotsSource<int>, BinaryTreeNode<int>, BinaryTreeSlots<int>, TAlgebra, TResult>(default, root);
+
+    private static TResult FoldOverSlotsIteratively<TAlgebra, TResult>(BinaryTreeNode<int> root)
+        where TAlgebra : struct, IBinarySlotFoldAlgebra<BinaryTreeNode<int>, TResult> =>
+        SlotTreeFold.FoldIteratively<BinaryTreeSlotsSource<int>, BinaryTreeNode<int>, BinaryTreeSlots<int>, TAlgebra, TResult>(default, root);
 
     private static TResult Fold<TAlgebra, TResult>(BinaryTreeNode<int> root)
         where TAlgebra : struct, IBinarySlotFoldAlgebra<BinaryTreeNode<int>, TResult> =>

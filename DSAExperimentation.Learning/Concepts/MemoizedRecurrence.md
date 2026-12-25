@@ -142,7 +142,9 @@ the recurrence defines, which is a DAG when the recurrence is well-founded. Memo
 presents that DAG dependency evaluation through a recurrence interpreter and a cache: every reached
 state is combined once from its sub-states' results and remembered. The relationship is conceptual,
 not implementation composition: `Memoizer` and the other recurrence engines write their own
-interpreter and memo storage and do not reuse `DagFold`.
+interpreter and memo storage and do not reuse `DagFold`. What can be built is the other direction.
+`FoldRecurrence` states any fold as a recurrence, so every recurrence engine evaluates it, and
+`RecurrenceFold` is the memoized one; `DagFold`'s own walk is checked against it.
 
 ### The state and operations removed
 

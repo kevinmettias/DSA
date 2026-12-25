@@ -1,5 +1,6 @@
 using System.Numerics;
 using DSAExperimentation.Recursion.Recurrences;
+using DSAExperimentation.Relations.Maps;
 
 namespace DSAExperimentation.Transitions.Games;
 
@@ -25,6 +26,22 @@ public static class Negamax
         where TState : notnull
         where TScore : INumber<TScore>
         => Memoizer.Memoize(start, new BestReply<TGame, TState, TScore>(game));
+
+    /// <summary>Finds the value of a position, keeping every position's value in the caller's memo.</summary>
+    /// <typeparam name="TGame">The game's rules.</typeparam>
+    /// <typeparam name="TState">A position, with the player to move implied.</typeparam>
+    /// <typeparam name="TScore">The type of a value.</typeparam>
+    /// <typeparam name="TMemo">The memo.</typeparam>
+    /// <param name="game">The game's rules, carrying the problem's input.</param>
+    /// <param name="start">The position to value.</param>
+    /// <param name="memo">Empty, or filled by earlier calls for this same game, whose values are used again.</param>
+    /// <returns>The value of <paramref name="start"/> to the player to move.</returns>
+    public static TScore Value<TGame, TState, TScore, TMemo>(TGame game, TState start, TMemo memo)
+        where TGame : struct, IAlternatingGame<TState, TScore>
+        where TState : notnull
+        where TScore : INumber<TScore>
+        where TMemo : struct, IPropertyMap<TState, TScore>
+        => Memoizer.Memoize(start, new BestReply<TGame, TState, TScore>(game), memo);
 
     /// <summary>
     /// Finds a position's value to the player to move by plain negamax to a fixed depth, every move

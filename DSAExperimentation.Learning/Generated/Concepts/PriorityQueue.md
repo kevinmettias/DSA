@@ -69,7 +69,7 @@ the storage (`IIndexedBuffer` - growable, fixed or segmented) and the maintenanc
 (`IHeapMaintenance` - the swap, hole and bottom-up sifts and the general top-down walk), each a struct
 type argument. `DaryHeap` is that composition with the maintenance bound to the swap sift. Beside the
 array heaps sit the linked heaps (`PairingHeap`, `LeftistHeap`, `SkewHeap`), which add meld
-(`IMeldablePriorityQueue`), and the keyed queues (`IndexedHeap`, `KeyedIndexedHeap`), which hold each key
+(`IMeldablePriorityQueue`), and the keyed queues (`IndexedHeap`, `ComposedIndexedHeap`), which hold each key
 once and change its priority in place (`IIndexedPriorityQueue`). One contract suite holds every
 implementation to the queue's laws.
 

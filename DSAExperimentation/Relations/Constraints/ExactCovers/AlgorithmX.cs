@@ -21,6 +21,8 @@ namespace DSAExperimentation.Relations.Constraints.ExactCovers;
 // on a problem with such rows it does not enumerate every row set ExactCover.IsCover accepts: each
 // cover it reports is one the rule accepts, and it counts at most as many (P2.161, P2.162). An
 // exhaustive enumeration that adds the optional rows is a recorded future experiment.
+//
+// CoverBacktracking reaches the same covers in the same order as plain backtracking over the rows chosen so far.
 /// <summary>Finds exact covers by Knuth's Algorithm X over dancing links.</summary>
 public static class AlgorithmX
 {

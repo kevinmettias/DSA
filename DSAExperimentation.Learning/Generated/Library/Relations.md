@@ -103,7 +103,7 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 - `ArrayWeights`: answers `IWeightMatrix`; part of `ComplexElimination`, `DenseMap`, `KalmanFilter`, `MatrixProduct`, `MolecularVibrations`, `StoneVonNeumann`, `SymmetryAdaptedLinearCombination`, `WeightedTransducer`
 - `Bisimulation`: built from `SetGraph`
 - `CycleDetection`: takes `ITrySuccessor`
-- `DenseRangeVertices`: answers `IDenseVertices`; part of `BidirectionalWeightedSearch`, `BinaryTreeFormVertices`, `DeadlockDetection`, `HopDistanceReadings`, `ParentArrayVertices`, `ReactionNetworkCrownLaws`, `ReweightedDistances`, `SimplePathsByLength`
+- `DenseRangeVertices`: answers `IDenseVertices`; part of `BidirectionalWeightedSearch`, `BinaryTreeFormVertices`, `DeadlockDetection`, `DenseMemoizer`, `HopDistanceReadings`, `ParentArrayVertices`, `ReactionNetworkCrownLaws`, `RetrogradeAnalysis`, `ReweightedDistances`, `SimplePathsByLength`
 - `DenseWeights`: answers `IWeightedSuccessors`; takes `IWeightMatrix`; built from `MatrixRow`; part of `DenseMap`, `MarkovChains`, `MatrixProduct`, `WeightedStep`
 - `EdgeTargets`: answers `IChildren`; takes `IEdges`; part of `EdgeTopologyAsGraphTopology`, `WeightedSuccessorsAsSuccessors`
 - `EdgeTopologyAsGraphTopology`: answers `IGraphTopology`; takes `IEdgeTopology`, `IEdges`; built from `EdgeTargets`
@@ -199,7 +199,7 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 
 [Relations/Graphs/Acyclic/Forests/DisjointSets](../../../DSAExperimentation/Relations/Graphs/Acyclic/Forests/DisjointSets)
 
-- `DisjointSet`: answers `IDisjointSets`; built from `DisjointSetForest`; part of `CardinalityModelCounting`, `HexBoard`, `KeyedDisjointSet`, `LanguageEquivalence`, `MinimumSpanningTree`, `ProofNet`, `ReactionNetworkCrownLaws`, `UnionFindUnifier`, `VirtualConnections`
+- `DisjointSet`: answers `IDisjointSets`; built from `DisjointSetForest`; part of `CardinalityModelCounting`, `CycleContraction`, `EdgeUnions`, `HexBoard`, `KeyedDisjointSet`, `LanguageEquivalence`, `MinimumSpanningTree`, `ProofNet`, `ReactionNetworkCrownLaws`, `UnionFindUnifier`, `VirtualConnections`
 - `DisjointSetForest`: part of `DisjointSet`
 - `FullCompression`: answers `ICompressionPolicy`
 - `ICompressionPolicy`
@@ -259,7 +259,7 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 - `IRightToLeftTree`: refines `ITreeSuccessors`; takes `IChildren`
 - `ITreeSuccessors`: refines `IDagSuccessors`; takes `IChildren`
 - `ITreeTopology`: refines `IDagTopology`; takes `IChildren`
-- `OffsetChildren`: answers `IChildren`; part of `AdjacencyArraySuccessors`, `CompressedPredecessors`, `CompressedSuccessors`, `DeadlockDetection`, `FenwickForestLayout`, `HeapArraySuccessors`, `HeapByTopology`, `ParentArraySuccessors`, `SegmentTreeArenaLayout`, `SortedEdgeSuccessors`, `SubshiftOfFiniteType`
+- `OffsetChildren`: answers `IChildren`; part of `AdjacencyArraySuccessors`, `CompressedPredecessors`, `CompressedSuccessors`, `DeadlockDetection`, `FenwickForestLayout`, `HeapArraySuccessors`, `HeapByTopology`, `ParentArraySuccessors`, `RetrogradeAnalysis`, `SegmentTreeArenaLayout`, `SortedEdgeSuccessors`, `SubshiftOfFiniteType`
 - `ParentArrayFault`: part of `ParentArraySuccessors`, `ParentArrayTree`, `ParentArrayValidation`
 - `ParentArraySuccessors`: answers `ITreeSuccessors`; built from `OffsetChildren`, `ParentArrayFault`, `ParentArrayValidation`
 - `ParentArrayTree`: built from `ParentArrayFault`, `ParentArrayValidation`, `RootedTreeNode`
@@ -333,6 +333,7 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 
 - `BinarySlotFold`: takes `IBinaryChildSlotsSource`, `IBinaryChildSlots`, `IBinarySlotFoldAlgebra`
 - `IBinarySlotFoldAlgebra`
+- `SlotTreeFold`: takes `IBinaryChildSlotsSource`, `IBinaryChildSlots`, `IBinarySlotFoldAlgebra`, `IFoldEvaluationStrategy`; built from `IterativeFoldEvaluation`, `RecursiveFoldEvaluation`, `TreeFold`
 
 ## Relations/Graphs/Acyclic/Forests/Trees/Binary/Heaps
 
@@ -500,9 +501,9 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 [Relations/Graphs/Acyclic/Forests/Trees/Folding](../../../DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Folding)
 
 - `IFoldEvaluationStrategy`: takes `IChildOrder`, `IChildren`, `IFoldAlgebra`, `ITreeSuccessors`
-- `IterativeFoldEvaluation`: answers `IFoldEvaluationStrategy`; takes `IChildOrder`, `IChildren`, `IFoldAlgebra`, `ITreeSuccessors`
-- `RecursiveFoldEvaluation`: answers `IFoldEvaluationStrategy`; takes `IChildOrder`, `IChildren`, `IFoldAlgebra`, `ITreeSuccessors`; built from `FoldStack`, `TreeFoldRecursion`; part of `TreeFold`
-- `TreeFold`: takes `IChildOrder`, `IChildren`, `IFoldAlgebra`, `IFoldEvaluationStrategy`, `IFrameCursor`, `ITreeSuccessors`, `ITreeTopology`; built from `FoldIteration`, `FoldStack`, `FoldWorkspace`, `NaturalChildOrder`, `RecursiveFoldEvaluation`, `StaticTreeSuccessors`, `TreeFoldRecursion`, `UnmemoizedFold`; part of `TermNames`, `TermRecursion`, `TreeMetrics`
+- `IterativeFoldEvaluation`: answers `IFoldEvaluationStrategy`; takes `IChildOrder`, `IChildren`, `IFoldAlgebra`, `ITreeSuccessors`; part of `SlotTreeFold`
+- `RecursiveFoldEvaluation`: answers `IFoldEvaluationStrategy`; takes `IChildOrder`, `IChildren`, `IFoldAlgebra`, `ITreeSuccessors`; built from `FoldStack`, `TreeFoldRecursion`; part of `SlotTreeFold`, `TreeFold`
+- `TreeFold`: takes `IChildOrder`, `IChildren`, `IFoldAlgebra`, `IFoldEvaluationStrategy`, `IFrameCursor`, `ITreeSuccessors`, `ITreeTopology`; built from `FoldIteration`, `FoldStack`, `FoldWorkspace`, `NaturalChildOrder`, `RecursiveFoldEvaluation`, `StaticTreeSuccessors`, `TreeFoldRecursion`, `UnmemoizedFold`; part of `SlotTreeFold`, `SuffixTrie`, `TermNames`, `TermRecursion`, `TreeMetrics`
 - `TreeFoldRecursion`: takes `IChildOrder`, `IChildren`, `IFoldAlgebra`, `ITreeSuccessors`; built from `FoldStack`; part of `RecursiveFoldEvaluation`, `TreeFold`
 
 ## Relations/Graphs/Acyclic/Forests/Trees/Heaps
@@ -755,18 +756,19 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 - `SuffixTree`: answers `ICountingSubstringIndex`, `ILocatingSubstringIndex`, `ILongestRepeatIndex`; built from `HashedNodeChildren`, `SortedLeafWalk`, `SubstringOccurrence`, `SuffixArray`, `SuffixTreeEdges`, `SuffixTreeNode`, `TrieWalk`
 - `SuffixTreeEdges`: answers `ITrieEdgeLabels`; built from `SuffixTreeNode`; part of `SuffixTree`
 - `SuffixTreeNode`: answers `ITrieNode`; built from `HashedNodeChildren`; part of `SuffixTreeEdges`, `SuffixTree`
-- `TextKey`: answers `ITrieKey`; part of `Relations/Graphs/Acyclic/Forests/Trees/Tries/Trie<TStore, TValue>`
-- `TrieChildren`: answers `IChildren`; takes `IEnumeratedTrieChildStore`; built from `TrieNode`; part of `TrieTopology`
+- `SuffixTrie`: answers `ICountingSubstringIndex`, `ILocatingSubstringIndex`; takes `IEnumeratedTrieChildStore`, `ILetteredTrieChildStore`; built from `Relations/Graphs/Acyclic/Forests/Trees/Tries/Trie<TKey, TLetter, TStore, TValue>`, `Relations/Graphs/Acyclic/Forests/Trees/Tries/Trie<TStore, TValue>`, `TextKey`, `TreeFold`, `TrieChildren`, `TrieNode`, `TrieTopology`, `TrieWalk`
+- `TextKey`: answers `ITrieKey`; part of `Relations/Graphs/Acyclic/Forests/Trees/Tries/Trie<TStore, TValue>`, `SuffixTrie`
+- `TrieChildren`: answers `IChildren`; takes `IEnumeratedTrieChildStore`; built from `TrieNode`; part of `SuffixTrie`, `TrieTopology`
 - `TrieFailures`: part of `AlphabetSlots`, `BinarySlots`, `CountedBitTrie`
 - `TrieNodeChildren`: answers `IChildren`; takes `IEnumeratedTrieChildStore`, `ITrieNode`; part of `TrieNodeTopology`
 - `TrieNodeTopology`: answers `ITreeTopology`; takes `IEnumeratedTrieChildStore`, `ITrieNode`; built from `TrieNodeChildren`
-- `TrieNode`: answers `ITrieNode`; takes `ITrieChildStore`; part of `AlphabetSlotsEnumerator`, `AlphabetSlots`, `HashedChildrenCursor`, `HashedChildren`, `HashedTrieChildren`, `Relations/Graphs/Acyclic/Forests/Trees/Tries/Trie<TKey, TLetter, TStore, TValue>`, `TrieChildren`, `TrieTransitionLookup`, `TrieTransitionStore`
-- `TrieTopology`: answers `ITreeTopology`; takes `IEnumeratedTrieChildStore`; built from `TrieChildren`
+- `TrieNode`: answers `ITrieNode`; takes `ITrieChildStore`; part of `AlphabetSlotsEnumerator`, `AlphabetSlots`, `HashedChildrenCursor`, `HashedChildren`, `HashedTrieChildren`, `Relations/Graphs/Acyclic/Forests/Trees/Tries/Trie<TKey, TLetter, TStore, TValue>`, `SuffixTrie`, `TrieChildren`, `TrieTransitionLookup`, `TrieTransitionStore`
+- `TrieTopology`: answers `ITreeTopology`; takes `IEnumeratedTrieChildStore`; built from `TrieChildren`; part of `SuffixTrie`
 - `TrieTransitionLookup`: answers `ILabeledTransitionLookup`; takes `ILetteredTrieChildStore`; built from `TrieNode`
 - `TrieTransitionStore`: answers `ILabeledTransitionStore`; takes `ILetteredTrieChildStore`; built from `TrieNode`
-- `TrieWalk`: takes `ILetteredTrieChildStore`, `ITrieEdgeLabels`, `ITrieKey`, `ITrieNode`, `ITrieStep`; part of `BitTrie`, `CountedBitTrie`, `Relations/Graphs/Acyclic/Forests/Trees/Tries/Trie<TKey, TLetter, TStore, TValue>`, `SuffixTree`
-- `Relations/Graphs/Acyclic/Forests/Trees/Tries/Trie<TStore, TValue>`: answers `IPrefixMap`; takes `ILetteredTrieChildStore`; built from `Relations/Graphs/Acyclic/Forests/Trees/Tries/Trie<TKey, TLetter, TStore, TValue>`, `TextKey`
-- `Relations/Graphs/Acyclic/Forests/Trees/Tries/Trie<TKey, TLetter, TStore, TValue>`: takes `ILetteredTrieChildStore`, `ITrieKey`; built from `KeyPrefix`, `TrieNode`, `TrieWalk`; part of `Relations/Graphs/Acyclic/Forests/Trees/Tries/Trie<TStore, TValue>`
+- `TrieWalk`: takes `ILetteredTrieChildStore`, `ITrieEdgeLabels`, `ITrieKey`, `ITrieNode`, `ITrieStep`; part of `BitTrie`, `CountedBitTrie`, `Relations/Graphs/Acyclic/Forests/Trees/Tries/Trie<TKey, TLetter, TStore, TValue>`, `SuffixTree`, `SuffixTrie`
+- `Relations/Graphs/Acyclic/Forests/Trees/Tries/Trie<TStore, TValue>`: answers `IPrefixMap`; takes `ILetteredTrieChildStore`; built from `Relations/Graphs/Acyclic/Forests/Trees/Tries/Trie<TKey, TLetter, TStore, TValue>`, `TextKey`; part of `SuffixTrie`
+- `Relations/Graphs/Acyclic/Forests/Trees/Tries/Trie<TKey, TLetter, TStore, TValue>`: takes `ILetteredTrieChildStore`, `ITrieKey`; built from `KeyPrefix`, `TrieNode`, `TrieWalk`; part of `Relations/Graphs/Acyclic/Forests/Trees/Tries/Trie<TStore, TValue>`, `SuffixTrie`
 - `TwoFieldBitTrie`: answers `IMaxXorSet`
 
 ## Relations/Graphs/Acyclic/Orderings
@@ -800,7 +802,7 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 - `BitMatrixConstants`
 - `BitMatrixSuccessors`: answers `ISuccessors`; built from `BitRowChildren`
 - `BitRowChildren`: answers `IChildren`; part of `BitMatrixSuccessors`
-- `CompressedPredecessors`: answers `IPredecessors`; takes `IChildren`, `ISuccessors`; built from `OffsetChildren`
+- `CompressedPredecessors`: answers `IPredecessors`; takes `IChildren`, `ISuccessors`; built from `OffsetChildren`; part of `RetrogradeAnalysis`
 - `CompressedSuccessors`: answers `ISuccessors`; built from `OffsetChildren`; part of `DeadlockDetection`
 - `CompressedWeightedEdges`: answers `IEdges`; built from `CompressedWeightedGraph`; part of `BidirectionalWeightedSearch`, `CompressedWeightedSuccessors`, `ContractionHierarchy`, `ReweightedDistances`, `SimplePathsByLength`
 - `CompressedWeightedGraph`: part of `BidirectionalWeightedSearch`, `CompressedWeightedEdges`, `CompressedWeightedSuccessors`, `ContractionHierarchy`, `ReweightedDistances`, `SimplePathsByLength`
@@ -942,6 +944,8 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 
 - `BridgesAndArticulationPoints`: takes `IChildOrder`, `IChildren`, `IDenseVertices`, `IFrameCursor`, `IGraphTopology`, `IIndexedBuffer`, `ISuccessors`, `IVertexMap`, `IVertexSet`; built from `BoundedStack`, `DenseVertexMap`, `LowLinkFrame`, `LowLinkMap`, `LowLinkMaps`, `NaturalChildOrder`, `Relations/Graphs/Properties/HashVertexMap<TVertex, TValue>`, `StaticGraphSuccessors`, `VertexEnumeration`
 - `ConnectedComponents`: takes `IChildOrder`, `IChildren`, `IDenseVertices`, `IGraphTopology`, `IReduceAlgebra`, `IReduceOrderStrategy`, `ISuccessors`, `IVertexSet`; built from `NaturalChildOrder`, `PackedDenseVertexSet`, `Reduce`, `Relations/Graphs/Properties/HashVertexSet<TVertex>`, `StaticGraphSuccessors`, `Unit`, `VertexEnumeration`; part of `GoBoard`, `HomotopyGroups`
+- `CycleContraction`: takes `IChildren`, `IDenseVertices`, `IDisjointSets`, `ISuccessors`; built from `DisjointSet`
+- `EdgeUnions`: takes `IChildren`, `IDenseVertices`, `IDisjointSets`, `ISuccessors`; built from `DisjointSet`
 - `LeastIdReduceAlgebra`: answers `IReduceAlgebra`; built from `AdjacencyNode`; part of `ReachabilityPartition`
 - `LowLinkFrame`: part of `BridgesAndArticulationPoints`
 - `LowLinkMap`: takes `IVertexMap`; part of `BridgesAndArticulationPoints`, `StronglyConnectedComponents`
@@ -1181,12 +1185,12 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 
 [Relations/Graphs/Properties](../../../DSAExperimentation/Relations/Graphs/Properties)
 
-- `DenseVertexMap`: answers `IVertexMap`; takes `IDenseVertices`; part of `AnyAngleSearch`, `BidirectionalWeightedSearch`, `BridgesAndArticulationPoints`, `CheckedFold`, `DagFold`, `MinimumSpanningTree`, `ReweightedDistances`, `SemiringPathSearch`, `SemiringRelaxation`, `ShortestPath`, `SimplePathsByLength`, `StronglyConnectedComponents` and 2 more
+- `DenseVertexMap`: answers `IVertexMap`; takes `IDenseVertices`; part of `BidirectionalWeightedSearch`, `BridgesAndArticulationPoints`, `CheckedFold`, `DagFold`, `DenseMemoizer`, `MinimumSpanningTree`, `ReweightedDistances`, `SemiringPathSearch`, `SemiringRelaxation`, `ShortestPath`, `SimplePathsByLength`, `StronglyConnectedComponents` and 3 more
 - `DenseVertexSet`: answers `IVertexSet`; takes `IDenseVertices`; part of `AnyAngleSearch`, `CheckedFold`, `GridEarliestArrival`, `Reduce`, `ShortestPath`, `SimplePathsByLength`, `StronglyConnectedComponents`
 - `DiscardingVertexSink`: answers `IVertexSink`; part of `AnyAngleSearch`, `BidirectionalWeightedSearch`, `ContractionHierarchy`, `GridEarliestArrival`, `HopDistanceReadings`, `JumpPointSearch`, `SemiringPathSearch`, `ShortestPath`, `ZeroOneBreadthFirstDistances`
 - `Generation`: part of `StampedDenseVertexMap`, `StampedDenseVertexSet`
 - `HashMapVertexMap`: answers `IVertexMap`; built from `HashMap`
-- `Relations/Graphs/Properties/HashVertexMap<TVertex, TValue>`: answers `IVertexMap`; part of `BreadthFirstPath`, `BridgesAndArticulationPoints`, `CheckedFold`, `ContractionHierarchy`, `DagFold`, `JumpPointSearch`, `ReachableVertices`, `ShortestPath`, `SimplePathsByLength`, `StronglyConnectedComponents`, `TopologicalSort`, `ZeroOneBreadthFirstDistances`
+- `Relations/Graphs/Properties/HashVertexMap<TVertex, TValue>`: answers `IVertexMap`; part of `BreadthFirstPath`, `BridgesAndArticulationPoints`, `CheckedFold`, `ContractionHierarchy`, `DagFold`, `Memoizer`, `ReachableVertices`, `ShortestPath`, `SimplePathsByLength`, `StronglyConnectedComponents`, `TopologicalSort`, `ZeroOneBreadthFirstDistances` and 2 more
 - `Relations/Graphs/Properties/HashVertexMap<TVertex, TValue, TIdentity>`: answers `IVertexMap`; takes `IVertexIdentity`; built from `IdentityComparer`
 - `Relations/Graphs/Properties/HashVertexSet<TVertex>`: answers `IVertexSet`; part of `BreadthFirstDistances`, `BreadthFirstTraversal`, `CheckedFold`, `ConnectedComponents`, `ContractionHierarchy`, `DepthFirstTraversal`, `JumpPointSearch`, `Reduce`, `ShortestPath`, `StronglyConnectedComponents`, `TopDownTraversal`
 - `Relations/Graphs/Properties/HashVertexSet<TVertex, TIdentity>`: answers `IVertexSet`; takes `IVertexIdentity`; built from `IdentityComparer`

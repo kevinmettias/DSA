@@ -162,7 +162,7 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 - from: DAG fold
 - to: Memoized recurrence
 - kind: representation
-- implementations realizing DAG fold: `DSAExperimentation.Relations.Graphs.Acyclic.Folding.DagFold`
+- implementations realizing DAG fold: `DSAExperimentation.Relations.Graphs.Acyclic.Folding.DagFold`, `DSAExperimentation.Recursion.Recurrences.RecurrenceFold`
 - implementations realizing Memoized recurrence: `DSAExperimentation.Recursion.Recurrences.Memoizer`, `DSAExperimentation.Recursion.Recurrences.DenseMemoizer`, `DSAExperimentation.Recursion.Recurrences.Tabulation`, `DSAExperimentation.Recursion.Recurrences.RollingTabulation`
 - evidence: DSAExperimentation.Benchmarks.ProblemSolutions.ClimbingStairsBenchmarks
 
@@ -173,7 +173,9 @@ the recurrence defines, which is a DAG when the recurrence is well-founded. Memo
 presents that DAG dependency evaluation through a recurrence interpreter and a cache: every reached
 state is combined once from its sub-states' results and remembered. The relationship is conceptual,
 not implementation composition: `Memoizer` and the other recurrence engines write their own
-interpreter and memo storage and do not reuse `DagFold`.
+interpreter and memo storage and do not reuse `DagFold`. What can be built is the other direction.
+`FoldRecurrence` states any fold as a recurrence, so every recurrence engine evaluates it, and
+`RecurrenceFold` is the memoized one; `DagFold`'s own walk is checked against it.
 
 ### The state and operations removed
 
@@ -353,7 +355,7 @@ caller-owned cache or graph structure are not built.
 - to: Bounded optimization
 - kind: alternative implementation
 - implementations realizing Memoized recurrence: `DSAExperimentation.Recursion.Recurrences.Memoizer`, `DSAExperimentation.Recursion.Recurrences.DenseMemoizer`, `DSAExperimentation.Recursion.Recurrences.Tabulation`, `DSAExperimentation.Recursion.Recurrences.RollingTabulation`
-- implementations realizing Bounded optimization: `DSAExperimentation.Recursion.BranchAndBound.BranchAndBound`
+- implementations realizing Bounded optimization: `DSAExperimentation.Recursion.BranchAndBound.BranchAndBound`, `DSAExperimentation.Recursion.BranchAndBound.ExhaustiveSearch`
 - evidence: DSAExperimentation.Benchmarks.ProblemSolutions.EditDistanceBenchmarks
 
 ### The guarantee added
@@ -449,7 +451,7 @@ and an incumbent over the same optimization.
 - to: Shortest-path relaxation
 - kind: alternative implementation
 - implementations realizing Memoized recurrence: `DSAExperimentation.Recursion.Recurrences.Memoizer`, `DSAExperimentation.Recursion.Recurrences.DenseMemoizer`, `DSAExperimentation.Recursion.Recurrences.Tabulation`, `DSAExperimentation.Recursion.Recurrences.RollingTabulation`
-- implementations realizing Shortest-path relaxation: `DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath`
+- implementations realizing Shortest-path relaxation: `DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath`, `DSAExperimentation.Recursion.Recurrences.ShortestWalk`
 - evidence: DSAExperimentation.Benchmarks.StrategySwaps.ShortestPathHeuristicBenchmarks
 
 ### The guarantee added
@@ -542,7 +544,7 @@ what the index derives from the code about it: the library types declaring it am
 interfaces, and the contracts that refine it.
 
 - `DSAExperimentation.Recursion.Recurrences.IRecurrence`2` — stated in `DSAExperimentation/Recursion/Recurrences/IRecurrence.cs`
-  - implemented by `DSAExperimentation.Recursion.Recurrences.DenseMemoizer+DenseMemoRun`1`, `DSAExperimentation.Recursion.Recurrences.Memoizer+MapMemoRun`3`, `DSAExperimentation.Recursion.Recurrences.Memoizer+MemoRun`2`, `DSAExperimentation.Recursion.Recurrences.RollingTabulation+RingRun`1`, `DSAExperimentation.Recursion.Recurrences.Tabulation+TableRun`1`, `DSAExperimentation.Transitions.Games.Negamax+BestReply`3`, `DSAExperimentation.Transitions.Games.SpragueGrundy+ExcludedOptions`2`
+  - implemented by `DSAExperimentation.Recursion.BranchAndBound.ExhaustiveSearch+BestCompletion`3`, `DSAExperimentation.Recursion.Recurrences.FoldRecurrence`5`, `DSAExperimentation.Recursion.Recurrences.Memoizer+MemoRun`3`, `DSAExperimentation.Recursion.Recurrences.RollingTabulation+RingRun`1`, `DSAExperimentation.Recursion.Recurrences.ShortestWalk+Walks`4`, `DSAExperimentation.Recursion.Recurrences.Tabulation+TableRun`1`, `DSAExperimentation.Transitions.Games.Negamax+BestReply`3`, `DSAExperimentation.Transitions.Games.SpragueGrundy+ExcludedOptions`2`
   - refined by none declared
 
 ## Implementations
@@ -551,7 +553,7 @@ A type's line names the curation that claims it, the derived count of enrolled
 strategies whose code reaches it, or both.
 
 - `DSAExperimentation.Recursion.Recurrences.DenseMemoizer` — named by the curated implementation relationship (DSAExperimentation/Recursion/Recurrences/DenseMemoizer.cs); reached by 1 enrolled strategies (derived)
-- `DSAExperimentation.Recursion.Recurrences.Memoizer` — named by the curated implementation relationship (DSAExperimentation/Recursion/Recurrences/Memoizer.cs); reached by 146 enrolled strategies (derived)
+- `DSAExperimentation.Recursion.Recurrences.Memoizer` — named by the curated implementation relationship (DSAExperimentation/Recursion/Recurrences/Memoizer.cs); reached by 147 enrolled strategies (derived)
 - `DSAExperimentation.Recursion.Recurrences.RollingTabulation` — named by the curated implementation relationship (DSAExperimentation/Recursion/Recurrences/RollingTabulation.cs)
 - `DSAExperimentation.Recursion.Recurrences.Tabulation` — named by the curated implementation relationship (DSAExperimentation/Recursion/Recurrences/Tabulation.cs)
 

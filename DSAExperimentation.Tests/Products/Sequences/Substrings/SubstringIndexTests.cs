@@ -5,6 +5,9 @@ using SuffixArrayIndex = DSAExperimentation.Products.Sequences.Text.SuffixArrayI
 using SuffixAutomatonStructure = DSAExperimentation.Relations.Graphs.Automata.SuffixAutomaton;
 using SuffixTreeStructure =
     DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.SuffixTree;
+using SuffixTrieStructure =
+    DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.SuffixTrie<
+        DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.HashedChildren<int>>;
 
 namespace DSAExperimentation.Tests.Products.Sequences.Substrings;
 
@@ -20,6 +23,7 @@ public sealed partial class SubstringIndexTests
         ["suffix array"] = text => new SuffixArrayIndex(text),
         ["suffix tree"] = text => new SuffixTreeStructure(text),
         ["hashed text"] = text => new HashedTextIndex(text),
+        ["suffix trie"] = text => new SuffixTrieStructure(text),
         ["suffix automaton"] = text => new SuffixAutomatonStructure(text),
     };
 

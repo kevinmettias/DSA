@@ -1,12 +1,13 @@
+using DSAExperimentation.Relations.Graphs;
+using DSAExperimentation.Relations.Graphs.Properties;
+
 namespace DSAExperimentation.Recursion.Recurrences;
 
-// Memoizer's engine for a recurrence whose states are the ints 0..stateCount-1 - a bitmask
-// over n items, an index, a remaining budget - with the cache as two flat arrays indexed by
-// the state instead of a Dictionary. The recurrence is the same IRecurrence<int, TResult>, so
-// one written for Memoizer runs here unchanged, and the run hands itself down as the recursion
-// exactly as MemoRun does.
+// Memoizer for a recurrence whose states are the ints 0..stateCount-1 - a bitmask over n items,
+// an index, a remaining budget - with the memo as two flat arrays indexed by the state instead of
+// a Dictionary. The recurrence and the run are Memoizer's own; only the memo differs.
 //
-// A type of its own rather than an option on Memoizer, because the two make opposite bets.
+// It has a name of its own rather than being an option on Memoizer, because the two make opposite bets.
 // Memoizer pays per state it REACHES: a hash, an entry, and a resize now and then, which costs
 // nothing for the states it never reaches. This pays for every state in the range up front, a
 // result slot and a byte, and then nothing per lookup but an index. So it saves memory when the
@@ -37,31 +38,6 @@ public static class DenseMemoizer
     /// <param name="recurrence">The recurrence to run; a cycle among its states overflows the stack.</param>
     /// <returns>The result <paramref name="recurrence"/> gives for <paramref name="start"/>.</returns>
     public static TResult Memoize<TResult>(int start, int stateCount, IRecurrence<int, TResult> recurrence)
-    {
-        var run = new DenseMemoRun<TResult>(new TResult[stateCount], new bool[stateCount], recurrence);
-
-        return run.Replay(start, run);
-    }
-
-    // The recursion a recurrence is handed, as in MemoRun: it owns the cache and passes `this`
-    // on, so `rest` goes unread and a caller's wrapper cannot route a branch past the memo.
-    // `known` is kept apart from `results` because a TResult has no value that could mean
-    // "not computed yet".
-    private sealed class DenseMemoRun<TResult>(TResult[] results, bool[] known, IRecurrence<int, TResult> recurrence)
-        : IRecurrence<int, TResult>
-    {
-        public TResult Replay(int state, IRecurrence<int, TResult> rest)
-        {
-            if (known[state])
-            {
-                return results[state];
-            }
-
-            var computed = recurrence.Replay(state, this);
-            results[state] = computed;
-            known[state] = true;
-
-            return computed;
-        }
-    }
+        => Memoizer.Memoize(
+            start, recurrence, new DenseVertexMap<int, TResult, DenseRangeVertices>(new DenseRangeVertices(stateCount)));
 }

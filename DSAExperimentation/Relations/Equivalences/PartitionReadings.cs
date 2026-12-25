@@ -25,6 +25,16 @@ public static class PartitionReadings
             sets.Union(first, second);
         }
 
+        return SetCount(sets);
+    }
+
+    /// <summary>How many sets there are: the elements that represent their own.</summary>
+    /// <typeparam name="TSets">The disjoint sets.</typeparam>
+    /// <param name="sets">The sets.</param>
+    /// <returns>The number of sets.</returns>
+    public static int SetCount<TSets>(TSets sets)
+        where TSets : IDisjointSets
+    {
         var count = 0;
 
         for (var element = 0; element < sets.Count; element++)

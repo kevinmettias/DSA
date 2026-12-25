@@ -4,6 +4,9 @@ using HashedTextIndex = DSAExperimentation.Products.Sequences.Text.HashedTextInd
 using SuffixArrayIndex = DSAExperimentation.Products.Sequences.Text.SuffixArrayIndex;
 using SuffixTreeStructure =
     DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.SuffixTree;
+using SuffixTrieStructure =
+    DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.SuffixTrie<
+        DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries.HashedChildren<int>>;
 
 namespace DSAExperimentation.Tests.Products.Sequences.Substrings;
 
@@ -18,6 +21,7 @@ public sealed partial class LocatingSubstringIndexTests
             ["suffix array"] = text => new SuffixArrayIndex(text),
             ["suffix tree"] = text => new SuffixTreeStructure(text),
             ["hashed text"] = text => new HashedTextIndex(text),
+            ["suffix trie"] = text => new SuffixTrieStructure(text),
         };
 
     public static TheoryData<string, string> Cases =>

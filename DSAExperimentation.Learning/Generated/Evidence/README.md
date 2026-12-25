@@ -646,11 +646,12 @@ Declared experiment families:
   - `LivesInBuckets`: General, Closed, Verified
   - `LivesInPairingDeadlines`: General, Closed, Verified; not benchmarked
   - `LivesInScannedDeadlines`: General, Closed, Verified
+  - `LivesInIndexedHeap`: General, Closed, Verified
   - `LivesInAvlTree`: General, Closed, Verified
   - `LivesInSkipList`: General, Closed, Verified
   - `ScannedList`: ProblemMinimal, ProblemMinimal, Verified
 
-Benchmark arms: `Dedicated` (baseline), `DeadlineCacheLives`, `LivesInDeadlineHeap`, `LivesInBuckets`, `LivesInScannedDeadlines`, `LivesInAvlTree`, `LivesInSkipList`, `ScannedList`.
+Benchmark arms: `Dedicated` (baseline), `DeadlineCacheLives`, `LivesInDeadlineHeap`, `LivesInBuckets`, `LivesInScannedDeadlines`, `LivesInIndexedHeap`, `LivesInAvlTree`, `LivesInSkipList`, `ScannedList`.
 Workload dimensions: `TimeToLive` (Int32): 8, 1024.
 Measured rows: no rows in baseline.tsv.
 Architecture evidence: no section names this class.

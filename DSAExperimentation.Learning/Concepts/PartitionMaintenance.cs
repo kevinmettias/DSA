@@ -21,7 +21,8 @@ internal sealed record PartitionMaintenance : Concept
     // undirected graph's edges generate, so it is computed offline from the adjacency by one
     // multi-root traversal carrying a shared visited set rather than by issuing merges. DisjointSet
     // and KeyedDisjointSet are the general partition structures; ConnectedComponents is the refined
-    // offline computation, exercised by ConnectedComponentsOrderBenchmarks.
+    // offline computation, exercised by ConnectedComponentsOrderBenchmarks. EdgeUnions does issue the
+    // merges, one for each edge, over any disjoint sets.
     public static SpecializationRecord ToReachabilityComponents { get; } = new(
         RelationshipEnd.Concept(typeof(PartitionMaintenance)),
         RelationshipEnd.Concept(typeof(ReachabilityComponents)),
@@ -30,7 +31,10 @@ internal sealed record PartitionMaintenance : Concept
                 RelationshipEnd.LibraryType(typeof(DisjointSet)),
                 RelationshipEnd.LibraryType(typeof(KeyedDisjointSet<>)),
             ],
-            [RelationshipEnd.LibraryType(typeof(ConnectedComponents))]),
+            [
+                RelationshipEnd.LibraryType(typeof(ConnectedComponents)),
+                RelationshipEnd.LibraryType(typeof(EdgeUnions)),
+            ]),
         typeof(ConnectedComponentsOrderBenchmarks),
         SpecializationKind.Refinement);
 
@@ -38,7 +42,8 @@ internal sealed record PartitionMaintenance : Concept
     // mutual reachability in a directed graph, found in one recursive Tarjan pass with discovery
     // indices, low-links and an on-stack set rather than by unioning directed edges. DisjointSet and
     // KeyedDisjointSet remain the general partition structures; StronglyConnectedComponents is the
-    // refined computation and LongestCycleInAGraphBenchmarks exercises its Tarjan arm.
+    // refined computation and LongestCycleInAGraphBenchmarks exercises its Tarjan arm. CycleContraction
+    // does build the classes by merging: not along each edge, but around each cycle its walk closes.
     public static SpecializationRecord ToMutualReachabilityComponents { get; } = new(
         RelationshipEnd.Concept(typeof(PartitionMaintenance)),
         RelationshipEnd.Concept(typeof(MutualReachabilityComponents)),
@@ -47,7 +52,10 @@ internal sealed record PartitionMaintenance : Concept
                 RelationshipEnd.LibraryType(typeof(DisjointSet)),
                 RelationshipEnd.LibraryType(typeof(KeyedDisjointSet<>)),
             ],
-            [RelationshipEnd.LibraryType(typeof(StronglyConnectedComponents))]),
+            [
+                RelationshipEnd.LibraryType(typeof(StronglyConnectedComponents)),
+                RelationshipEnd.LibraryType(typeof(CycleContraction)),
+            ]),
         typeof(LongestCycleInAGraphBenchmarks),
         SpecializationKind.Refinement);
 

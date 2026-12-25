@@ -149,7 +149,7 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 - from: DAG fold
 - to: Memoized recurrence
 - kind: representation
-- implementations realizing DAG fold: `DSAExperimentation.Relations.Graphs.Acyclic.Folding.DagFold`
+- implementations realizing DAG fold: `DSAExperimentation.Relations.Graphs.Acyclic.Folding.DagFold`, `DSAExperimentation.Recursion.Recurrences.RecurrenceFold`
 - implementations realizing Memoized recurrence: `DSAExperimentation.Recursion.Recurrences.Memoizer`, `DSAExperimentation.Recursion.Recurrences.DenseMemoizer`, `DSAExperimentation.Recursion.Recurrences.Tabulation`, `DSAExperimentation.Recursion.Recurrences.RollingTabulation`
 - evidence: DSAExperimentation.Benchmarks.ProblemSolutions.ClimbingStairsBenchmarks
 
@@ -160,7 +160,9 @@ the recurrence defines, which is a DAG when the recurrence is well-founded. Memo
 presents that DAG dependency evaluation through a recurrence interpreter and a cache: every reached
 state is combined once from its sub-states' results and remembered. The relationship is conceptual,
 not implementation composition: `Memoizer` and the other recurrence engines write their own
-interpreter and memo storage and do not reuse `DagFold`.
+interpreter and memo storage and do not reuse `DagFold`. What can be built is the other direction.
+`FoldRecurrence` states any fold as a recurrence, so every recurrence engine evaluates it, and
+`RecurrenceFold` is the memoized one; `DagFold`'s own walk is checked against it.
 
 ### The state and operations removed
 
@@ -393,6 +395,7 @@ the success-or-failure channel; the memo of completed results, O(V), stays.
 A type's line names the curation that claims it, the derived count of enrolled
 strategies whose code reaches it, or both.
 
+- `DSAExperimentation.Recursion.Recurrences.RecurrenceFold` — reached by 0 enrolled strategies (derived)
 - `DSAExperimentation.Relations.Graphs.Acyclic.Folding.DagFold` — reached by 2 enrolled strategies (derived)
 
 ## Experiments
