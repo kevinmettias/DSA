@@ -52,7 +52,7 @@ internal static class SpecializationIndex
         return text.ToString();
     }
 
-    private static IReadOnlyList<SpecializationRecord> Records() =>
+    internal static IReadOnlyList<SpecializationRecord> Records() =>
         [.. ConceptSet.TypesIn(typeof(Concept).Assembly)
             .SelectMany(ConceptSet.SpecializationRecordsOf)
             .OrderBy(record => TitleOf(record.From.Type), StringComparer.Ordinal)

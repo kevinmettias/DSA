@@ -1,6 +1,7 @@
 using System.Text;
 
 using DSAExperimentation.Learning.Index;
+using DSAExperimentation.Learning.Library;
 using DSAExperimentation.Learning.Model;
 
 namespace DSAExperimentation.Learning.Pages;
@@ -91,6 +92,9 @@ internal static class ConceptPages
             .Append("). The study modes, paths, practice")
             .Append(LearningConstants.LineFeed);
         text.Append("lists, keys and progress: [the study views](Study/README.md).")
+            .Append(LearningConstants.LineFeed);
+        text.Append("What each type of the library is built from and what can take its place: [the library](")
+            .Append(LibraryPages.LinkFromGeneratedRoot).Append(").")
             .Append(LearningConstants.LineFeed);
         text.Append("Repository-wide documentation navigation: [DOCUMENTS.md](../../DOCUMENTS.md).")
             .Append(LearningConstants.LineFeed).Append(LearningConstants.LineFeed);

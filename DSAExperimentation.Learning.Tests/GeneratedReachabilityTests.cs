@@ -1,5 +1,6 @@
 using System.Text.RegularExpressions;
 
+using DSAExperimentation.Learning.Library;
 using DSAExperimentation.Learning.Pages;
 
 namespace DSAExperimentation.Learning.Tests;
@@ -14,7 +15,7 @@ public sealed partial class GeneratedReachabilityTests
     private static readonly Regex Link = new(@"\]\((?<href>[^)\s]+)\)", RegexOptions.CultureInvariant);
 
     private static readonly Lazy<IReadOnlyList<GeneratedPage>> Pages = new(() =>
-        [.. ConceptPages.Render(), .. ProblemPages.Render(), .. StudyPages.Render()]);
+        [.. ConceptPages.Render(), .. ProblemPages.Render(), .. StudyPages.Render(), .. LibraryPages.Render(TestRepository.Root())]);
 
     [Fact]
     public void EveryGeneratedPage_IsReachableFromTheConceptIndex()

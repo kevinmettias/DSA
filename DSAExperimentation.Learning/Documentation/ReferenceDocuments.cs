@@ -4,6 +4,7 @@ using System.Text.RegularExpressions;
 
 using DSAExperimentation.Learning.Export;
 using DSAExperimentation.Learning.Index;
+using DSAExperimentation.Learning.Library;
 using DSAExperimentation.Learning.Pages;
 
 namespace DSAExperimentation.Learning.Documentation;
@@ -79,6 +80,7 @@ internal static class ReferenceDocuments
         ("concept pages, evidence, coverage and matrices", ConceptPages.RefreshCommand),
         ("problem pages and the problem index", ProblemPages.RefreshCommand),
         ("study views, blind lists and progress", StudyPages.RefreshCommand),
+        ("the library's parts, derivations and replacements", LibraryPages.RefreshCommand),
         ("machine-readable knowledge model", KnowledgeExport.RefreshCommand),
         ("full test suite", "dotnet test DSA.slnx"),
     ];
@@ -93,6 +95,7 @@ internal static class ReferenceDocuments
         ("current work, questions or item ids", "[IMPROVEMENT-WORKLIST.md](IMPROVEMENT-WORKLIST.md) (index: [IMPROVEMENT-WORKLIST-REFERENCE.md](IMPROVEMENT-WORKLIST-REFERENCE.md))"),
         ("a problem to study", "[problem index](DSAExperimentation.Learning/Generated/Problems/README.md)"),
         ("a concept to study", "[concept index](DSAExperimentation.Learning/Generated/README.md)"),
+        ("what a library type is built from, or what can take its place", "[the library](DSAExperimentation.Learning/Generated/Library/README.md)"),
         ("machine-readable graph and concepts", "[knowledge-model.json](DSAExperimentation.Learning/Generated/knowledge-model.json)"),
         ("machine-readable documentation map", "[DOCUMENTATION-INDEX.json](DOCUMENTATION-INDEX.json)"),
     ];
@@ -137,6 +140,7 @@ internal static class ReferenceDocuments
         ("DSAExperimentation.Learning/Generated/Specializations/README.md", "Specialization index", "every specialization record and its implementations"),
         ("DSAExperimentation.Learning/Generated/Specializations/Matrices.md", "Specialization matrices", "representation-by-algorithm experiment matrices"),
         ("DSAExperimentation.Learning/Generated/Study/README.md", "Study views", "study paths, blind lists, keys and progress"),
+        ("DSAExperimentation.Learning/Generated/Library/README.md", "The library's structure", "what each type is built from, what can take its place and which special cases are built from the general one"),
         ("DSAExperimentation.Learning/Generated/knowledge-model.json", "Machine-readable knowledge model", "concepts, relationships, specializations and invariant assurances for external tools"),
     ];
 

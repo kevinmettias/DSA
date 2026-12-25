@@ -79,7 +79,7 @@ concrete source and test symbols, and refuses `complete` while any open entry re
 - Do not edit generated Markdown or JSON by hand. Refresh with the commands recorded in
   [DOCUMENTS.md](DOCUMENTS.md):
   - documentation references/index: `dotnet run --project DSAExperimentation.Learning -- docs`
-  - learning pages: `pages`, `problems`, `study`, `index`, `export`
+  - learning pages: `pages`, `problems`, `study`, `library`, `index`, `export`
 - Verify with `dotnet build DSA.slnx --no-restore` and `dotnet test DSA.slnx --no-build`.
 - Follow the repository's architecture and test guards; they are part of the specification, not
   optional checks.

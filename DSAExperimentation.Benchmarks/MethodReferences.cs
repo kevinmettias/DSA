@@ -48,6 +48,7 @@ internal static class MethodReferences
         var il = method.GetMethodBody()?.GetILAsByteArray() ?? [];
         var methods = new List<MethodBase>();
         var types = new List<Type>();
+        var goesBack = false;
         var offset = 0;
 
         while (offset < il.Length)
@@ -58,14 +59,15 @@ internal static class MethodReferences
             if (opCode.OperandType is OperandType.InlineMethod or OperandType.InlineTok or OperandType.InlineType
                 or OperandType.InlineField)
             {
-                Resolve(method, BitConverter.ToInt32(il, offset), new MethodBodyReferences(methods, types));
+                Resolve(method, BitConverter.ToInt32(il, offset), (methods, types));
             }
 
+            goesBack |= IsBranchBack(opCode.OperandType, il, offset);
             offset += OperandSize(opCode.OperandType, il, offset);
         }
 
         return offset == il.Length
-            ? new MethodBodyReferences(methods, types)
+            ? new MethodBodyReferences(methods, types, goesBack)
             : throw new InvalidOperationException($"{method.DeclaringType?.Name}.{method.Name}: the last instruction overran the body.");
     }
 
@@ -77,6 +79,14 @@ internal static class MethodReferences
 
         return opCode.Size == 0 ? null : opCode;
     }
+
+    // A branch is measured from the instruction after it, so one that goes back lands before its own opcode.
+    private static bool IsBranchBack(OperandType operandType, byte[] il, int offset) => operandType switch
+    {
+        OperandType.ShortInlineBrTarget => (sbyte)il[offset] < 0,
+        OperandType.InlineBrTarget => BitConverter.ToInt32(il, offset) < 0,
+        _ => false,
+    };
 
     private static int OperandSize(OperandType operandType, byte[] il, int offset) => operandType switch
     {
@@ -93,7 +103,7 @@ internal static class MethodReferences
     // generic method whose constraints that context does not meet (StateGraph<string>.NodesOf, reached
     // from Sliding Puzzle's catalog arm) - contributes nothing rather than failing the whole
     // categorisation.
-    private static void Resolve(MethodBase method, int token, MethodBodyReferences into)
+    private static void Resolve(MethodBase method, int token, (List<MethodBase> Methods, List<Type> Types) into)
     {
         var typeArguments = method.DeclaringType is { IsGenericType: true } owner ? owner.GetGenericArguments() : null;
         var methodArguments = method.IsGenericMethod ? method.GetGenericArguments() : null;
@@ -122,5 +132,5 @@ internal static class MethodReferences
 }
 
 // What one method body names: the methods it calls, constructs or takes a delegate to, and the
-// types it mentions directly.
-internal readonly record struct MethodBodyReferences(List<MethodBase> Methods, List<Type> Types);
+// types it mentions directly. It goes back when one of its branches does, which is what a loop compiles to.
+internal readonly record struct MethodBodyReferences(List<MethodBase> Methods, List<Type> Types, bool GoesBack);

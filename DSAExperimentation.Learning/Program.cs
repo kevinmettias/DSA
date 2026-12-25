@@ -7,6 +7,7 @@ using DSAExperimentation.Learning.Corpus.Sync;
 using DSAExperimentation.Learning.Documentation;
 using DSAExperimentation.Learning.Export;
 using DSAExperimentation.Learning.Index;
+using DSAExperimentation.Learning.Library;
 using DSAExperimentation.Learning.Model;
 using DSAExperimentation.Learning.Pages;
 
@@ -17,7 +18,8 @@ using DSAExperimentation.Learning.Pages;
 // `next` prints what is due for review today, or on the day it is given, and what to study next;
 // `grade` grades a file of answers to the exercises over the math problem corpus; `sync-corpus` asks
 // LMFDB and the Manifold Page for that corpus and is the only command that uses the network; `export`
-// writes the connected knowledge model JSON for Study Lab and KWS (§21.8). An unknown command is refused rather than silently ignored.
+// writes the connected knowledge model JSON for Study Lab and KWS (§21.8); `library` writes what the library's types are
+// built from and what can take their place, read from its code. An unknown command is refused rather than silently ignored.
 const int NoCommandExitCode = 2;
 const int NotAllRightExitCode = 1;
 const string IndexCommand = "index";
@@ -29,6 +31,7 @@ const string SyncCorpusCommand = "sync-corpus";
 const string GradeCommand = "grade";
 const string ExportCommand = "export";
 const string DocsCommand = "docs";
+const string LibraryCommand = "library";
 const string FieldCoverageCommand = "field-coverage";
 
 if (args is [IndexCommand])
@@ -70,6 +73,15 @@ if (args is [PagesCommand])
         Console.WriteLine($"  {page.RelativePath}");
     }
 
+    return 0;
+}
+
+if (args is [LibraryCommand])
+{
+    var pages = LibraryPages.Render(Repository.Root());
+
+    ConceptPages.Write(Repository.Root(), pages);
+    Console.WriteLine($"Wrote {pages.Count} library pages to {LearningConstants.GeneratedFolder}.");
     return 0;
 }
 

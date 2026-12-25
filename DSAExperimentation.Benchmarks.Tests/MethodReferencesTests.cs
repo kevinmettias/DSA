@@ -41,6 +41,15 @@ public sealed partial class MethodReferencesTests
         Assert.Empty(references.Types);
     }
 
+    // A loop jumps back. A choice between two answers only jumps forward, past the one not taken.
+    [Fact]
+    public void Of_AMethodWithALoop_GoesBack()
+    {
+        Assert.True(MethodReferences.Of(MethodOf(nameof(Sample.CountsDown))).GoesBack);
+        Assert.False(MethodReferences.Of(MethodOf(nameof(Sample.Callee))).GoesBack);
+        Assert.False(MethodReferences.Of(MethodOf(nameof(Sample.ConstructsAndCalls))).GoesBack);
+    }
+
     private static IEnumerable<MethodBase> RepositoryMethods()
     {
         const BindingFlags Declared = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance
@@ -65,5 +74,18 @@ public sealed partial class MethodReferencesTests
         public static int ConstructsAndCalls() => Callee(new Sample());
 
         public static int Callee(Sample? sample) => sample is null ? 0 : 1;
+
+        public static int CountsDown(int from)
+        {
+            var steps = 0;
+
+            while (from > 0)
+            {
+                from /= 2;
+                steps++;
+            }
+
+            return steps;
+        }
     }
 }
