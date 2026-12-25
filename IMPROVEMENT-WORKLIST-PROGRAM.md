@@ -4579,7 +4579,7 @@ these rules cannot place them until someone says what they are. Drafting that is
 
 Not settled: where `Measure/`, `Topology/` and `Category/` go. The first proposal is probability with
 `Operations/`, topology in `Relations/Spaces/`, and categories in `Relations/Graphs/` as graphs whose arrows
-compose. Batch 4 decides this from the contracts in those folders. None of the six proofs depends on it.
+compose. Batch 4 decides this from the contracts in those folders. None of the proofs depends on it.
 
 #### Words
 
@@ -4603,16 +4603,51 @@ compose. Batch 4 decides this from the contracts in those folders. None of the s
   numbers cannot be used in its own algebra of sums and products. In 23 of the 59 files that take an `INumber`, the
   code never compares, divides, or asks for anything beyond 0 and 1 (read from text, so approximate). Use C#'s own
   small operator interfaces where they say enough, and add contracts only for laws.
-- **Having an operation is not having its laws.** In 32-bit floating point, 16,777,216 + 1 − 16,777,216 is 0 or 1
-  depending on which part is done first. A number type says which laws hold exactly, which only up to rounding, and
-  which not at all.
+- **Having an operation is not having its laws, and a law has a strength.** In 32-bit floating point,
+  16,777,216 + 1 − 16,777,216 is 0 or 1 depending on which part is done first. So a law is stated for an operation on a
+  type, and holds exactly or up to rounding with a stated bound. Today `Addition<double>` and `PlusTimes<double>` claim
+  the exact laws in their types and say "up to rounding" only in a comment. A generic struct in C# cannot claim a law
+  for `int` and withhold it for `double`, so the exact and the rounding witness are two types, as `MinPlus` and
+  `FloatingMinPlus` already are. Each structure asks for the strength it needs. Keeping results by subtracting needs
+  exact laws; adding up a list from left to right needs none.
+- **A rounding law covers one chain of operations, not a loop that feeds its results back in.** `AlgebraicPathClosure`
+  over `FloatingMinPlus<double>` shows it, on weights where some cycles cost exactly 0 and none is negative, so its
+  stated condition holds. With true distances below 10 its largest error was 1.1e-9 at 20 points, 3.8 at 40 and 1.3e10 at
+  60. So a loop of that kind states a condition of its own for rounding types. Here it is that no single edge improves a
+  path, and the error then stays near 1e-16. A test for a negative cycle also needs exact numbers: with doubles, a cycle
+  that costs 0 can come out just below it.
+- **A law test uses values that could break the law.** `SemiringLawTests` tries `PlusTimes<double>` on -1.5, 0, 0.25, 1
+  and 6. Nothing rounds, so none of the 125 triples can fail. On 0.1, 0.2, 0.3, 0.7 and 1.1, 59 of the 125 break a law.
+- **Each decision in arithmetic is a part of its own, on the operation and not on the number.** How a value is stored
+  and its scale belong to the value. Rounding, overflow, division by zero, the type of the running total and multiplying
+  and adding in one step belong to the operation. Two parts of a program can then round differently and still exchange
+  values. C#'s own operator interfaces are the small traits here. Each decision starts with at least two settings, so
+  §21.9 needs no exception.
 - **A number type says what happens at its limits**: overflow, rounding and division by zero. A conversion says what
   it keeps: the exact value, a rounded one, a limited one, or a refusal.
 - **The running total may have another type than the items.** A sum of small integers needs a wider total.
 - **Each computation picks its own number type.** The library has no single one. An index stays an `int`.
 
-This continues the research objective of 2026-12-06 on number representations. Its rule stays: no general framework
-for arithmetic policies until these proofs need one.
+The full split costs nothing. In a fixed-point dot product, scale, rounding and overflow as three separate struct parts
+compile to 128 bytes against 128 by hand (round down, wrap around), and to 377 against 371 (round to the nearest, stop at
+the limit), with no call left in either. This ends the rule of 2026-12-06 that a framework for arithmetic policies waits
+until a proof needs one: proof E needs it.
+
+#### Putting parts together
+
+- **Nesting has a limit.** The .NET 10 compiler merged 20 struct strategies nested in each other into one piece of code.
+  At 21 it left calls. A strategy that is a class was never merged, not even one level deep. The deepest nesting of
+  types in the library today is 5. A strategy that runs inside a loop is therefore a struct, and each proof records how
+  deep its composition is.
+- **A decision that two parts share is made once.** The other part derives it. `SemiringPathSearch` does this: the order
+  of its queue comes from the semiring through `SemiringOrder`. Two parts that each take the order can be given
+  different ones, and the answer is then wrong without an error.
+- **An order known when the code is written is a type parameter.** 25 files take an `IComparer` while running. That form
+  stays for an order that is known only then.
+- **A choice made while running is made once, before the loop**, from a short list of named compositions that are
+  already compiled. Compiling every combination is not possible: five, four and five settings already make 100.
+
+These figures come from small programs built for the test on 2026-12-24. They count bytes and calls, not time.
 
 #### Guarantees carried by types
 
@@ -4658,6 +4693,10 @@ Repaired in `68fcaa4e0`, each with a test that failed before:
   and `StaticSphereSpacetimeMetric` had a radius of 0.
 - `PanelQuadrature` computed the width of the whole range, which overflows for the widest one.
 
+Found on 2026-12-24 and not repaired yet; proof E repairs it first: the error of `AlgebraicPathClosure` over rounding
+numbers, described under *Numbers*. Nothing in the library or the solutions calls it that way today, only tests with
+weights that are safe.
+
 #### Batch 1: take down the walls
 
 Replace the tier matrix with one check for cycles between families, and rewrite §2, §17.2 and §17.6b to match. No
@@ -4674,9 +4713,11 @@ circular project reference, so the test now holds the boundary it really guards:
 and no package, so every name it can write is its own. The matrix and both exceptions are recorded in
 ARCHITECTURE-HISTORY.md §17.2.
 
-#### Batch 2: prove it six times
+#### Batch 2: prove each idea first
 
-New code goes straight into the new tree. Existing dedicated versions stay and pass the same law suites.
+Ten proofs, A to J. The first six test the approach itself. G to J test the general systems that the owner decided for
+on 2026-12-24, and each starts from code here that already does its work by hand. New code goes straight into the new
+tree. Existing dedicated versions stay and pass the same law suites.
 
 **A. From a graph to a binary tree.** One type for each step, taking the step before it and adding one condition:
 graph, acyclic, at most one parent, one root, at most two children, named positions, right child first. Today
@@ -4921,13 +4962,22 @@ and the comparisons above use distinct elements.
 heaps live there and `DataStructures` must not read `Relations`.
 
 **E. Numbers from parts.** An integer of any size is built from an indexed sequence of machine words. `Rational` is
-built from any integer type that states the needed laws, instead of only `BigInteger`. Both then go into proof B.
+built from any integer type that states the needed laws, instead of only `BigInteger`. Both then go into proof B. A
+fixed-point number is built from its storage and scale, and its operations from rounding and overflow, beside the
+versions written by hand. The laws of addition and multiplication get their two strengths.
 
 Done when:
 - the integer agrees with `BigInteger` around every word boundary and on generated values;
 - `Rational` over 8-bit integers is tried on all 65,280 pairs with a nonzero denominator, and each gives the right value
   in lowest terms or is refused;
-- the same chain computed with fractions and with doubles agrees within a stated error.
+- the same chain computed with fractions and with doubles agrees within a stated error;
+- a structure that needs exact addition does not compile with the rounding witness for `double`;
+- on 0.1, 0.2, 0.3, 0.7 and 1.1 the exact law fails for `double` and the rounding law holds. Its bound: two ways to group
+  a sum of n terms differ by at most 2γ times the sum of their sizes, where γ = (n−1)u ∕ (1−(n−1)u) and u is half the
+  spacing at 1;
+- the composed fixed-point numbers give the same results as the ones written by hand, for at least two roundings and two
+  ways to overflow, and no call is left in the compiled code;
+- the depth of each composition is recorded.
 
 **F. One guarantee, obtained several ways.** Binary search needs sorted input. It can be checked on every call, checked
 once and kept in a type, created by sorting, maintained through every change, or promised by the caller. LeetCode
@@ -4971,21 +5021,79 @@ Owed on a quiet machine, beside the `ConjugateGradient` timing: the cost of esta
 apart from the cost of searching - the check on every call, the check once, the sort, and the maintained order,
 against the promise that costs nothing.
 
+A small addition that follows: `SortedBy<TOrder>`, which names the order in the type. `Verified` can then also hold a
+sequence sorted by an order of the caller's choice, as long as that order is known when the code is written. `Verified`
+does not copy, so it promises only what its caller keeps true.
+
+**G. Folds made from a description of the shape.** The library has 29 families of formulas and terms, such as `HmType`,
+`ModalFormula` and `PolyTerm`, and about 59 recursive functions over them, each written by hand (counted from text, so
+approximate). C# cannot take "any container" as a type parameter, so one fold for all of them cannot simply be written.
+Each shape is described once, and its map, fold and unfold are generated from that, with the generators the experiments
+already use.
+
+The description also says which part binds a name, and over which other part. The discussion does not mention this.
+Without it a generated fold gives wrong free variables: `x` is free in `x` and not in `λx. x`. `SimplyTypedLambda`,
+`DependentTypes` and `SystemF` each have a `FreeVariables` and a `Substitute` of their own, and each `FreeVariables` ends
+in an arm that answers "none" for a case it does not know. None is missing today.
+
+Done when:
+- `FreeVariables` and `Substitute` are written once and serve all three, and agree with the present versions on every
+  term up to a stated size, including terms where a name would be captured;
+- a case added to one family without a description fails the build;
+- the laws of map and fold are tested on the generated code, and a planted wrong child order fails them;
+- a term nested 100,000 deep does not stop the process;
+- a map followed by a fold runs in one pass and gives the same answer.
+
+**H. One formula, several readings.** `HighLevelSynthesis` turns an `ArithmeticExpression` into gates, and
+`ExpressionEvaluator` has a second formula type of its own that it runs and compiles to instructions. One description
+takes the place of both.
+
+Done when:
+- one formula is evaluated, turned into gates, compiled, differentiated and given a cost, and no reading knows of
+  another;
+- it is evaluated over whole numbers, fractions and doubles by choosing the number type of proof E;
+- the gates and the evaluation agree on every input of a small width;
+- the derivative agrees with the one `DualNumber` gives;
+- a reading that lacks a case does not compile.
+
+**I. Rewriting by laws.** `RewriteSystem` applies whatever rules it is given and takes them on trust. Here each rule
+names the law it rests on, and the law has the strength of proof E.
+
+Done when:
+- a formula over whole numbers and the same formula over doubles get different sets of rules, and regrouping a sum of
+  doubles is refused unless the caller accepts the stated error;
+- every rewrite is checked by evaluating both sides over fractions;
+- of several equal formulas the cheapest is chosen by a cost that was measured, and the choice says which measurement it
+  used;
+- a planted false rule, x − x → 1, is caught.
+
+**J. Reading and changing one part of a nested value.** Describe the place once and get reading, replacing and undoing
+from it. Records in the library are changed with `with`, and changing a part deep inside takes one `with` for each
+level.
+
+Done when:
+- the three laws hold on generated values: reading what was just put gives it back, putting back what was read changes
+  nothing, and putting twice equals putting once;
+- places compose, and a place that may be absent says so in its type;
+- proof G's description gives the places of a shape, and one real change to a nested value in the library uses them.
+
 #### Batch 3: make nomos see it
 
 - One graph of relationships, compared with the code. DSA already declares 13 kinds (`RelationshipKind`). Missing
   are *provides*, *establishes*, *preserves*, *keeps results of*, *maintains* and *verified by*. The compiler
   supplies the observed side: calls, type arguments and construction.
-- Rules N147 to N168, tried first on the six proofs, each with a case that must fail.
+- Rules N147 to N172, tried first on the proofs, each with a case that must fail.
 - Each law records how strongly it is supported: stated, tried on examples, tried on generated cases, tried on
   every case of a finite domain, proved, or refuted. This extends N113.
 
 #### Batch 4: move one family at a time
 
-Declare the 918 types without a contract, settle the three open roots, then move a family once its composed
-version works. Look for a shared mechanism in each family first, starting with: stacks, queues and deques; array
-lists; linked lists; binary heaps; search trees; hash tables; caches; disjoint sets; tries; graph traversal;
-shortest paths; sorting; dynamic programming; and spatial partitions.
+Declare the 918 types without a contract, settle the three open roots, then move a family once its composed version
+works. Every family gets the full description along the thirteen dimensions: nomos reads what the code shows, a model
+drafts the rest, and nomos compares the draft with the code (*Where AI fits*). Nobody keeps it up by hand. Look for a
+shared mechanism in each family first, starting with: stacks, queues and deques; array lists; linked lists; binary
+heaps; search trees; hash tables; caches; disjoint sets; tries; graph traversal; shortest paths; sorting; dynamic
+programming; and spatial partitions.
 
 Done for a family when nothing depends on its old paths, the generated pages are fresh and the full gate passes.
 
@@ -4996,7 +5104,10 @@ Done for a family when nothing depends on its old paths, the generated pages are
   thermal and hydraulic models. Assumptions and measured values are kept apart from laws.
 - **Coordinate systems and identities get types** where two could be confused. A probability gets one too: 29 checks
   that a number lies between 0 and 1 are spread over 17 files.
-- **A formula is data only where it has two uses**, such as evaluating it and differentiating it.
+- **The formulas of the domains use proof H's description**, starting with those that already have two uses, such as
+  evaluating and differentiating.
+- **A type for each state of a lifecycle**, wherever the library has one: opened and closed, building and built. C#
+  cannot stop a caller from keeping the object in its old state, so the old one refuses to be used and a test shows it.
 - Split `StrategyDimensionDeclarations.cs` (7,152 lines) by family and generate the combined list.
 - Time construction, traversal, conversion and output separately in the tree benchmarks.
 - Generate the views named under *The tree*.
@@ -5147,22 +5258,24 @@ the rule numbers within the family.
 
 N-rules by how many proposals they absorb: N154 38, N163 29, N160 22, N129 20, N140 20, N30 20, N152 18, N148 13, N157 13, N147 12, N158 12, N44 12, N28 10, N32 10, N60 10, N155 9, N45 9, N145 8, N159 8, N31 8, N133 7, N149 7, N14 6, N162 6, N18 6, N49 6, N116 5, N151 5, N33 5, N35 5, N46 5, N61 5, N10 4, N113 4, N118 4, N22 4, N36 4, N39 4, N52 4, N85 4, N122 3, N13 3, N17 3, N38 3, N41 3, N47 3, N56 3, N73 3, N127 2, N134 2, N142 2, N146 2, N150 2, N161 2, N27 2, N34 2, N62 2, N76 2, N77 2, N79 2, N88 2, N90 2, N99 2, N108 1, N126 1, N128 1, N130 1, N132 1, N153 1, N164 1, N19 1, N20 1, N50 1, N51 1, N57 1, N59 1, N64 1, N98 1.
 
-#### Where this plan departs from the discussion
+#### What the owner decided about the large changes
 
-These are recommendations of the review, put to the owner on 2026-12-24 and **not decided yet**. The plan follows them
-until the owner decides otherwise; whoever takes a batch checks this table first. The numbers are the ones the owner was
-given.
+The review had recommended smaller versions of seven proposals. On 2026-12-24 the owner answered: "What I don't agree
+with is your rejection of the large architectural changes", and then: "I largely agree with direction the discussion I
+had I just wanted you to help find potential problems be and ChatGPT didn't catch and refine the implementation plan or
+ways to improve it". So the plan follows the discussion, and the problems found that day are worked into the sections
+above. The numbers are the ones the owner was given, and xvpe's program uses the same ones.
 
-| # | The discussion proposes | This plan | Why | If the owner decides for the discussion |
-| --- | --- | --- | --- | --- |
-| 1 | Dissolve xvpe's tiers now | Separate the code first, and remove the tiers when a new check refuses everything the old one does | Otherwise nothing guards the order in between | xvpe's step 5 starts at once, and about 50 crates move |
-| 2 | Rename xvpe's `mechanisms/` to `operational/` | Not done | It touches 96 crates, and step 5 may dissolve the folder | One rename in xvpe, before other work there |
-| 3 | About forty small number traits, and one type parameter for each arithmetic decision | Split only where code needs less than it asks for. Two choices become slots, how infinity is stored and what overflow does, beside the four dedicated versions | Most combinations mean nothing, and §21.9 refuses a slot with one implementation | The numbers part and proof E grow, and §21.9 needs an exception |
-| 4 | A general `Refined<T, Property>` type, and types for lifecycle states everywhere | One experiment with the first; named types elsewhere. Lifecycle types only in xvpe | C# cannot stop a caller from keeping the object in its old state, and DSA has few lifecycles | The type joins the library, and proof F is built on it |
-| 5 | Describe every component by hand along thirteen dimensions | nomos reads what the code shows; people state only intent and ownership | A description written by hand goes stale, and repeats what the code already says | Every family gets the full description in batch 4 |
-| 6 | Build the 110 rules about one pattern now | Each waits until a repository says it uses the pattern | With no real case, a rule cannot be tuned | They join batch 3, with planted cases only |
-| 7 | Formulas as data, automatic rewriting and a category theory framework | Each is added when something needs it | No code here would use them yet | Each gets a proof of its own in batch 2 |
+| # | The discussion proposes | Now | What was added |
+| --- | --- | --- | --- |
+| 1 | Dissolve xvpe's tiers | Yes, in xvpe's step 5 | The new check asks three questions: what a crate reaches, what it is for, and where its family stands. Machine resources alone account for 3 of the 15 directions the tiers refuse |
+| 2 | Rename xvpe's `mechanisms/` to `operational/` | Not needed. Step 5 empties the folder | |
+| 3 | About forty small number traits, and one type parameter for each arithmetic decision | Yes, proof E | Laws have a strength, and the decisions sit on the operation and not on the number |
+| 4 | A general `Refined<T, Property>` type, and types for lifecycle states everywhere | Yes. The first is `Verified<TValue, TProperty>` from proof F, the second is in batch 5 | `Verified` checks and does not copy |
+| 5 | Describe every component along thirteen dimensions | Yes, batch 4 | Drafted and compared with the code, never kept up by hand |
+| 6 | Build the 110 rules about one pattern | Start with the patterns the code already uses, found from its structure. The others follow when code uses them | |
+| 7 | Formulas as data, automatic rewriting and a category theory framework | Yes, proofs G to J | Shapes say where names are bound, and a rewrite respects the strength of its law |
 
-One more departure follows from the folder tree the owner approved: there is no top level of values, products, sums,
+One departure from the discussion follows from the folder tree the owner approved: there is no top level of values, products, sums,
 functions and recursion. About 87% of the general library would sit under functions, so that level would tell a reader
 nothing.

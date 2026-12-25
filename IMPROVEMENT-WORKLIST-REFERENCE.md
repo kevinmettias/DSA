@@ -13,8 +13,8 @@ Repository-wide documentation map: [DOCUMENTS.md](DOCUMENTS.md).
 
 ## Documents
 
-- [IMPROVEMENT-WORKLIST.md](IMPROVEMENT-WORKLIST.md) — Active ledger: open work, owner queue, open programmes and recorded objectives (3108 lines).
-- [IMPROVEMENT-WORKLIST-PROGRAM.md](IMPROVEMENT-WORKLIST-PROGRAM.md) — Programme records: detailed programme specifications and decision records (5168 lines).
+- [IMPROVEMENT-WORKLIST.md](IMPROVEMENT-WORKLIST.md) — Active ledger: open work, owner queue, open programmes and recorded objectives (3115 lines).
+- [IMPROVEMENT-WORKLIST-PROGRAM.md](IMPROVEMENT-WORKLIST-PROGRAM.md) — Programme records: detailed programme specifications and decision records (5281 lines).
 - [IMPROVEMENT-WORKLIST-HISTORY.md](IMPROVEMENT-WORKLIST-HISTORY.md) — History: closed phase ledgers and loop decisions (20780 lines).
 
 ## Active worklist
@@ -36,30 +36,30 @@ Repository-wide documentation map: [DOCUMENTS.md](DOCUMENTS.md).
 - [Program X: correct the bulk-written code and its coverage claims (2026-12-23)](IMPROVEMENT-WORKLIST.md#program-x-correct-the-bulk-written-code-and-its-coverage-claims-2026-12-23) (line 511)
 - [Program Y: one compositional system (owner, 2026-12-24)](IMPROVEMENT-WORKLIST.md#program-y-one-compositional-system-owner-2026-12-24) (line 680)
 - [Nomos tooling issues, for Nomos's own track (recorded 2026-12-08)](IMPROVEMENT-WORKLIST.md#nomos-tooling-issues-for-nomoss-own-track-recorded-2026-12-08) (line 684)
-- [L12 continuous operation (owner, 2026-12-03)](IMPROVEMENT-WORKLIST.md#l12-continuous-operation-owner-2026-12-03) (line 1333)
-- [L12 owner queue](IMPROVEMENT-WORKLIST.md#l12-owner-queue) (line 1364)
-- [L12 recorded objectives (not yet specified or authorized)](IMPROVEMENT-WORKLIST.md#l12-recorded-objectives-not-yet-specified-or-authorized) (line 1925)
-- [Testing](IMPROVEMENT-WORKLIST.md#testing) (line 2640)
-- [The solution-tier waiver hid real gaps — FIXED](IMPROVEMENT-WORKLIST.md#the-solution-tier-waiver-hid-real-gaps--fixed) (line 2642)
-- [P2 was half a rename job — DONE](IMPROVEMENT-WORKLIST.md#p2-was-half-a-rename-job--done) (line 2675)
-- [The two test projects — DONE (`b1939cc8`)](IMPROVEMENT-WORKLIST.md#the-two-test-projects--done-b1939cc8) (line 2684)
-- [Answer equality — DONE](IMPROVEMENT-WORKLIST.md#answer-equality--done) (line 2689)
-- [List/tree builder copies — DONE](IMPROVEMENT-WORKLIST.md#listtree-builder-copies--done) (line 2698)
-- [Redundant agreement theories — DONE (`5fdbd84c`)](IMPROVEMENT-WORKLIST.md#redundant-agreement-theories--done-5fdbd84c) (line 2711)
-- [Architecture tests — DONE (`cd71ef9e`)](IMPROVEMENT-WORKLIST.md#architecture-tests--done-cd71ef9e) (line 2716)
-- [Benchmarking](IMPROVEMENT-WORKLIST.md#benchmarking) (line 2726)
-- [Arms return the full answer — DONE](IMPROVEMENT-WORKLIST.md#arms-return-the-full-answer--done) (line 2728)
-- [Measured code is tested code — DONE](IMPROVEMENT-WORKLIST.md#measured-code-is-tested-code--done) (line 2761)
-- [Sizes that can show scaling — DONE where the problem leaves room](IMPROVEMENT-WORKLIST.md#sizes-that-can-show-scaling--done-where-the-problem-leaves-room) (line 2768)
-- [Tiny examples and timed rebuilds — DONE](IMPROVEMENT-WORKLIST.md#tiny-examples-and-timed-rebuilds--done) (line 2823)
-- [Every benchmark inside LeetCode's constraints — DONE](IMPROVEMENT-WORKLIST.md#every-benchmark-inside-leetcodes-constraints--done) (line 2845)
-- [Shared generators — DONE](IMPROVEMENT-WORKLIST.md#shared-generators--done) (line 2878)
-- [Registry harness — RETIRED (`527a541d`), resolving P1](IMPROVEMENT-WORKLIST.md#registry-harness--retired-527a541d-resolving-p1) (line 2887)
-- [Categories — DONE (`67f48363`)](IMPROVEMENT-WORKLIST.md#categories--done-67f48363) (line 2893)
-- [Per-class boilerplate — DONE (`da0c03f5`)](IMPROVEMENT-WORKLIST.md#per-class-boilerplate--done-da0c03f5) (line 2898)
-- [Found along the way](IMPROVEMENT-WORKLIST.md#found-along-the-way) (line 2905)
-- [Earlier items](IMPROVEMENT-WORKLIST.md#earlier-items) (line 3055)
-- [What is healthy](IMPROVEMENT-WORKLIST.md#what-is-healthy) (line 3094)
+- [L12 continuous operation (owner, 2026-12-03)](IMPROVEMENT-WORKLIST.md#l12-continuous-operation-owner-2026-12-03) (line 1340)
+- [L12 owner queue](IMPROVEMENT-WORKLIST.md#l12-owner-queue) (line 1371)
+- [L12 recorded objectives (not yet specified or authorized)](IMPROVEMENT-WORKLIST.md#l12-recorded-objectives-not-yet-specified-or-authorized) (line 1932)
+- [Testing](IMPROVEMENT-WORKLIST.md#testing) (line 2647)
+- [The solution-tier waiver hid real gaps — FIXED](IMPROVEMENT-WORKLIST.md#the-solution-tier-waiver-hid-real-gaps--fixed) (line 2649)
+- [P2 was half a rename job — DONE](IMPROVEMENT-WORKLIST.md#p2-was-half-a-rename-job--done) (line 2682)
+- [The two test projects — DONE (`b1939cc8`)](IMPROVEMENT-WORKLIST.md#the-two-test-projects--done-b1939cc8) (line 2691)
+- [Answer equality — DONE](IMPROVEMENT-WORKLIST.md#answer-equality--done) (line 2696)
+- [List/tree builder copies — DONE](IMPROVEMENT-WORKLIST.md#listtree-builder-copies--done) (line 2705)
+- [Redundant agreement theories — DONE (`5fdbd84c`)](IMPROVEMENT-WORKLIST.md#redundant-agreement-theories--done-5fdbd84c) (line 2718)
+- [Architecture tests — DONE (`cd71ef9e`)](IMPROVEMENT-WORKLIST.md#architecture-tests--done-cd71ef9e) (line 2723)
+- [Benchmarking](IMPROVEMENT-WORKLIST.md#benchmarking) (line 2733)
+- [Arms return the full answer — DONE](IMPROVEMENT-WORKLIST.md#arms-return-the-full-answer--done) (line 2735)
+- [Measured code is tested code — DONE](IMPROVEMENT-WORKLIST.md#measured-code-is-tested-code--done) (line 2768)
+- [Sizes that can show scaling — DONE where the problem leaves room](IMPROVEMENT-WORKLIST.md#sizes-that-can-show-scaling--done-where-the-problem-leaves-room) (line 2775)
+- [Tiny examples and timed rebuilds — DONE](IMPROVEMENT-WORKLIST.md#tiny-examples-and-timed-rebuilds--done) (line 2830)
+- [Every benchmark inside LeetCode's constraints — DONE](IMPROVEMENT-WORKLIST.md#every-benchmark-inside-leetcodes-constraints--done) (line 2852)
+- [Shared generators — DONE](IMPROVEMENT-WORKLIST.md#shared-generators--done) (line 2885)
+- [Registry harness — RETIRED (`527a541d`), resolving P1](IMPROVEMENT-WORKLIST.md#registry-harness--retired-527a541d-resolving-p1) (line 2894)
+- [Categories — DONE (`67f48363`)](IMPROVEMENT-WORKLIST.md#categories--done-67f48363) (line 2900)
+- [Per-class boilerplate — DONE (`da0c03f5`)](IMPROVEMENT-WORKLIST.md#per-class-boilerplate--done-da0c03f5) (line 2905)
+- [Found along the way](IMPROVEMENT-WORKLIST.md#found-along-the-way) (line 2912)
+- [Earlier items](IMPROVEMENT-WORKLIST.md#earlier-items) (line 3062)
+- [What is healthy](IMPROVEMENT-WORKLIST.md#what-is-healthy) (line 3101)
 
 ## Active item index
 
@@ -276,10 +276,14 @@ Repository-wide documentation map: [DOCUMENTS.md](DOCUMENTS.md).
 - **N166** — A member answers for every value of its type (requested 2026-12-24). (line 1326)
 - **N167** — The cases of a value are closed, and a new case fails the build (requested 2026-12-24). (line 1327)
 - **N168** — One order is written once (requested 2026-12-24). (line 1328)
-- **D15** — — retire free mutation from the binary and rooted tree nodes? (line 1387)
-- **P2** — 8a's `OutOfBounds` migration: 301 promise types, or one harness-applied bounds promise? (line 1412)
-- **P2** — 8b's `NotOfDeclaredType` cases cannot be carried by a typed promise — drop them, or widen the promise mechanism? (line 1429)
-- **D35** — — how does a child-slot view over a dense value vertex state an empty slot, and may `IChildSlots` change? (line 1461)
+- **N169** — A law is claimed at the strength it has, and its test can fail (requested 2026-12-24). (line 1332)
+- **N170** — A decision that two parts share is made once (requested 2026-12-24). (line 1333)
+- **N171** — A composition stays within what the compiler merges (requested 2026-12-24). (line 1334)
+- **N172** — A choice made while running is made once (requested 2026-12-24). (line 1335)
+- **D15** — — retire free mutation from the binary and rooted tree nodes? (line 1394)
+- **P2** — 8a's `OutOfBounds` migration: 301 promise types, or one harness-applied bounds promise? (line 1419)
+- **P2** — 8b's `NotOfDeclaredType` cases cannot be carried by a typed promise — drop them, or widen the promise mechanism? (line 1436)
+- **D35** — — how does a child-slot view over a dense value vertex state an empty slot, and may `IChildSlots` change? (line 1468)
 
 ## Programme records
 
@@ -297,17 +301,18 @@ Repository-wide documentation map: [DOCUMENTS.md](DOCUMENTS.md).
 - [The tree](IMPROVEMENT-WORKLIST-PROGRAM.md#the-tree) (line 4532)
 - [Words](IMPROVEMENT-WORKLIST-PROGRAM.md#words) (line 4584)
 - [Numbers](IMPROVEMENT-WORKLIST-PROGRAM.md#numbers) (line 4599)
-- [Guarantees carried by types](IMPROVEMENT-WORKLIST-PROGRAM.md#guarantees-carried-by-types) (line 4617)
-- [Defects found on the way](IMPROVEMENT-WORKLIST-PROGRAM.md#defects-found-on-the-way) (line 4645)
-- [Batch 1: take down the walls](IMPROVEMENT-WORKLIST-PROGRAM.md#batch-1-take-down-the-walls) (line 4661)
-- [Batch 2: prove it six times](IMPROVEMENT-WORKLIST-PROGRAM.md#batch-2-prove-it-six-times) (line 4677)
-- [Batch 3: make nomos see it](IMPROVEMENT-WORKLIST-PROGRAM.md#batch-3-make-nomos-see-it) (line 4974)
-- [Batch 4: move one family at a time](IMPROVEMENT-WORKLIST-PROGRAM.md#batch-4-move-one-family-at-a-time) (line 4983)
-- [Batch 5: domains, views and measurement](IMPROVEMENT-WORKLIST-PROGRAM.md#batch-5-domains-views-and-measurement) (line 4992)
-- [How progress is counted](IMPROVEMENT-WORKLIST-PROGRAM.md#how-progress-is-counted) (line 5004)
-- [Where AI fits](IMPROVEMENT-WORKLIST-PROGRAM.md#where-ai-fits) (line 5009)
-- [Where each proposed rule went](IMPROVEMENT-WORKLIST-PROGRAM.md#where-each-proposed-rule-went) (line 5031)
-- [Where this plan departs from the discussion](IMPROVEMENT-WORKLIST-PROGRAM.md#where-this-plan-departs-from-the-discussion) (line 5150)
+- [Putting parts together](IMPROVEMENT-WORKLIST-PROGRAM.md#putting-parts-together) (line 4636)
+- [Guarantees carried by types](IMPROVEMENT-WORKLIST-PROGRAM.md#guarantees-carried-by-types) (line 4652)
+- [Defects found on the way](IMPROVEMENT-WORKLIST-PROGRAM.md#defects-found-on-the-way) (line 4680)
+- [Batch 1: take down the walls](IMPROVEMENT-WORKLIST-PROGRAM.md#batch-1-take-down-the-walls) (line 4700)
+- [Batch 2: prove each idea first](IMPROVEMENT-WORKLIST-PROGRAM.md#batch-2-prove-each-idea-first) (line 4716)
+- [Batch 3: make nomos see it](IMPROVEMENT-WORKLIST-PROGRAM.md#batch-3-make-nomos-see-it) (line 5080)
+- [Batch 4: move one family at a time](IMPROVEMENT-WORKLIST-PROGRAM.md#batch-4-move-one-family-at-a-time) (line 5089)
+- [Batch 5: domains, views and measurement](IMPROVEMENT-WORKLIST-PROGRAM.md#batch-5-domains-views-and-measurement) (line 5100)
+- [How progress is counted](IMPROVEMENT-WORKLIST-PROGRAM.md#how-progress-is-counted) (line 5115)
+- [Where AI fits](IMPROVEMENT-WORKLIST-PROGRAM.md#where-ai-fits) (line 5120)
+- [Where each proposed rule went](IMPROVEMENT-WORKLIST-PROGRAM.md#where-each-proposed-rule-went) (line 5142)
+- [What the owner decided about the large changes](IMPROVEMENT-WORKLIST-PROGRAM.md#what-the-owner-decided-about-the-large-changes) (line 5261)
 
 ## Programme item index
 

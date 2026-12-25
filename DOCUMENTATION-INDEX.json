@@ -1584,25 +1584,25 @@
         },
         {
           "text": "Programme records",
-          "line": 284,
+          "line": 288,
           "anchor": "programme-records",
           "section": null
         },
         {
           "text": "Programme item index",
-          "line": 312,
+          "line": 317,
           "anchor": "programme-item-index",
           "section": null
         },
         {
           "text": "Closed history",
-          "line": 454,
+          "line": 459,
           "anchor": "closed-history",
           "section": null
         },
         {
           "text": "Closed item index",
-          "line": 469,
+          "line": 474,
           "anchor": "closed-item-index",
           "section": null
         }
@@ -1717,145 +1717,145 @@
         },
         {
           "text": "L12 continuous operation (owner, 2026-12-03)",
-          "line": 1333,
+          "line": 1340,
           "anchor": "l12-continuous-operation-owner-2026-12-03",
           "section": null
         },
         {
           "text": "L12 owner queue",
-          "line": 1364,
+          "line": 1371,
           "anchor": "l12-owner-queue",
           "section": null
         },
         {
           "text": "L12 recorded objectives (not yet specified or authorized)",
-          "line": 1925,
+          "line": 1932,
           "anchor": "l12-recorded-objectives-not-yet-specified-or-authorized",
           "section": null
         },
         {
           "text": "Testing",
-          "line": 2640,
+          "line": 2647,
           "anchor": "testing",
           "section": null
         },
         {
           "text": "The solution-tier waiver hid real gaps \u2014 FIXED",
-          "line": 2642,
+          "line": 2649,
           "anchor": "the-solution-tier-waiver-hid-real-gaps--fixed",
           "section": null
         },
         {
           "text": "P2 was half a rename job \u2014 DONE",
-          "line": 2675,
+          "line": 2682,
           "anchor": "p2-was-half-a-rename-job--done",
           "section": null
         },
         {
           "text": "The two test projects \u2014 DONE (\u0060b1939cc8\u0060)",
-          "line": 2684,
+          "line": 2691,
           "anchor": "the-two-test-projects--done-b1939cc8",
           "section": null
         },
         {
           "text": "Answer equality \u2014 DONE",
-          "line": 2689,
+          "line": 2696,
           "anchor": "answer-equality--done",
           "section": null
         },
         {
           "text": "List/tree builder copies \u2014 DONE",
-          "line": 2698,
+          "line": 2705,
           "anchor": "listtree-builder-copies--done",
           "section": null
         },
         {
           "text": "Redundant agreement theories \u2014 DONE (\u00605fdbd84c\u0060)",
-          "line": 2711,
+          "line": 2718,
           "anchor": "redundant-agreement-theories--done-5fdbd84c",
           "section": null
         },
         {
           "text": "Architecture tests \u2014 DONE (\u0060cd71ef9e\u0060)",
-          "line": 2716,
+          "line": 2723,
           "anchor": "architecture-tests--done-cd71ef9e",
           "section": null
         },
         {
           "text": "Benchmarking",
-          "line": 2726,
+          "line": 2733,
           "anchor": "benchmarking",
           "section": null
         },
         {
           "text": "Arms return the full answer \u2014 DONE",
-          "line": 2728,
+          "line": 2735,
           "anchor": "arms-return-the-full-answer--done",
           "section": null
         },
         {
           "text": "Measured code is tested code \u2014 DONE",
-          "line": 2761,
+          "line": 2768,
           "anchor": "measured-code-is-tested-code--done",
           "section": null
         },
         {
           "text": "Sizes that can show scaling \u2014 DONE where the problem leaves room",
-          "line": 2768,
+          "line": 2775,
           "anchor": "sizes-that-can-show-scaling--done-where-the-problem-leaves-room",
           "section": null
         },
         {
           "text": "Tiny examples and timed rebuilds \u2014 DONE",
-          "line": 2823,
+          "line": 2830,
           "anchor": "tiny-examples-and-timed-rebuilds--done",
           "section": null
         },
         {
           "text": "Every benchmark inside LeetCode\u0027s constraints \u2014 DONE",
-          "line": 2845,
+          "line": 2852,
           "anchor": "every-benchmark-inside-leetcodes-constraints--done",
           "section": null
         },
         {
           "text": "Shared generators \u2014 DONE",
-          "line": 2878,
+          "line": 2885,
           "anchor": "shared-generators--done",
           "section": null
         },
         {
           "text": "Registry harness \u2014 RETIRED (\u0060527a541d\u0060), resolving P1",
-          "line": 2887,
+          "line": 2894,
           "anchor": "registry-harness--retired-527a541d-resolving-p1",
           "section": null
         },
         {
           "text": "Categories \u2014 DONE (\u006067f48363\u0060)",
-          "line": 2893,
+          "line": 2900,
           "anchor": "categories--done-67f48363",
           "section": null
         },
         {
           "text": "Per-class boilerplate \u2014 DONE (\u0060da0c03f5\u0060)",
-          "line": 2898,
+          "line": 2905,
           "anchor": "per-class-boilerplate--done-da0c03f5",
           "section": null
         },
         {
           "text": "Found along the way",
-          "line": 2905,
+          "line": 2912,
           "anchor": "found-along-the-way",
           "section": null
         },
         {
           "text": "Earlier items",
-          "line": 3055,
+          "line": 3062,
           "anchor": "earlier-items",
           "section": null
         },
         {
           "text": "What is healthy",
-          "line": 3094,
+          "line": 3101,
           "anchor": "what-is-healthy",
           "section": null
         }
@@ -1951,69 +1951,75 @@
           "section": null
         },
         {
+          "text": "Putting parts together",
+          "line": 4636,
+          "anchor": "putting-parts-together",
+          "section": null
+        },
+        {
           "text": "Guarantees carried by types",
-          "line": 4617,
+          "line": 4652,
           "anchor": "guarantees-carried-by-types",
           "section": null
         },
         {
           "text": "Defects found on the way",
-          "line": 4645,
+          "line": 4680,
           "anchor": "defects-found-on-the-way",
           "section": null
         },
         {
           "text": "Batch 1: take down the walls",
-          "line": 4661,
+          "line": 4700,
           "anchor": "batch-1-take-down-the-walls",
           "section": null
         },
         {
-          "text": "Batch 2: prove it six times",
-          "line": 4677,
-          "anchor": "batch-2-prove-it-six-times",
+          "text": "Batch 2: prove each idea first",
+          "line": 4716,
+          "anchor": "batch-2-prove-each-idea-first",
           "section": null
         },
         {
           "text": "Batch 3: make nomos see it",
-          "line": 4974,
+          "line": 5080,
           "anchor": "batch-3-make-nomos-see-it",
           "section": null
         },
         {
           "text": "Batch 4: move one family at a time",
-          "line": 4983,
+          "line": 5089,
           "anchor": "batch-4-move-one-family-at-a-time",
           "section": null
         },
         {
           "text": "Batch 5: domains, views and measurement",
-          "line": 4992,
+          "line": 5100,
           "anchor": "batch-5-domains-views-and-measurement",
           "section": null
         },
         {
           "text": "How progress is counted",
-          "line": 5004,
+          "line": 5115,
           "anchor": "how-progress-is-counted",
           "section": null
         },
         {
           "text": "Where AI fits",
-          "line": 5009,
+          "line": 5120,
           "anchor": "where-ai-fits",
           "section": null
         },
         {
           "text": "Where each proposed rule went",
-          "line": 5031,
+          "line": 5142,
           "anchor": "where-each-proposed-rule-went",
           "section": null
         },
         {
-          "text": "Where this plan departs from the discussion",
-          "line": 5150,
-          "anchor": "where-this-plan-departs-from-the-discussion",
+          "text": "What the owner decided about the large changes",
+          "line": 5261,
+          "anchor": "what-the-owner-decided-about-the-large-changes",
           "section": null
         }
       ]
@@ -7435,28 +7441,52 @@
       "line": 1328
     },
     {
+      "id": "N169",
+      "label": "A law is claimed at the strength it has, and its test can fail (requested 2026-12-24).",
+      "path": "IMPROVEMENT-WORKLIST.md",
+      "line": 1332
+    },
+    {
+      "id": "N170",
+      "label": "A decision that two parts share is made once (requested 2026-12-24).",
+      "path": "IMPROVEMENT-WORKLIST.md",
+      "line": 1333
+    },
+    {
+      "id": "N171",
+      "label": "A composition stays within what the compiler merges (requested 2026-12-24).",
+      "path": "IMPROVEMENT-WORKLIST.md",
+      "line": 1334
+    },
+    {
+      "id": "N172",
+      "label": "A choice made while running is made once (requested 2026-12-24).",
+      "path": "IMPROVEMENT-WORKLIST.md",
+      "line": 1335
+    },
+    {
       "id": "D15",
       "label": "\u2014 retire free mutation from the binary and rooted tree nodes?",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1387
+      "line": 1394
     },
     {
       "id": "P2",
       "label": "8a\u0027s \u0060OutOfBounds\u0060 migration: 301 promise types, or one harness-applied bounds promise?",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1412
+      "line": 1419
     },
     {
       "id": "P2",
       "label": "8b\u0027s \u0060NotOfDeclaredType\u0060 cases cannot be carried by a typed promise \u2014 drop them, or widen the promise mechanism?",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1429
+      "line": 1436
     },
     {
       "id": "D35",
       "label": "\u2014 how does a child-slot view over a dense value vertex state an empty slot, and may \u0060IChildSlots\u0060 change?",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1461
+      "line": 1468
     }
   ],
   "programmeItems": [
