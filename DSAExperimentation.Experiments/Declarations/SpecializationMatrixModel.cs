@@ -3,7 +3,7 @@ namespace DSAExperimentation.Experiments.Declarations;
 // The specialization-matrix model (ARCHITECTURE 21.10): a major family's representations and the
 // algorithms they expose are two independent specialization axes, as the right-to-left binary-tree
 // experiments show. A matrix records the representation tiers in general-to-specialized order, what
-// each tier guarantees, how each tier stands to another (refinement, representation, composition,
+// each tier guarantees, how each tier stands to another (refinement, restriction, representation, composition,
 // reduction or alternative implementation - not every edge is a strict refinement), the algorithm
 // tiers the family compares, and which legal representation-algorithm combinations have a
 // configuration. The model is structured metadata beside the declarations; it does not force the
@@ -12,8 +12,11 @@ namespace DSAExperimentation.Experiments.Declarations;
 /// <summary>How one representation or algorithm tier stands to another (ARCHITECTURE 21.10).</summary>
 public enum SpecializationRelationKind
 {
-    /// <summary>The specialized tier adds a guarantee or narrows a domain.</summary>
+    /// <summary>The specialized tier adds a guarantee and keeps what the general one answers.</summary>
     Refinement,
+
+    /// <summary>The specialized tier gives operations up and gains a law that those operations would break.</summary>
+    Restriction,
 
     /// <summary>The specialized tier presents the same capability through a different representation.</summary>
     Representation,
@@ -38,11 +41,13 @@ public sealed record RepresentationTier(string Name, string Guarantee);
 /// <param name="To">The specialized or second tier's name.</param>
 /// <param name="Kind">The kind of relationship, which need not be a strict refinement.</param>
 /// <param name="Reason">Why the relationship has this kind.</param>
+/// <param name="Separations">What the first tier takes and the second refuses. A refinement and a restriction have at least one.</param>
 public sealed record RepresentationRelation(
     string From,
     string To,
     SpecializationRelationKind Kind,
-    string Reason);
+    string Reason,
+    IReadOnlyList<TierSeparation> Separations);
 
 /// <summary>One algorithm tier of a specialization matrix.</summary>
 /// <param name="Name">The algorithm's name, unique within its matrix.</param>

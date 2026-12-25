@@ -19,9 +19,13 @@ Representations:
 
 Relationships:
 
-- General graph to Validated DAG — refinement: adds the acyclicity and unique-ancestry guarantee
-- Validated DAG to Validated tree — refinement: adds one root and single-parent reachability
+- General graph to Validated DAG — refinement: adds acyclicity, checked once; a vertex may still have several parents
+  - Shown by two vertices with an edge each way: General graph takes it and Validated DAG does not.
+- Validated DAG to Validated tree — refinement: adds one parent for every vertex but one root, so each is reached by one path
+  - Shown by a diamond, whose last vertex has two parents: Validated DAG takes it and Validated tree does not.
+  - Shown by two vertices without an edge, both roots: Validated DAG takes it and Validated tree does not.
 - Validated tree to Binary tree — refinement: binds arity to two ordered child slots
+  - Shown by a root with three children: Validated tree takes it and Binary tree does not.
 
 Algorithms:
 
@@ -50,9 +54,12 @@ Representations:
 Relationships:
 
 - General sequence to Bounded buffer — refinement: adds the capacity bound and refuses a push that has no room
+  - Shown by a third value where two have room: General sequence takes it and Bounded buffer does not.
 - Bounded buffer to Deque — representation: the circular deque derives from the circular buffer and exposes both endpoints
-- Deque to Queue — refinement: restricts the deque to insertion at the back and removal at the front
-- Deque to Stack — refinement: restricts the deque to one end with last-in first-out order
+- Deque to Queue — restriction: gives up insertion at the front and removal at the back, and gains first-in first-out order
+  - Shown by the value added last, taken first: Deque takes it and Queue does not.
+- Deque to Stack — restriction: gives up one end, and gains last-in first-out order
+  - Shown by the value added first, taken first: Deque takes it and Stack does not.
 - Queue to Stack — alternative implementation: two one-ended facades with opposite orders; neither refines the other
 
 Algorithms:
@@ -83,7 +90,9 @@ Representations:
 Relationships:
 
 - General rooted tree to Complete tree — refinement: fills levels left to right and binds the arity to two
+  - Shown by three vertices in a line, with room left beside the second: General rooted tree takes it and Complete tree does not.
 - Complete tree to Binary heap — refinement: adds heap order along the complete tree's parent-child edges
+  - Shown by a parent greater than its child: Complete tree takes it and Binary heap does not.
 
 Algorithms:
 
@@ -111,8 +120,11 @@ Relationships:
 
 - General search tree to Binary search tree — representation: the dedicated binary search tree fixes the open balance and augmentation policies to none, presenting the composed general tree as its simplest rung
 - Binary search tree to AVL tree — refinement: adds height balance restored by rotations
+  - Shown by fifteen values added in ascending order, each below the one before: Binary search tree takes it and AVL tree does not.
 - Binary search tree to Red-black tree — refinement: adds the red-black colour invariants restored by rotations
+  - Shown by fifteen values added in ascending order, each below the one before: Binary search tree takes it and Red-black tree does not.
 - Binary search tree to Treap — refinement: adds heap priorities restored by rotations
+  - Shown by fifteen values added in ascending order, each below the one before: Binary search tree takes it and Treap does not.
 - AVL tree to Red-black tree — alternative implementation: two balance schemes answering the same ordered-set capability; neither refines the other
 - AVL tree to Treap — alternative implementation: height balance and randomized priorities are alternative mechanisms for one guarantee
 - Red-black tree to Treap — alternative implementation: colour invariants and randomized priorities are alternative mechanisms for one guarantee
@@ -142,8 +154,10 @@ Representations:
 Relationships:
 
 - General labeled transition tree to Trie — refinement: fixes root-to-node paths as keys, one edge per letter and one node per prefix
+  - Shown by a path that can be walked although no key was stored: General labeled transition tree takes it and Trie does not.
 - Trie to Radix trie — representation: compresses single-child paths into edge labels without changing the key set
 - Radix trie to Suffix tree — refinement: fixes the keys to all suffixes of one text and adds substring and common-prefix queries
+  - Shown by a set of keys that holds ab and not b: Radix trie takes it and Suffix tree does not.
 
 Algorithms:
 

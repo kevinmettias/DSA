@@ -19,6 +19,8 @@ public sealed class SpecializationMatrixPageTests
         }
 
         Assert.Contains("Queue to Stack — alternative implementation", content, StringComparison.Ordinal);
+        Assert.Contains("Deque to Queue — restriction", content, StringComparison.Ordinal);
+        Assert.Contains("Shown by a diamond, whose last vertex has two parents: Validated DAG takes it and Validated tree does not.", content, StringComparison.Ordinal);
         Assert.Contains("Trie to Radix trie — representation", content, StringComparison.Ordinal);
         Assert.Contains("Segment tree to Lazy segment tree — composition", content, StringComparison.Ordinal);
         Assert.Contains("`BinaryTreeRepresentationConfigurations.GraphTierOverGraphForm`", content, StringComparison.Ordinal);
@@ -58,6 +60,7 @@ public sealed class SpecializationMatrixPageTests
                 var expectedKind = relation.Kind switch
                 {
                     SpecializationRelationKind.Refinement => "refinement",
+                    SpecializationRelationKind.Restriction => "restriction",
                     SpecializationRelationKind.Representation => "representation",
                     SpecializationRelationKind.Composition => "composition",
                     SpecializationRelationKind.Reduction => "reduction",

@@ -49,6 +49,9 @@ public sealed class BinarySearchTree<TValue> : IRemovableOrderedSet<TValue>
     /// </summary>
     public BinaryTreeNode<TValue>? Root => _root;
 
+    /// <summary>The root's height, one for a single node and zero for an empty tree.</summary>
+    public int Height => SearchTreeExtremes.HeightOf(_root);
+
     public BinarySearchTree()
         : this(Comparer<TValue>.Default)
     {

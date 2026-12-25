@@ -32,9 +32,9 @@ public static class SpecializationMatrixDeclarations
                 Representation("Binary tree", "a tree whose vertices have at most two ordered child slots"),
             ],
             [
-                Relates(from: "General graph", to: "Validated DAG", kind: SpecializationRelationKind.Refinement, reason: "adds the acyclicity and unique-ancestry guarantee"),
-                Relates(from: "Validated DAG", to: "Validated tree", kind: SpecializationRelationKind.Refinement, reason: "adds one root and single-parent reachability"),
-                Relates(from: "Validated tree", to: "Binary tree", kind: SpecializationRelationKind.Refinement, reason: "binds arity to two ordered child slots"),
+                Relates(from: "General graph", to: "Validated DAG", kind: SpecializationRelationKind.Refinement, reason: "adds acyclicity, checked once; a vertex may still have several parents", separations: [RefinementSeparations.Cycle]),
+                Relates(from: "Validated DAG", to: "Validated tree", kind: SpecializationRelationKind.Refinement, reason: "adds one parent for every vertex but one root, so each is reached by one path", separations: [RefinementSeparations.Diamond, RefinementSeparations.TwoRoots]),
+                Relates(from: "Validated tree", to: "Binary tree", kind: SpecializationRelationKind.Refinement, reason: "binds arity to two ordered child slots", separations: [RefinementSeparations.ThreeChildren]),
             ],
             [
                 Algorithm("Graph walk", "graph reduction over successors"),
@@ -66,10 +66,10 @@ public static class SpecializationMatrixDeclarations
                 Representation("Stack", "insertion, reading and removal at one end in last-in first-out order"),
             ],
             [
-                Relates(from: "General sequence", to: "Bounded buffer", kind: SpecializationRelationKind.Refinement, reason: "adds the capacity bound and refuses a push that has no room"),
+                Relates(from: "General sequence", to: "Bounded buffer", kind: SpecializationRelationKind.Refinement, reason: "adds the capacity bound and refuses a push that has no room", separations: [RefinementSeparations.ThirdValue]),
                 Relates(from: "Bounded buffer", to: "Deque", kind: SpecializationRelationKind.Representation, reason: "the circular deque derives from the circular buffer and exposes both endpoints"),
-                Relates(from: "Deque", to: "Queue", kind: SpecializationRelationKind.Refinement, reason: "restricts the deque to insertion at the back and removal at the front"),
-                Relates(from: "Deque", to: "Stack", kind: SpecializationRelationKind.Refinement, reason: "restricts the deque to one end with last-in first-out order"),
+                Relates(from: "Deque", to: "Queue", kind: SpecializationRelationKind.Restriction, reason: "gives up insertion at the front and removal at the back, and gains first-in first-out order", separations: [RefinementSeparations.NewestFirst]),
+                Relates(from: "Deque", to: "Stack", kind: SpecializationRelationKind.Restriction, reason: "gives up one end, and gains last-in first-out order", separations: [RefinementSeparations.OldestFirst]),
                 Relates(from: "Queue", to: "Stack", kind: SpecializationRelationKind.AlternativeImplementation, reason: "two one-ended facades with opposite orders; neither refines the other"),
             ],
             [
@@ -101,8 +101,8 @@ public static class SpecializationMatrixDeclarations
                 Representation("Binary heap", "a complete tree with heap order between every parent and child"),
             ],
             [
-                Relates(from: "General rooted tree", to: "Complete tree", kind: SpecializationRelationKind.Refinement, reason: "fills levels left to right and binds the arity to two"),
-                Relates(from: "Complete tree", to: "Binary heap", kind: SpecializationRelationKind.Refinement, reason: "adds heap order along the complete tree's parent-child edges"),
+                Relates(from: "General rooted tree", to: "Complete tree", kind: SpecializationRelationKind.Refinement, reason: "fills levels left to right and binds the arity to two", separations: [RefinementSeparations.ChainOfThree]),
+                Relates(from: "Complete tree", to: "Binary heap", kind: SpecializationRelationKind.Refinement, reason: "adds heap order along the complete tree's parent-child edges", separations: [RefinementSeparations.GreaterParent]),
             ],
             [
                 Algorithm("Tree successor enumeration", "walk a rooted tree's successors"),
@@ -128,9 +128,9 @@ public static class SpecializationMatrixDeclarations
             ],
             [
                 Relates(from: "General search tree", to: "Binary search tree", kind: SpecializationRelationKind.Representation, reason: "the dedicated binary search tree fixes the open balance and augmentation policies to none, presenting the composed general tree as its simplest rung"),
-                Relates(from: "Binary search tree", to: "AVL tree", kind: SpecializationRelationKind.Refinement, reason: "adds height balance restored by rotations"),
-                Relates(from: "Binary search tree", to: "Red-black tree", kind: SpecializationRelationKind.Refinement, reason: "adds the red-black colour invariants restored by rotations"),
-                Relates(from: "Binary search tree", to: "Treap", kind: SpecializationRelationKind.Refinement, reason: "adds heap priorities restored by rotations"),
+                Relates(from: "Binary search tree", to: "AVL tree", kind: SpecializationRelationKind.Refinement, reason: "adds height balance restored by rotations", separations: [RefinementSeparations.AscendingChainAgainstHeightBalance]),
+                Relates(from: "Binary search tree", to: "Red-black tree", kind: SpecializationRelationKind.Refinement, reason: "adds the red-black colour invariants restored by rotations", separations: [RefinementSeparations.AscendingChainAgainstColours]),
+                Relates(from: "Binary search tree", to: "Treap", kind: SpecializationRelationKind.Refinement, reason: "adds heap priorities restored by rotations", separations: [RefinementSeparations.AscendingChainAgainstPriorities]),
                 Relates(from: "AVL tree", to: "Red-black tree", kind: SpecializationRelationKind.AlternativeImplementation, reason: "two balance schemes answering the same ordered-set capability; neither refines the other"),
                 Relates(from: "AVL tree", to: "Treap", kind: SpecializationRelationKind.AlternativeImplementation, reason: "height balance and randomized priorities are alternative mechanisms for one guarantee"),
                 Relates(from: "Red-black tree", to: "Treap", kind: SpecializationRelationKind.AlternativeImplementation, reason: "colour invariants and randomized priorities are alternative mechanisms for one guarantee"),
@@ -161,9 +161,9 @@ public static class SpecializationMatrixDeclarations
                 Representation("Suffix tree", "a radix trie over all suffixes of one fixed text"),
             ],
             [
-                Relates(from: "General labeled transition tree", to: "Trie", kind: SpecializationRelationKind.Refinement, reason: "fixes root-to-node paths as keys, one edge per letter and one node per prefix"),
+                Relates(from: "General labeled transition tree", to: "Trie", kind: SpecializationRelationKind.Refinement, reason: "fixes root-to-node paths as keys, one edge per letter and one node per prefix", separations: [RefinementSeparations.PathWithoutAKey]),
                 Relates(from: "Trie", to: "Radix trie", kind: SpecializationRelationKind.Representation, reason: "compresses single-child paths into edge labels without changing the key set"),
-                Relates(from: "Radix trie", to: "Suffix tree", kind: SpecializationRelationKind.Refinement, reason: "fixes the keys to all suffixes of one text and adds substring and common-prefix queries"),
+                Relates(from: "Radix trie", to: "Suffix tree", kind: SpecializationRelationKind.Refinement, reason: "fixes the keys to all suffixes of one text and adds substring and common-prefix queries", separations: [RefinementSeparations.KeyWithoutItsSuffix]),
             ],
             [
                 Algorithm("Labeled transition walk", "follow labeled transitions from a start node"),
@@ -364,6 +364,42 @@ public static class SpecializationMatrixDeclarations
             {
                 findings.Add($"{matrix.Name} declares relation {relation.From} to {relation.To} more than once");
             }
+
+            CheckSeparations(matrix, relation, findings);
+        }
+    }
+
+    // A refinement or a restriction is strict where an instance shows it, and the other kinds claim nothing of
+    // the sort.
+    private static void CheckSeparations(
+        SpecializationMatrix matrix,
+        RepresentationRelation relation,
+        List<string> findings)
+    {
+        var relationName = $"{matrix.Name} relation {relation.From} to {relation.To}";
+        var isStrict = relation.Kind is SpecializationRelationKind.Refinement or SpecializationRelationKind.Restriction;
+
+        if (isStrict && relation.Separations.Count == 0)
+        {
+            findings.Add($"{relationName} is a {relation.Kind} and shows no instance that only the general tier takes");
+        }
+
+        if (!isStrict && relation.Separations.Count > 0)
+        {
+            findings.Add($"{relationName} is a {relation.Kind} and separates its tiers all the same");
+        }
+
+        foreach (var separation in relation.Separations)
+        {
+            if (!separation.GeneralTakes())
+            {
+                findings.Add($"{relationName} shows {separation.Instance}, which {relation.From} does not take");
+            }
+
+            if (separation.SpecializedTakes())
+            {
+                findings.Add($"{relationName} shows {separation.Instance}, which {relation.To} takes as well");
+            }
         }
     }
 
@@ -432,8 +468,9 @@ public static class SpecializationMatrixDeclarations
         string from,
         string to,
         SpecializationRelationKind kind,
-        string reason) =>
-        new(from, to, kind, reason);
+        string reason,
+        params TierSeparation[] separations) =>
+        new(from, to, kind, reason, separations);
 
     private static AlgorithmTier Algorithm(string name, string operation) => new(name, operation);
 

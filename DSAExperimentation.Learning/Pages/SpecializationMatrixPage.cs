@@ -68,6 +68,12 @@ internal static class SpecializationMatrixPage
             text.Append("- ").Append(relation.From).Append(" to ").Append(relation.To).Append(" — ")
                 .Append(RelationText(relation.Kind)).Append(": ").Append(relation.Reason)
                 .Append(LearningConstants.LineFeed);
+
+            foreach (var separation in relation.Separations)
+            {
+                text.Append("  - Shown by ").Append(separation.Instance).Append(": ").Append(relation.From)
+                    .Append(" takes it and ").Append(relation.To).Append(" does not.").Append(LearningConstants.LineFeed);
+            }
         }
 
         text.Append(LearningConstants.LineFeed).Append("Algorithms:").Append(LearningConstants.LineFeed)
@@ -113,6 +119,7 @@ internal static class SpecializationMatrixPage
     private static string RelationText(SpecializationRelationKind kind) => kind switch
     {
         SpecializationRelationKind.Refinement => "refinement",
+        SpecializationRelationKind.Restriction => "restriction",
         SpecializationRelationKind.Representation => "representation",
         SpecializationRelationKind.Composition => "composition",
         SpecializationRelationKind.Reduction => "reduction",

@@ -60,6 +60,37 @@ public sealed class SpecializationMatrixDeclarationsTests
             relation => relation is { From: "Trie", To: "Radix trie", Kind: SpecializationRelationKind.Representation });
     }
 
+    // The claim that a tier is stricter is run, not read: Findings holds the instances' own answers, and this one names
+    // the relation that fails.
+    [Fact]
+    public void EveryStrictRelation_ShowsAnInstanceThatOnlyTheGeneralTierTakes()
+    {
+        var relations = SpecializationMatrixDeclarations.Matrices.SelectMany(matrix => matrix.Relations).ToList();
+
+        Assert.All(
+            relations.Where(relation => relation.Kind is SpecializationRelationKind.Refinement or SpecializationRelationKind.Restriction),
+            relation =>
+            {
+                Assert.NotEmpty(relation.Separations);
+                Assert.All(relation.Separations, separation => Assert.True(separation.GeneralTakes(), separation.Instance));
+                Assert.All(relation.Separations, separation => Assert.False(separation.SpecializedTakes(), separation.Instance));
+            });
+    }
+
+    // The matrix once said that a DAG adds unique ancestry. The diamond is what a DAG allows and a tree does not,
+    // so it separates those two and may never be claimed one tier earlier.
+    [Fact]
+    public void TheDiamond_SeparatesTheDagFromTheTree()
+    {
+        var relations = SpecializationMatrixDeclarations.MatrixNamed("BinaryTree").Relations;
+        var toTree = relations.Single(relation => relation.To == "Validated tree");
+        var toDag = relations.Single(relation => relation.To == "Validated DAG");
+
+        Assert.Equal(2, toTree.Separations.Count);
+        Assert.Contains(toTree.Separations, separation => separation.Instance.Contains("diamond", StringComparison.Ordinal));
+        Assert.DoesNotContain("ancest", toDag.Reason, StringComparison.Ordinal);
+    }
+
     [Fact]
     public void EveryMatrixCell_IsConfigured()
     {

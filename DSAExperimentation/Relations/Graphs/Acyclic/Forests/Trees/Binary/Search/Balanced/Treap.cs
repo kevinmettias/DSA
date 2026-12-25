@@ -42,6 +42,9 @@ public sealed class Treap<TValue> : IRemovableOrderedSet<TValue>
     /// <summary>The number of values in the treap.</summary>
     public int Count { get; private set; }
 
+    /// <summary>The root's height, one for a single node and zero for an empty treap.</summary>
+    public int Height => SearchTreeExtremes.HeightOf(_root);
+
     /// <summary>Adds a value, unless the treap already holds one its comparer finds equal.</summary>
     /// <param name="value">The value to add.</param>
     public void Insert(TValue value)
