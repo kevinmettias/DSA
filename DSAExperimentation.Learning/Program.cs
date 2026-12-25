@@ -10,6 +10,7 @@ using DSAExperimentation.Learning.Index;
 using DSAExperimentation.Learning.Library;
 using DSAExperimentation.Learning.Model;
 using DSAExperimentation.Learning.Pages;
+using DSAExperimentation.Learning.Specializations;
 
 // The learning program (ARCHITECTURE 21.4, 21.7): the concept index's model, and the commands that
 // write the index and the study views. `index` writes the derived relationship file (P1.2); `pages`
@@ -19,7 +20,8 @@ using DSAExperimentation.Learning.Pages;
 // `grade` grades a file of answers to the exercises over the math problem corpus; `sync-corpus` asks
 // LMFDB and the Manifold Page for that corpus and is the only command that uses the network; `export`
 // writes the connected knowledge model JSON for Study Lab and KWS (§21.8); `library` writes what the library's types are
-// built from and what can take their place, read from its code. An unknown command is refused rather than silently ignored.
+// built from and what can take their place, read from its code; `specialize` writes the library's types that are written out
+// for one length, from the general form they are a case of. An unknown command is refused rather than silently ignored.
 const int NoCommandExitCode = 2;
 const int NotAllRightExitCode = 1;
 const string IndexCommand = "index";
@@ -33,6 +35,7 @@ const string ExportCommand = "export";
 const string DocsCommand = "docs";
 const string LibraryCommand = "library";
 const string FieldCoverageCommand = "field-coverage";
+const string SpecializeCommand = "specialize";
 
 if (args is [IndexCommand])
 {
@@ -82,6 +85,15 @@ if (args is [LibraryCommand])
 
     ConceptPages.Write(Repository.Root(), pages);
     Console.WriteLine($"Wrote {pages.Count} library pages to {LearningConstants.GeneratedFolder}.");
+    return 0;
+}
+
+if (args is [SpecializeCommand])
+{
+    var sources = FixedTransformSources.Render();
+
+    ConceptPages.Write(Repository.Root(), sources);
+    Console.WriteLine($"Wrote {string.Join(", ", sources.Select(source => source.RelativePath))}.");
     return 0;
 }
 

@@ -55,9 +55,9 @@ public sealed class StackProgram
 
         foreach (var (operation, operand) in Instructions)
         {
-            if (operation is StackOperation.Input or StackOperation.Constant)
+            if (operation is ArithmeticOperation.Input or ArithmeticOperation.Constant)
             {
-                stack[count++] = operation == StackOperation.Input ? inputs[(int)operand] : TArithmetic.FromInteger(operand);
+                stack[count++] = operation == ArithmeticOperation.Input ? inputs[(int)operand] : TArithmetic.FromInteger(operand);
                 continue;
             }
 
@@ -65,9 +65,9 @@ public sealed class StackProgram
             var left = stack[count - 1];
             stack[count - 1] = operation switch
             {
-                StackOperation.Add => TArithmetic.Add(left, right),
-                StackOperation.Subtract => TArithmetic.Subtract(left, right),
-                StackOperation.Multiply => TArithmetic.Multiply(left, right),
+                ArithmeticOperation.Add => TArithmetic.Add(left, right),
+                ArithmeticOperation.Subtract => TArithmetic.Subtract(left, right),
+                ArithmeticOperation.Multiply => TArithmetic.Multiply(left, right),
                 _ => TArithmetic.Divide(left, right),
             };
         }
@@ -77,25 +77,25 @@ public sealed class StackProgram
 
     private sealed class Compilation : ArithmeticExpression.IReading<(RrbVector<StackInstruction> Code, int Height)>
     {
-        public (RrbVector<StackInstruction> Code, int Height) Variable(int index) => Single(new(StackOperation.Input, index));
+        public (RrbVector<StackInstruction> Code, int Height) Variable(int index) => Single(new(ArithmeticOperation.Input, index));
 
-        public (RrbVector<StackInstruction> Code, int Height) Constant(long value) => Single(new(StackOperation.Constant, value));
+        public (RrbVector<StackInstruction> Code, int Height) Constant(long value) => Single(new(ArithmeticOperation.Constant, value));
 
         public (RrbVector<StackInstruction> Code, int Height) Sum(
             (RrbVector<StackInstruction> Code, int Height) left, (RrbVector<StackInstruction> Code, int Height) right) =>
-            Joined(left, right, StackOperation.Add);
+            Joined(left, right, ArithmeticOperation.Add);
 
         public (RrbVector<StackInstruction> Code, int Height) Difference(
             (RrbVector<StackInstruction> Code, int Height) left, (RrbVector<StackInstruction> Code, int Height) right) =>
-            Joined(left, right, StackOperation.Subtract);
+            Joined(left, right, ArithmeticOperation.Subtract);
 
         public (RrbVector<StackInstruction> Code, int Height) Product(
             (RrbVector<StackInstruction> Code, int Height) left, (RrbVector<StackInstruction> Code, int Height) right) =>
-            Joined(left, right, StackOperation.Multiply);
+            Joined(left, right, ArithmeticOperation.Multiply);
 
         public (RrbVector<StackInstruction> Code, int Height) Quotient(
             (RrbVector<StackInstruction> Code, int Height) left, (RrbVector<StackInstruction> Code, int Height) right) =>
-            Joined(left, right, StackOperation.Divide);
+            Joined(left, right, ArithmeticOperation.Divide);
 
         private static (RrbVector<StackInstruction> Code, int Height) Single(StackInstruction instruction) =>
             (RrbVector<StackInstruction>.Empty.Append(instruction), 1);
@@ -103,7 +103,7 @@ public sealed class StackProgram
         private static (RrbVector<StackInstruction> Code, int Height) Joined(
             (RrbVector<StackInstruction> Code, int Height) left,
             (RrbVector<StackInstruction> Code, int Height) right,
-            StackOperation operation) =>
+            ArithmeticOperation operation) =>
             (left.Code.Concat(right.Code).Append(new(operation)), Math.Max(left.Height, right.Height + 1));
     }
 }

@@ -23,6 +23,8 @@ namespace DSAExperimentation.Relations.Graphs.Folding;
 /// <summary>A fold algebra that runs two algebras in one traversal and pairs their results.</summary>
 /// <param name="first">The algebra whose result is each pair's <c>A</c>.</param>
 /// <param name="second">The algebra whose result is each pair's <c>B</c>.</param>
+/// <remarks>Each half is the answer of its own walk. The halves share one walk and so its failure: where either
+/// algebra throws, neither has an answer.</remarks>
 public struct ZipFoldAlgebra<TNode, TResultA, TResultB, TAlgebraA, TAlgebraB>(TAlgebraA first, TAlgebraB second)
     : IFoldAlgebra<TNode, (TResultA A, TResultB B)>
     where TAlgebraA : struct, IFoldAlgebra<TNode, TResultA>

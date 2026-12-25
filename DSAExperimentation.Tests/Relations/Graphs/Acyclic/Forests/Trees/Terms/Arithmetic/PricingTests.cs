@@ -23,7 +23,7 @@ public sealed class PricingTests
         var program = StackProgram.Of(Formula);
 
         Assert.Equal(
-            program.Instructions.Count(one => one.Operation is not (StackOperation.Input or StackOperation.Constant)),
+            program.Instructions.Count(one => one.Operation is not (ArithmeticOperation.Input or ArithmeticOperation.Constant)),
             Formula.Fold(new Pricing(OperationPrices.Each)));
     }
 }

@@ -1,7 +1,10 @@
 using System.Numerics;
+using DSAExperimentation.Operations.Semirings;
 
 namespace DSAExperimentation.Transformations.LinearMaps.Fourier;
 
+// The transform over complex numbers, as most callers want it: a line whose length is a power of two, in halves. What works
+// it out is HalvingInPlace, and PairOf offers any other way.
 /// <summary>A radix-2 Cooley-Tukey fast Fourier transform over complex sequences.</summary>
 public static class FastFourierTransform
 {
@@ -37,99 +40,58 @@ public static class FastFourierTransform
             throw new ArgumentException("Convolution needs nonempty sequences.");
         }
 
-        var resultLength = left.Count + right.Count - 1;
-        var size = 1;
-        while (size < resultLength)
+        var length = left.Count + right.Count - 1;
+        var size = (int)BitOperations.RoundUpToPowerOf2((uint)length);
+
+        return [.. PairOf(size).Convolve(Padded(left, size), Padded(right, size)).Take(length).Select(value => value.Real)];
+    }
+
+    /// <summary>Finds the transform of one length, for whoever transforms many lines of it.</summary>
+    /// <param name="length">The length, a power of two.</param>
+    /// <returns>The transform and its inverse, with their roots worked out once.</returns>
+    /// <exception cref="ArgumentException">The length is not a power of two.</exception>
+    public static FourierPair<OperatorArithmetic<Complex>, Complex, HalvingInPlace<OperatorArithmetic<Complex>, Complex>> PairOf(int length) =>
+        PairOf<HalvingInPlace<OperatorArithmetic<Complex>, Complex>>(length);
+
+    // Each root of one is worked out by itself. Made by multiplying the last by a step they would carry the rounding of all
+    // before them, and the error of the transform would grow with its length instead of with its logarithm.
+    /// <summary>Finds the transform of one length, worked out in a way of the caller's choice.</summary>
+    /// <typeparam name="TTransform">How the transform is worked out.</typeparam>
+    /// <param name="length">A length that <typeparamref name="TTransform"/> takes.</param>
+    /// <returns>The transform and its inverse.</returns>
+    /// <exception cref="ArgumentException"><typeparamref name="TTransform"/> does not take the length.</exception>
+    public static FourierPair<OperatorArithmetic<Complex>, Complex, TTransform> PairOf<TTransform>(int length)
+        where TTransform : struct, IFourierTransform<Complex> =>
+        new([.. Enumerable.Range(0, length).Select(power => Complex.FromPolarCoordinates(1, -2 * Math.PI * power / length))]);
+
+    private static Complex[] Padded(IReadOnlyList<double> values, int size)
+    {
+        var padded = new Complex[size];
+
+        for (var index = 0; index < values.Count; index++)
         {
-            size <<= 1;
+            padded[index] = values[index];
         }
 
-        var a = new Complex[size];
-        var b = new Complex[size];
-        for (var index = 0; index < left.Count; index++)
-        {
-            a[index] = new Complex(left[index], 0);
-        }
-
-        for (var index = 0; index < right.Count; index++)
-        {
-            b[index] = new Complex(right[index], 0);
-        }
-
-        var product = Transform(a, inverse: false);
-        var rightTransform = Transform(b, inverse: false);
-        for (var index = 0; index < size; index++)
-        {
-            product[index] *= rightTransform[index];
-        }
-
-        var convolution = Transform(product, inverse: true);
-        var result = new double[resultLength];
-        for (var index = 0; index < resultLength; index++)
-        {
-            result[index] = convolution[index].Real;
-        }
-
-        return result;
+        return padded;
     }
 
     private static Complex[] Transform(IReadOnlyList<Complex> input, bool inverse)
     {
         ArgumentNullException.ThrowIfNull(input);
-        var length = input.Count;
-        if (length == 0)
+
+        if (input.Count == 0)
         {
             return [];
         }
 
-        if ((length & (length - 1)) != 0)
+        if (!BitOperations.IsPow2(input.Count))
         {
             throw new ArgumentException("The FFT length must be a power of two.", nameof(input));
         }
 
-        var values = input.ToArray();
-        for (int index = 1, reversed = 0; index < length; index++)
-        {
-            var bit = length >> 1;
-            while ((reversed & bit) != 0)
-            {
-                reversed ^= bit;
-                bit >>= 1;
-            }
-
-            reversed ^= bit;
-            if (index < reversed)
-            {
-                (values[index], values[reversed]) = (values[reversed], values[index]);
-            }
-        }
-
-        // Each root of one is worked out by itself. Made by multiplying the last by a step they would carry the rounding
-        // of all before them, and the error of the transform would grow with its length instead of with its logarithm.
-        Complex[] roots = [.. Enumerable.Range(0, length / 2).Select(index => Complex.FromPolarCoordinates(1, (inverse ? 2 : -2) * Math.PI * index / length))];
-        for (var block = 2; block <= length; block <<= 1)
-        {
-            var half = block / 2;
-            for (var start = 0; start < length; start += block)
-            {
-                for (var offset = 0; offset < half; offset++)
-                {
-                    var even = values[start + offset];
-                    var odd = values[start + offset + half] * roots[offset * (length / block)];
-                    values[start + offset] = even + odd;
-                    values[start + offset + half] = even - odd;
-                }
-            }
-        }
-
-        if (inverse)
-        {
-            for (var index = 0; index < length; index++)
-            {
-                values[index] /= length;
-            }
-        }
-
-        return values;
+        var pair = PairOf(input.Count);
+        Complex[] values = [.. input];
+        return inverse ? pair.Inverse(values) : pair.Forward(values);
     }
 }

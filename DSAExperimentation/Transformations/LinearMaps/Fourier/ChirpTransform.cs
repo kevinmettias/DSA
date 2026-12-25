@@ -45,13 +45,6 @@ public static class ChirpTransform
             wave[index] = wave[(size - index) % size] = Complex.Conjugate(chirp[index]);
         }
 
-        var (product, factor) = (FastFourierTransform.Forward(samples), FastFourierTransform.Forward(wave));
-
-        for (var index = 0; index < size; index++)
-        {
-            product[index] *= factor[index];
-        }
-
-        return [.. FastFourierTransform.Inverse(product).Take(length).Select((value, index) => value * chirp[index])];
+        return [.. FastFourierTransform.PairOf(size).Convolve(samples, wave).Take(length).Select((value, index) => value * chirp[index])];
     }
 }

@@ -50,25 +50,7 @@ public static class FiniteFourier
     public static long[] Transform<TGroup, TField>(long[] values, long primitiveRoot)
         where TGroup : struct, IAbelianGroup<int>
         where TField : struct, IField<long>
-    {
-        var order = values.Length;
-        var table = CharacterTable<TGroup, TField>(order, primitiveRoot);
-        var result = new long[order];
-
-        for (var frequency = 0; frequency < order; frequency++)
-        {
-            var sum = TField.Identity;
-
-            for (var position = 0; position < order; position++)
-            {
-                sum = TField.Combine(sum, TField.Multiply(values[position], table[frequency][position]));
-            }
-
-            result[frequency] = sum;
-        }
-
-        return result;
-    }
+        => PairOf<TGroup, TField, FourierByDefinition<FieldArithmetic<TField, long>, long>>(values.Length, primitiveRoot).Forward(values);
 
     /// <summary>Applies the inverse DFT: the root-inverse transform scaled by the group order's inverse.</summary>
     /// <typeparam name="TGroup">The cyclic additive group witness.</typeparam>
@@ -79,20 +61,7 @@ public static class FiniteFourier
     public static long[] InverseTransform<TGroup, TField>(long[] values, long primitiveRoot)
         where TGroup : struct, IAbelianGroup<int>
         where TField : struct, IField<long>
-    {
-        var order = values.Length;
-        var inverseRoot = TField.MultiplicativeInverse(primitiveRoot);
-        var unscaled = Transform<TGroup, TField>(values, inverseRoot);
-        var orderInField = RepeatedCombination.Of<TField, long>(TField.One, order);
-        var scale = TField.MultiplicativeInverse(orderInField);
-
-        for (var index = 0; index < unscaled.Length; index++)
-        {
-            unscaled[index] = TField.Multiply(unscaled[index], scale);
-        }
-
-        return unscaled;
-    }
+        => PairOf<TGroup, TField, FourierByDefinition<FieldArithmetic<TField, long>, long>>(values.Length, primitiveRoot).Inverse(values);
 
     /// <summary>Cyclically convolves two vectors on the cyclic group by transforming, multiplying pointwise and inverting.</summary>
     /// <typeparam name="TGroup">The cyclic additive group witness.</typeparam>
@@ -104,20 +73,26 @@ public static class FiniteFourier
     public static long[] Convolve<TGroup, TField>(long[] left, long[] right, long primitiveRoot)
         where TGroup : struct, IAbelianGroup<int>
         where TField : struct, IField<long>
+        => left.Length == right.Length
+            ? PairOf<TGroup, TField, FourierByDefinition<FieldArithmetic<TField, long>, long>>(left.Length, primitiveRoot).Convolve(left, right)
+            : throw new ArgumentException("The cyclic convolution needs equal lengths.", nameof(right));
+
+    /// <summary>Finds the transform of one length over a field, worked out in a way of the caller's choice.</summary>
+    /// <typeparam name="TGroup">The cyclic additive group witness.</typeparam>
+    /// <typeparam name="TField">The coefficient field witness.</typeparam>
+    /// <typeparam name="TTransform">How the transform is worked out.</typeparam>
+    /// <param name="order">The group order, a length that <typeparamref name="TTransform"/> takes.</param>
+    /// <param name="primitiveRoot">A primitive root of unity of that order.</param>
+    /// <returns>The transform and its inverse.</returns>
+    public static FourierPair<FieldArithmetic<TField, long>, long, TTransform> PairOf<TGroup, TField, TTransform>(int order, long primitiveRoot)
+        where TGroup : struct, IAbelianGroup<int>
+        where TField : struct, IField<long>
+        where TTransform : struct, IFourierTransform<long>
     {
-        if (left.Length != right.Length)
-        {
-            throw new ArgumentException("The cyclic convolution needs equal lengths.", nameof(right));
-        }
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(order);
 
-        var leftTransform = Transform<TGroup, TField>(left, primitiveRoot);
-        var rightTransform = Transform<TGroup, TField>(right, primitiveRoot);
-
-        for (var index = 0; index < leftTransform.Length; index++)
-        {
-            leftTransform[index] = TField.Multiply(leftTransform[index], rightTransform[index]);
-        }
-
-        return InverseTransform<TGroup, TField>(leftTransform, primitiveRoot);
+        // The root's own row of the character table. Its places are elements of the group, reached from 1 as the group adds.
+        return new([.. Enumerable.Range(0, order).Select(place => RepeatedCombination.Of<MultiplicativeMonoid<TField, long>, long>(
+            primitiveRoot, RepeatedCombination.Of<TGroup, int>(order > 1 ? 1 : 0, place)))]);
     }
 }

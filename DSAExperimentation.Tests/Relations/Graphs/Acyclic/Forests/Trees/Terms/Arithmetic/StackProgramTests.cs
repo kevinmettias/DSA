@@ -23,9 +23,9 @@ public sealed class StackProgramTests
 
         Assert.Equal(
             [
-                new(StackOperation.Constant, 1), new(StackOperation.Constant, 2), new(StackOperation.Add),
-                new(StackOperation.Constant, 10), new(StackOperation.Input), new(StackOperation.Subtract),
-                new(StackOperation.Multiply),
+                new(ArithmeticOperation.Constant, 1), new(ArithmeticOperation.Constant, 2), new(ArithmeticOperation.Add),
+                new(ArithmeticOperation.Constant, 10), new(ArithmeticOperation.Input), new(ArithmeticOperation.Subtract),
+                new(ArithmeticOperation.Multiply),
             ],
             program.Instructions.AsEnumerable());
         Assert.Equal(3, program.Height);
