@@ -14,7 +14,7 @@ Repository-wide documentation map: [DOCUMENTS.md](DOCUMENTS.md).
 ## Documents
 
 - [IMPROVEMENT-WORKLIST.md](IMPROVEMENT-WORKLIST.md) — Active ledger: open work, owner queue, open programmes and recorded objectives (3108 lines).
-- [IMPROVEMENT-WORKLIST-PROGRAM.md](IMPROVEMENT-WORKLIST-PROGRAM.md) — Programme records: detailed programme specifications and decision records (5037 lines).
+- [IMPROVEMENT-WORKLIST-PROGRAM.md](IMPROVEMENT-WORKLIST-PROGRAM.md) — Programme records: detailed programme specifications and decision records (5074 lines).
 - [IMPROVEMENT-WORKLIST-HISTORY.md](IMPROVEMENT-WORKLIST-HISTORY.md) — History: closed phase ledgers and loop decisions (20780 lines).
 
 ## Active worklist
@@ -301,13 +301,13 @@ Repository-wide documentation map: [DOCUMENTS.md](DOCUMENTS.md).
 - [Defects found on the way](IMPROVEMENT-WORKLIST-PROGRAM.md#defects-found-on-the-way) (line 4645)
 - [Batch 1: take down the walls](IMPROVEMENT-WORKLIST-PROGRAM.md#batch-1-take-down-the-walls) (line 4661)
 - [Batch 2: prove it six times](IMPROVEMENT-WORKLIST-PROGRAM.md#batch-2-prove-it-six-times) (line 4677)
-- [Batch 3: make nomos see it](IMPROVEMENT-WORKLIST-PROGRAM.md#batch-3-make-nomos-see-it) (line 4843)
-- [Batch 4: move one family at a time](IMPROVEMENT-WORKLIST-PROGRAM.md#batch-4-move-one-family-at-a-time) (line 4852)
-- [Batch 5: domains, views and measurement](IMPROVEMENT-WORKLIST-PROGRAM.md#batch-5-domains-views-and-measurement) (line 4861)
-- [How progress is counted](IMPROVEMENT-WORKLIST-PROGRAM.md#how-progress-is-counted) (line 4873)
-- [Where AI fits](IMPROVEMENT-WORKLIST-PROGRAM.md#where-ai-fits) (line 4878)
-- [Where each proposed rule went](IMPROVEMENT-WORKLIST-PROGRAM.md#where-each-proposed-rule-went) (line 4900)
-- [Where this plan departs from the discussion](IMPROVEMENT-WORKLIST-PROGRAM.md#where-this-plan-departs-from-the-discussion) (line 5019)
+- [Batch 3: make nomos see it](IMPROVEMENT-WORKLIST-PROGRAM.md#batch-3-make-nomos-see-it) (line 4880)
+- [Batch 4: move one family at a time](IMPROVEMENT-WORKLIST-PROGRAM.md#batch-4-move-one-family-at-a-time) (line 4889)
+- [Batch 5: domains, views and measurement](IMPROVEMENT-WORKLIST-PROGRAM.md#batch-5-domains-views-and-measurement) (line 4898)
+- [How progress is counted](IMPROVEMENT-WORKLIST-PROGRAM.md#how-progress-is-counted) (line 4910)
+- [Where AI fits](IMPROVEMENT-WORKLIST-PROGRAM.md#where-ai-fits) (line 4915)
+- [Where each proposed rule went](IMPROVEMENT-WORKLIST-PROGRAM.md#where-each-proposed-rule-went) (line 4937)
+- [Where this plan departs from the discussion](IMPROVEMENT-WORKLIST-PROGRAM.md#where-this-plan-departs-from-the-discussion) (line 5056)
 
 ## Programme item index
 

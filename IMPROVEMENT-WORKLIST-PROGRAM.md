@@ -4822,6 +4822,43 @@ Done when:
 - the skew heap still stores no rank;
 - melding still empties the other heap and refuses the heap itself.
 
+Done 2026-12-24. The merge is `TreeMeld.Merge`, under
+`Relations/Graphs/Acyclic/Forests/Trees/Binary/Heaps/`, and the two choices are one interface: `IMeldChoice`
+answers `DescendsRight` and then `Repair`. `RankedMeld` descends right and swaps when the left rank is the
+smaller, `SwappedMeld` descends right and always swaps, `CoinMeld` descends by a flip and repairs nothing.
+`MeldableHeap` is the heap composed over a node type and one of those choices; it is the whole of each of the
+three, and the merge is written once.
+
+The choice is an instance, not a static abstraction, because the coin keeps its own state: a heap composed with
+it draws from one sequence, as the randomized heap does. `CoinMeld` re-seeds itself when its state is zero,
+because a struct's field initializers do not run for `default(T)` and xorshift leaves zero as zero - every flip
+would then land on the same side.
+
+The rank lives in the node rather than the heap: `IMeldNode` declares a value and two children, `IRankedMeldNode`
+one rank more. A heap composed with the rank repair cannot be named over a node without a rank, and a skew heap
+composed over the plain node has nowhere to keep one. That is what "the skew heap still stores no rank" means
+here, and `TheSkewHeapsNode_HasNoRankToStore` reads the two node types' members back to say so.
+
+Each composed heap is held to its dedicated class on the tree, not on the elements released: releasing in order
+is what any correct heap does and tells two procedures apart not at all. `HeapShape.Of` writes a tree out, the
+three dedicated heaps each expose one `Shape()` line over it, and `TheSameOperations` compares the text after
+every push, every pop, the meld and every release. All three match exactly, over fifteen pushes, three pops, a
+meld of seven and the drain.
+
+Two mistakes planted in the merge and in the choices proved the comparison bites rather than the order: the rank
+condition relaxed to `<=` and the coin's bit inverted failed the leftist and the coin heaps and nothing else; the
+repair dropped and the descent recorded on the other side failed all three, the meld laws and the release order.
+Both files were restored and compared byte for byte.
+
+One difference is recorded rather than hidden: on two elements of equal priority the composed heap keeps the one
+already there above, because its push merges the new node as the second tree and the merge asks for strict
+priority, while the dedicated skew and randomized heaps merge it as the first. `IPriorityQueue` fixes the order
+of the priorities released and leaves the order within one of them to each implementation, so both are allowed -
+and the comparisons above use distinct elements.
+
+`HeapShape` sits in `DataStructures/Graphs/Dags/Trees/Heaps/` rather than beside the merge, because the dedicated
+heaps live there and `DataStructures` must not read `Relations`.
+
 **E. Numbers from parts.** An integer of any size is built from an indexed sequence of machine words. `Rational` is
 built from any integer type that states the needed laws, instead of only `BigInteger`. Both then go into proof B.
 

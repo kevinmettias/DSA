@@ -110,6 +110,9 @@ public sealed class LeftistHeap<Element, TOrder> : IMeldablePriorityQueue<Elemen
 
     private static int RankOf(Node? node) => node?.Rank ?? 0;
 
+    // The tree as text, so that a heap composed from the shared merge can be said to build the same one.
+    internal string Shape() => HeapShape.Of(_root, node => (node.Left, node.Right, (object?)node.Value));
+
     private sealed class Node(Element value)
     {
         public Element Value { get; } = value;
