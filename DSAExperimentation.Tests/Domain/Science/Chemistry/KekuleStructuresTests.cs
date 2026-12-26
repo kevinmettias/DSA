@@ -45,7 +45,7 @@ public sealed class KekuleStructuresTests
     public void Count_OfAGraphThatIsNoMolecule_IsRefused()
     {
         Assert.Throws<ArgumentException>(() => KekuleStructures.Count(2, [(0, 0)]));
-        Assert.Throws<ArgumentException>(() => KekuleStructures.Count(2, [(0, 2)]));
+        Assert.Throws<ArgumentOutOfRangeException>(() => KekuleStructures.Count(2, [(0, 2)]));
         Assert.Throws<ArgumentException>(() => KekuleStructures.Count(4, [(0, 1), (1, 0)]));
         Assert.Throws<ArgumentOutOfRangeException>(() => KekuleStructures.Ring(2));
         Assert.Throws<ArgumentOutOfRangeException>(() => KekuleStructures.FusedRings(0));
