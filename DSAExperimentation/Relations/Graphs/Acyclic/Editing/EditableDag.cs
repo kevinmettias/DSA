@@ -10,6 +10,10 @@ namespace DSAExperimentation.Relations.Graphs.Acyclic.Editing;
 // Edits that are made together are judged together: only the graph after the last of them has to be free of cycles. An
 // exchange that would go through a cycle when made in two steps is therefore one call. When it is refused, nothing has
 // changed.
+//
+// Such a call is told in two rounds, because what is worked out from the graph hears of it row by row, and between two rows
+// it would be neither what it was nor what it should be. In the first round everything that keeps results takes note of all
+// rows. Whoever is told in the second may ask any of it for a result, and may edit the graph again.
 /// <summary>A directed graph without cycles whose vertices can be given other children.</summary>
 /// <param name="order">Keeps the order of the vertices, and finds the cycles. It must not have any vertex yet.</param>
 public sealed class EditableDag(IOnlineOrder order)
@@ -32,7 +36,16 @@ public sealed class EditableDag(IOnlineOrder order)
     {
     }
 
-    /// <summary>Tells of each row that has changed, after all edits of a call have been made.</summary>
+    /// <summary>
+    /// Tells what keeps results of the graph of each row that has changed, before anyone is told by <see cref="Changed"/>.
+    /// Whoever listens here takes note and asks for no result: another keeper may not have heard of all rows yet.
+    /// </summary>
+    public event Action<RowChange>? Noted;
+
+    /// <summary>
+    /// Tells of each row that has changed, after all edits of a call have been made and all that keeps results of the graph
+    /// has taken note of them.
+    /// </summary>
     public event Action<RowChange>? Changed;
 
     /// <summary>Gets the number of vertices.</summary>
@@ -78,7 +91,7 @@ public sealed class EditableDag(IOnlineOrder order)
         _order.Append();
         int[] row = [.. children];
         Splice(vertex, 0, 0, row);
-        Changed?.Invoke(new(vertex, 0, [], row));
+        Tell([new(vertex, 0, [], row)]);
 
         return vertex;
     }
@@ -132,12 +145,22 @@ public sealed class EditableDag(IOnlineOrder order)
             return false;
         }
 
+        Tell(changes);
+
+        return true;
+    }
+
+    private void Tell(ReadOnlySpan<RowChange> changes)
+    {
+        foreach (var change in changes)
+        {
+            Noted?.Invoke(change);
+        }
+
         foreach (var change in changes)
         {
             Changed?.Invoke(change);
         }
-
-        return true;
     }
 
     // Slots that only get another child stay where they are, so an edit that keeps the length of a row costs its own length.

@@ -1,4 +1,5 @@
 using System.Numerics;
+using DSAExperimentation.Operations.Monoids.Groups;
 
 namespace DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Segment;
 
@@ -37,5 +38,5 @@ public readonly struct RangeAddSumOperation<Element> : IRangeUpdateOperation<Ele
     /// <param name="update">The value added to each element.</param>
     /// <param name="rangeLength">How many elements the range covers.</param>
     /// <returns>The sum after <paramref name="update"/> is added to each element.</returns>
-    public static Element ApplyUpdate(Element aggregate, Element update, int rangeLength) => aggregate + (update * Element.CreateChecked(rangeLength));
+    public static Element ApplyUpdate(Element aggregate, Element update, int rangeLength) => aggregate + Addition<Element>.Scale(update, rangeLength);
 }

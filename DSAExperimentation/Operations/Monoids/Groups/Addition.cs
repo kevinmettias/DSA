@@ -9,7 +9,8 @@ namespace DSAExperimentation.Operations.Monoids.Groups;
 //
 // Numeric domain: over a fixed-width integer Combine wraps (the library does not check overflow), so
 // the group laws hold exactly as arithmetic modulo 2^width - and a range sum read as a difference of
-// wrapped prefix sums is still right whenever the true range sum fits the type.
+// wrapped prefix sums is still right whenever the true range sum fits the type. A count of copies wraps with them: 256
+// copies of 1 make 0 in a byte, one after the other and at once.
 //
 // The integer constraint stands for those laws and not for an operation the code uses: it is the one constraint C# has
 // that rules rounding out. Over a floating type a sum is associative only up to rounding, and subtracting does not undo
@@ -36,5 +37,6 @@ public readonly struct Addition<Element> : IIntegerModule<Element>
     /// <returns>The negation <c>-value</c>.</returns>
     public static Element Invert(Element value) => -value;
 
-    public static Element Scale(Element value, long count) => value * Element.CreateChecked(count);
+    /// <inheritdoc/>
+    public static Element Scale(Element value, long count) => value * Element.CreateTruncating(count);
 }

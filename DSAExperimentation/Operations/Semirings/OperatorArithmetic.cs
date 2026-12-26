@@ -17,7 +17,7 @@ public readonly struct OperatorArithmetic<Element> : IArithmetic<Element>
     public static Element One => Element.One;
 
     /// <inheritdoc/>
-    public static Element FromInteger(long value) => Element.CreateChecked(value);
+    public static Element FromInteger(long value) => Element.CreateTruncating(value);
 
     /// <inheritdoc/>
     public static Element Add(Element left, Element right) => left + right;

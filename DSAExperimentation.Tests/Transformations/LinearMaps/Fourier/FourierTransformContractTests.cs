@@ -61,6 +61,17 @@ public sealed class FourierTransformContractTests
         AgreesWithTheDefinition<Fermat, SplitTransform<Residues<Fermat>, long, TwoPointTransform<Residues<Fermat>, long>, EightPointTransform<Residues<Fermat>, long>>>(256, 3);
     }
 
+    // A transform of one value is a fixed transform like any other, and splitting by it would leave the line as long as it was.
+    [Fact]
+    public void AnOuterTransformOfOneValue_SplitsNothing()
+    {
+        AgreesWithTheDefinition<Fermat, OnePointTransform>(1, 3);
+        AgreesWithTheDefinition<Fermat, SplitTransform<Residues<Fermat>, long, OnePointTransform, FourierByDefinition<Residues<Fermat>, long>>>(8, 3);
+        AgreesWithTheDefinition<Fermat, SplitTransform<Residues<Fermat>, long, TwoPointTransform<Residues<Fermat>, long>, OnePointTransform>>(8, 3);
+        Assert.True(SplitTransform<Residues<Fermat>, long, OnePointTransform, OnePointTransform>.Takes(1));
+        Assert.False(SplitTransform<Residues<Fermat>, long, OnePointTransform, OnePointTransform>.Takes(2));
+    }
+
     [Fact]
     public void ALengthThatNoPartTakes_IsRefused()
     {
@@ -153,6 +164,16 @@ public sealed class FourierTransformContractTests
         public static long Multiply(long left, long right) => FieldArithmetic<PrimeField<TModulus>, long>.Multiply(left, right);
 
         public static long Divide(long dividend, long divisor) => FieldArithmetic<PrimeField<TModulus>, long>.Divide(dividend, divisor);
+    }
+
+    private readonly struct OnePointTransform : IFixedFourierTransform<long>
+    {
+        public static int Length => 1;
+
+        public static bool Takes(int length) => length == Length;
+
+        public static void Transform(ReadOnlySpan<long> input, int inputStep, ReadOnlySpan<long> roots, int rootStep, Span<long> output) =>
+            output[0] = input[0];
     }
 
     private readonly struct Fermat : IPrimeModulus

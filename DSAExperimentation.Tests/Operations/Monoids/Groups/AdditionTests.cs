@@ -1,4 +1,7 @@
+using System.Numerics;
 using DSAExperimentation.Operations.Monoids.Groups;
+using DSAExperimentation.Operations.Semirings;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Segment;
 
 namespace DSAExperimentation.Tests.Operations.Monoids.Groups;
 
@@ -40,6 +43,50 @@ public sealed partial class AdditionTests
 
         Assert.Equal(ExpectedScaledProduct, Addition<int>.Scale(SecondAddend, ScaleCount));
         Assert.Equal(repeated, Addition<int>.Scale(SecondAddend, ScaleCount));
+    }
+
+    // The same law in every width, for more copies than the narrow ones can count. The three ways to take a multiple are
+    // checked together: the module's own, a range update of a sum, and an integer written in the type's arithmetic.
+    [Fact]
+    public void AMultiple_InEveryWidth_IsWhatTheSumOfTheCopiesWrapsTo()
+    {
+        IsTheSumOfTheCopies<byte>();
+        IsTheSumOfTheCopies<sbyte>();
+        IsTheSumOfTheCopies<ushort>();
+        IsTheSumOfTheCopies<short>();
+        IsTheSumOfTheCopies<uint>();
+        IsTheSumOfTheCopies<int>();
+        IsTheSumOfTheCopies<ulong>();
+        IsTheSumOfTheCopies<long>();
+        IsTheSumOfTheCopies<UInt128>();
+        IsTheSumOfTheCopies<BigInteger>();
+    }
+
+    // 65 536 copies are more than any 16-bit type can count, and adding them up one by one is what the law compares with.
+    private static void IsTheSumOfTheCopies<TElement>()
+        where TElement : IBinaryInteger<TElement>
+    {
+        const int Copies = 65_537;
+        var seven = TElement.CreateChecked(SecondAddend + FirstAddend);
+
+        foreach (var value in new[] { TElement.One, seven, Addition<TElement>.Invert(TElement.One), Addition<TElement>.Invert(seven) })
+        {
+            var (sum, ones) = (TElement.Zero, TElement.Zero);
+
+            for (var copies = 0; copies <= Copies; copies++)
+            {
+                if (copies < 1_000 || copies > Copies - 5)
+                {
+                    Assert.Equal(sum, Addition<TElement>.Scale(value, copies));
+                    Assert.Equal(sum + seven, RangeAddSumOperation<TElement>.ApplyUpdate(seven, value, copies));
+                    Assert.Equal(ones, OperatorArithmetic<TElement>.FromInteger(copies));
+                    Assert.Equal(-ones, OperatorArithmetic<TElement>.FromInteger(-copies));
+                }
+
+                sum += value;
+                ones += TElement.One;
+            }
+        }
     }
 
     [Fact]

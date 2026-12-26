@@ -41,7 +41,7 @@ public sealed class MaintainedFold<TResult, TRepair, TSchedule> : IMaintainedFol
             Follow(new(vertex, 0, [], graph.RowOf(vertex)));
         }
 
-        graph.Changed += Follow;
+        graph.Noted += Follow;
     }
 
     /// <inheritdoc/>

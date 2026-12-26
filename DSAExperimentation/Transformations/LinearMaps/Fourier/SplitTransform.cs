@@ -35,9 +35,16 @@ public readonly struct SplitTransform<TArithmetic, TValue, TOuter, TInner> : IFo
         Split(input, inputStep, roots, rootStep, output, splits, new TValue[2 * TOuter.Length]);
     }
 
-    // How often a line of this length is split: as often as a line comes out that TInner takes, and -1 where none does.
+    // How often a line of this length is split: as often as a line comes out that TInner takes, and -1 where none does. Each
+    // split has to leave a shorter line, or there would be no last one. An outer transform of length 1 gives the line back as
+    // it was, so with one nothing is split.
     private static int SplitsOf(int length)
     {
+        if (TOuter.Length <= 1)
+        {
+            return TInner.Takes(length) ? 0 : -1;
+        }
+
         var most = -1;
 
         for (var (splits, rest) = (0, length); rest > 0; splits++, rest /= TOuter.Length)

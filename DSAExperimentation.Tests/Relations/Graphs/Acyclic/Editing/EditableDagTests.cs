@@ -104,6 +104,22 @@ public sealed class EditableDagTests
             heard.Select(change => (change.Vertex, change.Start, string.Join(' ', change.Removed), string.Join(' ', change.Added))));
     }
 
+    // First all rows to whoever keeps results, and only then the first of them to anyone else.
+    [Fact]
+    public void Noted_ComesForEveryRow_BeforeChangedComesForAny()
+    {
+        var graph = new EditableDag();
+        var (leaf, middle, root) = (graph.AddVertex(), graph.AddVertex(), graph.AddVertex());
+        var heard = new List<string>();
+        graph.Changed += change => heard.Add($"changed {change.Vertex}");
+        graph.Noted += change => heard.Add($"noted {change.Vertex}");
+
+        Assert.True(graph.TryEdit(RowEdit.Insert(middle, 0, leaf), RowEdit.Insert(root, 0, middle)));
+        Assert.False(graph.TryEdit(RowEdit.Insert(leaf, 0, root)));
+
+        Assert.Equal([$"noted {middle}", $"noted {root}", $"changed {middle}", $"changed {root}"], heard);
+    }
+
     // In a row of equal children, the part that is the same at the front must not be counted again from the back.
     [Fact]
     public void TryReplaceChildren_ARepeatedChildComesAndGoes_IsOneSlotEachTime()

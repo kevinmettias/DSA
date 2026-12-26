@@ -130,6 +130,60 @@ public abstract class MaintainedFoldContractTests<TFold>
         Assert.Equal(10, fold.ResultAt(parent));
     }
 
+    // Whoever is told of one row can already ask for a result that all rows of the call have a part in, whether they began to
+    // listen before the fold did or after it.
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void ResultAt_AskedWhileAnEditIsTold_IsWhatTheGraphGivesNow(bool listensFirst)
+    {
+        var graph = new EditableDag();
+        int[] vertices = [graph.AddVertex(), graph.AddVertex(), graph.AddVertex()];
+        var (leaf, middle, root) = (vertices[0], vertices[1], vertices[2]);
+        var heard = new List<string>();
+        TFold? fold = default;
+
+        if (listensFirst)
+        {
+            graph.Changed += Ask;
+        }
+
+        fold = Create(graph, _ => 1);
+        Assert.Equal([1, 1, 1], vertices.Select(fold.ResultAt));
+
+        if (!listensFirst)
+        {
+            graph.Changed += Ask;
+        }
+
+        Assert.True(graph.TryEdit(RowEdit.Insert(middle, 0, leaf), RowEdit.Insert(root, 0, middle)));
+        Assert.Equal([$"{middle}: 1 2 3", $"{root}: 1 2 3"], heard);
+        Assert.Equal([1, 2, 3], vertices.Select(fold.ResultAt));
+
+        void Ask(RowChange change) => heard.Add($"{change.Vertex}: {string.Join(' ', vertices.Select(fold!.ResultAt))}");
+    }
+
+    // An edit made by whoever is told of the last one is a call of its own, and the fold follows both.
+    [Fact]
+    public void ResultAt_AfterAnEditMadeWhileOneIsTold_FollowsBoth()
+    {
+        var graph = new EditableDag();
+        var (leaf, middle, root) = (graph.AddVertex(), graph.AddVertex(), graph.AddVertex());
+        var fold = Create(graph, _ => 1);
+        Assert.Equal(1, fold.ResultAt(root));
+        graph.Changed += change =>
+        {
+            if (change.Vertex == middle)
+            {
+                Assert.True(graph.TryEdit(RowEdit.Insert(root, 0, middle)));
+                Assert.Equal(3, fold.ResultAt(root));
+            }
+        };
+
+        Assert.True(graph.TryEdit(RowEdit.Insert(middle, 0, leaf)));
+        Assert.Equal(3, fold.ResultAt(root));
+    }
+
     protected abstract TFold Create(EditableDag graph, Func<int, long> ownValue);
 
     private static void AddVertex(Random random, EditableDag graph, List<long> ownValues)
