@@ -19,4 +19,12 @@ public class ClimbingStairsBenchmarks
     [Benchmark]
     public int MemoizedRecurrence() =>
         ClimbingStairsSolution.CountWaysByMemoizedRecurrence(StepCount);
+
+    /// <summary>The sum over the walks along a line, one place after another.</summary>
+    [Benchmark]
+    public int LineWalk() => ClimbingStairsSolution.CountWaysByLineWalk(StepCount);
+
+    /// <summary>The same sum, written out for its longest step.</summary>
+    [Benchmark]
+    public int WrittenOutWalk() => ClimbingStairsSolution.CountWaysByWrittenOutWalk(StepCount);
 }

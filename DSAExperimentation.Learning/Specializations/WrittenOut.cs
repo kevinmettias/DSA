@@ -18,5 +18,6 @@ internal static class WrittenOut
         (typeof(SixteenPointTransform<,>), typeof(SplitTransform<,,,>)),
         (typeof(TwoSlotFoldRecurrence<,,,,>), typeof(FoldRecurrence<,,,,>)),
         (typeof(BinaryPathSum), typeof(FoldRecurrence<,,,,>)),
+        (typeof(ShortStepWalks), typeof(WalkSumRecurrence<,,,,,>)),
     ];
 }

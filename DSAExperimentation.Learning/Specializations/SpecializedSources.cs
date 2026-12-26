@@ -9,5 +9,5 @@ internal static class SpecializedSources
     public const string RefreshCommand = "dotnet run --project DSAExperimentation.Learning -- specialize";
 
     /// <summary>Each file, with its place in the repository.</summary>
-    public static IReadOnlyList<GeneratedPage> Render() => [.. FixedTransformSources.Render(), .. BinaryFoldSources.Render()];
+    public static IReadOnlyList<GeneratedPage> Render() => [.. FixedTransformSources.Render(), .. BinaryFoldSources.Render(), .. LineWalkSources.Render()];
 }

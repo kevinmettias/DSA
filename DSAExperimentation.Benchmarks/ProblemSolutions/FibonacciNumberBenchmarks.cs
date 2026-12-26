@@ -21,4 +21,12 @@ public class FibonacciNumberBenchmarks
 
     [Benchmark]
     public int IterativeRollingPair() => FibonacciNumberSolution.FibByIterativeRollingPair(SequenceIndex);
+
+    /// <summary>The sum over the walks along a line, one place after another.</summary>
+    [Benchmark]
+    public int LineWalk() => FibonacciNumberSolution.FibByLineWalk(SequenceIndex);
+
+    /// <summary>The same sum, written out for its longest step.</summary>
+    [Benchmark]
+    public int WrittenOutWalk() => FibonacciNumberSolution.FibByWrittenOutWalk(SequenceIndex);
 }

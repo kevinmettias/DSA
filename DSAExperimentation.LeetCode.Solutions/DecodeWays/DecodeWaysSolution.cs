@@ -1,5 +1,7 @@
 using DSAExperimentation.Domain.Language.English;
+using DSAExperimentation.Operations.Semirings;
 using DSAExperimentation.Recursion.Recurrences;
+using DSAExperimentation.Relations.Graphs.Lines;
 
 namespace DSAExperimentation.LeetCode.Solutions.DecodeWays;
 
@@ -66,6 +68,17 @@ internal static class DecodeWaysSolution
 
     // Whether the pair starting at `index` spells a code at all: false when there
     // is no room for a second digit, and false when the pair runs past 'Z'.
+    // A decoding walks from the beginning of the digits to their end, a letter a step. A step weighs 1 if the digits it passes
+    // over are a letter and 0 if not, so the sum counts the walks that are decodings.
+    public static int CountDecodingsByLineWalk(string digits) =>
+        LineWalks.To<PlusTimes<int>, int, LettersPassed>(new(digits), digits.Length);
+
+    // The same sum with the longest step fixed: a loop with a variable for each result still needed, which a program worked
+    // out from the general one.
+    [StrategyRoles(StrategyRole.Specialized)]
+    public static int CountDecodingsByWrittenOutWalk(string digits) =>
+        ShortStepWalks.ReachingTwo<PlusTimes<int>, int, LettersPassed>(new(digits), digits.Length);
+
     private static bool HasTwoDigitGroup(string digits, int index)
     {
         if (index + 1 >= digits.Length)
@@ -104,6 +117,19 @@ internal static class DecodeWaysSolution
             }
 
             return total;
+        }
+    }
+
+    private readonly struct LettersPassed(string digits) : IStepWeights<int>
+    {
+        public int Longest => TwoDigitGroupLength;
+
+        public int Of(int place, int length)
+        {
+            var first = place - length;
+            var isLetter = digits[first] != '0' && (length == 1 || HasTwoDigitGroup(digits, first));
+
+            return isLetter ? 1 : 0;
         }
     }
 }

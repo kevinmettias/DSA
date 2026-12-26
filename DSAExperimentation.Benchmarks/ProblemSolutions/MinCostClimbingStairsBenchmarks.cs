@@ -31,4 +31,12 @@ public class MinCostClimbingStairsBenchmarks
 
     [Benchmark]
     public int IterativeConstantSpace() => MinCostClimbingStairsSolution.MinCostByIterativeConstantSpace(_cost);
+
+    /// <summary>The sum over the walks along a line, one place after another.</summary>
+    [Benchmark]
+    public int LineWalk() => MinCostClimbingStairsSolution.MinCostByLineWalk(_cost);
+
+    /// <summary>The same sum, written out for its longest step.</summary>
+    [Benchmark]
+    public int WrittenOutWalk() => MinCostClimbingStairsSolution.MinCostByWrittenOutWalk(_cost);
 }

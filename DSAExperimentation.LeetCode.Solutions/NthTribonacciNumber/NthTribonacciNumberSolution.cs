@@ -1,4 +1,6 @@
+using DSAExperimentation.Operations.Semirings;
 using DSAExperimentation.Recursion.Recurrences;
+using DSAExperimentation.Relations.Graphs.Lines;
 
 namespace DSAExperimentation.LeetCode.Solutions.NthTribonacciNumber;
 
@@ -35,6 +37,17 @@ internal static class NthTribonacciNumberSolution
 
     // The recurrence, as a named type: each term past the seeds is the sum of the three
     // terms below it, and the seeds are the whole base case.
+    // A term is the number of ways to write the index before it as ones, twos and threes in order, so it counts the walks
+    // along a line in such steps. The term 0 has no index before it.
+    public static int TribonacciByLineWalk(int termIndex) =>
+        termIndex == 0 ? 0 : LineWalks.To<PlusTimes<int>, int, FreeSteps<int, PlusTimes<int>>>(new(ThirdPriorTermOffset), termIndex - 1);
+
+    // The same sum with the longest step fixed: a loop with a variable for each result still needed, which a program worked
+    // out from the general one.
+    [StrategyRoles(StrategyRole.Specialized)]
+    public static int TribonacciByWrittenOutWalk(int termIndex) =>
+        termIndex == 0 ? 0 : ShortStepWalks.ReachingThree<PlusTimes<int>, int, FreeSteps<int, PlusTimes<int>>>(new(ThirdPriorTermOffset), termIndex - 1);
+
     private sealed class TribonacciFromPriorTerms : IRecurrence<int, int>
     {
         public int Replay(int term, IRecurrence<int, int> rest) => term switch

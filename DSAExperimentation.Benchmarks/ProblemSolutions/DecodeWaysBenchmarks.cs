@@ -36,4 +36,12 @@ public class DecodeWaysBenchmarks
 
     [Benchmark]
     public int Memoized() => DecodeWaysSolution.CountDecodingsByMemoization(_value);
+
+    /// <summary>The sum over the walks along a line, one place after another.</summary>
+    [Benchmark]
+    public int LineWalk() => DecodeWaysSolution.CountDecodingsByLineWalk(_value);
+
+    /// <summary>The same sum, written out for its longest step.</summary>
+    [Benchmark]
+    public int WrittenOutWalk() => DecodeWaysSolution.CountDecodingsByWrittenOutWalk(_value);
 }

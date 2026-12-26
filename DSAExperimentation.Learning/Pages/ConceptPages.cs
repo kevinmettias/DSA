@@ -98,7 +98,8 @@ internal static class ConceptPages
             .Append(LibraryPages.LinkFromGeneratedRoot).Append(").")
             .Append(LearningConstants.LineFeed);
         text.Append("How a program that one writes by hand follows from the general one: [folds of a binary tree](")
-            .Append(BinaryFoldPage.LinkFromGeneratedRoot).Append(").")
+            .Append(BinaryFoldPage.LinkFromGeneratedRoot).Append(") and [walks along a line](")
+            .Append(LineWalkPage.LinkFromGeneratedRoot).Append(").")
             .Append(LearningConstants.LineFeed);
         text.Append("Repository-wide documentation navigation: [DOCUMENTS.md](../../DOCUMENTS.md).")
             .Append(LearningConstants.LineFeed).Append(LearningConstants.LineFeed);

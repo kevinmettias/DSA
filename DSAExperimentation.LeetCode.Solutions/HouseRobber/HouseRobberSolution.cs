@@ -1,4 +1,6 @@
+using DSAExperimentation.Operations.Semirings;
 using DSAExperimentation.Recursion.Recurrences;
+using DSAExperimentation.Relations.Graphs.Lines;
 
 namespace DSAExperimentation.LeetCode.Solutions.HouseRobber;
 
@@ -47,6 +49,17 @@ internal static class HouseRobberSolution
         return Memoizer.Memoize<int, int>(first, new BestHaulFromHouse(nums, first + count));
     }
 
+    // A walk down the street: a step of one passes a house by and is worth nothing, a step of two robs it and passes the next
+    // by. The street ends one place late, so that the last house can be robbed. In maximum and plus the sum over all walks is
+    // the best.
+    public static int RobByLineWalk(int[] nums) => LineWalks.To<MaxPlus<int>, int, PassedOrRobbed>(new(nums), nums.Length + 1);
+
+    // The same sum with the longest step fixed: a loop with a variable for each result still needed, which a program worked
+    // out from the general one.
+    [StrategyRoles(StrategyRole.Specialized)]
+    public static int RobByWrittenOutWalk(int[] nums) =>
+        ShortStepWalks.ReachingTwo<MaxPlus<int>, int, PassedOrRobbed>(new(nums), nums.Length + 1);
+
     /// <summary>
     /// The recurrence, named: from house <paramref name="state"/> the best haul is
     /// either the best haul from the next house, or this house's value plus the best
@@ -69,5 +82,14 @@ internal static class HouseRobberSolution
 
             return Math.Max(skipThisHouse, robThisHouse);
         }
+    }
+
+    private readonly struct PassedOrRobbed(int[] nums) : IStepWeights<int>
+    {
+        private const int Robbing = 2;
+
+        public int Longest => Robbing;
+
+        public int Of(int place, int length) => length == Robbing ? nums[place - Robbing] : 0;
     }
 }

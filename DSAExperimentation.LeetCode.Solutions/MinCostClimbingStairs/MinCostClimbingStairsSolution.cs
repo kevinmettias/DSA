@@ -1,4 +1,6 @@
+using DSAExperimentation.Operations.Semirings;
 using DSAExperimentation.Recursion.Recurrences;
+using DSAExperimentation.Relations.Graphs.Lines;
 
 namespace DSAExperimentation.LeetCode.Solutions.MinCostClimbingStairs;
 
@@ -65,6 +67,17 @@ internal static class MinCostClimbingStairsSolution
         return oneBack;
     }
 
+    // The climb is a walk along a line: before the first stair, on each stair, past the last. A step costs what the stair costs
+    // that it leaves, and the first is free. In minimum and plus the sum over all walks is the cheapest.
+    public static int MinCostByLineWalk(int[] cost) =>
+        LineWalks.To<MinPlus<int>, int, CostOfLeaving>(new(cost), cost.Length + 1);
+
+    // The same sum with the longest step fixed: a loop with a variable for each result still needed, which a program worked
+    // out from the general one.
+    [StrategyRoles(StrategyRole.Specialized)]
+    public static int MinCostByWrittenOutWalk(int[] cost) =>
+        ShortStepWalks.ReachingTwo<MinPlus<int>, int, CostOfLeaving>(new(cost), cost.Length + 1);
+
     private static int CostFrom(int step, int[] cost) =>
         step >= cost.Length
             ? 0
@@ -87,5 +100,13 @@ internal static class MinCostClimbingStairsSolution
     {
         /// <inheritdoc/>
         public int Replay(int step, IRecurrence<int, int> rest) => MinCostFromStep(step, cost, rest);
+    }
+
+    // The place 0 is the ground, so the stair at a place is the one before it in the list.
+    private readonly struct CostOfLeaving(int[] cost) : IStepWeights<int>
+    {
+        public int Longest => TwoStepClimb;
+
+        public int Of(int place, int length) => place == length ? 0 : cost[place - length - 1];
     }
 }

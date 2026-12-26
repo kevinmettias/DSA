@@ -5467,6 +5467,22 @@ backed by one check, that the two sides use a common part. Two unrelated types c
 - **A type that a program wrote is listed with the type it was written from** (`WrittenOut`), because it calls nothing of it.
 - **Learning is built after the tests now**, because it reads them. A test that does not compile stops the generator.
 
+**How a problem is solved from the library, read from the compiled code, 2026-12-25.** The review asked for roles on all 2,250
+strategies, of which 94 had one, and for a page that shows a problem as a chain of steps down to the general computation. Most of
+that is a fact of the code, so it is read and not written:
+
+- **A strategy is made in one of four ways:** from a general computation whose parts it chooses, with the library, from what a
+  program wrote out, or by hand. `StrategyMaking` reads this for every strategy, so none is without an answer.
+- **The role `Composed` is gone.** It said by hand, on 47 strategies, what the code says for all of them. The roles that are left
+  say what a strategy is for, which only a person knows. One written by hand in a curated problem still has to carry a role.
+- **A problem's page follows each strategy down.** The minutes to reach all by Dijkstra are `ShortestPath.Dijkstra`, which is
+  `ShortestPath.Explore` with a heap, which is `GraphSearch.Run` with the sum of the weights. Each step names the part it chooses.
+- **It names the problems that are one part away.** The maximum depth and the diameter of a tree are the same fold with
+  another algebra. What kind of number or vertex the part is about is no difference.
+- **`ProblemsByComputation.md` turns this around:** each general computation with the problems that come from it, by the part they
+  choose, the most used first. The problems with only strategies by hand are counted there, and are the work that is left.
+- **Limit.** A part that is passed as a function has no type to read, so such a strategy counts as made with the library.
+
 **The computations, the mechanisms and the mathematics, moved 2026-12-25.** `Algorithms/`, `Mechanisms/` and
 `Domain/Mathematics/` are gone, 1,765 files in one step, because the mathematics of space and the computations over it
 read each other. The library's families are now the seven roots of the tree and `Domain/`. The numbers and what combines
@@ -5574,12 +5590,24 @@ From the owner's discussion of 2026-12-25 about recursive strategies, refined wh
   contracts, step and plan, are one here (`IRecurrence`), because an evaluator is itself a recurrence; `LayeredRecurrence`
   puts any mix of general, written-out and remembering ones on top of each other, and tests try every mix three deep.
 
+  Done 2026-12-25 for stretches with a given sum. `StretchSum` is one sum over the places before each place: the keys say
+  which stretches are looked for, the worth what one adds, the semiring whether they are counted or the longest is found,
+  and the earlier places are listed or summed up by key. A step can be taken back, so the same sum runs down a tree.
+  LeetCode 437, 523, 560 and 1124 hold it beside the versions by hand; 325, 525, 930, 974 and 1248 are left to do.
+
+  Done 2026-12-25 for walks along a line, which is a table that keeps only what it still needs. `WalkSumRecurrence` adds up
+  the walks of any graph without cycles, in any semiring, with a weight on each edge. Over `LineOfSteps` it is LeetCode 70,
+  91, 198, 509, 746 and 1137, and `LineWalks` works it out place after place. The generator runs that recurrence at the
+  first places and reads off the loop: `ShortStepWalks` for a longest step of two or three and any weights, and
+  `WrittenOutWalks` with everything fixed. Whether the first places need formulas of their own follows from one question,
+  whether a weight would be asked for a step from before the beginning. The steps are on a generated page,
+  [walks along a line](DSAExperimentation.Learning/Generated/Derivations/WalksAlongALine.md).
+
   Next, in this order:
-  - *Stretches with a given sum.* LeetCode 325, 437, 523, 525, 560, 930, 974 and 1248 are one search: a running total in a
-    group, and a table of the totals met before. They differ in the group, in what the table keeps (how often, or where
-    first) and in whether the way runs along a line or down a tree, where the table takes back what a branch has added.
-  - *The same generator for programs of a fixed size:* comparison sorts of a given length, small matrices, heaps of a given
-    arity, and a table of a recurrence that keeps only the rows it still needs.
+  - *The same walks over other graphs.* A line with a given set of steps (139, 279, 322, 377, 983) and a grid (62, 63, 64,
+    120, 931) are the same recurrence with other edges, and a longest step that is not known before the run.
+  - *The same generator for programs of a fixed size:* comparison sorts of a given length, small matrices and heaps of a
+    given arity.
   - *A theorem as a strategy.* The number of ways down from the root of a whole tree is its number of vertices. A tree that
     knows its count answers without a walk, and it can only be asked where the type says that it is a whole tree.
   - *One part of a result kept aside.* The interview form of 124 and 543 keeps the best path in a variable outside the

@@ -1,4 +1,6 @@
+using DSAExperimentation.Operations.Semirings;
 using DSAExperimentation.Recursion.Recurrences;
+using DSAExperimentation.Relations.Graphs.Lines;
 
 namespace DSAExperimentation.LeetCode.Solutions.ClimbingStairs;
 
@@ -8,6 +10,8 @@ namespace DSAExperimentation.LeetCode.Solutions.ClimbingStairs;
 [LeetCodeQuestion("climbing-stairs", LeetCodeAnswerOrder.AsWritten)]
 internal static class ClimbingStairsSolution
 {
+    private const int MostAtOnce = 2;
+
     // The textbook arm the memoized recurrence is measured against: the identical
     // recurrence rolled forward from two running totals, so it pays neither
     // Memoizer's dictionary probe per state nor a call stack as deep as stepCount.
@@ -25,9 +29,18 @@ internal static class ClimbingStairsSolution
         return current;
     }
 
-    [StrategyRoles(StrategyRole.Composed)]
     public static int CountWaysByMemoizedRecurrence(int stepCount) =>
         Memoizer.Memoize<int, int>(stepCount, new WaysFromPreviousTwoSteps());
+
+    // The ways up are the walks along a line in steps of one or two, and to count them every step weighs 1.
+    public static int CountWaysByLineWalk(int stepCount) =>
+        LineWalks.To<PlusTimes<int>, int, FreeSteps<int, PlusTimes<int>>>(new(MostAtOnce), stepCount);
+
+    // The same sum with the longest step fixed: a loop with a variable for each result still needed, which a program worked
+    // out from the general one.
+    [StrategyRoles(StrategyRole.Specialized)]
+    public static int CountWaysByWrittenOutWalk(int stepCount) =>
+        ShortStepWalks.ReachingTwo<PlusTimes<int>, int, FreeSteps<int, PlusTimes<int>>>(new(MostAtOnce), stepCount);
 
     // The recurrence itself, named: the ways up to the two steps below this one,
     // summed. The base case plus that sum is the whole rule.

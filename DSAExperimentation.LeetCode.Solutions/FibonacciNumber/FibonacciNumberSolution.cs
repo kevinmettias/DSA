@@ -1,4 +1,6 @@
+using DSAExperimentation.Operations.Semirings;
 using DSAExperimentation.Recursion.Recurrences;
+using DSAExperimentation.Relations.Graphs.Lines;
 
 namespace DSAExperimentation.LeetCode.Solutions.FibonacciNumber;
 
@@ -52,6 +54,17 @@ internal static class FibonacciNumberSolution
 
     // The recurrence, as a named type: 0 and 1 are themselves, and every later value is
     // the sum of its two predecessors.
+    // A term is the number of ways to write the index before it as ones and twos in order, so it counts the walks along a
+    // line in such steps. The term 0 has no index before it.
+    public static int FibByLineWalk(int sequenceIndex) =>
+        sequenceIndex == 0 ? 0 : LineWalks.To<PlusTimes<int>, int, FreeSteps<int, PlusTimes<int>>>(new(SecondPredecessorOffset), sequenceIndex - 1);
+
+    // The same sum with the longest step fixed: a loop with a variable for each result still needed, which a program worked
+    // out from the general one.
+    [StrategyRoles(StrategyRole.Specialized)]
+    public static int FibByWrittenOutWalk(int sequenceIndex) =>
+        sequenceIndex == 0 ? 0 : ShortStepWalks.ReachingTwo<PlusTimes<int>, int, FreeSteps<int, PlusTimes<int>>>(new(SecondPredecessorOffset), sequenceIndex - 1);
+
     private sealed class SumOfTwoPredecessors : IRecurrence<int, int>
     {
         public int Replay(int value, IRecurrence<int, int> rest)
