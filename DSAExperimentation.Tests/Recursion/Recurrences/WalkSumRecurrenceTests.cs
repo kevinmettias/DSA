@@ -32,6 +32,25 @@ public sealed class WalkSumRecurrenceTests
     public void Walks_OfFreeSteps_AreCounted() =>
         Assert.Equal([1, 1, 2, 4, 7, 13], Enumerable.Range(0, 6).Select(place => LineWalks.To<PlusTimes<int>, int, FreeSteps<int, PlusTimes<int>>>(new(3), place)));
 
+    // A list may leave lengths out and have one twice, and its steps may be longer than the whole line.
+    [Fact]
+    public void Walks_InStepsOfAList_AreSummedOverEveryWayToTakeThem()
+    {
+        int[][] lists = [[], [3], [2, 2, 5], [1, 3, 4, 40]];
+
+        foreach (var lengths in lists)
+        {
+            foreach (var place in Enumerable.Range(0, Farthest + 1))
+            {
+                var steps = new UnevenList(lengths);
+                var walks = ListedWalks(place, lengths).Select(walk => walk.Select(step => steps.Of(step.Place, step.Step)).ToArray()).ToArray();
+
+                Assert.Equal(walks.Sum(weights => weights.Aggregate(1, (product, weight) => product * weight)), LineWalks.ToByList<PlusTimes<int>, int, UnevenList>(steps, place));
+                Assert.Equal(walks.Length > 0 ? walks.Min(Enumerable.Sum) : CheckedMinPlus<int>.Zero, LineWalks.ToByList<CheckedMinPlus<int>, int, UnevenList>(steps, place));
+            }
+        }
+    }
+
     // The beginning has no edges, but a walk that gets there has not ended where it may, so it does not count.
     [Fact]
     public void Walks_ThatRunOutOfEdgesBeforeAnEnd_AreNotCounted()
@@ -67,6 +86,28 @@ public sealed class WalkSumRecurrenceTests
             : from length in Enumerable.Range(1, Math.Min(place, longest))
               from walk in Walks(place - length, longest)
               select walk.Append((place, length));
+
+    private static IEnumerable<IEnumerable<(int Place, int Step)>> ListedWalks(int place, int[] lengths) =>
+        place == 0
+            ? [[]]
+            : from step in Enumerable.Range(0, lengths.Length)
+              where lengths[step] <= place
+              from walk in ListedWalks(place - lengths[step], lengths)
+              select walk.Append((place, step));
+
+    public readonly struct UnevenList(int[] lengths) : IListedSteps<int>
+    {
+        public int Count => lengths.Length;
+
+        public int LengthOf(int step) => lengths[step];
+
+        public int Of(int place, int step)
+        {
+            ArgumentOutOfRangeException.ThrowIfGreaterThan(lengths[step], place);
+
+            return ((place * 5) + (step * 3)) % 7 - 2;
+        }
+    }
 
     public readonly struct Uneven(int longest) : IStepWeights<int>
     {

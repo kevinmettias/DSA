@@ -1,4 +1,6 @@
+using DSAExperimentation.Operations.Semirings;
 using DSAExperimentation.Recursion.Recurrences;
+using DSAExperimentation.Relations.Graphs.Lines;
 
 namespace DSAExperimentation.LeetCode.Solutions.CoinChange;
 
@@ -10,6 +12,10 @@ namespace DSAExperimentation.LeetCode.Solutions.CoinChange;
 // walking the recursion top-down (HouseRobber/DecodeWays/ClimbingStairs
 // precedent) - each remaining amount solved once and reused across every coin
 // choice that lands back on it.
+//
+// FewestCoinsByLineWalk says what the recurrence is: an amount is a place on a line, a coin
+// is a step along it, and in minimum and plus the sum over all walks is the fewest steps.
+// 377 counts the same walks, and 139 asks whether there is one.
 [LeetCodeQuestion("coin-change", LeetCodeAnswerOrder.AsWritten)]
 internal static class CoinChangeSolution
 {
@@ -54,6 +60,12 @@ internal static class CoinChangeSolution
     {
         var result = Memoizer.Memoize<int, int>(amount, new MinCoinsFor(coins));
         return result >= Unreachable ? LeetCodeAnswer.None : result;
+    }
+
+    public static int FewestCoinsByLineWalk(int[] coins, int amount)
+    {
+        var fewest = LineWalks.ToByList<CheckedMinPlus<int>, int, EquallyWorthSteps<int>>(new([.. coins.Order()], 1), amount);
+        return fewest == CheckedMinPlus<int>.Zero ? LeetCodeAnswer.None : fewest;
     }
 
     // The rule, named: the fewest coins that make an amount are one more than the

@@ -2,7 +2,7 @@ using DSAExperimentation.LeetCode.Solutions.CoinChange;
 
 namespace DSAExperimentation.Benchmarks.ProblemSolutions;
 
-// Harness only: both arms are CoinChangeSolution's, the same methods
+// Harness only: all arms are CoinChangeSolution's, the same methods
 // CatalogCaseTests proves correct.
 public class CoinChangeBenchmarks
 {
@@ -16,4 +16,7 @@ public class CoinChangeBenchmarks
 
     [Benchmark]
     public int Memoized() => CoinChangeSolution.FewestCoinsByMemoization(Coins, Amount);
+
+    [Benchmark]
+    public int LineWalk() => CoinChangeSolution.FewestCoinsByLineWalk(Coins, Amount);
 }

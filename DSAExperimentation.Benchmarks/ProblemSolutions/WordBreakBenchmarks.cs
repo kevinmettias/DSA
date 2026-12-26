@@ -2,7 +2,7 @@ using DSAExperimentation.LeetCode.Solutions.WordBreak;
 
 namespace DSAExperimentation.Benchmarks.ProblemSolutions;
 
-// Harness only: both arms are WordBreakSolution's, the same methods
+// Harness only: all arms are WordBreakSolution's, the same methods
 // CatalogCaseTests proves correct. _source tiles a single short dictionary word, so the
 // scan has to walk the whole string confirming segmentability rather than
 // bailing out early on a dead prefix. Length stops at LC 139's 300 letters.
@@ -31,4 +31,7 @@ public class WordBreakBenchmarks
     [Benchmark(Baseline = true)]
     public bool IterativeReachability() =>
         WordBreakSolution.CanBreakByIterativeReachability(_source, Dictionary);
+
+    [Benchmark]
+    public bool LineWalk() => WordBreakSolution.CanBreakByLineWalk(_source, Dictionary);
 }

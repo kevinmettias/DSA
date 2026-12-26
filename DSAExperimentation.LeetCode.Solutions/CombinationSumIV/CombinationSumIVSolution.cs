@@ -1,4 +1,6 @@
+using DSAExperimentation.Operations.Semirings;
 using DSAExperimentation.Recursion.Recurrences;
+using DSAExperimentation.Relations.Graphs.Lines;
 
 namespace DSAExperimentation.LeetCode.Solutions.CombinationSumIV;
 
@@ -10,10 +12,12 @@ namespace DSAExperimentation.LeetCode.Solutions.CombinationSumIV;
 // at-or-after the previous choice the way a true (order-independent) combination
 // count would restrict the inner loop.
 //
-// Both strategies walk the same recurrence from opposite directions: the textbook
+// Two strategies walk the same recurrence from opposite directions: the textbook
 // bottom-up array (indexed 0..target) versus this repo's own Memoizer walking the
 // recursion top-down (CoinChange precedent, same unbounded-knapsack shape with a
-// sum-reduction instead of a min-reduction).
+// sum-reduction instead of a min-reduction). The third says why the shape is the same:
+// both sum over the walks along a line whose steps are the numbers. Here a walk counts one,
+// and in 322 it counts its steps and the least of these sums is wanted.
 [LeetCodeQuestion("combination-sum-iv", LeetCodeAnswerOrder.AsWritten, Promise = typeof(CombinationSumIVPromise))]
 internal static class CombinationSumIVSolution
 {
@@ -44,6 +48,9 @@ internal static class CombinationSumIVSolution
 
     public static int CountCombinationsByMemoizedRecursion(int[] nums, int target) =>
         Memoizer.Memoize<int, int>(target, new WaysFor(nums));
+
+    public static int CountCombinationsByLineWalk(int[] nums, int target) =>
+        LineWalks.ToByList<PlusTimes<int>, int, EquallyWorthSteps<int>>(new([.. nums.Order()], 1), target);
 
     // The rule, named: the sequences reaching a remaining target are the sum, over
     // every usable num, of the sequences reaching the target that num leaves behind.
