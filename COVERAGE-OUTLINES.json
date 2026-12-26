@@ -357,7 +357,7 @@
           "status": "witnessed",
           "notes": "Levels of quantifier prefixes, finite oracle trees and a finite description machine. Kleene's notations below the first epsilon number, infinite-time machines on a finite tape, machines over an ordered ring, and the halting problem as a tile problem.",
           "evidence": [
-            "DSAExperimentation/Transitions/Machines/ArithmeticalClass.cs",
+            "DSAExperimentation/Transitions/Machines/AlternationClass.cs",
             "DSAExperimentation/Transitions/Machines/TuringDegree.cs",
             "DSAExperimentation/Transitions/Machines/OracleDecisionTree.cs",
             "DSAExperimentation/Transitions/Machines/KolmogorovComplexity.cs",
@@ -366,9 +366,9 @@
             "DSAExperimentation/Transitions/Machines/OrderedRingMachine.cs",
             "DSAExperimentation/Transitions/Machines/PostCorrespondence.cs"
           ],
-          "symbol": "ArithmeticalKind",
+          "symbol": "AlternationClass",
           "tests": [
-            "DSAExperimentation.Tests/Transitions/Machines/ArithmeticalClassTests.cs",
+            "DSAExperimentation.Tests/Transitions/Machines/AlternationClassTests.cs",
             "DSAExperimentation.Tests/Transitions/Machines/TuringDegreeTests.cs",
             "DSAExperimentation.Tests/Transitions/Machines/OracleDecisionTreeTests.cs",
             "DSAExperimentation.Tests/Relations/Orders/Ordinals/KleeneNotationTests.cs",
@@ -376,7 +376,7 @@
             "DSAExperimentation.Tests/Transitions/Machines/OrderedRingMachineTests.cs",
             "DSAExperimentation.Tests/Transitions/Machines/PostCorrespondenceTests.cs"
           ],
-          "testSymbol": "ArithmeticalClassTests"
+          "testSymbol": "AlternationClassTests"
         },
         {
           "id": "complexity_and_interactive_proofs",
@@ -392,7 +392,7 @@
             "DSAExperimentation/Relations/Graphs/Acyclic/Circuits/WeightedSatisfiability.cs",
             "DSAExperimentation/Transitions/Protocols/QuantifierProtocol.cs"
           ],
-          "symbol": "PolynomialKind",
+          "symbol": "FptVertexCover",
           "tests": [
             "DSAExperimentation.Tests/Transitions/Machines/Reductions/ComplexityBridgesTests.cs",
             "DSAExperimentation.Tests/Transitions/Machines/Reductions/RandomizedDeciderTests.cs",
@@ -2894,7 +2894,7 @@
             "DSAExperimentation/Relations/Graphs/Acyclic/Circuits/WeightedSatisfiability.cs",
             "DSAExperimentation/Relations/Graphs/Acyclic/Circuits/WeftCircuit.cs"
           ],
-          "symbol": "PolynomialKind",
+          "symbol": "FptVertexCover",
           "tests": [
             "DSAExperimentation.Tests/Transitions/Machines/Reductions/ComplexityBridgesTests.cs",
             "DSAExperimentation.Tests/Relations/Graphs/Acyclic/Circuits/WeightedSatisfiabilityTests.cs"

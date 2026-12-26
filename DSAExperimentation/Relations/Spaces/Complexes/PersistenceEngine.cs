@@ -1,4 +1,5 @@
 using DSAExperimentation.Operations.Semirings.Rings.Residues;
+using DSAExperimentation.Transformations.Permutations;
 using DSAExperimentation.Values.Numbers.Integers;
 
 namespace DSAExperimentation.Relations.Spaces.Complexes;
@@ -25,13 +26,7 @@ public static class PersistenceEngine
             .ThenBy(complex.Dimension)
             .ThenBy(cell => cell)
             .ToArray();
-        var position = new int[count];
-
-        for (var index = 0; index < order.Length; index++)
-        {
-            position[order[index]] = index;
-        }
-
+        var position = Permutation.PlacesOf(order);
         var modulus = TModulus.Value;
         var isBoundaryColumn = new bool[count];
         var pivotToColumn = new Dictionary<int, long[]>();

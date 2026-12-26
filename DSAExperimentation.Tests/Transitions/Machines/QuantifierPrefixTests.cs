@@ -10,11 +10,11 @@ public sealed class QuantifierPrefixTests
         var sigmaOne = QuantifierPrefix.Classify([true]);
         var piTwo = QuantifierPrefix.Classify([false, false, true]);
 
-        Assert.Equal(ArithmeticalKind.Sigma, sigmaOne.Kind);
+        Assert.Equal(AlternationKind.Sigma, sigmaOne.Kind);
         Assert.Equal(1, sigmaOne.Level);
-        Assert.Equal(ArithmeticalKind.Pi, piTwo.Kind);
+        Assert.Equal(AlternationKind.Pi, piTwo.Kind);
         Assert.Equal(2, piTwo.Level);
-        Assert.Equal(ArithmeticalClass.Decidable, QuantifierPrefix.Classify([]));
+        Assert.Equal(ArithmeticalHierarchy.Decidable, QuantifierPrefix.Classify([]));
     }
 
     [Fact]

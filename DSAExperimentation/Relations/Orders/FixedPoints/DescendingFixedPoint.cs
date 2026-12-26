@@ -14,6 +14,7 @@ public interface IGreatestFixedPoint<T, TMap>
     static abstract T Fix(TMap map);
 }
 
+// A map that is monotone in a lattice is monotone in the opposite one, and its greatest fixed point here is its least there.
 /// <summary>Computes a greatest fixed point by descending iteration from Top, the coinductive dual.</summary>
 /// <typeparam name="T">The lattice element type.</typeparam>
 /// <typeparam name="TMap">The monotone map witness.</typeparam>
@@ -22,26 +23,6 @@ public readonly struct DescendingFixedPoint<T, TMap, TLattice> : IGreatestFixedP
     where TMap : struct, IMonotoneMap<T>
     where TLattice : struct, ICompleteLattice<T>
 {
-    private const int IterationGuard = 1_000_000;
-
     /// <inheritdoc/>
-    public static T Fix(TMap map)
-    {
-        var current = TLattice.Top;
-        var equality = EqualityComparer<T>.Default;
-
-        for (var step = 0; step < IterationGuard; step++)
-        {
-            var next = TMap.Apply(current);
-
-            if (equality.Equals(next, current))
-            {
-                return current;
-            }
-
-            current = next;
-        }
-
-        throw new InvalidOperationException("A monotone map on a finite complete lattice did not stabilize.");
-    }
+    public static T Fix(TMap map) => AscendingFixedPoint<T, TMap, OppositeLattice<T, TLattice>>.Fix(map);
 }

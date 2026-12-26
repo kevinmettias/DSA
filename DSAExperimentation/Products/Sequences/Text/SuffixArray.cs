@@ -1,6 +1,7 @@
-using System.Runtime.CompilerServices;
 using DSAExperimentation.Products.Sequences.Substrings;
+using DSAExperimentation.Transformations.Permutations;
 using DSAExperimentation.Values;
+using System.Runtime.CompilerServices;
 
 namespace DSAExperimentation.Products.Sequences.Text;
 
@@ -69,7 +70,7 @@ public sealed class SuffixArray : ILongestRepeatIndex
     {
         var buffer = text.ToArray();
         Suffixes = BuildSuffixArray(buffer, comparer);
-        Rank = BuildRank(Suffixes);
+        Rank = Permutation.PlacesOf(Suffixes);
         LongestCommonPrefixArray = BuildLongestCommonPrefixArray(buffer, Suffixes, Rank, comparer);
     }
 
@@ -79,7 +80,7 @@ public sealed class SuffixArray : ILongestRepeatIndex
     internal SuffixArray(int[] suffixes, int[] longestCommonPrefixArray)
     {
         Suffixes = suffixes;
-        Rank = BuildRank(suffixes);
+        Rank = Permutation.PlacesOf(suffixes);
         LongestCommonPrefixArray = longestCommonPrefixArray;
     }
 
@@ -203,19 +204,6 @@ public sealed class SuffixArray : ILongestRepeatIndex
 
     private static bool HasEqualDoubledKey(int left, int right, DoublingContext context)
         => context.Rank[left] == context.Rank[right] && SecondHalfRank(left, context) == SecondHalfRank(right, context);
-
-    private static int[] BuildRank(int[] suffixes)
-    {
-        var rank = new int[suffixes.Length];
-
-        for (var i = 0; i < suffixes.Length; i++)
-        {
-            rank[suffixes[i]] = i;
-        }
-
-        return rank;
-    }
-
     // Kasai's algorithm: walks text in ORIGINAL index order (not suffix-array order), which is what
     // lets h only ever drop by at most 1 between consecutive i's (the key amortized-O(n) insight) -
     // dropping straight to a fresh scan at every i would be O(n^2) on a degenerate all-one-character

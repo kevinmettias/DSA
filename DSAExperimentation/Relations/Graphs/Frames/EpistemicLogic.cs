@@ -1,3 +1,5 @@
+using DSAExperimentation.Relations.Graphs.Reachability;
+
 namespace DSAExperimentation.Relations.Graphs.Frames;
 
 /// <summary>Finite S5 epistemic models: knowledge and common knowledge.</summary>
@@ -9,42 +11,10 @@ public static class EpistemicLogic
     public static bool IsS5(bool[][] accessibility)
     {
         ArgumentNullException.ThrowIfNull(accessibility);
-        var count = accessibility.Length;
-        if (count == 0 || accessibility.Any(row => row.Length != count))
-        {
-            throw new ArgumentException("Accessibility must be a nonempty square matrix.", nameof(accessibility));
-        }
 
-        for (var first = 0; first < count; first++)
-        {
-            if (!accessibility[first][first])
-            {
-                return false;
-            }
-
-            for (var second = 0; second < count; second++)
-            {
-                if (accessibility[first][second] != accessibility[second][first])
-                {
-                    return false;
-                }
-
-                if (!accessibility[first][second])
-                {
-                    continue;
-                }
-
-                for (var third = 0; third < count; third++)
-                {
-                    if (accessibility[second][third] && !accessibility[first][third])
-                    {
-                        return false;
-                    }
-                }
-            }
-        }
-
-        return true;
+        return accessibility.Length > 0
+            ? RelationLaws.IsEquivalence(new JaggedWeights<bool>(accessibility, accessibility.Length))
+            : throw new ArgumentException("Accessibility must be a nonempty square matrix.", nameof(accessibility));
     }
 
     /// <summary>Evaluates knowledge of a proposition at a world.</summary>
@@ -86,28 +56,10 @@ public static class EpistemicLogic
             throw new ArgumentException("Accessibility, valuation and world must agree.");
         }
 
-        var visited = new bool[proposition.Count];
-        var queue = new Queue<int>();
-        visited[world] = true;
-        queue.Enqueue(world);
-        while (queue.Count > 0)
-        {
-            var current = queue.Dequeue();
-            if (!proposition[current])
-            {
-                return false;
-            }
-
-            for (var next = 0; next < proposition.Count; next++)
-            {
-                if (accessibility[current][next] && !visited[next])
-                {
-                    visited[next] = true;
-                    queue.Enqueue(next);
-                }
-            }
-        }
-
-        return true;
+        return !ReachableVertices<int>.TryFind(
+            [world],
+            current => Enumerable.Range(0, proposition.Count).Where(next => accessibility[current][next]),
+            reached => !proposition[reached],
+            out _);
     }
 }

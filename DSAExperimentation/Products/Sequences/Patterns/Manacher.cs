@@ -173,20 +173,7 @@ public static class Manacher
         return (center - radius, RadiusToLengthFactor * radius);
     }
 
-    private static int IndexOfMax(int[] values)
-    {
-        var bestIndex = 0;
-
-        for (var i = 1; i < values.Length; i++)
-        {
-            if (values[i] > values[bestIndex])
-            {
-                bestIndex = i;
-            }
-        }
-
-        return bestIndex;
-    }
+    private static int IndexOfMax(int[] values) => Array.IndexOf(values, values.Max());
 
     // The [Left, Right] bounds of the rightmost-reaching palindrome found so far -
     // the one piece of state ComputeOddRadii/ComputeEvenRadii each carry across

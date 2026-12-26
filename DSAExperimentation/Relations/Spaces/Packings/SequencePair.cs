@@ -1,3 +1,5 @@
+using DSAExperimentation.Transformations.Permutations;
+
 namespace DSAExperimentation.Relations.Spaces.Packings;
 
 /// <summary>Sequence-pair floorplan dimensions from the horizontal and vertical constraint graphs.</summary>
@@ -25,14 +27,8 @@ public static class SequencePair
             throw new ArgumentException("Every sequence and block list must have the same length.");
         }
 
-        var alphaPosition = new int[count];
-        var betaPosition = new int[count];
-        for (var index = 0; index < count; index++)
-        {
-            alphaPosition[alpha[index]] = index;
-            betaPosition[beta[index]] = index;
-        }
-
+        var alphaPosition = Permutation.PlacesOf([.. alpha]);
+        var betaPosition = Permutation.PlacesOf([.. beta]);
         var horizontal = new double[count];
         var vertical = new double[count];
 

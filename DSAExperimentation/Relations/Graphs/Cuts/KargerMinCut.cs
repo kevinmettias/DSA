@@ -1,4 +1,5 @@
 using DSAExperimentation.Domain.Computing.Pseudorandom;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.DisjointSets;
 
 namespace DSAExperimentation.Relations.Graphs.Cuts;
 
@@ -45,14 +46,14 @@ public static class KargerMinCut
         }
 
         var generator = new Pcg32(seed);
-        var components = Enumerable.Range(0, vertexCount).ToArray();
+        var components = new DisjointSet(vertexCount);
         var componentCount = vertexCount;
         var remainingEdges = Crossing(components, edges);
         while (remainingEdges.Count > 0 && componentCount > SidesOfACut)
         {
             var pick = (int)(generator.NextUInt32() % (uint)remainingEdges.Count);
             var (first, second) = remainingEdges[pick];
-            components[Find(components, second)] = Find(components, first);
+            components.Union(first, second);
             componentCount--;
             remainingEdges = Crossing(components, remainingEdges);
         }
@@ -61,17 +62,6 @@ public static class KargerMinCut
     }
 
     private static List<(int First, int Second)> Crossing(
-        int[] components, IReadOnlyList<(int First, int Second)> edges) =>
-        [.. edges.Where(edge => Find(components, edge.First) != Find(components, edge.Second))];
-
-    private static int Find(int[] components, int vertex)
-    {
-        while (components[vertex] != vertex)
-        {
-            components[vertex] = components[components[vertex]];
-            vertex = components[vertex];
-        }
-
-        return vertex;
-    }
+        DisjointSet components, IReadOnlyList<(int First, int Second)> edges) =>
+        [.. edges.Where(edge => !components.IsConnected(edge.First, edge.Second))];
 }

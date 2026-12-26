@@ -1,4 +1,5 @@
 using DSAExperimentation.Domain.Computing.Pseudorandom;
+using DSAExperimentation.Transformations.Permutations;
 
 namespace DSAExperimentation.Transitions.Protocols;
 
@@ -104,7 +105,7 @@ public static class GraphIsomorphismZeroKnowledge
             }
             else
             {
-                var inverse = Inverse(sigma);
+                var inverse = Permutation.PlacesOf(sigma);
                 response = new int[first.Length];
                 for (var vertex = 0; vertex < first.Length; vertex++)
                 {
@@ -203,7 +204,7 @@ public static class GraphIsomorphismZeroKnowledge
             {
                 var tau = RandomPermutation(second.Length, ref generator);
                 var challengeGraph = Permute(second, tau);
-                transcript.Add(new GraphIsomorphismRound(challengeGraph, 1, Inverse(tau)));
+                transcript.Add(new GraphIsomorphismRound(challengeGraph, 1, Permutation.PlacesOf(tau)));
             }
         }
 
@@ -221,18 +222,6 @@ public static class GraphIsomorphismZeroKnowledge
 
         return permutation;
     }
-
-    private static int[] Inverse(int[] permutation)
-    {
-        var inverse = new int[permutation.Length];
-        for (var index = 0; index < permutation.Length; index++)
-        {
-            inverse[permutation[index]] = index;
-        }
-
-        return inverse;
-    }
-
     private static void ValidateGraph(bool[][] graph)
     {
         ArgumentNullException.ThrowIfNull(graph);

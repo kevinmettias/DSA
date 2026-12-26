@@ -20,18 +20,6 @@ public static class TropicalPolynomial
     {
         ArgumentNullException.ThrowIfNull(coefficients);
 
-        if (coefficients.Count == 0)
-        {
-            return TSemiring.Zero;
-        }
-
-        var result = coefficients[^1];
-
-        for (var index = coefficients.Count - 2; index >= 0; index--)
-        {
-            result = TSemiring.Add(TSemiring.Multiply(result, point), coefficients[index]);
-        }
-
-        return result;
+        return HornerRule.Evaluate<TSemiring, TElement>([.. coefficients], point);
     }
 }

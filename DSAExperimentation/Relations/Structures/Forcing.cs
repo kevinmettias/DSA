@@ -1,3 +1,4 @@
+using DSAExperimentation.Relations.Graphs;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms;
 
 namespace DSAExperimentation.Relations.Structures;
@@ -90,29 +91,7 @@ public sealed class ForcingPoset
 
     /// <summary>Checks reflexivity, transitivity and antisymmetry of the order.</summary>
     /// <returns>True when the relation is a partial order.</returns>
-    public bool IsPartialOrder()
-    {
-        for (var first = 0; first < Count; first++)
-        {
-            for (var second = 0; second < Count; second++)
-            {
-                if (_order[first, second] && _order[second, first] && first != second)
-                {
-                    return false;
-                }
-
-                for (var third = 0; third < Count; third++)
-                {
-                    if (_order[first, second] && _order[second, third] && !_order[first, third])
-                    {
-                        return false;
-                    }
-                }
-            }
-        }
-
-        return true;
-    }
+    public bool IsPartialOrder() => RelationLaws.IsPartialOrder(new ArrayWeights<bool>(_order));
 }
 
 // The strong forcing relation: p ⊩ φ exactly when φ is true in every generic extension by a filter that

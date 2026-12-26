@@ -1,5 +1,6 @@
-using System.Numerics;
+using DSAExperimentation.Operations.Semirings;
 using DSAExperimentation.Operations.Semirings.Rings.Polynomials;
+using System.Numerics;
 
 namespace DSAExperimentation.Transitions.LinearSystems;
 
@@ -112,27 +113,11 @@ public sealed class TransferFunction
             denominator);
     }
 
-    private static double Polynomial(double[] coefficients, double value)
-    {
-        var result = 0.0;
-        for (var index = coefficients.Length - 1; index >= 0; index--)
-        {
-            result = (result * value) + coefficients[index];
-        }
+    private static double Polynomial(double[] coefficients, double value) =>
+        HornerRule.Evaluate<FloatingPlusTimes<double>, double>(coefficients, value);
 
-        return result;
-    }
-
-    private static Complex Polynomial(double[] coefficients, Complex value)
-    {
-        var result = Complex.Zero;
-        for (var index = coefficients.Length - 1; index >= 0; index--)
-        {
-            result = (result * value) + coefficients[index];
-        }
-
-        return result;
-    }
+    private static Complex Polynomial(double[] coefficients, Complex value) =>
+        PolynomialRoots.Evaluate(coefficients, coefficients.Length - 1, value);
 
     private static double[] Multiply(double[] first, double[] second)
     {

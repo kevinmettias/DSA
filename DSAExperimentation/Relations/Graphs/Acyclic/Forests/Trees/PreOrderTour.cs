@@ -1,3 +1,5 @@
+using DSAExperimentation.Transformations.Permutations;
+
 using NodeStack = DSAExperimentation.Products.Sequences.Deques.Stacks.Stack<
     DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.RootedTreeNode>;
 
@@ -67,7 +69,7 @@ public sealed class PreOrderTour
     public static PreOrderTour Build(RootedTreeNode root, int nodeCount)
     {
         var (nodeAt, parentOf) = WalkPreOrder(root, nodeCount);
-        var positionOf = PositionsOf(nodeAt);
+        var positionOf = Permutation.PlacesOf(nodeAt);
         var subtreeEndAt = SubtreeEnds(nodeAt, parentOf, positionOf);
 
         return new PreOrderTour(nodeAt, positionOf, parentOf, subtreeEndAt);
@@ -114,19 +116,6 @@ public sealed class PreOrderTour
             pending.Push(child);
         }
     }
-
-    private static int[] PositionsOf(int[] nodeAt)
-    {
-        var positionOf = new int[nodeAt.Length];
-
-        for (var position = 0; position < nodeAt.Length; position++)
-        {
-            positionOf[nodeAt[position]] = position;
-        }
-
-        return positionOf;
-    }
-
     // A subtree ends where its last child's subtree ends, or at its own root when it has no
     // children. Walking positions backward reaches every node after everything below it, so
     // its end is final by then and is handed up to its parent, which sits earlier. The root,

@@ -1,3 +1,4 @@
+using DSAExperimentation.Products.Sequences;
 using DSAExperimentation.Relations.Orders.Lattices;
 
 namespace DSAExperimentation.Relations.Spaces.OpenSets;
@@ -96,7 +97,7 @@ public static class SheafAndLocaleLaws
             }
         }
 
-        var subsets = Subsets(samples);
+        var subsets = Subsequences.Of(samples);
 
         foreach (var subset in subsets)
         {
@@ -171,28 +172,6 @@ public static class SheafAndLocaleLaws
 
         return true;
     }
-
-    private static IReadOnlyList<IReadOnlyList<T>> Subsets<T>(IReadOnlyList<T> samples)
-    {
-        var result = new List<IReadOnlyList<T>>(1 << samples.Count);
-
-        for (var mask = 0; mask < (1 << samples.Count); mask++)
-        {
-            var subset = new List<T>();
-
-            for (var index = 0; index < samples.Count; index++)
-            {
-                if ((mask & (1 << index)) != 0)
-                {
-                    subset.Add(samples[index]);
-                }
-            }
-
-            result.Add(subset);
-        }
-
-        return result;
-    }
 }
 
 /// <summary>A frame: a complete lattice where meet distributes over arbitrary joins.</summary>
@@ -218,7 +197,7 @@ public static class FrameLaws
     {
         ArgumentNullException.ThrowIfNull(samples);
         var comparer = EqualityComparer<T>.Default;
-        var subsets = Subsets(samples);
+        var subsets = Subsequences.Of(samples);
         var empty = Array.Empty<T>();
 
         if (!comparer.Equals(TFrame.JoinAll(empty), TFrame.Bottom))
@@ -291,28 +270,6 @@ public static class FrameLaws
         }
 
         return true;
-    }
-
-    private static IReadOnlyList<IReadOnlyList<T>> Subsets<T>(IReadOnlyList<T> samples)
-    {
-        var result = new List<IReadOnlyList<T>>(1 << samples.Count);
-
-        for (var mask = 0; mask < (1 << samples.Count); mask++)
-        {
-            var subset = new List<T>();
-
-            for (var index = 0; index < samples.Count; index++)
-            {
-                if ((mask & (1 << index)) != 0)
-                {
-                    subset.Add(samples[index]);
-                }
-            }
-
-            result.Add(subset);
-        }
-
-        return result;
     }
 }
 

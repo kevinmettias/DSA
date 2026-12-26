@@ -1,3 +1,5 @@
+using DSAExperimentation.Relations.Graphs;
+
 namespace DSAExperimentation.Relations.Orders;
 
 /// <summary>Finite mereology: strict part-of relations, overlap and atoms.</summary>
@@ -9,37 +11,10 @@ public static class Mereology
     public static bool IsStrictPartialOrder(bool[][] properPart)
     {
         ArgumentNullException.ThrowIfNull(properPart);
-        var count = properPart.Length;
-        if (count == 0 || properPart.Any(row => row.Length != count))
-        {
-            throw new ArgumentException("The part-of matrix must be nonempty and square.", nameof(properPart));
-        }
 
-        for (var first = 0; first < count; first++)
-        {
-            if (properPart[first][first])
-            {
-                return false;
-            }
-
-            for (var second = 0; second < count; second++)
-            {
-                if (!properPart[first][second])
-                {
-                    continue;
-                }
-
-                for (var third = 0; third < count; third++)
-                {
-                    if (properPart[second][third] && !properPart[first][third])
-                    {
-                        return false;
-                    }
-                }
-            }
-        }
-
-        return true;
+        return properPart.Length > 0
+            ? RelationLaws.IsStrictOrder(new JaggedWeights<bool>(properPart, properPart.Length))
+            : throw new ArgumentException("The part-of matrix must be nonempty and square.", nameof(properPart));
     }
 
     /// <summary>Checks whether two objects share a common part.</summary>

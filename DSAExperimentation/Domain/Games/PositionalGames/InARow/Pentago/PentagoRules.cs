@@ -1,3 +1,4 @@
+using DSAExperimentation.Transformations.Permutations;
 using System.Collections.Immutable;
 using System.Numerics;
 
@@ -42,18 +43,8 @@ public static class PentagoRules<TShape>
     /// <param name="block">The block turned.</param>
     /// <param name="clockwise">Whether the block turns clockwise.</param>
     /// <returns>The marbles after the turn.</returns>
-    public static ulong Turn(ulong marbles, int block, bool clockwise)
-    {
-        var map = Turns[TurnIndex(block, clockwise)];
-        var turned = 0UL;
-
-        for (var rest = marbles; rest != 0; rest &= rest - 1)
-        {
-            turned |= 1UL << map[BitOperations.TrailingZeroCount(rest)];
-        }
-
-        return turned;
-    }
+    public static ulong Turn(ulong marbles, int block, bool clockwise) =>
+        BoardCellPermutations.Moved(marbles, Turns[TurnIndex(block, clockwise)]);
 
     /// <summary>Finds whether a player's marbles hold a winning line.</summary>
     /// <param name="marbles">The player's marbles.</param>
@@ -83,7 +74,6 @@ public static class PentagoRules<TShape>
             var top = block / BlocksPerSide * side;
             var left = block % BlocksPerSide * side;
             var clockwise = Enumerable.Range(0, MnkGame<TShape>.CellCount).ToArray();
-            var anticlockwise = Enumerable.Range(0, MnkGame<TShape>.CellCount).ToArray();
 
             for (var row = 0; row < side; row++)
             {
@@ -91,12 +81,11 @@ public static class PentagoRules<TShape>
                 {
                     var cell = MnkGame<TShape>.CellAt(top + row, left + column);
                     clockwise[cell] = MnkGame<TShape>.CellAt(top + column, left + side - 1 - row);
-                    anticlockwise[clockwise[cell]] = cell;
                 }
             }
 
             turns[TurnIndex(block, clockwise: true)] = clockwise;
-            turns[TurnIndex(block, clockwise: false)] = anticlockwise;
+            turns[TurnIndex(block, clockwise: false)] = Permutation.PlacesOf(clockwise);
         }
 
         return turns;

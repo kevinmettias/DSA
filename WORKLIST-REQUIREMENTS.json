@@ -3145,13 +3145,14 @@
           "status": "witnessed",
           "notes": "The known order of the levels by name; no problem is placed in a level.",
           "evidence": [
-            "DSAExperimentation/Transitions/Machines/Reductions/ComplexityBridges.cs"
+            "DSAExperimentation/Transitions/Machines/AlternationClass.cs",
+            "DSAExperimentation/Transitions/Machines/Reductions/PolynomialHierarchy.cs"
           ],
-          "symbol": "PolynomialHierarchyClass",
+          "symbol": "PolynomialHierarchy",
           "tests": [
-            "DSAExperimentation.Tests/Transitions/Machines/Reductions/ComplexityBridgesTests.cs"
+            "DSAExperimentation.Tests/Transitions/Machines/AlternationClassTests.cs"
           ],
-          "testSymbol": "ComplexityBridgesTests"
+          "testSymbol": "AlternationClassTests"
         },
         {
           "id": "r227",

@@ -1,5 +1,6 @@
 using DSAExperimentation.Operations.Modules;
 using DSAExperimentation.Operations.Semirings.Rings.Residues;
+using DSAExperimentation.Products.Sequences;
 using DSAExperimentation.Relations.Spaces;
 using DSAExperimentation.Relations.Spaces.Complexes;
 using DSAExperimentation.Relations.Spaces.Incidences;
@@ -177,7 +178,7 @@ public sealed class U53MatroidGeometryTests
         {
             var best = 0;
 
-            foreach (var subset in MatroidLaws.Subsets(GroundSet))
+            foreach (var subset in Subsequences.Of(GroundSet))
             {
                 if (subset.All(elements.Contains) && IsIndependent(subset))
                 {

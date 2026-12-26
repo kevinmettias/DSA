@@ -1,3 +1,5 @@
+using DSAExperimentation.Transformations.Permutations.CanonicalForms;
+
 namespace DSAExperimentation.Transitions.Online;
 
 /// <summary>Move-to-front list update cost and an exact offline permutation-DP oracle.</summary>
@@ -69,30 +71,9 @@ public static class ListUpdateAlgorithms
     private static int[] MoveForward(int[] list, int from, int to) =>
         [.. list[..to], list[from], .. list[to..from], .. list[(from + 1)..]];
 
-    private static int Distance(int[] from, int[] to)
-    {
-        var order = new int[from.Length];
-
-        for (var index = 0; index < from.Length; index++)
-        {
-            order[index] = Array.IndexOf(to, from[index]);
-        }
-
-        var inversions = 0;
-
-        for (var first = 0; first < order.Length; first++)
-        {
-            for (var second = first + 1; second < order.Length; second++)
-            {
-                if (order[first] > order[second])
-                {
-                    inversions++;
-                }
-            }
-        }
-
-        return inversions;
-    }
+    // How many exchanges of neighbours lead from one list to the other.
+    private static int Distance(int[] from, int[] to) =>
+        InversionCountParity.CountIn([.. from.Select(item => Array.IndexOf(to, item))]);
 
     private static List<int[]> Permutations(int[] values)
     {

@@ -56,7 +56,7 @@ public static class RollingHashSearch
     {
         if (pattern.IsEmpty)
         {
-            return MatchEveryInsertionPoint(text);
+            return [.. Enumerable.Range(0, text.Length + 1)];
         }
 
         if (pattern.Length > text.Length)
@@ -70,19 +70,6 @@ public static class RollingHashSearch
         var state = new SearchState(textHash, target, comparer);
         return MatchWindows(text, pattern, state);
     }
-
-    private static List<int> MatchEveryInsertionPoint(ReadOnlySpan<char> text)
-    {
-        var matches = new List<int>();
-
-        for (var position = 0; position <= text.Length; position++)
-        {
-            matches.Add(position);
-        }
-
-        return matches;
-    }
-
     // Slides every window once, screening with the O(1) hash comparison first and
     // only paying for a real SequenceEqual on the (expected to be rare) windows
     // that pass the screen - the escape hatch from RollingHash's own doc comment,

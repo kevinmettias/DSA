@@ -23,12 +23,12 @@ public static class QuantifierPrefix
     /// <summary>Classifies a quantifier prefix by leading block and number of alternation blocks.</summary>
     /// <param name="quantifierExists">The quantifier block types in order.</param>
     /// <returns>The arithmetical class.</returns>
-    public static ArithmeticalClass Classify(IReadOnlyList<bool> quantifierExists)
+    public static AlternationClass<DecidableRelations> Classify(IReadOnlyList<bool> quantifierExists)
     {
         ArgumentNullException.ThrowIfNull(quantifierExists);
         if (quantifierExists.Count == 0)
         {
-            return ArithmeticalClass.Decidable;
+            return ArithmeticalHierarchy.Decidable;
         }
 
         var blocks = 1;
@@ -40,9 +40,7 @@ public static class QuantifierPrefix
             }
         }
 
-        return new ArithmeticalClass(
-            quantifierExists[0] ? ArithmeticalKind.Sigma : ArithmeticalKind.Pi,
-            blocks);
+        return new(quantifierExists[0] ? AlternationKind.Sigma : AlternationKind.Pi, blocks);
     }
 
     private static bool Evaluate(

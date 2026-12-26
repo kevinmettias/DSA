@@ -94,26 +94,13 @@ public static class PrefixFunctionSearch
     {
         if (pattern.IsEmpty)
         {
-            return MatchEveryInsertionPoint(text);
+            return [.. Enumerable.Range(0, text.Length + 1)];
         }
 
         var failure = ComputeFailureFunction(pattern, comparer);
         var matcher = new FailureFunctionMatcher(failure, comparer);
         return SearchWithMatcher(text, pattern, matcher);
     }
-
-    private static List<int> MatchEveryInsertionPoint(ReadOnlySpan<char> text)
-    {
-        var matches = new List<int>();
-
-        for (var position = 0; position <= text.Length; position++)
-        {
-            matches.Add(position);
-        }
-
-        return matches;
-    }
-
     // The KMP search walk proper: advances matched forward via Advance below (which falls back
     // through the failure function on mismatch instead of restarting from the beginning of
     // pattern), and records a match - also via the failure function, so overlapping occurrences

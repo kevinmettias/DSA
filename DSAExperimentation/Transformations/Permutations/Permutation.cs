@@ -183,17 +183,23 @@ public readonly struct Permutation : IEquatable<Permutation>
 
     /// <summary>Makes the inverse, which sends each image back to its point.</summary>
     /// <returns>The inverse, which composed with this one either way gives the identity.</returns>
-    public Permutation Inverse()
-    {
-        var images = Images;
-        var inverse = new int[images.Length];
+    public Permutation Inverse() => new(PlacesOf(Images));
 
-        for (var point = 0; point < images.Length; point++)
+    // Where each number stands among them: the inverse, for an arrangement that is a permutation by the way it was made.
+    // An array is asked for that way more often than a permutation is, by whatever sorts indices or numbers what it visits.
+    /// <summary>Finds where each of the numbers 0 to n - 1 stands in an arrangement of them, which is not checked.</summary>
+    /// <param name="arrangement">The numbers, each once.</param>
+    /// <returns>The place of each number.</returns>
+    internal static int[] PlacesOf(ReadOnlySpan<int> arrangement)
+    {
+        var places = new int[arrangement.Length];
+
+        for (var place = 0; place < arrangement.Length; place++)
         {
-            inverse[images[point]] = point;
+            places[arrangement[place]] = place;
         }
 
-        return new(inverse);
+        return places;
     }
 
     /// <summary>Tells whether two permutations are the same: the same degree and images.</summary>

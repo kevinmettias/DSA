@@ -47,17 +47,7 @@ public readonly struct Polynomial<TField> : IUnivariatePolynomial<TField>, IEqua
         degree >= 0 && degree < _coefficients.Length ? _coefficients[degree] : TField.Identity;
 
     /// <inheritdoc/>
-    public long Evaluate(long value)
-    {
-        var result = TField.Identity;
-
-        for (var degree = _coefficients.Length - 1; degree >= 0; degree--)
-        {
-            result = TField.Combine(TField.Multiply(result, value), _coefficients[degree]);
-        }
-
-        return result;
-    }
+    public long Evaluate(long value) => HornerRule.Evaluate<FieldArithmetic<TField, long>, long>(_coefficients, value);
 
     /// <inheritdoc/>
     public IUnivariatePolynomial<TField> Add(IUnivariatePolynomial<TField> other) => Add(this, Read(other));

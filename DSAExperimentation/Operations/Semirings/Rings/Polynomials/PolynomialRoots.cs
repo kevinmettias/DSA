@@ -107,7 +107,8 @@ public static class PolynomialRoots
         return b > 0 ? [smaller, larger] : [larger, smaller];
     }
 
-    private static Complex Evaluate(IReadOnlyList<double> coefficients, int degree, Complex value)
+    // Horner's rule with real coefficients at a complex point.
+    internal static Complex Evaluate(IReadOnlyList<double> coefficients, int degree, Complex value)
     {
         var result = new Complex(coefficients[degree], 0);
         for (var index = degree - 1; index >= 0; index--)

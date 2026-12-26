@@ -37,7 +37,7 @@ public static class GlDecision
             {
                 var relation = BuildRelation(states, relationMask);
 
-                if (!IsTransitive(relation, states))
+                if (!RelationLaws.IsTransitive(new ArrayWeights<bool>(relation)))
                 {
                     continue;
                 }
@@ -76,29 +76,5 @@ public static class GlDecision
         }
 
         return relation;
-    }
-
-    private static bool IsTransitive(bool[,] relation, int states)
-    {
-        for (var first = 0; first < states; first++)
-        {
-            for (var middle = first + 1; middle < states; middle++)
-            {
-                if (!relation[first, middle])
-                {
-                    continue;
-                }
-
-                for (var last = middle + 1; last < states; last++)
-                {
-                    if (relation[middle, last] && !relation[first, last])
-                    {
-                        return false;
-                    }
-                }
-            }
-        }
-
-        return true;
     }
 }

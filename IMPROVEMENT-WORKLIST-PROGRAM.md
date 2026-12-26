@@ -5382,10 +5382,15 @@ table and a compressed matrix can each stand on either side.
 - **Three more matrices are computed when read.** `TensorWeights` puts two relations side by side and replaces three written-out
   tensor products. `CommutingEquations` are the equations of the maps that commute with an operator, which Morita equivalence and
   the Weyl pair each built by hand. `RealForm` is a complex matrix as a real one, so complex rank needs no elimination of its own.
+- **A triangle is solved in one place.** `TriangularSystem` works from the first row or from the last, over any relation and any
+  arithmetic, and what stands on the diagonal is a parameter (`IDiagonal`): stored beside the matrix, 1, or the gap to an
+  eigenvalue. Eleven solves in six files were written by hand. The other triangle is the same matrix read with
+  `TransposedWeights`, which also replaces four transposed copies.
 - **What stays apart.** A solver that updates a block in place, such as a factorization, is not a product into a new matrix.
   `RiemannianCurvature`, whose sums over an index stood apart as well, goes through the shared product since its metrics were
-  rewritten.
-- **Timing owed.** `RealMatrix.Product` skips a factor of 0 and goes through the shared loop, unmeasured.
+  rewritten. A band of three diagonals is solved without a table.
+- **Timing owed.** `RealMatrix.Product` skips a factor of 0 and goes through the shared loop, and the factorizations solve through
+  `TriangularSystem`, both unmeasured.
 
 **Families whose members were copies, 2026-12-25.** A family can have many configurations and still be one mechanism written
 out several times. A search for loops that two library files share found that in searches, trees, queues and everything timed.
@@ -5409,6 +5414,14 @@ What is special is now what is general with one part swapped, wherever the parts
 - **Time only moves on**, and `ForwardTime` says so for twelve structures that each checked it.
 - **A melding heap is a merge.** `MeldedTree` is the queue around it for the pairing, leftist, skew, randomized and composed
   heaps. The merges written by hand stay.
+- **A dual is the same thing in the opposite order.** The greatest fixed point is the least one in `OppositeLattice`. The
+  arithmetical and the polynomial hierarchy were one file under two names, and are one type (`AlternationClass`) over what
+  quantifiers are put in front of (`IAlternationBase`).
+- **A law of a relation is asked of the relation.** `RelationLaws` answers reflexive, symmetric, transitive and what is made of
+  them for any weighted relation over truth values. Frames, forcing, provability and mereology each had their own loops.
+- **One loop each** for the inverse of an arrangement (`Permutation.PlacesOf`, eight copies), a polynomial's value
+  (`HornerRule`, six, two of them for real coefficients at a complex point), every choice of items (`Subsequences`, three),
+  the number of inversions, and a moved bit mask. Karger's cuts use the library's disjoint sets.
 - **What sharing found.** A leaf of the leftist heap had rank 0 and not 1, so a single child could stay on the right. The
   left-leaning tree reddened its root before a removal for no effect.
 - **What stays apart.** `ExpiringSet` knows that every life is of one length, so a plain queue holds them in order. The

@@ -135,16 +135,21 @@ internal sealed class BoardCellPermutations
         Enumerable.Range(0, _images.Length)
             .First(candidate => Enumerable.Range(0, _images[symmetry].Length).All(cell => _images[candidate][_images[symmetry][cell]] == cell));
 
-    private ulong Permute(ulong mask, int symmetry)
+    private ulong Permute(ulong mask, int symmetry) => Moved(mask, _images[symmetry]);
+
+    /// <summary>Moves every cell of a mask to its image.</summary>
+    /// <param name="mask">The cells.</param>
+    /// <param name="images">Where each cell of the board goes.</param>
+    /// <returns>The images of the mask's cells.</returns>
+    internal static ulong Moved(ulong mask, ReadOnlySpan<int> images)
     {
-        var images = _images[symmetry];
-        var image = 0UL;
+        var moved = 0UL;
 
         for (var rest = mask; rest != 0; rest &= rest - 1)
         {
-            image |= 1UL << images[BitOperations.TrailingZeroCount(rest)];
+            moved |= 1UL << images[BitOperations.TrailingZeroCount(rest)];
         }
 
-        return image;
+        return moved;
     }
 }

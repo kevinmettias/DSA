@@ -78,18 +78,5 @@ public static class TrellisDecoder
     }
 
     // The first index holding the largest score.
-    private static int IndexOfBest(double[] scores)
-    {
-        var best = 0;
-
-        for (var index = 1; index < scores.Length; index++)
-        {
-            if (scores[index] > scores[best])
-            {
-                best = index;
-            }
-        }
-
-        return best;
-    }
+    private static int IndexOfBest(double[] scores) => Array.IndexOf(scores, scores.Max());
 }

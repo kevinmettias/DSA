@@ -1,8 +1,9 @@
 using DSAExperimentation.Domain.Computing.FloatingPoint;
 using DSAExperimentation.Operations.Modules;
 using DSAExperimentation.Operations.Semirings.Rings.Fields;
-using DSAExperimentation.Relations.Graphs.Acyclic.Forests.DisjointSets;
+using DSAExperimentation.Products.Sequences;
 using DSAExperimentation.Relations.Graphs;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.DisjointSets;
 using DSAExperimentation.Transformations.LinearMaps.Elimination;
 using System.Numerics;
 
@@ -51,7 +52,7 @@ public static class MatroidLaws
             return false;
         }
 
-        foreach (var subset in Subsets(matroid.GroundSet))
+        foreach (var subset in Subsequences.Of(matroid.GroundSet))
         {
             if (!matroid.IsIndependent(subset))
             {
@@ -90,7 +91,7 @@ public static class MatroidLaws
         where TElement : notnull
     {
         ArgumentNullException.ThrowIfNull(matroid);
-        var independent = Subsets(matroid.GroundSet).Where(matroid.IsIndependent).ToList();
+        var independent = Subsequences.Of(matroid.GroundSet).Where(matroid.IsIndependent).ToList();
 
         foreach (var smaller in independent)
         {
@@ -145,7 +146,7 @@ public static class MatroidLaws
             return false;
         }
 
-        var subsets = Subsets(matroid.GroundSet);
+        var subsets = Subsequences.Of(matroid.GroundSet);
 
         foreach (var subset in subsets)
         {
@@ -197,7 +198,7 @@ public static class MatroidLaws
         where TElement : notnull
     {
         ArgumentNullException.ThrowIfNull(matroid);
-        var subsets = Subsets(matroid.GroundSet);
+        var subsets = Subsequences.Of(matroid.GroundSet);
 
         foreach (var left in subsets)
         {
@@ -231,33 +232,6 @@ public static class MatroidLaws
         && SatisfiesExchange(matroid)
         && SatisfiesRankAxioms(matroid)
         && IsRankSubmodular(matroid);
-
-    /// <summary>Enumerates all subsets of a finite list without duplicates.</summary>
-    /// <typeparam name="TElement">The element type.</typeparam>
-    /// <param name="groundSet">The finite list.</param>
-    /// <returns>Every subset in mask order.</returns>
-    public static IReadOnlyList<IReadOnlyList<TElement>> Subsets<TElement>(IReadOnlyList<TElement> groundSet)
-    {
-        ArgumentNullException.ThrowIfNull(groundSet);
-        var result = new List<IReadOnlyList<TElement>>(1 << groundSet.Count);
-
-        for (var mask = 0; mask < (1 << groundSet.Count); mask++)
-        {
-            var subset = new List<TElement>();
-
-            for (var index = 0; index < groundSet.Count; index++)
-            {
-                if ((mask & (1 << index)) != 0)
-                {
-                    subset.Add(groundSet[index]);
-                }
-            }
-
-            result.Add(subset);
-        }
-
-        return result;
-    }
 }
 
 /// <summary>Coordinates over U1's prime field witness, implementing U1's vector-space contract.</summary>

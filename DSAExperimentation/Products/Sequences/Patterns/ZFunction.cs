@@ -105,25 +105,12 @@ public static class ZFunction
     {
         if (pattern.IsEmpty)
         {
-            return MatchEveryInsertionPoint(text);
+            return [.. Enumerable.Range(0, text.Length + 1)];
         }
 
         var patternZ = Compute(pattern, comparer);
         return SearchAgainstPattern(text, pattern, patternZ, comparer);
     }
-
-    private static List<int> MatchEveryInsertionPoint(ReadOnlySpan<char> text)
-    {
-        var matches = new List<int>();
-
-        for (var position = 0; position <= text.Length; position++)
-        {
-            matches.Add(position);
-        }
-
-        return matches;
-    }
-
     private static List<int> SearchAgainstPattern(
         ReadOnlySpan<char> text, ReadOnlySpan<char> pattern, int[] patternZ, IEqualityComparer<char> comparer)
     {

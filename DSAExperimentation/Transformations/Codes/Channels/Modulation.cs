@@ -1,3 +1,5 @@
+using DSAExperimentation.Operations.Semirings;
+
 namespace DSAExperimentation.Transformations.Codes.Channels;
 
 /// <summary>A complex baseband constellation point.</summary>
@@ -171,11 +173,7 @@ public static class Modulation
             1.00002368, 0.37409196, 0.09678418, -0.18628806, 0.27886807,
             -1.13520398, 1.48851587, -0.82215223, 0.17087277,
         ];
-        var polynomial = coefficients[^1];
-        for (var index = coefficients.Length - 2; index >= 0; index--)
-        {
-            polynomial = (polynomial * t) + coefficients[index];
-        }
+        var polynomial = HornerRule.Evaluate<FloatingPlusTimes<double>, double>(coefficients, t);
 
         return t * Math.Exp((-x * x) - 1.26551223 + (t * polynomial));
     }
