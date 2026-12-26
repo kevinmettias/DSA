@@ -47,4 +47,7 @@ public class DiameterOfBinaryTreeBenchmarks
 
     [Benchmark]
     public int WrittenOutPathSum() => DiameterOfBinaryTreeSolution.DiameterByWrittenOutPathSum(_root);
+
+    [Benchmark]
+    public int HeightsKeptAside() => DiameterOfBinaryTreeSolution.DiameterByHeightsKeptAside(_root);
 }

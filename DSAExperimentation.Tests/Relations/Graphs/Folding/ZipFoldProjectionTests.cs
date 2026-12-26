@@ -21,7 +21,7 @@ public sealed class ZipFoldProjectionTests
 
         for (var tree = 0; tree < Trees; tree++)
         {
-            var root = TreeOf(1 + random.Next(MostVertices), random);
+            var root = TestTrees.Random(1 + random.Next(MostVertices), random);
             var joined = Fold<ZipFoldAlgebra<TestNode, int, string, SizeAlgebra<TestNode>, OutlineAlgebra>, (int, string)>(root);
 
             Assert.Equal((Fold<SizeAlgebra<TestNode>, int>(root), Fold<OutlineAlgebra, string>(root)), joined);
@@ -32,7 +32,7 @@ public sealed class ZipFoldProjectionTests
     [Fact]
     public void Fold_JoinedTwice_GivesTheSameThreeAnswersEitherWay()
     {
-        var root = TreeOf(MostVertices, new Random(7));
+        var root = TestTrees.Random(MostVertices, new Random(7));
 
         var ((size, height), outline) = Fold<
             ZipFoldAlgebra<
@@ -54,7 +54,7 @@ public sealed class ZipFoldProjectionTests
     [Fact]
     public void Fold_WhereOneHalfFails_FailsForBoth()
     {
-        var root = TreeOf(MostVertices, new Random(7));
+        var root = TestTrees.Random(MostVertices, new Random(7));
 
         Assert.Equal(MostVertices, Fold<SizeAlgebra<TestNode>, int>(root));
         Assert.Throws<OverflowException>(() => Fold<ProductAlgebra, int>(root));
@@ -65,21 +65,6 @@ public sealed class ZipFoldProjectionTests
     private static TResult Fold<TAlgebra, TResult>(TestNode root)
         where TAlgebra : struct, IFoldAlgebra<TestNode, TResult>
         => TreeFold.Fold<TestNode, TestTopology, ListChildren<TestNode>, TAlgebra, TResult>(root);
-
-    // Each vertex goes below one that was made before it, so every shape from a line to a star can come up.
-    private static TestNode TreeOf(int vertexCount, Random random)
-    {
-        var made = new List<TestNode> { new("0") };
-
-        while (made.Count < vertexCount)
-        {
-            var next = new TestNode($"{made.Count}");
-            made[random.Next(made.Count)].Children.Add(next);
-            made.Add(next);
-        }
-
-        return made[0];
-    }
 
     // The tree written down: 0(1,2(3)).
     private readonly struct OutlineAlgebra : IFoldAlgebra<TestNode, string>

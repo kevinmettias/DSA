@@ -1,9 +1,11 @@
+using DSAExperimentation.Operations.Monoids;
 using DSAExperimentation.Operations.Semirings;
 using DSAExperimentation.Relations.Graphs.Acyclic.Folding.PathSums;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Folding;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Folding;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Metrics;
+using DSAExperimentation.Relations.Graphs.Folding;
 
 namespace DSAExperimentation.LeetCode.Solutions.DiameterOfBinaryTree;
 
@@ -15,6 +17,11 @@ namespace DSAExperimentation.LeetCode.Solutions.DiameterOfBinaryTree;
 // this repo's own TreeMetrics.Diameter: DiameterAlgebra tracks, per node, the two
 // tallest child heights (the best path THROUGH that node) alongside the best
 // diameter seen in any subtree so far, via one bottom-up TreeFold pass - O(n).
+//
+// TreeMetrics.Diameter hands height and diameter up together. The diameter is only ever
+// compared, never looked into, so it need not travel: the heights alone are folded and the
+// greatest sum of two of them is kept beside the walk. That is the `ref best` of the usual
+// answer, and 110 is the same with the two heights subtracted.
 //
 // The last two take the sum over all paths of the tree, where adding two paths keeps the
 // longer and each vertex on a path counts one. It is 124's sum with every value one, and
@@ -36,6 +43,12 @@ internal static class DiameterOfBinaryTreeSolution
         => TreeMetrics.Diameter<
             BinaryTreeNode<int>, BinaryTreeTopology<int>, BinaryTreeChildren<int>>(root);
 
+    // The heights go up, and the longest path stays beside them.
+    public static int DiameterByHeightsKeptAside(BinaryTreeNode<int> root)
+        => AssistedFold.KeptAside<
+            BinaryTreeNode<int>, BinaryTreeTopology<int>, BinaryTreeChildren<int>,
+            int, int, HeightAlgebra<BinaryTreeNode<int>>, HeightsTogether, Maximum<int>>(root, default, default).Total;
+
     // The general sum over the paths anywhere in a tree.
     public static int DiameterByPathSum(BinaryTreeNode<int> root)
         => TreeFold.Fold<
@@ -48,6 +61,22 @@ internal static class DiameterOfBinaryTreeSolution
         => BinaryPathSum.Anywhere<
             BinaryTreeSlotsSource<int>, BinaryTreeNode<int>, BinaryTreeSlots<int>, MaxPlus<int>, int, EqualWeight<BinaryTreeNode<int>, int>>(
             default, root, new(1)).Anywhere - 1;
+
+    // The edges of the longest path that turns at the vertex: down to the deepest leaf on either side.
+    private readonly struct HeightsTogether : IVertexShare<BinaryTreeNode<int>, int, int>
+    {
+        public int Of(BinaryTreeNode<int> vertex, int help, ReadOnlySpan<int> childHelps)
+        {
+            var edges = 0;
+
+            foreach (var height in childHelps)
+            {
+                edges += height;
+            }
+
+            return edges;
+        }
+    }
 
     private static (int Height, int Diameter) DiameterVia(BinaryTreeNode<int>? node)
     {

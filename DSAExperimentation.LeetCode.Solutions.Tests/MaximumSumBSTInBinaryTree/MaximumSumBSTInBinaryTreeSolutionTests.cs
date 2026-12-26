@@ -2,8 +2,8 @@ using DSAExperimentation.LeetCode.Solutions.MaximumSumBSTInBinaryTree;
 
 namespace DSAExperimentation.LeetCode.Solutions.Tests.MaximumSumBSTInBinaryTree;
 
-// Harness only. Both the revalidate-per-node baseline and the single bottom-up
-// scan are MaximumSumBSTInBinaryTreeSolution's - this file pins them to LeetCode's
+// Harness only. The revalidate-per-node baseline, the single bottom-up scan and
+// the sums gathered beside a fold are MaximumSumBSTInBinaryTreeSolution's - this file pins them to LeetCode's
 // published examples, given in LeetCode's own level-order-with-null array shape
 // (BinaryTreeNode<int> is internal, so it cannot appear in a public TheoryData
 // signature; LeetCodeWireFormat.ToBinaryTree reconstructs it).
@@ -29,6 +29,10 @@ public sealed partial class MaximumSumBSTInBinaryTreeSolutionTests
 
             // A single node is a trivially valid BST.
             { [7], 7 },
+
+            // A lone child on the wrong side: 5 to the right of 9, and 9 to the left of 5.
+            { [9, null, 5], 5 },
+            { [5, 9], 9 },
         };
 
     [Theory]
@@ -42,4 +46,10 @@ public sealed partial class MaximumSumBSTInBinaryTreeSolutionTests
     public void MaxSumBSTByBottomUpScan_LeetCodeExamples_ReturnsBestValidSubtreeSum(
         int?[] values, int expected) =>
         Assert.Equal(expected, MaximumSumBSTInBinaryTreeSolution.MaxSumBSTByBottomUpScan(LeetCodeWireFormat.ToBinaryTree(values)));
+
+    [Theory]
+    [MemberData(nameof(Examples))]
+    public void MaxSumBSTByGatheredSums_LeetCodeExamples_ReturnsBestValidSubtreeSum(
+        int?[] values, int expected) =>
+        Assert.Equal(expected, MaximumSumBSTInBinaryTreeSolution.MaxSumBSTByGatheredSums(LeetCodeWireFormat.ToBinaryTree(values)));
 }

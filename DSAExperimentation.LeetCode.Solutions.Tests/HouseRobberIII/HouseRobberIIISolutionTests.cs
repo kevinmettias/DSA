@@ -8,7 +8,7 @@ namespace DSAExperimentation.LeetCode.Solutions.Tests.HouseRobberIII;
 // TheoryData signature; LeetCodeWireFormat.ToBinaryTree reconstructs it). RobFoldAlgebra (the catamorphism
 // this repo's generic TreeFold engine closes over) lives beside the solution and is
 // exercised only through RobByTreeFoldAlgebra here, per the same precedent as
-// CountWaysToBuildRoomsInAnAntColony's RoomWaysAlgebra.
+// CountWaysToBuildRoomsInAnAntColony's InterleavingsFromScratch.
 public sealed partial class HouseRobberIIISolutionTests
 {
     public static TheoryData<int?[], int> Examples =>

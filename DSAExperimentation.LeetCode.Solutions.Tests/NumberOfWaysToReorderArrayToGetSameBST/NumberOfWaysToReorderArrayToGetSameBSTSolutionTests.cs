@@ -2,7 +2,7 @@ using DSAExperimentation.LeetCode.Solutions.NumberOfWaysToReorderArrayToGetSameB
 
 namespace DSAExperimentation.LeetCode.Solutions.Tests.NumberOfWaysToReorderArrayToGetSameBST;
 
-// Harness only. Both counting strategies are
+// Harness only. The three counting strategies are
 // NumberOfWaysToReorderArrayToGetSameBSTSolution's - this file just pins them to
 // the degenerate shapes (single element, already
 // ascending, already descending) where the only reordering is the array itself and
@@ -27,4 +27,9 @@ public sealed partial class NumberOfWaysToReorderArrayToGetSameBSTSolutionTests
     [MemberData(nameof(Cases))]
     public void CountWaysByTreeFold_Cases_ReturnsOtherOrderCount(int[] nums, int expected) =>
         Assert.Equal(expected, NumberOfWaysToReorderArrayToGetSameBSTSolution.CountWaysByTreeFold(nums));
+
+    [Theory]
+    [MemberData(nameof(Cases))]
+    public void CountWaysBySubtreeSizes_Cases_ReturnsOtherOrderCount(int[] nums, int expected) =>
+        Assert.Equal(expected, NumberOfWaysToReorderArrayToGetSameBSTSolution.CountWaysBySubtreeSizes(nums));
 }

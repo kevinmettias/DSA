@@ -15,7 +15,7 @@ namespace DSAExperimentation.LeetCode.Solutions.MaximumPointsAfterCollectingCoin
 // HalvingDepth.Max caps h: coins[i] <= 1e4 < 2^14, so coins[node] >> h is already 0
 // for every h at or past HalvingDepth.Max, and folding h any deeper cannot change a
 // further-halved contribution - the same "once it can't move the answer, stop
-// tracking it more finely" reasoning RoomWaysPrecomputedFactorialAlgebra's
+// tracking it more finely" reasoning InterleavingsFromTable's
 // factorial table bound uses, just against a value magnitude instead of a tree size.
 // Coins and cost are per-node input the algebra holds as its own field, widened to
 // long once when it is built, so each fold reads only the coins it was handed.

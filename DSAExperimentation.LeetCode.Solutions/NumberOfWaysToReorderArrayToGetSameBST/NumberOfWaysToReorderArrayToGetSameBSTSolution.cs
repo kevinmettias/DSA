@@ -1,7 +1,10 @@
+using DSAExperimentation.Operations.Semirings.Rings;
+using DSAExperimentation.Operations.Semirings.Rings.Residues;
 using DSAExperimentation.Recursion.Recurrences;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Search;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Folding;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Metrics;
 using DSAExperimentation.Relations.Graphs.Folding;
 
 namespace DSAExperimentation.LeetCode.Solutions.NumberOfWaysToReorderArrayToGetSameBST;
@@ -9,7 +12,7 @@ namespace DSAExperimentation.LeetCode.Solutions.NumberOfWaysToReorderArrayToGetS
 // LeetCode 1569. Number of Ways to Reorder Array to Get Same BST: how many other
 // permutations of nums insert into the same binary search tree, modulo 1e9+7.
 //
-// Both strategies count the same quantity the same way - a subtree whose children
+// The first two strategies count the same quantity the same way - a subtree whose children
 // hold sizeL and sizeR values contributes C(sizeL + sizeR, sizeL) interleavings of
 // its two children's already-counted insertion sequences, times each child's own
 // count - and differ only in how the tree is obtained: re-filtering a fresh pair of
@@ -19,11 +22,13 @@ namespace DSAExperimentation.LeetCode.Solutions.NumberOfWaysToReorderArrayToGetS
 // (ARCHITECTURE 17.5), the composed arm through this repo's Memoizer - so the
 // comparison isolates list-splitting-and-filtering against build-once-then-fold. The
 // answer excludes the original array itself, hence the subtracted 1.
+//
+// The third says what is counted: a permutation builds this tree when every value comes after
+// its parent, so these are the linear extensions of the tree. They are all n! orders divided
+// by the size of every subtree, and no binomial is needed at all.
 [LeetCodeQuestion("number-of-ways-to-reorder-array-to-get-same-bst", LeetCodeAnswerOrder.AsWritten, Promise = typeof(NumberOfWaysToReorderArrayToGetSameBSTPromise))]
 internal static class NumberOfWaysToReorderArrayToGetSameBSTSolution
 {
-    private const int BinaryChildCount = 2;
-
     // The textbook answer: at each call the first element is the root, the rest are
     // re-scanned into a fresh "less than root" / "greater than root" List<int>, and
     // the two halves recurse. Deliberately BCL-only - it is the arm the composed
@@ -37,6 +42,20 @@ internal static class NumberOfWaysToReorderArrayToGetSameBSTSolution
     // input at every level.
     public static int CountWaysByTreeFold(int[] nums)
     {
+        var (_, ways) = AssistedFold.KeptAside<
+            BinaryTreeNode<int>, BinaryTreeTopology<int>, BinaryTreeChildren<int>,
+            int, long, SizeAlgebra<BinaryTreeNode<int>>, Interleavings,
+            MultiplicativeCommutativeMonoid<PrimeField<LeetCodeModulus>, long>>(Tree(nums), default, default);
+
+        return ExcludeOriginal(ways);
+    }
+
+    public static int CountWaysBySubtreeSizes(int[] nums) =>
+        ExcludeOriginal(LinearExtensions.CountModulo<
+            BinaryTreeNode<int>, BinaryTreeTopology<int>, BinaryTreeChildren<int>, LeetCodeModulus>(Tree(nums)));
+
+    private static BinaryTreeNode<int>? Tree(int[] nums)
+    {
         var tree = new BinarySearchTree<int>();
 
         foreach (var value in nums)
@@ -44,11 +63,7 @@ internal static class NumberOfWaysToReorderArrayToGetSameBSTSolution
             tree.Insert(value);
         }
 
-        var (_, ways) = TreeFold.Fold<
-            BinaryTreeNode<int>, BinaryTreeTopology<int>, BinaryTreeChildren<int>,
-            WaysAlgebra, (int Size, long Ways)>(tree.Root);
-
-        return ExcludeOriginal(ways);
+        return tree.Root;
     }
 
     // Pascal's rule, named: a binomial coefficient is the sum of the two terms above
@@ -139,39 +154,11 @@ internal static class NumberOfWaysToReorderArrayToGetSameBSTSolution
     private static long Choose(int itemCount, int pickCount) =>
         Memoizer.Memoize<(int N, int K), long>((itemCount, pickCount), new PascalRow());
 
-    // Per node: total child-subtree size, and the ways to interleave every child's
-    // already-counted insertion sequence back into one sequence for this node - a
-    // binary tree has at most 2 children, so choosing one child's size out of the
-    // combined total is the same C(n,k) regardless of which child is picked first
-    // (C(n,k) = C(n,n-k)), and reduces to the correct "1 way" for 0 or 1 children.
-    // The algebra answers this problem alone, so it lives beside the solution.
-    private readonly struct WaysAlgebra : IFoldAlgebra<BinaryTreeNode<int>, (int Size, long Ways)>
+    // The ways to run the insertion sequences of a node's two subtrees side by side. Which of the
+    // two is chosen first makes no difference, C(n, k) = C(n, n - k), and a lone child has one way.
+    private readonly struct Interleavings : IVertexShare<BinaryTreeNode<int>, int, long>
     {
-        public (int Size, long Ways) Empty => (0, 1);
-
-        public (int Size, long Ways) Combine(BinaryTreeNode<int> node, ReadOnlySpan<(int Size, long Ways)> children)
-        {
-            if (children.Length == 0)
-            {
-                return (1, 1);
-            }
-
-            var totalSize = 0;
-            var ways = 1L;
-
-            for (var i = 0; i < children.Length; i++)
-            {
-                var child = children[i];
-                totalSize += child.Size;
-                ways = ways * child.Ways % LeetCodeModulus.Value;
-            }
-
-            if (children.Length == BinaryChildCount)
-            {
-                ways = ways * Choose(totalSize, children[0].Size) % LeetCodeModulus.Value;
-            }
-
-            return (totalSize + 1, ways);
-        }
+        public long Of(BinaryTreeNode<int> vertex, int help, ReadOnlySpan<int> childHelps) =>
+            childHelps is [var left, var right] ? Choose(left + right, left) : 1;
     }
 }

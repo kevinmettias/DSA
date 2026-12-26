@@ -10,8 +10,8 @@ namespace DSAExperimentation.Values.Numbers.Integers.Binomials;
 //
 // Build fills the factorials upward, inverts only the last with one Fermat inverse, and fills the
 // inverses downward, since 1/(i)! = (i + 1) * 1/(i + 1)!. The two halves are exposed beside Choose
-// because most callers want a product: a multinomial coefficient is one factorial times one inverse
-// factorial per bucket.
+// because many callers want another product: Multinomial is one factorial times one inverse factorial
+// per bucket.
 //
 // From the prime itself on, every factorial is 0 and has no inverse, so the inverses stop below it. A
 // binomial coefficient still has a residue there, and Choose finds it by Lucas's theorem: the product of
@@ -84,6 +84,24 @@ public sealed class FactorialTable<TModulus>(long[] factorial, long[] inverseFac
         var withChosen = factorial[totalCount] * inverseFactorial[chosenCount] % TModulus.Value;
 
         return withChosen * inverseFactorial[totalCount - chosenCount] % TModulus.Value;
+    }
+
+    /// <summary>Counts the ways to interleave sequences that each keep their own order, modulo the prime.</summary>
+    /// <param name="lengths">The length of each sequence, below the prime, with a total of at most the table's maxN.</param>
+    /// <returns>The multinomial coefficient: the factorial of the total over the factorials of the lengths.</returns>
+    /// <exception cref="ArgumentOutOfRangeException">A length is negative, or is not below the prime.</exception>
+    public long Multinomial(ReadOnlySpan<int> lengths)
+    {
+        var total = 0;
+        var divisor = 1L;
+
+        foreach (var length in lengths)
+        {
+            total += length;
+            divisor = divisor * InverseFactorial(length) % TModulus.Value;
+        }
+
+        return divisor * factorial[total] % TModulus.Value;
     }
 
     private long ChooseByDigits(long totalCount, long chosenCount)

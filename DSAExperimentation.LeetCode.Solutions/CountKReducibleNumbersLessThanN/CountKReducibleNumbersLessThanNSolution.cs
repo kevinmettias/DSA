@@ -83,7 +83,7 @@ internal static class CountKReducibleNumbersLessThanNSolution
     // weighting each choice of how many of those free bits are set by the
     // binomial coefficient C(remaining bits, ones needed) (the shared number-theory
     // FactorialTable<LeetCodeModulus>, the same table CountBalancedPermutationsSolution and
-    // RoomWaysPrecomputedFactorialAlgebra read their coefficients from).
+    // InterleavingsFromTable read their coefficients from).
     // maxSteps >= 1 always (LC's own constraint), so x = 1 itself
     // (0 operations needed) never needs separating from the rest of its
     // popcount-1 bucket (1 operation needed): both are <= maxSteps regardless,

@@ -50,4 +50,9 @@ public sealed partial class DiameterOfBinaryTreeSolutionTests
     [MemberData(nameof(Examples))]
     public void DiameterByWrittenOutPathSum_ReturnsLongestPathEdgeCount(int?[] levelOrder, int expected) =>
         Assert.Equal(expected, DiameterOfBinaryTreeSolution.DiameterByWrittenOutPathSum(LeetCodeWireFormat.ToBinaryTree(levelOrder)!));
+
+    [Theory]
+    [MemberData(nameof(Examples))]
+    public void DiameterByHeightsKeptAside_ReturnsLongestPathEdgeCount(int?[] levelOrder, int expected) =>
+        Assert.Equal(expected, DiameterOfBinaryTreeSolution.DiameterByHeightsKeptAside(LeetCodeWireFormat.ToBinaryTree(levelOrder)!));
 }

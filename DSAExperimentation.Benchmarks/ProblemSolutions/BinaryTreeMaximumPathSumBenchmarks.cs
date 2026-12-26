@@ -6,8 +6,8 @@ namespace DSAExperimentation.Benchmarks.ProblemSolutions;
 
 // Harness only: the arms are BinaryTreeMaximumPathSumSolution's, the same
 // methods BinaryTreeMaximumPathSumSolutionTests proves correct: the interview
-// gain recursion with its `ref best` accumulator and the pure product fold over
-// TreeFold. The tree is complete - LeetCode's level-order array with no gaps -
+// gain recursion with its `ref best` accumulator, the pure product fold over TreeFold
+// in both its forms, and the fold with the best kept beside it. The tree is complete - LeetCode's level-order array with no gaps -
 // with values drawn from a seeded Random across LC 124's whole [-1000, 1000], so
 // a subtree's gain is often negative and dropped, and the answer is decided at
 // nodes throughout the tree rather than only by the root's return value.
@@ -38,4 +38,7 @@ public class BinaryTreeMaximumPathSumBenchmarks
 
     [Benchmark]
     public int WrittenOutPathSum() => BinaryTreeMaximumPathSumSolution.MaxPathSumByWrittenOutPathSum(_root);
+
+    [Benchmark]
+    public int PathsKeptAside() => BinaryTreeMaximumPathSumSolution.MaxPathSumByPathsKeptAside(_root);
 }

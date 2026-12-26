@@ -16,7 +16,7 @@ namespace DSAExperimentation.LeetCode.Solutions.MinimumEdgeTogglesOnATree;
 // order TreeFold folded them (RootedTreeTopology.GetChildren is exactly
 // node.Children, walked under NaturalChildOrder - see RootedTreeTopology.cs) to
 // zip each result back to the edge it came from - the start/target/edge lookups
-// travel as the algebra's own field, the way RoomWaysPrecomputedFactorialAlgebra
+// travel as the algebra's own field, the way InterleavingsFromTable
 // carries its factorial table. A witness meaningful
 // only to this problem, so it lives here rather than in Algorithms/ (§17.3).
 internal readonly struct EdgeToggleAlgebra(string start, string target, int[] parentEdgeIndex)

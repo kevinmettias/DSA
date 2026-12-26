@@ -1,3 +1,4 @@
+using DSAExperimentation.Operations.Monoids;
 using DSAExperimentation.Relations.Graphs;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Folding;
@@ -10,10 +11,11 @@ namespace DSAExperimentation.LeetCode.Solutions.LongestPathWithDifferentAdjacent
 // i's character, and the answer is the longest node-count path whose every adjacent
 // pair has a different character.
 //
-// That is exactly TreeMetrics.Diameter's own multi-child "two tallest heights"
-// composition, closed over LongestPathAlgebra's per-edge label check instead of
-// DiameterAlgebra's unconditional one - so the two strategies differ only in
-// whether each node's height is reused from the fold or walked again from scratch.
+// It is 543's question over any number of children: the longest arm down from every node, and
+// the greatest path that turns at a node gathered over the nodes. The one thing of its own is
+// that an edge between equal labels ends an arm, so an arm says which label it begins with.
+// The two strategies differ only in whether each node's arm is reused from the fold or walked
+// again from scratch.
 [LeetCodeQuestion("longest-path-with-different-adjacent-characters", LeetCodeAnswerOrder.AsWritten, Promise = typeof(LongestPathWithDifferentAdjacentCharactersPromise))]
 internal static class LongestPathWithDifferentAdjacentCharactersSolution
 {
@@ -29,16 +31,15 @@ internal static class LongestPathWithDifferentAdjacentCharactersSolution
     public static int LongestPathByRecomputedSubtreeWalk(RootedTreeNode root, string labels)
         => LongestPathVia(root, labels).Best;
 
-    // This repo's own bottom-up pass: TreeFold visits every node once and
-    // LongestPathAlgebra folds height and best-path-through-node together, so no
-    // subtree is ever walked twice. O(n).
+    // This repo's own bottom-up pass: every node is visited once, its arm goes up and
+    // the longest path stays beside the walk, so no subtree is ever walked twice. O(n).
     public static int LongestPathByTreeFold(int[] parent, string labels)
         => LongestPathByTreeFold(ParentArrayTree.Build(parent)[0], labels);
 
     public static int LongestPathByTreeFold(RootedTreeNode root, string labels)
-        => TreeFold.Fold<
+        => AssistedFold.KeptAside<
             RootedTreeNode, RootedTreeTopology, ListChildren<RootedTreeNode>,
-            LongestPathAlgebra, PathState>(root, new LongestPathAlgebra(labels)).LongestPath;
+            Arm, int, LongestArmAlgebra, TwoLongestArms, Maximum<int>>(root, new(labels), default).Total;
 
     // Accumulates the running best-height, second-best-height, and best-path values
     // as LongestPathVia folds over one node's children.

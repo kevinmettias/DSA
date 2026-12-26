@@ -1,6 +1,10 @@
+using DSAExperimentation.Operations.Semirings.Rings;
+using DSAExperimentation.Operations.Semirings.Rings.Residues;
 using DSAExperimentation.Relations.Graphs;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Folding;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Metrics;
+using DSAExperimentation.Relations.Graphs.Folding;
 using DSAExperimentation.Values.Numbers.Integers.Binomials;
 
 namespace DSAExperimentation.LeetCode.Solutions.CountWaysToBuildRoomsInAnAntColony;
@@ -10,13 +14,16 @@ namespace DSAExperimentation.LeetCode.Solutions.CountWaysToBuildRoomsInAnAntColo
 // room i), and the answer is that tree's count of distinct topological orderings,
 // modulo 1e9+7.
 //
-// The two composed strategies are the same TreeFold over the library's parent-array
-// tree - exactly TreeMetrics.Size's composition with a counting algebra instead of
-// SizeAlgebra's plain sum - and differ only in which algebra they close over, so
-// comparing them measures the cost of recomputing factorials per node against
-// precomputing them once. The baseline is the plain post-order recursion that fold
-// stands for, with the per-node algebra written inline, so comparing it with the
-// per-node fold measures what the fold itself costs.
+// A room adds the ways to interleave the building orders of its children, which is read off
+// the sizes of their subtrees, and the answer is the product over all rooms. The two
+// strategies by factorials gather that product over TreeMetrics.Size's fold and differ only
+// in where the factorials come from, so comparing them measures the cost of recomputing
+// factorials per node against precomputing them once. The baseline is the plain post-order
+// recursion that fold stands for, so comparing it with the per-node arm measures what the
+// fold itself costs.
+//
+// The last one needs no factorial per room. In the product the factorials cancel, all but
+// the one of the whole colony, and what is left below the line is the size of every subtree.
 [LeetCodeQuestion("count-ways-to-build-rooms-in-an-ant-colony", LeetCodeAnswerOrder.AsWritten, Promise = typeof(CountWaysToBuildRoomsInAnAntColonyPromise))]
 internal static class CountWaysToBuildRoomsInAnAntColonySolution
 {
@@ -30,7 +37,7 @@ internal static class CountWaysToBuildRoomsInAnAntColonySolution
     // The textbook answer: a post-order recursion that, at every room, multiplies its
     // children's own counts by the multinomial (size - 1)! / (s1! * s2! * ...), recomputing
     // each factorial from scratch and inverting it by Fermat's little theorem - O(subtree
-    // size) per room, the same work RoomWaysAlgebra does inside TreeFold. It recurses once
+    // size) per room, the same work InterleavingsFromScratch does beside the fold. It recurses once
     // per level, which LC's 1e5-room chain would overflow; the benchmark's chains stay far
     // below that.
     public static int WaysToBuildOrderByPostOrderRecursion(RootedTreeNode root)
@@ -120,14 +127,8 @@ internal static class CountWaysToBuildRoomsInAnAntColonySolution
         return WaysToBuildOrderByPerNodeFactorial(rooms[0]);
     }
 
-    public static int WaysToBuildOrderByPerNodeFactorial(RootedTreeNode root)
-    {
-        var (_, ways) = TreeFold.Fold<
-            RootedTreeNode, RootedTreeTopology, ListChildren<RootedTreeNode>,
-            RoomWaysAlgebra, (long Size, long Ways)>(root);
-
-        return (int)ways;
-    }
+    public static int WaysToBuildOrderByPerNodeFactorial(RootedTreeNode root) =>
+        ProductOverRooms<InterleavingsFromScratch>(root, default);
 
     public static int WaysToBuildOrderByPrecomputedFactorials(int[] prevRoom)
     {
@@ -138,12 +139,26 @@ internal static class CountWaysToBuildRoomsInAnAntColonySolution
 
     // The table must cover the whole tree, so the caller states the room count -
     // which a benchmark already knows and would otherwise have to recount.
-    public static int WaysToBuildOrderByPrecomputedFactorials(RootedTreeNode root, int roomCount)
+    public static int WaysToBuildOrderByPrecomputedFactorials(RootedTreeNode root, int roomCount) =>
+        ProductOverRooms(root, new InterleavingsFromTable(FactorialTable<LeetCodeModulus>.Build(roomCount)));
+
+    public static int WaysToBuildOrderBySubtreeSizes(int[] prevRoom)
     {
-        var (_, ways) = TreeFold.Fold<
+        var rooms = ParentArrayTree.Build(prevRoom);
+
+        return WaysToBuildOrderBySubtreeSizes(rooms[0]);
+    }
+
+    public static int WaysToBuildOrderBySubtreeSizes(RootedTreeNode root) =>
+        (int)LinearExtensions.CountModulo<RootedTreeNode, RootedTreeTopology, ListChildren<RootedTreeNode>, LeetCodeModulus>(root);
+
+    private static int ProductOverRooms<TShare>(RootedTreeNode root, TShare share)
+        where TShare : struct, IVertexShare<RootedTreeNode, int, long>
+    {
+        var (_, ways) = AssistedFold.KeptAside<
             RootedTreeNode, RootedTreeTopology, ListChildren<RootedTreeNode>,
-            RoomWaysPrecomputedFactorialAlgebra, (long Size, long Ways)>(
-            root, new RoomWaysPrecomputedFactorialAlgebra(FactorialTable<LeetCodeModulus>.Build(roomCount)));
+            int, long, SizeAlgebra<RootedTreeNode>, TShare,
+            MultiplicativeCommutativeMonoid<PrimeField<LeetCodeModulus>, long>>(root, default, share);
 
         return (int)ways;
     }

@@ -1,4 +1,7 @@
+using DSAExperimentation.Operations.Monoids;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Folding;
+using DSAExperimentation.Relations.Graphs.Folding;
 
 namespace DSAExperimentation.LeetCode.Solutions.MaximumSumBSTInBinaryTree;
 
@@ -12,11 +15,10 @@ namespace DSAExperimentation.LeetCode.Solutions.MaximumSumBSTInBinaryTree;
 // from int.MinValue instead and so would have answered -2 there; every example either
 // of them actually asserted has a positive answer, so nothing they measured changes.
 //
-// TreeFold isn't a fit for either arm: BinaryTreeChildren compacts away a missing
-// Left/Right (its own doc comment explains why), and this algorithm's every combine
-// step needs to know specifically whether left.Max or right.Min came from an *actual*
-// left/right child versus an absent one - exactly the positional identity that
-// compaction throws away.
+// The first two are plain recursions. The third is made of the library's parts: a fold that
+// tells of each subtree whether it is a search tree, with its bounds and its sum, and the
+// greatest of the sums gathered over the nodes. BinaryTreeChildren leaves a missing child
+// out, so which side a lone child is on is asked of the node itself.
 [LeetCodeQuestion("maximum-sum-bst-in-binary-tree", LeetCodeAnswerOrder.AsWritten)]
 internal static class MaximumSumBSTInBinaryTreeSolution
 {
@@ -65,24 +67,22 @@ internal static class MaximumSumBSTInBinaryTreeSolution
         {
             if (node is null)
             {
-                return new Summary(IsBst: true, Min: int.MaxValue, Max: int.MinValue, Sum: 0);
+                return Summary.OfNothing;
             }
 
             var left = ScanPostorder(node.Left);
             var right = ScanPostorder(node.Right);
-            var isBst = left.IsBst && right.IsBst && node.Value > left.Max && node.Value < right.Min;
+            var summary = Summary.Of(left, node.Value, right);
+            best = Math.Max(best, summary.Sum);
 
-            if (!isBst)
-            {
-                return new Summary(false, 0, 0, 0);
-            }
-
-            var sum = left.Sum + right.Sum + node.Value;
-            best = Math.Max(best, sum);
-
-            return new Summary(true, Math.Min(node.Value, left.Min), Math.Max(node.Value, right.Max), sum);
+            return summary;
         }
     }
+
+    public static int MaxSumBSTByGatheredSums(BinaryTreeNode<int>? root)
+        => Math.Max(EmptySubtreeSum, AssistedFold.KeptAside<
+            BinaryTreeNode<int>, BinaryTreeTopology<int>, BinaryTreeChildren<int>,
+            Summary, int, SummaryAlgebra, SumOfSearchTree, Maximum<int>>(root, default, default).Total);
 
     private static bool IsValidBst(BinaryTreeNode<int>? node, int? min, int? max)
         => node is null || ((min is null || node.Value > min) && (max is null || node.Value < max)
@@ -95,5 +95,27 @@ internal static class MaximumSumBSTInBinaryTreeSolution
     private static int NodeSum(BinaryTreeNode<int> node)
         => node.Value + Sum(node.Left) + Sum(node.Right);
 
-    private readonly record struct Summary(bool IsBst, int Min, int Max, int Sum);
+    // Everything that is not a search tree reads the same: no bounds, and the empty subtree's sum.
+    private readonly record struct Summary(bool IsBst, int Min, int Max, int Sum)
+    {
+        public static Summary OfNothing => new(IsBst: true, Min: int.MaxValue, Max: int.MinValue, Sum: EmptySubtreeSum);
+
+        public static Summary Of(Summary left, int value, Summary right)
+            => left.IsBst && right.IsBst && value > left.Max && value < right.Min
+                ? new(true, Math.Min(value, left.Min), Math.Max(value, right.Max), left.Sum + value + right.Sum)
+                : new(false, 0, 0, EmptySubtreeSum);
+    }
+
+    private readonly struct SummaryAlgebra : IFoldAlgebra<BinaryTreeNode<int>, Summary>
+    {
+        public Summary Empty => Summary.OfNothing;
+
+        public Summary Combine(BinaryTreeNode<int> node, ReadOnlySpan<Summary> children)
+            => Summary.Of(node.Left is null ? Empty : children[0], node.Value, node.Right is null ? Empty : children[^1]);
+    }
+
+    private readonly struct SumOfSearchTree : IVertexShare<BinaryTreeNode<int>, Summary, int>
+    {
+        public int Of(BinaryTreeNode<int> vertex, Summary help, ReadOnlySpan<Summary> childHelps) => help.Sum;
+    }
 }

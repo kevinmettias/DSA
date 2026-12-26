@@ -1,3 +1,4 @@
+using System.Runtime.InteropServices;
 using DSAExperimentation.Operations.Semirings.Rings.Residues;
 using DSAExperimentation.Values.Numbers.Integers.Binomials;
 
@@ -16,7 +17,7 @@ namespace DSAExperimentation.LeetCode.Solutions.CountTheNumberOfInfectionSequenc
 // end at every step but the last, giving 2^(length-1) possible internal orders.
 // The childCount - sick.Length infection moves overall then interleave across every run
 // (edge runs included) by a multinomial coefficient - the same
-// "(size-1)! / product(part sizes!)" shape RoomWaysAlgebra folds bottom-up over a
+// "(size-1)! / product(part sizes!)" shape InterleavingsFromScratch takes bottom-up over a
 // tree, computed here directly over the runs of a line instead.
 [LeetCodeQuestion("count-the-number-of-infection-sequences", LeetCodeAnswerOrder.AsWritten)]
 internal static class CountTheNumberOfInfectionSequencesSolution
@@ -40,7 +41,7 @@ internal static class CountTheNumberOfInfectionSequencesSolution
 
     // One O(n) scan measures every run between (and around) the sick children,
     // then a single FactorialTable<LeetCodeModulus>.Build - the same table
-    // RoomWaysPrecomputedFactorialAlgebra/CountAnagramsByModularFactorial read
+    // InterleavingsFromTable/CountAnagramsByModularFactorial read
     // their coefficients from - turns the whole answer into O(n) more work with
     // no recursion or enumeration.
     public static long CountSequencesByGapCombinatorics(int childCount, int[] sick)
@@ -48,12 +49,7 @@ internal static class CountTheNumberOfInfectionSequencesSolution
         var (runLengths, interiorRunLengths, totalMoves) = MeasureRuns(childCount, sick);
         var table = FactorialTable<LeetCodeModulus>.Build(totalMoves);
 
-        var answer = table.Factorial(totalMoves);
-
-        foreach (var length in runLengths)
-        {
-            answer = answer * table.InverseFactorial(length) % LeetCodeModulus.Value;
-        }
+        var answer = table.Multinomial(CollectionsMarshal.AsSpan(runLengths));
 
         foreach (var length in interiorRunLengths)
         {

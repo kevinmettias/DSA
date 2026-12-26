@@ -1,3 +1,4 @@
+using DSAExperimentation.Operations.Monoids;
 using DSAExperimentation.Operations.Semirings;
 using DSAExperimentation.Relations.Graphs.Acyclic.Folding.PathSums;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary;
@@ -16,9 +17,14 @@ namespace DSAExperimentation.LeetCode.Solutions.BinaryTreeMaximumPathSum;
 // reports two sums instead of one, over the paths down from a vertex and over the
 // paths anywhere below it, and needs no state outside. It is this repo's general
 // sum over paths: adding two paths keeps the greater, and a vertex counts with its
-// value. With every value one it counts the vertices on 543's diameter. The last one is that sum
-// written out for two places; the program that wrote it found `Math.Max(0, ...)` by
-// itself, as the law that a path may also end here.
+// value. With every value one it counts the vertices on 543's diameter.
+//
+// The two are related by a law and not only by their answers. The second sum is only ever
+// combined on its way up, so it can stay in one place while the first is folded, and what
+// comes out of that is the interview answer: MaxPathSumByPathsKeptAside is its derivation,
+// with the greatest sum for `best` and the paths down for the gain. The last one is the
+// product fold written out for two places; the program that wrote it found `Math.Max(0, ...)`
+// by itself, as the law that a path may also end here.
 [LeetCodeQuestion("binary-tree-maximum-path-sum", LeetCodeAnswerOrder.AsWritten)]
 internal static class BinaryTreeMaximumPathSumSolution
 {
@@ -35,6 +41,12 @@ internal static class BinaryTreeMaximumPathSumSolution
         TreeFold.Fold<
             BinaryTreeNode<int>, BinaryTreeTopology<int>, BinaryTreeChildren<int>,
             PathSumAlgebra<BinaryTreeNode<int>, MaxPlus<int>, int, NodeValue>, PathSums<int>>(root, default).Anywhere;
+
+    public static int MaxPathSumByPathsKeptAside(BinaryTreeNode<int>? root) =>
+        AssistedFold.KeptAside<
+            BinaryTreeNode<int>, BinaryTreeTopology<int>, BinaryTreeChildren<int>, int, int,
+            DownwardPathSumAlgebra<BinaryTreeNode<int>, MaxPlus<int>, int, NodeValue>,
+            JoinedArms<BinaryTreeNode<int>, MaxPlus<int>, int, NodeValue>, Maximum<int>>(root, default, default).Total;
 
     [StrategyRoles(StrategyRole.Specialized)]
     public static int MaxPathSumByWrittenOutPathSum(BinaryTreeNode<int>? root) =>

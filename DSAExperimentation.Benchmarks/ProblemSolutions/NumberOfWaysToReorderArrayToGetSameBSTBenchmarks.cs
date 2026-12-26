@@ -2,7 +2,7 @@ using DSAExperimentation.LeetCode.Solutions.NumberOfWaysToReorderArrayToGetSameB
 
 namespace DSAExperimentation.Benchmarks.ProblemSolutions;
 
-// Harness only: both arms are NumberOfWaysToReorderArrayToGetSameBSTSolution's, the
+// Harness only: the arms are NumberOfWaysToReorderArrayToGetSameBSTSolution's, the
 // same methods NumberOfWaysToReorderArrayToGetSameBSTSolutionTests proves correct. The
 // workload is a deterministic random permutation of 1..Length, so the BST both arms
 // describe is a balanced-on-average one; [GlobalSetup] owns the shuffle, leaving
@@ -31,4 +31,8 @@ public class NumberOfWaysToReorderArrayToGetSameBSTBenchmarks
     [Benchmark]
     public int PrimitiveComposed() =>
         NumberOfWaysToReorderArrayToGetSameBSTSolution.CountWaysByTreeFold(_nums);
+
+    [Benchmark]
+    public int SubtreeSizes() =>
+        NumberOfWaysToReorderArrayToGetSameBSTSolution.CountWaysBySubtreeSizes(_nums);
 }

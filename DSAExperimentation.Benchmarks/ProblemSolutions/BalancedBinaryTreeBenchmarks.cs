@@ -38,4 +38,7 @@ public class BalancedBinaryTreeBenchmarks
 
     [Benchmark]
     public bool TopDownHeightCheck() => BalancedBinaryTreeSolution.IsBalancedByTopDownHeightCheck(_root);
+
+    [Benchmark]
+    public bool GreatestDifference() => BalancedBinaryTreeSolution.IsBalancedByGreatestDifference(_root);
 }

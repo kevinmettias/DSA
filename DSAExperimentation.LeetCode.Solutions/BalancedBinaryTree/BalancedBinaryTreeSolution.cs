@@ -1,11 +1,15 @@
+using DSAExperimentation.Operations.Monoids;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Folding;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Metrics;
+using DSAExperimentation.Relations.Graphs.Folding;
 
 namespace DSAExperimentation.LeetCode.Solutions.BalancedBinaryTree;
 
 // LeetCode 110. Balanced Binary Tree: is every node's two subtree heights
 // within one of each other?
 //
-// Two strategies. The bottom-up recursion below folds height computation and the
+// Three strategies. The bottom-up recursion below folds height computation and the
 // balance check into a single pass, returning -1 the moment a subtree is found
 // unbalanced and short-circuiting the rest of the walk. The top-down check above it is
 // the naive counterpart: at every node it measures each subtree's height from scratch,
@@ -13,6 +17,10 @@ namespace DSAExperimentation.LeetCode.Solutions.BalancedBinaryTree;
 // balanced tree. The old test's private helper and both of the old benchmark's
 // [Benchmark] arms called the bottom-up recursion under different names, so only the
 // top-down arm is genuinely new.
+//
+// The third asks for more: how far apart the two heights are at the worst node. That is the
+// height of every node and a greatest value over the nodes, which is what 543 is made of as
+// well. There the two heights are added, here one is taken from the other.
 [LeetCodeQuestion("balanced-binary-tree", LeetCodeAnswerOrder.AsWritten)]
 internal static class BalancedBinaryTreeSolution
 {
@@ -50,6 +58,11 @@ internal static class BalancedBinaryTreeSolution
     public static bool IsBalancedByHeightRecursion(BinaryTreeNode<int>? root) =>
         HeightOrUnbalanced(root) >= 0;
 
+    public static bool IsBalancedByGreatestDifference(BinaryTreeNode<int>? root) =>
+        AssistedFold.KeptAside<
+            BinaryTreeNode<int>, BinaryTreeTopology<int>, BinaryTreeChildren<int>,
+            int, int, HeightAlgebra<BinaryTreeNode<int>>, HeightDifference, Maximum<int>>(root, default, default).Total <= MaxAllowedHeightDifference;
+
     private static int HeightOrUnbalanced(BinaryTreeNode<int>? node)
     {
         if (node is null)
@@ -72,4 +85,15 @@ internal static class BalancedBinaryTreeSolution
     // or the two heights it just handed back differ by more than the one allowed.
     private static bool IsUnbalanced(int leftHeight, int rightHeight) =>
         leftHeight < 0 || rightHeight < 0 || Math.Abs(leftHeight - rightHeight) > MaxAllowedHeightDifference;
+
+    // An absent child has height zero, so beside it the other child's height is the difference.
+    private readonly struct HeightDifference : IVertexShare<BinaryTreeNode<int>, int, int>
+    {
+        public int Of(BinaryTreeNode<int> vertex, int help, ReadOnlySpan<int> childHelps) => childHelps switch
+        {
+            [var left, var right, ..] => Math.Abs(left - right),
+            [var only] => only,
+            _ => 0,
+        };
+    }
 }

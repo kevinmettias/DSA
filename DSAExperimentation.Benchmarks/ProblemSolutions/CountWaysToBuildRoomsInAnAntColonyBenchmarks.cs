@@ -3,11 +3,11 @@ using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees;
 
 namespace DSAExperimentation.Benchmarks.ProblemSolutions;
 
-// Harness only: all three arms are CountWaysToBuildRoomsInAnAntColonySolution's, the
+// Harness only: all four arms are CountWaysToBuildRoomsInAnAntColonySolution's, the
 // same methods CountWaysToBuildRoomsInAnAntColonySolutionTests proves agree. The plain
 // post-order recursion is the baseline; the per-node fold against it measures what
 // TreeFold costs, and the two folds against each other measure what precomputing the
-// factorials saves.
+// factorials saves. The last arm takes no factorial per room at all.
 //
 // The workload is a straight chain, where the per-node algebra is at its worst:
 // every node's subtree size is close to n, so recomputing Factorial(size) from
@@ -35,4 +35,8 @@ public class CountWaysToBuildRoomsInAnAntColonyBenchmarks
     [Benchmark]
     public int PrecomputedFactorials() =>
         CountWaysToBuildRoomsInAnAntColonySolution.WaysToBuildOrderByPrecomputedFactorials(_root, RoomCount);
+
+    [Benchmark]
+    public int SubtreeSizes() =>
+        CountWaysToBuildRoomsInAnAntColonySolution.WaysToBuildOrderBySubtreeSizes(_root);
 }

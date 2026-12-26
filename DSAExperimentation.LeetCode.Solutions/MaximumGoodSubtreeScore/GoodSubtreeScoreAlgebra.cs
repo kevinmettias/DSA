@@ -5,45 +5,37 @@ using DSAExperimentation.Values.Numbers.Notation;
 namespace DSAExperimentation.LeetCode.Solutions.MaximumGoodSubtreeScore;
 
 // LC 3575's per-subtree knapsack: a subset of a subtree is "good" only if no decimal
-// digit 0-9 is used by more than one of its chosen values, so Dp[mask] is the best
+// digit 0-9 is used by more than one of its chosen values, so entry [mask] is the best
 // sum reachable using exactly `mask` as the union of chosen values' digits. Merging
-// two subtrees' Dp arrays is a disjoint-mask knapsack merge, one array per child plus
+// two subtrees' arrays is a disjoint-mask knapsack merge, one array per child plus
 // one for this node's own value, exactly the way a 0/1 knapsack merges items - mask
 // has only 2^10 = 1024 states because there are only 10 decimal digits.
 //
-// TResult also carries ScoreSum, a running total of maxScore (= max(Dp)) over every
-// node visited so far in this subtree - the fold's own accumulator, since
-// IFoldAlgebra.Combine only ever returns the root's own value and the problem asks
-// for the sum over every node, not just the root.
+// The problem asks for the best entry of every node's array, summed over the nodes. That sum
+// is gathered beside the fold (BestScore), and the fold itself knows nothing of it.
 //
 // This algebra answers one LeetCode problem and nothing else, which is why it lives
 // beside the solution rather than in Algorithms/ (ARCHITECTURE.md 17.3), the same shape
-// CountWaysToBuildRoomsInAnAntColony's RoomWaysAlgebra already takes.
-internal readonly struct GoodSubtreeScoreAlgebra(int[] vals) : IFoldAlgebra<RootedTreeNode, (long[] Dp, long ScoreSum)>
+// CountWaysToBuildRoomsInAnAntColony's two shares already take.
+internal readonly struct GoodSubtreeScoreAlgebra(int[] vals) : IFoldAlgebra<RootedTreeNode, long[]>
 {
     private const int MaskCount = 1 << DecimalDigits.Size;
     private const long Unreachable = long.MinValue / 2;
 
     // The caller states every node's value up front as the algebra's own field, indexed
     // by RootedTreeNode.Id, so each fold reads only the values it was handed.
-    public (long[] Dp, long ScoreSum) Empty => (EmptyDp(), 0);
+    public long[] Empty => EmptyDp();
 
-    public (long[] Dp, long ScoreSum) Combine(
-        RootedTreeNode node, ReadOnlySpan<(long[] Dp, long ScoreSum)> children)
+    public long[] Combine(RootedTreeNode node, ReadOnlySpan<long[]> children)
     {
         var merged = EmptyDp();
-        var childScoreSum = 0L;
 
-        for (var i = 0; i < children.Length; i++)
+        foreach (var child in children)
         {
-            var (childDp, scoreSum) = children[i];
-            merged = MergeDisjoint(merged, childDp);
-            childScoreSum += scoreSum;
+            merged = MergeDisjoint(merged, child);
         }
 
-        merged = MergeDisjoint(merged, OwnValueDp(node));
-
-        return (merged, childScoreSum + MaxOf(merged));
+        return MergeDisjoint(merged, OwnValueDp(node));
     }
 
     private static long[] MergeDisjoint(long[] left, long[] right)
@@ -121,27 +113,27 @@ internal readonly struct GoodSubtreeScoreAlgebra(int[] vals) : IFoldAlgebra<Root
 
         return true;
     }
-
-    private static long MaxOf(long[] dp)
-    {
-        var best = 0L;
-
-        foreach (var score in dp)
-        {
-            if (score > best)
-            {
-                best = score;
-            }
-        }
-
-        return best;
-    }
-
     private static long[] EmptyDp()
     {
         var dp = new long[MaskCount];
         Array.Fill(dp, Unreachable);
         dp[0] = 0;
         return dp;
+    }
+
+    /// <summary>The best score of a node's subtree, the empty choice included.</summary>
+    internal readonly struct BestScore : IVertexShare<RootedTreeNode, long[], long>
+    {
+        public long Of(RootedTreeNode vertex, long[] help, ReadOnlySpan<long[]> childHelps)
+        {
+            var best = 0L;
+
+            foreach (var score in help)
+            {
+                best = Math.Max(best, score);
+            }
+
+            return best;
+        }
     }
 }

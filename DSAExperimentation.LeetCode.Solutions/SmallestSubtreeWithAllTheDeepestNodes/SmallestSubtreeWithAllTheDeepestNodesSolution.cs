@@ -1,5 +1,6 @@
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Folding;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Metrics;
 
 namespace DSAExperimentation.LeetCode.Solutions.SmallestSubtreeWithAllTheDeepestNodes;
 
@@ -10,8 +11,9 @@ namespace DSAExperimentation.LeetCode.Solutions.SmallestSubtreeWithAllTheDeepest
 // between the two children's depths promotes the answer to the current node, a
 // single deeper child hands its own answer straight up. The baseline writes that
 // recurrence out by hand over BinaryTreeNode<int>.Left/Right; the composed strategy
-// states it once as DeepestSubtreeAlgebra and lets this repo's own generic TreeFold
-// engine drive it - the same "hand-rolled vs. generic repo engine, same O(n) class,
+// takes the heights from the library's HeightAlgebra and adds only the choice between two
+// candidates, DeepestSubtreeAlgebra, and lets this repo's own generic TreeFold engine
+// drive the two together - the same "hand-rolled vs. generic repo engine, same O(n) class,
 // the difference is composability and dispatch" framing DiameterOfBinaryTreeSolution
 // establishes for LC 543.
 [LeetCodeQuestion("smallest-subtree-with-all-the-deepest-nodes", LeetCodeAnswerOrder.AsWritten)]
@@ -23,12 +25,13 @@ internal static class SmallestSubtreeWithAllTheDeepestNodesSolution
     public static BinaryTreeNode<int>? SubtreeWithAllDeepestByRecursion(BinaryTreeNode<int>? root)
         => DeepestSubtree(root).Node;
 
-    // This repo's own bottom-up fold: one TreeFold pass over BinaryTreeNode<int>
-    // closed over DeepestSubtreeAlgebra, which carries the same recurrence as data.
+    // This repo's own bottom-up fold: one pass that hands the heights and the candidates
+    // up together. The candidate of a node depends on its children's candidates, so unlike
+    // a greatest value or a count it cannot be kept beside the walk.
     public static BinaryTreeNode<int>? SubtreeWithAllDeepestByTreeFold(BinaryTreeNode<int>? root)
-        => TreeFold.Fold<
+        => AssistedFold.InPairs<
             BinaryTreeNode<int>, BinaryTreeTopology<int>, BinaryTreeChildren<int>,
-            DeepestSubtreeAlgebra, (int Depth, BinaryTreeNode<int>? Node)>(root).Node;
+            int, BinaryTreeNode<int>?, HeightAlgebra<BinaryTreeNode<int>>, DeepestSubtreeAlgebra>(root, default, default).Result;
 
     private static (int Depth, BinaryTreeNode<int>? Node) DeepestSubtree(BinaryTreeNode<int>? node)
     {

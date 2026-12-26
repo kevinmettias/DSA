@@ -1,3 +1,4 @@
+using DSAExperimentation.Operations.Monoids.Groups;
 using DSAExperimentation.Relations.Graphs;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Folding;
@@ -138,9 +139,9 @@ internal static class MaximumGoodSubtreeScoreSolution
 
     public static int GoodSubtreeScoreSumByBitmaskTreeFold(RootedTreeNode root, int[] vals)
     {
-        var (_, scoreSum) = TreeFold.Fold<
+        var (_, scoreSum) = AssistedFold.KeptAside<
             RootedTreeNode, RootedTreeTopology, ListChildren<RootedTreeNode>,
-            GoodSubtreeScoreAlgebra, (long[] Dp, long ScoreSum)>(root, new GoodSubtreeScoreAlgebra(vals));
+            long[], long, GoodSubtreeScoreAlgebra, GoodSubtreeScoreAlgebra.BestScore, Addition<long>>(root, new(vals), default);
 
         return (int)(scoreSum % LeetCodeModulus.Value);
     }

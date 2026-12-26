@@ -145,6 +145,41 @@ public sealed partial class FactorialTableTests
         Assert.Throws<ArgumentOutOfRangeException>(() => table.InverseFactorial(7));
     }
 
+    // Seven letters, three of one kind and two each of two others: 7!/(3! * 2! * 2!) = 210 words.
+    [Fact]
+    public void Multinomial_OfKnownLengths_CountsTheInterleavings()
+    {
+        var table = FactorialTable<BillionSeven>.Build(7);
+
+        Assert.Equal(210, table.Multinomial([3, 2, 2]));
+        Assert.Equal(210, table.Multinomial([2, 0, 3, 2]));
+        Assert.Equal(1, table.Multinomial([7]));
+        Assert.Equal(1, table.Multinomial([]));
+    }
+
+    // It is the product of the choices made one sequence after another, also where the total passes the prime: every length
+    // is below it then, and the count is a multiple of it.
+    [Fact]
+    public void Multinomial_IsAProductOfChoices_AlsoPastThePrime()
+    {
+        var table = FactorialTable<ModuloSeven>.Build(18);
+
+        for (var first = 0; first < 7; first++)
+        {
+            for (var second = 0; second < 7; second++)
+            {
+                for (var third = 0; third < 7; third++)
+                {
+                    var byChoices = table.Choose(first + second, second) * table.Choose(first + second + third, third) % 7;
+                    Assert.Equal(byChoices, table.Multinomial([first, second, third]));
+                }
+            }
+        }
+
+        Assert.Throws<ArgumentOutOfRangeException>(() => table.Multinomial([7]));
+        Assert.Throws<ArgumentOutOfRangeException>(() => table.Multinomial([3, -1]));
+    }
+
     private readonly struct ModuloSeven : IPrimeModulus
     {
         public static long Value => 7;

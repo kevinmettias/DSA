@@ -4,7 +4,7 @@ using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary;
 
 namespace DSAExperimentation.Benchmarks.ProblemSolutions;
 
-// Harness only: both arms are MaximumSumBSTInBinaryTreeSolution's, the same methods
+// Harness only: the arms are MaximumSumBSTInBinaryTreeSolution's, the same methods
 // MaximumSumBSTInBinaryTreeSolutionTests proves correct. The baseline revalidates and re-sums
 // each node's whole subtree independently (O(n) work at every one of n nodes, so
 // O(n^2)) against the single bottom-up pass (O(n)). Fixtures.BinaryTrees.Skewed's
@@ -28,4 +28,8 @@ public class MaximumSumBSTInBinaryTreeBenchmarks
     [Benchmark]
     public int OnePassBottomUpScan() =>
         MaximumSumBSTInBinaryTreeSolution.MaxSumBSTByBottomUpScan(_root);
+
+    [Benchmark]
+    public int GatheredSums() =>
+        MaximumSumBSTInBinaryTreeSolution.MaxSumBSTByGatheredSums(_root);
 }

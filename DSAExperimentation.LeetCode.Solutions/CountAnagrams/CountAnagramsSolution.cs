@@ -38,7 +38,7 @@ internal static class CountAnagramsSolution
     }
 
     // One O(maxWordLength) FactorialTable<LeetCodeModulus>.Build (the shared number-theory
-    // table, the one RoomWaysPrecomputedFactorialAlgebra and every other modulo-1e9+7 counting
+    // table, the one InterleavingsFromTable and every other modulo-1e9+7 counting
     // problem in the catalogue builds), then O(word.Length) per word: the word's
     // factorial times the inverse factorial of each letter's repeat count, mod
     // 1e9+7. No permutation is ever materialized.
@@ -72,14 +72,7 @@ internal static class CountAnagramsSolution
             counts[c - 'a']++;
         }
 
-        var result = table.Factorial(word.Length);
-
-        foreach (var count in counts)
-        {
-            result = result * table.InverseFactorial(count) % LeetCodeModulus.Value;
-        }
-
-        return result;
+        return table.Multinomial(counts);
     }
 
     private static void Permute(char[] chars, int start, HashSet<string> distinct)

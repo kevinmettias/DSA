@@ -10,8 +10,8 @@ namespace DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Metrics;
 // between them and a single vertex is a path as well.
 //
 // Every path has one topmost vertex. Below it hang at most two arms, in different children. So the paths whose top is this
-// vertex are the weight times (one, plus the arm in one child, plus the product of the arms in two), and the children are
-// read once from left to right: each new arm is joined to all that came before it, "no arm" among them.
+// vertex are the weight times (one, plus the arm in one child, plus the product of the arms in two), which Arms adds up. The
+// general form of this is the fold of the paths down (DownwardPathSumAlgebra) with JoinedArms gathered over the vertices.
 //
 // Only in a tree are two arms sure to have no vertex in common. In a graph where children share a descendant, two arms may
 // meet again, and what this counts is then no path. TreeMetrics.Diameter asks for a tree for the same reason.
@@ -32,19 +32,17 @@ public readonly struct PathSumAlgebra<TNode, TSemiring, TValue, TWeight>(TWeight
     /// <inheritdoc/>
     public PathSums<TValue> Combine(TNode node, ReadOnlySpan<PathSums<TValue>> children)
     {
-        var arms = TSemiring.One;
-        var joined = TSemiring.One;
+        var arms = Arms<TSemiring, TValue>.None;
         var below = TSemiring.Zero;
 
         foreach (var child in children)
         {
-            joined = TSemiring.Add(joined, TSemiring.Multiply(arms, child.Downward));
-            arms = TSemiring.Add(arms, child.Downward);
+            arms = arms.And(child.Downward);
             below = TSemiring.Add(below, child.Anywhere);
         }
 
         var own = weight.Of(node);
 
-        return new(TSemiring.Multiply(own, arms), TSemiring.Add(TSemiring.Multiply(own, joined), below));
+        return new(TSemiring.Multiply(own, arms.OneAtMost), TSemiring.Add(TSemiring.Multiply(own, arms.TwoAtMost), below));
     }
 }
