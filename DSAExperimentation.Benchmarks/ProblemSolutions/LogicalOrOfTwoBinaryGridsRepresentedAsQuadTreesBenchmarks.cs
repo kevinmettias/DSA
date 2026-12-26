@@ -5,7 +5,7 @@ using DSAExperimentation.Values;
 
 namespace DSAExperimentation.Benchmarks.ProblemSolutions;
 
-// Harness only: all three arms are
+// Harness only: all four arms are
 // LogicalOrOfTwoBinaryGridsRepresentedAsQuadTreesSolution's, the same methods
 // LogicalOrOfTwoBinaryGridsRepresentedAsQuadTreesSolutionTests proves correct.
 // grid1 splits top/bottom, grid2 splits left/right, so every top-level quadrant of
@@ -65,4 +65,8 @@ public class LogicalOrOfTwoBinaryGridsRepresentedAsQuadTreesBenchmarks
     [Benchmark(Baseline = true)]
     public QuadTreeNode DirectRecursiveMerge() =>
         LogicalOrOfTwoBinaryGridsRepresentedAsQuadTreesSolution.OrByDirectRecursiveMerge(_tree1, _tree2);
+
+    [Benchmark]
+    public QuadTreeNode ShortcutRecurrence() =>
+        LogicalOrOfTwoBinaryGridsRepresentedAsQuadTreesSolution.OrByShortcutRecurrence(_tree1, _tree2);
 }

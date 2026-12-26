@@ -1,14 +1,19 @@
+using System.Diagnostics.CodeAnalysis;
 using DSAExperimentation.LeetCode.Solutions.ConstructQuadTree;
+using DSAExperimentation.Recursion.Recurrences;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Quad;
+using DSAExperimentation.Relations.Maps;
 
 namespace DSAExperimentation.LeetCode.Solutions.LogicalOrOfTwoBinaryGridsRepresentedAsQuadTrees;
 
-// LeetCode 558. Logical Or of Two Binary Grids Represented as Quad-Trees: three
-// genuinely different ways to OR two quad-trees representing same-size NxN binary
+// LeetCode 558. Logical Or of Two Binary Grids Represented as Quad-Trees: four
+// ways to OR two quad-trees representing same-size NxN binary
 // grids. OrByDirectRecursiveMerge is the canonical answer - LeetCode's own two-Node
 // signature - and walks both trees together, collapsing a subtree the moment either
 // side is a uniform leaf (or both sides finish uniform and agree), never
-// materializing a grid at all. OrByBruteForceGridMaterialize and
+// materializing a grid at all. OrByShortcutRecurrence is that merge taken apart: what is
+// known when one side is all one colour, and how four quadrants make one square.
+// OrByBruteForceGridMaterialize and
 // OrByFenwickGridMaterialize instead flatten both input trees back to NxN grids, OR
 // them cell-by-cell, then hand the merged grid to ConstructQuadTreeSolution (LC 427)
 // to rebuild - the brute-force cell scan and the row-Fenwick-tree region check
@@ -42,6 +47,51 @@ internal static class LogicalOrOfTwoBinaryGridsRepresentedAsQuadTreesSolution
         var bottomLeft = OrByDirectRecursiveMerge(tree1.BottomLeft!, tree2.BottomLeft!);
         var bottomRight = OrByDirectRecursiveMerge(tree1.BottomRight!, tree2.BottomRight!);
 
+        return Joined(topLeft, topRight, bottomLeft, bottomRight);
+    }
+
+    // The same merge as a recurrence over two squares that lie on each other. A side that is all one colour is the case
+    // whose answer is known, and any other pair is worked out from its quadrants.
+    public static QuadTreeNode OrByShortcutRecurrence(QuadTreeNode tree1, QuadTreeNode tree2)
+    {
+        var merging = new ShortcutRecurrence<(QuadTreeNode First, QuadTreeNode Second), QuadTreeNode, OneSideOfOneColour>(default, new QuadrantByQuadrant());
+
+        return merging.Replay((tree1, tree2), merging);
+    }
+
+    // True is the zero of "or" and false its one: with an all-true side the whole is true, and with an all-false side it
+    // is what the other side is.
+    private readonly struct OneSideOfOneColour : IPropertySource<(QuadTreeNode First, QuadTreeNode Second), QuadTreeNode>
+    {
+        public bool TryGetValue((QuadTreeNode First, QuadTreeNode Second) key, [MaybeNullWhen(false)] out QuadTreeNode value)
+        {
+            value = key switch
+            {
+                ({ IsLeaf: true } first, var second) => first.Val ? first : second,
+                (var first, { IsLeaf: true } second) => second.Val ? second : first,
+                _ => null,
+            };
+
+            return value is not null;
+        }
+    }
+
+    private sealed class QuadrantByQuadrant : IRecurrence<(QuadTreeNode First, QuadTreeNode Second), QuadTreeNode>
+    {
+        public QuadTreeNode Replay((QuadTreeNode First, QuadTreeNode Second) state, IRecurrence<(QuadTreeNode First, QuadTreeNode Second), QuadTreeNode> rest)
+        {
+            var (first, second) = state;
+
+            return Joined(
+                rest.Replay((first.TopLeft!, second.TopLeft!), rest),
+                rest.Replay((first.TopRight!, second.TopRight!), rest),
+                rest.Replay((first.BottomLeft!, second.BottomLeft!), rest),
+                rest.Replay((first.BottomRight!, second.BottomRight!), rest));
+        }
+    }
+
+    private static QuadTreeNode Joined(QuadTreeNode topLeft, QuadTreeNode topRight, QuadTreeNode bottomLeft, QuadTreeNode bottomRight)
+    {
         if (HasUniformLeafQuadrants(topLeft, topRight, bottomLeft, bottomRight))
         {
             return new QuadTreeNode(Val: topLeft.Val, IsLeaf: true);

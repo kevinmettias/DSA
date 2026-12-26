@@ -5208,7 +5208,7 @@ internal static class ProblemSpecializations
             change: "Support inserting into a complete binary tree while preserving completeness",
             complexity: "O(1) amortized insert, O(n) space",
             whyTheStructureFits: "A complete tree fills level by level left to right, so the first node missing a child is always the next parent and a queue tracks that order.",
-            alternativesAndMismatches: "Rescanning the tree level by level per insert is O(n); storing the tree as an array makes parent index arithmetic direct."),
+            alternativesAndMismatches: "Rescanning the tree level by level per insert is O(n). The number of nodes alone also says where the next one goes, by the parent arithmetic of a heap: O(log n) per insert and no kept nodes, and the count itself takes O(log² n), because below at least one child of every node the tree is perfect."),
         FrontierEntry(
             typeof(WaterAndJugProblemSolution),
             algebra: "DFS over reachable (jugX, jugY) volume states under fill, empty, and pour transitions",

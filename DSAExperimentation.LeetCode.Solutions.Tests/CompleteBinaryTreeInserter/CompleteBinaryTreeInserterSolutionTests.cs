@@ -3,7 +3,7 @@ using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary;
 
 namespace DSAExperimentation.LeetCode.Solutions.Tests.CompleteBinaryTreeInserter;
 
-// Harness only. Both strategies are CompleteBinaryTreeInserterSolution's - this
+// Harness only. The strategies are CompleteBinaryTreeInserterSolution's - this
 // file pins them to LeetCode's published examples, given as the seed tree's
 // level-order values (BinaryTreeNode<int> is internal, so it cannot appear in a
 // public TheoryData signature; BuildComplete reconstructs it), the Insert sequence,
@@ -42,6 +42,19 @@ public sealed partial class CompleteBinaryTreeInserterSolutionTests
 
         AssertScript(
             CompleteBinaryTreeInserterSolution.CreateByIncompleteQueue(root),
+            root,
+            new InsertScript(inserts, expectedParents, expectedLevelOrder));
+    }
+
+    [Theory]
+    [MemberData(nameof(Examples))]
+    public void CreateByCount_LeetCodeExamples_FillsLeftToRightAndReturnsParentValues(
+        int[] seed, int[] inserts, int[] expectedParents, int[] expectedLevelOrder)
+    {
+        var root = BuildComplete(seed);
+
+        AssertScript(
+            CompleteBinaryTreeInserterSolution.CreateByCount(root),
             root,
             new InsertScript(inserts, expectedParents, expectedLevelOrder));
     }

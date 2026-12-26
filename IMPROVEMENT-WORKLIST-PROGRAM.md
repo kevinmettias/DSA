@@ -5620,13 +5620,22 @@ From the owner's discussion of 2026-12-25 about recursive strategies, refined wh
   whether a weight would be asked for a step from before the beginning. The steps are on a generated page,
   [walks along a line](DSAExperimentation.Learning/Generated/Derivations/WalksAlongALine.md).
 
+  Done 2026-12-25 for results that are known without work. `ShortcutRecurrence` tries what is known first and leaves the
+  rest to the recurrence, at every state again. What is known can be an earlier run's results, a plain case or a theorem.
+  `PerfectPathSums` is the theorem: below a vertex of a complete tree whose two outer sides are equally long, the sum over
+  all paths follows from the height, in any semiring. So the vertices of a complete tree are counted in O(log² n), and
+  LeetCode 919 keeps one number in place of a queue of nodes. In LeetCode 558 the plain case is a side of one colour.
+
+  Where this differs from the discussion: it attached a stored count to a certified tree, with a certificate that can go
+  stale when the tree changes. Here the shortcut reads the tree as it is, so nothing can go stale, and it works below every
+  vertex and not at the root only. The equal weights are said by the type. That the tree is complete is the caller's to know,
+  and a test shows the wrong answer that a tree without this gives.
+
   Next, in this order:
   - *The same walks over other graphs.* A line with a given set of steps (139, 279, 322, 377, 983) and a grid (62, 63, 64,
     120, 931) are the same recurrence with other edges, and a longest step that is not known before the run.
   - *The same generator for programs of a fixed size:* comparison sorts of a given length, small matrices and heaps of a
     given arity.
-  - *A theorem as a strategy.* The number of ways down from the root of a whole tree is its number of vertices. A tree that
-    knows its count answers without a walk, and it can only be asked where the type says that it is a whole tree.
   - *One part of a result kept aside.* The interview form of 124 and 543 keeps the best path in a variable outside the
     recursion. That is a step from the pair, and it is allowed because keeping the greatest does not depend on the order.
 - **A result follows a change of its input.** The original computation stays the definition. What keeps its result up to

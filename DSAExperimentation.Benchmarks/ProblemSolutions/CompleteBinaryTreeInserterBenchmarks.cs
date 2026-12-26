@@ -3,13 +3,13 @@ using DSAExperimentation.LeetCode.Solutions.CompleteBinaryTreeInserter;
 
 namespace DSAExperimentation.Benchmarks.ProblemSolutions;
 
-// Harness only: both arms are CompleteBinaryTreeInserterSolution's, the same
+// Harness only: all three arms are CompleteBinaryTreeInserterSolution's, the same
 // factories CompleteBinaryTreeInserterSolutionTests proves correct - a rescan-per-insert
 // baseline (O(current size) per call) vs. this repo's own pre-seeded incomplete-node
-// queue (amortized O(1) per call). Each [Benchmark] rebuilds a fresh complete tree
+// queue (amortized O(1) per call) vs. a count alone (O(log n) per call). Each [Benchmark] rebuilds a fresh complete tree
 // (BinaryTrees.Balanced) - perfect at 63 nodes, with a partial last level at LC 919's
 // 1,000-node bound - and replays the same InsertCount insertions,
-// so both strategies pay for the full sequence rather than one call - the tree is
+// so every strategy pays for the full sequence rather than one call - the tree is
 // mutated by the run, so it cannot be hoisted into [GlobalSetup] the way the insert
 // values are.
 public class CompleteBinaryTreeInserterBenchmarks
@@ -40,6 +40,11 @@ public class CompleteBinaryTreeInserterBenchmarks
     [Benchmark]
     public int[] QueueTrackedInserter() =>
         Replay(CompleteBinaryTreeInserterSolution.CreateByIncompleteQueue(BinaryTrees.Balanced(NodeCount)));
+
+    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
+    [Benchmark]
+    public int[] CountedInserter() =>
+        Replay(CompleteBinaryTreeInserterSolution.CreateByCount(BinaryTrees.Balanced(NodeCount)));
 
     private int[] Replay(ICompleteBinaryTreeInserter inserter)
     {

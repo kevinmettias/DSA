@@ -5,7 +5,7 @@ using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Quad;
 namespace DSAExperimentation.LeetCode.Solutions.Tests.LogicalOrOfTwoBinaryGridsRepresentedAsQuadTrees;
 
 // LeetCode 558. Logical Or of Two Binary Grids Represented as Quad-Trees: harness
-// only. All three strategies are
+// only. All four strategies are
 // LogicalOrOfTwoBinaryGridsRepresentedAsQuadTreesSolution's. LeetCode's published
 // examples are stated in its own serialized quad-tree format and the result is
 // compared with the published output tree. The added grid examples build the two
@@ -75,6 +75,16 @@ public sealed partial class LogicalOrOfTwoBinaryGridsRepresentedAsQuadTreesSolut
 
     [Theory]
     [MemberData(nameof(PublishedExamples))]
+    public void OrByShortcutRecurrence_PublishedExamples_ReturnsThePublishedTree(SerializedExample example)
+    {
+        var merged = LogicalOrOfTwoBinaryGridsRepresentedAsQuadTreesSolution.OrByShortcutRecurrence(
+            Decode(example.QuadTree1), Decode(example.QuadTree2));
+
+        AssertSameTree(Decode(example.Expected), merged);
+    }
+
+    [Theory]
+    [MemberData(nameof(PublishedExamples))]
     public void OrByBruteForceGridMaterialize_PublishedExamples_ReturnsThePublishedTree(SerializedExample example)
     {
         var merged = LogicalOrOfTwoBinaryGridsRepresentedAsQuadTreesSolution.OrByBruteForceGridMaterialize(
@@ -99,6 +109,16 @@ public sealed partial class LogicalOrOfTwoBinaryGridsRepresentedAsQuadTreesSolut
         int[][] grid1, int[][] grid2, int[][] expected)
     {
         var merged = LogicalOrOfTwoBinaryGridsRepresentedAsQuadTreesSolution.OrByDirectRecursiveMerge(Build(grid1), Build(grid2));
+
+        AssertReconstructsExpectedGrid(merged, expected);
+    }
+
+    [Theory]
+    [MemberData(nameof(Examples))]
+    public void OrByShortcutRecurrence_LeetCodeExamples_ReconstructsElementwiseOrOfBothGrids(
+        int[][] grid1, int[][] grid2, int[][] expected)
+    {
+        var merged = LogicalOrOfTwoBinaryGridsRepresentedAsQuadTreesSolution.OrByShortcutRecurrence(Build(grid1), Build(grid2));
 
         AssertReconstructsExpectedGrid(merged, expected);
     }

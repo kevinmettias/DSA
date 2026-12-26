@@ -1,4 +1,9 @@
+using DSAExperimentation.Operations.Semirings;
+using DSAExperimentation.Recursion.Recurrences;
+using DSAExperimentation.Relations.Graphs.Acyclic.Folding.PathSums;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Folding;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Traversal.BreadthFirst;
 using DSAExperimentation.Relations.Graphs.Traversal.BreadthFirst;
 using RepoQueue = DSAExperimentation.Products.Sequences.Deques.Queues.Queue<
@@ -37,6 +42,15 @@ internal static class CompleteBinaryTreeInserterSolution
     [RewritesInput]
     public static ICompleteBinaryTreeInserter CreateByIncompleteQueue(BinaryTreeNode<int> root) =>
         new IncompleteQueueInserter(root);
+
+    // The answer that keeps one number. In a complete tree a node's place in reading order says the way to it, by the
+    // arithmetic of a heap in an array, so the next free place follows from how many nodes there are. That number is the
+    // sum over the ways down with every weight 1. Where the part below a node is perfect it follows from the height, and
+    // elsewhere it is worked out from the parts below, so only one way down is looked at. It takes O(log² n) to begin
+    // and O(log n) for each Insert, and it keeps no nodes.
+    [RewritesInput]
+    public static ICompleteBinaryTreeInserter CreateByCount(BinaryTreeNode<int> root) =>
+        new CountInserter(root);
 
     private sealed class BfsRescanInserter(BinaryTreeNode<int> root) : ICompleteBinaryTreeInserter
     {
@@ -135,6 +149,62 @@ internal static class CompleteBinaryTreeInserterSolution
 
             _incomplete.Enqueue(node);
             return parent.Value;
+        }
+    }
+
+    private sealed class CountInserter(BinaryTreeNode<int> root) : ICompleteBinaryTreeInserter
+    {
+        private static readonly BinaryHeapIndex Places = default;
+
+        private int _count = CountOf(root);
+
+        public BinaryTreeNode<int> Root { get; } = root;
+
+        public int Insert(int value)
+        {
+            var node = new BinaryTreeNode<int>(value);
+            var place = _count++;
+            var parent = NodeAt(Places.Parent(place));
+
+            if (IsFirstChild(place))
+            {
+                parent.Left = node;
+            }
+            else
+            {
+                parent.Right = node;
+            }
+
+            return parent.Value;
+        }
+
+        private static int CountOf(BinaryTreeNode<int> root)
+        {
+            var oneEach = new EqualWeight<BinaryTreeNode<int>, int>(1);
+            var fromBelow = new TwoSlotFoldRecurrence<
+                BinaryTreeSlotsSource<int>, BinaryTreeNode<int>, BinaryTreeSlots<int>,
+                DownwardPathSumAlgebra<BinaryTreeNode<int>, PlusTimes<int>, int, EqualWeight<BinaryTreeNode<int>, int>>, int>(
+                default, new(oneEach));
+            var counting = new ShortcutRecurrence<
+                BinaryTreeNode<int>, int,
+                PerfectPathSums<BinaryTreeSlotsSource<int>, BinaryTreeNode<int>, BinaryTreeSlots<int>, PlusTimes<int>, int>>(
+                new(default, oneEach), fromBelow);
+
+            return counting.Replay(root, counting);
+        }
+
+        private static bool IsFirstChild(int place) => place == Places.FirstChild(Places.Parent(place));
+
+        private BinaryTreeNode<int> NodeAt(int place)
+        {
+            if (place == 0)
+            {
+                return Root;
+            }
+
+            var parent = NodeAt(Places.Parent(place));
+
+            return IsFirstChild(place) ? parent.Left! : parent.Right!;
         }
     }
 
