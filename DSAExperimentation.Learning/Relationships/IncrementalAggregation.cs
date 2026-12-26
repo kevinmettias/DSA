@@ -53,6 +53,7 @@ internal static class IncrementalAggregationRelationships
         // Results kept over any graph without cycles: one fold asked for again and again, and one of its repairs is a
         // range aggregation over the children of a vertex.
         Relationship.Requires(typeof(MaintainedFold), typeof(DagFold), MaintainedFoldSource),
+        Relationship.AlternativeTo(typeof(MaintainedFold), typeof(DagFold), MaintainedFoldSource),
         Relationship.Composes(
             typeof(MaintainedFold),
             typeof(RangeAggregation),

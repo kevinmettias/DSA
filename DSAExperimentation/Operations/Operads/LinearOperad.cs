@@ -50,7 +50,7 @@ public readonly struct LinearOperad<TOperation, Element, TOperad, TRing> : IOper
     /// <param name="arity">The number of inputs.</param>
     /// <param name="terms">The sums with their factors.</param>
     /// <returns>Everything together.</returns>
-    public static OperationSum<TOperation, Element> Sum(
+    public static OperationSum<TOperation, Element> Combine(
         int arity, params IEnumerable<(Element Coefficient, OperationSum<TOperation, Element> Operation)> terms)
     {
         ArgumentNullException.ThrowIfNull(terms);

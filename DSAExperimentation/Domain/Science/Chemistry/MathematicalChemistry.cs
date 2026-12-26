@@ -1,4 +1,5 @@
 using DSAExperimentation.Domain.Science.Quantities;
+using DSAExperimentation.Operations.Modules.Free;
 using DSAExperimentation.Operations.Modules.Representations;
 using DSAExperimentation.Operations.Monoids.Groups;
 using DSAExperimentation.Operations.Semirings;
@@ -430,62 +431,37 @@ public static class SelectionRules
 /// <summary>Mass-action steady-state polynomials and Groebner-basis ideal reduction.</summary>
 public static class MassActionEquilibrium
 {
-    /// <summary>Builds species-derivative steady-state polynomials from reaction stoichiometry and rates.</summary>
-    /// <typeparam name="TModulus">The prime field modulus witness.</typeparam>
+    /// <summary>The rate at which each species changes, as a polynomial in the amounts of all species.</summary>
+    /// <typeparam name="TModulus">The prime that the rates are read modulo.</typeparam>
     /// <param name="speciesCount">The number of species, positive.</param>
-    /// <param name="reactions">Reactions with reactant/product species indices and rate constants.</param>
-    /// <returns>One polynomial derivative per species.</returns>
-    public static MultivariatePolynomial<TModulus>[] SteadyStatePolynomials<TModulus>(
+    /// <param name="reactions">What each reaction takes and makes, and its rate constant.</param>
+    /// <returns>One polynomial for each species; variable i is the amount of species i.</returns>
+    public static FormalSum<Monomial, long>[] SteadyStatePolynomials<TModulus>(
         int speciesCount,
         IReadOnlyList<(int[] Reactants, int[] Products, int Rate)> reactions)
         where TModulus : struct, IPrimeModulus
     {
         ArgumentNullException.ThrowIfNull(reactions);
         var net = SignedIncidence.Of(speciesCount, [.. reactions.Select(reaction => (reaction.Reactants, reaction.Products))]);
-        var equations = new MultivariatePolynomial<TModulus>[speciesCount];
-        for (var species = 0; species < speciesCount; species++)
-        {
-            equations[species] = MultivariatePolynomial<TModulus>.Zero(speciesCount);
-        }
-
-        for (var index = 0; index < reactions.Count; index++)
-        {
-            var reaction = reactions[index];
-            var exponents = new int[speciesCount];
-            foreach (var reactant in reaction.Reactants)
-            {
-                exponents[reactant]++;
-            }
-
-            for (var species = 0; species < speciesCount; species++)
-            {
-                if (net[species, index] == 0)
-                {
-                    continue;
-                }
-
-                var term = MultivariatePolynomial<TModulus>.FromTerms(
-                    speciesCount,
-                    [new PolynomialTerm(exponents, (long)reaction.Rate * net[species, index])]);
-                equations[species] = MultivariatePolynomial<TModulus>.Add(equations[species], term);
-            }
-        }
-
-        return equations;
+        return
+        [
+            .. Enumerable.Range(0, speciesCount).Select(species => FreeModule<Monomial, long, PrimeField<TModulus>>.Sum(
+                reactions.Select((reaction, index) => (
+                    (long)reaction.Rate * net[species, index],
+                    reaction.Reactants.Select(Monomial.Variable).Aggregate(Monomial.Identity, Monomial.Combine))))),
+        ];
     }
 
-    /// <summary>Computes the steady-state ideal's Groebner basis over a prime field.</summary>
-    /// <typeparam name="TModulus">The prime field modulus witness.</typeparam>
+    /// <summary>Finds a Gröbner basis of the polynomials that are 0 in every steady state.</summary>
+    /// <typeparam name="TModulus">The prime that the rates are read modulo.</typeparam>
     /// <param name="speciesCount">The number of species.</param>
-    /// <param name="reactions">The rates and stoichiometry.</param>
-    /// <returns>The Groebner basis of the mass-action steady-state ideal.</returns>
-    public static IReadOnlyList<MultivariatePolynomial<TModulus>> GroebnerSteadyState<TModulus>(
+    /// <param name="reactions">What each reaction takes and makes, and its rate constant.</param>
+    /// <returns>The basis in lexicographic order.</returns>
+    public static IReadOnlyList<FormalSum<Monomial, long>> GroebnerSteadyState<TModulus>(
         int speciesCount,
         IReadOnlyList<(int[] Reactants, int[] Products, int Rate)> reactions)
         where TModulus : struct, IPrimeModulus =>
-        GroebnerBasis<TModulus>.Compute(
-            SteadyStatePolynomials<TModulus>(speciesCount, reactions),
-            speciesCount);
+        GroebnerBasis<long, PrimeField<TModulus>, LexicographicMonomials>.Compute(SteadyStatePolynomials<TModulus>(speciesCount, reactions));
 }
 
 // A symmetry of a molecule carries each atom to an atom, so it permutes the orbitals that sit on them, and the combinations

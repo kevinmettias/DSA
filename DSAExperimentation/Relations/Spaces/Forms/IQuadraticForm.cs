@@ -3,8 +3,8 @@ using DSAExperimentation.Operations.Semirings.Rings.Fields;
 namespace DSAExperimentation.Relations.Spaces.Forms;
 
 // A quadratic form over a field witness: its polar bilinear form and its value, with the quadratic
-// law q(v) = B(v, v) and B symmetric and bilinear. DiagonalQuadraticForm is the finite diagonal
-// witness used by FiniteCliffordAlgebra.
+// law q(v) = B(v, v) and B symmetric and bilinear. The squares of vectors in a CliffordAlgebra are the
+// values of DiagonalQuadraticForm.
 /// <summary>A quadratic form and its polar bilinear form.</summary>
 /// <typeparam name="TField">The coefficient field witness.</typeparam>
 /// <typeparam name="TVector">The vector representation.</typeparam>

@@ -40,7 +40,7 @@ public sealed class CliffordAlgebra<Element, TRing>
 
     private Element Factor(uint left, uint right)
     {
-        if ((left | right) >> 1 >> (_squares.Length - 1) != 0)
+        if ((ulong)(left | right) >> _squares.Length != 0)
         {
             throw new ArgumentException("A blade has a generator that the algebra does not have.", nameof(left));
         }

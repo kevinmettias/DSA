@@ -1,3 +1,4 @@
+using DSAExperimentation.Operations.Modules.Free;
 using DSAExperimentation.Transformations.LinearMaps.Elimination;
 using DSAExperimentation.Values.Numbers.Fractions;
 
@@ -67,13 +68,13 @@ public static class SullivanMinimalModels
 
             foreach (var place in missing)
             {
-                model.Add(degree, new Dictionary<string, Rational>());
+                model.Add(degree, FreeModule<string, Rational, Rational>.Identity);
                 images.Add(closed.ElementAt(place));
             }
 
             foreach (var relation in extra.Select(place => killing[place]))
             {
-                model.Add(degree, next.Zip(relation).Where(term => term.Second.Sign != 0).ToDictionary(term => term.First, term => term.Second));
+                model.Add(degree, FreeModule<string, Rational, Rational>.Sum(relation.Zip(next)));
                 images.Add(Combine(relation[next.Count..], forms, algebra.Degrees.Count));
             }
         }

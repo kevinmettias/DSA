@@ -1,7 +1,12 @@
 using System.Collections.Immutable;
 using System.Numerics;
 
-using DSAExperimentation.Operations.Semirings.Rings.Polynomials;
+using DSAExperimentation.Operations.Modules.Free;
+using Laurent = DSAExperimentation.Operations.Modules.Free.GroupAlgebra<int, System.Numerics.BigInteger,
+    DSAExperimentation.Operations.Monoids.Groups.Addition<int>,
+    DSAExperimentation.Operations.Semirings.Rings.CheckedInteger<System.Numerics.BigInteger>>;
+using LaurentTerms = DSAExperimentation.Operations.Modules.Free.FreeModule<int, System.Numerics.BigInteger,
+    DSAExperimentation.Operations.Semirings.Rings.CheckedInteger<System.Numerics.BigInteger>>;
 
 namespace DSAExperimentation.Relations.Spaces.Curves;
 
@@ -20,12 +25,12 @@ namespace DSAExperimentation.Relations.Spaces.Curves;
 /// <summary>The Jones polynomial of closed curves in space.</summary>
 public static class JonesPolynomial
 {
-    private static readonly LaurentPolynomial Loop = new((-1, 1), (-1, -1));
+    private static readonly FormalSum<int, BigInteger> Loop = LaurentTerms.Sum((-1, 1), (-1, -1));
 
     /// <summary>The Jones polynomial.</summary>
     /// <param name="link">The curves, all closed. Their directions matter when there are several.</param>
     /// <returns>The polynomial in the square root of t, so the exponent 2k belongs to the k-th power of t.</returns>
-    public static LaurentPolynomial Of(SpaceCurves link)
+    public static FormalSum<int, BigInteger> Of(SpaceCurves link)
     {
         ArgumentNullException.ThrowIfNull(link);
         if (link.Count == 0 || Enumerable.Range(0, link.Count).Any(curve => !link.IsClosed(curve)))
@@ -37,8 +42,8 @@ public static class JonesPolynomial
         var untouched = link.Count - link.Crossings.SelectMany(crossing => new[] { crossing.Over.Curve, crossing.Under.Curve }).Distinct().Count();
         var loops = Enumerable.Repeat(Loop, strands.Count > 0 ? untouched : untouched - 1);
         var writhe = strands.Sum(strand => strand.Sign);
-        var shift = new LaurentPolynomial((int.IsEvenInteger(writhe) ? 1 : -1, ((3 * writhe) - strands.Count) / 2));
-        return loops.Append(shift).Aggregate(Opened(strands), LaurentPolynomial.Multiply);
+        var shift = LaurentTerms.Sum((int.IsEvenInteger(writhe) ? 1 : -1, ((3 * writhe) - strands.Count) / 2));
+        return loops.Append(shift).Aggregate(Opened(strands), Laurent.Multiply);
     }
 
     /// <summary>Whether the polynomial shows that a link cannot be moved in space onto its mirror image.</summary>
@@ -47,7 +52,7 @@ public static class JonesPolynomial
     /// <returns>True when it does; false when the polynomial does not decide it.</returns>
     public static bool ShowsChirality(SpaceCurves link, bool areDirected)
     {
-        var mirrored = Of(link).Reflected();
+        var mirrored = Laurent.Antipode(Of(link));
         var choices = areDirected ? 1 : 1 << (link.Count - 1);
         return Enumerable.Range(0, choices).All(choice => !Of(link.Reversed(curve => (choice >> curve & 1) != 0)).Equals(mirrored));
     }
@@ -69,9 +74,9 @@ public static class JonesPolynomial
         return [.. link.Crossings.Select(crossing => new Strand(arcs[crossing.Under], arcs[crossing.Over], crossing.Sign))];
     }
 
-    private static LaurentPolynomial Opened(List<Strand> strands)
+    private static FormalSum<int, BigInteger> Opened(List<Strand> strands)
     {
-        var states = new Dictionary<string, State> { [string.Empty] = new(ImmutableSortedDictionary<int, int>.Empty, LaurentPolynomial.One) };
+        var states = new Dictionary<string, State> { [string.Empty] = new(ImmutableSortedDictionary<int, int>.Empty, Laurent.One) };
         var left = strands.ToList();
         while (left.Count > 0)
         {
@@ -80,10 +85,10 @@ public static class JonesPolynomial
             left.Remove(next);
             states = states.Values.SelectMany(state => new[] { state.With(next.Left), state.With(next.Right) with { Shift = 1 } })
                 .GroupBy(state => string.Join(' ', state.Joined.Values))
-                .ToDictionary(same => same.Key, same => new State(same.First().Joined, same.Select(state => state.Shifted).Aggregate(LaurentPolynomial.Combine)));
+                .ToDictionary(same => same.Key, same => new State(same.First().Joined, same.Select(state => state.Shifted).Aggregate(Laurent.Combine)));
         }
 
-        return states.Values.Select(state => state.Sum).Aggregate(LaurentPolynomial.Combine);
+        return states.Values.Select(state => state.Sum).Aggregate(Laurent.Combine);
     }
 
     // At a crossing of sign 1 the opening to the left is the one that keeps the directions of the strands.
@@ -101,11 +106,11 @@ public static class JonesPolynomial
     }
 
     // The loose ends, each with the end that it is joined to, and the sum over all ways that lead to this pairing.
-    private readonly record struct State(ImmutableSortedDictionary<int, int> Joined, LaurentPolynomial Sum)
+    private readonly record struct State(ImmutableSortedDictionary<int, int> Joined, FormalSum<int, BigInteger> Sum)
     {
         public int Shift { get; init; }
 
-        public LaurentPolynomial Shifted => LaurentPolynomial.Multiply(Sum, new LaurentPolynomial((BigInteger.One, Shift)));
+        public FormalSum<int, BigInteger> Shifted => Laurent.Multiply(Sum, LaurentTerms.Sum((BigInteger.One, Shift)));
 
         public State With(((int, int) First, (int, int) Second) pairs) => Join(pairs.First).Join(pairs.Second);
 
@@ -113,7 +118,7 @@ public static class JonesPolynomial
         {
             if (pair.First == pair.Second || (Joined.TryGetValue(pair.First, out var far) && far == pair.Second))
             {
-                return new State(Joined.Remove(pair.First).Remove(pair.Second), LaurentPolynomial.Multiply(Sum, Loop));
+                return new State(Joined.Remove(pair.First).Remove(pair.Second), Laurent.Multiply(Sum, Loop));
             }
 
             var (from, to) = (Joined.GetValueOrDefault(pair.First, pair.First), Joined.GetValueOrDefault(pair.Second, pair.Second));

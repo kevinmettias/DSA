@@ -1,6 +1,8 @@
 using DSAExperimentation.Benchmarks.ProblemSolutions;
+using DSAExperimentation.Benchmarks.StrategySwaps;
 using DSAExperimentation.Learning.Model;
 using DSAExperimentation.Products.Sequences.Aggregates;
+using DSAExperimentation.Relations.Graphs.Acyclic.Folding.Maintenance;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Segment;
 
@@ -33,6 +35,18 @@ internal sealed record RangeAggregation : Concept
             [RelationshipEnd.LibraryType(typeof(PrefixSums<,>))]),
         typeof(RangeSumQueryImmutableBenchmarks),
         SpecializationKind.Refinement);
+
+    // The children of one vertex are a sequence whose elements change, and the vertex wants all of them combined, so the
+    // repair of a vertex with many children is a range aggregation. FoldMaintenanceBenchmarks has wide shapes, where this
+    // counts, and a complete binary tree, where the maintained fold does the segment tree's work with more to keep.
+    public static SpecializationRecord ToMaintainedFold { get; } = new(
+        RelationshipEnd.Concept(typeof(RangeAggregation)),
+        RelationshipEnd.Concept(typeof(MaintainedFold)),
+        new SpecializationImplementations(
+            [RelationshipEnd.LibraryType(typeof(BottomUpSegmentTree<,>))],
+            [RelationshipEnd.LibraryType(typeof(KeepChildTree<,>))]),
+        typeof(FoldMaintenanceBenchmarks),
+        SpecializationKind.Composition);
 
     // The partials are the nodes of a binary tree over halves: a query meets O(log n) subtrees, and
     // only associativity is needed because the subtrees are combined in index order.

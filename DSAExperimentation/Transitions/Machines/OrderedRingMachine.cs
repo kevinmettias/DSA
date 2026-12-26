@@ -1,7 +1,14 @@
+using DSAExperimentation.Operations.Modules.Free;
 using DSAExperimentation.Operations.Semirings.Rings;
 using DSAExperimentation.Operations.Semirings.Rings.Polynomials;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing;
 using DSAExperimentation.Values.Numbers.Fractions;
+using Polynomials = DSAExperimentation.Operations.Modules.Free.CommutativeMonoidAlgebra<
+    DSAExperimentation.Operations.Semirings.Rings.Polynomials.Monomial, DSAExperimentation.Values.Numbers.Fractions.Rational,
+    DSAExperimentation.Operations.Semirings.Rings.Polynomials.Monomial, DSAExperimentation.Values.Numbers.Fractions.Rational>;
+using PolynomialTerms = DSAExperimentation.Operations.Modules.Free.FreeModule<
+    DSAExperimentation.Operations.Semirings.Rings.Polynomials.Monomial, DSAExperimentation.Values.Numbers.Fractions.Rational,
+    DSAExperimentation.Values.Numbers.Fractions.Rational>;
 
 namespace DSAExperimentation.Transitions.Machines;
 
@@ -49,13 +56,13 @@ public abstract record RingInstruction
 /// <param name="Conditions">The polynomials in the inputs that were tested, and whether each was below 0.</param>
 /// <param name="Output">The result as a polynomial in the inputs.</param>
 public sealed record HaltingPath(
-    IReadOnlyList<(RationalPolynomial Tested, bool IsNegative)> Conditions, RationalPolynomial Output)
+    IReadOnlyList<(FormalSum<Monomial, Rational> Tested, bool IsNegative)> Conditions, FormalSum<Monomial, Rational> Output)
 {
     /// <summary>Says whether an input takes this way.</summary>
     /// <param name="inputs">The input numbers.</param>
     /// <returns>True when every test comes out as on this way.</returns>
     public bool IsTakenBy(IReadOnlyList<Rational> inputs) =>
-        Conditions.All(condition => condition.Tested.Evaluate(inputs).Sign < 0 == condition.IsNegative);
+        Conditions.All(condition => PolynomialValues<Rational, Rational>.At(condition.Tested, inputs).Sign < 0 == condition.IsNegative);
 }
 
 // The machine of Blum, Shub and Smale computes with the elements of an ordered ring as wholes: one step adds or multiplies
@@ -87,7 +94,7 @@ public sealed class OrderedRingMachine
     /// <returns>The result, or null when the machine has not halted by then.</returns>
     public Rational? Run(IReadOnlyList<Rational> inputs, int stepLimit)
     {
-        var (registers, at) = (Start(inputs), 0);
+        var (registers, at) = (Start<Rational, Rational>(inputs), 0);
         for (var step = 0; step < stepLimit; step++)
         {
             switch (_program[at])
@@ -98,7 +105,7 @@ public sealed class OrderedRingMachine
                     at = registers[jump.Register].Sign < 0 ? jump.Destination : at + 1;
                     break;
                 default:
-                    at = CarryOut(at, registers, value => value);
+                    at = CarryOut<Rational, Rational>(at, registers, value => value);
                     break;
             }
         }
@@ -116,10 +123,16 @@ public sealed class OrderedRingMachine
     {
         ArgumentOutOfRangeException.ThrowIfNegative(inputCount);
         var paths = new List<HaltingPath>();
-        Follow(Start([.. Enumerable.Range(0, inputCount).Select(RationalPolynomial.Variable)]), [], 0, stepLimit);
+        Follow(
+            Start<FormalSum<Monomial, Rational>, Polynomials>(
+                [.. Enumerable.Range(0, inputCount).Select(input => PolynomialTerms.Of(Monomial.Variable(input)))]),
+            [],
+            0,
+            stepLimit);
         return paths;
 
-        void Follow(RationalPolynomial[] registers, (RationalPolynomial Tested, bool IsNegative)[] conditions, int at, int left)
+        void Follow(
+            FormalSum<Monomial, Rational>[] registers, (FormalSum<Monomial, Rational> Tested, bool IsNegative)[] conditions, int at, int left)
         {
             for (; left > 0; left--)
             {
@@ -128,7 +141,7 @@ public sealed class OrderedRingMachine
                     case RingInstruction.Halt halt:
                         paths.Add(new HaltingPath(conditions, registers[halt.Register]));
                         return;
-                    case RingInstruction.JumpIfNegative jump when registers[jump.Register].ConstantValue is { } value:
+                    case RingInstruction.JumpIfNegative jump when PolynomialValues<Rational, Rational>.IsConstant(registers[jump.Register], out var value):
                         at = value.Sign < 0 ? jump.Destination : at + 1;
                         break;
                     case RingInstruction.JumpIfNegative jump:
@@ -137,25 +150,26 @@ public sealed class OrderedRingMachine
                         Follow([.. registers], [.. conditions, (tested, false)], at + 1, left - 1);
                         return;
                     default:
-                        at = CarryOut(at, registers, RationalPolynomial.Constant);
+                        at = CarryOut<FormalSum<Monomial, Rational>, Polynomials>(
+                            at, registers, value => PolynomialTerms.Sum((value, Monomial.Identity)));
                         break;
                 }
             }
         }
     }
 
-    private T[] Start<T>(IReadOnlyList<T> inputs)
-        where T : ICommutativeRing<T>
+    private T[] Start<T, TRing>(IReadOnlyList<T> inputs)
+        where TRing : struct, ICommutativeRing<T>
     {
         ArgumentNullException.ThrowIfNull(inputs);
         return inputs.Count <= _registerCount
-            ? [.. inputs, .. Enumerable.Repeat(T.Identity, _registerCount - inputs.Count)]
+            ? [.. inputs, .. Enumerable.Repeat(TRing.Identity, _registerCount - inputs.Count)]
             : throw new ArgumentException("Every input needs a register.", nameof(inputs));
     }
 
     // Carries out an instruction that neither tests nor stops, and says where to go on.
-    private int CarryOut<T>(int at, T[] registers, Func<Rational, T> constant)
-        where T : ICommutativeRing<T>
+    private int CarryOut<T, TRing>(int at, T[] registers, Func<Rational, T> constant)
+        where TRing : struct, ICommutativeRing<T>
     {
         switch (_program[at])
         {
@@ -163,13 +177,13 @@ public sealed class OrderedRingMachine
                 registers[load.Target] = constant(load.Value);
                 break;
             case RingInstruction.Add add:
-                registers[add.Target] = T.Combine(registers[add.Left], registers[add.Right]);
+                registers[add.Target] = TRing.Combine(registers[add.Left], registers[add.Right]);
                 break;
             case RingInstruction.Subtract subtract:
-                registers[subtract.Target] = T.Combine(registers[subtract.Left], T.Invert(registers[subtract.Right]));
+                registers[subtract.Target] = TRing.Combine(registers[subtract.Left], TRing.Invert(registers[subtract.Right]));
                 break;
             case RingInstruction.Multiply multiply:
-                registers[multiply.Target] = T.Multiply(registers[multiply.Left], registers[multiply.Right]);
+                registers[multiply.Target] = TRing.Multiply(registers[multiply.Left], registers[multiply.Right]);
                 break;
             case RingInstruction.Jump jump:
                 return jump.Destination;

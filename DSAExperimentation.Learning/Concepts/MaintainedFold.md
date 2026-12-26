@@ -75,7 +75,7 @@ order; `PullOnDemand` marks what may be stale and settles only what the asked ve
 Four axes vary. The schedule: push or pull. The repair: all children, differences, or a tree over the
 children, each asking a stronger or a different law of the algebra. The upkeep of the order: sorted
 afresh or shifted. And the shape of the graph: over a complete binary tree the parents and the order are
-known from the places, and what is left is range aggregation.
+known from the places, and what is left is the point update of `BottomUpSegmentTree`.
 
 ## Failure conditions
 
@@ -170,3 +170,59 @@ algebra, the repair, the schedule, the order's upkeep, and when two results coun
 ### The resource change
 
 O(V + E) memory that stays, for results, parents and places, in exchange for the walk at each question.
+
+## Specialization: Range aggregation to Maintained fold
+
+### The guarantee added
+
+The sequence is the children of one vertex, and only the combination of all of them is ever asked for. An
+element changes when that child's result does, and the fold tells the vertex which child it was.
+
+### The state and operations removed
+
+The queries over a part of the sequence. A row that gets another length is not edited either: its tree is
+dropped, and the next repair builds one over the new row.
+
+### The proof obligation
+
+Combining must be associative with an identity (`IMonoid`), as for any range aggregation. In addition the
+fold has to report every change of a child before the vertex is repaired, or the tree combines an old
+result. The maintained fold's order gives that, because a child is settled before its parents.
+
+### What fails when the guarantee is false
+
+With an operation that is not associative, the tree brackets the children in another way than folding from
+left to right does, and the two answers differ.
+
+### The complexity changed
+
+A repair after one changed child of k costs O(log k) in place of the O(k) that reading all children costs.
+The first repair of a row costs O(k).
+
+### The specialization mechanism
+
+Composition: the repair of a vertex holds a segment tree and passes each change on to it.
+
+### How each property is realized
+
+`KeepChildTree` keeps a `BottomUpSegmentTree` for each vertex. The slot of a child in the row is the index
+of its element in the tree.
+
+### The abstractions eliminated
+
+None: the segment tree is used through its own `Update` and `Query`.
+
+### The replaced contract
+
+Combining a row's results from left to right, which `RecombineChildren` does, becomes `Query` over the
+whole tree. `MaintainedFoldContractTests` holds both to the same answers.
+
+### The dimensions bound and left open
+
+Bound: the range, to all elements, and the decomposition, to the bottom-up tree. Left open: the element and
+the monoid.
+
+### The resource change
+
+About two more results for each edge of the graph. On a graph whose vertices have few children this costs
+more than it saves.

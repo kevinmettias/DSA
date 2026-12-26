@@ -1,3 +1,4 @@
+using DSAExperimentation.Operations.Modules.Free;
 using DSAExperimentation.Transformations.LinearMaps.Elimination;
 using DSAExperimentation.Values.Numbers.Fractions;
 
@@ -6,7 +7,7 @@ namespace DSAExperimentation.Transformations.LinearMaps.ChainComplexes;
 /// <summary>One generator of a Sullivan algebra.</summary>
 /// <param name="Degree">Its degree, at least 1.</param>
 /// <param name="Differential">Its differential: products of earlier generators, by their places in order, each with a coefficient.</param>
-public sealed record SullivanGenerator(int Degree, IReadOnlyDictionary<string, Rational> Differential);
+public sealed record SullivanGenerator(int Degree, FormalSum<string, Rational> Differential);
 
 // The generators commute up to sign and satisfy nothing else, so an element is a combination of products of generators in
 // ascending order, in which a generator of odd degree occurs at most once. Such a product is written as a string, with one
@@ -28,12 +29,12 @@ public sealed class SullivanAlgebra
     /// <summary>Adds a generator.</summary>
     /// <param name="degree">Its degree, at least 1.</param>
     /// <param name="differential">Its differential, a closed element of the next degree.</param>
-    public void Add(int degree, IReadOnlyDictionary<string, Rational> differential)
+    public void Add(int degree, FormalSum<string, Rational> differential)
     {
         ArgumentOutOfRangeException.ThrowIfLessThan(degree, 1);
         ArgumentNullException.ThrowIfNull(differential);
 
-        if (differential.Keys.Any(word => word.Sum(DegreeOf) != degree + 1) || Differentiate(differential).Count > 0)
+        if (differential.Terms.Keys.Any(word => word.Sum(DegreeOf) != degree + 1) || Differentiate(differential).Terms.Count > 0)
         {
             throw new ArgumentException("A differential is closed and has the next degree.", nameof(differential));
         }
@@ -49,32 +50,17 @@ public sealed class SullivanAlgebra
     /// <summary>The differential of an element, by the product rule: a factor of odd degree changes the sign for those after it.</summary>
     /// <param name="element">The element.</param>
     /// <returns>Its differential.</returns>
-    public IReadOnlyDictionary<string, Rational> Differentiate(IReadOnlyDictionary<string, Rational> element)
+    public FormalSum<string, Rational> Differentiate(FormalSum<string, Rational> element)
     {
         ArgumentNullException.ThrowIfNull(element);
-        var sum = new Dictionary<string, Rational>();
-
-        foreach (var (word, coefficient) in element)
-        {
-            var sign = coefficient;
-
-            for (var place = 0; place < word.Length; place++)
-            {
-                foreach (var (inner, factor) in _generators[word[place]].Differential)
-                {
-                    var (ordered, isNegative) = InOrder(word[..place] + inner + word[(place + 1)..]);
-
-                    if (ordered is not null)
-                    {
-                        sum[ordered] = sum.GetValueOrDefault(ordered) + (isNegative ? -(sign * factor) : sign * factor);
-                    }
-                }
-
-                sign = DegreeOf(word[place]) % 2 == 0 ? sign : -sign;
-            }
-        }
-
-        return sum.Where(term => term.Value.Sign != 0).ToDictionary();
+        return FreeModule<string, Rational, Rational>.Sum(
+            from term in element.Terms
+            from place in Enumerable.Range(0, term.Key.Length)
+            from inner in _generators[term.Key[place]].Differential.Terms
+            let before = term.Key[..place]
+            let product = InOrder(before + inner.Key + term.Key[(place + 1)..])
+            let sign = int.IsEvenInteger(before.Sum(DegreeOf)) ? 1 : -1
+            select (sign * term.Value * inner.Value * product.Factor, product.Word));
     }
 
     /// <summary>The differential from one degree to the next as a matrix.</summary>
@@ -84,8 +70,8 @@ public sealed class SullivanAlgebra
     {
         var next = Basis(degree + 1);
         return [.. Basis(degree)
-            .Select(word => Differentiate(new Dictionary<string, Rational> { [word] = 1 }))
-            .Select(image => next.Select(word => image.GetValueOrDefault(word)).ToArray())];
+            .Select(word => Differentiate(FreeModule<string, Rational, Rational>.Of(word)))
+            .Select(image => next.Select(word => FreeModule<string, Rational, Rational>.CoefficientOf(image, word)).ToArray())];
     }
 
     /// <summary>The dimension of the cohomology in a degree: what is closed, less what is a differential.</summary>
@@ -107,10 +93,10 @@ public sealed class SullivanAlgebra
           select (char)generator + rest;
 
     // Exchanging two neighbours changes the sign when both are odd, and the square of an odd generator is 0.
-    private (string? Ordered, bool IsNegative) InOrder(string word)
+    private (Rational Factor, string Word) InOrder(string word)
     {
         var letters = word.ToCharArray();
-        var isNegative = false;
+        var factor = Rational.One;
 
         for (var place = 1; place < letters.Length; place++)
         {
@@ -122,17 +108,17 @@ public sealed class SullivanAlgebra
                 {
                     if (areOdd)
                     {
-                        return (null, false);
+                        return (Rational.Identity, string.Empty);
                     }
 
                     break;
                 }
 
                 (letters[at - 1], letters[at]) = (letters[at], letters[at - 1]);
-                isNegative ^= areOdd;
+                factor = areOdd ? -factor : factor;
             }
         }
 
-        return (new(letters), isNegative);
+        return (factor, new(letters));
     }
 }

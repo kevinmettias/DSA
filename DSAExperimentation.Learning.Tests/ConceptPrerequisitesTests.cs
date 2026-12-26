@@ -36,6 +36,7 @@ public sealed class ConceptPrerequisitesTests
                 typeof(TreeFold),
                 typeof(BinaryTreeFold),
                 typeof(RangeAggregation),
+                typeof(MaintainedFold),
                 typeof(PrefixDifference),
                 typeof(MemoizedRecurrence),
                 typeof(AdversarialSearch),

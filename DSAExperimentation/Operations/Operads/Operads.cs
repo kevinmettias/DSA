@@ -1,7 +1,10 @@
 using DSAExperimentation.Operations.Monoids;
+using DSAExperimentation.Operations.Semirings.Rings;
 using DSAExperimentation.Operations.Semirings.Rings.Fields;
 using DSAExperimentation.Transformations.LinearMaps;
 using DSAExperimentation.Transformations.Permutations;
+using WordSums = DSAExperimentation.Operations.Operads.LinearOperad<DSAExperimentation.Transformations.Permutations.Permutation, long,
+    DSAExperimentation.Operations.Operads.AssociativeOperad, DSAExperimentation.Operations.Semirings.Rings.CheckedInteger<long>>;
 
 namespace DSAExperimentation.Operations.Operads;
 
@@ -98,47 +101,31 @@ public readonly struct CommutativeOperad : IOperad<int>
 // order of the other inputs, because Jacobi's identity moves every bracket to that shape; and as x0ab...c is the only word of
 // that bracket that begins with x0, the coefficients are those of the words that begin with x0. That decides membership.
 /// <summary>The Lie operad: the combinations of words that brackets make.</summary>
-public readonly struct LieOperad : IOperad<WordCombination>
+public readonly struct LieOperad : IOperad<OperationSum<Permutation, long>>
 {
     /// <summary>The bracket of two inputs, x0·x1 − x1·x0.</summary>
-    public static WordCombination Bracket { get; } =
-        WordCombination.Word(Permutation.Identity(2)) - WordCombination.Word(Permutation.FromImages([1, 0]));
+    public static OperationSum<Permutation, long> Bracket { get; } =
+        WordSums.Sum(2, (1, Permutation.Identity(2)), (-1, Permutation.FromImages([1, 0])));
 
     /// <inheritdoc/>
-    public static WordCombination Identity { get; } = WordCombination.Word(AssociativeOperad.Identity);
+    public static OperationSum<Permutation, long> Identity => WordSums.Identity;
 
     /// <inheritdoc/>
-    public static int Arity(WordCombination operation)
-    {
-        ArgumentNullException.ThrowIfNull(operation);
-        return operation.Arity;
-    }
+    public static int Arity(OperationSum<Permutation, long> operation) => WordSums.Arity(operation);
 
     /// <inheritdoc/>
-    public static WordCombination Compose(WordCombination outer, int inputIndex, WordCombination inner)
-    {
-        ArgumentNullException.ThrowIfNull(outer);
-        ArgumentNullException.ThrowIfNull(inner);
-        OperadInputs.Require(outer.Arity, inputIndex);
-        return WordCombination.Sum(
-            outer.Arity + inner.Arity - 1,
-            from first in outer.Terms
-            from second in inner.Terms
-            select (AssociativeOperad.Compose(first.Key, inputIndex, second.Key), checked(first.Value * second.Value)));
-    }
+    public static OperationSum<Permutation, long> Compose(
+        OperationSum<Permutation, long> outer, int inputIndex, OperationSum<Permutation, long> inner) =>
+        WordSums.Compose(outer, inputIndex, inner);
 
     /// <inheritdoc/>
-    public static WordCombination Permute(WordCombination operation, Permutation permutation)
-    {
-        ArgumentNullException.ThrowIfNull(operation);
-        return WordCombination.Sum(
-            operation.Arity, operation.Terms.Select(term => (AssociativeOperad.Permute(term.Key, permutation), term.Value)));
-    }
+    public static OperationSum<Permutation, long> Permute(OperationSum<Permutation, long> operation, Permutation permutation) =>
+        WordSums.Permute(operation, permutation);
 
     /// <summary>The bracket [...[[a, b], c], ..., d] of all inputs in an order.</summary>
     /// <param name="order">The order a, b, c, ..., d of at least one input.</param>
     /// <returns>The operation.</returns>
-    public static WordCombination LeftNormed(Permutation order)
+    public static OperationSum<Permutation, long> LeftNormed(Permutation order)
     {
         ArgumentOutOfRangeException.ThrowIfLessThan(order.Degree, 1, nameof(order));
         var operation = Identity;
@@ -154,13 +141,14 @@ public readonly struct LieOperad : IOperad<WordCombination>
     /// <summary>Decides whether a combination of words is one that brackets make.</summary>
     /// <param name="operation">The combination.</param>
     /// <returns>True for an operation of the Lie operad.</returns>
-    public static bool Contains(WordCombination operation)
+    public static bool Contains(OperationSum<Permutation, long> operation)
     {
         ArgumentNullException.ThrowIfNull(operation);
-        return operation.Arity > 0 && operation.Terms
-            .Where(term => term.Key.Apply(0) == 0)
-            .Aggregate(WordCombination.Sum(operation.Arity, []), (sum, term) => sum + (term.Value * LeftNormed(term.Key)))
-            .Equals(operation);
+        return operation.Arity > 0 && operation == WordSums.Combine(
+            operation.Arity,
+            from term in operation.Sum.Terms
+            where term.Key.Apply(0) == 0
+            select (term.Value, LeftNormed(term.Key)));
     }
 }
 
@@ -218,16 +206,16 @@ public static class OperadAlgebras
     /// <param name="size">The number of rows of each.</param>
     /// <returns>The resulting matrix.</returns>
     public static TElement[] EvaluateLie<TElement, TField>(
-        WordCombination operation, IReadOnlyList<TElement[]> inputs, int size)
+        OperationSum<Permutation, long> operation, IReadOnlyList<TElement[]> inputs, int size)
         where TField : struct, IField<TElement>
     {
         ArgumentNullException.ThrowIfNull(operation);
         RequireInputs(operation.Arity, inputs);
         var result = Enumerable.Repeat(TField.Identity, size * size).ToArray();
 
-        foreach (var (word, coefficient) in operation.Terms)
+        foreach (var (word, coefficient) in operation.Sum.Terms)
         {
-            var factor = Multiple<TElement, TField>(coefficient);
+            var factor = RingInteger.Of<TField, TElement>(coefficient);
             var product = word.Images.ToArray().Aggregate(
                 MatrixLieAlgebra<TElement, TField>.Identity(size),
                 (left, input) => MatrixLieAlgebra<TElement, TField>.Multiply(left, inputs[input], size));
@@ -235,21 +223,6 @@ public static class OperadAlgebras
         }
 
         return result;
-    }
-
-    // A whole number as an element of the field, by doubling.
-    private static TElement Multiple<TElement, TField>(long count)
-        where TField : struct, IField<TElement>
-    {
-        var (result, power) = (TField.Identity, TField.One);
-
-        for (var left = Math.Abs(count); left > 0; left >>= 1)
-        {
-            result = (left & 1) == 1 ? TField.Combine(result, power) : result;
-            power = TField.Combine(power, power);
-        }
-
-        return count < 0 ? TField.Invert(result) : result;
     }
 
     private static void RequireInputs<TElement>(int arity, IReadOnlyList<TElement> inputs)

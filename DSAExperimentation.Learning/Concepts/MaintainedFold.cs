@@ -1,7 +1,4 @@
-using DSAExperimentation.Benchmarks.StrategySwaps;
 using DSAExperimentation.Learning.Model;
-using DSAExperimentation.Relations.Graphs.Acyclic.Folding.Maintenance;
-using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Segment;
 
 namespace DSAExperimentation.Learning.Concepts;
 
@@ -23,19 +20,4 @@ internal sealed record MaintainedFold : Concept
         Title = "Tree over the children",
         Change = "each vertex keeps a segment tree over its children's results, so one changed child costs the logarithm of their number",
     };
-
-    // Over a complete binary tree with values at the leaves, a change goes up one path and each vertex on it combines two
-    // results: that is a segment tree's point update, which needs no parent lists and no order because the places say both.
-    // FoldMaintenanceBenchmarks has that tree among its shapes.
-    public static SpecializationRecord ToRangeAggregation { get; } = new(
-        RelationshipEnd.Concept(typeof(MaintainedFold)),
-        RelationshipEnd.Concept(typeof(RangeAggregation)),
-        new SpecializationImplementations(
-            [RelationshipEnd.LibraryType(typeof(MaintainedFold<,,>))],
-            [
-                RelationshipEnd.LibraryType(typeof(BottomUpSegmentTree<,>)),
-                RelationshipEnd.LibraryType(typeof(SegmentTree<,>)),
-            ]),
-        typeof(FoldMaintenanceBenchmarks),
-        SpecializationKind.Refinement);
 }
