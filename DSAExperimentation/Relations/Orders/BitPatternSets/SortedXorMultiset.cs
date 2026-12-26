@@ -40,19 +40,7 @@ public readonly struct SortedXorMultiset(List<int> copies) : IXorMultiset<Sorted
     }
 
     /// <inheritdoc/>
-    public bool TryMaxXor(int value, out int result)
-    {
-        result = 0;
-
-        if (copies.Count == 0)
-        {
-            return false;
-        }
-
-        result = copies[BitPatternRuns.MaxXorPartner(copies, value)] ^ value;
-
-        return true;
-    }
+    public bool TryMaxXor(int value, out int result) => BitPatternRuns.TryMaxXor(copies, value, out result);
 
     /// <inheritdoc/>
     public int CountXorBelow(int value, int limit)
@@ -89,5 +77,4 @@ public readonly struct SortedXorMultiset(List<int> copies) : IXorMultiset<Sorted
 
         return ((split, high), (low, split));
     }
-
 }

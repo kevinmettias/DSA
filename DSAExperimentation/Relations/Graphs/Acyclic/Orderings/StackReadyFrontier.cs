@@ -1,3 +1,4 @@
+using DSAExperimentation.Products.Sequences;
 using DSAExperimentation.Products.Sequences.Deques.Stacks;
 
 namespace DSAExperimentation.Relations.Graphs.Acyclic.Orderings;
@@ -11,8 +12,6 @@ namespace DSAExperimentation.Relations.Graphs.Acyclic.Orderings;
 public readonly struct StackReadyFrontier<TNode, TStack> : IReadyFrontier<TNode>
     where TStack : class, IStack<TNode>
 {
-    private const string NotEmptyMessage = "A ready frontier's stack must start empty.";
-
     private readonly TStack _stack;
 
     /// <summary>The number of ready nodes not yet taken.</summary>
@@ -25,10 +24,7 @@ public readonly struct StackReadyFrontier<TNode, TStack> : IReadyFrontier<TNode>
     {
         ArgumentNullException.ThrowIfNull(stack);
 
-        if (stack.Count != 0)
-        {
-            throw new ArgumentException(NotEmptyMessage, nameof(stack));
-        }
+        EmptyStart.Require(stack.Count, nameof(stack));
 
         _stack = stack;
     }

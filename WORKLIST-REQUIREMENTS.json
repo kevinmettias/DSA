@@ -5053,15 +5053,15 @@
           "id": "r7",
           "sourceText": "W2's count sketch is missing (only Count-Min shipped).",
           "status": "covered",
-          "notes": "Implemented CountSketch with signed buckets, median estimation and tested frequencies.",
+          "notes": "The count sketch is FrequencySketch read by MedianOfSignedRows: signed buckets, median estimation and tested frequencies.",
           "evidence": [
-            "DSAExperimentation/Relations/Maps/Probabilistic/Estimators.cs"
+            "DSAExperimentation/Relations/Maps/Probabilistic/MedianOfSignedRows.cs"
           ],
-          "symbol": "CountSketch",
+          "symbol": "MedianOfSignedRows",
           "tests": [
-            "DSAExperimentation.Tests/Relations/Maps/Probabilistic/ProbabilisticStructuresTests.cs"
+            "DSAExperimentation.Tests/Relations/Maps/Probabilistic/FrequencySketchTests.cs"
           ],
-          "testSymbol": "ProbabilisticStructuresTests"
+          "testSymbol": "FrequencySketchTests"
         },
         {
           "id": "r8",

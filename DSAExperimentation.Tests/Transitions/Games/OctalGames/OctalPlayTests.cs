@@ -36,7 +36,7 @@ public sealed partial class OctalPlayTests
     {
         // A row of five: knocking down the middle pin leaves two rows of two, a mirror the opponent
         // cannot escape, and it is the first option worth zero.
-        var table = new OctalGrundyTable<Kayles>(LargestHeap);
+        var table = new HeapGrundyTable<OctalHeapMoves<Kayles>>(LargestHeap);
 
         Assert.True(OctalPlay<Kayles>.TryFindWinningMove([5], table, out var move));
         Assert.Equal(new OctalMove(0, new OctalOption(1, 2, 2)), move);
@@ -45,7 +45,7 @@ public sealed partial class OctalPlayTests
     [Fact]
     public void TryFindWinningMove_LostPosition_ReturnsFalseAndTheDefaultMove()
     {
-        var table = new OctalGrundyTable<Nim>(LargestHeap);
+        var table = new HeapGrundyTable<OctalHeapMoves<Nim>>(LargestHeap);
 
         Assert.False(OctalPlay<Nim>.TryFindWinningMove([1, 2, 3], table, out var move));
         Assert.Equal(default, move);
@@ -54,7 +54,7 @@ public sealed partial class OctalPlayTests
     private static void AssertPlaysToZero<TCode>()
         where TCode : struct, IOctalCode
     {
-        var table = new OctalGrundyTable<TCode>(LargestHeap);
+        var table = new HeapGrundyTable<OctalHeapMoves<TCode>>(LargestHeap);
         var game = new OctalPosition<TCode>(misere: false);
 
         foreach (var heaps in HeapPositions.UpTo(MostHeaps, LargestHeap))

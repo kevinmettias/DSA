@@ -1,4 +1,5 @@
 using System.Numerics;
+using DSAExperimentation.Products.Sequences;
 using DSAExperimentation.Relations.Graphs;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps;
 using DSAExperimentation.Relations.Graphs.Properties;
@@ -88,10 +89,7 @@ public static partial class ShortestPath
         where TWeight : INumber<TWeight>, IMinMaxValue<TWeight>
         where TFrontier : class, IPriorityQueue<(TVertex Node, TWeight Priority), ByPriorityOrder<TVertex, TWeight>>
     {
-        if (frontier.Count != 0)
-        {
-            throw new ArgumentException(QueueWorkspace.FrontierNotEmptyMessage, nameof(frontier));
-        }
+        EmptyStart.Require(frontier.Count, nameof(frontier));
 
         return Explore<TWeighted, TVertex, TEdges, TWeight, EveryVertex<TVertex, TWeight>, TFrontier>(
             weighted, source, default, frontier);
@@ -128,10 +126,7 @@ public static partial class ShortestPath
     {
         ArgumentNullException.ThrowIfNull(search);
 
-        if (search.Frontier.Count != 0)
-        {
-            throw new ArgumentException(QueueWorkspace.FrontierNotEmptyMessage, nameof(search));
-        }
+        EmptyStart.Require(search.Frontier.Count, nameof(search));
 
         return Explore<TWeighted, TVertex, TEdges, TWeight, EveryVertex<TVertex, TWeight>, TFrontier>(
             weighted, source, default, search.Frontier, search.Predecessors);
@@ -176,10 +171,7 @@ public static partial class ShortestPath
     {
         ArgumentNullException.ThrowIfNull(frontier);
 
-        if (frontier.Count != 0)
-        {
-            throw new ArgumentException(QueueWorkspace.FrontierNotEmptyMessage, nameof(frontier));
-        }
+        EmptyStart.Require(frontier.Count, nameof(frontier));
 
         _ = Explore<TWeighted, TVertex, TEdges, TWeight, EveryVertex<TVertex, TWeight>, TFrontier, TDistances, TSettled, TPredecessors>(
             weighted, source, default, frontier, new SearchMaps<TDistances, TSettled, TPredecessors>(distances, settled, predecessors));

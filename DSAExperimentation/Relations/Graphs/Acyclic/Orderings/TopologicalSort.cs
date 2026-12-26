@@ -1,3 +1,4 @@
+using DSAExperimentation.Products.Sequences;
 using DSAExperimentation.Relations.Graphs.Properties;
 using DSAExperimentation.Relations.Orders.PriorityQueues;
 
@@ -84,10 +85,7 @@ public static class TopologicalSort
         where TOrderedChildren : struct, IChildren<TNode>
         where TFrontier : struct, IReadyFrontier<TNode>
     {
-        if (frontier.Count != 0)
-        {
-            throw new ArgumentException(QueueWorkspace.FrontierNotEmptyMessage, nameof(frontier));
-        }
+        EmptyStart.Require(frontier.Count, nameof(frontier));
 
         return Sort<
             TNode, StaticGraphSuccessors<TTopology, TNode, TChildren>, TChildren, TOrder, TOrderedChildren, TFrontier,
@@ -246,10 +244,7 @@ public static class TopologicalSort
         where TFrontier : struct, IReadyFrontier<TVertex>
         where TInDegree : struct, IVertexMap<TVertex, int>
     {
-        if (frontier.Count != 0)
-        {
-            throw new ArgumentException(QueueWorkspace.FrontierNotEmptyMessage, nameof(frontier));
-        }
+        EmptyStart.Require(frontier.Count, nameof(frontier));
 
         return Sort<TVertex, TSuccessors, TChildren, NaturalChildOrder<TVertex, TChildren>, TChildren, TFrontier, TInDegree>(
             successors, VertexEnumeration.Of<TVertex, TVertices>(vertices), frontier, inDegree, out ordering);

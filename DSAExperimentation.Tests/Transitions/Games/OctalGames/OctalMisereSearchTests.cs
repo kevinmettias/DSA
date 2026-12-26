@@ -1,4 +1,5 @@
 using DSAExperimentation.Domain.Games.OctalGames;
+using DSAExperimentation.Transitions.Games;
 using DSAExperimentation.Transitions.Games.OctalGames;
 
 namespace DSAExperimentation.Tests.Transitions.Games.OctalGames;
@@ -52,7 +53,7 @@ public sealed partial class OctalMisereSearchTests
     public void IsWin_ASinglePin_IsLostUnderMisereThoughWonUnderNormalPlay()
     {
         Assert.False(new OctalMisereSearch<Kayles>().IsWin([1]));
-        Assert.Equal(1, new OctalGrundyTable<Kayles>(1).NumberOf(1));
+        Assert.Equal(1, new HeapGrundyTable<OctalHeapMoves<Kayles>>(1).NumberOf(1));
     }
 
     [Fact]

@@ -37,7 +37,7 @@ public sealed partial class WindowTinyLfuEvictionPolicyTests
     private sealed class Paper(int capacity) : EvictionPolicyLaws.IPaperRule
     {
         private readonly List<int> _main = [];
-        private readonly CountMinSketch<int> _uses = new(8 * capacity, 4);
+        private readonly FrequencySketch<int, LeastOfRows> _uses = new(8 * capacity, 4);
         private int? _window;
         private int _counted;
 

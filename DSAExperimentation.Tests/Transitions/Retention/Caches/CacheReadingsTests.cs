@@ -12,7 +12,7 @@ public sealed partial class CacheReadingsTests
 
     [Fact]
     public void HitsOf_AKeyEvictedByRecency_MissesAgain() =>
-        Assert.Equal(1, CacheReadings.HitsOf<ScanLruCache<int, int>, int, int>(new ScanLruCache<int, int>(2), [1, 2, 1, 3, 2, 1], key => key));
+        Assert.Equal(1, CacheReadings.HitsOf<ScanCache<int, int, long, LastUse>, int, int>(new ScanCache<int, int, long, LastUse>(2), [1, 2, 1, 3, 2, 1], key => key));
 
     [Fact]
     public void HitsOf_EveryMiss_LoadsOnce()

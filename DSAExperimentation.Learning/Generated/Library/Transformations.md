@@ -159,17 +159,26 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 [Transformations/LinearMaps/Fourier](../../../DSAExperimentation/Transformations/LinearMaps/Fourier)
 
 - `AnalyticSignal`: built from `FastFourierTransform`
-- `ChirpTransform`: built from `FastFourierTransform`; part of `PowerSpectrum`
+- `ChirpTransform`: built from `FastFourierTransform`, `FourierPair`, `HalvingInPlace`, `OperatorArithmetic`; part of `PowerSpectrum`
 - `ContinuousWaveletTransform`
 - `Daubechies4Wavelet`
 - `DiscreteCosineTransform`
+- `EightPointTransform`: answers `IFixedFourierTransform`; takes `IArithmetic`
 - `ExponentialSum`: part of `Crystallography`
-- `FastFourierTransform`: part of `AnalyticSignal`, `ChirpTransform`, `FourierTransformCircuit`, `Ofdm`, `PowerSeries`, `Transformations/LinearMaps/Fourier/UncertaintyPrinciple`
-- `FiniteFourier`: takes `IField`; built from `MultiplicativeMonoid`, `RepeatedCombination`
+- `FastFourierTransform`: takes `IFourierTransform`; built from `FourierPair`, `HalvingInPlace`, `OperatorArithmetic`; part of `AnalyticSignal`, `ChirpTransform`, `FourierTransformCircuit`, `Ofdm`, `PowerSeries`, `Transformations/LinearMaps/Fourier/UncertaintyPrinciple`
+- `FiniteFourier`: takes `IField`, `IFourierTransform`; built from `FourierByDefinition`, `FourierPair`, `MultiplicativeMonoid`, `Operations/Semirings/Rings/Fields/FieldArithmetic<TField, Element>`, `RepeatedCombination`
+- `FourierByDefinition`: answers `IFourierTransform`; takes `IArithmetic`; part of `FiniteFourier`
+- `FourierPair`: takes `IArithmetic`, `IFourierTransform`; part of `ChirpTransform`, `FastFourierTransform`, `FiniteFourier`
 - `HaarWavelet`
+- `HalvingInPlace`: answers `IFourierTransform`; takes `IArithmetic`; part of `ChirpTransform`, `FastFourierTransform`
+- `IFixedFourierTransform`: refines `IFourierTransform`
+- `IFourierTransform`
 - `NyquistSampling`
 - `PowerSpectrum`: takes `IWindow`; built from `ChirpTransform`, `SpectralDensity`
+- `SixteenPointTransform`: answers `IFixedFourierTransform`; takes `IArithmetic`
 - `SpectralDensity`: part of `PowerSpectrum`
+- `SplitTransform`: answers `IFourierTransform`; takes `IArithmetic`, `IFixedFourierTransform`
+- `TwoPointTransform`: answers `IFixedFourierTransform`; takes `IArithmetic`
 - `Transformations/LinearMaps/Fourier/UncertaintyPrinciple`: built from `FastFourierTransform`
 - `WalshHadamardTransform`: part of `CavenderFarrisNeyman`, `WalshFourier`
 - `ZTransform`: part of `RecursiveFilter`

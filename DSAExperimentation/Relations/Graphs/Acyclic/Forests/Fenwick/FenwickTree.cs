@@ -4,16 +4,8 @@ using DSAExperimentation.Products.Sequences;
 
 namespace DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick;
 
-// The one Fenwick tree (ARCHITECTURE.md §13.13): Add climbs the update tree and PrefixQuery the
-// query tree, the two forests the array holds. Each is a walk up a parent chain (ParentChain) over the
-// tree's parent step (FenwickUpdateTreeParent, FenwickQueryTreeParent), with what a node does to the
-// walk as its algebra (FenwickCombineAlgebra, FenwickPrefixAlgebra), so the structure's operations are
-// tree walks rather than loops beside a tree witness. RangeFenwickTree is this tree configured for
-// range updates, over the direct product of TOperation with itself, and PrefixFenwickTree makes the
-// same two walks, so the walks are written once.
-//
-// Add/PrefixQuery/Query are O(log n) - depends on FenwickArray<Element>.Get/Set being O(1). See
-// ARCHITECTURE.md §8.
+// The one Fenwick tree (ARCHITECTURE.md §13.13): the two walks of FenwickPrefixes, and a range as one prefix taken out of
+// another. RangeFenwickTree is this tree configured for range updates, over the direct product of TOperation with itself.
 //
 // TOperation must be an abelian group, not merely associative - see IAbelianGroup<Element>'s own doc
 // comment for why RangeQuery's use of Invert forces this. Unenforced precondition law, same shape
@@ -32,34 +24,16 @@ namespace DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick;
 public sealed class FenwickTree<Element, TOperation> : IPointAddRangeQuery<Element>
     where TOperation : struct, IAbelianGroup<Element>
 {
-    private const string IndexOutOfBoundsMessage = "Index was outside the bounds of the Fenwick tree.";
     private const string RangeOutOfBoundsMessage = "Range was outside the bounds of the Fenwick tree, or left exceeded right.";
 
-    private readonly FenwickArray<Element> _nodes;
-    private readonly int _size;
+    private readonly FenwickPrefixes<Element, TOperation> _prefixes;
 
     /// <summary>The number of elements, fixed when the tree is built.</summary>
-    public int Count => _size;
+    public int Count => _prefixes.Count;
 
-    public FenwickTree(int size)
-    {
-        _size = size;
-        _nodes = new FenwickArray<Element>(size);
+    public FenwickTree(int size) => _prefixes = new(size);
 
-        for (var oneBasedIndex = 1; oneBasedIndex <= size; oneBasedIndex++)
-        {
-            _nodes.Set(oneBasedIndex, TOperation.Identity);
-        }
-    }
-
-    public FenwickTree(IReadOnlyList<Element> initial)
-        : this(initial.Count)
-    {
-        for (var index = 0; index < initial.Count; index++)
-        {
-            Add(index, initial[index]);
-        }
-    }
+    public FenwickTree(IReadOnlyList<Element> initial) => _prefixes = new(initial);
 
     /// <summary>Combines a delta into the element at an index.</summary>
     /// <param name="index">The 0-based index of the element to update.</param>
@@ -67,16 +41,7 @@ public sealed class FenwickTree<Element, TOperation> : IPointAddRangeQuery<Eleme
     /// <exception cref="ArgumentOutOfRangeException">
     /// Thrown when <paramref name="index"/> is negative or not less than <see cref="Count"/>.
     /// </exception>
-    public void Add(int index, Element delta)
-    {
-        ValidateIndex(index);
-
-        ParentChain.Reduce(
-            index + 1,
-            new FenwickUpdateTreeParent(_size),
-            new FenwickCombineAlgebra<Element, TOperation>(_nodes),
-            delta);
-    }
+    public void Add(int index, Element delta) => _prefixes.Combine(index, delta);
 
     /// <summary>Combines every element from index 0 through a given index.</summary>
     /// <param name="index">The 0-based index of the last element to include.</param>
@@ -84,16 +49,7 @@ public sealed class FenwickTree<Element, TOperation> : IPointAddRangeQuery<Eleme
     /// <exception cref="ArgumentOutOfRangeException">
     /// Thrown when <paramref name="index"/> is negative or not less than <see cref="Count"/>.
     /// </exception>
-    public Element PrefixQuery(int index)
-    {
-        ValidateIndex(index);
-
-        return ParentChain.Reduce(
-            index + 1,
-            default(FenwickQueryTreeParent),
-            new FenwickPrefixAlgebra<Element, TOperation>(_nodes),
-            TOperation.Identity);
-    }
+    public Element PrefixQuery(int index) => _prefixes.Through(index);
 
     /// <summary>Combines every element from one index through another.</summary>
     /// <param name="left">The 0-based index of the first element to include.</param>
@@ -107,14 +63,10 @@ public sealed class FenwickTree<Element, TOperation> : IPointAddRangeQuery<Eleme
     /// </exception>
     public Element Query(int left, int right)
     {
-        ValidateRange(left, right);
+        RangeBounds.ValidateRange(left, right, Count, RangeOutOfBoundsMessage);
 
         var rightPrefix = PrefixQuery(right);
 
         return left == 0 ? rightPrefix : TOperation.Combine(rightPrefix, TOperation.Invert(PrefixQuery(left - 1)));
     }
-
-    private void ValidateRange(int left, int right) => RangeBounds.ValidateRange(left, right, _size, RangeOutOfBoundsMessage);
-
-    private void ValidateIndex(int index) => RangeBounds.ValidateIndex(index, _size, IndexOutOfBoundsMessage);
 }

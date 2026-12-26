@@ -1,3 +1,4 @@
+using DSAExperimentation.Products.Sequences;
 using DSAExperimentation.Relations.Maps;
 using DSAExperimentation.Relations.Orders.OrderedSets;
 
@@ -18,8 +19,6 @@ public sealed class OrderedSetAsIndexedQueue<TKey, TPriority, TOrder, TEntries> 
     where TOrder : struct, IHeapOrder<TPriority>
     where TEntries : class, IRemovableOrderedSet<QueuedEntry<TKey, TPriority, TOrder>>
 {
-    private const string NotEmptyMessage = "The ordered set must start empty.";
-
     private readonly TEntries _entries;
     private readonly HashMap<TKey, QueuedEntry<TKey, TPriority, TOrder>> _entryOf = new();
     private long _arrivals;
@@ -31,10 +30,7 @@ public sealed class OrderedSetAsIndexedQueue<TKey, TPriority, TOrder, TEntries> 
     {
         ArgumentNullException.ThrowIfNull(entries);
 
-        if (entries.Count != 0)
-        {
-            throw new ArgumentException(NotEmptyMessage, nameof(entries));
-        }
+        EmptyStart.Require(entries.Count, nameof(entries));
 
         _entries = entries;
     }

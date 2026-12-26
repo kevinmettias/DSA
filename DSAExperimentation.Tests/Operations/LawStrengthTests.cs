@@ -65,6 +65,7 @@ public sealed partial class LawStrengthTests
             { typeof(Scan), nameof(Scan.Exclusive), Strength.Rounded },
             { typeof(Scan), nameof(Scan.ExclusiveFromRight), Strength.Rounded },
             { typeof(ExceptSelf), nameof(ExceptSelf.Combine), Strength.Rounded },
+            { typeof(HornerRule), nameof(HornerRule.Evaluate), Strength.Rounded },
         };
 
     // The others that accept less than an exact law. They take a graph or a table beside the algebra, or an algebra that

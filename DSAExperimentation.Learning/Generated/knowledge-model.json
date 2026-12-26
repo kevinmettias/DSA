@@ -172,6 +172,14 @@
       ]
     },
     {
+      "id": "DSAExperimentation.Learning.Concepts.MaintainedFold",
+      "title": "Maintained fold",
+      "families": [
+        "DependencyEvaluation",
+        "IncrementalAggregation"
+      ]
+    },
+    {
       "id": "DSAExperimentation.Learning.Concepts.MemoizedRecurrence",
       "title": "Memoized recurrence",
       "families": [
@@ -16884,6 +16892,48 @@
       "source": "declaration: Benchmark baseline"
     },
     {
+      "from": "DSAExperimentation.Benchmarks.StrategySwaps.FoldMaintenanceBenchmarks.PulledAndRecombined",
+      "kind": "benchmarked against",
+      "to": "DSAExperimentation.Benchmarks.StrategySwaps.FoldMaintenanceBenchmarks.Recomputed",
+      "evidence": "Declared",
+      "source": "declaration: Benchmark baseline"
+    },
+    {
+      "from": "DSAExperimentation.Benchmarks.StrategySwaps.FoldMaintenanceBenchmarks.PulledAsDifferences",
+      "kind": "benchmarked against",
+      "to": "DSAExperimentation.Benchmarks.StrategySwaps.FoldMaintenanceBenchmarks.Recomputed",
+      "evidence": "Declared",
+      "source": "declaration: Benchmark baseline"
+    },
+    {
+      "from": "DSAExperimentation.Benchmarks.StrategySwaps.FoldMaintenanceBenchmarks.PulledThroughChildTrees",
+      "kind": "benchmarked against",
+      "to": "DSAExperimentation.Benchmarks.StrategySwaps.FoldMaintenanceBenchmarks.Recomputed",
+      "evidence": "Declared",
+      "source": "declaration: Benchmark baseline"
+    },
+    {
+      "from": "DSAExperimentation.Benchmarks.StrategySwaps.FoldMaintenanceBenchmarks.PushedAndRecombined",
+      "kind": "benchmarked against",
+      "to": "DSAExperimentation.Benchmarks.StrategySwaps.FoldMaintenanceBenchmarks.Recomputed",
+      "evidence": "Declared",
+      "source": "declaration: Benchmark baseline"
+    },
+    {
+      "from": "DSAExperimentation.Benchmarks.StrategySwaps.FoldMaintenanceBenchmarks.PushedAsDifferences",
+      "kind": "benchmarked against",
+      "to": "DSAExperimentation.Benchmarks.StrategySwaps.FoldMaintenanceBenchmarks.Recomputed",
+      "evidence": "Declared",
+      "source": "declaration: Benchmark baseline"
+    },
+    {
+      "from": "DSAExperimentation.Benchmarks.StrategySwaps.FoldMaintenanceBenchmarks.PushedThroughChildTrees",
+      "kind": "benchmarked against",
+      "to": "DSAExperimentation.Benchmarks.StrategySwaps.FoldMaintenanceBenchmarks.Recomputed",
+      "evidence": "Declared",
+      "source": "declaration: Benchmark baseline"
+    },
+    {
       "from": "DSAExperimentation.Benchmarks.StrategySwaps.FoldTierBenchmarks.DagTier",
       "kind": "benchmarked against",
       "to": "DSAExperimentation.Benchmarks.StrategySwaps.FoldTierBenchmarks.TreeTier",
@@ -26031,6 +26081,594 @@
       "to": "Closed",
       "evidence": "Declared",
       "source": "experiment declaration: DSAExperimentation.Experiments.Families.Folding.BinaryTreeFoldFormConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations.PulledAndRecombined",
+      "kind": "configuration dimension",
+      "to": "Access=result of a vertex",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations.PulledAndRecombined",
+      "kind": "configuration dimension",
+      "to": "Algebra=sum with children",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations.PulledAndRecombined",
+      "kind": "configuration dimension",
+      "to": "Execution=pull on demand, combine all children",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations.PulledAndRecombined",
+      "kind": "configuration dimension",
+      "to": "Identity=integer vertices",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations.PulledAndRecombined",
+      "kind": "configuration dimension",
+      "to": "Storage=rows and parents",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations.PulledAndRecombined",
+      "kind": "configuration dimension",
+      "to": "Topology=edited graph without cycles",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations.PulledAndRecombined",
+      "kind": "configuration dimension",
+      "to": "Workspace=the results",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations.PulledAndRecombined",
+      "kind": "configuration role",
+      "to": "General",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations.PulledAndRecombined",
+      "kind": "configuration rung",
+      "to": "Closed",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations.PulledAndRecombined",
+      "kind": "configuration status",
+      "to": "Verified",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations.PulledAndRecombined",
+      "kind": "configuration template",
+      "to": "Kept",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations.PulledAndRecombined",
+      "kind": "configuration template rung",
+      "to": "Closed",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations.PulledAsDifferences",
+      "kind": "configuration dimension",
+      "to": "Access=result of a vertex",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations.PulledAsDifferences",
+      "kind": "configuration dimension",
+      "to": "Algebra=sum with children",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations.PulledAsDifferences",
+      "kind": "configuration dimension",
+      "to": "Execution=pull on demand, add the differences",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations.PulledAsDifferences",
+      "kind": "configuration dimension",
+      "to": "Identity=integer vertices",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations.PulledAsDifferences",
+      "kind": "configuration dimension",
+      "to": "Storage=rows and parents",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations.PulledAsDifferences",
+      "kind": "configuration dimension",
+      "to": "Topology=edited graph without cycles",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations.PulledAsDifferences",
+      "kind": "configuration dimension",
+      "to": "Workspace=the results and one difference for each vertex",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations.PulledAsDifferences",
+      "kind": "configuration role",
+      "to": "General",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations.PulledAsDifferences",
+      "kind": "configuration rung",
+      "to": "Closed",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations.PulledAsDifferences",
+      "kind": "configuration status",
+      "to": "Verified",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations.PulledAsDifferences",
+      "kind": "configuration template",
+      "to": "Kept",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations.PulledAsDifferences",
+      "kind": "configuration template rung",
+      "to": "Closed",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations.PulledThroughChildTrees",
+      "kind": "configuration dimension",
+      "to": "Access=result of a vertex",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations.PulledThroughChildTrees",
+      "kind": "configuration dimension",
+      "to": "Algebra=sum with children",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations.PulledThroughChildTrees",
+      "kind": "configuration dimension",
+      "to": "Execution=pull on demand, update a tree of children",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations.PulledThroughChildTrees",
+      "kind": "configuration dimension",
+      "to": "Identity=integer vertices",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations.PulledThroughChildTrees",
+      "kind": "configuration dimension",
+      "to": "Storage=rows and parents",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations.PulledThroughChildTrees",
+      "kind": "configuration dimension",
+      "to": "Topology=edited graph without cycles",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations.PulledThroughChildTrees",
+      "kind": "configuration dimension",
+      "to": "Workspace=the results and a tree over each row",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations.PulledThroughChildTrees",
+      "kind": "configuration role",
+      "to": "General",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations.PulledThroughChildTrees",
+      "kind": "configuration rung",
+      "to": "Closed",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations.PulledThroughChildTrees",
+      "kind": "configuration status",
+      "to": "Verified",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations.PulledThroughChildTrees",
+      "kind": "configuration template",
+      "to": "Kept",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations.PulledThroughChildTrees",
+      "kind": "configuration template rung",
+      "to": "Closed",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations.PushedAndRecombined",
+      "kind": "configuration dimension",
+      "to": "Access=result of a vertex",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations.PushedAndRecombined",
+      "kind": "configuration dimension",
+      "to": "Algebra=sum with children",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations.PushedAndRecombined",
+      "kind": "configuration dimension",
+      "to": "Execution=push in order, combine all children",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations.PushedAndRecombined",
+      "kind": "configuration dimension",
+      "to": "Identity=integer vertices",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations.PushedAndRecombined",
+      "kind": "configuration dimension",
+      "to": "Storage=rows and parents",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations.PushedAndRecombined",
+      "kind": "configuration dimension",
+      "to": "Topology=edited graph without cycles",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations.PushedAndRecombined",
+      "kind": "configuration dimension",
+      "to": "Workspace=the results",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations.PushedAndRecombined",
+      "kind": "configuration role",
+      "to": "General",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations.PushedAndRecombined",
+      "kind": "configuration rung",
+      "to": "Closed",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations.PushedAndRecombined",
+      "kind": "configuration status",
+      "to": "Verified",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations.PushedAndRecombined",
+      "kind": "configuration template",
+      "to": "Kept",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations.PushedAndRecombined",
+      "kind": "configuration template rung",
+      "to": "Closed",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations.PushedAsDifferences",
+      "kind": "configuration dimension",
+      "to": "Access=result of a vertex",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations.PushedAsDifferences",
+      "kind": "configuration dimension",
+      "to": "Algebra=sum with children",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations.PushedAsDifferences",
+      "kind": "configuration dimension",
+      "to": "Execution=push in order, add the differences",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations.PushedAsDifferences",
+      "kind": "configuration dimension",
+      "to": "Identity=integer vertices",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations.PushedAsDifferences",
+      "kind": "configuration dimension",
+      "to": "Storage=rows and parents",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations.PushedAsDifferences",
+      "kind": "configuration dimension",
+      "to": "Topology=edited graph without cycles",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations.PushedAsDifferences",
+      "kind": "configuration dimension",
+      "to": "Workspace=the results and one difference for each vertex",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations.PushedAsDifferences",
+      "kind": "configuration role",
+      "to": "General",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations.PushedAsDifferences",
+      "kind": "configuration rung",
+      "to": "Closed",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations.PushedAsDifferences",
+      "kind": "configuration status",
+      "to": "Verified",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations.PushedAsDifferences",
+      "kind": "configuration template",
+      "to": "Kept",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations.PushedAsDifferences",
+      "kind": "configuration template rung",
+      "to": "Closed",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations.PushedThroughChildTrees",
+      "kind": "configuration dimension",
+      "to": "Access=result of a vertex",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations.PushedThroughChildTrees",
+      "kind": "configuration dimension",
+      "to": "Algebra=sum with children",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations.PushedThroughChildTrees",
+      "kind": "configuration dimension",
+      "to": "Execution=push in order, update a tree of children",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations.PushedThroughChildTrees",
+      "kind": "configuration dimension",
+      "to": "Identity=integer vertices",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations.PushedThroughChildTrees",
+      "kind": "configuration dimension",
+      "to": "Storage=rows and parents",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations.PushedThroughChildTrees",
+      "kind": "configuration dimension",
+      "to": "Topology=edited graph without cycles",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations.PushedThroughChildTrees",
+      "kind": "configuration dimension",
+      "to": "Workspace=the results and a tree over each row",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations.PushedThroughChildTrees",
+      "kind": "configuration role",
+      "to": "General",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations.PushedThroughChildTrees",
+      "kind": "configuration rung",
+      "to": "Closed",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations.PushedThroughChildTrees",
+      "kind": "configuration status",
+      "to": "Verified",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations.PushedThroughChildTrees",
+      "kind": "configuration template",
+      "to": "Kept",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations.PushedThroughChildTrees",
+      "kind": "configuration template rung",
+      "to": "Closed",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations.Recomputed",
+      "kind": "configuration dimension",
+      "to": "Access=result of a vertex",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations.Recomputed",
+      "kind": "configuration dimension",
+      "to": "Algebra=sum with children",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations.Recomputed",
+      "kind": "configuration dimension",
+      "to": "Execution=fold afresh",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations.Recomputed",
+      "kind": "configuration dimension",
+      "to": "Identity=integer vertices",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations.Recomputed",
+      "kind": "configuration dimension",
+      "to": "Storage=rows and parents",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations.Recomputed",
+      "kind": "configuration dimension",
+      "to": "Topology=edited graph without cycles",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations.Recomputed",
+      "kind": "configuration dimension",
+      "to": "Workspace=nothing kept",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations.Recomputed",
+      "kind": "configuration role",
+      "to": "General",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations.Recomputed",
+      "kind": "configuration rung",
+      "to": "Closed",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations.Recomputed",
+      "kind": "configuration status",
+      "to": "Verified",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations.Recomputed",
+      "kind": "configuration template",
+      "to": "Afresh",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations.Recomputed",
+      "kind": "configuration template rung",
+      "to": "Closed",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations"
     },
     {
       "from": "DSAExperimentation.Experiments.Families.Folding.FoldTierConfigurations.DagTier",
@@ -56742,6 +57380,146 @@
       "source": "experiment declaration: DSAExperimentation.Experiments.Families.Trees.DagSuccessorContractsConfigurations"
     },
     {
+      "from": "DSAExperimentation.Experiments.Families.Trees.DagSuccessorContractsConfigurations.EditedDag",
+      "kind": "configuration dimension",
+      "to": "Access=successor enumeration",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Trees.DagSuccessorContractsConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Trees.DagSuccessorContractsConfigurations.EditedDag",
+      "kind": "configuration dimension",
+      "to": "Execution=successor lookup",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Trees.DagSuccessorContractsConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Trees.DagSuccessorContractsConfigurations.EditedDag",
+      "kind": "configuration dimension",
+      "to": "Identity=integer vertices",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Trees.DagSuccessorContractsConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Trees.DagSuccessorContractsConfigurations.EditedDag",
+      "kind": "configuration dimension",
+      "to": "Storage=rows of an edited graph",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Trees.DagSuccessorContractsConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Trees.DagSuccessorContractsConfigurations.EditedDag",
+      "kind": "configuration dimension",
+      "to": "Topology=acyclic graph",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Trees.DagSuccessorContractsConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Trees.DagSuccessorContractsConfigurations.EditedDag",
+      "kind": "configuration role",
+      "to": "General",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Trees.DagSuccessorContractsConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Trees.DagSuccessorContractsConfigurations.EditedDag",
+      "kind": "configuration rung",
+      "to": "Closed",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Trees.DagSuccessorContractsConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Trees.DagSuccessorContractsConfigurations.EditedDag",
+      "kind": "configuration status",
+      "to": "Verified",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Trees.DagSuccessorContractsConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Trees.DagSuccessorContractsConfigurations.EditedDag",
+      "kind": "configuration template",
+      "to": "DagSuccessorView",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Trees.DagSuccessorContractsConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Trees.DagSuccessorContractsConfigurations.EditedDag",
+      "kind": "configuration template rung",
+      "to": "Closed",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Trees.DagSuccessorContractsConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Trees.DagSuccessorContractsConfigurations.EditedDagTurnedRound",
+      "kind": "configuration dimension",
+      "to": "Access=successor enumeration",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Trees.DagSuccessorContractsConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Trees.DagSuccessorContractsConfigurations.EditedDagTurnedRound",
+      "kind": "configuration dimension",
+      "to": "Execution=successor lookup",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Trees.DagSuccessorContractsConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Trees.DagSuccessorContractsConfigurations.EditedDagTurnedRound",
+      "kind": "configuration dimension",
+      "to": "Identity=integer vertices",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Trees.DagSuccessorContractsConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Trees.DagSuccessorContractsConfigurations.EditedDagTurnedRound",
+      "kind": "configuration dimension",
+      "to": "Storage=parents in an edited graph",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Trees.DagSuccessorContractsConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Trees.DagSuccessorContractsConfigurations.EditedDagTurnedRound",
+      "kind": "configuration dimension",
+      "to": "Topology=acyclic graph",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Trees.DagSuccessorContractsConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Trees.DagSuccessorContractsConfigurations.EditedDagTurnedRound",
+      "kind": "configuration role",
+      "to": "General",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Trees.DagSuccessorContractsConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Trees.DagSuccessorContractsConfigurations.EditedDagTurnedRound",
+      "kind": "configuration rung",
+      "to": "Closed",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Trees.DagSuccessorContractsConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Trees.DagSuccessorContractsConfigurations.EditedDagTurnedRound",
+      "kind": "configuration status",
+      "to": "Verified",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Trees.DagSuccessorContractsConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Trees.DagSuccessorContractsConfigurations.EditedDagTurnedRound",
+      "kind": "configuration template",
+      "to": "DagSuccessorView",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Trees.DagSuccessorContractsConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Trees.DagSuccessorContractsConfigurations.EditedDagTurnedRound",
+      "kind": "configuration template rung",
+      "to": "Closed",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Trees.DagSuccessorContractsConfigurations"
+    },
+    {
       "from": "DSAExperimentation.Experiments.Families.Trees.DagSuccessorContractsConfigurations.FormAsDag",
       "kind": "configuration dimension",
       "to": "Access=successor enumeration",
@@ -62182,6 +62960,13 @@
     },
     {
       "from": "DSAExperimentation.Learning.Concepts.DagFold",
+      "kind": "alternative implementation",
+      "to": "DSAExperimentation.Learning.Concepts.MaintainedFold",
+      "evidence": "Declared",
+      "source": "specialization record, evidence DSAExperimentation.Benchmarks.StrategySwaps.FoldMaintenanceBenchmarks"
+    },
+    {
+      "from": "DSAExperimentation.Learning.Concepts.DagFold",
       "kind": "refinement",
       "to": "DSAExperimentation.Learning.Concepts.TreeFold",
       "evidence": "Declared",
@@ -62207,6 +62992,13 @@
       "to": "DSAExperimentation.Learning.Concepts.DagFold",
       "evidence": "Declared",
       "source": "specialization record, evidence DSAExperimentation.Benchmarks.StrategySwaps.FoldTierBenchmarks"
+    },
+    {
+      "from": "DSAExperimentation.Learning.Concepts.MaintainedFold",
+      "kind": "refinement",
+      "to": "DSAExperimentation.Learning.Concepts.RangeAggregation",
+      "evidence": "Declared",
+      "source": "specialization record, evidence DSAExperimentation.Benchmarks.StrategySwaps.FoldMaintenanceBenchmarks"
     },
     {
       "from": "DSAExperimentation.Learning.Concepts.MemoizedRecurrence",
@@ -158137,6 +158929,20 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.Operations.Semirings.OperatorArithmetic\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Operations.Semirings.IArithmetic\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Semirings.OperatorArithmetic\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Operations.Semirings.ISemiringOperations\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
       "from": "DSAExperimentation.Operations.Semirings.PlusTimes\u00601",
       "kind": "implements",
       "to": "DSAExperimentation.Operations.Semirings.IRoundedSemiring\u00601",
@@ -160965,6 +161771,55 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.ComputationGraph\u00601",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.ComputationGraph\u00601\u002BNode",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.ComputationGraph\u00601\u002BEvaluation",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Folding.IFoldAlgebra\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Editing.DagReaders",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.IDagSuccessors\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Editing.DagReaders",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.ISuccessors\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Editing.DagRows",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.IDagSuccessors\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Editing.DagRows",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.ISuccessors\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Editing.ParentSlots",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.IChildren\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
       "from": "DSAExperimentation.Relations.Graphs.Acyclic.Folding.DagFold",
       "kind": "requires",
       "to": "DSAExperimentation.Relations.Graphs.Acyclic.IDagSuccessors\u00602",
@@ -161010,6 +161865,146 @@
       "from": "DSAExperimentation.Relations.Graphs.Acyclic.Folding.DagFold",
       "kind": "requires",
       "to": "DSAExperimentation.Relations.Graphs.Properties.IVertexMap\u00602",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Folding.Maintenance.AddDifferences\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Folding.Maintenance.IVertexRepair\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Folding.Maintenance.AddDifferences\u00602",
+      "kind": "requires",
+      "to": "DSAExperimentation.Operations.Monoids.Groups.IAbelianGroup\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Folding.Maintenance.IRepairSchedule",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Folding.Maintenance.IVertexSettler",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Folding.Maintenance.KeepChildTree\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Folding.Maintenance.IVertexRepair\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Folding.Maintenance.KeepChildTree\u00602",
+      "kind": "requires",
+      "to": "DSAExperimentation.Operations.Monoids.IMonoid\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Folding.Maintenance.MaintainedFold\u00603",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Folding.Maintenance.IMaintainedFold\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Folding.Maintenance.MaintainedFold\u00603",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Folding.Maintenance.IVertexSettler",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Folding.Maintenance.MaintainedFold\u00603",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Folding.Maintenance.IRepairSchedule",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Folding.Maintenance.MaintainedFold\u00603",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Folding.Maintenance.IVertexRepair\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Folding.Maintenance.PullOnDemand",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Folding.Maintenance.IRepairSchedule",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Folding.Maintenance.PullOnDemand",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Folding.Maintenance.IVertexSettler",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Folding.Maintenance.PushInOrder",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Folding.Maintenance.IRepairSchedule",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Folding.Maintenance.PushInOrder",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Folding.Maintenance.IVertexSettler",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Folding.Maintenance.RecombineChildren\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Folding.Maintenance.IVertexRepair\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Folding.Maintenance.RecombineChildren\u00602",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Graphs.Folding.IFoldAlgebra\u00602",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Folding.Maintenance.RecomputedFold\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Folding.Maintenance.IMaintainedFold\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Folding.Maintenance.RecomputedFold\u00602",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Graphs.Folding.IFoldAlgebra\u00602",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Folding.Maintenance.RowResults\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.IChildren\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Folding.Maintenance.SumWithChildren\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Folding.IFoldAlgebra\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Folding.Maintenance.SumWithChildren\u00602",
+      "kind": "requires",
+      "to": "DSAExperimentation.Operations.Monoids.IMonoid\u00601",
       "evidence": "Declared",
       "source": "declaration: generic constraint"
     },
@@ -165291,6 +166286,20 @@
       "source": "declaration: generic constraint"
     },
     {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Arithmetic.FormulaArithmetic",
+      "kind": "implements",
+      "to": "DSAExperimentation.Operations.Semirings.IArithmetic\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Arithmetic.FormulaArithmetic",
+      "kind": "implements",
+      "to": "DSAExperimentation.Operations.Semirings.ISemiringOperations\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
       "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Arithmetic.PricedOperations",
       "kind": "implements",
       "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Arithmetic.IFormulaCost",
@@ -165313,6 +166322,13 @@
     },
     {
       "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Arithmetic.StackProgram\u002BCompilation",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Arithmetic.ArithmeticExpression\u002BIReading\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Arithmetic.StraightLineProgram\u002BNumbering",
       "kind": "implements",
       "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Arithmetic.ArithmeticExpression\u002BIReading\u00601",
       "evidence": "Declared",
@@ -167195,6 +168211,20 @@
       "source": "declaration: generic constraint"
     },
     {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Orderings.IOnlineOrder",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Graphs.IChildren\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Orderings.IOnlineOrder",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Graphs.ISuccessors\u00602",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
       "from": "DSAExperimentation.Relations.Graphs.Acyclic.Orderings.PriorityReadyFrontier\u00603",
       "kind": "implements",
       "to": "DSAExperimentation.Relations.Graphs.Acyclic.Orderings.IReadyFrontier\u00601",
@@ -167226,6 +168256,48 @@
       "from": "DSAExperimentation.Relations.Graphs.Acyclic.Orderings.QueueReadyFrontier\u00602",
       "kind": "requires",
       "to": "DSAExperimentation.Products.Sequences.Deques.Queues.IQueue\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Orderings.ResortedOrder",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Orderings.IOnlineOrder",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Orderings.ResortedOrder",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Graphs.IChildren\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Orderings.ResortedOrder",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Graphs.ISuccessors\u00602",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Orderings.ShiftedOrder",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Orderings.IOnlineOrder",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Orderings.ShiftedOrder",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Graphs.IChildren\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Orderings.ShiftedOrder",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Graphs.ISuccessors\u00602",
       "evidence": "Declared",
       "source": "declaration: generic constraint"
     },
@@ -174965,6 +176037,34 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.Transformations.LinearMaps.Fourier.EightPointTransform\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Transformations.LinearMaps.Fourier.IFixedFourierTransform\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Transformations.LinearMaps.Fourier.EightPointTransform\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Transformations.LinearMaps.Fourier.IFourierTransform\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Transformations.LinearMaps.Fourier.EightPointTransform\u00602",
+      "kind": "requires",
+      "to": "DSAExperimentation.Operations.Semirings.IArithmetic\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Transformations.LinearMaps.Fourier.FastFourierTransform",
+      "kind": "requires",
+      "to": "DSAExperimentation.Transformations.LinearMaps.Fourier.IFourierTransform\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
       "from": "DSAExperimentation.Transformations.LinearMaps.Fourier.FiniteFourier",
       "kind": "requires",
       "to": "DSAExperimentation.Operations.Monoids.Groups.IAbelianGroup\u00601",
@@ -174979,9 +176079,135 @@
       "source": "declaration: generic constraint"
     },
     {
+      "from": "DSAExperimentation.Transformations.LinearMaps.Fourier.FiniteFourier",
+      "kind": "requires",
+      "to": "DSAExperimentation.Transformations.LinearMaps.Fourier.IFourierTransform\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Transformations.LinearMaps.Fourier.FourierByDefinition\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Transformations.LinearMaps.Fourier.IFourierTransform\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Transformations.LinearMaps.Fourier.FourierByDefinition\u00602",
+      "kind": "requires",
+      "to": "DSAExperimentation.Operations.Semirings.IArithmetic\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Transformations.LinearMaps.Fourier.FourierPair\u00603",
+      "kind": "requires",
+      "to": "DSAExperimentation.Operations.Semirings.IArithmetic\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Transformations.LinearMaps.Fourier.FourierPair\u00603",
+      "kind": "requires",
+      "to": "DSAExperimentation.Transformations.LinearMaps.Fourier.IFourierTransform\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Transformations.LinearMaps.Fourier.HalvingInPlace\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Transformations.LinearMaps.Fourier.IFourierTransform\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Transformations.LinearMaps.Fourier.HalvingInPlace\u00602",
+      "kind": "requires",
+      "to": "DSAExperimentation.Operations.Semirings.IArithmetic\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Transformations.LinearMaps.Fourier.IFixedFourierTransform\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Transformations.LinearMaps.Fourier.IFourierTransform\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
       "from": "DSAExperimentation.Transformations.LinearMaps.Fourier.PowerSpectrum",
       "kind": "requires",
       "to": "DSAExperimentation.Transformations.LinearMaps.Fourier.Windows.IWindow",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Transformations.LinearMaps.Fourier.SixteenPointTransform\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Transformations.LinearMaps.Fourier.IFixedFourierTransform\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Transformations.LinearMaps.Fourier.SixteenPointTransform\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Transformations.LinearMaps.Fourier.IFourierTransform\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Transformations.LinearMaps.Fourier.SixteenPointTransform\u00602",
+      "kind": "requires",
+      "to": "DSAExperimentation.Operations.Semirings.IArithmetic\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Transformations.LinearMaps.Fourier.SplitTransform\u00604",
+      "kind": "implements",
+      "to": "DSAExperimentation.Transformations.LinearMaps.Fourier.IFourierTransform\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Transformations.LinearMaps.Fourier.SplitTransform\u00604",
+      "kind": "requires",
+      "to": "DSAExperimentation.Operations.Semirings.IArithmetic\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Transformations.LinearMaps.Fourier.SplitTransform\u00604",
+      "kind": "requires",
+      "to": "DSAExperimentation.Transformations.LinearMaps.Fourier.IFixedFourierTransform\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Transformations.LinearMaps.Fourier.SplitTransform\u00604",
+      "kind": "requires",
+      "to": "DSAExperimentation.Transformations.LinearMaps.Fourier.IFourierTransform\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Transformations.LinearMaps.Fourier.TwoPointTransform\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Transformations.LinearMaps.Fourier.IFixedFourierTransform\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Transformations.LinearMaps.Fourier.TwoPointTransform\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Transformations.LinearMaps.Fourier.IFourierTransform\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Transformations.LinearMaps.Fourier.TwoPointTransform\u00602",
+      "kind": "requires",
+      "to": "DSAExperimentation.Operations.Semirings.IArithmetic\u00601",
       "evidence": "Declared",
       "source": "declaration: generic constraint"
     },
@@ -178872,6 +180098,19 @@
     },
     {
       "from": "DSAExperimentation.Learning.Concepts.DagFold",
+      "to": "DSAExperimentation.Learning.Concepts.MaintainedFold",
+      "kind": "alternative implementation",
+      "evidence": "DSAExperimentation.Benchmarks.StrategySwaps.FoldMaintenanceBenchmarks",
+      "fromImplementations": [
+        "DSAExperimentation.Relations.Graphs.Acyclic.Folding.DagFold",
+        "DSAExperimentation.Relations.Graphs.Acyclic.Folding.Maintenance.RecomputedFold\u00602"
+      ],
+      "toImplementations": [
+        "DSAExperimentation.Relations.Graphs.Acyclic.Folding.Maintenance.MaintainedFold\u00603"
+      ]
+    },
+    {
+      "from": "DSAExperimentation.Learning.Concepts.DagFold",
       "to": "DSAExperimentation.Learning.Concepts.MemoizedRecurrence",
       "kind": "representation",
       "evidence": "DSAExperimentation.Benchmarks.ProblemSolutions.ClimbingStairsBenchmarks",
@@ -178922,6 +180161,19 @@
       ],
       "toImplementations": [
         "DSAExperimentation.Relations.Graphs.Acyclic.Folding.DagFold"
+      ]
+    },
+    {
+      "from": "DSAExperimentation.Learning.Concepts.MaintainedFold",
+      "to": "DSAExperimentation.Learning.Concepts.RangeAggregation",
+      "kind": "refinement",
+      "evidence": "DSAExperimentation.Benchmarks.StrategySwaps.FoldMaintenanceBenchmarks",
+      "fromImplementations": [
+        "DSAExperimentation.Relations.Graphs.Acyclic.Folding.Maintenance.MaintainedFold\u00603"
+      ],
+      "toImplementations": [
+        "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Segment.BottomUpSegmentTree\u00602",
+        "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Segment.SegmentTree\u00602"
       ]
     },
     {

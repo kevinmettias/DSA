@@ -1,3 +1,4 @@
+using DSAExperimentation.Products.Sequences;
 using DSAExperimentation.Products.Sequences.Cursors;
 
 namespace DSAExperimentation.Transitions.Histories;
@@ -18,8 +19,6 @@ namespace DSAExperimentation.Transitions.Histories;
 public sealed class NavigationHistory<TItem, TSequence>
     where TSequence : class, ICursorSequence<TItem>
 {
-    private const string NotEmptyMessage = "The history's sequence must start empty.";
-
     private readonly TSequence _history;
 
     /// <summary>Starts a history at its first item.</summary>
@@ -28,10 +27,7 @@ public sealed class NavigationHistory<TItem, TSequence>
     /// <exception cref="ArgumentException"><paramref name="history"/> already holds items.</exception>
     public NavigationHistory(TSequence history, TItem first)
     {
-        if (history.CountBeforeCursor + history.CountAfterCursor != 0)
-        {
-            throw new ArgumentException(NotEmptyMessage, nameof(history));
-        }
+        EmptyStart.Require(history.CountBeforeCursor + history.CountAfterCursor, nameof(history));
 
         _history = history;
         _history.InsertBeforeCursor(first);

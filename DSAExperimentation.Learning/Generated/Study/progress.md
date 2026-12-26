@@ -219,6 +219,11 @@ The log `DSAExperimentation.Learning/Practice/log.tsv` records model naming, inv
 - attempts: 0
 - no attempts recorded
 
+### [Maintained fold](../Concepts/MaintainedFold.md)
+
+- attempts: 0
+- no attempts recorded
+
 ### [Memoized recurrence](../Concepts/MemoizedRecurrence.md)
 
 - attempts: 0

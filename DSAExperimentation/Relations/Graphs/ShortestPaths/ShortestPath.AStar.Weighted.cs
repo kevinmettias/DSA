@@ -1,4 +1,5 @@
 using System.Numerics;
+using DSAExperimentation.Products.Sequences;
 using DSAExperimentation.Relations.Graphs;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps;
 using DSAExperimentation.Relations.Orders.PriorityQueues;
@@ -101,10 +102,7 @@ public static partial class ShortestPath
         where THeuristic : struct, IPathHeuristic<TVertex, TWeight>
         where TFrontier : class, IPriorityQueue<(TVertex Node, TWeight Priority), ByPriorityOrder<TVertex, TWeight>>
     {
-        if (frontier.Count != 0)
-        {
-            throw new ArgumentException(QueueWorkspace.FrontierNotEmptyMessage, nameof(frontier));
-        }
+        EmptyStart.Require(frontier.Count, nameof(frontier));
 
         var distances = Explore<TWeighted, TVertex, TEdges, TWeight, TargetGoal<TVertex, TWeight, THeuristic>, TFrontier>(
             weighted, source, new TargetGoal<TVertex, TWeight, THeuristic>(target), frontier);
@@ -142,10 +140,7 @@ public static partial class ShortestPath
     {
         ArgumentNullException.ThrowIfNull(search);
 
-        if (search.Frontier.Count != 0)
-        {
-            throw new ArgumentException(QueueWorkspace.FrontierNotEmptyMessage, nameof(search));
-        }
+        EmptyStart.Require(search.Frontier.Count, nameof(search));
 
         var distances = Explore<TWeighted, TVertex, TEdges, TWeight, TargetGoal<TVertex, TWeight, THeuristic>, TFrontier>(
             weighted, source, new TargetGoal<TVertex, TWeight, THeuristic>(target), search.Frontier, search.Predecessors);

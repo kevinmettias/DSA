@@ -14,7 +14,7 @@ Repository-wide documentation map: [DOCUMENTS.md](DOCUMENTS.md).
 ## Documents
 
 - [IMPROVEMENT-WORKLIST.md](IMPROVEMENT-WORKLIST.md) — Active ledger: open work, owner queue, open programmes and recorded objectives (3115 lines).
-- [IMPROVEMENT-WORKLIST-PROGRAM.md](IMPROVEMENT-WORKLIST-PROGRAM.md) — Programme records: detailed programme specifications and decision records (5640 lines).
+- [IMPROVEMENT-WORKLIST-PROGRAM.md](IMPROVEMENT-WORKLIST-PROGRAM.md) — Programme records: detailed programme specifications and decision records (5711 lines).
 - [IMPROVEMENT-WORKLIST-HISTORY.md](IMPROVEMENT-WORKLIST-HISTORY.md) — History: closed phase ledgers and loop decisions (20780 lines).
 
 ## Active worklist
@@ -304,16 +304,17 @@ Repository-wide documentation map: [DOCUMENTS.md](DOCUMENTS.md).
 - [Putting parts together](IMPROVEMENT-WORKLIST-PROGRAM.md#putting-parts-together) (line 4640)
 - [Guarantees carried by types](IMPROVEMENT-WORKLIST-PROGRAM.md#guarantees-carried-by-types) (line 4656)
 - [Defects found on the way](IMPROVEMENT-WORKLIST-PROGRAM.md#defects-found-on-the-way) (line 4684)
-- [Batch 1: take down the walls](IMPROVEMENT-WORKLIST-PROGRAM.md#batch-1-take-down-the-walls) (line 4706)
-- [Batch 2: prove each idea first](IMPROVEMENT-WORKLIST-PROGRAM.md#batch-2-prove-each-idea-first) (line 4724)
-- [Batch 3: make nomos see it](IMPROVEMENT-WORKLIST-PROGRAM.md#batch-3-make-nomos-see-it) (line 5186)
-- [Batch 4: move one family at a time](IMPROVEMENT-WORKLIST-PROGRAM.md#batch-4-move-one-family-at-a-time) (line 5195)
-- [Batch 5: domains, views and measurement](IMPROVEMENT-WORKLIST-PROGRAM.md#batch-5-domains-views-and-measurement) (line 5408)
-- [Batch 6: derivations that run, and results that follow a change](IMPROVEMENT-WORKLIST-PROGRAM.md#batch-6-derivations-that-run-and-results-that-follow-a-change) (line 5454)
-- [How progress is counted](IMPROVEMENT-WORKLIST-PROGRAM.md#how-progress-is-counted) (line 5474)
-- [Where AI fits](IMPROVEMENT-WORKLIST-PROGRAM.md#where-ai-fits) (line 5479)
-- [Where each proposed rule went](IMPROVEMENT-WORKLIST-PROGRAM.md#where-each-proposed-rule-went) (line 5501)
-- [What the owner decided about the large changes](IMPROVEMENT-WORKLIST-PROGRAM.md#what-the-owner-decided-about-the-large-changes) (line 5620)
+- [The finished architecture document (2026-12-25)](IMPROVEMENT-WORKLIST-PROGRAM.md#the-finished-architecture-document-2026-12-25) (line 4706)
+- [Batch 1: take down the walls](IMPROVEMENT-WORKLIST-PROGRAM.md#batch-1-take-down-the-walls) (line 4742)
+- [Batch 2: prove each idea first](IMPROVEMENT-WORKLIST-PROGRAM.md#batch-2-prove-each-idea-first) (line 4760)
+- [Batch 3: make nomos see it](IMPROVEMENT-WORKLIST-PROGRAM.md#batch-3-make-nomos-see-it) (line 5222)
+- [Batch 4: move one family at a time](IMPROVEMENT-WORKLIST-PROGRAM.md#batch-4-move-one-family-at-a-time) (line 5231)
+- [Batch 5: domains, views and measurement](IMPROVEMENT-WORKLIST-PROGRAM.md#batch-5-domains-views-and-measurement) (line 5445)
+- [Batch 6: derivations that run, and results that follow a change](IMPROVEMENT-WORKLIST-PROGRAM.md#batch-6-derivations-that-run-and-results-that-follow-a-change) (line 5491)
+- [How progress is counted](IMPROVEMENT-WORKLIST-PROGRAM.md#how-progress-is-counted) (line 5545)
+- [Where AI fits](IMPROVEMENT-WORKLIST-PROGRAM.md#where-ai-fits) (line 5550)
+- [Where each proposed rule went](IMPROVEMENT-WORKLIST-PROGRAM.md#where-each-proposed-rule-went) (line 5572)
+- [What the owner decided about the large changes](IMPROVEMENT-WORKLIST-PROGRAM.md#what-the-owner-decided-about-the-large-changes) (line 5691)
 
 ## Programme item index
 

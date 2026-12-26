@@ -254,6 +254,7 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 - `MaxMin`: answers `ISelectiveSemiring`, `ISemiring`
 - `MaxTimes`: answers `ISelectiveSemiring`; built from `RoundingError`
 - `MinPlus`: answers `ICancellativeSemiring`, `ISelectiveSemiring`; part of `AllPairsShortestPaths`
+- `OperatorArithmetic`: answers `IArithmetic`; part of `ChirpTransform`, `FastFourierTransform`
 - `PlusTimes`: answers `ISemiring`; part of `Freivalds`, `SubshiftOfFiniteType`
 
 ## Operations/Semirings/Rings
@@ -278,7 +279,7 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 [Operations/Semirings/Rings/Fields](../../../DSAExperimentation/Operations/Semirings/Rings/Fields)
 
 - `ComplexField`: answers `IField`; built from `Complex`; part of `StoneVonNeumann`
-- `Operations/Semirings/Rings/Fields/FieldArithmetic<TField, Element>`: answers `ILawfulArithmetic`, `ISemiring`; takes `IField`; built from `RingInteger`
+- `Operations/Semirings/Rings/Fields/FieldArithmetic<TField, Element>`: answers `ILawfulArithmetic`, `ISemiring`; takes `IField`; built from `RingInteger`; part of `FiniteFourier`
 - `IField`: refines `ICommutativeRing`
 - `MultiplicativeGroup`: answers `IAbelianGroup`; takes `IField`
 

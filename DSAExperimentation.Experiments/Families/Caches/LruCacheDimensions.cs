@@ -26,14 +26,14 @@ internal sealed class LruCacheDimensions() : FamilyDimensions(typeof(LruCacheCon
             Bound(StrategyDimension.Access, "a key is found by hash map lookup and its use recorded in the policy", "map lookup by key and policy update"),
             Bound(StrategyDimension.Workspace, "a hash map and the policy's order structure hold the entries", "hash map and policy structure"),
             Bound(StrategyDimension.Execution, "select the victim through the composed eviction policy", "policy victim selection")),
-        Template("ScanLruCache",
+        Template("ScanCache",
             Rung.ProblemMinimal,
             "Parallel arrays scanned for a key's recency and for the least recent entry.",
             Bound(StrategyDimension.Identity, "keys are int values", "integer keys"),
-            Bound(StrategyDimension.Storage, "plain key and value arrays with recency stamps", "plain arrays"),
+            Bound(StrategyDimension.Storage, "plain key, value and rank arrays, a rank being the last use", "plain arrays"),
             NotApplicable(StrategyDimension.Balance, "parallel arrays have no shape to balance"),
             Bound(StrategyDimension.Access, "a key is found by linear scan", "linear scan for key"),
-            Bound(StrategyDimension.Workspace, "two arrays hold keys and values", "two arrays"),
+            Bound(StrategyDimension.Workspace, "three arrays hold keys, values and ranks", "three arrays"),
             Bound(StrategyDimension.Execution, "scan for a use and evict the least recent", "scan for use and evict least recent")),
     ];
 
@@ -70,11 +70,11 @@ internal sealed class LruCacheDimensions() : FamilyDimensions(typeof(LruCacheCon
             Select(StrategyDimension.Access, "map lookup by key and policy update"),
             Select(StrategyDimension.Workspace, "hash map and policy structure"),
             Select(StrategyDimension.Execution, "policy victim selection")),
-        Configure("ScannedArrays", "ScanLruCache",
+        Configure("ScannedArrays", "ScanCache",
             Select(StrategyDimension.Identity, "integer keys"),
             Select(StrategyDimension.Storage, "plain arrays"),
             Select(StrategyDimension.Access, "linear scan for key"),
-            Select(StrategyDimension.Workspace, "two arrays"),
+            Select(StrategyDimension.Workspace, "three arrays"),
             Select(StrategyDimension.Execution, "scan for use and evict least recent")),
     ];
 }

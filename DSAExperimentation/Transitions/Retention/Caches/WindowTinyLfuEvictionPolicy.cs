@@ -107,7 +107,7 @@ public readonly struct WindowTinyLfuEvictionPolicy<TKey, TMain> : IVictimSequenc
         return victim;
     }
 
-    private sealed class Ledger(TMain main, int windowSize, CountMinSketch<TKey> uses, long usesPerHalving)
+    private sealed class Ledger(TMain main, int windowSize, FrequencySketch<TKey, LeastOfRows> uses, long usesPerHalving)
     {
         private long _counted;
 

@@ -22,7 +22,6 @@ public sealed class BoundedMonotonicWindow<Key, TOrder, TDeque> : IWindowAggrega
     where TOrder : struct, IWindowOrder<Key>
     where TDeque : IBoundedDeque<(int Position, Key Key)>
 {
-    private const string NotEmptyMessage = "The deque must start empty.";
     private const string FullMessage =
         "The deque is full: it must hold every entry a push leaves before the next eviction, the window's width plus one.";
 
@@ -35,10 +34,7 @@ public sealed class BoundedMonotonicWindow<Key, TOrder, TDeque> : IWindowAggrega
     {
         ArgumentNullException.ThrowIfNull(entries);
 
-        if (entries.Count != 0)
-        {
-            throw new ArgumentException(NotEmptyMessage, nameof(entries));
-        }
+        EmptyStart.Require(entries.Count, nameof(entries));
 
         _entries = entries;
     }

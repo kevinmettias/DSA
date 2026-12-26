@@ -328,7 +328,7 @@ Asked for by `SparseTable`.
 - `IMonoid<int>`: `LargestEnd`, `LukasiewiczTNorm5`, `MinimumTNorm5`, `ProductTNorm2`, `SubtreeSize`
 - `IMonoid<·>`: `Addition`, `BitwiseXor`, `CheckedInteger`, `GcdOperation`, `Maximum`, `Minimum`, `Multiplication`, `MultiplicativeCommutativeMonoid`, `MultiplicativeGroup`, `MultiplicativeMonoid`, `RangeAddSumOperation`, `RangeAssignMaxOperation`
 
-Asked for by `FenwickCombineAlgebra`, `FenwickPrefixAlgebra`, `MonoidCategory`, `PointAssignAsPointAdd`, `RowPointAddRangeQueries`, `RowRangeQueries`.
+Asked for by `FenwickCombineAlgebra`, `FenwickPrefixAlgebra`, `KeepChildTree`, `MonoidCategory`, `PointAssignAsPointAdd`, `RowPointAddRangeQueries`, `RowRangeQueries`, `SumWithChildren`.
 
 ## `IRoundedMonoid`
 
@@ -369,7 +369,7 @@ Asked for by `FoldedRange`, `ScanWindow`.
 - `IAbelianGroup<ValueTuple<·, ·>>`: `DirectProduct`, `GaussianExtension`, `GrothendieckGroup`
 - `IAbelianGroup<·>`: `Addition`, `BitwiseXor`, `CheckedInteger`, `MultiplicativeGroup`
 
-Asked for by `FenwickTree`, `MatrixFenwickTree`, `MatrixPrefixSums`, `MatrixScan`, `PrefixSums`, `RowFenwickTrees`, `RowPrefixSums`.
+Asked for by `AddDifferences`, `FenwickTree`, `MatrixFenwickTree`, `MatrixPrefixSums`, `MatrixScan`, `PrefixSums`, `RowFenwickTrees`, `RowPrefixSums`.
 
 ## `IGroup`
 
@@ -393,9 +393,9 @@ Asked for by `LawvereModels`.
 
 [Operations/Semirings](../../../DSAExperimentation/Operations/Semirings)
 
-- `IArithmetic<·>`: `FloatingPlusTimes`, `IntegerArithmetic`, `Operations/Semirings/Rings/Fields/FieldArithmetic<TField, Element>`
+- `IArithmetic<·>`: `FloatingPlusTimes`, `IntegerArithmetic`, `Operations/Semirings/Rings/Fields/FieldArithmetic<TField, Element>`, `OperatorArithmetic`
 
-Asked for by `Evaluation`, `StackProgram`.
+Asked for by `EightPointTransform`, `Evaluation`, `FourierByDefinition`, `FourierPair`, `HalvingInPlace`, `SixteenPointTransform`, `SplitTransform`, `StackProgram`, `TwoPointTransform`.
 
 ## `ICancellativeSemiring`
 
@@ -441,7 +441,7 @@ Asked for by `SemiringOrder`, `SemiringPathSearch`, `SemiringRelaxation`, `Tropi
 
 [Operations/Semirings](../../../DSAExperimentation/Operations/Semirings)
 
-- `ISemiringOperations<·>`: `CheckedMinPlus`, `FloatingMinPlus`, `FloatingPlusTimes`, `IntegerArithmetic`, `MaxMin`, `MaxTimes`, `MinPlus`, `Operations/Semirings/Rings/Fields/FieldArithmetic<TField, Element>`, `PlusTimes`, `RingSemiring`
+- `ISemiringOperations<·>`: `CheckedMinPlus`, `FloatingMinPlus`, `FloatingPlusTimes`, `IntegerArithmetic`, `MaxMin`, `MaxTimes`, `MinPlus`, `Operations/Semirings/Rings/Fields/FieldArithmetic<TField, Element>`, `OperatorArithmetic`, `PlusTimes`, `RingSemiring`
 
 Asked for by `SemiringProduct`, `TensorWeights`, `UnitEdges`, `UnitWeights`, `WeightedStep`.
 
@@ -684,10 +684,10 @@ Asked for by `KeyedPartitionReadings`.
 
 [Relations/Graphs](../../../DSAExperimentation/Relations/Graphs)
 
-- `IChildren<int>`: `BitRowChildren`, `BoundedTreeChildren`, `IndexRangeChildren`, `NeighborChildren`, `NumberedMoveChildren`, `OffsetChildren`, `PositionalChildren`, `RightToLeftBinaryChildren`
-- `IChildren<·>`: `ChildSlotsChildren`, `EdgeTargets`, `LinkedSuccessorsChildren`, `ListChildren`, `ReversedChildren`, `SparseArrayChildren`, `StateChildren`, `TermParts`, `TransitionChildren`, `TrieNodeChildren`
+- `IChildren<int>`: `BitRowChildren`, `BoundedTreeChildren`, `IndexRangeChildren`, `NeighborChildren`, `NumberedMoveChildren`, `OffsetChildren`, `ParentSlots`, `PositionalChildren`, `RightToLeftBinaryChildren`
+- `IChildren<·>`: `ChildSlotsChildren`, `EdgeTargets`, `LinkedSuccessorsChildren`, `ListChildren`, `ReversedChildren`, `RowResults`, `SparseArrayChildren`, `StateChildren`, `TermParts`, `TransitionChildren`, `TrieNodeChildren`
 
-Asked for by `AllRootToLeafPaths`, `BidirectionalDistance`, `BipartiteCheck`, `BoundedDepthFirstWalk`, `BoundedReduce`, `BoundedTreeSuccessors`, `BreadthFirstDistances`, `BreadthFirstPath`, `BreadthFirstReduceOrder`, `BreadthFirstTraversal`, `BreadthFirstWalk`, `BridgesAndArticulationPoints`, `CheckedFold`, `CompressedPredecessors`, `ConnectedComponents`, `CountedStepEdges`, `CountedSteps`, `CycleContraction`, `DagFold`, `DepthFirstReduceOrder`, `DepthFirstTraversal`, `DepthFirstWalk`, `EdgeUnions`, `FewestSteps`, `FoldIteration`, `FoldRecurrence`, `FoldRecursion`, `GraphEccentricity`, `GraphLaplacian`, `GraphPathCategory`, `HomotopyGroups`, `HopDistanceReadings`, `IBinaryTree`, `IChildOrder`, `IDagSuccessors`, `IDagTopology`, `IFoldEvaluationStrategy`, `IFrameCursor`, `IGraphTopology`, `IPredecessors`, `IReduceOrderStrategy`, `IRightToLeftBinaryTree`, `IRightToLeftTree`, `ISuccessors`, `ITreeSuccessors`, `ITreeTopology`, `InOrderReduceOrder`, `IndexedFrameCursor`, `IterativeFoldEvaluation`, `LevelGroupedBreadthFirstTraversal`, `LowestCommonAncestor`, `MaterializedFrameCursor`, `NaturalChildOrder`, `OrderedFrameCursor`, `PositionalDagSuccessors`, `PositionalGraphSuccessors`, `RecurrenceFold`, `RecursiveFoldEvaluation`, `Reduce`, `RetrogradeAnalysis`, `ReverseChildOrder`, `ReversedSuccessors`, `RightToLeftBinaryTreeViews`, `ScannedPredecessors`, `StaticDagSuccessors`, `StaticGraphSuccessors`, `StaticTreeSuccessors`, `StronglyConnectedComponents`, `SuccessorsAsPredecessors`, `TopDownTraversal`, `TopDownWalk`, `TopologicalSort`, `TreeFoldRecursion`, `TreeFold`, `TreeMetrics`, `UnitEdges`, `UnitWeights`.
+Asked for by `AllRootToLeafPaths`, `BidirectionalDistance`, `BipartiteCheck`, `BoundedDepthFirstWalk`, `BoundedReduce`, `BoundedTreeSuccessors`, `BreadthFirstDistances`, `BreadthFirstPath`, `BreadthFirstReduceOrder`, `BreadthFirstTraversal`, `BreadthFirstWalk`, `BridgesAndArticulationPoints`, `CheckedFold`, `CompressedPredecessors`, `ConnectedComponents`, `CountedStepEdges`, `CountedSteps`, `CycleContraction`, `DagFold`, `DepthFirstReduceOrder`, `DepthFirstTraversal`, `DepthFirstWalk`, `EdgeUnions`, `FewestSteps`, `FoldIteration`, `FoldRecurrence`, `FoldRecursion`, `GraphEccentricity`, `GraphLaplacian`, `GraphPathCategory`, `HomotopyGroups`, `HopDistanceReadings`, `IBinaryTree`, `IChildOrder`, `IDagSuccessors`, `IDagTopology`, `IFoldEvaluationStrategy`, `IFrameCursor`, `IGraphTopology`, `IOnlineOrder`, `IPredecessors`, `IReduceOrderStrategy`, `IRightToLeftBinaryTree`, `IRightToLeftTree`, `ISuccessors`, `ITreeSuccessors`, `ITreeTopology`, `InOrderReduceOrder`, `IndexedFrameCursor`, `IterativeFoldEvaluation`, `LevelGroupedBreadthFirstTraversal`, `LowestCommonAncestor`, `MaterializedFrameCursor`, `NaturalChildOrder`, `OrderedFrameCursor`, `PositionalDagSuccessors`, `PositionalGraphSuccessors`, `RecurrenceFold`, `RecursiveFoldEvaluation`, `Reduce`, `ResortedOrder`, `RetrogradeAnalysis`, `ReverseChildOrder`, `ReversedSuccessors`, `RightToLeftBinaryTreeViews`, `ScannedPredecessors`, `ShiftedOrder`, `StaticDagSuccessors`, `StaticGraphSuccessors`, `StaticTreeSuccessors`, `StronglyConnectedComponents`, `SuccessorsAsPredecessors`, `TopDownTraversal`, `TopDownWalk`, `TopologicalSort`, `TreeFoldRecursion`, `TreeFold`, `TreeMetrics`, `UnitEdges`, `UnitWeights`.
 
 ## `IDenseVertices`
 
@@ -711,6 +711,7 @@ Asked for by `AllPairsShortestPaths`, `BellmanFord`, `DenseDistanceMatrix`, `Edg
 [Relations/Graphs](../../../DSAExperimentation/Relations/Graphs)
 
 - `ISuccessors<int, ChildSlotsChildren<int, BinaryTreeFormSlots<·>>>`: `BinaryTreeFormDagSuccessors`, `BinaryTreeFormSuccessors`, `BinaryTreeFormTreeSuccessors`
+- `ISuccessors<int, ListChildren<int>>`: `DagRows`, `DynkinDiagram`
 - `ISuccessors<int, OffsetChildren>`: `AdjacencyArraySuccessors`, `CompressedSuccessors`, `FenwickQueryTreeSuccessors`, `FenwickUpdateTreeSuccessors`, `HeapArraySuccessors`, `ParentArraySuccessors`, `SegmentTreeSuccessors`, `SortedEdgeSuccessors`
 - `ISuccessors<int, ReversedChildren<int, PositionalChildren>>`: `PositionalDagAsRightToLeftBinaryTree`, `PositionalGraphAsRightToLeftBinaryTree`, `PositionalRightToLeftBinaryTree`
 - `ISuccessors<int, ·>`: `BoundedTreeSuccessors`, `PositionalDagSuccessors`, `PositionalGraphSuccessors`
@@ -719,7 +720,7 @@ Asked for by `AllPairsShortestPaths`, `BellmanFord`, `DenseDistanceMatrix`, `Edg
 - `ISuccessors<·, ListChildren<·>>`: `CayleySuccessors`, `ListedSuccessors`
 - `ISuccessors<·, ·>`: `StaticDagSuccessors`, `StaticGraphSuccessors`, `StaticTreeSuccessors`
 
-Asked for by `BidirectionalDistance`, `BipartiteCheck`, `BoundedDepthFirstWalk`, `BreadthFirstDistances`, `BreadthFirstPath`, `BreadthFirstReduceOrder`, `BreadthFirstWalk`, `BridgesAndArticulationPoints`, `CarriedFrameCursor`, `CheckedFold`, `CompressedPredecessors`, `ConnectedComponents`, `CountedSteps`, `CycleContraction`, `DepthFirstReduceOrder`, `DepthFirstWalk`, `EdgeUnions`, `FewestSteps`, `FoldIteration`, `FoldRecurrence`, `FoldRecursion`, `GraphEccentricity`, `GraphLaplacian`, `GraphPathCategory`, `HeapByTopology`, `HopDistanceReadings`, `IFrameCursor`, `IReduceOrderStrategy`, `InOrderReduceOrder`, `IndexedFrameCursor`, `MaterializedFrameCursor`, `OrderedFrameCursor`, `ResumedFrameCursor`, `ReversedSuccessors`, `ScannedPredecessors`, `StronglyConnectedComponents`, `SuccessorsAsPredecessors`, `TopDownWalk`, `TopologicalSort`, `UnitWeights`.
+Asked for by `BidirectionalDistance`, `BipartiteCheck`, `BoundedDepthFirstWalk`, `BreadthFirstDistances`, `BreadthFirstPath`, `BreadthFirstReduceOrder`, `BreadthFirstWalk`, `BridgesAndArticulationPoints`, `CarriedFrameCursor`, `CheckedFold`, `CompressedPredecessors`, `ConnectedComponents`, `CountedSteps`, `CycleContraction`, `DepthFirstReduceOrder`, `DepthFirstWalk`, `EdgeUnions`, `FewestSteps`, `FoldIteration`, `FoldRecurrence`, `FoldRecursion`, `GraphEccentricity`, `GraphLaplacian`, `GraphPathCategory`, `HeapByTopology`, `HopDistanceReadings`, `IFrameCursor`, `IOnlineOrder`, `IReduceOrderStrategy`, `InOrderReduceOrder`, `IndexedFrameCursor`, `MaterializedFrameCursor`, `OrderedFrameCursor`, `ResortedOrder`, `ResumedFrameCursor`, `ReversedSuccessors`, `ScannedPredecessors`, `ShiftedOrder`, `StronglyConnectedComponents`, `SuccessorsAsPredecessors`, `TopDownWalk`, `TopologicalSort`, `UnitWeights`.
 
 ## `ITrySuccessor`
 
@@ -758,6 +759,28 @@ Asked for by `DenseWeights`, `MatrixProduct`, `MatrixRow`, `StandardModel`, `Wei
 - `IDagSuccessors<·, ·>`: `StaticDagSuccessors`, `StaticTreeSuccessors`
 
 Asked for by `DagFold`, `RecurrenceFold`.
+
+## `IMaintainedFold`
+
+[Relations/Graphs/Acyclic/Folding/Maintenance](../../../DSAExperimentation/Relations/Graphs/Acyclic/Folding/Maintenance)
+
+- `IMaintainedFold<·>`: `MaintainedFold`, `RecomputedFold`
+
+## `IRepairSchedule`
+
+[Relations/Graphs/Acyclic/Folding/Maintenance](../../../DSAExperimentation/Relations/Graphs/Acyclic/Folding/Maintenance)
+
+- `IRepairSchedule`: `PullOnDemand`, `PushInOrder`
+
+Asked for by `MaintainedFold`.
+
+## `IVertexRepair`
+
+[Relations/Graphs/Acyclic/Folding/Maintenance](../../../DSAExperimentation/Relations/Graphs/Acyclic/Folding/Maintenance)
+
+- `IVertexRepair<·>`: `AddDifferences`, `KeepChildTree`, `RecombineChildren`
+
+Asked for by `MaintainedFold`.
 
 ## `IChainAlgebra`
 
@@ -953,6 +976,14 @@ Asked for by `ArithmeticRewriter`.
 
 Asked for by `AlphabetSlotsEnumerator`, `AlphabetSlots`.
 
+## `IOnlineOrder`
+
+[Relations/Graphs/Acyclic/Orderings](../../../DSAExperimentation/Relations/Graphs/Acyclic/Orderings)
+
+- `IOnlineOrder`: `ResortedOrder`, `ShiftedOrder`
+
+Asked for by `EditableDag`.
+
 ## `IReadyFrontier`
 
 [Relations/Graphs/Acyclic/Orderings](../../../DSAExperimentation/Relations/Graphs/Acyclic/Orderings)
@@ -1002,7 +1033,7 @@ Asked for by `MinCut`.
 
 - `IFoldAlgebra<·, int>`: `HeightAlgebra`, `SizeAlgebra`
 
-Asked for by `CheckedFold`, `DagFold`, `FoldIteration`, `FoldRecurrence`, `FoldRecursion`, `IFoldEvaluationStrategy`, `IterativeFoldEvaluation`, `RecurrenceFold`, `RecursiveFoldEvaluation`, `TermRecursion`, `TreeFoldRecursion`, `TreeFold`.
+Asked for by `CheckedFold`, `DagFold`, `FoldIteration`, `FoldRecurrence`, `FoldRecursion`, `IFoldEvaluationStrategy`, `IterativeFoldEvaluation`, `RecombineChildren`, `RecomputedFold`, `RecurrenceFold`, `RecursiveFoldEvaluation`, `TermRecursion`, `TreeFoldRecursion`, `TreeFold`.
 
 ## `IFoldMemo`
 
@@ -1466,6 +1497,22 @@ Asked for by `ExactLinearSystem`, `FirstPivot`, `GaussianElimination`.
 - `IPivotRule<·>`: `FirstPivot`, `LargestPivot`, `LargestRemainingPivot`
 
 Asked for by `GaussianElimination`.
+
+## `IFixedFourierTransform`
+
+[Transformations/LinearMaps/Fourier](../../../DSAExperimentation/Transformations/LinearMaps/Fourier)
+
+- `IFixedFourierTransform<·>`: `EightPointTransform`, `SixteenPointTransform`, `TwoPointTransform`
+
+Asked for by `SplitTransform`.
+
+## `IFourierTransform`
+
+[Transformations/LinearMaps/Fourier](../../../DSAExperimentation/Transformations/LinearMaps/Fourier)
+
+- `IFourierTransform<·>`: `EightPointTransform`, `FourierByDefinition`, `HalvingInPlace`, `SixteenPointTransform`, `SplitTransform`, `TwoPointTransform`
+
+Asked for by `FastFourierTransform`, `FiniteFourier`, `FourierPair`.
 
 ## `IWindow`
 

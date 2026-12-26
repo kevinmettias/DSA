@@ -1,3 +1,4 @@
+using DSAExperimentation.Products.Sequences;
 using DSAExperimentation.Transitions.Scheduling.Deadlines;
 
 namespace DSAExperimentation.Transitions.Retention.Expiry;
@@ -15,8 +16,6 @@ public sealed class QueueExpirySet<TKey, TLives> : IExpiringSet<TKey>
     where TKey : notnull
     where TLives : class, IDeadlineQueue<TKey>
 {
-    private const string NotEmptyMessage = "The deadline queue must start empty.";
-
     private readonly TimedEntries<TKey, bool, TLives> _entries;
 
     /// <summary>Creates an empty set whose keys each live a fixed time, their lives queued in an empty deadline queue.</summary>
@@ -29,10 +28,7 @@ public sealed class QueueExpirySet<TKey, TLives> : IExpiringSet<TKey>
         ArgumentOutOfRangeException.ThrowIfLessThan(timeToLive, 1);
         ArgumentNullException.ThrowIfNull(lives);
 
-        if (lives.Count != 0)
-        {
-            throw new ArgumentException(NotEmptyMessage, nameof(lives));
-        }
+        EmptyStart.Require(lives.Count, nameof(lives));
 
         _entries = new(timeToLive, lives);
     }

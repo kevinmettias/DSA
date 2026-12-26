@@ -1,3 +1,4 @@
+using DSAExperimentation.Products.Sequences;
 using DSAExperimentation.Relations.Orders.PriorityQueues;
 using DSAExperimentation.Relations.Orders.PriorityQueues.Indexed;
 
@@ -15,8 +16,6 @@ public sealed class IndexedExpirySet<TKey, TLives> : IExpiringSet<TKey>
     where TKey : notnull
     where TLives : class, IIndexedPriorityQueue<TKey, int, MinHeapOrder<int>>
 {
-    private const string NotEmptyMessage = "The queue of lives must start empty.";
-
     private readonly TLives _lives;
     private readonly int _timeToLive;
     private ForwardTime _time = new();
@@ -31,10 +30,7 @@ public sealed class IndexedExpirySet<TKey, TLives> : IExpiringSet<TKey>
         ArgumentOutOfRangeException.ThrowIfLessThan(timeToLive, 1);
         ArgumentNullException.ThrowIfNull(lives);
 
-        if (lives.Count != 0)
-        {
-            throw new ArgumentException(NotEmptyMessage, nameof(lives));
-        }
+        EmptyStart.Require(lives.Count, nameof(lives));
 
         (_timeToLive, _lives) = (timeToLive, lives);
     }

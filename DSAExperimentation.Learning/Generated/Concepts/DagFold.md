@@ -140,9 +140,75 @@ which guarantee it assumes and why the input supplies it.
 
 - Declared: [Memoized recurrence](MemoizedRecurrence.md) represents [DAG fold](DagFold.md) — DSAExperimentation/Recursion/Recurrences/Memoizer.cs
 
+### requires
+
+- Declared: [Maintained fold](MaintainedFold.md) requires [DAG fold](DagFold.md) — DSAExperimentation/Relations/Graphs/Acyclic/Folding/Maintenance/MaintainedFold.cs
+
 Every edge between concepts: [the concept graph](../Relationships/README.md).
 
 ## Specialization records
+
+### Specialization: DAG fold to Maintained fold
+
+- from: DAG fold
+- to: Maintained fold
+- kind: alternative implementation
+- implementations realizing DAG fold: `DSAExperimentation.Relations.Graphs.Acyclic.Folding.DagFold`, `DSAExperimentation.Relations.Graphs.Acyclic.Folding.Maintenance.RecomputedFold`2`
+- implementations realizing Maintained fold: `DSAExperimentation.Relations.Graphs.Acyclic.Folding.Maintenance.MaintainedFold`3`
+- evidence: DSAExperimentation.Benchmarks.StrategySwaps.FoldMaintenanceBenchmarks
+
+### The guarantee added
+
+Whoever changes the graph does it through the graph: every changed row is told, and every changed own
+value is reported with `Refresh`. A result can therefore be kept until something below it is reported.
+
+### The state and operations removed
+
+The walk over everything below the asked vertex, and the memo that is thrown away after each question.
+In their place come the results of all vertices, the parents by slot, and the order of the graph.
+
+### The proof obligation
+
+After any sequence of changes, a result that is given out equals what `DagFold` gives for the graph as it
+is. `MaintainedFoldContractTests` states it for each way of keeping results, over random edits.
+
+### What fails when the guarantee is false
+
+A value that changes unreported stays in every result above it. Nothing notices, because the fold never
+looks at what it was not told about.
+
+### The complexity changed
+
+From O(V + E) for each question to the size of what the changes since the last question reach. Over a
+balanced tree that is one path; over a chain changed at its end it is everything, and nothing is gained.
+
+### The specialization mechanism
+
+Another way of answering the same question, chosen by three type arguments: the result, the repair and
+the schedule.
+
+### How each property is realized
+
+The order of repair by the graph's kept places; the early end by a comparer; the work at one vertex by a
+static policy whose law is a constraint on its type argument.
+
+### The abstractions eliminated
+
+None: the algebra of the DAG fold is used as it is by `RecombineChildren`, and `RecomputedFold` calls the
+DAG fold itself.
+
+### The replaced contract
+
+`IMaintainedFold.ResultAt` answers what `DagFold.Fold` answers for the present graph and the same vertex.
+
+### The dimensions bound and left open
+
+Bound: the graph, which is an `EditableDag`, and the vertices, which are dense numbers. Left open: the
+algebra, the repair, the schedule, the order's upkeep, and when two results count as the same.
+
+### The resource change
+
+O(V + E) memory that stays, for results, parents and places, in exchange for the walk at each question.
 
 ### Specialization: DAG fold to Memoized recurrence
 
@@ -397,10 +463,17 @@ strategies whose code reaches it, or both.
 
 - `DSAExperimentation.Recursion.Recurrences.RecurrenceFold` — reached by 0 enrolled strategies (derived)
 - `DSAExperimentation.Relations.Graphs.Acyclic.Folding.DagFold` — reached by 2 enrolled strategies (derived)
+- `DSAExperimentation.Relations.Graphs.Acyclic.Folding.Maintenance.RecomputedFold`2` — reached by 0 enrolled strategies (derived)
 
 ## Experiments
 
 - `DSAExperimentation.Benchmarks.ProblemSolutions.ClimbingStairsBenchmarks.MemoizedRecurrence` benchmarked against `DSAExperimentation.Benchmarks.ProblemSolutions.ClimbingStairsBenchmarks.IterativeRollingTotals`: no measured row
+- `DSAExperimentation.Benchmarks.StrategySwaps.FoldMaintenanceBenchmarks.PulledAndRecombined` benchmarked against `DSAExperimentation.Benchmarks.StrategySwaps.FoldMaintenanceBenchmarks.Recomputed`: no measured row
+- `DSAExperimentation.Benchmarks.StrategySwaps.FoldMaintenanceBenchmarks.PulledAsDifferences` benchmarked against `DSAExperimentation.Benchmarks.StrategySwaps.FoldMaintenanceBenchmarks.Recomputed`: no measured row
+- `DSAExperimentation.Benchmarks.StrategySwaps.FoldMaintenanceBenchmarks.PulledThroughChildTrees` benchmarked against `DSAExperimentation.Benchmarks.StrategySwaps.FoldMaintenanceBenchmarks.Recomputed`: no measured row
+- `DSAExperimentation.Benchmarks.StrategySwaps.FoldMaintenanceBenchmarks.PushedAndRecombined` benchmarked against `DSAExperimentation.Benchmarks.StrategySwaps.FoldMaintenanceBenchmarks.Recomputed`: no measured row
+- `DSAExperimentation.Benchmarks.StrategySwaps.FoldMaintenanceBenchmarks.PushedAsDifferences` benchmarked against `DSAExperimentation.Benchmarks.StrategySwaps.FoldMaintenanceBenchmarks.Recomputed`: no measured row
+- `DSAExperimentation.Benchmarks.StrategySwaps.FoldMaintenanceBenchmarks.PushedThroughChildTrees` benchmarked against `DSAExperimentation.Benchmarks.StrategySwaps.FoldMaintenanceBenchmarks.Recomputed`: no measured row
 - `DSAExperimentation.Benchmarks.StrategySwaps.FoldTierBenchmarks.DagTier` benchmarked against `DSAExperimentation.Benchmarks.StrategySwaps.FoldTierBenchmarks.TreeTier`: measured 2026-10-03 (baseline.tsv)
 - `DSAExperimentation.Benchmarks.StrategySwaps.FoldTierBenchmarks.GraphTier` benchmarked against `DSAExperimentation.Benchmarks.StrategySwaps.FoldTierBenchmarks.TreeTier`: measured 2026-10-03 (baseline.tsv)
 - `DSAExperimentation.Benchmarks.StrategySwaps.SkewedFoldTierBenchmarks.DagTier` benchmarked against `DSAExperimentation.Benchmarks.StrategySwaps.SkewedFoldTierBenchmarks.TreeTier`: no measured row
@@ -409,6 +482,7 @@ strategies whose code reaches it, or both.
 ## Evidence
 
 - [ClimbingStairsBenchmarks](../Evidence/README.md#climbingstairsbenchmarks) — no declared experiment family; benchmark arms: `IterativeRollingTotals`, `MemoizedRecurrence`; workload dimensions: `StepCount`: 10, 25, 40; measured rows: none in baseline.tsv; architecture evidence: none.
+- [FoldMaintenanceBenchmarks](../Evidence/README.md#foldmaintenancebenchmarks) — declared by `DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations`; benchmarked configurations: `Recomputed`, `PushedAndRecombined`, `PushedAsDifferences`, `PushedThroughChildTrees`, `PulledAndRecombined`, `PulledAsDifferences`, `PulledThroughChildTrees`; benchmark arms: `Recomputed`, `PushedAndRecombined`, `PushedAsDifferences`, `PushedThroughChildTrees`, `PulledAndRecombined`, `PulledAsDifferences`, `PulledThroughChildTrees`; workload dimensions: `Shape`: Tree, Hub, Forest; measured rows: none in baseline.tsv; architecture evidence: none.
 - [FoldTierBenchmarks](../Evidence/README.md#foldtierbenchmarks) — declared by `DSAExperimentation.Experiments.Families.Folding.FoldTierConfigurations`; benchmarked configurations: `TreeTier`, `DagTier`, `GraphTier`; benchmark arms: `TreeTier`, `DagTier`, `GraphTier`; workload dimensions: `NodeCount`: 10000, 200000; measured rows: 6 in baseline.tsv; architecture evidence: 1 section(s).
 - [SkewedFoldTierBenchmarks](../Evidence/README.md#skewedfoldtierbenchmarks) — declared by `DSAExperimentation.Experiments.Families.Folding.FoldTierConfigurations`; benchmarked configurations: `TreeTier`, `DagTier`, `GraphTier`; benchmark arms: `TreeTier`, `DagTier`, `GraphTier`; workload dimensions: `NodeCount`: 1000, 3000; measured rows: none in baseline.tsv; architecture evidence: none.
 

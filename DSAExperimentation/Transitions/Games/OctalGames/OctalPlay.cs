@@ -20,7 +20,7 @@ public static class OctalPlay<TCode>
     /// <param name="numbers">The game's Grundy numbers.</param>
     /// <param name="move">The winning move, the first in heap and option order; default when there is none.</param>
     /// <returns>Whether the player to move wins: whether the position's nim-sum is not zero.</returns>
-    public static bool TryFindWinningMove(ReadOnlySpan<int> heaps, OctalGrundyTable<TCode> numbers, out OctalMove move)
+    public static bool TryFindWinningMove(ReadOnlySpan<int> heaps, HeapGrundyTable<OctalHeapMoves<TCode>> numbers, out OctalMove move)
     {
         var sum = numbers.NumberOf(heaps);
         move = default;
@@ -46,14 +46,14 @@ public static class OctalPlay<TCode>
     }
 
     // A heap's first option worth the target, which exists for every target below the heap's number.
-    private static OctalOption OptionWorth(int heap, int target, OctalGrundyTable<TCode> numbers)
+    private static OctalOption OptionWorth(int heap, int target, HeapGrundyTable<OctalHeapMoves<TCode>> numbers)
     {
         var options = new List<OctalOption>();
         OctalGame<TCode>.AddOptions(heap, options);
 
         foreach (var option in options)
         {
-            if (numbers.NumberOf(option) == target)
+            if (numbers.NumberOf([option.Smaller, option.Larger]) == target)
             {
                 return option;
             }

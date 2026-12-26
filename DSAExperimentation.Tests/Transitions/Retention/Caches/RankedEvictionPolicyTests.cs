@@ -3,10 +3,10 @@ using DSAExperimentation.Transitions.Retention.Caches;
 
 namespace DSAExperimentation.Tests.Transitions.Retention.Caches;
 
-// The ranked policy on its own: the victim is the key under the least (count, tick) rank, a use reranks a key one
-// count higher, a removed key's rank leaves the set, and a policy holding no rank refuses to name a key. The contract
+// The ranked policy on its own, ranking by uses: the victim is the key under the least (count, tick) rank, a use reranks
+// a key one count higher, a removed key's rank leaves the set, and a policy holding no rank refuses to name a key. The contract
 // and lifecycle suites hold it inside the cache.
-public sealed partial class RankedLfuPolicyTests
+public sealed partial class RankedEvictionPolicyTests
 {
     [Fact]
     public void SelectVictim_EqualCounts_IsTheLeastRecent() => Assert.Equal(1, Inserted(new(), 1, 2).SelectVictim(newcomer: 100));
@@ -45,7 +45,7 @@ public sealed partial class RankedLfuPolicyTests
 
     [Fact]
     public void SelectVictim_NoKeyHeld_IsRefused() =>
-        Assert.Throws<InvalidOperationException>(() => new RankedLfuPolicy<int, AvlTree<(long Count, long Tick)>>(new()).SelectVictim(newcomer: 100));
+        Assert.Throws<InvalidOperationException>(() => new RankedEvictionPolicy<int, (long Count, long Tick), AvlTree<(long Count, long Tick)>, UseCount>(new()).SelectVictim(newcomer: 100));
 
     [Fact]
     public void Constructor_ASetHoldingARank_Throws()
@@ -53,12 +53,12 @@ public sealed partial class RankedLfuPolicyTests
         var ranks = new AvlTree<(long Count, long Tick)>();
         ranks.Insert((1, 0));
 
-        Assert.Throws<ArgumentException>(() => new RankedLfuPolicy<int, AvlTree<(long Count, long Tick)>>(ranks));
+        Assert.Throws<ArgumentException>(() => new RankedEvictionPolicy<int, (long Count, long Tick), AvlTree<(long Count, long Tick)>, UseCount>(ranks));
     }
 
-    private static RankedLfuPolicy<int, AvlTree<(long Count, long Tick)>> Inserted(AvlTree<(long Count, long Tick)> ranks, params int[] keys)
+    private static RankedEvictionPolicy<int, (long Count, long Tick), AvlTree<(long Count, long Tick)>, UseCount> Inserted(AvlTree<(long Count, long Tick)> ranks, params int[] keys)
     {
-        var policy = new RankedLfuPolicy<int, AvlTree<(long Count, long Tick)>>(ranks);
+        var policy = new RankedEvictionPolicy<int, (long Count, long Tick), AvlTree<(long Count, long Tick)>, UseCount>(ranks);
 
         foreach (var key in keys)
         {

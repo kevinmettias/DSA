@@ -21,6 +21,12 @@ public sealed class PolicyCacheLifecycleTests
         => AssertFollowsModel(new PolicyCache<int, int, FifoEvictionPolicy<int>>(Capacity, new()), new FifoModel());
 
     [Fact]
+    public void RankedFifo_UnderRandomSetsReadsAndRemovals_EvictsAsTheInsertionOrderModel()
+        => AssertFollowsModel(
+            new PolicyCache<int, int, RankedEvictionPolicy<int, long, AvlTree<long>, Arrival>>(Capacity, new(new AvlTree<long>())),
+            new FifoModel());
+
+    [Fact]
     public void Mru_UnderRandomSetsReadsAndRemovals_EvictsAsTheRecencyModel()
         => AssertFollowsModel(new PolicyCache<int, int, MruEvictionPolicy<int>>(Capacity, new()), new MruModel());
 
@@ -30,7 +36,7 @@ public sealed class PolicyCacheLifecycleTests
 
     [Fact]
     public void StampedLru_UnderRandomSetsReadsAndRemovals_EvictsAsTheRecencyModel()
-        => AssertFollowsModel(new PolicyCache<int, int, StampedLruPolicy<int, AvlTree<long>>>(Capacity, new(new AvlTree<long>())), new LruModel());
+        => AssertFollowsModel(new PolicyCache<int, int, RankedEvictionPolicy<int, long, AvlTree<long>, LastUse>>(Capacity, new(new AvlTree<long>())), new LruModel());
 
     [Fact]
     public void BucketLfu_UnderRandomSetsReadsAndRemovals_EvictsAsTheFrequencyModel()
@@ -39,7 +45,7 @@ public sealed class PolicyCacheLifecycleTests
     [Fact]
     public void RankedLfu_UnderRandomSetsReadsAndRemovals_EvictsAsTheFrequencyModel()
         => AssertFollowsModel(
-            new PolicyCache<int, int, RankedLfuPolicy<int, AvlTree<(long Count, long Tick)>>>(Capacity, new(new AvlTree<(long Count, long Tick)>())),
+            new PolicyCache<int, int, RankedEvictionPolicy<int, (long Count, long Tick), AvlTree<(long Count, long Tick)>, UseCount>>(Capacity, new(new AvlTree<(long Count, long Tick)>())),
             new LfuModel());
 
     [Fact]
@@ -89,9 +95,9 @@ public sealed class PolicyCacheLifecycleTests
         AssertForgetsRemovedKeys(new FifoEvictionPolicy<int>());
         AssertForgetsRemovedKeys(new MruEvictionPolicy<int>());
         AssertForgetsRemovedKeys(new LruEvictionPolicy<int>());
-        AssertForgetsRemovedKeys(new StampedLruPolicy<int, AvlTree<long>>(new AvlTree<long>()));
+        AssertForgetsRemovedKeys(new RankedEvictionPolicy<int, long, AvlTree<long>, LastUse>(new AvlTree<long>()));
         AssertForgetsRemovedKeys(new LfuEvictionPolicy<int>());
-        AssertForgetsRemovedKeys(new RankedLfuPolicy<int, AvlTree<(long Count, long Tick)>>(new AvlTree<(long Count, long Tick)>()));
+        AssertForgetsRemovedKeys(new RankedEvictionPolicy<int, (long Count, long Tick), AvlTree<(long Count, long Tick)>, UseCount>(new AvlTree<(long Count, long Tick)>()));
         AssertForgetsRemovedKeys(new RandomEvictionPolicy<int>(new Random(Seed)));
     }
 

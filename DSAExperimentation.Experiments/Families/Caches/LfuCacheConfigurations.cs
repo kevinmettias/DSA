@@ -31,7 +31,7 @@ public static class LfuCacheConfigurations
     /// <returns>An empty cache.</returns>
     [Configuration("RanksInAvlTree", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Measured, Benchmarked = true,
         MeasuredRun = "run 34", MeasuredStanding = MeasurementStanding.Established, MeasuredMetrics = MeasurementMetric.ExecutionTime | MeasurementMetric.AllocatedBytes)]
-    public static PolicyCache<int, int, RankedLfuPolicy<int, AvlTree<(long Count, long Tick)>>> RanksInAvlTree(int capacity) =>
+    public static PolicyCache<int, int, RankedEvictionPolicy<int, (long Count, long Tick), AvlTree<(long Count, long Tick)>, UseCount>> RanksInAvlTree(int capacity) =>
         new(capacity, new(new AvlTree<(long Count, long Tick)>()));
 
     /// <summary>The policy cache over ranks in the skip list.</summary>
@@ -40,7 +40,7 @@ public static class LfuCacheConfigurations
     /// <returns>An empty cache.</returns>
     [Configuration("RanksInSkipList", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Measured, Benchmarked = true,
         MeasuredRun = "run 34", MeasuredStanding = MeasurementStanding.Established, MeasuredMetrics = MeasurementMetric.ExecutionTime | MeasurementMetric.AllocatedBytes)]
-    public static PolicyCache<int, int, RankedLfuPolicy<int, SkipList<(long Count, long Tick)>>> RanksInSkipList(int capacity, Random towers) =>
+    public static PolicyCache<int, int, RankedEvictionPolicy<int, (long Count, long Tick), SkipList<(long Count, long Tick)>, UseCount>> RanksInSkipList(int capacity, Random towers) =>
         new(capacity, new(new SkipList<(long Count, long Tick)>(towers)));
 
     /// <summary>The scanned arrays.</summary>
@@ -48,5 +48,5 @@ public static class LfuCacheConfigurations
     /// <returns>An empty cache.</returns>
     [Configuration("ScannedArrays", Rung.ProblemMinimal, ConfigurationRole.ProblemMinimal, ConfigurationStatus.Measured, Benchmarked = true,
         MeasuredRun = "run 34", MeasuredStanding = MeasurementStanding.Established, MeasuredMetrics = MeasurementMetric.ExecutionTime | MeasurementMetric.AllocatedBytes)]
-    public static ScanLfuCache<int, int> ScannedArrays(int capacity) => new(capacity);
+    public static ScanCache<int, int, (long Count, long Tick), UseCount> ScannedArrays(int capacity) => new(capacity);
 }

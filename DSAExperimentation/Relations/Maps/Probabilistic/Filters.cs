@@ -26,35 +26,28 @@ public sealed class BloomFilter<TItem> : IMembershipFilter<TItem>
     /// <inheritdoc/>
     public void Add(TItem item)
     {
-        foreach (var position in Positions(item))
+        var probes = ProbeSequence.Of(item);
+
+        for (var probe = 0; probe < _hashCount; probe++)
         {
-            _bits[position] = true;
+            _bits[probes.At(probe, _bits.Length)] = true;
         }
     }
 
     /// <inheritdoc/>
     public bool MightContain(TItem item)
     {
-        foreach (var position in Positions(item))
+        var probes = ProbeSequence.Of(item);
+
+        for (var probe = 0; probe < _hashCount; probe++)
         {
-            if (!_bits[position])
+            if (!_bits[probes.At(probe, _bits.Length)])
             {
                 return false;
             }
         }
 
         return true;
-    }
-
-    private IEnumerable<int> Positions(TItem item)
-    {
-        var first = StableHash.Of(item);
-        var second = StableHash.Secondary(item);
-
-        for (var index = 0; index < _hashCount; index++)
-        {
-            yield return (int)((first + ((uint)index * second)) % (uint)_bits.Length);
-        }
     }
 }
 
@@ -82,18 +75,22 @@ public sealed class CountingBloomFilter<TItem> : IMembershipFilter<TItem>
     /// <inheritdoc/>
     public void Add(TItem item)
     {
-        foreach (var position in Positions(item))
+        var probes = ProbeSequence.Of(item);
+
+        for (var probe = 0; probe < _hashCount; probe++)
         {
-            _counts[position]++;
+            _counts[probes.At(probe, _counts.Length)]++;
         }
     }
 
     /// <inheritdoc/>
     public bool MightContain(TItem item)
     {
-        foreach (var position in Positions(item))
+        var probes = ProbeSequence.Of(item);
+
+        for (var probe = 0; probe < _hashCount; probe++)
         {
-            if (_counts[position] == 0)
+            if (_counts[probes.At(probe, _counts.Length)] == 0)
             {
                 return false;
             }
@@ -106,23 +103,12 @@ public sealed class CountingBloomFilter<TItem> : IMembershipFilter<TItem>
     /// <param name="item">The item to remove.</param>
     public void Remove(TItem item)
     {
-        foreach (var position in Positions(item))
-        {
-            if (_counts[position] > 0)
-            {
-                _counts[position]--;
-            }
-        }
-    }
+        var probes = ProbeSequence.Of(item);
 
-    private IEnumerable<int> Positions(TItem item)
-    {
-        var first = StableHash.Of(item);
-        var second = StableHash.Secondary(item);
-
-        for (var index = 0; index < _hashCount; index++)
+        for (var probe = 0; probe < _hashCount; probe++)
         {
-            yield return (int)((first + ((uint)index * second)) % (uint)_counts.Length);
+            ref var count = ref _counts[probes.At(probe, _counts.Length)];
+            count = Math.Max(0, count - 1);
         }
     }
 }

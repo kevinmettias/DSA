@@ -12,7 +12,7 @@ public static class HornerRule
     /// <param name="point">The point.</param>
     /// <returns>The Add of coefficient i times the point's i-th power; Zero without coefficients.</returns>
     public static Element Evaluate<TSemiring, Element>(ReadOnlySpan<Element> coefficients, Element point)
-        where TSemiring : struct, ISemiringOperations<Element>
+        where TSemiring : struct, IRoundedSemiring<Element>
     {
         if (coefficients.IsEmpty)
         {

@@ -22,8 +22,6 @@ namespace DSAExperimentation.Products.Sequences.Selection;
 /// <summary>Selects the k values a priority order releases last, by holding k of them in a priority queue.</summary>
 public static class HeapSelection
 {
-    private const string QueueNotEmptyMessage = "The queue must start empty.";
-
     /// <summary>
     /// Selects the k values <c>TOrder</c> releases last - under a minimum-first order the k largest - keeping
     /// them in a heap of exactly k slots.
@@ -57,10 +55,7 @@ public static class HeapSelection
     {
         ArgumentOutOfRangeException.ThrowIfNegative(k);
 
-        if (queue.Count != 0)
-        {
-            throw new ArgumentException(QueueNotEmptyMessage, nameof(queue));
-        }
+        EmptyStart.Require(queue.Count, nameof(queue));
 
         return Keep<Element, TOrder, TQueue>(values, k, queue);
     }

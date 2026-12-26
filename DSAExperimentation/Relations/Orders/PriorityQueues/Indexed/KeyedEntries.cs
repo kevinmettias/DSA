@@ -1,3 +1,4 @@
+using DSAExperimentation.Products.Sequences;
 using DSAExperimentation.Products.Sequences.Arrays;
 using DSAExperimentation.Relations.Maps;
 
@@ -29,10 +30,7 @@ public readonly struct KeyedEntries<TKey, TPriority, TStorage, TPositions> : IIn
     /// <exception cref="ArgumentException"><paramref name="entries"/> already holds some.</exception>
     public KeyedEntries(TStorage entries, TPositions positions)
     {
-        if (entries.Count != 0)
-        {
-            throw new ArgumentException(QueueWorkspace.BufferNotEmptyMessage, nameof(entries));
-        }
+        EmptyStart.Require(entries.Count, nameof(entries));
 
         _entries = entries;
         _positions = positions;

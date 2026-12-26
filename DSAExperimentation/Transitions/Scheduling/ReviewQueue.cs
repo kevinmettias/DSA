@@ -1,3 +1,4 @@
+using DSAExperimentation.Products.Sequences;
 using DSAExperimentation.Relations.Maps;
 using DSAExperimentation.Transitions.Scheduling.Deadlines;
 
@@ -21,7 +22,6 @@ public sealed class ReviewQueue<TItem, TMemory, TGrade, TRule, TQueue>
     where TRule : IReviewRule<TMemory, TGrade>
     where TQueue : class, IDeadlineQueue<TItem>
 {
-    private const string NotEmptyMessage = "The deadline queue must start empty.";
     private const string AlreadyHeldMessage = "The item is already in the queue.";
     private const string NotHeldMessage = "The queue does not hold the item.";
     private const string NotInHandMessage = "The item was not handed out for review.";
@@ -39,10 +39,7 @@ public sealed class ReviewQueue<TItem, TMemory, TGrade, TRule, TQueue>
         ArgumentNullException.ThrowIfNull(rule);
         ArgumentNullException.ThrowIfNull(waiting);
 
-        if (waiting.Count != 0)
-        {
-            throw new ArgumentException(NotEmptyMessage, nameof(waiting));
-        }
+        EmptyStart.Require(waiting.Count, nameof(waiting));
 
         _rule = rule;
         _waiting = waiting;

@@ -1,3 +1,4 @@
+using DSAExperimentation.Products.Sequences;
 using DSAExperimentation.Relations.Orders.PriorityQueues;
 
 namespace DSAExperimentation.Relations.Graphs.Acyclic.Orderings;
@@ -16,8 +17,6 @@ public readonly struct PriorityReadyFrontier<TNode, TPriority, TQueue> : IReadyF
     where TPriority : struct, IHeapOrder<TNode>
     where TQueue : class, IPriorityQueue<TNode, TPriority>
 {
-    private const string NotEmptyMessage = "A ready frontier's priority queue must start empty.";
-
     private readonly TQueue _queue;
 
     /// <summary>The number of ready nodes not yet taken.</summary>
@@ -30,10 +29,7 @@ public readonly struct PriorityReadyFrontier<TNode, TPriority, TQueue> : IReadyF
     {
         ArgumentNullException.ThrowIfNull(queue);
 
-        if (queue.Count != 0)
-        {
-            throw new ArgumentException(NotEmptyMessage, nameof(queue));
-        }
+        EmptyStart.Require(queue.Count, nameof(queue));
 
         _queue = queue;
     }

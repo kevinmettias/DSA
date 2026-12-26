@@ -1,3 +1,4 @@
+using DSAExperimentation.Products.Sequences;
 using DSAExperimentation.Relations.Orders.OrderedSets;
 
 namespace DSAExperimentation.Transitions.Allocation;
@@ -22,8 +23,6 @@ public sealed class SizeIndexedBestFitAllocator<TBySize> : IBestFitContiguousAll
 {
     private const int NoRun = -1;
     private const int StartBits = 32;
-    private const string NotEmptyMessage = "The order-statistic set must start empty.";
-
     private readonly TBySize _freeBySize;
     private readonly int[] _freeLengthByStart;
     private readonly int[] _freeStartByLast;
@@ -45,10 +44,7 @@ public sealed class SizeIndexedBestFitAllocator<TBySize> : IBestFitContiguousAll
         ArgumentOutOfRangeException.ThrowIfLessThan(capacity, 1);
         ArgumentNullException.ThrowIfNull(freeBySize);
 
-        if (freeBySize.Count != 0)
-        {
-            throw new ArgumentException(NotEmptyMessage, nameof(freeBySize));
-        }
+        EmptyStart.Require(freeBySize.Count, nameof(freeBySize));
 
         (_freeBySize, Capacity, FreeCount) = (freeBySize, capacity, capacity);
         (_freeLengthByStart, _freeStartByLast, _heldLengthByStart) = (new int[capacity], new int[capacity], new int[capacity]);

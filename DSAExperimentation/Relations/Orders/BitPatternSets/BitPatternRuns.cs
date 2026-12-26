@@ -40,9 +40,9 @@ internal static class BitPatternRuns
         return indices.First;
     }
 
-    // The index of the value whose XOR with the given one is largest, in a nonempty array: from the top bit down, the
+    // The largest XOR the given value makes with one of the values, or false when there is none: from the top bit down, the
     // run is narrowed to the side whose bit differs from the value's whenever that side holds anything.
-    public static int MaxXorPartner(List<int> values, int value)
+    public static bool TryMaxXor(List<int> values, int value, out int result)
     {
         var (low, high) = (0, values.Count);
 
@@ -51,7 +51,9 @@ internal static class BitPatternRuns
             (low, high) = NarrowedTowardDifference(values, (low, high), value, bit);
         }
 
-        return low;
+        result = low < high ? values[low] ^ value : 0;
+
+        return low < high;
     }
 
     // The run's side whose bit differs from the value's, or the whole run when that side is empty.

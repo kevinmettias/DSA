@@ -9,7 +9,7 @@ namespace DSAExperimentation.Tests.Transitions.Games.OctalGames;
 // the code's digits, must equal the nim-sum of the table's heap numbers for every small position of
 // every code. That checks the single-heap numbers, the splits and the Sprague-Grundy sum at once, for
 // each digit shape (OctalCodes).
-public sealed partial class OctalGrundyTableDifferentialTests
+public sealed partial class OctalHeapMovesDifferentialTests
 {
     private const int MostHeaps = 3;
     private const int LargestHeapInSums = 5;
@@ -39,7 +39,7 @@ public sealed partial class OctalGrundyTableDifferentialTests
     private static void AssertAgrees<TCode>()
         where TCode : struct, IOctalCode
     {
-        var table = new OctalGrundyTable<TCode>(LargestSingleHeap);
+        var table = new HeapGrundyTable<OctalHeapMoves<TCode>>(LargestSingleHeap);
         var game = new OctalPosition<TCode>(misere: false);
         var singles = Enumerable.Range(0, LargestSingleHeap + 1).Select(heap => new[] { heap });
 

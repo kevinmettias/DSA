@@ -147,6 +147,7 @@ drops them and keeps the shape.
 
 ### composes
 
+- Declared: [Maintained fold](MaintainedFold.md) composes [Range aggregation](RangeAggregation.md) — DSAExperimentation/Relations/Graphs/Acyclic/Folding/Maintenance/KeepChildTree.cs — variation: Tree over the children
 - Declared: [Range aggregation](RangeAggregation.md) composes [Tree fold](TreeFold.md) — DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Binary/Segment/SegmentTree.cs — variation: Hierarchical halving
 
 ### requires
@@ -156,6 +157,72 @@ drops them and keeps the shape.
 Every edge between concepts: [the concept graph](../Relationships/README.md).
 
 ## Specialization records
+
+### Specialization: Maintained fold to Range aggregation
+
+- from: Maintained fold
+- to: Range aggregation
+- kind: refinement
+- implementations realizing Maintained fold: `DSAExperimentation.Relations.Graphs.Acyclic.Folding.Maintenance.MaintainedFold`3`
+- implementations realizing Range aggregation: `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Segment.BottomUpSegmentTree`2`, `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Segment.SegmentTree`2`
+- evidence: DSAExperimentation.Benchmarks.StrategySwaps.FoldMaintenanceBenchmarks
+
+### The guarantee added
+
+The graph is one complete binary tree over a fixed number of leaves, only leaves have a value of their own,
+and only those values change. Every vertex has one parent, so a change goes up a single path.
+
+### The state and operations removed
+
+The rows, the parents by slot, the kept order and the schedule. A place in the array gives the parent and
+the two children by arithmetic, and going up from a leaf is already children first. What stays is the one
+result for each vertex and the combining of two of them.
+
+### The proof obligation
+
+Combining must be associative with an identity (`IMonoid`), so that a query may put together the results of
+subtrees that no vertex of the tree stands for. The maintained fold asks for no such law, because it only
+answers for vertices.
+
+### What fails when the guarantee is false
+
+An operation that is not associative still keeps each vertex right and gives wrong answers for ranges that
+are not one vertex. An added element does not fit the array, and the tree is built again.
+
+### The complexity changed
+
+An update stays O(log n), without the heap that orders the stale vertices and without the comparison that
+could end a change early. New is the query: a maintained fold answers for a vertex, a segment tree for any
+range, in O(log n).
+
+### The specialization mechanism
+
+A representation chosen: the shape of the graph is encoded in the places of an array.
+
+### How each property is realized
+
+By the arithmetic of the places in `BottomUpSegmentTree`, and by the split in the arena of `SegmentTree`.
+The monoid is a struct type argument in both.
+
+### The abstractions eliminated
+
+The editable graph with its order, the repair and the schedule as choices, and the settling of one vertex
+as a call between them.
+
+### The replaced contract
+
+`IMaintainedFold.ResultAt` at the root after `Refresh` of a leaf: `Update` of that leaf and `Query` over
+all of them give the same.
+
+### The dimensions bound and left open
+
+Bound: the graph, to a complete binary tree of fixed size, and the algebra, to a monoid over two children.
+Left open: the element, the monoid, and in `SegmentTree` an action on ranges.
+
+### The resource change
+
+From results, rows, parents and places for each vertex to about two results for each element. The other
+way round it is `KeepChildTree` that puts such a tree over the children of one vertex.
 
 ### Specialization: Range aggregation to Prefix difference
 
@@ -328,6 +395,7 @@ strategies whose code reaches it, or both.
 
 - `DSAExperimentation.Products.Sequences.Aggregates.SparseTable`2` — reached by 0 enrolled strategies (derived)
 - `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickTree`2` — reached by 38 enrolled strategies (derived); alternative implementation to `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Segment.SegmentTree`2` (`DSAExperimentation/Relations/Graphs/Acyclic/Forests/Fenwick/FenwickTree.cs`)
+- `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Segment.BottomUpSegmentTree`2` — reached by 0 enrolled strategies (derived)
 - `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Segment.SegmentTree`2` — reached by 23 enrolled strategies (derived); alternative implementation to `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickTree`2` (`DSAExperimentation/Relations/Graphs/Acyclic/Forests/Fenwick/FenwickTree.cs`)
 - `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Segment.SegmentTree`3` — reached by 4 enrolled strategies (derived)
 
@@ -336,9 +404,16 @@ strategies whose code reaches it, or both.
 - `DSAExperimentation.Benchmarks.ProblemSolutions.RangeSumQueryImmutableBenchmarks.FenwickTreeQuery` benchmarked against `DSAExperimentation.Benchmarks.ProblemSolutions.RangeSumQueryImmutableBenchmarks.BruteForceRescan`: no measured row
 - `DSAExperimentation.Benchmarks.ProblemSolutions.RangeSumQueryImmutableBenchmarks.PrefixSumsQuery` benchmarked against `DSAExperimentation.Benchmarks.ProblemSolutions.RangeSumQueryImmutableBenchmarks.BruteForceRescan`: no measured row
 - `DSAExperimentation.Benchmarks.ProblemSolutions.RangeSumQueryMutableBenchmarks.SegmentTreeQuery` benchmarked against `DSAExperimentation.Benchmarks.ProblemSolutions.RangeSumQueryMutableBenchmarks.ArrayRescan`: no measured row
+- `DSAExperimentation.Benchmarks.StrategySwaps.FoldMaintenanceBenchmarks.PulledAndRecombined` benchmarked against `DSAExperimentation.Benchmarks.StrategySwaps.FoldMaintenanceBenchmarks.Recomputed`: no measured row
+- `DSAExperimentation.Benchmarks.StrategySwaps.FoldMaintenanceBenchmarks.PulledAsDifferences` benchmarked against `DSAExperimentation.Benchmarks.StrategySwaps.FoldMaintenanceBenchmarks.Recomputed`: no measured row
+- `DSAExperimentation.Benchmarks.StrategySwaps.FoldMaintenanceBenchmarks.PulledThroughChildTrees` benchmarked against `DSAExperimentation.Benchmarks.StrategySwaps.FoldMaintenanceBenchmarks.Recomputed`: no measured row
+- `DSAExperimentation.Benchmarks.StrategySwaps.FoldMaintenanceBenchmarks.PushedAndRecombined` benchmarked against `DSAExperimentation.Benchmarks.StrategySwaps.FoldMaintenanceBenchmarks.Recomputed`: no measured row
+- `DSAExperimentation.Benchmarks.StrategySwaps.FoldMaintenanceBenchmarks.PushedAsDifferences` benchmarked against `DSAExperimentation.Benchmarks.StrategySwaps.FoldMaintenanceBenchmarks.Recomputed`: no measured row
+- `DSAExperimentation.Benchmarks.StrategySwaps.FoldMaintenanceBenchmarks.PushedThroughChildTrees` benchmarked against `DSAExperimentation.Benchmarks.StrategySwaps.FoldMaintenanceBenchmarks.Recomputed`: no measured row
 
 ## Evidence
 
+- [FoldMaintenanceBenchmarks](../Evidence/README.md#foldmaintenancebenchmarks) — declared by `DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations`; benchmarked configurations: `Recomputed`, `PushedAndRecombined`, `PushedAsDifferences`, `PushedThroughChildTrees`, `PulledAndRecombined`, `PulledAsDifferences`, `PulledThroughChildTrees`; benchmark arms: `Recomputed`, `PushedAndRecombined`, `PushedAsDifferences`, `PushedThroughChildTrees`, `PulledAndRecombined`, `PulledAsDifferences`, `PulledThroughChildTrees`; workload dimensions: `Shape`: Tree, Hub, Forest; measured rows: none in baseline.tsv; architecture evidence: none.
 - [RangeSumQueryImmutableBenchmarks](../Evidence/README.md#rangesumqueryimmutablebenchmarks) — no declared experiment family; benchmark arms: `BruteForceRescan`, `FenwickTreeQuery`, `PrefixSumsQuery`; workload dimensions: `Length`: 200, 5000; measured rows: none in baseline.tsv; architecture evidence: none.
 - [RangeSumQueryMutableBenchmarks](../Evidence/README.md#rangesumquerymutablebenchmarks) — no declared experiment family; benchmark arms: `ArrayRescan`, `SegmentTreeQuery`; workload dimensions: `Length`: 200, 5000; measured rows: none in baseline.tsv; architecture evidence: none.
 

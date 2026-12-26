@@ -19,10 +19,10 @@ public sealed partial class WeighedCacheTests
     {
         AssertFollowsModel(new FifoEvictionPolicy<int>(), entry => (entry.Inserted, 0));
         AssertFollowsModel(new LruEvictionPolicy<int>(), entry => (entry.LastUse, 0));
-        AssertFollowsModel(new StampedLruPolicy<int, AvlTree<long>>(new AvlTree<long>()), entry => (entry.LastUse, 0));
+        AssertFollowsModel(new RankedEvictionPolicy<int, long, AvlTree<long>, LastUse>(new AvlTree<long>()), entry => (entry.LastUse, 0));
         AssertFollowsModel(new LfuEvictionPolicy<int>(), entry => (entry.Uses, entry.LastUse));
         AssertFollowsModel(
-            new RankedLfuPolicy<int, AvlTree<(long Count, long Tick)>>(new AvlTree<(long Count, long Tick)>()),
+            new RankedEvictionPolicy<int, (long Count, long Tick), AvlTree<(long Count, long Tick)>, UseCount>(new AvlTree<(long Count, long Tick)>()),
             entry => (entry.Uses, entry.LastUse));
     }
 

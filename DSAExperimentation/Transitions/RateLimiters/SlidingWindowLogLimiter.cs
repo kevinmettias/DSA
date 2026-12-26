@@ -1,3 +1,4 @@
+using DSAExperimentation.Products.Sequences;
 using DSAExperimentation.Products.Sequences.Deques.Queues;
 
 namespace DSAExperimentation.Transitions.RateLimiters;
@@ -23,8 +24,6 @@ namespace DSAExperimentation.Transitions.RateLimiters;
 public sealed class SlidingWindowLogLimiter<TLog> : ISlidingWindowLimiter
     where TLog : class, IBoundedQueue<int>
 {
-    private const string LogMessage = "The admission log must start empty.";
-
     private readonly TLog _log;
     private readonly int _windowLength;
     private ForwardTime _time = new();
@@ -36,10 +35,7 @@ public sealed class SlidingWindowLogLimiter<TLog> : ISlidingWindowLimiter
     /// <exception cref="ArgumentOutOfRangeException"><paramref name="windowLength"/> is below 1.</exception>
     public SlidingWindowLogLimiter(TLog log, int windowLength)
     {
-        if (log.Count != 0)
-        {
-            throw new ArgumentException(LogMessage, nameof(log));
-        }
+        EmptyStart.Require(log.Count, nameof(log));
 
         _log = log;
         _windowLength = windowLength >= 1

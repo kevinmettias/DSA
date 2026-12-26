@@ -4518,7 +4518,7 @@
     },
     {
       "check": "check-presumption",
-      "path": "DSAExperimentation/Transitions/Retention/Caches/ScanLruCache.cs",
+      "path": "DSAExperimentation/Transitions/Retention/Caches/ScanCache.cs",
       "reason": "TryGetValue's default! is the standard out-parameter contract, the same as LruCache.cs's and HashMap.TryGetValue's; named inline as a `presumption: allow` comment.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
@@ -4532,13 +4532,6 @@
     },
     {
       "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation/Transitions/Retention/Caches/StampedLruPolicy.cs",
-      "reason": "The shared prefix On is IEvictionPolicy's own vocabulary - OnAccess, OnInsert and OnRemove are the members the contract declares and every policy implements (FifoEvictionPolicy and MruEvictionPolicy spell them the same), so the prefix is the interface's event naming, not a hidden module; renaming would break the contract.",
-      "owner": "@kmettias",
-      "expires": "2027-05-01"
-    },
-    {
-      "check": "check-responsibility-extraction",
       "path": "DSAExperimentation.Tests/Transitions/Retention/Caches/LruEvictionPolicyTests.cs",
       "reason": "The shared prefix On names IEvictionPolicy's members under test - OnAccess, OnInsert, OnRemove - which the test-naming convention (Method_Scenario_Expected) puts first; the rule's own document names a test prefix as the case not to extract, as SkipListTests.cs's waiver states.",
       "owner": "@kmettias",
@@ -4546,7 +4539,7 @@
     },
     {
       "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation.Tests/Transitions/Retention/Caches/StampedLruPolicyTests.cs",
+      "path": "DSAExperimentation.Tests/Transitions/Retention/Caches/LastUseTests.cs",
       "reason": "The shared prefix On names IEvictionPolicy's members under test - OnAccess, OnInsert, OnRemove - which the test-naming convention (Method_Scenario_Expected) puts first; the rule's own document names a test prefix as the case not to extract, as SkipListTests.cs's waiver states.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
@@ -4561,7 +4554,7 @@
     {
       "check": "check-responsibility-extraction",
       "path": "DSAExperimentation.Benchmarks/StrategySwaps/LruCacheImplementationBenchmarks.cs",
-      "reason": "One controlled-substitution experiment, as BinaryTreeRepresentationBenchmarks.cs's waiver states: one arm per LRU implementation sharing one trace. The shared Stamps prefix names the general arm, StampedLruPolicy, over its three ordered sets, as the Forest prefix names UnionFindForest's policy pairs in DisjointSetsBenchmarks.cs's waiver.",
+      "reason": "One controlled-substitution experiment, as BinaryTreeRepresentationBenchmarks.cs's waiver states: one arm per LRU implementation sharing one trace. The shared Stamps prefix names the general arm, RankedEvictionPolicy by LastUse, over its three ordered sets, as the Forest prefix names UnionFindForest's policy pairs in DisjointSetsBenchmarks.cs's waiver.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
@@ -4594,13 +4587,6 @@
       "expires": "2027-05-01"
     },
     {
-      "check": "check-presumption",
-      "path": "DSAExperimentation/Transitions/Retention/Caches/ScanLfuCache.cs",
-      "reason": "TryGetValue's default! is the standard out-parameter contract, the same as LruCache.cs's and ScanLruCache.cs's; named inline as a `presumption: allow` comment.",
-      "owner": "@kmettias",
-      "expires": "2027-05-01"
-    },
-    {
       "check": "check-responsibility-extraction",
       "path": "DSAExperimentation/Transitions/Retention/Caches/LfuEvictionPolicy.cs",
       "reason": "The shared prefix On is IEvictionPolicy's own vocabulary - OnAccess, OnInsert and OnRemove are the members the contract declares and every policy implements, as LruEvictionPolicy.cs's waiver states.",
@@ -4609,7 +4595,7 @@
     },
     {
       "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation/Transitions/Retention/Caches/RankedLfuPolicy.cs",
+      "path": "DSAExperimentation/Transitions/Retention/Caches/RankedEvictionPolicy.cs",
       "reason": "The shared prefix On is IEvictionPolicy's own vocabulary - OnAccess, OnInsert and OnRemove are the members the contract declares and every policy implements, as LruEvictionPolicy.cs's waiver states.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
@@ -4623,7 +4609,7 @@
     },
     {
       "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation.Tests/Transitions/Retention/Caches/RankedLfuPolicyTests.cs",
+      "path": "DSAExperimentation.Tests/Transitions/Retention/Caches/RankedEvictionPolicyTests.cs",
       "reason": "The shared prefix On names IEvictionPolicy's members under test, which the test-naming convention (Method_Scenario_Expected) puts first, as LruEvictionPolicyTests.cs's waiver states.",
       "owner": "@kmettias",
       "expires": "2027-05-01"

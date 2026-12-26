@@ -1,11 +1,12 @@
+using DSAExperimentation.Products.Sequences;
 using DSAExperimentation.Relations.Equivalences;
 using DSAExperimentation.Relations.Graphs;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.DisjointSets;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps;
 using DSAExperimentation.Relations.Graphs.Properties;
 using DSAExperimentation.Relations.Graphs.Searching;
-using DSAExperimentation.Relations.Orders.PriorityQueues.Indexed;
 using DSAExperimentation.Relations.Orders.PriorityQueues;
+using DSAExperimentation.Relations.Orders.PriorityQueues.Indexed;
 
 namespace DSAExperimentation.Relations.Graphs.MinimumSpanningTrees;
 
@@ -242,7 +243,7 @@ public static class MinimumSpanningTree
     {
         ArgumentNullException.ThrowIfNull(frontier);
 
-        QueueWorkspace.RequireEmptyFrontier(frontier.Count, nameof(frontier));
+        EmptyStart.Require(frontier.Count, nameof(frontier));
 
         var joined = new DenseVertexMap<TVertex, TWeight, TVertices>(vertices);
         var joinedFrom = new DenseVertexMap<TVertex, TVertex, TVertices>(vertices);

@@ -358,7 +358,7 @@ public static class ProbabilisticAccuracyExperiment
         var exact = new HashSet<int>(stream);
         var bloom = new BloomFilter<int>(512, 3);
         var hll = new HyperLogLog<int>(64);
-        var countMin = new CountMinSketch<int>(256, 4);
+        var countMin = new FrequencySketch<int, LeastOfRows>(256, 4);
         var exactCounts = new Dictionary<int, long>();
 
         foreach (var item in stream)

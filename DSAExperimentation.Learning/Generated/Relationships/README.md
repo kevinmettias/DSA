@@ -26,6 +26,7 @@ with no edge is absent.
 ## Composes
 
 - [Adversarial search](../Concepts/AdversarialSearch.md) composes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) — `DSAExperimentation/Transitions/Games/Negamax.cs`
+- [Maintained fold](../Concepts/MaintainedFold.md) composes [Range aggregation](../Concepts/RangeAggregation.md) — `DSAExperimentation/Relations/Graphs/Acyclic/Folding/Maintenance/KeepChildTree.cs` — variation: Tree over the children
 - [Range aggregation](../Concepts/RangeAggregation.md) composes [Tree fold](../Concepts/TreeFold.md) — `DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Binary/Segment/SegmentTree.cs` — variation: Hierarchical halving
 
 ## Representations
@@ -39,6 +40,7 @@ with no edge is absent.
 
 ## Requires
 
+- [Maintained fold](../Concepts/MaintainedFold.md) requires [DAG fold](../Concepts/DagFold.md) — `DSAExperimentation/Relations/Graphs/Acyclic/Folding/Maintenance/MaintainedFold.cs`
 - [Range aggregation](../Concepts/RangeAggregation.md) requires [Algebraic law](../Concepts/AlgebraicLaw.md) — `DSAExperimentation/Operations/Monoids/Groups/Addition.cs`
 
 ## Alternatives

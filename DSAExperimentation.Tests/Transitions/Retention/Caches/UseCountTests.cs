@@ -5,7 +5,7 @@ namespace DSAExperimentation.Tests.Transitions.Retention.Caches;
 // The scanned arrays fill their slots in order and then reuse the least used one, the least recent among equals, so
 // the cases evict from the middle of the arrays; a set of a held key replaces its value in place and counts a use. The
 // contract suite holds the rest.
-public sealed partial class ScanLfuCacheTests
+public sealed partial class UseCountTests
 {
     [Fact]
     public void Set_AFullCache_ReplacesTheLeastUsedSlotWhereverItIs()
@@ -36,12 +36,9 @@ public sealed partial class ScanLfuCacheTests
     [Fact]
     public void Count_IsTheKeysHeld() => Assert.Equal(2, Filled(4, 8).Count);
 
-    [Fact]
-    public void ScanLfuCache_ACapacityBelowOne_IsRefused() => Assert.Throws<ArgumentOutOfRangeException>(() => new ScanLfuCache<int, int>(0));
-
-    private static ScanLfuCache<int, int> Filled(params int[] keys)
+    private static ScanCache<int, int, (long Count, long Tick), UseCount> Filled(params int[] keys)
     {
-        var cache = new ScanLfuCache<int, int>(3);
+        var cache = new ScanCache<int, int, (long Count, long Tick), UseCount>(3);
 
         foreach (var key in keys)
         {

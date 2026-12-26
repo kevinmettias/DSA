@@ -35,7 +35,7 @@ public sealed partial class NimPlayTests
     [Fact]
     public void TryFindWinningMove_MakesTheMoveTheTableFinds()
     {
-        var table = new OctalGrundyTable<Nim>(LargestHeap);
+        var table = new HeapGrundyTable<OctalHeapMoves<Nim>>(LargestHeap);
 
         foreach (var heaps in HeapPositions.UpTo(MostHeaps, LargestHeap))
         {

@@ -1,3 +1,4 @@
+using DSAExperimentation.Products.Sequences;
 using DSAExperimentation.Products.Sequences.Deques;
 using DSAExperimentation.Relations.Graphs;
 using DSAExperimentation.Relations.Graphs.Properties;
@@ -61,10 +62,7 @@ public static class ZeroOneBreadthFirstDistances
         where TEdges : struct, IEdges<TVertex, int>
         where TDeque : class, IDeque<(TVertex Vertex, int Distance)>
     {
-        if (frontier.Count != 0)
-        {
-            throw new ArgumentException("The frontier must start empty.", nameof(frontier));
-        }
+        EmptyStart.Require(frontier.Count, nameof(frontier));
 
         return Search<TWeighted, TVertex, TEdges, TDeque, HashVertexMap<TVertex, int>>(
             weighted, source, frontier, new()).Values;
@@ -91,10 +89,7 @@ public static class ZeroOneBreadthFirstDistances
         where TDeque : class, IDeque<(TVertex Vertex, int Distance)>
         where TDistances : struct, IVertexMap<TVertex, int>
     {
-        if (frontier.Count != 0)
-        {
-            throw new ArgumentException("The frontier must start empty.", nameof(frontier));
-        }
+        EmptyStart.Require(frontier.Count, nameof(frontier));
 
         _ = Search<TWeighted, TVertex, TEdges, TDeque, TDistances>(weighted, source, frontier, distances);
     }

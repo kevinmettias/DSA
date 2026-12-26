@@ -1,3 +1,4 @@
+using DSAExperimentation.Products.Sequences;
 using DSAExperimentation.Products.Sequences.Arrays;
 using DSAExperimentation.Relations.Orders.PriorityQueues;
 
@@ -33,10 +34,7 @@ public sealed class BinaryHeap<Element, TOrder, TStorage> : ICompleteTreeHeap<El
     /// <exception cref="ArgumentException"><paramref name="storage"/> already holds elements.</exception>
     public BinaryHeap(TStorage storage)
     {
-        if (storage.Count != 0)
-        {
-            throw new ArgumentException(QueueWorkspace.BufferNotEmptyMessage, nameof(storage));
-        }
+        EmptyStart.Require(storage.Count, nameof(storage));
 
         _store = storage;
     }

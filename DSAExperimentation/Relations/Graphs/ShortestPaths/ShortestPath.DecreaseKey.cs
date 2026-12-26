@@ -1,10 +1,11 @@
-using DSAExperimentation.Relations.Orders.PriorityQueues.Indexed;
 using System.Numerics;
+using DSAExperimentation.Products.Sequences;
 using DSAExperimentation.Relations.Graphs;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps;
 using DSAExperimentation.Relations.Graphs.Properties;
 using DSAExperimentation.Relations.Graphs.Searching;
 using DSAExperimentation.Relations.Orders.PriorityQueues;
+using DSAExperimentation.Relations.Orders.PriorityQueues.Indexed;
 
 namespace DSAExperimentation.Relations.Graphs.ShortestPaths;
 
@@ -72,7 +73,7 @@ public static partial class ShortestPath
     {
         ArgumentNullException.ThrowIfNull(frontier);
 
-        QueueWorkspace.RequireEmptyFrontier(frontier.Count, nameof(frontier));
+        EmptyStart.Require(frontier.Count, nameof(frontier));
 
         var distances = new DenseVertexMap<TVertex, TWeight, TVertices>(vertices);
         var open = new IndexedVertices<TVertex, TWeight, int, DenseKeying<TVertex, TVertices>, MinHeapOrder<TWeight>, TFrontier, DenseVertexMap<TVertex, TWeight, TVertices>>(

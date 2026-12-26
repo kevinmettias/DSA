@@ -24,6 +24,7 @@ Repository-wide documentation navigation: [DOCUMENTS.md](../../DOCUMENTS.md).
 
 - [Graph fold](Concepts/GraphFold.md)
 - [DAG fold](Concepts/DagFold.md)
+- [Maintained fold](Concepts/MaintainedFold.md)
 
 ## [Boundary maintenance](Study/path-boundary-maintenance.md)
 
@@ -38,6 +39,7 @@ Repository-wide documentation navigation: [DOCUMENTS.md](../../DOCUMENTS.md).
 - [Algebraic law](Concepts/AlgebraicLaw.md)
 - [Range aggregation](Concepts/RangeAggregation.md)
 - [Prefix difference](Concepts/PrefixDifference.md)
+- [Maintained fold](Concepts/MaintainedFold.md)
 
 ## [Candidate dominance](Study/path-candidate-dominance.md)
 

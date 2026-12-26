@@ -15,14 +15,14 @@ A type lives in one folder, by the structure it is built from. These pages answe
 | Folder | Types | Contracts | Answer a contract | Take a part | Built from others | Stand alone |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | [Domain](Domain.md) | 473 | 41 | 172 | 62 | 298 | 33 |
-| [Operations](Operations.md) | 165 | 51 | 54 | 39 | 83 | 22 |
+| [Operations](Operations.md) | 166 | 51 | 55 | 39 | 83 | 22 |
 | [Products](Products.md) | 170 | 24 | 82 | 48 | 81 | 17 |
 | [Recursion](Recursion.md) | 16 | 3 | 3 | 12 | 9 | 0 |
-| [Relations](Relations.md) | 1162 | 200 | 532 | 319 | 706 | 84 |
-| [Transformations](Transformations.md) | 222 | 23 | 58 | 52 | 142 | 23 |
+| [Relations](Relations.md) | 1182 | 205 | 547 | 330 | 720 | 84 |
+| [Transformations](Transformations.md) | 229 | 25 | 64 | 60 | 143 | 23 |
 | [Transitions](Transitions.md) | 315 | 59 | 128 | 92 | 168 | 40 |
 | [Values](Values.md) | 60 | 7 | 19 | 12 | 21 | 9 |
-| All | 2583 | 408 | 1048 | 636 | 1508 | 228 |
+| All | 2611 | 415 | 1070 | 655 | 1523 | 228 |
 
 A type stands alone when it answers no contract, takes no part and neither uses another type of the library nor is used
 by one.

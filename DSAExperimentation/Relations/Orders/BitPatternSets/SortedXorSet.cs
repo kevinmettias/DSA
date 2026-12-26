@@ -55,18 +55,5 @@ public readonly struct SortedXorSet(List<int> values) : IMaxXorSet<SortedXorSet>
     }
 
     /// <inheritdoc/>
-    public bool TryMaxXor(int value, out int result)
-    {
-        result = 0;
-
-        if (values.Count == 0)
-        {
-            return false;
-        }
-
-        result = values[BitPatternRuns.MaxXorPartner(values, value)] ^ value;
-
-        return true;
-    }
-
+    public bool TryMaxXor(int value, out int result) => BitPatternRuns.TryMaxXor(values, value, out result);
 }

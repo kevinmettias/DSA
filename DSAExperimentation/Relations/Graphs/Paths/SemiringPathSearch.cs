@@ -1,10 +1,11 @@
 using DSAExperimentation.Operations.Semirings;
+using DSAExperimentation.Products.Sequences;
 using DSAExperimentation.Relations.Graphs;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps;
 using DSAExperimentation.Relations.Graphs.Properties;
 using DSAExperimentation.Relations.Graphs.Searching;
-using DSAExperimentation.Relations.Orders.PriorityQueues.Indexed;
 using DSAExperimentation.Relations.Orders.PriorityQueues;
+using DSAExperimentation.Relations.Orders.PriorityQueues.Indexed;
 
 namespace DSAExperimentation.Relations.Graphs.Paths;
 
@@ -90,7 +91,7 @@ public static class SemiringPathSearch
     {
         ArgumentNullException.ThrowIfNull(frontier);
 
-        QueueWorkspace.RequireEmptyFrontier(frontier.Count, nameof(frontier));
+        EmptyStart.Require(frontier.Count, nameof(frontier));
 
         if (frontier.Capacity < vertices.Count)
         {
@@ -128,7 +129,7 @@ public static class SemiringPathSearch
     {
         ArgumentNullException.ThrowIfNull(frontier);
 
-        QueueWorkspace.RequireEmptyFrontier(frontier.Count, nameof(frontier));
+        EmptyStart.Require(frontier.Count, nameof(frontier));
 
         Search<TSemiring, TWeighted, TVertex, TEdges, Element, int, DenseKeying<TVertex, TVertices>, TFrontier, TBest>(
             weighted, new DenseKeying<TVertex, TVertices>(vertices), source, frontier, best);
@@ -159,7 +160,7 @@ public static class SemiringPathSearch
     {
         ArgumentNullException.ThrowIfNull(frontier);
 
-        QueueWorkspace.RequireEmptyFrontier(frontier.Count, nameof(frontier));
+        EmptyStart.Require(frontier.Count, nameof(frontier));
 
         Search<TSemiring, TWeighted, TVertex, TEdges, Element, TVertex, SelfKeying<TVertex>, TFrontier, TBest>(
             weighted, default, source, frontier, best);

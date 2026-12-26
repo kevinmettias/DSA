@@ -1,3 +1,4 @@
+using DSAExperimentation.Products.Sequences;
 using DSAExperimentation.Relations.Orders.PriorityQueues;
 
 namespace DSAExperimentation.Transitions.Scheduling.Deadlines;
@@ -12,8 +13,6 @@ namespace DSAExperimentation.Transitions.Scheduling.Deadlines;
 public sealed class PriorityDeadlineQueue<TItem, TQueue> : IDeadlineQueue<TItem>
     where TQueue : class, IPriorityQueue<DeadlineEntry<TItem>, DeadlineOrder<TItem>>
 {
-    private const string NotEmptyMessage = "The priority queue must start empty.";
-
     private readonly TQueue _entries;
     private long _nextSequence;
     private ForwardTime _time = new();
@@ -28,10 +27,7 @@ public sealed class PriorityDeadlineQueue<TItem, TQueue> : IDeadlineQueue<TItem>
     {
         ArgumentNullException.ThrowIfNull(entries);
 
-        if (entries.Count != 0)
-        {
-            throw new ArgumentException(NotEmptyMessage, nameof(entries));
-        }
+        EmptyStart.Require(entries.Count, nameof(entries));
 
         _entries = entries;
     }

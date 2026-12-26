@@ -1,3 +1,4 @@
+using DSAExperimentation.Products.Sequences;
 using DSAExperimentation.Products.Sequences.Arrays;
 using DSAExperimentation.Relations.Orders.PriorityQueues;
 
@@ -41,10 +42,7 @@ public sealed class ComposedHeap<Element, TOrder, TTree, TStorage, TMaintenance>
     /// <exception cref="ArgumentException"><paramref name="storage"/> already holds elements.</exception>
     public ComposedHeap(TTree tree, TStorage storage)
     {
-        if (storage.Count != 0)
-        {
-            throw new ArgumentException(QueueWorkspace.BufferNotEmptyMessage, nameof(storage));
-        }
+        EmptyStart.Require(storage.Count, nameof(storage));
 
         _tree = tree;
         _store = storage;

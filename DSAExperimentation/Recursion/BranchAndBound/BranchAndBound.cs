@@ -1,4 +1,5 @@
 using System.Numerics;
+using DSAExperimentation.Products.Sequences;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps;
 using DSAExperimentation.Relations.Orders.PriorityQueues;
 
@@ -98,7 +99,7 @@ public static class BranchAndBound
         where TFrontier : class, IPriorityQueue<(TState State, TScore Bound), ByPriorityOrder<TState, TScore>>
         where TRules : struct, IBranchAndBoundRules<TState, TScore>
     {
-        QueueWorkspace.RequireEmptyFrontier(frontier.Count, nameof(frontier));
+        EmptyStart.Require(frontier.Count, nameof(frontier));
         var seeded = Incumbent.At<TState, TScore, TRules>(start, rules);
         frontier.Push((start, rules.Bound(start)));
 

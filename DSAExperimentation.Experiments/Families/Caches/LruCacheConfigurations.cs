@@ -31,7 +31,7 @@ public static class LruCacheConfigurations
     /// <returns>An empty cache.</returns>
     [Configuration("StampsInAvlTree", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Measured, Benchmarked = true,
         MeasuredRun = "run 30", MeasuredStanding = MeasurementStanding.Established, MeasuredMetrics = MeasurementMetric.ExecutionTime | MeasurementMetric.AllocatedBytes)]
-    public static PolicyCache<int, int, StampedLruPolicy<int, AvlTree<long>>> StampsInAvlTree(int capacity) =>
+    public static PolicyCache<int, int, RankedEvictionPolicy<int, long, AvlTree<long>, LastUse>> StampsInAvlTree(int capacity) =>
         new(capacity, new(new AvlTree<long>()));
 
     /// <summary>The policy cache over stamps in the treap.</summary>
@@ -40,7 +40,7 @@ public static class LruCacheConfigurations
     /// <returns>An empty cache.</returns>
     [Configuration("StampsInTreap", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Measured, Benchmarked = true,
         MeasuredRun = "run 30", MeasuredStanding = MeasurementStanding.Established, MeasuredMetrics = MeasurementMetric.ExecutionTime | MeasurementMetric.AllocatedBytes)]
-    public static PolicyCache<int, int, StampedLruPolicy<int, Treap<long>>> StampsInTreap(int capacity, Random priorities) =>
+    public static PolicyCache<int, int, RankedEvictionPolicy<int, long, Treap<long>, LastUse>> StampsInTreap(int capacity, Random priorities) =>
         new(capacity, new(new Treap<long>(priorities)));
 
     /// <summary>The policy cache over stamps in the skip list.</summary>
@@ -49,7 +49,7 @@ public static class LruCacheConfigurations
     /// <returns>An empty cache.</returns>
     [Configuration("StampsInSkipList", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Measured, Benchmarked = true,
         MeasuredRun = "run 30", MeasuredStanding = MeasurementStanding.Established, MeasuredMetrics = MeasurementMetric.ExecutionTime | MeasurementMetric.AllocatedBytes)]
-    public static PolicyCache<int, int, StampedLruPolicy<int, SkipList<long>>> StampsInSkipList(int capacity, Random towers) =>
+    public static PolicyCache<int, int, RankedEvictionPolicy<int, long, SkipList<long>, LastUse>> StampsInSkipList(int capacity, Random towers) =>
         new(capacity, new(new SkipList<long>(towers)));
 
     /// <summary>The scanned arrays.</summary>
@@ -57,5 +57,5 @@ public static class LruCacheConfigurations
     /// <returns>An empty cache.</returns>
     [Configuration("ScannedArrays", Rung.ProblemMinimal, ConfigurationRole.ProblemMinimal, ConfigurationStatus.Measured, Benchmarked = true,
         MeasuredRun = "run 30", MeasuredStanding = MeasurementStanding.Established, MeasuredMetrics = MeasurementMetric.ExecutionTime | MeasurementMetric.AllocatedBytes)]
-    public static ScanLruCache<int, int> ScannedArrays(int capacity) => new(capacity);
+    public static ScanCache<int, int, long, LastUse> ScannedArrays(int capacity) => new(capacity);
 }

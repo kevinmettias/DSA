@@ -14,8 +14,8 @@ Each [specialization record](../Specializations/README.md), with the shortest wa
 
 - The special one is built from the general one: 10
 - The general one is built from the special one: 2
-- Both are built from one part: 8
-- Written apart: 0
+- Both are built from one part: 9
+- Written apart: 1
 
 ### The special one is built from the general one
 
@@ -38,6 +38,7 @@ Each [specialization record](../Specializations/README.md), with the shortest wa
 ### Both are built from one part
 
 - [Adversarial search](../Concepts/AdversarialSearch.md) to [Impartial game value](../Concepts/ImpartialGameValue.md) (refinement): `Memoizer`
+- [DAG fold](../Concepts/DagFold.md) to [Maintained fold](../Concepts/MaintainedFold.md) (alternative implementation): `EditableDag`
 - [DAG fold](../Concepts/DagFold.md) to [Tree fold](../Concepts/TreeFold.md) (refinement): `FoldIteration`, `FoldStack`, `FoldWorkspace`, `NaturalChildOrder`
 - [Frontier exploration](../Concepts/FrontierExploration.md) to [Shortest-path relaxation](../Concepts/ShortestPathRelaxation.md) (refinement): `Relations/Graphs/Properties/HashVertexSet<TVertex>`
 - [Graph fold](../Concepts/GraphFold.md) to [DAG fold](../Concepts/DagFold.md) (refinement): `DenseVertexMap`, `FoldIteration`, `FoldRecursion`, `FoldStack`, `NaturalChildOrder`, `Relations/Graphs/Properties/HashVertexMap<TVertex, TValue>`
@@ -46,6 +47,10 @@ Each [specialization record](../Specializations/README.md), with the shortest wa
 - [Priority queue](../Concepts/PriorityQueue.md) to [Binary heap](../Concepts/BinaryHeap.md) (representation): `QueueWorkspace`
 - [Range aggregation](../Concepts/RangeAggregation.md) to [Prefix difference](../Concepts/PrefixDifference.md) (refinement): `RangeBounds`
 
+### Written apart
+
+- [Maintained fold](../Concepts/MaintainedFold.md) to [Range aggregation](../Concepts/RangeAggregation.md) (refinement)
+
 ## The answers to one contract
 
 The types that can take each other's place, where at least two of them do work of their own: a loop or a recursion
@@ -53,7 +58,7 @@ in their own code. One of these is *together* with the others when it is built f
 another is built from too, and *apart* when it shares nothing. Apart is right where the ways are different ones. It is
 also what a copied loop looks like, so this is where to look for one.
 
-63 families: 104 types together, 98 apart.
+67 families: 104 types together, 108 apart.
 
 - `IWindowAggregate` (`IWindowAggregate<·>`): 0 together, 5 apart; apart `BoundedMonotonicWindow`, `HeapWindow`, `MonotonicDeque`, `ScanWindow`, `TwoStackWindow`
 - `ISuccessors` (`ISuccessors<int, OffsetChildren>`): 0 together, 5 apart; shared `FenwickForestLayout`; apart `AdjacencyArraySuccessors`, `CompressedSuccessors`, `HeapArraySuccessors`, `ParentArraySuccessors`, `SortedEdgeSuccessors`
@@ -63,6 +68,7 @@ also what a copied loop looks like, so this is where to look for one.
 - `IPartitionObjective` (`IPartitionObjective`): 0 together, 4 apart; apart `ExpectedClassSize`, `LargestClass`, `MostClasses`, `RemainingEntropy`
 - `IAllDifferent` (`IAllDifferent<·>`): 0 together, 3 apart; apart `HashedAllDifferent`, `PairwiseAllDifferent`, `SortedAllDifferent`
 - `IMaximumMultiplicity` (`IMaximumMultiplicity<·>`): 0 together, 3 apart; apart `HashedMaximumMultiplicity`, `PairwiseMaximumMultiplicity`, `SortedMaximumMultiplicity`
+- `IVertexRepair` (`IVertexRepair<·>`): 0 together, 3 apart; apart `AddDifferences`, `KeepChildTree`, `RecombineChildren`
 - `ICompressionPolicy` (`ICompressionPolicy`): 0 together, 3 apart; apart `FullCompression`, `NoCompression`, `PathHalving`
 - `IQuantileSketch` (`IQuantileSketch`): 0 together, 3 apart; apart `GreenwaldKhannaSketch`, `KllSketch`, `TDigestSketch`
 - `IPrefixMap` (`IPrefixMap<·>`): 0 together, 3 apart; apart `EdgeMapTrie`, `PrefixClosureMap`, `RadixTrie`
@@ -70,12 +76,15 @@ also what a copied loop looks like, so this is where to look for one.
 - `IFormula` (`IFormula`): 0 together, 3 apart; apart `ExistsFormula`, `ForAllFormula`, `RelationFormula`
 - `IChainComplex` (`IChainComplex<·>`): 0 together, 3 apart; apart `ExteriorDgAlgebra2`, `SimplicialChainComplex`, `SimplicialSetChainComplex`
 - `IPivotRule` (`IPivotRule<·>`): 0 together, 3 apart; apart `FirstPivot`, `LargestPivot`, `LargestRemainingPivot`
+- `IFourierTransform` (`IFourierTransform<·>`): 0 together, 3 apart; apart `FourierByDefinition`, `HalvingInPlace`, `SplitTransform`
 - `IDeque` (`IDeque<·>`): 0 together, 2 apart; apart `StackTripleDeque`, `TwoStackDeque`
 - `IRandomAccessSequence` (`IRandomAccessSequence<·>`): 0 together, 2 apart; shared `DynamicArray`; apart `RrbVector`, `SegmentedIndexedSequence`
 - `IRotationCanonicalForm` (`IRotationCanonicalForm<·>`): 0 together, 2 apart; apart `BoothRotationCanonicalForm`, `NaiveRotationCanonicalForm`
 - `ILongestRepeatIndex` (`ILongestRepeatIndex`): 2 together, 2 apart; apart `HashedTextIndex`, `SuffixAutomaton`
 - `IExactCoverProblem` (`IExactCoverProblem`): 0 together, 2 apart; apart `PolyformTiling`, `SudokuCover`
+- `IRepairSchedule` (`IRepairSchedule`): 0 together, 2 apart; apart `PullOnDemand`, `PushInOrder`
 - `ITreeSuccessors` (`ITreeSuccessors<int, OffsetChildren>`): 0 together, 2 apart; shared `FenwickForestLayout`; apart `HeapArraySuccessors`, `ParentArraySuccessors`
+- `IOnlineOrder` (`IOnlineOrder`): 0 together, 2 apart; apart `ResortedOrder`, `ShiftedOrder`
 - `IFiniteAutomaton` (`IFiniteAutomaton`): 0 together, 2 apart; apart `Dfa`, `Nfa`
 - `IRegularLanguage` (`IRegularLanguage`): 2 together, 2 apart; shared `RegexNode`; apart `Dfa`, `Nfa`
 - `IFoldAlgebra` (`IFoldAlgebra<·, int>`): 0 together, 2 apart; apart `HeightAlgebra`, `SizeAlgebra`

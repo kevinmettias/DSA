@@ -1,3 +1,4 @@
+using DSAExperimentation.Products.Sequences;
 using DSAExperimentation.Relations.Orders.OrderedSets;
 
 namespace DSAExperimentation.Transitions.Allocation;
@@ -16,8 +17,6 @@ namespace DSAExperimentation.Transitions.Allocation;
 public sealed class OrderedSmallestFreeAllocator<TSet> : ISmallestFreeAllocator
     where TSet : class, IRemovableOrderedSet<int>
 {
-    private const string NotEmptyMessage = "The ordered set must start empty.";
-
     private readonly TSet _released;
     private readonly int _first;
     private long _nextFresh;
@@ -32,10 +31,7 @@ public sealed class OrderedSmallestFreeAllocator<TSet> : ISmallestFreeAllocator
         ArgumentOutOfRangeException.ThrowIfNegative(first);
         ArgumentNullException.ThrowIfNull(released);
 
-        if (released.Count != 0)
-        {
-            throw new ArgumentException(NotEmptyMessage, nameof(released));
-        }
+        EmptyStart.Require(released.Count, nameof(released));
 
         (_first, _nextFresh, _released) = (first, first, released);
     }

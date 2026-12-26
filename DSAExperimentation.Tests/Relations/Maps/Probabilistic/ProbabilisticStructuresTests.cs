@@ -63,9 +63,9 @@ public sealed class ProbabilisticStructuresTests
     [Fact]
     public void CountMin_AndHeavyHitters_TrackSeededWorkload()
     {
-        IFrequencySketch<int> sketch = new CountMinSketch<int>(512, 4);
-        var misra = new MisraGries<int>(4);
-        var space = new SpaceSaving<int>(4);
+        IFrequencySketch<int> sketch = new FrequencySketch<int, LeastOfRows>(512, 4);
+        var misra = new HeavyHitters<int, CountAllDown>(3);
+        var space = new HeavyHitters<int, TakeOverTheLeast>(4);
 
         for (var iteration = 0; iteration < 100; iteration++)
         {
@@ -85,7 +85,7 @@ public sealed class ProbabilisticStructuresTests
         Assert.Contains(7, misra.Candidates);
         Assert.True(space.Estimate(7) > 0);
 
-        var countSketch = new CountSketch<int>(128, 5);
+        var countSketch = new FrequencySketch<int, MedianOfSignedRows>(128, 5);
         for (var iteration = 0; iteration < 100; iteration++)
         {
             countSketch.Add(7);
@@ -107,7 +107,7 @@ public sealed class ProbabilisticStructuresTests
     [Fact]
     public void CountSketch_ErrorsCancelAcrossTheItemsOfABucket()
     {
-        var sketch = new CountSketch<int>(64, 1);
+        var sketch = new FrequencySketch<int, MedianOfSignedRows>(64, 1);
         for (var item = 0; item < 6400; item++)
         {
             sketch.Add(item);
@@ -212,7 +212,7 @@ public sealed class ProbabilisticStructuresTests
     [Fact]
     public void Halve_CountedItems_CountHalfAsMuchRoundedDown()
     {
-        var sketch = new CountMinSketch<int>(512, 4);
+        var sketch = new FrequencySketch<int, LeastOfRows>(512, 4);
 
         for (var time = 0; time < 7; time++)
         {

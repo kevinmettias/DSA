@@ -22,7 +22,7 @@ public sealed class HornerRuleTests
         AssertIsTheSumOfTheTerms<MinPlus<int>>([.. Numbers, MinPlus<int>.Zero]);
 
     private static void AssertIsTheSumOfTheTerms<TSemiring>(int[] values)
-        where TSemiring : struct, ISemiringOperations<int>
+        where TSemiring : struct, IRoundedSemiring<int>
     {
         foreach (var coefficients in ListsOf(values))
         {

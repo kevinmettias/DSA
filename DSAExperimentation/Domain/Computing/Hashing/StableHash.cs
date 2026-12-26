@@ -22,17 +22,4 @@ public static class StableHash
         hash ^= hash >> 16;
         return hash;
     }
-
-    /// <summary>A second deterministic hash derived by mixing the first, always odd.</summary>
-    /// <typeparam name="T">The value type.</typeparam>
-    /// <param name="value">The value to hash.</param>
-    /// <returns>An odd 32-bit secondary hash.</returns>
-    public static uint Secondary<T>(T value)
-    {
-        var hash = Of(value);
-        hash ^= hash >> 16;
-        hash *= 0x7FEB352D;
-        hash ^= hash >> 15;
-        return hash | 1u;
-    }
 }

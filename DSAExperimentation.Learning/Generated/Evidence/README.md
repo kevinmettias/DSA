@@ -219,6 +219,29 @@ Measured rows:
 - `DSAExperimentation.Benchmarks.StrategySwaps.ConnectedComponentsOrderBenchmarks.DepthFirst` (Side: 400) — mean 13010329.792 ns, allocated 7885442 bytes
 Architecture evidence: no section names this class.
 
+### FoldMaintenanceBenchmarks
+
+Evidence class: `DSAExperimentation.Benchmarks.StrategySwaps.FoldMaintenanceBenchmarks`
+
+Specialization records:
+- [DAG fold](../Concepts/DagFold.md) to [Maintained fold](../Concepts/MaintainedFold.md) — alternative implementation
+- [Maintained fold](../Concepts/MaintainedFold.md) to [Range aggregation](../Concepts/RangeAggregation.md) — refinement
+
+Declared experiment families:
+- `DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations` — benchmark `FoldMaintenanceBenchmarks`
+  - `Recomputed`: General, Closed, Verified; baseline
+  - `PushedAndRecombined`: General, Closed, Verified
+  - `PushedAsDifferences`: General, Closed, Verified
+  - `PushedThroughChildTrees`: General, Closed, Verified
+  - `PulledAndRecombined`: General, Closed, Verified
+  - `PulledAsDifferences`: General, Closed, Verified
+  - `PulledThroughChildTrees`: General, Closed, Verified
+
+Benchmark arms: `Recomputed` (baseline), `PushedAndRecombined`, `PushedAsDifferences`, `PushedThroughChildTrees`, `PulledAndRecombined`, `PulledAsDifferences`, `PulledThroughChildTrees`.
+Workload dimensions: `Shape` (GraphShape): Tree, Hub, Forest.
+Measured rows: no rows in baseline.tsv.
+Architecture evidence: no section names this class.
+
 ### FoldTierBenchmarks
 
 Evidence class: `DSAExperimentation.Benchmarks.StrategySwaps.FoldTierBenchmarks`
@@ -344,7 +367,7 @@ Architecture evidence: no section names this class.
 
 ## Unmeasured specialization evidence
 
-Evidence classes named by specialization records with no row in baseline.tsv (captured 2026-10-03): [ClimbingStairsBenchmarks](#climbingstairsbenchmarks), [ClosestNodesQueriesInABinarySearchTreeBenchmarks](#closestnodesqueriesinabinarysearchtreebenchmarks), [EditDistanceBenchmarks](#editdistancebenchmarks), [KokoEatingBananasBenchmarks](#kokoeatingbananasbenchmarks), [LongestCycleInAGraphBenchmarks](#longestcycleinagraphbenchmarks), [NimGameBenchmarks](#nimgamebenchmarks), [RangeSumQueryImmutableBenchmarks](#rangesumqueryimmutablebenchmarks), [RangeSumQueryMutableBenchmarks](#rangesumquerymutablebenchmarks), [SearchInsertPositionBenchmarks](#searchinsertpositionbenchmarks), [StoneGameIIIBenchmarks](#stonegameiiibenchmarks), [SudokuSolverBenchmarks](#sudokusolverbenchmarks), [BinaryTreeFoldFormBenchmarks](#binarytreefoldformbenchmarks), [HeapSiftBenchmarks](#heapsiftbenchmarks), [RetrogradeAnalysisBenchmarks](#retrogradeanalysisbenchmarks), [SkewedFoldTierBenchmarks](#skewedfoldtierbenchmarks), [SubstringIndexBenchmarks](#substringindexbenchmarks).
+Evidence classes named by specialization records with no row in baseline.tsv (captured 2026-10-03): [ClimbingStairsBenchmarks](#climbingstairsbenchmarks), [ClosestNodesQueriesInABinarySearchTreeBenchmarks](#closestnodesqueriesinabinarysearchtreebenchmarks), [EditDistanceBenchmarks](#editdistancebenchmarks), [KokoEatingBananasBenchmarks](#kokoeatingbananasbenchmarks), [LongestCycleInAGraphBenchmarks](#longestcycleinagraphbenchmarks), [NimGameBenchmarks](#nimgamebenchmarks), [RangeSumQueryImmutableBenchmarks](#rangesumqueryimmutablebenchmarks), [RangeSumQueryMutableBenchmarks](#rangesumquerymutablebenchmarks), [SearchInsertPositionBenchmarks](#searchinsertpositionbenchmarks), [StoneGameIIIBenchmarks](#stonegameiiibenchmarks), [SudokuSolverBenchmarks](#sudokusolverbenchmarks), [BinaryTreeFoldFormBenchmarks](#binarytreefoldformbenchmarks), [FoldMaintenanceBenchmarks](#foldmaintenancebenchmarks), [HeapSiftBenchmarks](#heapsiftbenchmarks), [RetrogradeAnalysisBenchmarks](#retrogradeanalysisbenchmarks), [SkewedFoldTierBenchmarks](#skewedfoldtierbenchmarks), [SubstringIndexBenchmarks](#substringindexbenchmarks).
 
 ## Experiment evidence without specialization records
 
