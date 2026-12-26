@@ -40,4 +40,7 @@ public class LongestWellPerformingIntervalBenchmarks
 
     [Benchmark]
     public int HashMapPrefixScore() => LongestWellPerformingIntervalSolution.LongestWpiByPrefixScoreMap(_hours);
+
+    [Benchmark]
+    public int StretchSum() => LongestWellPerformingIntervalSolution.LongestWpiByStretchSum(_hours);
 }

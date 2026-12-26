@@ -6181,14 +6181,29 @@ internal static class CuratedProblemApplications
             PrefixAccumulation.PrefixTotals,
             SubarraySumKSource),
         Relationship.ReducesTo(
+            (typeof(SubarraySumEqualsKSolution), nameof(SubarraySumEqualsKSolution.CountByStretchSum)),
+            typeof(PrefixAccumulation),
+            PrefixAccumulation.PrefixTotals,
+            SubarraySumKSource),
+        Relationship.ReducesTo(
             (typeof(LongestWellPerformingIntervalSolution),
                 nameof(LongestWellPerformingIntervalSolution.LongestWpiByPrefixScoreMap)),
             typeof(PrefixAccumulation),
             PrefixAccumulation.PrefixTotals,
             WellPerformingSource),
         Relationship.ReducesTo(
+            (typeof(LongestWellPerformingIntervalSolution), nameof(LongestWellPerformingIntervalSolution.LongestWpiByStretchSum)),
+            typeof(PrefixAccumulation),
+            PrefixAccumulation.PrefixTotals,
+            WellPerformingSource),
+        Relationship.ReducesTo(
             (typeof(ContinuousSubarraySumSolution),
                 nameof(ContinuousSubarraySumSolution.HasSubarraySumMultipleOfKByHashMapPrefixRemainder)),
+            typeof(PrefixAccumulation),
+            PrefixAccumulation.PrefixTotals,
+            ContinuousSumSource),
+        Relationship.ReducesTo(
+            (typeof(ContinuousSubarraySumSolution), nameof(ContinuousSubarraySumSolution.HasSubarraySumMultipleOfKByStretchSum)),
             typeof(PrefixAccumulation),
             PrefixAccumulation.PrefixTotals,
             ContinuousSumSource),
@@ -6351,6 +6366,11 @@ internal static class CuratedProblemApplications
             GoodNodesSource),
         Relationship.ReducesTo(
             (typeof(PathSumIIISolution), nameof(PathSumIIISolution.PathSumByPrefixSumHashMap)),
+            typeof(BinaryTreeFold),
+            BinaryTreeFold.RootPathSummary,
+            PathSumIIISource),
+        Relationship.ReducesTo(
+            (typeof(PathSumIIISolution), nameof(PathSumIIISolution.PathSumByStretchSum)),
             typeof(BinaryTreeFold),
             BinaryTreeFold.RootPathSummary,
             PathSumIIISource),

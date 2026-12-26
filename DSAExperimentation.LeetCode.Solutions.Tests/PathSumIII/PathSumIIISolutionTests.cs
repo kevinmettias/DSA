@@ -44,4 +44,9 @@ public sealed partial class PathSumIIISolutionTests
 
         Assert.Equal(expected, pathCount);
     }
+
+    [Theory]
+    [MemberData(nameof(Examples))]
+    public void PathSumByStretchSum_LeetCodeExamples_ReturnsMatchingPathCount(int?[] values, int target, int expected) =>
+        Assert.Equal(expected, PathSumIIISolution.PathSumByStretchSum(LeetCodeWireFormat.ToBinaryTree(values), target));
 }

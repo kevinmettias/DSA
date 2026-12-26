@@ -1,3 +1,9 @@
+using DSAExperimentation.Operations.Monoids.Groups;
+using DSAExperimentation.Operations.Semirings;
+using DSAExperimentation.Relations.Graphs.Acyclic.Folding.PathSums;
+using DSAExperimentation.Relations.Graphs.Properties;
+using DSAExperimentation.Relations.Joins.Earlier;
+using DSAExperimentation.Relations.Joins.Stretches;
 using DSAExperimentation.Relations.Maps;
 
 namespace DSAExperimentation.LeetCode.Solutions.LongestWellPerformingInterval;
@@ -9,6 +15,12 @@ namespace DSAExperimentation.LeetCode.Solutions.LongestWellPerformingInterval;
 // already positive) or ends where the running score last matched EXACTLY one less
 // than the current score - the earliest such index, since a later match of the same
 // score value could only shorten the span.
+//
+// In other words: a longest interval is the longest beginning with a positive score, or
+// the longest interval that scores exactly 1. For let the score up to j be 0 or less, and
+// a longest interval begin at i, where the score is lower. The score starts at 0 and goes
+// by ones, so before it came down to that it passed the value just below the one at j.
+// The second kind is 560's sum over stretches, asked for a length instead of a number.
 [LeetCodeQuestion("longest-well-performing-interval", LeetCodeAnswerOrder.AsWritten)]
 internal static class LongestWellPerformingIntervalSolution
 {
@@ -18,6 +30,7 @@ internal static class LongestWellPerformingIntervalSolution
     // The textbook answer: every start/end pair, re-summing the +1/-1 score as the
     // interval extends - O(n^2), deliberately without this repo's primitives. The
     // arm the prefix-score strategy below has to justify itself against.
+    [StrategyRoles(StrategyRole.Reference)]
     public static int LongestWpiByBruteForce(int[] hours)
     {
         var longest = 0;
@@ -57,6 +70,7 @@ internal static class LongestWellPerformingIntervalSolution
     // seen at) - the exact "first occurrence index" shape
     // ContinuousSubarraySumSolution uses for "% K == 0", with the target relation
     // "> 0" instead. One pass, O(n).
+    [StrategyRoles(StrategyRole.Interview)]
     public static int LongestWpiByPrefixScoreMap(int[] hours)
     {
         var firstIndexByScore = new HashMap<int, int>();
@@ -68,6 +82,34 @@ internal static class LongestWellPerformingIntervalSolution
         }
 
         return tracker.Longest;
+    }
+
+    [StrategyRoles(StrategyRole.Composed)]
+    public static int LongestWpiByStretchSum(int[] hours)
+    {
+        var scores = Array.ConvertAll(hours, Tiring);
+        var longestOfOne = new StretchSum<
+            int, int, int, MaxPlus<int>,
+            TotalInGroup<int, int, Addition<int>, OwnValue<int>>,
+            LengthInSteps,
+            SummedPositions<int, int, MaxPlus<int>, HashVertexMap<int, int>>>(
+            new(1, default), default, new(new())).Along(scores);
+
+        return Math.Max(LongestPositiveBeginning(scores), longestOfOne);
+    }
+
+    private static int LongestPositiveBeginning(int[] scores)
+    {
+        var score = 0;
+        var longest = 0;
+
+        for (var day = 0; day < scores.Length; day++)
+        {
+            score += scores[day];
+            longest = score > 0 ? day + 1 : longest;
+        }
+
+        return longest;
     }
 
     // The running score and the best interval seen so far, advanced one day at a

@@ -24,6 +24,25 @@ The running state equals the accumulated prefix effect and every recorded prefix
 
 The direct formulation repeatedly rescans or recomputes the needed quantity; each variation below records a concrete representation or evaluation order that avoids that repeated work.
 
+The search for stretches with a given total shows the steps, each with the property that allows it:
+
+1. Look at every stretch and add it up: O(n^3).
+2. Lengthen a stretch by one step instead of adding it up again, because addition is associative: O(n^2).
+3. Write the total of a stretch as the later running total with the earlier one taken off, because steps have inverses. The stretches that end here are then the earlier places under one key.
+4. Keep only what the places under one key are worth together, because that is all that is asked of them: one look per place instead of a search, O(n).
+5. Multiply once by what the end of the stretch adds, because multiplication distributes over addition. With plus and times and one for each stretch this counts them; with maximum and plus and the place as a number it finds the longest.
+
+`StretchSum` is the result, and its parts are what tells the problems apart:
+
+| LeetCode | how steps add up | what a stretch is worth | the way |
+|---|---|---|---|
+| 560 | sum of integers | one, added | a line |
+| 437 | sum of integers | one, added | down a tree |
+| 523 | remainder of the sum | its length, the greatest | a line |
+| 1124 | sum of ones and minus ones | its length, the greatest | a line |
+
+On a line nothing is taken back. Down a tree a vertex is taken back when the walk leaves it, so that the ways of two children do not mix; `StretchesInTrees` adds that and nothing else.
+
 ## General implementation
 
 The repository realizes the concept through the strategies reduced to it, with the concrete representation and evaluation policy recorded by each strategy's variation.

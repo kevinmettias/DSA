@@ -41,5 +41,10 @@ public sealed partial class ContinuousSubarraySumSolutionTests
     // as a bare `true` whose meaning is its position. Nested because it is only ever
     // used inside this test class - it is this harness's own vocabulary, not a type
     // another file would import.
+    [Theory]
+    [MemberData(nameof(Cases))]
+    public void HasSubarraySumMultipleOfKByStretchSum_Cases_ReturnsExpected(SubarraySumCase testCase) =>
+        Assert.Equal(testCase.Expected, ContinuousSubarraySumSolution.HasSubarraySumMultipleOfKByStretchSum(testCase.Nums, testCase.Divisor));
+
     public readonly record struct SubarraySumCase(int[] Nums, int Divisor, bool Expected);
 }

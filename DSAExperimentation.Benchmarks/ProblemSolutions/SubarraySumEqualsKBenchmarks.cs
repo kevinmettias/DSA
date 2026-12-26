@@ -33,4 +33,7 @@ public class SubarraySumEqualsKBenchmarks
 
     [Benchmark]
     public int PrefixSumHashMap() => SubarraySumEqualsKSolution.CountByPrefixSumHashMap(_values, Target);
+
+    [Benchmark]
+    public int StretchSum() => SubarraySumEqualsKSolution.CountByStretchSum(_values, Target);
 }

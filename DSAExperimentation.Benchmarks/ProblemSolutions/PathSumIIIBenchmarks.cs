@@ -25,4 +25,7 @@ public class PathSumIIIBenchmarks
 
     [Benchmark]
     public int PrefixSumHashMap() => PathSumIIISolution.PathSumByPrefixSumHashMap(_root, Target);
+
+    [Benchmark]
+    public int StretchSum() => PathSumIIISolution.PathSumByStretchSum(_root, Target);
 }

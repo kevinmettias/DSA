@@ -30,4 +30,26 @@ public sealed partial class LongestWellPerformingIntervalSolutionTests
     public void LongestWpiByPrefixScoreMap_Cases_ReturnsLongestPositiveScoreInterval(
         int[] hours, int expected) =>
         Assert.Equal(expected, LongestWellPerformingIntervalSolution.LongestWpiByPrefixScoreMap(hours));
+
+    [Theory]
+    [MemberData(nameof(Cases))]
+    public void LongestWpiByStretchSum_Cases_ReturnsLongestPositiveScoreInterval(int[] hours, int expected) =>
+        Assert.Equal(expected, LongestWellPerformingIntervalSolution.LongestWpiByStretchSum(hours));
+
+    // Every run of up to ten days, tiring or not: the claim about scores that go by ones has no case left to hide in.
+    [Fact]
+    public void LongestWpi_EveryShortRunOfDays_IsTheSameInAllThreeWays()
+    {
+        foreach (var length in Enumerable.Range(1, 10))
+        {
+            foreach (var days in Enumerable.Range(0, 1 << length))
+            {
+                var hours = Enumerable.Range(0, length).Select(day => (days >> day & 1) == 1 ? 9 : 8).ToArray();
+                var expected = LongestWellPerformingIntervalSolution.LongestWpiByBruteForce(hours);
+
+                Assert.Equal(expected, LongestWellPerformingIntervalSolution.LongestWpiByPrefixScoreMap(hours));
+                Assert.Equal(expected, LongestWellPerformingIntervalSolution.LongestWpiByStretchSum(hours));
+            }
+        }
+    }
 }

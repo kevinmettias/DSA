@@ -37,4 +37,8 @@ public class ContinuousSubarraySumBenchmarks
     [Benchmark]
     public bool HasSubarraySumMultipleOfKByHashMapPrefixRemainder() =>
         ContinuousSubarraySumSolution.HasSubarraySumMultipleOfKByHashMapPrefixRemainder(_values, K);
+
+    [Benchmark]
+    public bool HasSubarraySumMultipleOfKByStretchSum() =>
+        ContinuousSubarraySumSolution.HasSubarraySumMultipleOfKByStretchSum(_values, K);
 }
