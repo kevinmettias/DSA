@@ -5181,7 +5181,7 @@
     {
       "check": "check-constant-placement",
       "path": "DSAExperimentation.Experiments.Generators/LawGeneratorConstants.cs",
-      "reason": "The type holds nothing but constants, the remedy the rule asks for; Nomos counts each constant's /// documentation comment as another member, so it never sees a constants holder (IMPROVEMENT-WORKLIST, Nomos tooling issues, N9). Provisional: removed when Nomos skips comment nodes (phase 5, P5.2).",
+      "reason": "The type holds nothing but constants, the remedy the rule asks for; Nomos counts each constant's /// documentation comment as another member, so it never sees a constants holder (NOMOS-REQUESTS.md, Nomos tooling issues, N9). Provisional: removed when Nomos skips comment nodes (phase 5, P5.2).",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },

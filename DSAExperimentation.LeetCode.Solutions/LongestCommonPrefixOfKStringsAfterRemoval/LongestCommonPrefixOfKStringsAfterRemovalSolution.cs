@@ -310,7 +310,7 @@ internal static class LongestCommonPrefixOfKStringsAfterRemovalSolution
     // Trie<AlphabetSlots<..., bool>, bool> "is this a word" flag every other trie-backed solution
     // in this catalogue uses - that flag would silently collapse three "run"s
     // into one. The packed layout: the trie is built once per call and walked a few
-    // times, which packed nodes measured faster for (IMPROVEMENT-WORKLIST, 2026-11-02).
+    // times, which packed nodes measured faster for (ARCHITECTURE 13.8).
     public static PrefixTrie BuildTrie(string[] words)
     {
         var trie = new PrefixTrie();

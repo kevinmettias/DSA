@@ -76,7 +76,7 @@ internal static class StreamOfCharactersSolution
     // point), so this composes the existing trie node-walk directly rather than
     // reimplementing it. The dense layout: the trie is built once and then only read, a
     // letter per step of every query, and a slot per letter read directly measured 52-70%
-    // faster than packed nodes' popcount (IMPROVEMENT-WORKLIST, 2026-11-02).
+    // faster than packed nodes' popcount (ARCHITECTURE 13.8).
     internal sealed class StreamCheckerByReversedTrie : IStreamCheckerStrategy
     {
         private readonly ReversedWordTrie _reversedWords = new();

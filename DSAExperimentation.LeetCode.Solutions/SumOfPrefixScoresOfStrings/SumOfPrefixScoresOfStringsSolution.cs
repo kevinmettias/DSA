@@ -69,7 +69,7 @@ internal static class SumOfPrefixScoresOfStringsSolution
     // already sitting along its own root-to-leaf path: O(wordCount * wordLength) to
     // build plus O(wordCount * wordLength) to score. The packed layout: the trie is built
     // once per call and walked once per word, which packed nodes measured faster for
-    // (IMPROVEMENT-WORKLIST, 2026-11-02).
+    // (ARCHITECTURE 13.8).
     public static int[] SumPrefixScoresByPrefixCountingTrie(string[] words)
     {
         var trie = new PrefixTrie();

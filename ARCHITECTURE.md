@@ -4,26 +4,16 @@
 
 This document states the rules that decide what a type in this repository is, where its file goes,
 and what it may depend on. Each section states the rule in force and names files at their current
-paths. How a rule came to be — the reorgs that moved the tree into its present shape, and the
-drafts that got a rule wrong before it was right — is in
-[ARCHITECTURE-HISTORY.md](ARCHITECTURE-HISTORY.md), filed under the number of the section it
-explains. Detailed operational notes, migration status and case studies moved out of this file are
-in [ARCHITECTURE-RATIONALE.md](ARCHITECTURE-RATIONALE.md).
+paths. Only this file states rules. Its companions carry the same section numbers:
 
-This file states the rules in force and keeps every stable section number. The detailed
-measurements, run logs and generated-code inspections are in
-[ARCHITECTURE-EVIDENCE.md](ARCHITECTURE-EVIDENCE.md); how the rules changed and the migration
-decision log are in [ARCHITECTURE-HISTORY.md](ARCHITECTURE-HISTORY.md). The folder and type
-inventories are in [ARCHITECTURE-INVENTORY.md](ARCHITECTURE-INVENTORY.md), the worked examples
-are in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md), and the detailed representation
-decisions are in [ARCHITECTURE-REPRESENTATIONS.md](ARCHITECTURE-REPRESENTATIONS.md). Work tracking is outside these companions:
-the active ledger, owner queue and recorded objectives are in
-[IMPROVEMENT-WORKLIST.md](IMPROVEMENT-WORKLIST.md), and the closed phase ledgers and loop-decision
-history are in [IMPROVEMENT-WORKLIST-HISTORY.md](IMPROVEMENT-WORKLIST-HISTORY.md). The companions
-carry the same section numbers, and only this file states rules. A generated index of every
-architecture heading and its companion document is in
-[ARCHITECTURE-REFERENCE.md](ARCHITECTURE-REFERENCE.md); the repository-wide navigation map is
-[DOCUMENTS.md](DOCUMENTS.md).
+- [ARCHITECTURE-RATIONALE.md](ARCHITECTURE-RATIONALE.md): operational notes and case studies behind a rule;
+- [ARCHITECTURE-EVIDENCE.md](ARCHITECTURE-EVIDENCE.md): measurements, run logs and inspections of generated code;
+- [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md): the worked examples;
+- [ARCHITECTURE-REPRESENTATIONS.md](ARCHITECTURE-REPRESENTATIONS.md): decisions about representations.
+
+[ARCHITECTURE-REFERENCE.md](ARCHITECTURE-REFERENCE.md) says which of them carries a number, open work is in
+[IMPROVEMENT-WORKLIST.md](IMPROVEMENT-WORKLIST.md), and [DOCUMENTS.md](DOCUMENTS.md) maps the repository. How a rule came to
+be, with the reorgs and the drafts that got it wrong first, is history: it is in git, and [the archive](DOCUMENTS.md#archive) says how to read it.
 
 Section numbers are stable. Source comments cite them ("ARCHITECTURE 17.9", "§17.3"), so a section
 is rewritten in place and never renumbered, and a new one takes the next free number or a letter
@@ -675,8 +665,8 @@ stronger guarantee removes machinery, and free of unjustified cost, and only the
 layout chosen to communicate those properties.
 
 Folder names are plural families (`Heaps/`, `Stacks/`, `Caches/`), so no namespace shares the name
-of a type it holds. The seven reorgs before this one are recorded in
-[ARCHITECTURE-HISTORY.md](ARCHITECTURE-HISTORY.md) under §13.
+of a type it holds. The seven reorgs before this one are in
+[the archive](DOCUMENTS.md#archive), ARCHITECTURE-HISTORY.md under §13.
 
 ### 13.1 Namespace mapping rule
 
@@ -731,9 +721,9 @@ the contract and to none of them. `Sorting` is in `Transformations/`, because wh
 rearrangement. Every Operations type hardwired to one Representation (§5 step 7, §13.5) is with that
 Representation.
 
-The folder and type inventories are in [ARCHITECTURE-INVENTORY.md](ARCHITECTURE-INVENTORY.md#133-products-operations-transformations-transitions-recursion-and-values)
-and [its table of the relations](ARCHITECTURE-INVENTORY.md#133-relations-folders-and-types).
-
+No list of folders and types is kept by hand: `git ls-files DSAExperimentation` is the list, a type's comment says what it
+is, and [the library's pages](DSAExperimentation.Learning/Generated/Library/README.md), written from the code, say what it is
+built from and what can take its place.
 
 **`Operations/`** holds what combines values, by the laws it keeps: `Monoids/` with the groups, `Semirings/` with the
 rings and fields, `Modules/` with the algebras, Lie algebras and representations built on them, and `Aggregation/`, what
@@ -749,8 +739,6 @@ is one the caller can observe (§17.6b). Under `Games/` a move is chosen, and un
 as the accuracy asks. `Machines/`, `Chains/`, `DecisionProcesses/` and `Protocols/` differ in what decides the next state.
 `Recursion/` holds the engines that run a recurrence or a search the caller describes.
 
-Their inventory is in [ARCHITECTURE-INVENTORY.md](ARCHITECTURE-INVENTORY.md#133-products-operations-transformations-transitions-recursion-and-values).
-
 
 **`Relations/`** holds the graphs, every kind of tree, and the orders and partitions they answer for (Program Y,
 batch 4). A structure lives under the shape it is built from, one condition a folder: `Graphs/`, `Acyclic/`,
@@ -762,14 +750,10 @@ arrows compose. `Spaces/` has what a distance or a neighbourhood gives: lattices
 manifolds and complexes. `Structures/` has the finite structures a formula is read in, and `Constraints/` what a
 constraint solver searches.
 
-The Relations folder and type inventory is in [ARCHITECTURE-INVENTORY.md](ARCHITECTURE-INVENTORY.md#133-relations-folders-and-types).
-
 
 **`Domain/`** holds what problems say about their world (§17.6): games, language, science with economics,
 devices, media and computing. What is true of any structure of a kind is not a fact about the world, so the
 mathematics is in the other families, under the shape or the contract it speaks of.
-
-The Domain folder and type inventory is in [ARCHITECTURE-INVENTORY.md](ARCHITECTURE-INVENTORY.md#133-domain-folders-and-types).
 
 
 `DSAExperimentation.Tests/` mirrors every tree one level deeper (§7, §18.1). Fixture files go to the
@@ -1036,12 +1020,11 @@ domain code), as a mechanism may compose any structure, algorithm or domain fact
 covers `Transitions/`, where the mechanisms are, like every other family. Whether Operations, Products, Relations, Transformations and Values may use
 one is not decided yet, and `LayeringTests` refuses it until it is. Nothing below the harness touches the machine
 (§17.6c). The matrix of permitted reads that came before, its two exceptions, and the one rule that
-briefly outlived it are in [ARCHITECTURE-HISTORY.md](ARCHITECTURE-HISTORY.md) §17.2.
+briefly outlived it are in [the archive](DOCUMENTS.md#archive), ARCHITECTURE-HISTORY.md §17.2.
 
 Mechanisms has a name and no number. It arrived after code across the repo had begun citing tiers
 by number, so it sits between tiers 3 and 4 without renumbering either, and "tier 3", "tier 4" and
-"tier 5" keep their meaning. ARCHITECTURE-HISTORY.md §17.6 records why tier 3 was retired once and
-then restored with a wider remit.
+"tier 5" keep their meaning.
 
 Namespaces continue to mirror the physical path exactly (§13.1): insert `LeetCode.Solutions.` immediately
 after `DSAExperimentation.` for the LeetCode project, then follow the rest of the path.
@@ -1310,10 +1293,6 @@ about LeetCode rather than about any problem's world, and one problem's own spel
   problem can be solved by many algorithms, and "the truth or invariants still holds among all". So
   a procedure with interchangeable implementations of different cost sits under the contract it answers, and what
   every such implementation must agree on is that contract, or a fact in `Domain/`.
-
-**Where the domain models are today:**
-
-The Domain folder inventory is in [ARCHITECTURE-INVENTORY.md](ARCHITECTURE-INVENTORY.md#176-domain-models).
 
 
 Their tests mirror them folder by folder under `DSAExperimentation.Tests/Domain/`. The
@@ -1876,7 +1855,7 @@ The tests split by whose correctness each one is about:
   - the classes are exactly the enrolled solutions';
   - each class's arms are exactly the strategies the harness runs.
 
-**How it answers the registry harness's retirement** (ARCHITECTURE-HISTORY §17.11):
+**How it answers the retirement of the registry harness that came before it:**
 
 - *Nobody adopted it:* only ten registrations ever existed, and each problem kept its hand-written
   classes as well. Here, enrolling is one line, and the hand-written suite classes were deleted, not
@@ -1963,9 +1942,7 @@ call to find these, and each of the 27 now carries `[RewritesInput]`.
 A solution that passes every case still stays out when its question has no recorded output to judge,
 since a check over none would pass whatever the strategy did, until a correction records one.
 
-The enrollment record (the solutions enrolled by 2026-11-06 and the questions corrected to
-admit them) is history; see
-[ARCHITECTURE-HISTORY.md](ARCHITECTURE-HISTORY.md#1713-enrollment-history).
+The record of what was enrolled, and of the questions corrected for it, is in [the archive](DOCUMENTS.md#archive), ARCHITECTURE-HISTORY.md §17.13.
 
 Open items:
 
@@ -2259,7 +2236,7 @@ approval of its revised form on 2026-12-02, settled how the repository grows fro
 the conceptual generality and the meaningful implementation diversity, minimize the infrastructure
 needed to express them, select experiments deliberately, and make every relationship discoverable.
 These decisions refine §2's axes, §13's layout, §17's tiers and §17.13's harness; they replace none
-of them. The ledger tracks the work as L12 (IMPROVEMENT-WORKLIST.md).
+of them.
 
 ### 21.1 The layout keeps each family together
 
@@ -2557,7 +2534,7 @@ look instructive.
   measured-row status, so `BinaryTreeFoldFormBenchmarks` and `BinarySlotFold` remain navigable with
   their declared experiment and explicit unmeasured status. The deferred before/after equivalence
   for source-generated benchmark arms and the binary-tree representation matrix timing stay pending
-  in `IMPROVEMENT-WORKLIST.md`.
+  under *Measurements* in `IMPROVEMENT-WORKLIST.md`.
 - **The Workload column carries both parts of the identity.** For a generated catalog class the
   fingerprint hashes its kept cases' input texts, read through its own `ICatalogBenchmarks`
   implementation; for a hand-written class it is a structural hash of the prepared harness's
@@ -2589,7 +2566,7 @@ look instructive.
   tiered-JIT recompilation charged to the thread; that cause is not independently established.
 - **A lint verdict over code the linter could not read is incomplete, not clean.** Repository-wide test
   coverage is not established while the coverage check refuses the whole tree (it cannot parse five
-  files, IMPROVEMENT-WORKLIST.md's Nomos issues), and a coverage run scoped to some files attributes only
+  files, N1 in NOMOS-REQUESTS.md), and a coverage run scoped to some files attributes only
   against the test files it was given. Passing every test suite does not stand in for either. Valid C#
   is not rewritten to suit an incomplete parser; the parser is fixed on Nomos's own track.
 
@@ -2603,12 +2580,12 @@ reconciled with the next phase's specification. Phase 0 finishing does not autho
 0. Correctness and measurement integrity (§21.5): per-strategy reach and input rewriting,
    verification reporting (which also decides when the catalog's run excuses a strategy from a named
    test), baselines per comparison, benchmark scopes, and what a measurement records, each a commit
-   of its own; IMPROVEMENT-WORKLIST-HISTORY.md specifies them as P0.1 to P0.6.
+   of its own (P0.1 to P0.6).
 1. The concept index and the study views (§21.4, §21.7), proved end to end on two vertical slices:
    monotone boundary search, and the graph, DAG and tree folds. It covers the relationship model,
    the derived index over the whole corpus, curated relationships with strategy roles,
-   specialization records, generated concept pages and the study views. IMPROVEMENT-WORKLIST.md
-   specifies them as P1.1 to P1.7; curation beyond the slices then grows family by family.
+   specialization records, generated concept pages and the study views (P1.1 to P1.7); curation beyond the slices
+   then grows family by family.
 2. The graph contracts, redesigned additively: value-type vertices, topologies that carry context
    (a grid's dimensions), separate capabilities (binary child slots, enumeration of every vertex,
    incoming edges, edge weights, a dense-index identity as a guarantee stronger than an integer id)
@@ -2872,7 +2849,7 @@ model joining the concept nodes, every relationship edge, every specialization r
 implementations, and the declared configuration facts for XVPE Study Lab and KWS. The index will
 still also carry the facts those policies read: strategy-specific prerequisites with their
 strengths, and the competency evidence levels a learner record would hold. None of this opens a phase or changes
-§21.6's order. It is recorded as objectives in IMPROVEMENT-WORKLIST.md and attaches to existing
+§21.6's order. It is recorded in COVERAGE-OBJECTIVES.md and attaches to existing
 phases — the comparison axis and assumptions to phase 5 and phase 1's roles, storage and identity to
 phases 2 and 3, determinism to every contract suite, the additional families to phase 7, and the
 language axis to the study views rather than to any phase's library code.
@@ -3125,7 +3102,7 @@ next three. Where each stands:
 | Frontier | General, intermediate and dedicated realizations are explored | Audited on 2026-12-10, below |
 | Composition | Strategies are combined across families | The cross-family rows of 2026-12-08 and the general arms over other families' contracts: allocators over heaps and ordered sets, arenas over allocators, expiring sets over deadline queues, best fit over order-statistic sets, prefix queries over range minima |
 | Experimental | Important comparisons are verified and measured | Law suites verify the configurations they run and harness tests hold benchmark arms to one another; runs 30 to 36 reproduced twenty-six classes under §21.5, five of them at least twice and two of those three times, and §21.16 to §21.18 and §21.20 to §21.22 give each claim's standing; fifteen classes have a peak working set reading (§21.21); the configurations of the reproduced classes declare `Measured`, while comparisons outside them remain exploratory or unmeasured (`Generated/Coverage/README.md`) |
-| Discovery | A new implementation is admitted declaratively | Seventy-seven families' configurations - the eight mechanisms and sixty-nine core DSA families, the full set listed in `Generated/Coverage/README.md` - are declared once (P5.1, the priority-1 extension and P5.6), their law configurations are generated from the declarations (P5.2 and the extension), all strategy-swap benchmark arms generated from the declarations (P5.3 and the extension), baselines and comparability come from the declarations, and P5.5 proves the registration law on a fixture configuration, with generated law configurations and arms marked so a hand-written one cannot pass as admitted. The configurations of the classes runs 30 to 36 reproduced declare `Measured`, naming the run, `Established` standing and the execution-time and allocated-bytes metrics. Phase 5 (IMPROVEMENT-WORKLIST, "L12 phase 5") is this level |
+| Discovery | A new implementation is admitted declaratively | Seventy-seven families' configurations - the eight mechanisms and sixty-nine core DSA families, the full set listed in `Generated/Coverage/README.md` - are declared once (P5.1, the priority-1 extension and P5.6), their law configurations are generated from the declarations (P5.2 and the extension), all strategy-swap benchmark arms generated from the declarations (P5.3 and the extension), baselines and comparability come from the declarations, and P5.5 proves the registration law on a fixture configuration, with generated law configurations and arms marked so a hand-written one cannot pass as admitted. The configurations of the classes runs 30 to 36 reproduced declare `Measured`, naming the run, `Established` standing and the execution-time and allocated-bytes metrics. Phase 5 is this level |
 
 **The frontier audit (2026-12-10).** Each family entry was read for its arms' rungs (§21.10). Rungs 2, 4, 6 and 7 -
 the fully composed arm, its closed configurations, the dedicated and the problem-minimal arm - appear almost
@@ -3164,7 +3141,7 @@ walked but 0.94 walked (runs 23 and 24). So:
   third: the `peak` verb reads how far one call raises a fresh process's high-water mark (§21.21).
 
 The review's priorities 6 and 8 - storage, ownership, locality and bounded workspaces; hardware and execution surfaces
-(§21.10's rung 8) - stay recorded objectives (IMPROVEMENT-WORKLIST, "L12 recorded objectives": Storage, Portability):
+(§21.10's rung 8) - stay recorded objectives (COVERAGE-OBJECTIVES.md: Storage, Portability):
 the review asked for a consolidation round first, not another sweep. Its priority 7 - specialization records the
 index and Study Lab can read - is phase 5's P5.4: the Learning index now exports each configuration's rung, role,
 status and, when Measured, its run, standing and metric (execution time, allocated bytes, retained bytes or peak

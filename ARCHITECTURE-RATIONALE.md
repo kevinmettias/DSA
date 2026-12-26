@@ -211,8 +211,7 @@ Two rules govern each move:
   the earlier rule, which generalized only once a second variant existed in the repo.
 
 The migration waves, the Domain subject decisions and the chronological decision log that
-followed are history; they are in
-[ARCHITECTURE-HISTORY.md](ARCHITECTURE-HISTORY.md#1710-migration-status-and-decision-log).
+followed are history; they are in [the archive](DOCUMENTS.md#archive), ARCHITECTURE-HISTORY.md §17.10.
 
 ## 19. The pieces the solutions kept writing
 

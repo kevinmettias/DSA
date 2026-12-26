@@ -6,7 +6,7 @@ namespace DSAExperimentation.Tests.Architecture;
 // Enforces ARCHITECTURE.md section 17.2: the library's families read one another, and their folders
 // form no cycle across families. A folder that reads itself back
 // through another family has split one subject in two, and neither half is the family the other
-// reads. The matrix of permitted reads that preceded this is in ARCHITECTURE-HISTORY.md section 17.2.
+// reads. A matrix of permitted reads preceded this (DOCUMENTS.md, Archive).
 //
 // This is a test and not a project-per-family split for two reasons the split could not answer:
 // several designs depend on single-assembly encapsulation - the walk engines and visit guards stay

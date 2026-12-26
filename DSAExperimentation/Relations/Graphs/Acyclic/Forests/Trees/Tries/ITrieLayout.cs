@@ -8,7 +8,7 @@ namespace DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Tries;
 // Dense gives every letter its own slot: lookup is one array read, at the cost of a full array per
 // node. Packed stores only the children present, in letter order, found by counting the mask's bits
 // below the letter: less memory, a popcount per lookup, and a shift on insert. Which wins depends on
-// the workload (IMPROVEMENT-WORKLIST, 2026-11-02), so each trie names its layout as a type argument
+// the workload (ARCHITECTURE 13.8), so each trie names its layout as a type argument
 // and compiles only that layout's arithmetic. The members answer in integers, not in nodes, so a
 // layout is not generic over the node type and nothing about it is looked up at run time.
 /// <summary>Where a trie node stores each child in its slot array, and how that array grows.</summary>

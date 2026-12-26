@@ -58,7 +58,7 @@ internal static class ReplaceWordsSolution
     // walking a sentence word stops at the first HasValue node - the shortest matching root,
     // because the walk visits nodes in root-to-leaf order. The packed layout: the trie is
     // built once per call and walked once per word, which packed nodes measured faster for
-    // (IMPROVEMENT-WORKLIST, 2026-11-02).
+    // (ARCHITECTURE 13.8).
     public static string ReplaceByTrieWalk(string[] dictionary, string sentence)
     {
         var trie = new RootTrie();

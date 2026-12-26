@@ -379,7 +379,7 @@ public sealed class FieldCoverageTests
     {
         var pattern = new Regex(@"^\*\*(?<title>[^*]+?)\s+\(recorded [0-9-]+", RegexOptions.CultureInvariant);
         var result = new Dictionary<string, string>(StringComparer.Ordinal);
-        foreach (var line in File.ReadLines(Path.Combine(root, "IMPROVEMENT-WORKLIST.md")))
+        foreach (var line in File.ReadLines(Path.Combine(root, "COVERAGE-OBJECTIVES.md")))
         {
             var match = pattern.Match(line);
             if (match.Success)
@@ -424,7 +424,7 @@ public sealed class FieldCoverageTests
         var pattern = new Regex(@"^\*\*(?<title>[^*]+?)\s+\(recorded [0-9-]+", RegexOptions.CultureInvariant);
         var headings = new List<string>();
 
-        foreach (var line in File.ReadLines(Path.Combine(root, "IMPROVEMENT-WORKLIST.md")))
+        foreach (var line in File.ReadLines(Path.Combine(root, "COVERAGE-OBJECTIVES.md")))
         {
             var match = pattern.Match(line);
             if (match.Success)

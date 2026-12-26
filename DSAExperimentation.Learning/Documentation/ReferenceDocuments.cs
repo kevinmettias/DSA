@@ -9,13 +9,10 @@ using DSAExperimentation.Learning.Pages;
 
 namespace DSAExperimentation.Learning.Documentation;
 
-// The generated navigation references for the repository's large architecture and worklist records:
-// the active architectural rules stay in ARCHITECTURE.md, the detailed rationale, history, evidence,
-// worked examples, representation decisions and inventories stay in their companions, and the active
-// ledger, programme records and closed history stay in their own worklist documents. These references
-// join every document's stable section headings into navigable human and agent indexes without
-// duplicating or rewriting the history. Generation is deterministic and compared with the committed
-// references.
+// The generated map of the repository's documents. The rules in force are in ARCHITECTURE.md, and the companions carry
+// its section numbers for the reasons, the measurements and the examples; the worklist holds open work only. What is
+// finished is in git, and the map says at which commit. No line number is written, because every edit of a document
+// would make the map stale.
 internal static class ReferenceDocuments
 {
     internal const string RefreshCommand = "dotnet run --project DSAExperimentation.Learning -- docs";
@@ -24,9 +21,12 @@ internal static class ReferenceDocuments
 
     internal const string ArchitectureReferenceFile = "ARCHITECTURE-REFERENCE.md";
 
-    internal const string WorklistReferenceFile = "IMPROVEMENT-WORKLIST-REFERENCE.md";
-
     internal const string DocumentationIndexFile = "DOCUMENTATION-INDEX.json";
+
+    private const string WorklistFile = "IMPROVEMENT-WORKLIST.md";
+
+    // The last commit that had the retired files in its tree.
+    private const string ArchiveCommit = "2a4723893";
 
     private static readonly JsonSerializerOptions JsonOptions = new()
     {
@@ -58,19 +58,19 @@ internal static class ReferenceDocuments
     private static readonly IReadOnlyList<(string File, string Role, string Purpose)> ArchitectureDocuments =
     [
         ("ARCHITECTURE.md", "Active rules", "the rules in force, with every stable section number"),
-        ("ARCHITECTURE-RATIONALE.md", "Rationale", "detailed operational notes, migration status and case studies"),
-        ("ARCHITECTURE-HISTORY.md", "History", "how the rules changed and the migration decision log"),
+        ("ARCHITECTURE-RATIONALE.md", "Rationale", "operational notes and case studies behind the rules"),
         ("ARCHITECTURE-EVIDENCE.md", "Evidence", "measurements, run logs and generated-code inspections"),
         ("ARCHITECTURE-REPRESENTATIONS.md", "Decisions", "the detailed representation-decision rationale"),
         ("ARCHITECTURE-EXAMPLES.md", "Worked examples", "the worked examples linked from the active rules"),
-        ("ARCHITECTURE-INVENTORY.md", "Inventory", "the folder and type inventories"),
     ];
 
-    private static readonly IReadOnlyList<(string File, string Role, string Purpose)> WorklistDocuments =
+    private static readonly IReadOnlyList<(string File, string Content)> ArchivedFiles =
     [
-        ("IMPROVEMENT-WORKLIST.md", "Active ledger", "open work, owner queue, open programmes and recorded objectives"),
-        ("IMPROVEMENT-WORKLIST-PROGRAM.md", "Programme records", "detailed programme specifications and decision records"),
-        ("IMPROVEMENT-WORKLIST-HISTORY.md", "History", "closed phase ledgers and loop decisions"),
+        ("ARCHITECTURE-HISTORY.md", "how the rules changed, and the log of the migration"),
+        ("ARCHITECTURE-INVENTORY.md", "the list of folders and types that was kept by hand"),
+        ("IMPROVEMENT-WORKLIST-HISTORY.md", "phases 0 to 4 and the decisions of the loop"),
+        ("IMPROVEMENT-WORKLIST-PROGRAM.md", "phase 5, the arity research, Programs B and S to W, and Program Y's batches 1, 2 and 4"),
+        ("IMPROVEMENT-WORKLIST.md", "Program X, the owner's answers, and the finished items of the ledger"),
     ];
 
     private static readonly IReadOnlyList<(string Task, string Command)> RegenerationCommands =
@@ -87,12 +87,15 @@ internal static class ReferenceDocuments
 
     private static readonly IReadOnlyList<(string Topic, string Route)> QuickRoutes =
     [
-        ("a rule, law or invariant", "[ARCHITECTURE.md](ARCHITECTURE.md) (section map: [ARCHITECTURE-REFERENCE.md](ARCHITECTURE-REFERENCE.md))"),
-        ("why a rule exists or how it changed", "[ARCHITECTURE-HISTORY.md](ARCHITECTURE-HISTORY.md) and [ARCHITECTURE-RATIONALE.md](ARCHITECTURE-RATIONALE.md)"),
+        ("a rule, law or invariant", "[ARCHITECTURE.md](ARCHITECTURE.md) (which document carries a number: [ARCHITECTURE-REFERENCE.md](ARCHITECTURE-REFERENCE.md))"),
+        ("why a rule exists", "[ARCHITECTURE-RATIONALE.md](ARCHITECTURE-RATIONALE.md), and for how it changed the [archive](#archive)"),
         ("measurements or generated-code evidence", "[ARCHITECTURE-EVIDENCE.md](ARCHITECTURE-EVIDENCE.md) and [measurement evidence](DSAExperimentation.Learning/Generated/Evidence/README.md)"),
         ("a representation decision", "[ARCHITECTURE-REPRESENTATIONS.md](ARCHITECTURE-REPRESENTATIONS.md)"),
         ("a worked example", "[ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md)"),
-        ("current work, questions or item ids", "[IMPROVEMENT-WORKLIST.md](IMPROVEMENT-WORKLIST.md) (index: [IMPROVEMENT-WORKLIST-REFERENCE.md](IMPROVEMENT-WORKLIST-REFERENCE.md))"),
+        ("open work and questions for the owner", "[IMPROVEMENT-WORKLIST.md](IMPROVEMENT-WORKLIST.md), and the programme in progress in [IMPROVEMENT-WORKLIST-PROGRAM.md](IMPROVEMENT-WORKLIST-PROGRAM.md)"),
+        ("a nomos rule that DSA asked for", "[NOMOS-REQUESTS.md](NOMOS-REQUESTS.md)"),
+        ("what the coverage guard checks", "[COVERAGE-OBJECTIVES.md](COVERAGE-OBJECTIVES.md)"),
+        ("finished work, or an id the worklist does not have", "the [archive](#archive)"),
         ("a problem to study", "[problem index](DSAExperimentation.Learning/Generated/Problems/README.md)"),
         ("a concept to study", "[concept index](DSAExperimentation.Learning/Generated/README.md)"),
         ("what a library type is built from, or what can take its place", "[the library](DSAExperimentation.Learning/Generated/Library/README.md)"),
@@ -122,18 +125,16 @@ internal static class ReferenceDocuments
         ("README.md", "Repository front door", "the library idea, problem corpus, layout and try-it commands"),
         ("AGENTS.md", "Agent entry point", "where agents start and which documents hold rules, evidence and work"),
         (DocumentationIndexFile, "Machine-readable document index", "documents, headings, stable sections and work-item ids"),
-        ("ARCHITECTURE-REFERENCE.md", "Generated architecture index", "every architecture heading and its companion document"),
+        ("ARCHITECTURE-REFERENCE.md", "Generated section map", "which documents carry each section number"),
         ("ARCHITECTURE.md", "Active rules", "the architectural rules in force, with stable section numbers"),
-        ("ARCHITECTURE-RATIONALE.md", "Rationale", "detailed operational notes, migration status and case studies"),
-        ("ARCHITECTURE-HISTORY.md", "History", "how the rules changed and the migration decision log"),
+        ("ARCHITECTURE-RATIONALE.md", "Rationale", "operational notes and case studies behind the rules"),
         ("ARCHITECTURE-EVIDENCE.md", "Evidence", "measurements, run logs and generated-code inspections"),
         ("ARCHITECTURE-REPRESENTATIONS.md", "Decisions", "the detailed representation-decision rationale"),
         ("ARCHITECTURE-EXAMPLES.md", "Worked examples", "the worked examples linked from the active rules"),
-        ("ARCHITECTURE-INVENTORY.md", "Inventory", "the folder and type inventories"),
-        ("IMPROVEMENT-WORKLIST-REFERENCE.md", "Generated worklist index", "active, programme and historical worklist headings"),
-        ("IMPROVEMENT-WORKLIST.md", "Active ledger", "open work, owner queue, open programmes and recorded objectives"),
-        ("IMPROVEMENT-WORKLIST-PROGRAM.md", "Programme records", "detailed programme specifications and decision records"),
-        ("IMPROVEMENT-WORKLIST-HISTORY.md", "History", "closed phase ledgers and loop decisions"),
+        ("IMPROVEMENT-WORKLIST.md", "Open work", "what is open, what waits for a measurement and what waits for the owner"),
+        ("IMPROVEMENT-WORKLIST-PROGRAM.md", "Programme in progress", "the design, the decisions and the open parts of Program Y"),
+        ("NOMOS-REQUESTS.md", "Requests to nomos", "the checks and repairs DSA asks nomos for, N1 to N172"),
+        ("COVERAGE-OBJECTIVES.md", "Coverage goals", "the objectives the field-coverage guard reads"),
         ("DSAExperimentation.Learning/Generated/README.md", "Learning front door", "concepts grouped by family and study path"),
         ("DSAExperimentation.Learning/Generated/Problems/README.md", "Problem index", "all 1,105 problems grouped by specialization chain"),
         ("DSAExperimentation.Learning/Generated/Evidence/README.md", "Measurement evidence", "experiments, arms, workloads, baseline rows and conditions"),
@@ -150,39 +151,17 @@ internal static class ReferenceDocuments
     internal static IReadOnlyList<(string RelativePath, string Content)> Render(string root)
     {
         var architecture = ArchitectureReference(root);
-        var worklist = WorklistReference(root);
-        var (documents, index) = RenderDocumentsAndIndex(root, architecture, worklist);
+        var documents = DocumentsReference();
 
         return
         [
             (DocumentsFile, documents),
             (ArchitectureReferenceFile, architecture),
-            (WorklistReferenceFile, worklist),
-            (DocumentationIndexFile, index),
+            (DocumentationIndexFile, DocumentationIndex(root, architecture, documents)),
         ];
     }
 
-    internal static string DocumentsReference(string root)
-    {
-        var architecture = ArchitectureReference(root);
-        var worklist = WorklistReference(root);
-        return RenderDocumentsAndIndex(root, architecture, worklist).Documents;
-    }
-
-    private static (string Documents, string Index) RenderDocumentsAndIndex(
-        string root,
-        string architecture,
-        string worklist)
-    {
-        var generatedLineCounts = GeneratedLineCounts(architecture, worklist);
-        generatedLineCounts[DocumentationIndexFile] = 0;
-        var draftDocuments = DocumentsReference(root, generatedLineCounts);
-        var index = DocumentationIndex(root, architecture, worklist, draftDocuments);
-        generatedLineCounts[DocumentationIndexFile] = LineCount(index);
-        return (DocumentsReference(root, generatedLineCounts), index);
-    }
-
-    private static string DocumentsReference(string root, IReadOnlyDictionary<string, int> generatedLineCounts)
+    internal static string DocumentsReference()
     {
         var text = new StringBuilder();
 
@@ -192,7 +171,7 @@ internal static class ReferenceDocuments
         text.Append("you need; the generated indexes join the authored documents without replacing them.")
             .Append('\n').Append('\n');
 
-        AppendDocuments(text, root, EntryDocuments, generatedLineCounts);
+        AppendDocuments(text, EntryDocuments);
         text.Append("## Quick routes").Append('\n').Append('\n');
 
         foreach (var (topic, route) in QuickRoutes)
@@ -216,13 +195,12 @@ internal static class ReferenceDocuments
 
         text.Append('\n').Append("## Authority").Append('\n').Append('\n');
         text.Append("- Active rules and invariants: [ARCHITECTURE.md](ARCHITECTURE.md).").Append('\n');
-        text.Append("- History and rationale: [ARCHITECTURE-HISTORY.md](ARCHITECTURE-HISTORY.md) and [ARCHITECTURE-RATIONALE.md](ARCHITECTURE-RATIONALE.md).")
-            .Append('\n');
+        text.Append("- Rationale: [ARCHITECTURE-RATIONALE.md](ARCHITECTURE-RATIONALE.md).").Append('\n');
         text.Append("- Measurements and generated-code evidence: [ARCHITECTURE-EVIDENCE.md](ARCHITECTURE-EVIDENCE.md) and the learning [measurement evidence](DSAExperimentation.Learning/Generated/Evidence/README.md).")
             .Append('\n');
-        text.Append("- Representation decisions, worked examples and inventories: [ARCHITECTURE-REPRESENTATIONS.md](ARCHITECTURE-REPRESENTATIONS.md), [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md) and [ARCHITECTURE-INVENTORY.md](ARCHITECTURE-INVENTORY.md).")
+        text.Append("- Representation decisions and worked examples: [ARCHITECTURE-REPRESENTATIONS.md](ARCHITECTURE-REPRESENTATIONS.md) and [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md).")
             .Append('\n');
-        text.Append("- Active, programme and historical work: [IMPROVEMENT-WORKLIST.md](IMPROVEMENT-WORKLIST.md), [IMPROVEMENT-WORKLIST-PROGRAM.md](IMPROVEMENT-WORKLIST-PROGRAM.md) and [IMPROVEMENT-WORKLIST-HISTORY.md](IMPROVEMENT-WORKLIST-HISTORY.md).")
+        text.Append("- Open work: [IMPROVEMENT-WORKLIST.md](IMPROVEMENT-WORKLIST.md) and [IMPROVEMENT-WORKLIST-PROGRAM.md](IMPROVEMENT-WORKLIST-PROGRAM.md).")
             .Append('\n');
         text.Append("- Generated learning views and the two JSON indexes are projections; refresh them from code and never edit them by hand.")
             .Append('\n').Append('\n');
@@ -231,20 +209,35 @@ internal static class ReferenceDocuments
         text.Append("- Architectural section numbers (`§17.9`, `ARCHITECTURE 21.4`) are stable; ")
             .Append("[ARCHITECTURE-REFERENCE.md](ARCHITECTURE-REFERENCE.md) maps each number to every document carrying it.")
             .Append('\n');
-        text.Append("- Active rules are in [ARCHITECTURE.md](ARCHITECTURE.md); detailed evidence, history and rationale")
+        text.Append("- An item of the worklist is deleted when it is finished. Its id is not used again, so that a comment that cites it")
             .Append('\n');
-        text.Append("  live in its companions and are linked from each moved heading.")
-            .Append('\n');
-        text.Append("- Work-item ids (`L1`, `P5.1`, `O11`, ...) stay stable; [IMPROVEMENT-WORKLIST-REFERENCE.md](IMPROVEMENT-WORKLIST-REFERENCE.md)")
-            .Append('\n');
-        text.Append("  indexes the active, programme and historical headings and active items.")
+        text.Append("  still finds its record in the archive.")
             .Append('\n');
         text.Append("- Learning views are generated from code by the Learning project; regenerate them with their")
             .Append('\n');
         text.Append("  documented commands rather than editing generated Markdown by hand.")
-            .Append('\n');
+            .Append('\n').Append('\n');
 
+        AppendArchive(text);
         return text.ToString();
+    }
+
+    private static void AppendArchive(StringBuilder text)
+    {
+        text.Append("## Archive").Append('\n').Append('\n');
+        text.Append("What is finished is not kept beside what is open. It is in git, at `").Append(ArchiveCommit)
+            .Append("`, the last commit that had it:").Append('\n').Append('\n');
+
+        foreach (var (file, content) in ArchivedFiles)
+        {
+            text.Append("- `").Append(file).Append("` — ").Append(content).Append('.').Append('\n');
+        }
+
+        text.Append('\n').Append("To find an id or a word there, then to read around it:").Append('\n').Append('\n');
+        text.Append("```bash").Append('\n');
+        text.Append("git grep -n \"P2\\.7\" ").Append(ArchiveCommit).Append(" -- \"*.md\"").Append('\n');
+        text.Append("git show ").Append(ArchiveCommit).Append(":ARCHITECTURE-HISTORY.md | sed -n '100,160p'").Append('\n');
+        text.Append("```").Append('\n');
     }
 
     internal static string ArchitectureReference(string root)
@@ -252,127 +245,25 @@ internal static class ReferenceDocuments
         var text = new StringBuilder();
 
         AppendHeader(text, "# Architecture reference");
-        text.Append("The active rules and the detailed evidence are kept apart: [ARCHITECTURE.md](ARCHITECTURE.md)")
+        text.Append("Which documents carry a section number. [ARCHITECTURE.md](ARCHITECTURE.md) states what is in force and keeps every")
             .Append('\n');
-        text.Append("states what is in force and keeps every stable section number, while the companions hold")
-            .Append('\n');
-        text.Append("the rationale, history, measurements, decisions, examples and inventories. This reference joins their")
-            .Append('\n');
-        text.Append("headings into one navigable view and names the companion for every section.")
+        text.Append("number; the companions hold the reasons, the measurements, the decisions and the examples under the same numbers.")
             .Append('\n');
         text.Append("Repository-wide documentation map: [DOCUMENTS.md](DOCUMENTS.md).")
             .Append('\n').Append('\n');
 
-        AppendDocuments(text, root, ArchitectureDocuments);
+        AppendDocuments(text, ArchitectureDocuments);
         AppendSectionMap(text, root);
-        text.Append("## Active rules").Append('\n').Append('\n');
-
-        foreach (var (heading, line) in HeadingsIn(root, "ARCHITECTURE.md"))
-        {
-            AppendHeading(text, "ARCHITECTURE.md", heading, line);
-        }
-
-        text.Append('\n').Append("## Detailed companions").Append('\n').Append('\n');
-
-        foreach (var document in ArchitectureDocuments.Where(document => document.File != "ARCHITECTURE.md"))
-        {
-            text.Append("### ").Append(document.File).Append(" — ").Append(document.Role).Append('\n').Append('\n');
-
-            foreach (var (heading, line) in HeadingsIn(root, document.File))
-            {
-                AppendHeading(text, document.File, heading, line);
-            }
-
-            text.Append('\n');
-        }
-
-        text.Append("The active rules: [ARCHITECTURE.md](ARCHITECTURE.md).")
-            .Append('\n');
-
-        return text.ToString();
-    }
-
-    internal static string WorklistReference(string root)
-    {
-        var text = new StringBuilder();
-
-        AppendHeader(text, "# Improvement worklist reference");
-        text.Append("The active ledger, detailed programme records and closed history are kept apart:")
-            .Append('\n');
-        text.Append("[IMPROVEMENT-WORKLIST.md](IMPROVEMENT-WORKLIST.md) keeps current work, questions and objectives, ")
-            .Append('\n');
-        text.Append("[IMPROVEMENT-WORKLIST-PROGRAM.md](IMPROVEMENT-WORKLIST-PROGRAM.md) keeps detailed specifications ")
-            .Append('\n');
-        text.Append("and decision records, and [IMPROVEMENT-WORKLIST-HISTORY.md](IMPROVEMENT-WORKLIST-HISTORY.md) keeps ")
-            .Append('\n');
-        text.Append("the closed phase ledgers and loop decisions with their item ids and headings unchanged.")
-            .Append('\n');
-        text.Append("An item id may have more than one entry: every bullet carrying it is indexed by file and")
-            .Append('\n');
-        text.Append("line, because a summary and a detailed record can both restate the same id.")
-            .Append('\n');
-        text.Append("Repository-wide documentation map: [DOCUMENTS.md](DOCUMENTS.md).")
-            .Append('\n').Append('\n');
-
-        AppendDocuments(text, root, WorklistDocuments);
-        text.Append("## Active worklist").Append('\n').Append('\n');
-
-        foreach (var (heading, line) in HeadingsIn(root, "IMPROVEMENT-WORKLIST.md"))
-        {
-            AppendHeading(text, "IMPROVEMENT-WORKLIST.md", heading, line);
-        }
-
-        text.Append('\n').Append("## Active item index").Append('\n').Append('\n');
-
-        foreach (var item in ItemsIn(root, "IMPROVEMENT-WORKLIST.md"))
-        {
-            text.Append("- **").Append(item.Id).Append("** — ").Append(item.Label).Append(" (line ")
-                .Append(item.Line).Append(')').Append('\n');
-        }
-
-        text.Append('\n').Append("## Programme records").Append('\n').Append('\n');
-
-        foreach (var (heading, line) in HeadingsIn(root, "IMPROVEMENT-WORKLIST-PROGRAM.md"))
-        {
-            AppendHeading(text, "IMPROVEMENT-WORKLIST-PROGRAM.md", heading, line);
-        }
-
-        text.Append('\n').Append("## Programme item index").Append('\n').Append('\n');
-
-        foreach (var item in ItemsIn(root, "IMPROVEMENT-WORKLIST-PROGRAM.md"))
-        {
-            text.Append("- **").Append(item.Id).Append("** — ").Append(item.Label).Append(" (line ")
-                .Append(item.Line).Append(')').Append('\n');
-        }
-
-        text.Append('\n').Append("## Closed history").Append('\n').Append('\n');
-
-        foreach (var (heading, line) in HeadingsIn(root, "IMPROVEMENT-WORKLIST-HISTORY.md"))
-        {
-            AppendHeading(text, "IMPROVEMENT-WORKLIST-HISTORY.md", heading, line);
-        }
-
-        text.Append('\n').Append("## Closed item index").Append('\n').Append('\n');
-
-        foreach (var item in ItemsIn(root, "IMPROVEMENT-WORKLIST-HISTORY.md"))
-        {
-            text.Append("- **").Append(item.Id).Append("** — ").Append(item.Label).Append(" (line ")
-                .Append(item.Line).Append(')').Append('\n');
-        }
-
-        text.Append('\n').Append("The active ledger: [IMPROVEMENT-WORKLIST.md](IMPROVEMENT-WORKLIST.md).")
-            .Append('\n');
-
         return text.ToString();
     }
 
     private static void AppendSectionMap(StringBuilder text, string root)
     {
-        var entries = new SortedDictionary<string, List<(string File, string Role, string Heading, int Line)>>(SectionOrder);
+        var entries = new SortedDictionary<string, List<(string File, string Role, string Heading)>>(SectionOrder);
 
         foreach (var document in ArchitectureDocuments)
         {
-            foreach (var (heading, line) in HeadingsIn(root, document.File))
+            foreach (var heading in HeadingsIn(root, document.File))
             {
                 var match = SectionNumber.Match(heading);
 
@@ -389,7 +280,7 @@ internal static class ReferenceDocuments
                     entries[number] = list;
                 }
 
-                list.Add((document.File, document.Role, heading, line));
+                list.Add((document.File, document.Role, heading));
             }
         }
 
@@ -404,17 +295,15 @@ internal static class ReferenceDocuments
 
             text.AppendJoin("; ", documents.Select(document =>
                 $"[{document.Heading.Replace("]", "\\]", StringComparison.Ordinal)}]"
-                + $"({document.File}#{AnchorOf(document.Heading)}) ({document.Role}, line {document.Line})"));
+                + $"({document.File}#{AnchorOf(document.Heading)}) ({document.Role})"));
 
             text.Append('\n');
         }
-
-        text.Append('\n');
     }
 
-    private static IEnumerable<(string Id, string Label, int Line)> ItemsIn(string root, string file)
+    private static IEnumerable<(string Id, string Label)> OpenItems(string root)
     {
-        var path = Path.Combine(root, file);
+        var path = Path.Combine(root, WorklistFile);
 
         if (!File.Exists(path))
         {
@@ -433,8 +322,7 @@ internal static class ReferenceDocuments
                 continue;
             }
 
-            var line = content.AsSpan(0, match.Index).Count('\n') + 1;
-            yield return (id.Groups["id"].Value, label[id.Length..].TrimStart('.', ' '), line);
+            yield return (id.Groups["id"].Value, label[id.Length..].TrimStart('.', ' '));
         }
     }
 
@@ -445,28 +333,13 @@ internal static class ReferenceDocuments
             .Append('\n').Append('\n');
     }
 
-    private static Dictionary<string, int> GeneratedLineCounts(
-        string architecture,
-        string worklist) =>
-        new(StringComparer.Ordinal)
-        {
-            [ArchitectureReferenceFile] = LineCount(architecture),
-            [WorklistReferenceFile] = LineCount(worklist),
-        };
-
-    private static string DocumentationIndex(
-        string root,
-        string architecture,
-        string worklist,
-        string? documentsContent = null)
+    private static string DocumentationIndex(string root, string architecture, string documentsContent)
     {
         var generated = new Dictionary<string, string>(StringComparer.Ordinal)
         {
             [ArchitectureReferenceFile] = architecture,
-            [WorklistReferenceFile] = worklist,
         };
         var documents = new List<DocumentEntry>();
-        var sections = new List<SectionEntry>();
 
         foreach (var document in EntryDocuments.Where(document => document.File != DocumentationIndexFile))
         {
@@ -475,54 +348,20 @@ internal static class ReferenceDocuments
                 : File.Exists(Path.Combine(root, document.File))
                     ? File.ReadAllText(Path.Combine(root, document.File))
                     : string.Empty;
-            var headings = DocumentHeadings(content);
 
-            documents.Add(new DocumentEntry(
-                document.File,
-                document.Role,
-                document.Purpose,
-                [.. headings.Select(heading => new HeadingEntry(heading.Text, heading.Line, heading.Anchor, heading.Section))]));
-
-            if (ArchitectureDocuments.Any(candidate => candidate.File == document.File))
-            {
-                sections.AddRange(headings
-                    .Where(heading => heading.Section is not null)
-                    .Select(heading => new SectionEntry(
-                        heading.Section!,
-                        document.File,
-                        document.Role,
-                        heading.Text,
-                        heading.Line,
-                        heading.Anchor)));
-            }
+            documents.Add(new DocumentEntry(document.File, document.Role, document.Purpose, DocumentHeadings(content)));
         }
 
-        if (documentsContent is not null)
-        {
-            var documentsHeadings = DocumentHeadings(documentsContent);
-            var insertAt = documents.FindIndex(document => document.Path == DocumentationIndexFile);
-            documents.Insert(
-                insertAt < 0 ? documents.Count : insertAt,
-                new DocumentEntry(
-                    DocumentsFile,
-                    "Human documentation map",
-                    "document roles, authority, quick routes, regeneration commands and code entry points",
-                    [.. documentsHeadings.Select(heading => new HeadingEntry(
-                        heading.Text, heading.Line, heading.Anchor, heading.Section))]));
-        }
+        documents.Add(new DocumentEntry(
+            DocumentsFile,
+            "Human documentation map",
+            "document roles, authority, quick routes, regeneration commands, code entry points and the archive",
+            DocumentHeadings(documentsContent)));
 
         var model = new DocumentationIndexModel(
-            SchemaVersion: 1,
+            SchemaVersion: 2,
             Documents: documents,
-            Sections: [.. sections.OrderBy(section => section.Section, SectionOrder)
-                .ThenBy(section => section.Path, StringComparer.Ordinal)
-                .ThenBy(section => section.Line)],
-            ActiveItems: [.. ItemsIn(root, "IMPROVEMENT-WORKLIST.md").Select(item => new WorklistItemEntry(
-                item.Id, item.Label, "IMPROVEMENT-WORKLIST.md", item.Line))],
-            ProgrammeItems: [.. ItemsIn(root, "IMPROVEMENT-WORKLIST-PROGRAM.md").Select(item => new WorklistItemEntry(
-                item.Id, item.Label, "IMPROVEMENT-WORKLIST-PROGRAM.md", item.Line))],
-            HistoricalItems: [.. ItemsIn(root, "IMPROVEMENT-WORKLIST-HISTORY.md").Select(item => new WorklistItemEntry(
-                item.Id, item.Label, "IMPROVEMENT-WORKLIST-HISTORY.md", item.Line))],
+            OpenItems: [.. OpenItems(root).Select(item => new WorklistItemEntry(item.Id, item.Label))],
             Commands: [.. RegenerationCommands.Select(command => new CommandEntry(command.Task, command.Command))],
             Routes: [.. QuickRoutes.Select(route => new RouteEntry(route.Topic, route.Route))],
             CodeEntryPoints: [.. CodeEntryPoints.Select(entry => new CodeEntryPoint(entry.Path, entry.Role))]);
@@ -530,38 +369,24 @@ internal static class ReferenceDocuments
         return JsonSerializer.Serialize(model, JsonOptions).Replace("\r\n", "\n", StringComparison.Ordinal) + "\n";
     }
 
-    private static IReadOnlyList<(string Text, int Line, string Anchor, string? Section)> DocumentHeadings(string content)
+    private static IReadOnlyList<HeadingEntry> DocumentHeadings(string content) =>
+    [
+        .. Heading.Matches(content)
+            .Select(match => match.Groups["text"].Value.Trim())
+            .Where(text => !string.IsNullOrWhiteSpace(text))
+            .Select(text => new HeadingEntry(text, AnchorOf(text), NumberOf(text))),
+    ];
+
+    private static string? NumberOf(string heading)
     {
-        var headings = new List<(string Text, int Line, string Anchor, string? Section)>();
-
-        foreach (Match match in Heading.Matches(content))
-        {
-            var text = match.Groups["text"].Value.Trim();
-
-            if (string.IsNullOrWhiteSpace(text))
-            {
-                continue;
-            }
-
-            var line = content.AsSpan(0, match.Index).Count('\n') + 1;
-            var number = SectionNumber.Match(text);
-            headings.Add((
-                text,
-                line,
-                AnchorOf(text),
-                number.Success ? number.Groups["number"].Value : null));
-        }
-
-        return headings;
+        var number = SectionNumber.Match(heading);
+        return number.Success ? number.Groups["number"].Value : null;
     }
 
     private sealed record DocumentationIndexModel(
         int SchemaVersion,
         IReadOnlyList<DocumentEntry> Documents,
-        IReadOnlyList<SectionEntry> Sections,
-        IReadOnlyList<WorklistItemEntry> ActiveItems,
-        IReadOnlyList<WorklistItemEntry> ProgrammeItems,
-        IReadOnlyList<WorklistItemEntry> HistoricalItems,
+        IReadOnlyList<WorklistItemEntry> OpenItems,
         IReadOnlyList<CommandEntry> Commands,
         IReadOnlyList<RouteEntry> Routes,
         IReadOnlyList<CodeEntryPoint> CodeEntryPoints);
@@ -572,26 +397,15 @@ internal static class ReferenceDocuments
         string Purpose,
         IReadOnlyList<HeadingEntry> Headings);
 
-    private sealed record HeadingEntry(string Text, int Line, string Anchor, string? Section);
+    private sealed record HeadingEntry(string Text, string Anchor, string? Section);
 
-    private sealed record SectionEntry(
-        string Section,
-        string Path,
-        string Role,
-        string Text,
-        int Line,
-        string Anchor);
-
-    private sealed record WorklistItemEntry(string Id, string Label, string Path, int Line);
+    private sealed record WorklistItemEntry(string Id, string Label);
 
     private sealed record CommandEntry(string Task, string Command);
 
     private sealed record RouteEntry(string Topic, string Route);
 
     private sealed record CodeEntryPoint(string Path, string Role);
-
-    private static int LineCount(string content) =>
-        content.Count(character => character == '\n');
 
     private static int CompareSectionNumbers(string left, string right)
     {
@@ -631,50 +445,23 @@ internal static class ReferenceDocuments
 
     private static void AppendDocuments(
         StringBuilder text,
-        string root,
-        IReadOnlyList<(string File, string Role, string Purpose)> documents,
-        IReadOnlyDictionary<string, int>? generatedLineCounts = null)
+        IReadOnlyList<(string File, string Role, string Purpose)> documents)
     {
         text.Append("## Documents").Append('\n').Append('\n');
 
         foreach (var document in documents)
         {
-            var path = Path.Combine(root, document.File);
-            var lines = generatedLineCounts is not null && generatedLineCounts.TryGetValue(document.File, out var generated)
-                ? generated
-                : File.Exists(path) ? File.ReadAllLines(path).Length : 0;
-
             text.Append("- [").Append(document.File).Append("](").Append(document.File).Append(") — ")
-                .Append(document.Role).Append(": ").Append(document.Purpose)
-                .Append(" (").Append(lines).Append(" lines).").Append('\n');
+                .Append(document.Role).Append(": ").Append(document.Purpose).Append('.').Append('\n');
         }
 
         text.Append('\n');
     }
 
-    private static IEnumerable<(string Text, int Line)> HeadingsIn(string root, string file)
+    private static IEnumerable<string> HeadingsIn(string root, string file)
     {
         var path = Path.Combine(root, file);
-
-        if (!File.Exists(path))
-        {
-            return [];
-        }
-
-        var content = File.ReadAllText(path);
-
-        return Heading.Matches(content)
-            .Select(match => (
-                Text: match.Groups["text"].Value.Trim(),
-                Line: content.AsSpan(0, match.Index).Count('\n') + 1))
-            .Where(heading => !string.IsNullOrWhiteSpace(heading.Text));
-    }
-
-    private static void AppendHeading(StringBuilder text, string file, string heading, int line)
-    {
-        text.Append("- [").Append(heading.Replace("]", "\\]", StringComparison.Ordinal)).Append("](")
-            .Append(file).Append('#').Append(AnchorOf(heading)).Append(") (line ")
-            .Append(line).Append(')').Append('\n');
+        return File.Exists(path) ? DocumentHeadings(File.ReadAllText(path)).Select(heading => heading.Text) : [];
     }
 
     // The heading anchor GitHub produces: punctuation is removed, spaces become hyphens, and

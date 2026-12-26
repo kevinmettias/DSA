@@ -69,7 +69,7 @@ internal static class WordSearchIISolution
     // pruned before Candidates() ever yields it, so shared prefixes across the
     // dictionary are explored once instead of once per word. The packed layout: the
     // trie is built once per call, which packed nodes measured faster for
-    // (IMPROVEMENT-WORKLIST, 2026-11-02).
+    // (ARCHITECTURE 13.8).
     public static HashSet<string> FindWordsByTrieBacktrack(char[][] board, string[] words)
     {
         var trie = new WordTrie();

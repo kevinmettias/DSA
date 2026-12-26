@@ -359,8 +359,8 @@ refinement must add a capability, a guarantee or a restriction). `ArrayIndexedSe
 `DynamicArrayIndexedSequence` kept their names and implement the shared contract directly. Domain
 ownership no longer decides which contract an algorithm names; the laws it relies on do. A domain
 still never borrows a contract whose laws it does not keep (§21.9), and a future algorithm needing
-only `Get` names the read contract. The reasoning the fold retired is in ARCHITECTURE-HISTORY.md
-under §11.1.
+only `Get` names the read contract. The reasoning the fold retired is in [the archive](DOCUMENTS.md#archive),
+ARCHITECTURE-HISTORY.md §11.1.
 
 ### 11.2 A law a read-only contract never had to state
 

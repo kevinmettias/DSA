@@ -89,8 +89,7 @@ internal static class MapSumPairsSolution
     // prefix-sum-specific trie code needed. A missing prefix's WalkTo returns
     // null, and TreeFold.Fold(null) already resolves to TAlgebra.Empty = 0, so
     // "no key shares this prefix" needs no special-casing either. The packed layout: keys
-    // are inserted between sums, which packed nodes measured faster for (IMPROVEMENT-WORKLIST,
-    // 2026-11-02).
+    // are inserted between sums, which packed nodes measured faster for (ARCHITECTURE 13.8).
     internal sealed class MapSumByTrieFold : IMapSumStrategy
     {
         private readonly SumTrie _trie = new();

@@ -4,7 +4,7 @@ using System.Text.RegularExpressions;
 namespace DSAExperimentation.Learning.Documentation;
 
 // The field-coverage report: the recorded worklist requirements are the source of truth. It audits
-// requirement text back to IMPROVEMENT-WORKLIST.md, requirement/outline evidence to concrete source
+// requirement text back to COVERAGE-OBJECTIVES.md, requirement/outline evidence to concrete source
 // and test symbols, and refuses a complete claim while any field, objective, candidate, outline item
 // or worklist requirement remains open.
 internal static class FieldCoverageReport
@@ -46,7 +46,7 @@ internal static class FieldCoverageReport
         if (worklist.Count != requirementObjectives.Count
             || !worklist.Keys.Order().SequenceEqual(requirementObjectives.Select(item => item.GetProperty("title").GetString() ?? string.Empty).Order()))
         {
-            Console.Error.WriteLine("Invalid worklist requirements: objective titles do not match IMPROVEMENT-WORKLIST.md.");
+            Console.Error.WriteLine("Invalid worklist requirements: objective titles do not match COVERAGE-OBJECTIVES.md.");
             return 2;
         }
 
@@ -186,7 +186,7 @@ internal static class FieldCoverageReport
         Console.WriteLine($"Secondary candidates: {secondaryCandidates.Count} total, {openSecondary.Count} open");
         Console.WriteLine(
             $"Worklist requirements: {requirementRows.Count} total, {openRequirements.Count} open "
-            + $"(source: IMPROVEMENT-WORKLIST.md)");
+            + $"(source: COVERAGE-OBJECTIVES.md)");
         var coveredOutline = outlineItems.Count(entryItem => entryItem.Item.GetProperty("status").GetString() == "covered");
         var witnessedOutline = outlineItems.Count(entryItem => entryItem.Item.GetProperty("status").GetString() == "witnessed");
         var deferredOutline = outlineItems.Count(entryItem => entryItem.Item.GetProperty("status").GetString() == "deferred");
@@ -261,7 +261,7 @@ internal static class FieldCoverageReport
     {
         var pattern = new Regex(@"^\*\*(?<title>[^*]+?)\s+\(recorded [0-9-]+", RegexOptions.CultureInvariant);
         var result = new Dictionary<string, string>(StringComparer.Ordinal);
-        foreach (var line in File.ReadLines(Path.Combine(root, "IMPROVEMENT-WORKLIST.md")))
+        foreach (var line in File.ReadLines(Path.Combine(root, "COVERAGE-OBJECTIVES.md")))
         {
             var match = pattern.Match(line);
             if (match.Success)

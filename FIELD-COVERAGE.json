@@ -1443,7 +1443,7 @@
     },
     {
       "gap": "requirement traceability from already-documented objective paragraphs to per-claim evidence",
-      "why": "The worklist already documented QIT, quantum computing, quantum complexity and CCT requirements in objective paragraphs (IMPROVEMENT-WORKLIST.md lines 1743/1747/1749), but the guard mapped only each objective heading to one inventory record. It never decomposed the paragraph's named capabilities into required rows, so objectives 23 and 24 stayed 'implemented' from file-level evidence even while their own documented subclaims (stabilizer QEC/quantum capacity; QMA-completeness/adversary method/QIP) were missing or documented strings only. The canonical outline was then hand-authored from existing code rather than derived from the documented paragraphs.",
+      "why": "The worklist already documented QIT, quantum computing, quantum complexity and CCT requirements in objective paragraphs (COVERAGE-OBJECTIVES.md), but the guard mapped only each objective heading to one inventory record. It never decomposed the paragraph's named capabilities into required rows, so objectives 23 and 24 stayed 'implemented' from file-level evidence even while their own documented subclaims (stabilizer QEC/quantum capacity; QMA-completeness/adversary method/QIP) were missing or documented strings only. The canonical outline was then hand-authored from existing code rather than derived from the documented paragraphs.",
       "correction": "Recorded the traceability failure, demoted the two overclaimed objectives to partial with explicit missing claims, and established that objective implementation must be checked per documented capability rather than per heading/file."
     },
     {

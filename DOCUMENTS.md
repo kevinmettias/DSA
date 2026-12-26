@@ -7,41 +7,42 @@ you need; the generated indexes join the authored documents without replacing th
 
 ## Documents
 
-- [README.md](README.md) — Repository front door: the library idea, problem corpus, layout and try-it commands (178 lines).
-- [AGENTS.md](AGENTS.md) — Agent entry point: where agents start and which documents hold rules, evidence and work (85 lines).
-- [DOCUMENTATION-INDEX.json](DOCUMENTATION-INDEX.json) — Machine-readable document index: documents, headings, stable sections and work-item ids (10048 lines).
-- [ARCHITECTURE-REFERENCE.md](ARCHITECTURE-REFERENCE.md) — Generated architecture index: every architecture heading and its companion document (415 lines).
-- [ARCHITECTURE.md](ARCHITECTURE.md) — Active rules: the architectural rules in force, with stable section numbers (3219 lines).
-- [ARCHITECTURE-RATIONALE.md](ARCHITECTURE-RATIONALE.md) — Rationale: detailed operational notes, migration status and case studies (582 lines).
-- [ARCHITECTURE-HISTORY.md](ARCHITECTURE-HISTORY.md) — History: how the rules changed and the migration decision log (4437 lines).
-- [ARCHITECTURE-EVIDENCE.md](ARCHITECTURE-EVIDENCE.md) — Evidence: measurements, run logs and generated-code inspections (596 lines).
-- [ARCHITECTURE-REPRESENTATIONS.md](ARCHITECTURE-REPRESENTATIONS.md) — Decisions: the detailed representation-decision rationale (1206 lines).
-- [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md) — Worked examples: the worked examples linked from the active rules (948 lines).
-- [ARCHITECTURE-INVENTORY.md](ARCHITECTURE-INVENTORY.md) — Inventory: the folder and type inventories (399 lines).
-- [IMPROVEMENT-WORKLIST-REFERENCE.md](IMPROVEMENT-WORKLIST-REFERENCE.md) — Generated worklist index: active, programme and historical worklist headings (705 lines).
-- [IMPROVEMENT-WORKLIST.md](IMPROVEMENT-WORKLIST.md) — Active ledger: open work, owner queue, open programmes and recorded objectives (3115 lines).
-- [IMPROVEMENT-WORKLIST-PROGRAM.md](IMPROVEMENT-WORKLIST-PROGRAM.md) — Programme records: detailed programme specifications and decision records (5863 lines).
-- [IMPROVEMENT-WORKLIST-HISTORY.md](IMPROVEMENT-WORKLIST-HISTORY.md) — History: closed phase ledgers and loop decisions (20780 lines).
-- [DSAExperimentation.Learning/Generated/README.md](DSAExperimentation.Learning/Generated/README.md) — Learning front door: concepts grouped by family and study path (119 lines).
-- [DSAExperimentation.Learning/Generated/Problems/README.md](DSAExperimentation.Learning/Generated/Problems/README.md) — Problem index: all 1,105 problems grouped by specialization chain (2536 lines).
-- [DSAExperimentation.Learning/Generated/Evidence/README.md](DSAExperimentation.Learning/Generated/Evidence/README.md) — Measurement evidence: experiments, arms, workloads, baseline rows and conditions (1754 lines).
-- [DSAExperimentation.Learning/Generated/Coverage/README.md](DSAExperimentation.Learning/Generated/Coverage/README.md) — Coverage table: declared experiment families and configuration coverage (1883 lines).
-- [DSAExperimentation.Learning/Generated/Specializations/README.md](DSAExperimentation.Learning/Generated/Specializations/README.md) — Specialization index: every specialization record and its implementations (36 lines).
-- [DSAExperimentation.Learning/Generated/Specializations/Matrices.md](DSAExperimentation.Learning/Generated/Specializations/Matrices.md) — Specialization matrices: representation-by-algorithm experiment matrices (224 lines).
-- [DSAExperimentation.Learning/Generated/Study/README.md](DSAExperimentation.Learning/Generated/Study/README.md) — Study views: study paths, blind lists, keys and progress (45 lines).
-- [DSAExperimentation.Learning/Generated/Library/README.md](DSAExperimentation.Learning/Generated/Library/README.md) — The library's structure: what each type is built from, what can take its place and which special cases are built from the general one (30 lines).
-- [DSAExperimentation.Learning/Generated/Derivations/BinaryTreeFolds.md](DSAExperimentation.Learning/Generated/Derivations/BinaryTreeFolds.md) — From a fold over any graph to the program one writes by hand: each written-out fold of a binary tree, step by step from the general fold (225 lines).
-- [DSAExperimentation.Learning/Generated/Derivations/WalksAlongALine.md](DSAExperimentation.Learning/Generated/Derivations/WalksAlongALine.md) — From the walks of any graph to a loop with two variables: each written-out sum over the walks along a line, step by step from the general recurrence (139 lines).
-- [DSAExperimentation.Learning/Generated/knowledge-model.json](DSAExperimentation.Learning/Generated/knowledge-model.json) — Machine-readable knowledge model: concepts, relationships, specializations and invariant assurances for external tools (188461 lines).
+- [README.md](README.md) — Repository front door: the library idea, problem corpus, layout and try-it commands.
+- [AGENTS.md](AGENTS.md) — Agent entry point: where agents start and which documents hold rules, evidence and work.
+- [DOCUMENTATION-INDEX.json](DOCUMENTATION-INDEX.json) — Machine-readable document index: documents, headings, stable sections and work-item ids.
+- [ARCHITECTURE-REFERENCE.md](ARCHITECTURE-REFERENCE.md) — Generated section map: which documents carry each section number.
+- [ARCHITECTURE.md](ARCHITECTURE.md) — Active rules: the architectural rules in force, with stable section numbers.
+- [ARCHITECTURE-RATIONALE.md](ARCHITECTURE-RATIONALE.md) — Rationale: operational notes and case studies behind the rules.
+- [ARCHITECTURE-EVIDENCE.md](ARCHITECTURE-EVIDENCE.md) — Evidence: measurements, run logs and generated-code inspections.
+- [ARCHITECTURE-REPRESENTATIONS.md](ARCHITECTURE-REPRESENTATIONS.md) — Decisions: the detailed representation-decision rationale.
+- [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md) — Worked examples: the worked examples linked from the active rules.
+- [IMPROVEMENT-WORKLIST.md](IMPROVEMENT-WORKLIST.md) — Open work: what is open, what waits for a measurement and what waits for the owner.
+- [IMPROVEMENT-WORKLIST-PROGRAM.md](IMPROVEMENT-WORKLIST-PROGRAM.md) — Programme in progress: the design, the decisions and the open parts of Program Y.
+- [NOMOS-REQUESTS.md](NOMOS-REQUESTS.md) — Requests to nomos: the checks and repairs DSA asks nomos for, N1 to N172.
+- [COVERAGE-OBJECTIVES.md](COVERAGE-OBJECTIVES.md) — Coverage goals: the objectives the field-coverage guard reads.
+- [DSAExperimentation.Learning/Generated/README.md](DSAExperimentation.Learning/Generated/README.md) — Learning front door: concepts grouped by family and study path.
+- [DSAExperimentation.Learning/Generated/Problems/README.md](DSAExperimentation.Learning/Generated/Problems/README.md) — Problem index: all 1,105 problems grouped by specialization chain.
+- [DSAExperimentation.Learning/Generated/Evidence/README.md](DSAExperimentation.Learning/Generated/Evidence/README.md) — Measurement evidence: experiments, arms, workloads, baseline rows and conditions.
+- [DSAExperimentation.Learning/Generated/Coverage/README.md](DSAExperimentation.Learning/Generated/Coverage/README.md) — Coverage table: declared experiment families and configuration coverage.
+- [DSAExperimentation.Learning/Generated/Specializations/README.md](DSAExperimentation.Learning/Generated/Specializations/README.md) — Specialization index: every specialization record and its implementations.
+- [DSAExperimentation.Learning/Generated/Specializations/Matrices.md](DSAExperimentation.Learning/Generated/Specializations/Matrices.md) — Specialization matrices: representation-by-algorithm experiment matrices.
+- [DSAExperimentation.Learning/Generated/Study/README.md](DSAExperimentation.Learning/Generated/Study/README.md) — Study views: study paths, blind lists, keys and progress.
+- [DSAExperimentation.Learning/Generated/Library/README.md](DSAExperimentation.Learning/Generated/Library/README.md) — The library's structure: what each type is built from, what can take its place and which special cases are built from the general one.
+- [DSAExperimentation.Learning/Generated/Derivations/BinaryTreeFolds.md](DSAExperimentation.Learning/Generated/Derivations/BinaryTreeFolds.md) — From a fold over any graph to the program one writes by hand: each written-out fold of a binary tree, step by step from the general fold.
+- [DSAExperimentation.Learning/Generated/Derivations/WalksAlongALine.md](DSAExperimentation.Learning/Generated/Derivations/WalksAlongALine.md) — From the walks of any graph to a loop with two variables: each written-out sum over the walks along a line, step by step from the general recurrence.
+- [DSAExperimentation.Learning/Generated/knowledge-model.json](DSAExperimentation.Learning/Generated/knowledge-model.json) — Machine-readable knowledge model: concepts, relationships, specializations and invariant assurances for external tools.
 
 ## Quick routes
 
-- For a rule, law or invariant: [ARCHITECTURE.md](ARCHITECTURE.md) (section map: [ARCHITECTURE-REFERENCE.md](ARCHITECTURE-REFERENCE.md)).
-- For why a rule exists or how it changed: [ARCHITECTURE-HISTORY.md](ARCHITECTURE-HISTORY.md) and [ARCHITECTURE-RATIONALE.md](ARCHITECTURE-RATIONALE.md).
+- For a rule, law or invariant: [ARCHITECTURE.md](ARCHITECTURE.md) (which document carries a number: [ARCHITECTURE-REFERENCE.md](ARCHITECTURE-REFERENCE.md)).
+- For why a rule exists: [ARCHITECTURE-RATIONALE.md](ARCHITECTURE-RATIONALE.md), and for how it changed the [archive](#archive).
 - For measurements or generated-code evidence: [ARCHITECTURE-EVIDENCE.md](ARCHITECTURE-EVIDENCE.md) and [measurement evidence](DSAExperimentation.Learning/Generated/Evidence/README.md).
 - For a representation decision: [ARCHITECTURE-REPRESENTATIONS.md](ARCHITECTURE-REPRESENTATIONS.md).
 - For a worked example: [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md).
-- For current work, questions or item ids: [IMPROVEMENT-WORKLIST.md](IMPROVEMENT-WORKLIST.md) (index: [IMPROVEMENT-WORKLIST-REFERENCE.md](IMPROVEMENT-WORKLIST-REFERENCE.md)).
+- For open work and questions for the owner: [IMPROVEMENT-WORKLIST.md](IMPROVEMENT-WORKLIST.md), and the programme in progress in [IMPROVEMENT-WORKLIST-PROGRAM.md](IMPROVEMENT-WORKLIST-PROGRAM.md).
+- For a nomos rule that DSA asked for: [NOMOS-REQUESTS.md](NOMOS-REQUESTS.md).
+- For what the coverage guard checks: [COVERAGE-OBJECTIVES.md](COVERAGE-OBJECTIVES.md).
+- For finished work, or an id the worklist does not have: the [archive](#archive).
 - For a problem to study: [problem index](DSAExperimentation.Learning/Generated/Problems/README.md).
 - For a concept to study: [concept index](DSAExperimentation.Learning/Generated/README.md).
 - For what a library type is built from, or what can take its place: [the library](DSAExperimentation.Learning/Generated/Library/README.md).
@@ -78,18 +79,33 @@ you need; the generated indexes join the authored documents without replacing th
 ## Authority
 
 - Active rules and invariants: [ARCHITECTURE.md](ARCHITECTURE.md).
-- History and rationale: [ARCHITECTURE-HISTORY.md](ARCHITECTURE-HISTORY.md) and [ARCHITECTURE-RATIONALE.md](ARCHITECTURE-RATIONALE.md).
+- Rationale: [ARCHITECTURE-RATIONALE.md](ARCHITECTURE-RATIONALE.md).
 - Measurements and generated-code evidence: [ARCHITECTURE-EVIDENCE.md](ARCHITECTURE-EVIDENCE.md) and the learning [measurement evidence](DSAExperimentation.Learning/Generated/Evidence/README.md).
-- Representation decisions, worked examples and inventories: [ARCHITECTURE-REPRESENTATIONS.md](ARCHITECTURE-REPRESENTATIONS.md), [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md) and [ARCHITECTURE-INVENTORY.md](ARCHITECTURE-INVENTORY.md).
-- Active, programme and historical work: [IMPROVEMENT-WORKLIST.md](IMPROVEMENT-WORKLIST.md), [IMPROVEMENT-WORKLIST-PROGRAM.md](IMPROVEMENT-WORKLIST-PROGRAM.md) and [IMPROVEMENT-WORKLIST-HISTORY.md](IMPROVEMENT-WORKLIST-HISTORY.md).
+- Representation decisions and worked examples: [ARCHITECTURE-REPRESENTATIONS.md](ARCHITECTURE-REPRESENTATIONS.md) and [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md).
+- Open work: [IMPROVEMENT-WORKLIST.md](IMPROVEMENT-WORKLIST.md) and [IMPROVEMENT-WORKLIST-PROGRAM.md](IMPROVEMENT-WORKLIST-PROGRAM.md).
 - Generated learning views and the two JSON indexes are projections; refresh them from code and never edit them by hand.
 
 ## Citation and navigation rules
 
 - Architectural section numbers (`§17.9`, `ARCHITECTURE 21.4`) are stable; [ARCHITECTURE-REFERENCE.md](ARCHITECTURE-REFERENCE.md) maps each number to every document carrying it.
-- Active rules are in [ARCHITECTURE.md](ARCHITECTURE.md); detailed evidence, history and rationale
-  live in its companions and are linked from each moved heading.
-- Work-item ids (`L1`, `P5.1`, `O11`, ...) stay stable; [IMPROVEMENT-WORKLIST-REFERENCE.md](IMPROVEMENT-WORKLIST-REFERENCE.md)
-  indexes the active, programme and historical headings and active items.
+- An item of the worklist is deleted when it is finished. Its id is not used again, so that a comment that cites it
+  still finds its record in the archive.
 - Learning views are generated from code by the Learning project; regenerate them with their
   documented commands rather than editing generated Markdown by hand.
+
+## Archive
+
+What is finished is not kept beside what is open. It is in git, at `2a4723893`, the last commit that had it:
+
+- `ARCHITECTURE-HISTORY.md` — how the rules changed, and the log of the migration.
+- `ARCHITECTURE-INVENTORY.md` — the list of folders and types that was kept by hand.
+- `IMPROVEMENT-WORKLIST-HISTORY.md` — phases 0 to 4 and the decisions of the loop.
+- `IMPROVEMENT-WORKLIST-PROGRAM.md` — phase 5, the arity research, Programs B and S to W, and Program Y's batches 1, 2 and 4.
+- `IMPROVEMENT-WORKLIST.md` — Program X, the owner's answers, and the finished items of the ledger.
+
+To find an id or a word there, then to read around it:
+
+```bash
+git grep -n "P2\.7" 2a4723893 -- "*.md"
+git show 2a4723893:ARCHITECTURE-HISTORY.md | sed -n '100,160p'
+```

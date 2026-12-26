@@ -22,18 +22,13 @@ test methods are `[Fact]` and `[Theory]` declarations; benchmarks are what Bench
 Textbook code welds algorithms to data structures: Dijkstra takes a `Graph`, and binary search
 takes an `int[]`. This library separates every structure along three independent axes, which
 are written up in [ARCHITECTURE.md](ARCHITECTURE.md) (the rules in force); measurements and
-generated-code inspections are in [ARCHITECTURE-EVIDENCE.md](ARCHITECTURE-EVIDENCE.md), how the
-rules changed is in [ARCHITECTURE-HISTORY.md](ARCHITECTURE-HISTORY.md), worked examples are in
-[ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md), representation decisions are in
-[ARCHITECTURE-REPRESENTATIONS.md](ARCHITECTURE-REPRESENTATIONS.md), and folder/type inventories are
-in [ARCHITECTURE-INVENTORY.md](ARCHITECTURE-INVENTORY.md), detailed rationale in
-[ARCHITECTURE-RATIONALE.md](ARCHITECTURE-RATIONALE.md), and the generated index over all architecture
-headings in [ARCHITECTURE-REFERENCE.md](ARCHITECTURE-REFERENCE.md). The active work ledger,
-owner queue and recorded objectives are in [IMPROVEMENT-WORKLIST.md](IMPROVEMENT-WORKLIST.md),
-detailed programme records in [IMPROVEMENT-WORKLIST-PROGRAM.md](IMPROVEMENT-WORKLIST-PROGRAM.md), and
-the closed phase ledgers and loop-decision history in
-[IMPROVEMENT-WORKLIST-HISTORY.md](IMPROVEMENT-WORKLIST-HISTORY.md), with the generated index
-[IMPROVEMENT-WORKLIST-REFERENCE.md](IMPROVEMENT-WORKLIST-REFERENCE.md).
+generated-code inspections are in [ARCHITECTURE-EVIDENCE.md](ARCHITECTURE-EVIDENCE.md), worked examples in
+[ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md), representation decisions in
+[ARCHITECTURE-REPRESENTATIONS.md](ARCHITECTURE-REPRESENTATIONS.md) and detailed rationale in
+[ARCHITECTURE-RATIONALE.md](ARCHITECTURE-RATIONALE.md). Open work is in
+[IMPROVEMENT-WORKLIST.md](IMPROVEMENT-WORKLIST.md), and the design of the programme in progress in
+[IMPROVEMENT-WORKLIST-PROGRAM.md](IMPROVEMENT-WORKLIST-PROGRAM.md). What is finished is in git:
+[DOCUMENTS.md](DOCUMENTS.md#archive) says how to read it.
 
 | Axis | Question it answers | Example |
 |---|---|---|

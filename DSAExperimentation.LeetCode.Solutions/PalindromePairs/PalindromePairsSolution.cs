@@ -132,7 +132,7 @@ internal static class PalindromePairsSolution
     //
     // The packed layout: long random words make chains of single children, which packed
     // nodes store in one slot rather than 26, and on 400 to 5,000 words of 300 letters
-    // that measured 2.2 to 5 times faster (IMPROVEMENT-WORKLIST, 2026-11-02).
+    // that measured 2.2 to 5 times faster (ARCHITECTURE 13.8).
     //
     // One trie, rather than a second over the words as written for the second kind: the
     // lists cost a few objects per word where a second trie doubles every node, and on

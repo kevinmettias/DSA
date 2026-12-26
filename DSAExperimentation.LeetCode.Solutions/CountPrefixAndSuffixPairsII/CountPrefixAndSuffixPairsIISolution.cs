@@ -75,7 +75,7 @@ internal static class CountPrefixAndSuffixPairsIISolution
     // Value doubles as a per-node counter (how many words' encoded sequence ends exactly here) rather
     // than the single-value slot Trie.Set assumes, which is why this walks the nodes itself
     // instead of calling Set/TryGetValue. The packed layout: the trie is built as it is walked, and
-    // packed nodes measured faster and smaller for that (IMPROVEMENT-WORKLIST, 2026-11-02).
+    // packed nodes measured faster and smaller for that (ARCHITECTURE 13.8).
     public static long CountPairsByLowercaseTrie(string[] words)
     {
         var trie = new PairTrie();

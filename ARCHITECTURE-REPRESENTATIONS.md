@@ -256,7 +256,7 @@ Where the slot store keeps its children is its second type argument (owner rulin
 node type and a trie compiles only its own layout's arithmetic. `DenseTrieLayout` gives every letter
 a slot, read directly. `PackedTrieLayout` stores only the children present, in letter order, at the
 popcount of the mask below the letter, growing from one slot by doubling up to the whole alphabet.
-Measured outside the tree on `710a862b` (IMPROVEMENT-WORKLIST), packed nodes made LC 336 2.2 to 5
+Measured outside the tree on `710a862b`, packed nodes made LC 336 2.2 to 5
 times faster with 3.4 times less allocation, and every other trie built per call 25-68% faster, while
 StreamOfCharacters, which builds its trie once and then only reads it, ran 52-70% slower. So each
 adopter names its layout: LC 1032 dense, the other twelve packed. The general trie's ten users chose

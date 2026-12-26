@@ -129,7 +129,7 @@ internal static class ShortEncodingOfWordsSolution
     // extends past it, i.e. when its reversed node is a trie leaf. O(total
     // characters) instead of the pairwise scan's O(n^2 * L). The packed layout: the trie
     // is built once per call and walked once per word, which packed nodes measured faster
-    // for (IMPROVEMENT-WORKLIST, 2026-11-02).
+    // for (ARCHITECTURE 13.8).
     public static int MinimumLengthByReversedTrieLeaves(string[] words)
     {
         var distinctWords = Deduplicate(words);

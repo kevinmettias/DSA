@@ -1,6 +1,6 @@
 ﻿{
   "schemaVersion": 1,
-  "source": "IMPROVEMENT-WORKLIST.md recorded objectives",
+  "source": "COVERAGE-OBJECTIVES.md",
   "notes": "Every recorded worklist objective paragraph is the source of truth. Each requirement sourceText is a verbatim substring of the normalized worklist objective; every capability token (acronym/backticked identifier) must appear in at least one requirement. Objective status is derived from requirement dispositions: implemented only when every requirement is covered/out-of-scope/context, otherwise partial.",
   "ignoreTokens": {
     "DSA": "repository name, not a capability",

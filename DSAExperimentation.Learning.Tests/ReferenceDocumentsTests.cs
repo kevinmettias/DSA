@@ -5,9 +5,8 @@ using DSAExperimentation.Learning.Documentation;
 
 namespace DSAExperimentation.Learning.Tests;
 
-// The generated architecture and worklist references: the active rules and the detailed evidence,
-// history, examples, decisions and inventories stay in their separate documents with stable section
-// headings, while the references give one navigable index over every heading and document.
+// The generated map of the documents: which companion carries a section number, where each kind of question is answered,
+// and where in git the finished work is.
 public sealed class ReferenceDocumentsTests
 {
     private static readonly Regex Heading =
@@ -20,18 +19,17 @@ public sealed class ReferenceDocumentsTests
     [
         "ARCHITECTURE.md",
         "ARCHITECTURE-RATIONALE.md",
-        "ARCHITECTURE-HISTORY.md",
         "ARCHITECTURE-EVIDENCE.md",
         "ARCHITECTURE-REPRESENTATIONS.md",
         "ARCHITECTURE-EXAMPLES.md",
-        "ARCHITECTURE-INVENTORY.md",
     ];
 
     private static readonly string[] WorklistFiles =
     [
         "IMPROVEMENT-WORKLIST.md",
         "IMPROVEMENT-WORKLIST-PROGRAM.md",
-        "IMPROVEMENT-WORKLIST-HISTORY.md",
+        "NOMOS-REQUESTS.md",
+        "COVERAGE-OBJECTIVES.md",
     ];
 
     [Fact]
@@ -52,7 +50,7 @@ public sealed class ReferenceDocumentsTests
     }
 
     [Fact]
-    public void ArchitectureReference_IndexesEveryActiveRuleAndCompanionHeading()
+    public void ArchitectureReference_LinksEveryNumberedHeading()
     {
         var root = TestRepository.Root();
         var reference = Normalized(ReferenceDocuments.ArchitectureReference(root));
@@ -61,24 +59,7 @@ public sealed class ReferenceDocumentsTests
         {
             Assert.Contains($"]({file})", reference, StringComparison.Ordinal);
 
-            foreach (var heading in HeadingsIn(root, file))
-            {
-                Assert.Contains(HeadingLink(file, heading), reference, StringComparison.Ordinal);
-            }
-        }
-    }
-
-    [Fact]
-    public void WorklistReference_IndexesEveryActiveAndHistoricalHeading()
-    {
-        var root = TestRepository.Root();
-        var reference = Normalized(ReferenceDocuments.WorklistReference(root));
-
-        foreach (var file in WorklistFiles)
-        {
-            Assert.Contains($"]({file})", reference, StringComparison.Ordinal);
-
-            foreach (var heading in HeadingsIn(root, file))
+            foreach (var heading in HeadingsIn(root, file).Where(heading => char.IsAsciiDigit(heading[0])))
             {
                 Assert.Contains(HeadingLink(file, heading), reference, StringComparison.Ordinal);
             }
@@ -89,7 +70,7 @@ public sealed class ReferenceDocumentsTests
     public void DocumentsReference_CoversEveryRootAndGeneratedEntryPoint()
     {
         var root = TestRepository.Root();
-        var documents = Normalized(ReferenceDocuments.DocumentsReference(root));
+        var documents = Normalized(ReferenceDocuments.DocumentsReference());
 
         foreach (var file in ArchitectureFiles.Concat(WorklistFiles).Concat(["README.md", "AGENTS.md"]))
         {
@@ -136,75 +117,43 @@ public sealed class ReferenceDocumentsTests
     }
 
     [Fact]
-    public void WorklistReference_IndexesActiveItemIds()
-    {
-        var reference = Normalized(ReferenceDocuments.WorklistReference(TestRepository.Root()));
-
-        Assert.Contains("## Active item index", reference, StringComparison.Ordinal);
-        Assert.Contains("- **L1** — ", reference, StringComparison.Ordinal);
-        Assert.Contains("- **O11** — ", reference, StringComparison.Ordinal);
-    }
-
-    [Fact]
-    public void WorklistReference_IndexesProgrammeItemIds()
-    {
-        var reference = Normalized(ReferenceDocuments.WorklistReference(TestRepository.Root()));
-
-        Assert.Contains("## Programme item index", reference, StringComparison.Ordinal);
-        Assert.Contains("- **P5.3** — ", reference, StringComparison.Ordinal);
-        Assert.Contains("An item id may have more than one entry", reference, StringComparison.Ordinal);
-    }
-
-    [Fact]
-    public void WorklistReference_ListsEveryOccurrenceOfARepeatedItemId()
-    {
-        var reference = Normalized(ReferenceDocuments.WorklistReference(TestRepository.Root()));
-
-        Assert.True(
-            reference.Split("- **V1** — ", StringSplitOptions.None).Length - 1 >= 2,
-            "A repeated item id should have one index entry per occurrence.");
-    }
-
-    [Fact]
-    public void WorklistReference_IndexesHistoricalItemIds()
-    {
-        var reference = Normalized(ReferenceDocuments.WorklistReference(TestRepository.Root()));
-
-        Assert.Contains("## Closed item index", reference, StringComparison.Ordinal);
-        Assert.Contains("- **P0.1** — ", reference, StringComparison.Ordinal);
-        Assert.Contains("- **P1.1** — ", reference, StringComparison.Ordinal);
-    }
-
-    [Fact]
-    public void DocumentationIndex_ExposesDocumentsSectionsAndWorklistItems()
+    public void DocumentationIndex_ExposesHeadingsWithTheirSectionAndTheOpenItems()
     {
         var root = TestRepository.Root();
         using var document = JsonDocument.Parse(ReferenceDocuments.Render(root)
             .Single(entry => entry.RelativePath == ReferenceDocuments.DocumentationIndexFile).Content);
         var entry = document.RootElement;
         var documents = entry.GetProperty("documents").EnumerateArray().ToList();
-        var sections = entry.GetProperty("sections").EnumerateArray().ToList();
+        var carriers = documents
+            .Where(candidate => candidate.GetProperty("headings").EnumerateArray()
+                .Any(heading => heading.GetProperty("section").GetString() == "17.9"))
+            .Select(candidate => candidate.GetProperty("path").GetString())
+            .ToList();
 
-        Assert.Contains(documents, candidate => candidate.GetProperty("path").GetString() == "ARCHITECTURE.md");
+        Assert.Contains("ARCHITECTURE.md", carriers);
+        Assert.Contains("ARCHITECTURE-RATIONALE.md", carriers);
         Assert.Contains(documents, candidate => candidate.GetProperty("path").GetString() == "README.md");
         Assert.Contains(documents, candidate => candidate.GetProperty("path").GetString() == "DOCUMENTS.md");
-        Assert.Contains(sections, section => section.GetProperty("section").GetString() == "17.9"
-            && section.GetProperty("path").GetString() == "ARCHITECTURE.md");
-        Assert.Contains(sections, section => section.GetProperty("section").GetString() == "17.9"
-            && section.GetProperty("path").GetString() == "ARCHITECTURE-RATIONALE.md");
-        Assert.Contains(entry.GetProperty("activeItems").EnumerateArray(), item => item.GetProperty("id").GetString() == "L1");
-        Assert.Contains(entry.GetProperty("programmeItems").EnumerateArray(), item => item.GetProperty("id").GetString() == "P5.3");
-        Assert.Contains(entry.GetProperty("historicalItems").EnumerateArray(), item => item.GetProperty("id").GetString() == "P0.1");
+        Assert.Contains(entry.GetProperty("openItems").EnumerateArray(), item => item.GetProperty("id").GetString() == "O1");
         Assert.Contains(entry.GetProperty("commands").EnumerateArray(), command => command.GetProperty("command").GetString() == ReferenceDocuments.RefreshCommand);
         Assert.Contains(entry.GetProperty("routes").EnumerateArray(), route => route.GetProperty("topic").GetString() == "a rule, law or invariant");
         Assert.Contains(entry.GetProperty("codeEntryPoints").EnumerateArray(), point => point.GetProperty("path").GetString() == "DSAExperimentation.Learning/");
     }
 
     [Fact]
+    public void DocumentsReference_SaysWhereFinishedWorkIs()
+    {
+        var documents = Normalized(ReferenceDocuments.DocumentsReference());
+
+        Assert.Contains("## Archive", documents, StringComparison.Ordinal);
+        Assert.Contains("git show 2a4723893:", documents, StringComparison.Ordinal);
+    }
+
+    [Fact]
     public void DocumentsReference_NamesExistingCodeAndTestEntryPoints()
     {
         var root = TestRepository.Root();
-        var documents = Normalized(ReferenceDocuments.DocumentsReference(root));
+        var documents = Normalized(ReferenceDocuments.DocumentsReference());
 
         foreach (var path in new[]
         {
@@ -521,7 +470,7 @@ public sealed class ReferenceDocumentsTests
     [Fact]
     public void DocumentsReference_ListsQuickRoutesAndRegenerationCommands()
     {
-        var documents = Normalized(ReferenceDocuments.DocumentsReference(TestRepository.Root()));
+        var documents = Normalized(ReferenceDocuments.DocumentsReference());
 
         Assert.Contains("## Authority", documents, StringComparison.Ordinal);
         Assert.Contains("- Active rules and invariants: [ARCHITECTURE.md](ARCHITECTURE.md).", documents, StringComparison.Ordinal);
@@ -538,7 +487,6 @@ public sealed class ReferenceDocumentsTests
         var root = TestRepository.Root();
 
         Assert.Contains("[DOCUMENTS.md](DOCUMENTS.md)", Normalized(ReferenceDocuments.ArchitectureReference(root)), StringComparison.Ordinal);
-        Assert.Contains("[DOCUMENTS.md](DOCUMENTS.md)", Normalized(ReferenceDocuments.WorklistReference(root)), StringComparison.Ordinal);
     }
 
     [Fact]
@@ -552,18 +500,6 @@ public sealed class ReferenceDocumentsTests
         }
     }
 
-    [Fact]
-    public void ArchitectureReference_KeepsActiveRulesSeparateFromCompanions()
-    {
-        var reference = Normalized(ReferenceDocuments.ArchitectureReference(TestRepository.Root()));
-        var active = reference.IndexOf("## Active rules", StringComparison.Ordinal);
-        var companions = reference.IndexOf("## Detailed companions", StringComparison.Ordinal);
-
-        Assert.True(active >= 0 && companions > active);
-        Assert.Contains("states what is in force and keeps every stable section number", reference, StringComparison.Ordinal);
-        Assert.Contains("the rationale, history, measurements, decisions, examples and inventories", reference, StringComparison.Ordinal);
-    }
-
     private static IReadOnlyList<string> HeadingsIn(string root, string file) =>
         Heading.Matches(File.ReadAllText(Path.Combine(root, file)))
             .Select(match => match.Groups["text"].Value.Trim())
@@ -571,7 +507,7 @@ public sealed class ReferenceDocumentsTests
             .ToList();
 
     private static string HeadingLink(string file, string heading) =>
-        $"- [{heading.Replace("]", "\\]", StringComparison.Ordinal)}]({file}#{ReferenceDocuments.AnchorOf(heading)})";
+        $"[{heading.Replace("]", "\\]", StringComparison.Ordinal)}]({file}#{ReferenceDocuments.AnchorOf(heading)})";
 
     private static string Normalized(string text) => text.Replace("\r\n", "\n", StringComparison.Ordinal);
 }
