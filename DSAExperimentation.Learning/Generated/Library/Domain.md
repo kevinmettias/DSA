@@ -23,7 +23,7 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 
 - `ElementaryAutomaton`: built from `WolframClass`; part of `ReversibleAutomaton`
 - `ReversibleAutomaton`: built from `ElementaryAutomaton`, `ReachableVertices`
-- `SubshiftOfFiniteType`: built from `AdjacencyArraySuccessors`, `OffsetChildren`, `PlusTimes`, `ReachableVertices`, `SchurDecomposition`, `UnitEdges`, `UnitWeights`, `WeightedStep`
+- `SubshiftOfFiniteType`: built from `AdjacencyArraySuccessors`, `AgainstEdges`, `OffsetChildren`, `PlusTimes`, `ReachableVertices`, `SchurDecomposition`, `UnitEdges`, `UnitWeights`, `WeightedStep`
 - `WolframClass`: part of `ElementaryAutomaton`
 
 ## Domain/Computing/Circuits
@@ -51,9 +51,10 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 
 [Domain/Computing/Hashing](../../../DSAExperimentation/Domain/Computing/Hashing)
 
+- `ProbeSequence`: built from `StableHash`; part of `BloomFilter`, `CountingBloomFilter`, `FrequencySketch`
 - `ProcessIndependentPairComparer`
 - `ProcessIndependentStringComparer`: part of `StableHash`
-- `StableHash`: built from `ProcessIndependentStringComparer`; part of `BloomFilter`, `ConsistentHashRing`, `CountMinSketch`, `CountSketch`, `CountingBloomFilter`, `CuckooFilter`, `HyperLogLog`, `MaglevHasher`, `PersistentHashMap`, `RendezvousHashing`
+- `StableHash`: built from `ProcessIndependentStringComparer`; part of `ConsistentHashRing`, `CuckooFilter`, `HyperLogLog`, `MaglevHasher`, `PersistentHashMap`, `ProbeSequence`, `RendezvousHashing`
 
 ## Domain/Computing/Layout
 
@@ -86,7 +87,7 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 [Domain/Computing/Pseudorandom](../../../DSAExperimentation/Domain/Computing/Pseudorandom)
 
 - `Pcg32`: part of `Bootstrap`, `CubeQuadrature`, `KargerMinCut`, `LimitTheorems`, `MetropolisHastings`, `MinCutPlacement`, `PseudorandomPoints`, `QLearning`, `SampleMeanEstimator`, `SimulatedAnnealing`
-- `SplitMix64`: part of `ColoringInteractiveProof`, `ColoringProver`, `CountSketch`, `GraphIsomorphismZeroKnowledge`, `PcpVerifier`, `RandomForest`, `ShorReduction`, `Xoshiro256StarStar`
+- `SplitMix64`: part of `ColoringInteractiveProof`, `ColoringProver`, `GraphIsomorphismZeroKnowledge`, `MedianOfSignedRows`, `PcpVerifier`, `RandomForest`, `ShorReduction`, `Xoshiro256StarStar`
 - `Xoshiro256StarStar`: built from `SplitMix64`
 
 ## Domain/Computing/TextEncodings
@@ -294,9 +295,9 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 - `Nim`: answers `IOctalCode`
 - `OctalDigit`
 - `OctalDigits`: part of `OctalGame`
-- `OctalGame`: takes `IOctalCode`; built from `OctalDigits`, `OctalOption`; part of `OctalGrundyTable`, `OctalMisereSearch`, `OctalPlay`
+- `OctalGame`: takes `IOctalCode`; built from `OctalDigits`, `OctalOption`; part of `OctalHeapMoves`, `OctalMisereSearch`, `OctalPlay`
 - `OctalMove`: built from `OctalOption`; part of `NimPlay`, `OctalMisereSearch`, `OctalPlay`
-- `OctalOption`: part of `NimPlay`, `OctalGame`, `OctalGrundyTable`, `OctalMisereSearch`, `OctalMove`, `OctalPlay`
+- `OctalOption`: part of `NimPlay`, `OctalGame`, `OctalHeapMoves`, `OctalMisereSearch`, `OctalMove`, `OctalPlay`
 
 ## Domain/Games/PositionalGames
 
@@ -319,7 +320,7 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 
 [Domain/Games/PositionalGames/InARow](../../../DSAExperimentation/Domain/Games/PositionalGames/InARow)
 
-- `BoardCellPermutations`: takes `IBitboardPlacement`; built from `BitboardPosition`, `RankSelect`; part of `BoardSymmetries`, `GravityMirror`
+- `BoardCellPermutations`: takes `IBitboardPlacement`; built from `BitboardPosition`, `RankSelect`; part of `BoardSymmetries`, `GravityMirror`, `PentagoRules`
 - `BoardSymmetries`: answers `IPositionSymmetry`; takes `IMnkShape`; built from `BoardCellPermutations`, `FreePlacement`
 - `ConnectFourBoard`: answers `IMnkShape`
 - `ExactlyK`: answers `IOverlineRule`
@@ -341,7 +342,7 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 - `ClassicPentago`: answers `IPentagoShape`
 - `IPentagoShape`: refines `IMnkShape`
 - `PentagoGame`: answers `IAlternatingGame`; takes `IPentagoShape`; built from `BitboardPosition`, `MnkGame`, `PentagoRules`, `RankSelect`
-- `PentagoRules`: takes `IPentagoShape`; built from `MnkGame`, `WinningSets`; part of `PentagoGame`
+- `PentagoRules`: takes `IPentagoShape`; built from `BoardCellPermutations`, `MnkGame`, `Permutation`, `WinningSets`; part of `PentagoGame`
 
 ## Domain/Games/PositionalGames/InARow/Quarto
 
@@ -402,8 +403,8 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 
 - `GrundysGame`: answers `ITakeAndBreakRule`
 - `ITakeAndBreakRule`
-- `TakeAndBreakOption`: part of `TakeAndBreakGrundyTable`, `TakeAndBreak`
-- `TakeAndBreak`: takes `ITakeAndBreakRule`; built from `TakeAndBreakOption`; part of `TakeAndBreakGrundyTable`
+- `TakeAndBreakOption`: part of `TakeAndBreakHeapMoves`, `TakeAndBreak`
+- `TakeAndBreak`: takes `ITakeAndBreakRule`; built from `TakeAndBreakOption`; part of `TakeAndBreakHeapMoves`
 
 ## Domain/Games/Tetris
 
@@ -662,9 +663,9 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 - `Isotopes`: built from `AtomicNumber`, `DecayMode`, `Duration`, `HalfLife`, `Isotope`, `MassNumber`, `QuantityArithmetic`, `Units`
 - `JahnTeller`: built from `MolecularVibrations`, `PointGroupModels`, `RealCharacter`
 - `KekuleStructures`: built from `PerfectMatchings`
-- `MassActionEquilibrium`: takes `IPrimeModulus`; built from `GroebnerBasis`, `MultivariatePolynomial`, `PolynomialTerm`, `SignedIncidence`
+- `MassActionEquilibrium`: takes `IPrimeModulus`; built from `FormalSum`, `FreeModule`, `GroebnerBasis`, `LexicographicMonomials`, `Monomial`, `PrimeField`, `SignedIncidence`
 - `MassNumber`: part of `Isotope`, `Isotopes`
-- `MolecularVibrations`: built from `ArrayWeights`, `EuclideanInnerProduct`, `FloatingPlusTimes`, `PointGroupModels`, `RealMatrix`, `WeightedStep`; part of `JahnTeller`
+- `MolecularVibrations`: built from `AgainstEdges`, `ArrayWeights`, `EuclideanInnerProduct`, `FloatingPlusTimes`, `PointGroupModels`, `RealMatrix`, `WeightedStep`; part of `JahnTeller`
 - `PointGroupModels`: built from `OrthogonalGroup`, `RealMatrix`; part of `ChiralityModels`, `JahnTeller`, `MolecularVibrations`, `SelectionRules`, `SymmetryAdaptedLinearCombination`
 - `ReactionBoundary`: built from `EuclideanInnerProduct`, `RealMatrix`, `SignedIncidence`
 - `ReactionNetworkCrownLaws`: built from `DenseRangeVertices`, `DisjointSet`, `ListChildren`, `MatrixRank`, `SignedIncidence`, `StronglyConnectedComponents`
@@ -672,7 +673,7 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 - `ShellFilling`: built from `SpinDecomposition`
 - `SlaterDeterminant`: built from `PermutationCycles`, `Permutation`, `RealMatrix`
 - `Stability`: part of `Isotope`
-- `SymmetryAdaptedLinearCombination`: built from `ArrayWeights`, `CharacterProjection`, `FloatingPlusTimes`, `Permutation`, `PointGroupModels`, `WeightedStep`
+- `SymmetryAdaptedLinearCombination`: built from `AgainstEdges`, `ArrayWeights`, `CharacterProjection`, `FloatingPlusTimes`, `Permutation`, `PointGroupModels`, `WeightedStep`
 - `SynthesisPlanning`: built from `BreadthFirstPath`, `ListChildren`
 - `ThermodynamicCrownLaws`: built from `MatrixRank`
 
@@ -706,7 +707,7 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 - `ConsumerProducerOptima`: built from `ConvexityLaw`, `QuadraticProductionCost`, `SimplexSolver`
 - `DualitySpine`
 - `EnvelopeCorollaries`: built from `FiniteDifferences`
-- `EnvelopeTheorem`: built from `GoldenSection`, `Peak`
+- `EnvelopeTheorem`: takes `ISmoothFunction`; built from `FiniteDifferences`, `GoldenSection`, `PartialDerivative`, `Peak`, `SmoothFunctions`
 - `ExchangeEconomy`: built from `BoundedTuples`
 - `FiniteMarket`: built from `LinearProgramResult`, `SimplexSolver`
 - `IntertemporalTheorems`
@@ -781,7 +782,8 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 [Domain/Science/Physics](../../../DSAExperimentation/Domain/Science/Physics)
 
 - `NoetherModels`
-- `SymplecticModels`: built from `GoldenSection`, `Peak`
+- `PoissonBracket`: answers `ISmoothFunction`; takes `ISmoothNumber`; built from `PartialDerivative`, `SmoothFunctions`; part of `SymplecticModels`
+- `SymplecticModels`: takes `ISmoothFunction`; built from `GoldenSection`, `Peak`, `PoissonBracket`
 
 ## Domain/Science/Physics/GaugeFields
 
@@ -789,13 +791,13 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 
 - `FermionMultiplet`: part of `GaugeAnomalies`, `StandardModelContent`
 - `GaugeAnomalies`: built from `FermionMultiplet`
-- `GaugeSpine`: built from `U1Connection`, `U1FieldStrength`
-- `StandardModel`: takes `IWeightMatrix`; built from `JaggedWeights`, `MatrixLieAlgebra`, `Rational`, `RingSemiring`, `StridedWeights`, `WeightedStep`
+- `GaugeSpine`: takes `ISmoothFunction`; built from `PartialDerivative`, `SmoothFunctions`, `U1Connection`, `U1FieldStrength`
+- `StandardModel`: takes `IWeightMatrix`; built from `AgainstEdges`, `JaggedWeights`, `MatrixLieAlgebra`, `Rational`, `RingSemiring`, `StridedWeights`, `WeightedStep`
 - `StandardModelContent`: built from `FermionMultiplet`, `StandardModelParticle`
 - `StandardModelParticle`: part of `StandardModelContent`
-- `U1Connection`: part of `GaugeSpine`, `U1FieldStrength`
-- `U1FieldStrength`: built from `U1Connection`; part of `GaugeSpine`
-- `YangMills`: built from `ComplexMatrix2`, `Complex`
+- `U1Connection`: takes `ISmoothFunction`; built from `PartialDerivative`, `SmoothFunctions`, `SmoothSum`; part of `GaugeSpine`, `U1FieldStrength`, `YangMills`
+- `U1FieldStrength`: takes `ISmoothFunction`, `ISmoothNumber`; built from `PartialDerivative`, `SmoothFunctions`, `U1Connection`; part of `GaugeSpine`, `YangMills`
+- `YangMills`: takes `ISmoothFunction`; built from `ComplexMatrix2`, `SmoothFunctions`, `U1Connection`, `U1FieldStrength`
 
 ## Domain/Science/Physics/Solids
 
@@ -813,10 +815,10 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 [Domain/Science/Physics/Spacetimes](../../../DSAExperimentation/Domain/Science/Physics/Spacetimes)
 
 - `LorentzTransformation`: built from `Area`, `DefinedConstants`, `Duration`, `Length`, `QuantityArithmetic`, `QuantityRelations`, `Velocity`
-- `MinkowskiMetric`: answers `IRiemannianMetric`; built from `EuclideanManifold`
 - `SchwarzschildGeometry`: built from `DefinedConstants`, `GravitationalParameter`, `Length`, `QuantityArithmetic`, `QuantityRelations`, `Quantity`
-- `SpacetimeLaws`: takes `IRiemannianMetric`; built from `RiemannianCurvature`
-- `StaticSphereSpacetimeMetric`: answers `IRiemannianMetric`; built from `EuclideanManifold`
+- `SchwarzschildMetric`: answers `IRiemannianMetric`; takes `ISmoothNumber`; built from `ProductMetric`, `RoundSphereMetric`, `SmoothFormula`
+- `SpacetimeLaws`: takes `ISmoothFunction`; built from `PartialDerivative`, `RiemannianCurvature`, `SmoothFunctions`
+- `StaticSpacetimes`: built from `FlatMetric`, `ProductMetric`
 
 ## Domain/Science/Quantities
 

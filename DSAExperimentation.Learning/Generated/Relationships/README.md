@@ -45,6 +45,7 @@ with no edge is absent.
 
 ## Alternatives
 
+- [Maintained fold](../Concepts/MaintainedFold.md) is an alternative to [DAG fold](../Concepts/DagFold.md) — `DSAExperimentation/Relations/Graphs/Acyclic/Folding/Maintenance/MaintainedFold.cs`
 - [Memoized recurrence](../Concepts/MemoizedRecurrence.md) is an alternative to [Bounded optimization](../Concepts/BoundedOptimization.md) — `DSAExperimentation/Recursion/BranchAndBound/BranchAndBound.cs`
 - [Memoized recurrence](../Concepts/MemoizedRecurrence.md) is an alternative to [Shortest-path relaxation](../Concepts/ShortestPathRelaxation.md) — `DSAExperimentation/Recursion/Recurrences/Memoizer.cs`
 

@@ -1589,19 +1589,19 @@
         },
         {
           "text": "13.3 Relations folders and types",
-          "line": 150,
+          "line": 151,
           "anchor": "133-relations-folders-and-types",
           "section": "13.3"
         },
         {
           "text": "13.3 Domain folders and types",
-          "line": 288,
+          "line": 289,
           "anchor": "133-domain-folders-and-types",
           "section": "13.3"
         },
         {
           "text": "17.6 Domain models",
-          "line": 343,
+          "line": 344,
           "anchor": "176-domain-models",
           "section": "17.6"
         }
@@ -2024,61 +2024,61 @@
         },
         {
           "text": "Batch 1: take down the walls",
-          "line": 4742,
+          "line": 4745,
           "anchor": "batch-1-take-down-the-walls",
           "section": null
         },
         {
           "text": "Batch 2: prove each idea first",
-          "line": 4760,
+          "line": 4763,
           "anchor": "batch-2-prove-each-idea-first",
           "section": null
         },
         {
           "text": "Batch 3: make nomos see it",
-          "line": 5222,
+          "line": 5226,
           "anchor": "batch-3-make-nomos-see-it",
           "section": null
         },
         {
           "text": "Batch 4: move one family at a time",
-          "line": 5231,
+          "line": 5235,
           "anchor": "batch-4-move-one-family-at-a-time",
           "section": null
         },
         {
           "text": "Batch 5: domains, views and measurement",
-          "line": 5445,
+          "line": 5477,
           "anchor": "batch-5-domains-views-and-measurement",
           "section": null
         },
         {
           "text": "Batch 6: derivations that run, and results that follow a change",
-          "line": 5491,
+          "line": 5523,
           "anchor": "batch-6-derivations-that-run-and-results-that-follow-a-change",
           "section": null
         },
         {
           "text": "How progress is counted",
-          "line": 5545,
+          "line": 5587,
           "anchor": "how-progress-is-counted",
           "section": null
         },
         {
           "text": "Where AI fits",
-          "line": 5550,
+          "line": 5592,
           "anchor": "where-ai-fits",
           "section": null
         },
         {
           "text": "Where each proposed rule went",
-          "line": 5572,
+          "line": 5614,
           "anchor": "where-each-proposed-rule-went",
           "section": null
         },
         {
           "text": "What the owner decided about the large changes",
-          "line": 5691,
+          "line": 5733,
           "anchor": "what-the-owner-decided-about-the-large-changes",
           "section": null
         }
@@ -5025,7 +5025,7 @@
       "path": "ARCHITECTURE-INVENTORY.md",
       "role": "Inventory",
       "text": "13.3 Relations folders and types",
-      "line": 150,
+      "line": 151,
       "anchor": "133-relations-folders-and-types"
     },
     {
@@ -5033,7 +5033,7 @@
       "path": "ARCHITECTURE-INVENTORY.md",
       "role": "Inventory",
       "text": "13.3 Domain folders and types",
-      "line": 288,
+      "line": 289,
       "anchor": "133-domain-folders-and-types"
     },
     {
@@ -5601,7 +5601,7 @@
       "path": "ARCHITECTURE-INVENTORY.md",
       "role": "Inventory",
       "text": "17.6 Domain models",
-      "line": 343,
+      "line": 344,
       "anchor": "176-domain-models"
     },
     {

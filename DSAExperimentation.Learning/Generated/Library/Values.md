@@ -24,21 +24,23 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 
 [Values/Numbers](../../../DSAExperimentation/Values/Numbers)
 
-- `RoundingError`: part of `Complex`, `DualNumber`, `FloatingAddition`, `FloatingMinPlus`, `FloatingPlusTimes`, `MaxTimes`
+- `RoundingError`: part of `Complex`, `FloatingAddition`, `FloatingMinPlus`, `FloatingPlusTimes`, `MaxTimes`, `RealNumber`
 - `UnitInterval`: part of `BernoulliFamily`, `BinomialOptionPricing`, `ClinicalMetrics`, `Coalescent`, `Concentration`, `InformationMeasures`, `LargeDeviations`, `LimitTheorems`, `PopulationGeneticsModels`, `PopulationGenetics`, `RiskMeasures`, `SingleParameterMechanism` and 15 more
 
 ## Values/Numbers/ComplexNumbers
 
 [Values/Numbers/ComplexNumbers](../../../DSAExperimentation/Values/Numbers/ComplexNumbers)
 
-- `Complex`: answers `IRoundedSemiring`; built from `RoundingError`; part of `AmplitudeDamping`, `ChernNumber`, `ComplexField`, `ComplexNumbersCStar`, `ComplexPairCStar`, `ComplexPair`, `DensityMatrix`, `MobiusTransform`, `RealForm`, `SymmetricalComponents`, `TransferMatrixCascade`, `YangMills` and 28 more
+- `Complex`: answers `IRoundedSemiring`; built from `RoundingError`; part of `AmplitudeDamping`, `ChernNumber`, `ComplexField`, `ComplexNumbersCStar`, `ComplexPairCStar`, `ComplexPair`, `DensityMatrixOperations`, `DensityMatrix`, `MobiusTransform`, `RealForm`, `SymmetricalComponents`, `TransferMatrixCascade` and 27 more
 
 ## Values/Numbers/DualNumbers
 
 [Values/Numbers/DualNumbers](../../../DSAExperimentation/Values/Numbers/DualNumbers)
 
-- `DualNumber`: answers `IArithmetic`, `IRoundedSemiring`; built from `RoundingError`; part of `NilpotentInfinitesimal`
-- `NilpotentInfinitesimal`: built from `DualNumber`
+- `DualNumber`: answers `ISmoothNumber`; takes `IArithmetic`, `IRoundedSemiring`; part of `MetricAtPoint`, `NilpotentInfinitesimal`, `PartialDerivative`
+- `ISmoothNumber`: refines `IArithmetic`, `IRoundedSemiring`; takes `ISmoothNumber`
+- `NilpotentInfinitesimal`: built from `DualNumber`, `RealNumber`
+- `RealNumber`: answers `ISmoothNumber`; built from `RoundingError`; part of `MetricReadings`, `NilpotentInfinitesimal`, `RiemannianCurvature`, `SmoothFunctions`
 
 ## Values/Numbers/ExtendedReals
 
@@ -54,7 +56,7 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 [Values/Numbers/Fractions](../../../DSAExperimentation/Values/Numbers/Fractions)
 
 - `Fraction`: answers `IField`; takes `IEuclideanRing`, `ITotalOrder`; built from `EuclideanAlgorithm`
-- `Rational`: answers `IField`; part of `AnalogClock`, `CartanMatrix`, `CobbDouglasTrader`, `CramerRao`, `FiniteLaw`, `GaussMarkov`, `HeisenbergLieAlgebra`, `NeymanPearson`, `RandomizedTest`, `RaoBlackwell`, `StandardModel`, `WalrasianEquilibrium` and 19 more
+- `Rational`: answers `IField`; part of `AnalogClock`, `CartanMatrix`, `CobbDouglasTrader`, `CramerRao`, `FiniteLaw`, `GaussMarkov`, `HeisenbergLieAlgebra`, `NeymanPearson`, `RandomizedTest`, `RaoBlackwell`, `StandardModel`, `WalrasianEquilibrium` and 18 more
 
 ## Values/Numbers/Integers
 
@@ -63,14 +65,12 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 - `CommonDivisors`
 - `GreatestCommonDivisor`: part of `GcdOperation`, `LeastCommonMultiple`, `OrderFindingCircuit`, `PermutationCycles`, `ShorReduction`, `ShorsAlgorithm`
 - `LeastCommonMultiple`: built from `GreatestCommonDivisor`
-- `LeastResidue`: part of `CompassRose`, `EllipticCurve`, `GridRegion`, `LatticeBox`, `ModularInverse`, `MultivariatePolynomial`, `PersistenceEngine`, `PrimeField`, `QuadraticIntegerRing`, `RollingHash`, `StreamWindowing`, `TriangularGrid` and 5 more
+- `LeastResidue`: part of `CompassRose`, `EllipticCurve`, `GridRegion`, `LatticeBox`, `ModularInverse`, `ModularLinearSystem`, `PersistenceEngine`, `PrimeField`, `QuadraticIntegerRing`, `RollingHash`, `StreamWindowing`, `TriangularGrid` and 4 more
 
 ## Values/Numbers/Integers/ArithmeticFunctions
 
 [Values/Numbers/Integers/ArithmeticFunctions](../../../DSAExperimentation/Values/Numbers/Integers/ArithmeticFunctions)
 
-- `ArithmeticFunctionRing`: answers `ICommutativeRing`; takes `IRing`; built from `ArithmeticFunction`
-- `ArithmeticFunction`: takes `ICommutativeRing`; part of `ArithmeticFunctionRing`
 - `Mobius`: built from `PrimeFactorization`
 
 ## Values/Numbers/Integers/Binomials

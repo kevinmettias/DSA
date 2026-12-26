@@ -144,6 +144,10 @@ which guarantee it assumes and why the input supplies it.
 
 - Declared: [Maintained fold](MaintainedFold.md) requires [DAG fold](DagFold.md) — DSAExperimentation/Relations/Graphs/Acyclic/Folding/Maintenance/MaintainedFold.cs
 
+### alternative to
+
+- Declared: [Maintained fold](MaintainedFold.md) alternative to [DAG fold](DagFold.md) — DSAExperimentation/Relations/Graphs/Acyclic/Folding/Maintenance/MaintainedFold.cs
+
 Every edge between concepts: [the concept graph](../Relationships/README.md).
 
 ## Specialization records

@@ -80,7 +80,7 @@ order; `PullOnDemand` marks what may be stale and settles only what the asked ve
 Four axes vary. The schedule: push or pull. The repair: all children, differences, or a tree over the
 children, each asking a stronger or a different law of the algebra. The upkeep of the order: sorted
 afresh or shifted. And the shape of the graph: over a complete binary tree the parents and the order are
-known from the places, and what is left is range aggregation.
+known from the places, and what is left is the point update of `BottomUpSegmentTree`.
 
 ## Failure conditions
 
@@ -130,6 +130,10 @@ that is where such solutions go wrong.
 ### requires
 
 - Declared: [Maintained fold](MaintainedFold.md) requires [DAG fold](DagFold.md) — DSAExperimentation/Relations/Graphs/Acyclic/Folding/Maintenance/MaintainedFold.cs
+
+### alternative to
+
+- Declared: [Maintained fold](MaintainedFold.md) alternative to [DAG fold](DagFold.md) — DSAExperimentation/Relations/Graphs/Acyclic/Folding/Maintenance/MaintainedFold.cs
 
 Every edge between concepts: [the concept graph](../Relationships/README.md).
 
@@ -197,71 +201,68 @@ algebra, the repair, the schedule, the order's upkeep, and when two results coun
 
 O(V + E) memory that stays, for results, parents and places, in exchange for the walk at each question.
 
-### Specialization: Maintained fold to Range aggregation
+### Specialization: Range aggregation to Maintained fold
 
-- from: Maintained fold
-- to: Range aggregation
-- kind: refinement
-- implementations realizing Maintained fold: `DSAExperimentation.Relations.Graphs.Acyclic.Folding.Maintenance.MaintainedFold`3`
-- implementations realizing Range aggregation: `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Segment.BottomUpSegmentTree`2`, `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Segment.SegmentTree`2`
+- from: Range aggregation
+- to: Maintained fold
+- kind: composition
+- implementations realizing Range aggregation: `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Segment.BottomUpSegmentTree`2`
+- implementations realizing Maintained fold: `DSAExperimentation.Relations.Graphs.Acyclic.Folding.Maintenance.KeepChildTree`2`
 - evidence: DSAExperimentation.Benchmarks.StrategySwaps.FoldMaintenanceBenchmarks
 
 ### The guarantee added
 
-The graph is one complete binary tree over a fixed number of leaves, only leaves have a value of their own,
-and only those values change. Every vertex has one parent, so a change goes up a single path.
+The sequence is the children of one vertex, and only the combination of all of them is ever asked for. An
+element changes when that child's result does, and the fold tells the vertex which child it was.
 
 ### The state and operations removed
 
-The rows, the parents by slot, the kept order and the schedule. A place in the array gives the parent and
-the two children by arithmetic, and going up from a leaf is already children first. What stays is the one
-result for each vertex and the combining of two of them.
+The queries over a part of the sequence. A row that gets another length is not edited either: its tree is
+dropped, and the next repair builds one over the new row.
 
 ### The proof obligation
 
-Combining must be associative with an identity (`IMonoid`), so that a query may put together the results of
-subtrees that no vertex of the tree stands for. The maintained fold asks for no such law, because it only
-answers for vertices.
+Combining must be associative with an identity (`IMonoid`), as for any range aggregation. In addition the
+fold has to report every change of a child before the vertex is repaired, or the tree combines an old
+result. The maintained fold's order gives that, because a child is settled before its parents.
 
 ### What fails when the guarantee is false
 
-An operation that is not associative still keeps each vertex right and gives wrong answers for ranges that
-are not one vertex. An added element does not fit the array, and the tree is built again.
+With an operation that is not associative, the tree brackets the children in another way than folding from
+left to right does, and the two answers differ.
 
 ### The complexity changed
 
-An update stays O(log n), without the heap that orders the stale vertices and without the comparison that
-could end a change early. New is the query: a maintained fold answers for a vertex, a segment tree for any
-range, in O(log n).
+A repair after one changed child of k costs O(log k) in place of the O(k) that reading all children costs.
+The first repair of a row costs O(k).
 
 ### The specialization mechanism
 
-A representation chosen: the shape of the graph is encoded in the places of an array.
+Composition: the repair of a vertex holds a segment tree and passes each change on to it.
 
 ### How each property is realized
 
-By the arithmetic of the places in `BottomUpSegmentTree`, and by the split in the arena of `SegmentTree`.
-The monoid is a struct type argument in both.
+`KeepChildTree` keeps a `BottomUpSegmentTree` for each vertex. The slot of a child in the row is the index
+of its element in the tree.
 
 ### The abstractions eliminated
 
-The editable graph with its order, the repair and the schedule as choices, and the settling of one vertex
-as a call between them.
+None: the segment tree is used through its own `Update` and `Query`.
 
 ### The replaced contract
 
-`IMaintainedFold.ResultAt` at the root after `Refresh` of a leaf: `Update` of that leaf and `Query` over
-all of them give the same.
+Combining a row's results from left to right, which `RecombineChildren` does, becomes `Query` over the
+whole tree. `MaintainedFoldContractTests` holds both to the same answers.
 
 ### The dimensions bound and left open
 
-Bound: the graph, to a complete binary tree of fixed size, and the algebra, to a monoid over two children.
-Left open: the element, the monoid, and in `SegmentTree` an action on ranges.
+Bound: the range, to all elements, and the decomposition, to the bottom-up tree. Left open: the element and
+the monoid.
 
 ### The resource change
 
-From results, rows, parents and places for each vertex to about two results for each element. The other
-way round it is `KeepChildTree` that puts such a tree over the children of one vertex.
+About two more results for each edge of the graph. On a graph whose vertices have few children this costs
+more than it saves.
 
 ## Implementations
 
@@ -269,6 +270,7 @@ A type's line names the curation that claims it, the derived count of enrolled
 strategies whose code reaches it, or both.
 
 - `DSAExperimentation.Relations.Graphs.Acyclic.ComputationGraph`1` — named by the curated implementation relationship (DSAExperimentation/Relations/Graphs/Acyclic/ComputationGraph.cs)
+- `DSAExperimentation.Relations.Graphs.Acyclic.Folding.Maintenance.KeepChildTree`2` — reached by 0 enrolled strategies (derived)
 - `DSAExperimentation.Relations.Graphs.Acyclic.Folding.Maintenance.MaintainedFold`3` — reached by 0 enrolled strategies (derived)
 
 ## Experiments

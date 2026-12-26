@@ -20469,18 +20469,88 @@
       "source": "declaration: generic constraint"
     },
     {
-      "from": "DSAExperimentation.Domain.Science.Physics.Spacetimes.MinkowskiMetric",
+      "from": "DSAExperimentation.Domain.Science.Physics.GaugeFields.U1FieldStrength\u002BProportional",
+      "kind": "implements",
+      "to": "DSAExperimentation.Transformations.RealFunctions.Smooth.ISmoothFunction",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Physics.GaugeFields.U1FieldStrength\u002BProportional",
+      "kind": "requires",
+      "to": "DSAExperimentation.Values.Numbers.DualNumbers.ISmoothNumber\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Physics.PoissonBracket\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Transformations.RealFunctions.Smooth.ISmoothFunction",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Physics.PoissonBracket\u00602",
+      "kind": "requires",
+      "to": "DSAExperimentation.Transformations.RealFunctions.Smooth.ISmoothFunction",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Physics.PoissonBracket\u00602",
+      "kind": "requires",
+      "to": "DSAExperimentation.Values.Numbers.DualNumbers.ISmoothNumber\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Physics.Spacetimes.SchwarzschildMetric",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Spaces.Manifolds.IManifold",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Physics.Spacetimes.SchwarzschildMetric",
       "kind": "implements",
       "to": "DSAExperimentation.Relations.Spaces.Manifolds.IRiemannianMetric",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
     },
     {
-      "from": "DSAExperimentation.Domain.Science.Physics.Spacetimes.StaticSphereSpacetimeMetric",
+      "from": "DSAExperimentation.Domain.Science.Physics.Spacetimes.SchwarzschildMetric",
+      "kind": "requires",
+      "to": "DSAExperimentation.Values.Numbers.DualNumbers.ISmoothNumber\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Physics.Spacetimes.SchwarzschildMetric\u002BTimeAndDistance",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Spaces.Manifolds.IManifold",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Physics.Spacetimes.SchwarzschildMetric\u002BTimeAndDistance",
       "kind": "implements",
       "to": "DSAExperimentation.Relations.Spaces.Manifolds.IRiemannianMetric",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Physics.Spacetimes.SchwarzschildMetric\u002BTimeAndDistance",
+      "kind": "requires",
+      "to": "DSAExperimentation.Values.Numbers.DualNumbers.ISmoothNumber\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Physics.SymplecticModels",
+      "kind": "requires",
+      "to": "DSAExperimentation.Transformations.RealFunctions.Smooth.ISmoothFunction",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
     },
     {
       "from": "DSAExperimentation.Domain.Science.Quantities.Acceleration",
@@ -25007,7 +25077,7 @@
     {
       "from": "DSAExperimentation.Experiments.Families.Caches.LfuCacheConfigurations.ScannedArrays",
       "kind": "configuration template",
-      "to": "ScanLfuCache",
+      "to": "ScanCache",
       "evidence": "Declared",
       "source": "experiment declaration: DSAExperimentation.Experiments.Families.Caches.LfuCacheConfigurations"
     },
@@ -25231,7 +25301,7 @@
     {
       "from": "DSAExperimentation.Experiments.Families.Caches.LruCacheConfigurations.ScannedArrays",
       "kind": "configuration dimension",
-      "to": "Workspace=two arrays",
+      "to": "Workspace=three arrays",
       "evidence": "Declared",
       "source": "experiment declaration: DSAExperimentation.Experiments.Families.Caches.LruCacheConfigurations"
     },
@@ -25280,7 +25350,7 @@
     {
       "from": "DSAExperimentation.Experiments.Families.Caches.LruCacheConfigurations.ScannedArrays",
       "kind": "configuration template",
-      "to": "ScanLruCache",
+      "to": "ScanCache",
       "evidence": "Declared",
       "source": "experiment declaration: DSAExperimentation.Experiments.Families.Caches.LruCacheConfigurations"
     },
@@ -62994,13 +63064,6 @@
       "source": "specialization record, evidence DSAExperimentation.Benchmarks.StrategySwaps.FoldTierBenchmarks"
     },
     {
-      "from": "DSAExperimentation.Learning.Concepts.MaintainedFold",
-      "kind": "refinement",
-      "to": "DSAExperimentation.Learning.Concepts.RangeAggregation",
-      "evidence": "Declared",
-      "source": "specialization record, evidence DSAExperimentation.Benchmarks.StrategySwaps.FoldMaintenanceBenchmarks"
-    },
-    {
       "from": "DSAExperimentation.Learning.Concepts.MemoizedRecurrence",
       "kind": "alternative implementation",
       "to": "DSAExperimentation.Learning.Concepts.BoundedOptimization",
@@ -63069,6 +63132,13 @@
       "to": "DSAExperimentation.Learning.Concepts.BinaryHeap",
       "evidence": "Declared",
       "source": "specialization record, evidence DSAExperimentation.Benchmarks.StrategySwaps.HeapSiftBenchmarks"
+    },
+    {
+      "from": "DSAExperimentation.Learning.Concepts.RangeAggregation",
+      "kind": "composition",
+      "to": "DSAExperimentation.Learning.Concepts.MaintainedFold",
+      "evidence": "Declared",
+      "source": "specialization record, evidence DSAExperimentation.Benchmarks.StrategySwaps.FoldMaintenanceBenchmarks"
     },
     {
       "from": "DSAExperimentation.Learning.Concepts.RangeAggregation",
@@ -63563,6 +63633,13 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.AllAncestorsOfANodeInADirectedAcyclicGraph.AllAncestorsOfANodeInADirectedAcyclicGraphSolution.GetAncestorsByTopologicalDpPass",
       "kind": "uses",
+      "to": "DSAExperimentation.Products.Sequences.EmptyStart",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.AllAncestorsOfANodeInADirectedAcyclicGraph.AllAncestorsOfANodeInADirectedAcyclicGraphSolution.GetAncestorsByTopologicalDpPass",
+      "kind": "uses",
       "to": "DSAExperimentation.Relations.Graphs.Acyclic.Orderings.IReadyFrontier\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
@@ -63766,7 +63843,14 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.AllElementsInTwoBinarySearchTrees.AllElementsInTwoBinarySearchTreesSolution.GetAllElementsByInOrderMerge",
       "kind": "uses",
-      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.IInOrderHooks\u00601",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.BinaryTreeSlotsSource\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.AllElementsInTwoBinarySearchTrees.AllElementsInTwoBinarySearchTreesSolution.GetAllElementsByInOrderMerge",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.BinaryTreeSlots\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -63774,6 +63858,34 @@
       "from": "DSAExperimentation.LeetCode.Solutions.AllElementsInTwoBinarySearchTrees.AllElementsInTwoBinarySearchTreesSolution.GetAllElementsByInOrderMerge",
       "kind": "uses",
       "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.InOrderTraversal",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.AllElementsInTwoBinarySearchTrees.AllElementsInTwoBinarySearchTreesSolution.GetAllElementsByInOrderMerge",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.InOrderTraversal\u002BHeld\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.AllElementsInTwoBinarySearchTrees.AllElementsInTwoBinarySearchTreesSolution.GetAllElementsByInOrderMerge",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Reducing.IBinaryOrderStrategy\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.AllElementsInTwoBinarySearchTrees.AllElementsInTwoBinarySearchTreesSolution.GetAllElementsByInOrderMerge",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Reducing.InOrderSlotReduceOrder\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.AllElementsInTwoBinarySearchTrees.AllElementsInTwoBinarySearchTreesSolution.GetAllElementsByInOrderMerge",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Reducing.Reduce",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -64110,6 +64222,13 @@
       "from": "DSAExperimentation.LeetCode.Solutions.AlternatingGroupsIII.AlternatingGroupsIIISolution.NumberOfAlternatingGroupsByRunLengthFenwick",
       "kind": "uses",
       "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickPrefixAlgebra\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.AlternatingGroupsIII.AlternatingGroupsIIISolution.NumberOfAlternatingGroupsByRunLengthFenwick",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickPrefixes\u00602",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -64711,7 +64830,14 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.BalanceABinarySearchTree.BalanceABinarySearchTreeSolution.BalanceByInOrderTraversal",
       "kind": "uses",
-      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.IInOrderHooks\u00601",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.BinaryTreeSlotsSource\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.BalanceABinarySearchTree.BalanceABinarySearchTreeSolution.BalanceByInOrderTraversal",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.BinaryTreeSlots\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -64719,6 +64845,34 @@
       "from": "DSAExperimentation.LeetCode.Solutions.BalanceABinarySearchTree.BalanceABinarySearchTreeSolution.BalanceByInOrderTraversal",
       "kind": "uses",
       "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.InOrderTraversal",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.BalanceABinarySearchTree.BalanceABinarySearchTreeSolution.BalanceByInOrderTraversal",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.InOrderTraversal\u002BHeld\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.BalanceABinarySearchTree.BalanceABinarySearchTreeSolution.BalanceByInOrderTraversal",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Reducing.IBinaryOrderStrategy\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.BalanceABinarySearchTree.BalanceABinarySearchTreeSolution.BalanceByInOrderTraversal",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Reducing.InOrderSlotReduceOrder\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.BalanceABinarySearchTree.BalanceABinarySearchTreeSolution.BalanceByInOrderTraversal",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Reducing.Reduce",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -66763,6 +66917,13 @@
       "from": "DSAExperimentation.LeetCode.Solutions.BuildAMatrixWithConditions.BuildAMatrixWithConditionsSolution.BuildMatrixByKahnsTopologicalSort",
       "kind": "uses",
       "to": "DSAExperimentation.Products.Sequences.Deques.Queues.Queue\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.BuildAMatrixWithConditions.BuildAMatrixWithConditionsSolution.BuildMatrixByKahnsTopologicalSort",
+      "kind": "uses",
+      "to": "DSAExperimentation.Products.Sequences.EmptyStart",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -69247,7 +69408,14 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.ClosestNodesQueriesInABinarySearchTree.ClosestNodesQueriesInABinarySearchTreeSolution.ClosestNodesByInOrderBinarySearch",
       "kind": "uses",
-      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.IInOrderHooks\u00601",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.BinaryTreeSlotsSource\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.ClosestNodesQueriesInABinarySearchTree.ClosestNodesQueriesInABinarySearchTreeSolution.ClosestNodesByInOrderBinarySearch",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.BinaryTreeSlots\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -69255,6 +69423,34 @@
       "from": "DSAExperimentation.LeetCode.Solutions.ClosestNodesQueriesInABinarySearchTree.ClosestNodesQueriesInABinarySearchTreeSolution.ClosestNodesByInOrderBinarySearch",
       "kind": "uses",
       "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.InOrderTraversal",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.ClosestNodesQueriesInABinarySearchTree.ClosestNodesQueriesInABinarySearchTreeSolution.ClosestNodesByInOrderBinarySearch",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.InOrderTraversal\u002BHeld\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.ClosestNodesQueriesInABinarySearchTree.ClosestNodesQueriesInABinarySearchTreeSolution.ClosestNodesByInOrderBinarySearch",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Reducing.IBinaryOrderStrategy\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.ClosestNodesQueriesInABinarySearchTree.ClosestNodesQueriesInABinarySearchTreeSolution.ClosestNodesByInOrderBinarySearch",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Reducing.InOrderSlotReduceOrder\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.ClosestNodesQueriesInABinarySearchTree.ClosestNodesQueriesInABinarySearchTreeSolution.ClosestNodesByInOrderBinarySearch",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Reducing.Reduce",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -70794,6 +70990,13 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.ConstructQuadTree.ConstructQuadTreeSolution.BuildByRowFenwickTree",
       "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickPrefixes\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.ConstructQuadTree.ConstructQuadTreeSolution.BuildByRowFenwickTree",
+      "kind": "uses",
       "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickQueryTreeParent",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
@@ -71354,13 +71557,6 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.ConvertBSTToGreaterTree.ConvertBSTToGreaterTreeSolution.ConvertByInOrderHooks",
       "kind": "uses",
-      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.BinaryNode\u00602",
-      "evidence": "Derived",
-      "source": "IL reach through the solution tier"
-    },
-    {
-      "from": "DSAExperimentation.LeetCode.Solutions.ConvertBSTToGreaterTree.ConvertBSTToGreaterTreeSolution.ConvertByInOrderHooks",
-      "kind": "uses",
       "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.BinaryTreeNode\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
@@ -71368,7 +71564,14 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.ConvertBSTToGreaterTree.ConvertBSTToGreaterTreeSolution.ConvertByInOrderHooks",
       "kind": "uses",
-      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.IInOrderHooks\u00601",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.BinaryTreeSlotsSource\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.ConvertBSTToGreaterTree.ConvertBSTToGreaterTreeSolution.ConvertByInOrderHooks",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.BinaryTreeSlots\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -71376,6 +71579,48 @@
       "from": "DSAExperimentation.LeetCode.Solutions.ConvertBSTToGreaterTree.ConvertBSTToGreaterTreeSolution.ConvertByInOrderHooks",
       "kind": "uses",
       "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.InOrderTraversal",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.ConvertBSTToGreaterTree.ConvertBSTToGreaterTreeSolution.ConvertByInOrderHooks",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.InOrderTraversal\u002BHeld\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.ConvertBSTToGreaterTree.ConvertBSTToGreaterTreeSolution.ConvertByInOrderHooks",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.MirroredSlotsSource\u00603",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.ConvertBSTToGreaterTree.ConvertBSTToGreaterTreeSolution.ConvertByInOrderHooks",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.MirroredSlots\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.ConvertBSTToGreaterTree.ConvertBSTToGreaterTreeSolution.ConvertByInOrderHooks",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Reducing.IBinaryOrderStrategy\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.ConvertBSTToGreaterTree.ConvertBSTToGreaterTreeSolution.ConvertByInOrderHooks",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Reducing.InOrderSlotReduceOrder\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.ConvertBSTToGreaterTree.ConvertBSTToGreaterTreeSolution.ConvertByInOrderHooks",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Reducing.Reduce",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -72516,6 +72761,13 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.CountGoodTripletsInAnArray.CountGoodTripletsInAnArraySolution.CountGoodTripletsByFenwickTreeSweep",
       "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickPrefixes\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.CountGoodTripletsInAnArray.CountGoodTripletsInAnArraySolution.CountGoodTripletsByFenwickTreeSweep",
+      "kind": "uses",
       "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickQueryTreeParent",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
@@ -72650,6 +72902,13 @@
       "from": "DSAExperimentation.LeetCode.Solutions.CountIncreasingQuadruplets.CountIncreasingQuadrupletsSolution.CountQuadrupletsByFenwickTreeSweep",
       "kind": "uses",
       "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickPrefixAlgebra\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.CountIncreasingQuadruplets.CountIncreasingQuadrupletsSolution.CountQuadrupletsByFenwickTreeSweep",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickPrefixes\u00602",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -73867,6 +74126,13 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.CountNumberOfTeams.CountNumberOfTeamsSolution.CountTeamsByFenwickSweeps",
       "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickPrefixes\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.CountNumberOfTeams.CountNumberOfTeamsSolution.CountTeamsByFenwickSweeps",
+      "kind": "uses",
       "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickQueryTreeParent",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
@@ -74245,6 +74511,13 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.CountOfRangeSum.CountOfRangeSumSolution.CountByFenwickSweep",
       "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickPrefixes\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.CountOfRangeSum.CountOfRangeSumSolution.CountByFenwickSweep",
+      "kind": "uses",
       "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickQueryTreeParent",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
@@ -74428,6 +74701,13 @@
       "from": "DSAExperimentation.LeetCode.Solutions.CountOfSmallerNumbersAfterSelf.CountOfSmallerNumbersAfterSelfSolution.CountSmallerByFenwickTreeSweep",
       "kind": "uses",
       "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickPrefixAlgebra\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.CountOfSmallerNumbersAfterSelf.CountOfSmallerNumbersAfterSelfSolution.CountSmallerByFenwickTreeSweep",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickPrefixes\u00602",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -75498,6 +75778,13 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.CountSubarraysWithEvenOddRatioI.CountSubarraysWithEvenOddRatioISolution.CountByFenwickPrefixSweep",
       "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickPrefixes\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.CountSubarraysWithEvenOddRatioI.CountSubarraysWithEvenOddRatioISolution.CountByFenwickPrefixSweep",
+      "kind": "uses",
       "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickQueryTreeParent",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
@@ -75646,6 +75933,13 @@
       "from": "DSAExperimentation.LeetCode.Solutions.CountSubarraysWithEvenOddRatioII.CountSubarraysWithEvenOddRatioIISolution.CountByFenwickPrefixSweep",
       "kind": "uses",
       "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickPrefixAlgebra\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.CountSubarraysWithEvenOddRatioII.CountSubarraysWithEvenOddRatioIISolution.CountByFenwickPrefixSweep",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickPrefixes\u00602",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -75981,6 +76275,13 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.CountSubarraysWithMajorityElementI.CountSubarraysWithMajorityElementISolution.CountByFenwickPrefixSum",
       "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickPrefixes\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.CountSubarraysWithMajorityElementI.CountSubarraysWithMajorityElementISolution.CountByFenwickPrefixSum",
+      "kind": "uses",
       "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickQueryTreeParent",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
@@ -76129,6 +76430,13 @@
       "from": "DSAExperimentation.LeetCode.Solutions.CountSubarraysWithMajorityElementII.CountSubarraysWithMajorityElementIISolution.CountByFenwickPrefixSum",
       "kind": "uses",
       "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickPrefixAlgebra\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.CountSubarraysWithMajorityElementII.CountSubarraysWithMajorityElementIISolution.CountByFenwickPrefixSum",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickPrefixes\u00602",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -77892,6 +78200,13 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.CourseSchedule.CourseScheduleSolution.CanFinishByTopologicalSort",
       "kind": "uses",
+      "to": "DSAExperimentation.Products.Sequences.EmptyStart",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.CourseSchedule.CourseScheduleSolution.CanFinishByTopologicalSort",
+      "kind": "uses",
       "to": "DSAExperimentation.Relations.Graphs.Acyclic.Orderings.IReadyFrontier\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
@@ -78026,6 +78341,13 @@
       "from": "DSAExperimentation.LeetCode.Solutions.CourseScheduleII.CourseScheduleIISolution.FindOrderByKahnsTopologicalSort",
       "kind": "uses",
       "to": "DSAExperimentation.Products.Sequences.Deques.Queues.Queue\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.CourseScheduleII.CourseScheduleIISolution.FindOrderByKahnsTopologicalSort",
+      "kind": "uses",
+      "to": "DSAExperimentation.Products.Sequences.EmptyStart",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -78495,6 +78817,13 @@
       "from": "DSAExperimentation.LeetCode.Solutions.CreateSortedArrayThroughInstructions.CreateSortedArrayThroughInstructionsSolution.CreateSortedArrayByFenwickTreeSweep",
       "kind": "uses",
       "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickPrefixAlgebra\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.CreateSortedArrayThroughInstructions.CreateSortedArrayThroughInstructionsSolution.CreateSortedArrayByFenwickTreeSweep",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickPrefixes\u00602",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -81595,6 +81924,13 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.DesignSkiplist.DesignSkiplistSolution.CreateByFenwickFrequencies",
       "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickPrefixes\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.DesignSkiplist.DesignSkiplistSolution.CreateByFenwickFrequencies",
+      "kind": "uses",
       "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickQueryTreeParent",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
@@ -83241,6 +83577,13 @@
       "from": "DSAExperimentation.LeetCode.Solutions.DistributeElementsIntoTwoArraysII.DistributeElementsIntoTwoArraysIISolution.DistributeByFenwickTree",
       "kind": "uses",
       "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickPrefixAlgebra\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.DistributeElementsIntoTwoArraysII.DistributeElementsIntoTwoArraysIISolution.DistributeByFenwickTree",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickPrefixes\u00602",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -86978,6 +87321,13 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.FindEventualSafeStates.FindEventualSafeStatesSolution.EventualSafeNodesByReversedKahnsTopologicalSort",
       "kind": "uses",
+      "to": "DSAExperimentation.Products.Sequences.EmptyStart",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.FindEventualSafeStates.FindEventualSafeStatesSolution.EventualSafeNodesByReversedKahnsTopologicalSort",
+      "kind": "uses",
       "to": "DSAExperimentation.Relations.Graphs.Acyclic.Orderings.IReadyFrontier\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
@@ -88175,7 +88525,14 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.FindModeInBinarySearchTree.FindModeInBinarySearchTreeSolution.FindModeByInOrderTraversalStreak",
       "kind": "uses",
-      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.IInOrderHooks\u00601",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.BinaryTreeSlotsSource\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.FindModeInBinarySearchTree.FindModeInBinarySearchTreeSolution.FindModeByInOrderTraversalStreak",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.BinaryTreeSlots\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -88183,6 +88540,34 @@
       "from": "DSAExperimentation.LeetCode.Solutions.FindModeInBinarySearchTree.FindModeInBinarySearchTreeSolution.FindModeByInOrderTraversalStreak",
       "kind": "uses",
       "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.InOrderTraversal",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.FindModeInBinarySearchTree.FindModeInBinarySearchTreeSolution.FindModeByInOrderTraversalStreak",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.InOrderTraversal\u002BHeld\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.FindModeInBinarySearchTree.FindModeInBinarySearchTreeSolution.FindModeByInOrderTraversalStreak",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Reducing.IBinaryOrderStrategy\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.FindModeInBinarySearchTree.FindModeInBinarySearchTreeSolution.FindModeByInOrderTraversalStreak",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Reducing.InOrderSlotReduceOrder\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.FindModeInBinarySearchTree.FindModeInBinarySearchTreeSolution.FindModeByInOrderTraversalStreak",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Reducing.Reduce",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -88526,6 +88911,13 @@
       "from": "DSAExperimentation.LeetCode.Solutions.FindServersThatHandledMostNumberOfRequests.FindServersThatHandledMostNumberOfRequestsSolution.BusiestServersByFenwickCeilingAndHeap",
       "kind": "uses",
       "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickPrefixAlgebra\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.FindServersThatHandledMostNumberOfRequests.FindServersThatHandledMostNumberOfRequestsSolution.BusiestServersByFenwickCeilingAndHeap",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickPrefixes\u00602",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -91934,6 +92326,13 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.FindingMKAverage.FindingMKAverageSolution.CreateByFenwickOrderStatistics",
       "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickPrefixes\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.FindingMKAverage.FindingMKAverageSolution.CreateByFenwickOrderStatistics",
+      "kind": "uses",
       "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickQueryTreeParent",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
@@ -92642,6 +93041,13 @@
       "from": "DSAExperimentation.LeetCode.Solutions.FrequenciesOfShortestSupersequences.FrequenciesOfShortestSupersequencesSolution.SupersequenceFrequenciesByTopologicalSort",
       "kind": "uses",
       "to": "DSAExperimentation.Products.Sequences.Deques.Queues.Queue\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.FrequenciesOfShortestSupersequences.FrequenciesOfShortestSupersequencesSolution.SupersequenceFrequenciesByTopologicalSort",
+      "kind": "uses",
+      "to": "DSAExperimentation.Products.Sequences.EmptyStart",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -95707,7 +96113,14 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.IncreasingOrderSearchTree.IncreasingOrderSearchTreeSolution.IncreasingBstByInOrderHooks",
       "kind": "uses",
-      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.IInOrderHooks\u00601",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.BinaryTreeSlotsSource\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.IncreasingOrderSearchTree.IncreasingOrderSearchTreeSolution.IncreasingBstByInOrderHooks",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.BinaryTreeSlots\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -95715,6 +96128,34 @@
       "from": "DSAExperimentation.LeetCode.Solutions.IncreasingOrderSearchTree.IncreasingOrderSearchTreeSolution.IncreasingBstByInOrderHooks",
       "kind": "uses",
       "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.InOrderTraversal",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.IncreasingOrderSearchTree.IncreasingOrderSearchTreeSolution.IncreasingBstByInOrderHooks",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.InOrderTraversal\u002BHeld\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.IncreasingOrderSearchTree.IncreasingOrderSearchTreeSolution.IncreasingBstByInOrderHooks",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Reducing.IBinaryOrderStrategy\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.IncreasingOrderSearchTree.IncreasingOrderSearchTreeSolution.IncreasingBstByInOrderHooks",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Reducing.InOrderSlotReduceOrder\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.IncreasingOrderSearchTree.IncreasingOrderSearchTreeSolution.IncreasingBstByInOrderHooks",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Reducing.Reduce",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -97135,6 +97576,13 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.JumpGameV.JumpGameVSolution.MaxIndicesVisitedByTopologicalSort",
       "kind": "uses",
+      "to": "DSAExperimentation.Products.Sequences.EmptyStart",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.JumpGameV.JumpGameVSolution.MaxIndicesVisitedByTopologicalSort",
+      "kind": "uses",
       "to": "DSAExperimentation.Relations.Graphs.Acyclic.Orderings.IReadyFrontier\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
@@ -97758,7 +98206,14 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.KthSmallestElementInABST.KthSmallestElementInABSTSolution.KthSmallestByInOrderTraversal",
       "kind": "uses",
-      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.IInOrderHooks\u00601",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.BinaryTreeSlotsSource\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.KthSmallestElementInABST.KthSmallestElementInABSTSolution.KthSmallestByInOrderTraversal",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.BinaryTreeSlots\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -97766,6 +98221,34 @@
       "from": "DSAExperimentation.LeetCode.Solutions.KthSmallestElementInABST.KthSmallestElementInABSTSolution.KthSmallestByInOrderTraversal",
       "kind": "uses",
       "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.InOrderTraversal",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.KthSmallestElementInABST.KthSmallestElementInABSTSolution.KthSmallestByInOrderTraversal",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.InOrderTraversal\u002BHeld\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.KthSmallestElementInABST.KthSmallestElementInABSTSolution.KthSmallestByInOrderTraversal",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Reducing.IBinaryOrderStrategy\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.KthSmallestElementInABST.KthSmallestElementInABSTSolution.KthSmallestByInOrderTraversal",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Reducing.InOrderSlotReduceOrder\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.KthSmallestElementInABST.KthSmallestElementInABSTSolution.KthSmallestByInOrderTraversal",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Reducing.Reduce",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -98039,6 +98522,13 @@
       "from": "DSAExperimentation.LeetCode.Solutions.KthSmallestPathXORSum.KthSmallestPathXORSumSolution.KthSmallestXorSumByEulerTourCache",
       "kind": "uses",
       "to": "DSAExperimentation.Relations.Maps.HashMap\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.KthSmallestPathXORSum.KthSmallestPathXORSumSolution.KthSmallestXorSumByEulerTourCache",
+      "kind": "uses",
+      "to": "DSAExperimentation.Transformations.Permutations.Permutation",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -98361,6 +98851,13 @@
       "from": "DSAExperimentation.LeetCode.Solutions.LargestColorValueInADirectedGraph.LargestColorValueInADirectedGraphSolution.LargestPathValueByKahnsTopologicalSort",
       "kind": "uses",
       "to": "DSAExperimentation.Products.Sequences.Deques.Queues.Queue\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.LargestColorValueInADirectedGraph.LargestColorValueInADirectedGraphSolution.LargestPathValueByKahnsTopologicalSort",
+      "kind": "uses",
+      "to": "DSAExperimentation.Products.Sequences.EmptyStart",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -99397,6 +99894,13 @@
       "from": "DSAExperimentation.LeetCode.Solutions.LastSubstringInLexicographicalOrder.LastSubstringInLexicographicalOrderSolution.LastSubstringBySuffixArray",
       "kind": "uses",
       "to": "DSAExperimentation.Products.Sequences.Text.SuffixArray\u002BKasaiContext",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.LastSubstringInLexicographicalOrder.LastSubstringInLexicographicalOrderSolution.LastSubstringBySuffixArray",
+      "kind": "uses",
+      "to": "DSAExperimentation.Transformations.Permutations.Permutation",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -100510,6 +101014,13 @@
       "from": "DSAExperimentation.LeetCode.Solutions.LogicalOrOfTwoBinaryGridsRepresentedAsQuadTrees.LogicalOrOfTwoBinaryGridsRepresentedAsQuadTreesSolution.OrByFenwickGridMaterialize",
       "kind": "uses",
       "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickPrefixAlgebra\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.LogicalOrOfTwoBinaryGridsRepresentedAsQuadTrees.LogicalOrOfTwoBinaryGridsRepresentedAsQuadTreesSolution.OrByFenwickGridMaterialize",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickPrefixes\u00602",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -101812,6 +102323,13 @@
       "from": "DSAExperimentation.LeetCode.Solutions.LongestDuplicateSubstring.LongestDuplicateSubstringSolution.LongestDuplicateSubstringBySuffixArray",
       "kind": "uses",
       "to": "DSAExperimentation.Products.Sequences.Text.SuffixArray\u002BKasaiContext",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.LongestDuplicateSubstring.LongestDuplicateSubstringSolution.LongestDuplicateSubstringBySuffixArray",
+      "kind": "uses",
+      "to": "DSAExperimentation.Transformations.Permutations.Permutation",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -103253,6 +103771,13 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.LoudAndRich.LoudAndRichSolution.QuietestByTopologicalDpPass",
       "kind": "uses",
+      "to": "DSAExperimentation.Products.Sequences.EmptyStart",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.LoudAndRich.LoudAndRichSolution.QuietestByTopologicalDpPass",
+      "kind": "uses",
       "to": "DSAExperimentation.Relations.Graphs.Acyclic.Orderings.IReadyFrontier\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
@@ -103744,6 +104269,13 @@
       "from": "DSAExperimentation.LeetCode.Solutions.MakeArrayEmpty.MakeArrayEmptySolution.CountOperationsByFenwickTree",
       "kind": "uses",
       "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickPrefixAlgebra\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MakeArrayEmpty.MakeArrayEmptySolution.CountOperationsByFenwickTree",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickPrefixes\u00602",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -106109,6 +106641,13 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.MaximizeTheMinimumPoweredCity.MaximizeTheMinimumPoweredCitySolution.MaxPowerByPredicateSearch",
       "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickPrefixes\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MaximizeTheMinimumPoweredCity.MaximizeTheMinimumPoweredCitySolution.MaxPowerByPredicateSearch",
+      "kind": "uses",
       "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickQueryTreeParent",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
@@ -107419,6 +107958,13 @@
       "from": "DSAExperimentation.LeetCode.Solutions.MaximumEmployeesToBeInvitedToAMeeting.MaximumEmployeesToBeInvitedToAMeetingSolution.MaximumInvitedByGraphPrimitiveComposition",
       "kind": "uses",
       "to": "DSAExperimentation.Products.Sequences.Deques.Queues.Queue\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MaximumEmployeesToBeInvitedToAMeeting.MaximumEmployeesToBeInvitedToAMeetingSolution.MaximumInvitedByGraphPrimitiveComposition",
+      "kind": "uses",
+      "to": "DSAExperimentation.Products.Sequences.EmptyStart",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -111254,6 +111800,13 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.MaximumSubarraySumAfterAtMostKSwaps.MaximumSubarraySumAfterAtMostKSwapsSolution.MaxSumByOrderStatisticsFenwick",
       "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickPrefixes\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MaximumSubarraySumAfterAtMostKSwaps.MaximumSubarraySumAfterAtMostKSwapsSolution.MaxSumByOrderStatisticsFenwick",
+      "kind": "uses",
       "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickQueryTreeParent",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
@@ -113018,7 +113571,14 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.MergeBSTsToCreateSingleBST.MergeBSTsToCreateSingleBSTSolution.CanMergeByHashMapIndex",
       "kind": "uses",
-      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.IInOrderHooks\u00601",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.BinaryTreeSlotsSource\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MergeBSTsToCreateSingleBST.MergeBSTsToCreateSingleBSTSolution.CanMergeByHashMapIndex",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.BinaryTreeSlots\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -113026,6 +113586,34 @@
       "from": "DSAExperimentation.LeetCode.Solutions.MergeBSTsToCreateSingleBST.MergeBSTsToCreateSingleBSTSolution.CanMergeByHashMapIndex",
       "kind": "uses",
       "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.InOrderTraversal",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MergeBSTsToCreateSingleBST.MergeBSTsToCreateSingleBSTSolution.CanMergeByHashMapIndex",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.InOrderTraversal\u002BHeld\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MergeBSTsToCreateSingleBST.MergeBSTsToCreateSingleBSTSolution.CanMergeByHashMapIndex",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Reducing.IBinaryOrderStrategy\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MergeBSTsToCreateSingleBST.MergeBSTsToCreateSingleBSTSolution.CanMergeByHashMapIndex",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Reducing.InOrderSlotReduceOrder\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MergeBSTsToCreateSingleBST.MergeBSTsToCreateSingleBSTSolution.CanMergeByHashMapIndex",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Reducing.Reduce",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -114670,7 +115258,14 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.MinimumAbsoluteDifferenceInBST.MinimumAbsoluteDifferenceInBSTSolution.GetMinimumDifferenceByInOrderHooks",
       "kind": "uses",
-      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.IInOrderHooks\u00601",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.BinaryTreeSlotsSource\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumAbsoluteDifferenceInBST.MinimumAbsoluteDifferenceInBSTSolution.GetMinimumDifferenceByInOrderHooks",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.BinaryTreeSlots\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -114678,6 +115273,34 @@
       "from": "DSAExperimentation.LeetCode.Solutions.MinimumAbsoluteDifferenceInBST.MinimumAbsoluteDifferenceInBSTSolution.GetMinimumDifferenceByInOrderHooks",
       "kind": "uses",
       "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.InOrderTraversal",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumAbsoluteDifferenceInBST.MinimumAbsoluteDifferenceInBSTSolution.GetMinimumDifferenceByInOrderHooks",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.InOrderTraversal\u002BHeld\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumAbsoluteDifferenceInBST.MinimumAbsoluteDifferenceInBSTSolution.GetMinimumDifferenceByInOrderHooks",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Reducing.IBinaryOrderStrategy\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumAbsoluteDifferenceInBST.MinimumAbsoluteDifferenceInBSTSolution.GetMinimumDifferenceByInOrderHooks",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Reducing.InOrderSlotReduceOrder\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumAbsoluteDifferenceInBST.MinimumAbsoluteDifferenceInBSTSolution.GetMinimumDifferenceByInOrderHooks",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Reducing.Reduce",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -116392,6 +117015,13 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.MinimumCostToPartitionABinaryString.MinimumCostToPartitionABinaryStringSolution.MinCostByFenwickRangeSum",
       "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickPrefixes\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumCostToPartitionABinaryString.MinimumCostToPartitionABinaryStringSolution.MinCostByFenwickRangeSum",
+      "kind": "uses",
       "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickQueryTreeParent",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
@@ -116848,6 +117478,13 @@
       "from": "DSAExperimentation.LeetCode.Solutions.MinimumDeletionsToMakeAlternatingSubstring.MinimumDeletionsToMakeAlternatingSubstringSolution.AnswerQueriesByFenwickAdjacency",
       "kind": "uses",
       "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickPrefixAlgebra\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumDeletionsToMakeAlternatingSubstring.MinimumDeletionsToMakeAlternatingSubstringSolution.AnswerQueriesByFenwickAdjacency",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickPrefixes\u00602",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -117785,6 +118422,13 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.MinimumInversionCountInSubarraysOfFixedLength.MinimumInversionCountInSubarraysOfFixedLengthSolution.MinInversionCountBySlidingWindowFenwick",
       "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickPrefixes\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumInversionCountInSubarraysOfFixedLength.MinimumInversionCountInSubarraysOfFixedLengthSolution.MinInversionCountBySlidingWindowFenwick",
+      "kind": "uses",
       "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickQueryTreeParent",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
@@ -118633,6 +119277,13 @@
       "from": "DSAExperimentation.LeetCode.Solutions.MinimumNumberOfOperationsToMakeStringSorted.MinimumNumberOfOperationsToMakeStringSortedSolution.MakeStringSortedByFenwickSweep",
       "kind": "uses",
       "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickPrefixAlgebra\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumNumberOfOperationsToMakeStringSorted.MinimumNumberOfOperationsToMakeStringSortedSolution.MakeStringSortedByFenwickSweep",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickPrefixes\u00602",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -120383,6 +121034,13 @@
       "from": "DSAExperimentation.LeetCode.Solutions.MinimumPossibleIntegerAfterAtMostKAdjacentSwapsOnDigits.MinimumPossibleIntegerAfterAtMostKAdjacentSwapsOnDigitsSolution.MinIntegerByFenwickTreeGreedy",
       "kind": "uses",
       "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickPrefixAlgebra\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumPossibleIntegerAfterAtMostKAdjacentSwapsOnDigits.MinimumPossibleIntegerAfterAtMostKAdjacentSwapsOnDigitsSolution.MinIntegerByFenwickTreeGreedy",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickPrefixes\u00602",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -126556,6 +127214,13 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.NumberOfIntegersWithPopcountDepthEqualToKII.NumberOfIntegersWithPopcountDepthEqualToKIISolution.PopcountDepthByFenwickBuckets",
       "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickPrefixes\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.NumberOfIntegersWithPopcountDepthEqualToKII.NumberOfIntegersWithPopcountDepthEqualToKIISolution.PopcountDepthByFenwickBuckets",
+      "kind": "uses",
       "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickQueryTreeParent",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
@@ -127606,6 +128271,13 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.NumberOfPairsAfterIncrement.NumberOfPairsAfterIncrementSolution.CountPairsByRangeFenwickTree",
       "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickPrefixes\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.NumberOfPairsAfterIncrement.NumberOfPairsAfterIncrementSolution.CountPairsByRangeFenwickTree",
+      "kind": "uses",
       "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickQueryTreeParent",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
@@ -127830,6 +128502,13 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.NumberOfPairsSatisfyingInequality.NumberOfPairsSatisfyingInequalitySolution.CountPairsByFenwickTreeSweep",
       "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickPrefixes\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.NumberOfPairsSatisfyingInequality.NumberOfPairsSatisfyingInequalitySolution.CountPairsByFenwickTreeSweep",
+      "kind": "uses",
       "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickQueryTreeParent",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
@@ -127964,6 +128643,13 @@
       "from": "DSAExperimentation.LeetCode.Solutions.NumberOfPeopleAwareOfASecret.NumberOfPeopleAwareOfASecretSolution.PeopleWithSecretByFenwickRangeSum",
       "kind": "uses",
       "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickPrefixAlgebra\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.NumberOfPeopleAwareOfASecret.NumberOfPeopleAwareOfASecretSolution.PeopleWithSecretByFenwickRangeSum",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickPrefixes\u00602",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -131295,6 +131981,13 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.OrderlyQueue.OrderlyQueueSolution.SmallestStringBySuffixArray",
       "kind": "uses",
+      "to": "DSAExperimentation.Transformations.Permutations.Permutation",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.OrderlyQueue.OrderlyQueueSolution.SmallestStringBySuffixArray",
+      "kind": "uses",
       "to": "DSAExperimentation.Transformations.Sorting.MergeSort",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
@@ -132198,6 +132891,13 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.PalindromicPathQueriesInATree.PalindromicPathQueriesInATreeSolution.GetPalindromePathFlagsByEulerFenwick",
       "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickPrefixes\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.PalindromicPathQueriesInATree.PalindromicPathQueriesInATreeSolution.GetPalindromePathFlagsByEulerFenwick",
+      "kind": "uses",
       "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickQueryTreeParent",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
@@ -132413,6 +133113,13 @@
       "source": "IL reach through the solution tier"
     },
     {
+      "from": "DSAExperimentation.LeetCode.Solutions.PalindromicPathQueriesInATree.PalindromicPathQueriesInATreeSolution.GetPalindromePathFlagsByEulerFenwick",
+      "kind": "uses",
+      "to": "DSAExperimentation.Transformations.Permutations.Permutation",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
       "from": "DSAExperimentation.LeetCode.Solutions.PalindromicSubstrings.PalindromicSubstringsSolution.CountSubstringsByExpandAroundCenter",
       "kind": "implements",
       "to": "DSAExperimentation.LeetCode.Solutions.PalindromicSubstrings.PalindromicSubstringsSolution",
@@ -132549,6 +133256,13 @@
       "from": "DSAExperimentation.LeetCode.Solutions.ParallelCoursesIII.ParallelCoursesIIISolution.MinimumTimeByKahnsTopologicalSortDp",
       "kind": "uses",
       "to": "DSAExperimentation.Products.Sequences.Deques.Queues.Queue\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.ParallelCoursesIII.ParallelCoursesIIISolution.MinimumTimeByKahnsTopologicalSortDp",
+      "kind": "uses",
+      "to": "DSAExperimentation.Products.Sequences.EmptyStart",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -134095,6 +134809,13 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.PeaksInArray.PeaksInArraySolution.CountPeaksByFenwickTree",
       "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickPrefixes\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.PeaksInArray.PeaksInArraySolution.CountPeaksByFenwickTree",
+      "kind": "uses",
       "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickQueryTreeParent",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
@@ -134726,6 +135447,13 @@
       "from": "DSAExperimentation.LeetCode.Solutions.PermutationsIV.PermutationsIVSolution.KthPermutationByFenwickOrderStatistics",
       "kind": "uses",
       "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickPrefixAlgebra\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.PermutationsIV.PermutationsIVSolution.KthPermutationByFenwickOrderStatistics",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickPrefixes\u00602",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -137539,6 +138267,13 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.RangeSumQuery2DImmutable.RangeSumQuery2DImmutableSolution.CreateByRowFenwickTree",
       "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickPrefixes\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.RangeSumQuery2DImmutable.RangeSumQuery2DImmutableSolution.CreateByRowFenwickTree",
+      "kind": "uses",
       "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickQueryTreeParent",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
@@ -137659,6 +138394,13 @@
       "from": "DSAExperimentation.LeetCode.Solutions.RangeSumQueryImmutable.RangeSumQueryImmutableSolution.CreateByFenwickTree",
       "kind": "uses",
       "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickPrefixAlgebra\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.RangeSumQueryImmutable.RangeSumQueryImmutableSolution.CreateByFenwickTree",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickPrefixes\u00602",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -138540,7 +139282,14 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.RecoverBinarySearchTree.RecoverBinarySearchTreeSolution.RecoverByInOrderHooks",
       "kind": "uses",
-      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.IInOrderHooks\u00601",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.BinaryTreeSlotsSource\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.RecoverBinarySearchTree.RecoverBinarySearchTreeSolution.RecoverByInOrderHooks",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.BinaryTreeSlots\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -138548,6 +139297,34 @@
       "from": "DSAExperimentation.LeetCode.Solutions.RecoverBinarySearchTree.RecoverBinarySearchTreeSolution.RecoverByInOrderHooks",
       "kind": "uses",
       "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.InOrderTraversal",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.RecoverBinarySearchTree.RecoverBinarySearchTreeSolution.RecoverByInOrderHooks",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.InOrderTraversal\u002BHeld\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.RecoverBinarySearchTree.RecoverBinarySearchTreeSolution.RecoverByInOrderHooks",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Reducing.IBinaryOrderStrategy\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.RecoverBinarySearchTree.RecoverBinarySearchTreeSolution.RecoverByInOrderHooks",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Reducing.InOrderSlotReduceOrder\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.RecoverBinarySearchTree.RecoverBinarySearchTreeSolution.RecoverByInOrderHooks",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Reducing.Reduce",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -140710,6 +141487,13 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.ReversePairs.ReversePairsSolution.CountByFenwickTreeSweep",
       "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickPrefixes\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.ReversePairs.ReversePairsSolution.CountByFenwickTreeSweep",
+      "kind": "uses",
       "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickQueryTreeParent",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
@@ -141984,6 +142768,13 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.SeatReservationManager.SeatReservationManagerSolution.CreateBySmallestFreeAllocator",
       "kind": "uses",
+      "to": "DSAExperimentation.Products.Sequences.EmptyStart",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.SeatReservationManager.SeatReservationManagerSolution.CreateBySmallestFreeAllocator",
+      "kind": "uses",
       "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.HeapArrayIndex",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
@@ -142005,6 +142796,13 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.SeatReservationManager.SeatReservationManagerSolution.CreateBySmallestFreeAllocator",
       "kind": "uses",
+      "to": "DSAExperimentation.Relations.Orders.PriorityQueues.IPriorityQueue\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.SeatReservationManager.SeatReservationManagerSolution.CreateBySmallestFreeAllocator",
+      "kind": "uses",
       "to": "DSAExperimentation.Relations.Orders.PriorityQueues.MinHeapOrder\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
@@ -142013,6 +142811,13 @@
       "from": "DSAExperimentation.LeetCode.Solutions.SeatReservationManager.SeatReservationManagerSolution.CreateBySmallestFreeAllocator",
       "kind": "uses",
       "to": "DSAExperimentation.Relations.Orders.PriorityQueues.QueueWorkspace",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.SeatReservationManager.SeatReservationManagerSolution.CreateBySmallestFreeAllocator",
+      "kind": "uses",
+      "to": "DSAExperimentation.Transitions.Allocation.QueueSmallestFreeAllocator\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -143398,6 +144203,13 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.ShortestPathInAWeightedTree.ShortestPathInAWeightedTreeSolution.ShortestPathQueriesByEulerFenwick",
       "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickPrefixes\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.ShortestPathInAWeightedTree.ShortestPathInAWeightedTreeSolution.ShortestPathQueriesByEulerFenwick",
+      "kind": "uses",
       "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickQueryTreeParent",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
@@ -143497,6 +144309,13 @@
       "from": "DSAExperimentation.LeetCode.Solutions.ShortestPathInAWeightedTree.ShortestPathInAWeightedTreeSolution.ShortestPathQueriesByEulerFenwick",
       "kind": "uses",
       "to": "DSAExperimentation.Relations.Graphs.ListChildren\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.ShortestPathInAWeightedTree.ShortestPathInAWeightedTreeSolution.ShortestPathQueriesByEulerFenwick",
+      "kind": "uses",
+      "to": "DSAExperimentation.Transformations.Permutations.Permutation",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -145358,6 +146177,13 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.SmallestNumberInInfiniteSet.SmallestNumberInInfiniteSetSolution.CreateBySmallestFreeAllocator",
       "kind": "uses",
+      "to": "DSAExperimentation.Products.Sequences.EmptyStart",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.SmallestNumberInInfiniteSet.SmallestNumberInInfiniteSetSolution.CreateBySmallestFreeAllocator",
+      "kind": "uses",
       "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.HeapArrayIndex",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
@@ -145379,6 +146205,13 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.SmallestNumberInInfiniteSet.SmallestNumberInInfiniteSetSolution.CreateBySmallestFreeAllocator",
       "kind": "uses",
+      "to": "DSAExperimentation.Relations.Orders.PriorityQueues.IPriorityQueue\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.SmallestNumberInInfiniteSet.SmallestNumberInInfiniteSetSolution.CreateBySmallestFreeAllocator",
+      "kind": "uses",
       "to": "DSAExperimentation.Relations.Orders.PriorityQueues.MinHeapOrder\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
@@ -145387,6 +146220,13 @@
       "from": "DSAExperimentation.LeetCode.Solutions.SmallestNumberInInfiniteSet.SmallestNumberInInfiniteSetSolution.CreateBySmallestFreeAllocator",
       "kind": "uses",
       "to": "DSAExperimentation.Relations.Orders.PriorityQueues.QueueWorkspace",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.SmallestNumberInInfiniteSet.SmallestNumberInInfiniteSetSolution.CreateBySmallestFreeAllocator",
+      "kind": "uses",
+      "to": "DSAExperimentation.Transitions.Allocation.QueueSmallestFreeAllocator\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -146171,6 +147011,13 @@
       "from": "DSAExperimentation.LeetCode.Solutions.SortItemsByGroupsRespectingDependencies.SortItemsByGroupsRespectingDependenciesSolution.SortItemsByKahnsTopologicalSort",
       "kind": "uses",
       "to": "DSAExperimentation.Products.Sequences.Deques.Queues.Queue\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.SortItemsByGroupsRespectingDependencies.SortItemsByGroupsRespectingDependenciesSolution.SortItemsByKahnsTopologicalSort",
+      "kind": "uses",
+      "to": "DSAExperimentation.Products.Sequences.EmptyStart",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -148690,6 +149537,13 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.StrangePrinterII.StrangePrinterIISolution.IsPrintableByKahnsTopologicalSort",
       "kind": "uses",
+      "to": "DSAExperimentation.Products.Sequences.EmptyStart",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.StrangePrinterII.StrangePrinterIISolution.IsPrintableByKahnsTopologicalSort",
+      "kind": "uses",
       "to": "DSAExperimentation.Relations.Graphs.Acyclic.Orderings.IReadyFrontier\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
@@ -149356,6 +150210,13 @@
       "from": "DSAExperimentation.LeetCode.Solutions.SubarraysDistinctElementSumOfSquaresII.SubarraysDistinctElementSumOfSquaresIISolution.SumOfSquaresByRangeFenwickTree",
       "kind": "uses",
       "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickPrefixAlgebra\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.SubarraysDistinctElementSumOfSquaresII.SubarraysDistinctElementSumOfSquaresIISolution.SumOfSquaresByRangeFenwickTree",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickPrefixes\u00602",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -150189,6 +151050,13 @@
       "from": "DSAExperimentation.LeetCode.Solutions.SumOfBeautifulSubsequences.SumOfBeautifulSubsequencesSolution.SumBeautyByDivisorSieve",
       "kind": "uses",
       "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickPrefixAlgebra\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.SumOfBeautifulSubsequences.SumOfBeautifulSubsequencesSolution.SumBeautyByDivisorSieve",
+      "kind": "uses",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickPrefixes\u00602",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -156927,46 +157795,11 @@
       "source": "declaration: implemented interface"
     },
     {
-      "from": "DSAExperimentation.Operations.Modules.Algebras.C2HopfAlgebra",
-      "kind": "implements",
-      "to": "DSAExperimentation.Operations.Modules.Algebras.IHopfAlgebra\u00602",
+      "from": "DSAExperimentation.Operations.Modules.Algebras.CliffordAlgebra\u00602",
+      "kind": "requires",
+      "to": "DSAExperimentation.Operations.Semirings.Rings.ICommutativeRing\u00601",
       "evidence": "Declared",
-      "source": "declaration: implemented interface"
-    },
-    {
-      "from": "DSAExperimentation.Operations.Modules.Algebras.C2HopfAlgebra",
-      "kind": "implements",
-      "to": "DSAExperimentation.Operations.Monoids.IMagma\u00601",
-      "evidence": "Declared",
-      "source": "declaration: implemented interface"
-    },
-    {
-      "from": "DSAExperimentation.Operations.Modules.Algebras.C2HopfAlgebra",
-      "kind": "implements",
-      "to": "DSAExperimentation.Operations.Monoids.IMonoid\u00601",
-      "evidence": "Declared",
-      "source": "declaration: implemented interface"
-    },
-    {
-      "from": "DSAExperimentation.Operations.Modules.Algebras.C2HopfAlgebra",
-      "kind": "implements",
-      "to": "DSAExperimentation.Operations.Monoids.IRoundedMonoid\u00601",
-      "evidence": "Declared",
-      "source": "declaration: implemented interface"
-    },
-    {
-      "from": "DSAExperimentation.Operations.Modules.Algebras.C2HopfAlgebra",
-      "kind": "implements",
-      "to": "DSAExperimentation.Operations.Monoids.ISemigroup\u00601",
-      "evidence": "Declared",
-      "source": "declaration: implemented interface"
-    },
-    {
-      "from": "DSAExperimentation.Operations.Modules.Algebras.C2HopfAlgebra",
-      "kind": "implements",
-      "to": "DSAExperimentation.Operations.Monoids.IUnitalMagma\u00601",
-      "evidence": "Declared",
-      "source": "declaration: implemented interface"
+      "source": "declaration: generic constraint"
     },
     {
       "from": "DSAExperimentation.Operations.Modules.Algebras.ComplexNumbersCStar",
@@ -157116,13 +157949,6 @@
       "source": "declaration: implemented interface"
     },
     {
-      "from": "DSAExperimentation.Operations.Modules.Algebras.FiniteCliffordAlgebra\u00601",
-      "kind": "requires",
-      "to": "DSAExperimentation.Operations.Semirings.Rings.Fields.IField\u00601",
-      "evidence": "Declared",
-      "source": "declaration: generic constraint"
-    },
-    {
       "from": "DSAExperimentation.Operations.Modules.Algebras.HochschildCohomology\u00602",
       "kind": "requires",
       "to": "DSAExperimentation.Operations.Semirings.Rings.Fields.IField\u00601",
@@ -157193,37 +158019,65 @@
       "source": "declaration: implemented interface"
     },
     {
-      "from": "DSAExperimentation.Operations.Modules.Algebras.IHopfAlgebra\u00602",
+      "from": "DSAExperimentation.Operations.Modules.Algebras.IHopfAlgebra\u00603",
+      "kind": "implements",
+      "to": "DSAExperimentation.Operations.Monoids.Groups.IAbelianGroup\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Modules.Algebras.IHopfAlgebra\u00603",
+      "kind": "implements",
+      "to": "DSAExperimentation.Operations.Monoids.Groups.IGroup\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Modules.Algebras.IHopfAlgebra\u00603",
+      "kind": "implements",
+      "to": "DSAExperimentation.Operations.Monoids.ICommutativeMonoid\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Modules.Algebras.IHopfAlgebra\u00603",
       "kind": "implements",
       "to": "DSAExperimentation.Operations.Monoids.IMagma\u00601",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
     },
     {
-      "from": "DSAExperimentation.Operations.Modules.Algebras.IHopfAlgebra\u00602",
+      "from": "DSAExperimentation.Operations.Modules.Algebras.IHopfAlgebra\u00603",
       "kind": "implements",
       "to": "DSAExperimentation.Operations.Monoids.IMonoid\u00601",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
     },
     {
-      "from": "DSAExperimentation.Operations.Modules.Algebras.IHopfAlgebra\u00602",
+      "from": "DSAExperimentation.Operations.Modules.Algebras.IHopfAlgebra\u00603",
       "kind": "implements",
       "to": "DSAExperimentation.Operations.Monoids.IRoundedMonoid\u00601",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
     },
     {
-      "from": "DSAExperimentation.Operations.Modules.Algebras.IHopfAlgebra\u00602",
+      "from": "DSAExperimentation.Operations.Modules.Algebras.IHopfAlgebra\u00603",
       "kind": "implements",
       "to": "DSAExperimentation.Operations.Monoids.ISemigroup\u00601",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
     },
     {
-      "from": "DSAExperimentation.Operations.Modules.Algebras.IHopfAlgebra\u00602",
+      "from": "DSAExperimentation.Operations.Modules.Algebras.IHopfAlgebra\u00603",
       "kind": "implements",
       "to": "DSAExperimentation.Operations.Monoids.IUnitalMagma\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Modules.Algebras.IHopfAlgebra\u00603",
+      "kind": "implements",
+      "to": "DSAExperimentation.Operations.Semirings.Rings.IRing\u00601",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
     },
@@ -157298,86 +158152,331 @@
       "source": "declaration: implemented interface"
     },
     {
-      "from": "DSAExperimentation.Operations.Modules.Algebras.SymmetricGroupThreeAlgebra\u00601",
-      "kind": "implements",
-      "to": "DSAExperimentation.Operations.Modules.Algebras.IGroupAlgebra\u00602",
-      "evidence": "Declared",
-      "source": "declaration: implemented interface"
-    },
-    {
-      "from": "DSAExperimentation.Operations.Modules.Algebras.SymmetricGroupThreeAlgebra\u00601",
-      "kind": "implements",
-      "to": "DSAExperimentation.Operations.Monoids.Groups.IAbelianGroup\u00601",
-      "evidence": "Declared",
-      "source": "declaration: implemented interface"
-    },
-    {
-      "from": "DSAExperimentation.Operations.Modules.Algebras.SymmetricGroupThreeAlgebra\u00601",
-      "kind": "implements",
-      "to": "DSAExperimentation.Operations.Monoids.Groups.IGroup\u00601",
-      "evidence": "Declared",
-      "source": "declaration: implemented interface"
-    },
-    {
-      "from": "DSAExperimentation.Operations.Modules.Algebras.SymmetricGroupThreeAlgebra\u00601",
-      "kind": "implements",
-      "to": "DSAExperimentation.Operations.Monoids.ICommutativeMonoid\u00601",
-      "evidence": "Declared",
-      "source": "declaration: implemented interface"
-    },
-    {
-      "from": "DSAExperimentation.Operations.Modules.Algebras.SymmetricGroupThreeAlgebra\u00601",
-      "kind": "implements",
-      "to": "DSAExperimentation.Operations.Monoids.IMagma\u00601",
-      "evidence": "Declared",
-      "source": "declaration: implemented interface"
-    },
-    {
-      "from": "DSAExperimentation.Operations.Modules.Algebras.SymmetricGroupThreeAlgebra\u00601",
-      "kind": "implements",
-      "to": "DSAExperimentation.Operations.Monoids.IMonoid\u00601",
-      "evidence": "Declared",
-      "source": "declaration: implemented interface"
-    },
-    {
-      "from": "DSAExperimentation.Operations.Modules.Algebras.SymmetricGroupThreeAlgebra\u00601",
-      "kind": "implements",
-      "to": "DSAExperimentation.Operations.Monoids.IRoundedMonoid\u00601",
-      "evidence": "Declared",
-      "source": "declaration: implemented interface"
-    },
-    {
-      "from": "DSAExperimentation.Operations.Modules.Algebras.SymmetricGroupThreeAlgebra\u00601",
-      "kind": "implements",
-      "to": "DSAExperimentation.Operations.Monoids.ISemigroup\u00601",
-      "evidence": "Declared",
-      "source": "declaration: implemented interface"
-    },
-    {
-      "from": "DSAExperimentation.Operations.Modules.Algebras.SymmetricGroupThreeAlgebra\u00601",
-      "kind": "implements",
-      "to": "DSAExperimentation.Operations.Monoids.IUnitalMagma\u00601",
-      "evidence": "Declared",
-      "source": "declaration: implemented interface"
-    },
-    {
-      "from": "DSAExperimentation.Operations.Modules.Algebras.SymmetricGroupThreeAlgebra\u00601",
-      "kind": "implements",
-      "to": "DSAExperimentation.Operations.Semirings.Rings.IRing\u00601",
-      "evidence": "Declared",
-      "source": "declaration: implemented interface"
-    },
-    {
-      "from": "DSAExperimentation.Operations.Modules.Algebras.SymmetricGroupThreeAlgebra\u00601",
+      "from": "DSAExperimentation.Operations.Modules.Algebras.TruncatedPolynomials\u00602",
       "kind": "requires",
       "to": "DSAExperimentation.Operations.Semirings.Rings.Fields.IField\u00601",
       "evidence": "Declared",
       "source": "declaration: generic constraint"
     },
     {
-      "from": "DSAExperimentation.Operations.Modules.Algebras.TruncatedPolynomials\u00602",
+      "from": "DSAExperimentation.Operations.Modules.Free.CommutativeMonoidAlgebra\u00604",
+      "kind": "implements",
+      "to": "DSAExperimentation.Operations.Monoids.Groups.IAbelianGroup\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Modules.Free.CommutativeMonoidAlgebra\u00604",
+      "kind": "implements",
+      "to": "DSAExperimentation.Operations.Monoids.Groups.IGroup\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Modules.Free.CommutativeMonoidAlgebra\u00604",
+      "kind": "implements",
+      "to": "DSAExperimentation.Operations.Monoids.ICommutativeMonoid\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Modules.Free.CommutativeMonoidAlgebra\u00604",
+      "kind": "implements",
+      "to": "DSAExperimentation.Operations.Monoids.IMagma\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Modules.Free.CommutativeMonoidAlgebra\u00604",
+      "kind": "implements",
+      "to": "DSAExperimentation.Operations.Monoids.IMonoid\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Modules.Free.CommutativeMonoidAlgebra\u00604",
+      "kind": "implements",
+      "to": "DSAExperimentation.Operations.Monoids.IRoundedMonoid\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Modules.Free.CommutativeMonoidAlgebra\u00604",
+      "kind": "implements",
+      "to": "DSAExperimentation.Operations.Monoids.ISemigroup\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Modules.Free.CommutativeMonoidAlgebra\u00604",
+      "kind": "implements",
+      "to": "DSAExperimentation.Operations.Monoids.IUnitalMagma\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Modules.Free.CommutativeMonoidAlgebra\u00604",
+      "kind": "implements",
+      "to": "DSAExperimentation.Operations.Semirings.Rings.ICommutativeRing\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Modules.Free.CommutativeMonoidAlgebra\u00604",
+      "kind": "implements",
+      "to": "DSAExperimentation.Operations.Semirings.Rings.IRing\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Modules.Free.CommutativeMonoidAlgebra\u00604",
       "kind": "requires",
-      "to": "DSAExperimentation.Operations.Semirings.Rings.Fields.IField\u00601",
+      "to": "DSAExperimentation.Operations.Monoids.ICommutativeMonoid\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Modules.Free.CommutativeMonoidAlgebra\u00604",
+      "kind": "requires",
+      "to": "DSAExperimentation.Operations.Semirings.Rings.ICommutativeRing\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Modules.Free.FreeModule\u00603",
+      "kind": "implements",
+      "to": "DSAExperimentation.Operations.Modules.IModule\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Modules.Free.FreeModule\u00603",
+      "kind": "implements",
+      "to": "DSAExperimentation.Operations.Monoids.Groups.IAbelianGroup\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Modules.Free.FreeModule\u00603",
+      "kind": "implements",
+      "to": "DSAExperimentation.Operations.Monoids.Groups.IGroup\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Modules.Free.FreeModule\u00603",
+      "kind": "implements",
+      "to": "DSAExperimentation.Operations.Monoids.ICommutativeMonoid\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Modules.Free.FreeModule\u00603",
+      "kind": "implements",
+      "to": "DSAExperimentation.Operations.Monoids.IMagma\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Modules.Free.FreeModule\u00603",
+      "kind": "implements",
+      "to": "DSAExperimentation.Operations.Monoids.IMonoid\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Modules.Free.FreeModule\u00603",
+      "kind": "implements",
+      "to": "DSAExperimentation.Operations.Monoids.IRoundedMonoid\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Modules.Free.FreeModule\u00603",
+      "kind": "implements",
+      "to": "DSAExperimentation.Operations.Monoids.ISemigroup\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Modules.Free.FreeModule\u00603",
+      "kind": "implements",
+      "to": "DSAExperimentation.Operations.Monoids.IUnitalMagma\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Modules.Free.FreeModule\u00603",
+      "kind": "requires",
+      "to": "DSAExperimentation.Operations.Modules.IModule\u00602",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Modules.Free.FreeModule\u00603",
+      "kind": "requires",
+      "to": "DSAExperimentation.Operations.Semirings.Rings.ICommutativeRing\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Modules.Free.GroupAlgebra\u00604",
+      "kind": "implements",
+      "to": "DSAExperimentation.Operations.Modules.Algebras.IHopfAlgebra\u00603",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Modules.Free.GroupAlgebra\u00604",
+      "kind": "implements",
+      "to": "DSAExperimentation.Operations.Monoids.Groups.IAbelianGroup\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Modules.Free.GroupAlgebra\u00604",
+      "kind": "implements",
+      "to": "DSAExperimentation.Operations.Monoids.Groups.IGroup\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Modules.Free.GroupAlgebra\u00604",
+      "kind": "implements",
+      "to": "DSAExperimentation.Operations.Monoids.ICommutativeMonoid\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Modules.Free.GroupAlgebra\u00604",
+      "kind": "implements",
+      "to": "DSAExperimentation.Operations.Monoids.IMagma\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Modules.Free.GroupAlgebra\u00604",
+      "kind": "implements",
+      "to": "DSAExperimentation.Operations.Monoids.IMonoid\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Modules.Free.GroupAlgebra\u00604",
+      "kind": "implements",
+      "to": "DSAExperimentation.Operations.Monoids.IRoundedMonoid\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Modules.Free.GroupAlgebra\u00604",
+      "kind": "implements",
+      "to": "DSAExperimentation.Operations.Monoids.ISemigroup\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Modules.Free.GroupAlgebra\u00604",
+      "kind": "implements",
+      "to": "DSAExperimentation.Operations.Monoids.IUnitalMagma\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Modules.Free.GroupAlgebra\u00604",
+      "kind": "implements",
+      "to": "DSAExperimentation.Operations.Semirings.Rings.IRing\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Modules.Free.GroupAlgebra\u00604",
+      "kind": "requires",
+      "to": "DSAExperimentation.Operations.Monoids.Groups.IGroup\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Modules.Free.GroupAlgebra\u00604",
+      "kind": "requires",
+      "to": "DSAExperimentation.Operations.Semirings.Rings.ICommutativeRing\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Modules.Free.MonoidAlgebra\u00604",
+      "kind": "implements",
+      "to": "DSAExperimentation.Operations.Monoids.Groups.IAbelianGroup\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Modules.Free.MonoidAlgebra\u00604",
+      "kind": "implements",
+      "to": "DSAExperimentation.Operations.Monoids.Groups.IGroup\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Modules.Free.MonoidAlgebra\u00604",
+      "kind": "implements",
+      "to": "DSAExperimentation.Operations.Monoids.ICommutativeMonoid\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Modules.Free.MonoidAlgebra\u00604",
+      "kind": "implements",
+      "to": "DSAExperimentation.Operations.Monoids.IMagma\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Modules.Free.MonoidAlgebra\u00604",
+      "kind": "implements",
+      "to": "DSAExperimentation.Operations.Monoids.IMonoid\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Modules.Free.MonoidAlgebra\u00604",
+      "kind": "implements",
+      "to": "DSAExperimentation.Operations.Monoids.IRoundedMonoid\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Modules.Free.MonoidAlgebra\u00604",
+      "kind": "implements",
+      "to": "DSAExperimentation.Operations.Monoids.ISemigroup\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Modules.Free.MonoidAlgebra\u00604",
+      "kind": "implements",
+      "to": "DSAExperimentation.Operations.Monoids.IUnitalMagma\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Modules.Free.MonoidAlgebra\u00604",
+      "kind": "implements",
+      "to": "DSAExperimentation.Operations.Semirings.Rings.IRing\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Modules.Free.MonoidAlgebra\u00604",
+      "kind": "requires",
+      "to": "DSAExperimentation.Operations.Monoids.IMonoid\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Modules.Free.MonoidAlgebra\u00604",
+      "kind": "requires",
+      "to": "DSAExperimentation.Operations.Semirings.Rings.ICommutativeRing\u00601",
       "evidence": "Declared",
       "source": "declaration: generic constraint"
     },
@@ -157597,6 +158696,76 @@
       "to": "DSAExperimentation.Operations.Monoids.IUnitalMagma\u00601",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Modules.RingModule\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Operations.Modules.IModule\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Modules.RingModule\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Operations.Monoids.Groups.IAbelianGroup\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Modules.RingModule\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Operations.Monoids.Groups.IGroup\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Modules.RingModule\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Operations.Monoids.ICommutativeMonoid\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Modules.RingModule\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Operations.Monoids.IMagma\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Modules.RingModule\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Operations.Monoids.IMonoid\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Modules.RingModule\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Operations.Monoids.IRoundedMonoid\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Modules.RingModule\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Operations.Monoids.ISemigroup\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Modules.RingModule\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Operations.Monoids.IUnitalMagma\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Modules.RingModule\u00602",
+      "kind": "requires",
+      "to": "DSAExperimentation.Operations.Semirings.Rings.ICommutativeRing\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
     },
     {
       "from": "DSAExperimentation.Operations.Monoids.Concatenation",
@@ -158446,6 +159615,27 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.Operations.Operads.LinearOperad\u00604",
+      "kind": "implements",
+      "to": "DSAExperimentation.Operations.Operads.IOperad\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Operads.LinearOperad\u00604",
+      "kind": "requires",
+      "to": "DSAExperimentation.Operations.Operads.IOperad\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Operads.LinearOperad\u00604",
+      "kind": "requires",
+      "to": "DSAExperimentation.Operations.Semirings.Rings.ICommutativeRing\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
       "from": "DSAExperimentation.Operations.Operads.MonoidTheory",
       "kind": "implements",
       "to": "DSAExperimentation.Operations.Operads.ILawvereTheory",
@@ -158647,6 +159837,13 @@
       "to": "DSAExperimentation.Operations.Semirings.ISemiringOperations\u00601",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Semirings.HornerRule",
+      "kind": "requires",
+      "to": "DSAExperimentation.Operations.Semirings.IRoundedSemiring\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
     },
     {
       "from": "DSAExperimentation.Operations.Semirings.IArithmetic\u00601",
@@ -159713,11 +160910,67 @@
       "source": "declaration: generic constraint"
     },
     {
-      "from": "DSAExperimentation.Operations.Semirings.Rings.Polynomials.GroebnerBasis\u00601",
+      "from": "DSAExperimentation.Operations.Semirings.Rings.Polynomials.GradedLexicographicMonomials",
+      "kind": "implements",
+      "to": "DSAExperimentation.Operations.Semirings.Rings.Polynomials.IMonomialOrder",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Semirings.Rings.Polynomials.GradedLexicographicMonomials",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Orders.IPartialOrder\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Semirings.Rings.Polynomials.GradedLexicographicMonomials",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Orders.ITotalOrder\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Semirings.Rings.Polynomials.GroebnerBasis\u00603",
       "kind": "requires",
-      "to": "DSAExperimentation.Operations.Semirings.Rings.Residues.IPrimeModulus",
+      "to": "DSAExperimentation.Operations.Semirings.Rings.Fields.IField\u00601",
       "evidence": "Declared",
       "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Semirings.Rings.Polynomials.GroebnerBasis\u00603",
+      "kind": "requires",
+      "to": "DSAExperimentation.Operations.Semirings.Rings.Polynomials.IMonomialOrder",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Semirings.Rings.Polynomials.GroebnerBasis\u00603\u002BDivisor",
+      "kind": "requires",
+      "to": "DSAExperimentation.Operations.Semirings.Rings.Fields.IField\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Semirings.Rings.Polynomials.GroebnerBasis\u00603\u002BDivisor",
+      "kind": "requires",
+      "to": "DSAExperimentation.Operations.Semirings.Rings.Polynomials.IMonomialOrder",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Semirings.Rings.Polynomials.IMonomialOrder",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Orders.IPartialOrder\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Semirings.Rings.Polynomials.IMonomialOrder",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Orders.ITotalOrder\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
     },
     {
       "from": "DSAExperimentation.Operations.Semirings.Rings.Polynomials.IUnivariatePolynomial\u00601",
@@ -159727,86 +160980,72 @@
       "source": "declaration: generic constraint"
     },
     {
-      "from": "DSAExperimentation.Operations.Semirings.Rings.Polynomials.LaurentPolynomial",
+      "from": "DSAExperimentation.Operations.Semirings.Rings.Polynomials.LexicographicMonomials",
       "kind": "implements",
-      "to": "DSAExperimentation.Operations.Monoids.Groups.IAbelianGroup\u00601",
+      "to": "DSAExperimentation.Operations.Semirings.Rings.Polynomials.IMonomialOrder",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
     },
     {
-      "from": "DSAExperimentation.Operations.Semirings.Rings.Polynomials.LaurentPolynomial",
+      "from": "DSAExperimentation.Operations.Semirings.Rings.Polynomials.LexicographicMonomials",
       "kind": "implements",
-      "to": "DSAExperimentation.Operations.Monoids.Groups.IGroup\u00601",
+      "to": "DSAExperimentation.Relations.Orders.IPartialOrder\u00601",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
     },
     {
-      "from": "DSAExperimentation.Operations.Semirings.Rings.Polynomials.LaurentPolynomial",
+      "from": "DSAExperimentation.Operations.Semirings.Rings.Polynomials.LexicographicMonomials",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Orders.ITotalOrder\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Semirings.Rings.Polynomials.Monomial",
       "kind": "implements",
       "to": "DSAExperimentation.Operations.Monoids.ICommutativeMonoid\u00601",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
     },
     {
-      "from": "DSAExperimentation.Operations.Semirings.Rings.Polynomials.LaurentPolynomial",
+      "from": "DSAExperimentation.Operations.Semirings.Rings.Polynomials.Monomial",
       "kind": "implements",
       "to": "DSAExperimentation.Operations.Monoids.IMagma\u00601",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
     },
     {
-      "from": "DSAExperimentation.Operations.Semirings.Rings.Polynomials.LaurentPolynomial",
+      "from": "DSAExperimentation.Operations.Semirings.Rings.Polynomials.Monomial",
       "kind": "implements",
       "to": "DSAExperimentation.Operations.Monoids.IMonoid\u00601",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
     },
     {
-      "from": "DSAExperimentation.Operations.Semirings.Rings.Polynomials.LaurentPolynomial",
+      "from": "DSAExperimentation.Operations.Semirings.Rings.Polynomials.Monomial",
       "kind": "implements",
       "to": "DSAExperimentation.Operations.Monoids.IRoundedMonoid\u00601",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
     },
     {
-      "from": "DSAExperimentation.Operations.Semirings.Rings.Polynomials.LaurentPolynomial",
+      "from": "DSAExperimentation.Operations.Semirings.Rings.Polynomials.Monomial",
       "kind": "implements",
       "to": "DSAExperimentation.Operations.Monoids.ISemigroup\u00601",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
     },
     {
-      "from": "DSAExperimentation.Operations.Semirings.Rings.Polynomials.LaurentPolynomial",
+      "from": "DSAExperimentation.Operations.Semirings.Rings.Polynomials.Monomial",
       "kind": "implements",
       "to": "DSAExperimentation.Operations.Monoids.IUnitalMagma\u00601",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
     },
     {
-      "from": "DSAExperimentation.Operations.Semirings.Rings.Polynomials.LaurentPolynomial",
-      "kind": "implements",
-      "to": "DSAExperimentation.Operations.Semirings.Rings.ICommutativeRing\u00601",
-      "evidence": "Declared",
-      "source": "declaration: implemented interface"
-    },
-    {
-      "from": "DSAExperimentation.Operations.Semirings.Rings.Polynomials.LaurentPolynomial",
-      "kind": "implements",
-      "to": "DSAExperimentation.Operations.Semirings.Rings.IRing\u00601",
-      "evidence": "Declared",
-      "source": "declaration: implemented interface"
-    },
-    {
-      "from": "DSAExperimentation.Operations.Semirings.Rings.Polynomials.MultivariatePolynomial\u00601",
+      "from": "DSAExperimentation.Operations.Semirings.Rings.Polynomials.Monomial",
       "kind": "requires",
-      "to": "DSAExperimentation.Operations.Semirings.Rings.Residues.IPrimeModulus",
-      "evidence": "Declared",
-      "source": "declaration: generic constraint"
-    },
-    {
-      "from": "DSAExperimentation.Operations.Semirings.Rings.Polynomials.MultivariatePolynomial\u00601\u002BExponentComparer",
-      "kind": "requires",
-      "to": "DSAExperimentation.Operations.Semirings.Rings.Residues.IPrimeModulus",
+      "to": "DSAExperimentation.Operations.Monoids.ICommutativeMonoid\u00601",
       "evidence": "Declared",
       "source": "declaration: generic constraint"
     },
@@ -159895,6 +161134,13 @@
       "source": "declaration: generic constraint"
     },
     {
+      "from": "DSAExperimentation.Operations.Semirings.Rings.Polynomials.PolynomialValues\u00602",
+      "kind": "requires",
+      "to": "DSAExperimentation.Operations.Semirings.Rings.ICommutativeRing\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
       "from": "DSAExperimentation.Operations.Semirings.Rings.Polynomials.Polynomial\u00601",
       "kind": "implements",
       "to": "DSAExperimentation.Operations.Semirings.Rings.Polynomials.IUnivariatePolynomial\u00601",
@@ -159907,76 +161153,6 @@
       "to": "DSAExperimentation.Operations.Semirings.Rings.Fields.IField\u00601",
       "evidence": "Declared",
       "source": "declaration: generic constraint"
-    },
-    {
-      "from": "DSAExperimentation.Operations.Semirings.Rings.Polynomials.RationalPolynomial",
-      "kind": "implements",
-      "to": "DSAExperimentation.Operations.Monoids.Groups.IAbelianGroup\u00601",
-      "evidence": "Declared",
-      "source": "declaration: implemented interface"
-    },
-    {
-      "from": "DSAExperimentation.Operations.Semirings.Rings.Polynomials.RationalPolynomial",
-      "kind": "implements",
-      "to": "DSAExperimentation.Operations.Monoids.Groups.IGroup\u00601",
-      "evidence": "Declared",
-      "source": "declaration: implemented interface"
-    },
-    {
-      "from": "DSAExperimentation.Operations.Semirings.Rings.Polynomials.RationalPolynomial",
-      "kind": "implements",
-      "to": "DSAExperimentation.Operations.Monoids.ICommutativeMonoid\u00601",
-      "evidence": "Declared",
-      "source": "declaration: implemented interface"
-    },
-    {
-      "from": "DSAExperimentation.Operations.Semirings.Rings.Polynomials.RationalPolynomial",
-      "kind": "implements",
-      "to": "DSAExperimentation.Operations.Monoids.IMagma\u00601",
-      "evidence": "Declared",
-      "source": "declaration: implemented interface"
-    },
-    {
-      "from": "DSAExperimentation.Operations.Semirings.Rings.Polynomials.RationalPolynomial",
-      "kind": "implements",
-      "to": "DSAExperimentation.Operations.Monoids.IMonoid\u00601",
-      "evidence": "Declared",
-      "source": "declaration: implemented interface"
-    },
-    {
-      "from": "DSAExperimentation.Operations.Semirings.Rings.Polynomials.RationalPolynomial",
-      "kind": "implements",
-      "to": "DSAExperimentation.Operations.Monoids.IRoundedMonoid\u00601",
-      "evidence": "Declared",
-      "source": "declaration: implemented interface"
-    },
-    {
-      "from": "DSAExperimentation.Operations.Semirings.Rings.Polynomials.RationalPolynomial",
-      "kind": "implements",
-      "to": "DSAExperimentation.Operations.Monoids.ISemigroup\u00601",
-      "evidence": "Declared",
-      "source": "declaration: implemented interface"
-    },
-    {
-      "from": "DSAExperimentation.Operations.Semirings.Rings.Polynomials.RationalPolynomial",
-      "kind": "implements",
-      "to": "DSAExperimentation.Operations.Monoids.IUnitalMagma\u00601",
-      "evidence": "Declared",
-      "source": "declaration: implemented interface"
-    },
-    {
-      "from": "DSAExperimentation.Operations.Semirings.Rings.Polynomials.RationalPolynomial",
-      "kind": "implements",
-      "to": "DSAExperimentation.Operations.Semirings.Rings.ICommutativeRing\u00601",
-      "evidence": "Declared",
-      "source": "declaration: implemented interface"
-    },
-    {
-      "from": "DSAExperimentation.Operations.Semirings.Rings.Polynomials.RationalPolynomial",
-      "kind": "implements",
-      "to": "DSAExperimentation.Operations.Semirings.Rings.IRing\u00601",
-      "evidence": "Declared",
-      "source": "declaration: implemented interface"
     },
     {
       "from": "DSAExperimentation.Operations.Semirings.Rings.Polynomials.TropicalPolynomial",
@@ -162177,6 +163353,13 @@
       "source": "declaration: generic constraint"
     },
     {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickPrefixes\u00602",
+      "kind": "requires",
+      "to": "DSAExperimentation.Operations.Monoids.ICommutativeMonoid\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
       "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickQueryTreeParent",
       "kind": "implements",
       "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.IParentStep\u00601",
@@ -163215,7 +164398,70 @@
     {
       "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.InOrderTraversal",
       "kind": "requires",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.IBinaryChildSlotsSource\u00602",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.InOrderTraversal",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.IBinaryChildSlots\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.InOrderTraversal",
+      "kind": "requires",
       "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.IInOrderHooks\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.InOrderTraversal\u002BCallHooks\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Reducing.IReduceAlgebra\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.InOrderTraversal\u002BCallHooks\u00602",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.IInOrderHooks\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.MirroredSlotsSource\u00603",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.IBinaryChildSlotsSource\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.MirroredSlotsSource\u00603",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.IBinaryChildSlotsSource\u00602",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.MirroredSlotsSource\u00603",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.IBinaryChildSlots\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.MirroredSlots\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.IBinaryChildSlots\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.MirroredSlots\u00602",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.IBinaryChildSlots\u00601",
       "evidence": "Declared",
       "source": "declaration: generic constraint"
     },
@@ -163269,6 +164515,27 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Reducing.EnteredBetween",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Reducing.IEntryMoment",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Reducing.EnteredFirst",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Reducing.IEntryMoment",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Reducing.EnteredLast",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Reducing.IEntryMoment",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
       "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Reducing.IBinaryOrderStrategy\u00602",
       "kind": "requires",
       "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.IBinaryChildSlotsSource\u00602",
@@ -163318,35 +164585,77 @@
       "source": "declaration: generic constraint"
     },
     {
-      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Reducing.InOrderSlotsRecursion\u00602",
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Reducing.SlotReduceOrder\u00603",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Reducing.IBinaryOrderStrategy\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Reducing.SlotReduceOrder\u00603",
       "kind": "requires",
       "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.IBinaryChildSlotsSource\u00602",
       "evidence": "Declared",
       "source": "declaration: generic constraint"
     },
     {
-      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Reducing.InOrderSlotsRecursion\u00602",
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Reducing.SlotReduceOrder\u00603",
       "kind": "requires",
       "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.IBinaryChildSlots\u00601",
       "evidence": "Declared",
       "source": "declaration: generic constraint"
     },
     {
-      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Reducing.InOrderSlotsRecursion\u00602",
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Reducing.SlotReduceOrder\u00603",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Reducing.IEntryMoment",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Reducing.SlotReduceOrder\u00603",
       "kind": "requires",
       "to": "DSAExperimentation.Relations.Graphs.Reducing.IReduceAlgebra\u00602",
       "evidence": "Declared",
       "source": "declaration: generic constraint"
     },
     {
-      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Reducing.InOrderSlotsRecursion\u00602",
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Reducing.SlotsRecursion\u00603",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.IBinaryChildSlotsSource\u00602",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Reducing.SlotsRecursion\u00603",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.IBinaryChildSlots\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Reducing.SlotsRecursion\u00603",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Reducing.IEntryMoment",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Reducing.SlotsRecursion\u00603",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Graphs.Reducing.IReduceAlgebra\u00602",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Reducing.SlotsRecursion\u00603",
       "kind": "requires",
       "to": "DSAExperimentation.Relations.Graphs.Walking.IStopCheck",
       "evidence": "Declared",
       "source": "declaration: generic constraint"
     },
     {
-      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Reducing.InOrderSlotsRecursion\u00602",
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Reducing.SlotsRecursion\u00603",
       "kind": "requires",
       "to": "DSAExperimentation.Relations.Graphs.Walking.IVisitGuard\u00601",
       "evidence": "Declared",
@@ -168575,6 +169884,62 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.Relations.Graphs.AgainstEdges",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.IStepDirection",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.AgainstEdges",
+      "kind": "requires",
+      "to": "DSAExperimentation.Operations.Semirings.ISemiringOperations\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.AgainstEdges",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Graphs.IEdges\u00602",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.AgainstEdges",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Graphs.IWeightedSuccessors\u00603",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.AlongEdges",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.IStepDirection",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.AlongEdges",
+      "kind": "requires",
+      "to": "DSAExperimentation.Operations.Semirings.ISemiringOperations\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.AlongEdges",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Graphs.IEdges\u00602",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.AlongEdges",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Graphs.IWeightedSuccessors\u00603",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
       "from": "DSAExperimentation.Relations.Graphs.ArrayWeights\u00601",
       "kind": "implements",
       "to": "DSAExperimentation.Relations.Graphs.IWeightMatrix\u00601",
@@ -170570,6 +171935,27 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.Relations.Graphs.IStepDirection",
+      "kind": "requires",
+      "to": "DSAExperimentation.Operations.Semirings.ISemiringOperations\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.IStepDirection",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Graphs.IEdges\u00602",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.IStepDirection",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Graphs.IWeightedSuccessors\u00603",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
       "from": "DSAExperimentation.Relations.Graphs.ISuccessors\u00602",
       "kind": "requires",
       "to": "DSAExperimentation.Relations.Graphs.IChildren\u00601",
@@ -171742,6 +173128,13 @@
       "from": "DSAExperimentation.Relations.Graphs.Reducing.ZipReduceAlgebra\u00605",
       "kind": "requires",
       "to": "DSAExperimentation.Relations.Graphs.Reducing.IReduceAlgebra\u00602",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.RelationLaws",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Graphs.IWeightMatrix\u00601",
       "evidence": "Declared",
       "source": "declaration: generic constraint"
     },
@@ -172950,6 +174343,20 @@
       "source": "declaration: generic constraint"
     },
     {
+      "from": "DSAExperimentation.Relations.Graphs.TransposedWeights\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.IWeightMatrix\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.TransposedWeights\u00602",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Graphs.IWeightMatrix\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
       "from": "DSAExperimentation.Relations.Graphs.Traversal.BreadthFirst.BreadthFirstTraversal",
       "kind": "requires",
       "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.ITreeSuccessors\u00602",
@@ -173426,28 +174833,35 @@
       "source": "declaration: generic constraint"
     },
     {
-      "from": "DSAExperimentation.Relations.Graphs.WeightedStep",
+      "from": "DSAExperimentation.Relations.Graphs.WeightedStep\u00601",
       "kind": "requires",
       "to": "DSAExperimentation.Operations.Semirings.ISemiringOperations\u00601",
       "evidence": "Declared",
       "source": "declaration: generic constraint"
     },
     {
-      "from": "DSAExperimentation.Relations.Graphs.WeightedStep",
+      "from": "DSAExperimentation.Relations.Graphs.WeightedStep\u00601",
       "kind": "requires",
       "to": "DSAExperimentation.Relations.Graphs.IEdges\u00602",
       "evidence": "Declared",
       "source": "declaration: generic constraint"
     },
     {
-      "from": "DSAExperimentation.Relations.Graphs.WeightedStep",
+      "from": "DSAExperimentation.Relations.Graphs.WeightedStep\u00601",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Graphs.IStepDirection",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.WeightedStep\u00601",
       "kind": "requires",
       "to": "DSAExperimentation.Relations.Graphs.IWeightMatrix\u00601",
       "evidence": "Declared",
       "source": "declaration: generic constraint"
     },
     {
-      "from": "DSAExperimentation.Relations.Graphs.WeightedStep",
+      "from": "DSAExperimentation.Relations.Graphs.WeightedStep\u00601",
       "kind": "requires",
       "to": "DSAExperimentation.Relations.Graphs.IWeightedSuccessors\u00603",
       "evidence": "Declared",
@@ -173538,16 +174952,9 @@
       "source": "declaration: implemented interface"
     },
     {
-      "from": "DSAExperimentation.Relations.Maps.Probabilistic.CountMinSketch\u00601",
+      "from": "DSAExperimentation.Relations.Maps.Probabilistic.CountAllDown",
       "kind": "implements",
-      "to": "DSAExperimentation.Relations.Maps.Probabilistic.IFrequencySketch\u00601",
-      "evidence": "Declared",
-      "source": "declaration: implemented interface"
-    },
-    {
-      "from": "DSAExperimentation.Relations.Maps.Probabilistic.CountSketch\u00601",
-      "kind": "implements",
-      "to": "DSAExperimentation.Relations.Maps.Probabilistic.IFrequencySketch\u00601",
+      "to": "DSAExperimentation.Relations.Maps.Probabilistic.IFullCounters",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
     },
@@ -173566,11 +174973,39 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.Relations.Maps.Probabilistic.FrequencySketch\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Maps.Probabilistic.IFrequencySketch\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Maps.Probabilistic.FrequencySketch\u00602",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Maps.Probabilistic.ISketchReading",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
       "from": "DSAExperimentation.Relations.Maps.Probabilistic.GreenwaldKhannaSketch",
       "kind": "implements",
       "to": "DSAExperimentation.Relations.Maps.Probabilistic.IQuantileSketch",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Maps.Probabilistic.HeavyHitters\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Maps.Probabilistic.IFrequencySketch\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Maps.Probabilistic.HeavyHitters\u00602",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Maps.Probabilistic.IFullCounters",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
     },
     {
       "from": "DSAExperimentation.Relations.Maps.Probabilistic.HyperLogLog\u00601",
@@ -173587,9 +175022,30 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.Relations.Maps.Probabilistic.LeastOfRows",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Maps.Probabilistic.ISketchReading",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Maps.Probabilistic.MedianOfSignedRows",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Maps.Probabilistic.ISketchReading",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
       "from": "DSAExperimentation.Relations.Maps.Probabilistic.TDigestSketch",
       "kind": "implements",
       "to": "DSAExperimentation.Relations.Maps.Probabilistic.IQuantileSketch",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Maps.Probabilistic.TakeOverTheLeast",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Maps.Probabilistic.IFullCounters",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
     },
@@ -174131,6 +175587,27 @@
       "to": "DSAExperimentation.Relations.Orders.Lattices.ITNorm\u00601",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Orders.Lattices.OppositeLattice\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Orders.Lattices.ICompleteLattice\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Orders.Lattices.OppositeLattice\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Orders.Lattices.ILattice\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Orders.Lattices.OppositeLattice\u00602",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Orders.Lattices.ICompleteLattice\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
     },
     {
       "from": "DSAExperimentation.Relations.Orders.Lattices.ProductTNorm2",
@@ -175164,9 +176641,23 @@
     {
       "from": "DSAExperimentation.Relations.Spaces.Manifolds.ConformalScaledMetric",
       "kind": "implements",
+      "to": "DSAExperimentation.Relations.Spaces.Manifolds.IManifold",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Spaces.Manifolds.ConformalScaledMetric",
+      "kind": "implements",
       "to": "DSAExperimentation.Relations.Spaces.Manifolds.IRiemannianMetric",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Spaces.Manifolds.ConformalScaledMetric",
+      "kind": "requires",
+      "to": "DSAExperimentation.Values.Numbers.DualNumbers.ISmoothNumber\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
     },
     {
       "from": "DSAExperimentation.Relations.Spaces.Manifolds.EuclideanManifold",
@@ -175176,11 +176667,25 @@
       "source": "declaration: implemented interface"
     },
     {
-      "from": "DSAExperimentation.Relations.Spaces.Manifolds.EuclideanRiemannianMetric",
+      "from": "DSAExperimentation.Relations.Spaces.Manifolds.FlatMetric",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Spaces.Manifolds.IManifold",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Spaces.Manifolds.FlatMetric",
       "kind": "implements",
       "to": "DSAExperimentation.Relations.Spaces.Manifolds.IRiemannianMetric",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Spaces.Manifolds.FlatMetric",
+      "kind": "requires",
+      "to": "DSAExperimentation.Values.Numbers.DualNumbers.ISmoothNumber\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
     },
     {
       "from": "DSAExperimentation.Relations.Spaces.Manifolds.Gl2RealLieGroup",
@@ -175188,6 +176693,48 @@
       "to": "DSAExperimentation.Relations.Spaces.Manifolds.ILieGroup\u00601",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Spaces.Manifolds.IRiemannianMetric",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Spaces.Manifolds.IManifold",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Spaces.Manifolds.IRiemannianMetric",
+      "kind": "requires",
+      "to": "DSAExperimentation.Values.Numbers.DualNumbers.ISmoothNumber\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Spaces.Manifolds.MetricAtPoint\u00601",
+      "kind": "requires",
+      "to": "DSAExperimentation.Values.Numbers.DualNumbers.ISmoothNumber\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Spaces.Manifolds.ProductMetric",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Spaces.Manifolds.IManifold",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Spaces.Manifolds.ProductMetric",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Spaces.Manifolds.IRiemannianMetric",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Spaces.Manifolds.ProductMetric",
+      "kind": "requires",
+      "to": "DSAExperimentation.Values.Numbers.DualNumbers.ISmoothNumber\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
     },
     {
       "from": "DSAExperimentation.Relations.Spaces.Manifolds.RandersFinslerMetric",
@@ -175206,9 +176753,23 @@
     {
       "from": "DSAExperimentation.Relations.Spaces.Manifolds.RoundSphereMetric",
       "kind": "implements",
+      "to": "DSAExperimentation.Relations.Spaces.Manifolds.IManifold",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Spaces.Manifolds.RoundSphereMetric",
+      "kind": "implements",
       "to": "DSAExperimentation.Relations.Spaces.Manifolds.IRiemannianMetric",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Spaces.Manifolds.RoundSphereMetric",
+      "kind": "requires",
+      "to": "DSAExperimentation.Values.Numbers.DualNumbers.ISmoothNumber\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
     },
     {
       "from": "DSAExperimentation.Relations.Spaces.NaturalIntegerOrder",
@@ -176016,6 +177577,55 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.Transformations.LinearMaps.Elimination.TriangularSystem\u00602",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Graphs.IWeightMatrix\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Transformations.LinearMaps.Elimination.TriangularSystem\u00602",
+      "kind": "requires",
+      "to": "DSAExperimentation.Transformations.LinearMaps.Elimination.IDiagonal\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Transformations.LinearMaps.Elimination.TriangularSystem\u00602",
+      "kind": "requires",
+      "to": "DSAExperimentation.Transformations.LinearMaps.Elimination.IEliminationArithmetic\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Transformations.LinearMaps.Elimination.TriangularSystem\u00602\u002BDiagonalAmong\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Transformations.LinearMaps.Elimination.IDiagonal\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Transformations.LinearMaps.Elimination.TriangularSystem\u00602\u002BDiagonalAmong\u00601",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Graphs.IWeightMatrix\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Transformations.LinearMaps.Elimination.TriangularSystem\u00602\u002BDiagonalAmong\u00601",
+      "kind": "requires",
+      "to": "DSAExperimentation.Transformations.LinearMaps.Elimination.IEliminationArithmetic\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Transformations.LinearMaps.Elimination.UnitDiagonal\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Transformations.LinearMaps.Elimination.IDiagonal\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
       "from": "DSAExperimentation.Transformations.LinearMaps.Factorizations.CholeskyFactorization",
       "kind": "implements",
       "to": "DSAExperimentation.Transformations.LinearMaps.ILinearSolver",
@@ -176026,6 +177636,13 @@
       "from": "DSAExperimentation.Transformations.LinearMaps.Factorizations.LuFactorization",
       "kind": "implements",
       "to": "DSAExperimentation.Transformations.LinearMaps.ILinearSolver",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Transformations.LinearMaps.Factorizations.QrFactorization\u002BDiagonalBeside",
+      "kind": "implements",
+      "to": "DSAExperimentation.Transformations.LinearMaps.Elimination.IDiagonal\u00601",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
     },
@@ -176499,6 +178116,20 @@
       "source": "declaration: generic constraint"
     },
     {
+      "from": "DSAExperimentation.Transformations.LinearMaps.Krylov.MinimalResidual\u002BTriangle",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.IWeightMatrix\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Transformations.LinearMaps.Krylov.MinimalResidual\u002BTriangle",
+      "kind": "implements",
+      "to": "DSAExperimentation.Transformations.LinearMaps.Elimination.IDiagonal\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
       "from": "DSAExperimentation.Transformations.LinearMaps.Krylov.Residuals",
       "kind": "requires",
       "to": "DSAExperimentation.Transformations.LinearMaps.ILinearMap",
@@ -176663,6 +178294,13 @@
       "from": "DSAExperimentation.Transformations.LinearMaps.SparseMatrix\u002BKeptRows",
       "kind": "implements",
       "to": "DSAExperimentation.Relations.Graphs.IWeightedSuccessors\u00603",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Transformations.LinearMaps.Spectra.SchurDecomposition\u002BGaps",
+      "kind": "implements",
+      "to": "DSAExperimentation.Transformations.LinearMaps.Elimination.IDiagonal\u00601",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
     },
@@ -176980,6 +178618,76 @@
       "to": "DSAExperimentation.Transformations.RealFunctions.Roots.IBracketStep",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Transformations.RealFunctions.Smooth.ISmoothFunction",
+      "kind": "requires",
+      "to": "DSAExperimentation.Values.Numbers.DualNumbers.ISmoothNumber\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Transformations.RealFunctions.Smooth.PartialDerivative\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Transformations.RealFunctions.Smooth.ISmoothFunction",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Transformations.RealFunctions.Smooth.PartialDerivative\u00601",
+      "kind": "requires",
+      "to": "DSAExperimentation.Transformations.RealFunctions.Smooth.ISmoothFunction",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Transformations.RealFunctions.Smooth.PartialDerivative\u00601",
+      "kind": "requires",
+      "to": "DSAExperimentation.Values.Numbers.DualNumbers.ISmoothNumber\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Transformations.RealFunctions.Smooth.SmoothFormula",
+      "kind": "implements",
+      "to": "DSAExperimentation.Transformations.RealFunctions.Smooth.ISmoothFunction",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Transformations.RealFunctions.Smooth.SmoothFormula",
+      "kind": "requires",
+      "to": "DSAExperimentation.Values.Numbers.DualNumbers.ISmoothNumber\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Transformations.RealFunctions.Smooth.SmoothFunctions",
+      "kind": "requires",
+      "to": "DSAExperimentation.Transformations.RealFunctions.Smooth.ISmoothFunction",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Transformations.RealFunctions.Smooth.SmoothSum\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Transformations.RealFunctions.Smooth.ISmoothFunction",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Transformations.RealFunctions.Smooth.SmoothSum\u00602",
+      "kind": "requires",
+      "to": "DSAExperimentation.Transformations.RealFunctions.Smooth.ISmoothFunction",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Transformations.RealFunctions.Smooth.SmoothSum\u00602",
+      "kind": "requires",
+      "to": "DSAExperimentation.Values.Numbers.DualNumbers.ISmoothNumber\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
     },
     {
       "from": "DSAExperimentation.Transformations.Sorting.MeldReadings",
@@ -177766,6 +179474,13 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.Transitions.Games.HeapGrundyTable\u00601",
+      "kind": "requires",
+      "to": "DSAExperimentation.Transitions.Games.IHeapMoves",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
       "from": "DSAExperimentation.Transitions.Games.Hex.ConnectionLead",
       "kind": "implements",
       "to": "DSAExperimentation.Transitions.Games.IStaticEvaluation\u00602",
@@ -177976,7 +179691,14 @@
       "source": "declaration: generic constraint"
     },
     {
-      "from": "DSAExperimentation.Transitions.Games.OctalGames.OctalGrundyTable\u00601",
+      "from": "DSAExperimentation.Transitions.Games.OctalGames.OctalHeapMoves\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Transitions.Games.IHeapMoves",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Transitions.Games.OctalGames.OctalHeapMoves\u00601",
       "kind": "requires",
       "to": "DSAExperimentation.Domain.Games.OctalGames.IOctalCode",
       "evidence": "Declared",
@@ -178263,7 +179985,14 @@
       "source": "declaration: generic constraint"
     },
     {
-      "from": "DSAExperimentation.Transitions.Games.TakeAndBreak.TakeAndBreakGrundyTable\u00601",
+      "from": "DSAExperimentation.Transitions.Games.TakeAndBreak.TakeAndBreakHeapMoves\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Transitions.Games.IHeapMoves",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Transitions.Games.TakeAndBreak.TakeAndBreakHeapMoves\u00601",
       "kind": "requires",
       "to": "DSAExperimentation.Domain.Games.TakeAndBreak.ITakeAndBreakRule",
       "evidence": "Declared",
@@ -178438,9 +180167,23 @@
       "source": "declaration: generic constraint"
     },
     {
-      "from": "DSAExperimentation.Transitions.Machines.ArithmeticalClass",
+      "from": "DSAExperimentation.Transitions.Machines.AlternationClass\u00601",
       "kind": "implements",
       "to": "DSAExperimentation.Relations.Orders.IPartialOrder\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Transitions.Machines.AlternationClass\u00601",
+      "kind": "requires",
+      "to": "DSAExperimentation.Transitions.Machines.IAlternationBase",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Transitions.Machines.DecidableRelations",
+      "kind": "implements",
+      "to": "DSAExperimentation.Transitions.Machines.IAlternationBase",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
     },
@@ -178473,9 +180216,9 @@
       "source": "declaration: implemented interface"
     },
     {
-      "from": "DSAExperimentation.Transitions.Machines.Reductions.PolynomialHierarchyClass",
+      "from": "DSAExperimentation.Transitions.Machines.Reductions.PolynomialTimeRelations",
       "kind": "implements",
-      "to": "DSAExperimentation.Relations.Orders.IPartialOrder\u00601",
+      "to": "DSAExperimentation.Transitions.Machines.IAlternationBase",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
     },
@@ -178648,6 +180391,13 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.Transitions.Retention.Caches.Arrival",
+      "kind": "implements",
+      "to": "DSAExperimentation.Transitions.Retention.Caches.IUseRanking\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
       "from": "DSAExperimentation.Transitions.Retention.Caches.CacheReadings",
       "kind": "requires",
       "to": "DSAExperimentation.Transitions.Retention.Caches.ICache\u00602",
@@ -178714,6 +180464,13 @@
       "from": "DSAExperimentation.Transitions.Retention.Caches.IVictimSequence\u00601",
       "kind": "implements",
       "to": "DSAExperimentation.Transitions.Retention.Caches.IEvictionPolicy\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Transitions.Retention.Caches.LastUse",
+      "kind": "implements",
+      "to": "DSAExperimentation.Transitions.Retention.Caches.IUseRanking\u00601",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
     },
@@ -178816,30 +180573,44 @@
       "source": "declaration: implemented interface"
     },
     {
-      "from": "DSAExperimentation.Transitions.Retention.Caches.RankedLfuPolicy\u00602",
+      "from": "DSAExperimentation.Transitions.Retention.Caches.RankedEvictionPolicy\u00604",
       "kind": "implements",
       "to": "DSAExperimentation.Transitions.Retention.Caches.IEvictionPolicy\u00601",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
     },
     {
-      "from": "DSAExperimentation.Transitions.Retention.Caches.RankedLfuPolicy\u00602",
+      "from": "DSAExperimentation.Transitions.Retention.Caches.RankedEvictionPolicy\u00604",
       "kind": "implements",
       "to": "DSAExperimentation.Transitions.Retention.Caches.IVictimSequence\u00601",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
     },
     {
-      "from": "DSAExperimentation.Transitions.Retention.Caches.RankedLfuPolicy\u00602",
+      "from": "DSAExperimentation.Transitions.Retention.Caches.RankedEvictionPolicy\u00604",
       "kind": "requires",
       "to": "DSAExperimentation.Relations.Orders.OrderedSets.IRemovableOrderedSet\u00601",
       "evidence": "Declared",
       "source": "declaration: generic constraint"
     },
     {
-      "from": "DSAExperimentation.Transitions.Retention.Caches.RankedLfuPolicy\u00602\u002BLedger",
+      "from": "DSAExperimentation.Transitions.Retention.Caches.RankedEvictionPolicy\u00604",
+      "kind": "requires",
+      "to": "DSAExperimentation.Transitions.Retention.Caches.IUseRanking\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Transitions.Retention.Caches.RankedEvictionPolicy\u00604\u002BLedger",
       "kind": "requires",
       "to": "DSAExperimentation.Relations.Orders.OrderedSets.IRemovableOrderedSet\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Transitions.Retention.Caches.RankedEvictionPolicy\u00604\u002BLedger",
+      "kind": "requires",
+      "to": "DSAExperimentation.Transitions.Retention.Caches.IUseRanking\u00601",
       "evidence": "Declared",
       "source": "declaration: generic constraint"
     },
@@ -178858,18 +180629,18 @@
       "source": "declaration: implemented interface"
     },
     {
-      "from": "DSAExperimentation.Transitions.Retention.Caches.ScanLfuCache\u00602",
+      "from": "DSAExperimentation.Transitions.Retention.Caches.ScanCache\u00604",
       "kind": "implements",
       "to": "DSAExperimentation.Transitions.Retention.Caches.ICache\u00602",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
     },
     {
-      "from": "DSAExperimentation.Transitions.Retention.Caches.ScanLruCache\u00602",
-      "kind": "implements",
-      "to": "DSAExperimentation.Transitions.Retention.Caches.ICache\u00602",
+      "from": "DSAExperimentation.Transitions.Retention.Caches.ScanCache\u00604",
+      "kind": "requires",
+      "to": "DSAExperimentation.Transitions.Retention.Caches.IUseRanking\u00601",
       "evidence": "Declared",
-      "source": "declaration: implemented interface"
+      "source": "declaration: generic constraint"
     },
     {
       "from": "DSAExperimentation.Transitions.Retention.Caches.SegmentedLruEvictionPolicy\u00601",
@@ -178893,34 +180664,6 @@
       "source": "declaration: implemented interface"
     },
     {
-      "from": "DSAExperimentation.Transitions.Retention.Caches.StampedLruPolicy\u00602",
-      "kind": "implements",
-      "to": "DSAExperimentation.Transitions.Retention.Caches.IEvictionPolicy\u00601",
-      "evidence": "Declared",
-      "source": "declaration: implemented interface"
-    },
-    {
-      "from": "DSAExperimentation.Transitions.Retention.Caches.StampedLruPolicy\u00602",
-      "kind": "implements",
-      "to": "DSAExperimentation.Transitions.Retention.Caches.IVictimSequence\u00601",
-      "evidence": "Declared",
-      "source": "declaration: implemented interface"
-    },
-    {
-      "from": "DSAExperimentation.Transitions.Retention.Caches.StampedLruPolicy\u00602",
-      "kind": "requires",
-      "to": "DSAExperimentation.Relations.Orders.OrderedSets.IRemovableOrderedSet\u00601",
-      "evidence": "Declared",
-      "source": "declaration: generic constraint"
-    },
-    {
-      "from": "DSAExperimentation.Transitions.Retention.Caches.StampedLruPolicy\u00602\u002BLedger",
-      "kind": "requires",
-      "to": "DSAExperimentation.Relations.Orders.OrderedSets.IRemovableOrderedSet\u00601",
-      "evidence": "Declared",
-      "source": "declaration: generic constraint"
-    },
-    {
       "from": "DSAExperimentation.Transitions.Retention.Caches.TwoQueueEvictionPolicy\u00601",
       "kind": "implements",
       "to": "DSAExperimentation.Transitions.Retention.Caches.IEvictionPolicy\u00601",
@@ -178938,6 +180681,13 @@
       "from": "DSAExperimentation.Transitions.Retention.Caches.UnitWeight\u00602",
       "kind": "implements",
       "to": "DSAExperimentation.Transitions.Retention.Caches.IEntryWeight\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Transitions.Retention.Caches.UseCount",
+      "kind": "implements",
+      "to": "DSAExperimentation.Transitions.Retention.Caches.IUseRanking\u00601",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
     },
@@ -179411,23 +181161,93 @@
       "source": "declaration: implemented interface"
     },
     {
-      "from": "DSAExperimentation.Values.Numbers.DualNumbers.DualNumber",
+      "from": "DSAExperimentation.Values.Numbers.DualNumbers.DualNumber\u00601",
       "kind": "implements",
       "to": "DSAExperimentation.Operations.Semirings.IArithmetic\u00601",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
     },
     {
-      "from": "DSAExperimentation.Values.Numbers.DualNumbers.DualNumber",
+      "from": "DSAExperimentation.Values.Numbers.DualNumbers.DualNumber\u00601",
       "kind": "implements",
       "to": "DSAExperimentation.Operations.Semirings.IRoundedSemiring\u00601",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
     },
     {
-      "from": "DSAExperimentation.Values.Numbers.DualNumbers.DualNumber",
+      "from": "DSAExperimentation.Values.Numbers.DualNumbers.DualNumber\u00601",
       "kind": "implements",
       "to": "DSAExperimentation.Operations.Semirings.ISemiringOperations\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Values.Numbers.DualNumbers.DualNumber\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Numbers.DualNumbers.ISmoothNumber\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Values.Numbers.DualNumbers.DualNumber\u00601",
+      "kind": "requires",
+      "to": "DSAExperimentation.Values.Numbers.DualNumbers.ISmoothNumber\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Values.Numbers.DualNumbers.ISmoothNumber\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Operations.Semirings.IArithmetic\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Values.Numbers.DualNumbers.ISmoothNumber\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Operations.Semirings.IRoundedSemiring\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Values.Numbers.DualNumbers.ISmoothNumber\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Operations.Semirings.ISemiringOperations\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Values.Numbers.DualNumbers.ISmoothNumber\u00601",
+      "kind": "requires",
+      "to": "DSAExperimentation.Values.Numbers.DualNumbers.ISmoothNumber\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Values.Numbers.DualNumbers.RealNumber",
+      "kind": "implements",
+      "to": "DSAExperimentation.Operations.Semirings.IArithmetic\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Values.Numbers.DualNumbers.RealNumber",
+      "kind": "implements",
+      "to": "DSAExperimentation.Operations.Semirings.IRoundedSemiring\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Values.Numbers.DualNumbers.RealNumber",
+      "kind": "implements",
+      "to": "DSAExperimentation.Operations.Semirings.ISemiringOperations\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Values.Numbers.DualNumbers.RealNumber",
+      "kind": "implements",
+      "to": "DSAExperimentation.Values.Numbers.DualNumbers.ISmoothNumber\u00601",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
     },
@@ -179598,90 +181418,6 @@
       "to": "DSAExperimentation.Operations.Semirings.Rings.IRing\u00601",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
-    },
-    {
-      "from": "DSAExperimentation.Values.Numbers.Integers.ArithmeticFunctions.ArithmeticFunctionRing\u00602",
-      "kind": "implements",
-      "to": "DSAExperimentation.Operations.Monoids.Groups.IAbelianGroup\u00601",
-      "evidence": "Declared",
-      "source": "declaration: implemented interface"
-    },
-    {
-      "from": "DSAExperimentation.Values.Numbers.Integers.ArithmeticFunctions.ArithmeticFunctionRing\u00602",
-      "kind": "implements",
-      "to": "DSAExperimentation.Operations.Monoids.Groups.IGroup\u00601",
-      "evidence": "Declared",
-      "source": "declaration: implemented interface"
-    },
-    {
-      "from": "DSAExperimentation.Values.Numbers.Integers.ArithmeticFunctions.ArithmeticFunctionRing\u00602",
-      "kind": "implements",
-      "to": "DSAExperimentation.Operations.Monoids.ICommutativeMonoid\u00601",
-      "evidence": "Declared",
-      "source": "declaration: implemented interface"
-    },
-    {
-      "from": "DSAExperimentation.Values.Numbers.Integers.ArithmeticFunctions.ArithmeticFunctionRing\u00602",
-      "kind": "implements",
-      "to": "DSAExperimentation.Operations.Monoids.IMagma\u00601",
-      "evidence": "Declared",
-      "source": "declaration: implemented interface"
-    },
-    {
-      "from": "DSAExperimentation.Values.Numbers.Integers.ArithmeticFunctions.ArithmeticFunctionRing\u00602",
-      "kind": "implements",
-      "to": "DSAExperimentation.Operations.Monoids.IMonoid\u00601",
-      "evidence": "Declared",
-      "source": "declaration: implemented interface"
-    },
-    {
-      "from": "DSAExperimentation.Values.Numbers.Integers.ArithmeticFunctions.ArithmeticFunctionRing\u00602",
-      "kind": "implements",
-      "to": "DSAExperimentation.Operations.Monoids.IRoundedMonoid\u00601",
-      "evidence": "Declared",
-      "source": "declaration: implemented interface"
-    },
-    {
-      "from": "DSAExperimentation.Values.Numbers.Integers.ArithmeticFunctions.ArithmeticFunctionRing\u00602",
-      "kind": "implements",
-      "to": "DSAExperimentation.Operations.Monoids.ISemigroup\u00601",
-      "evidence": "Declared",
-      "source": "declaration: implemented interface"
-    },
-    {
-      "from": "DSAExperimentation.Values.Numbers.Integers.ArithmeticFunctions.ArithmeticFunctionRing\u00602",
-      "kind": "implements",
-      "to": "DSAExperimentation.Operations.Monoids.IUnitalMagma\u00601",
-      "evidence": "Declared",
-      "source": "declaration: implemented interface"
-    },
-    {
-      "from": "DSAExperimentation.Values.Numbers.Integers.ArithmeticFunctions.ArithmeticFunctionRing\u00602",
-      "kind": "implements",
-      "to": "DSAExperimentation.Operations.Semirings.Rings.ICommutativeRing\u00601",
-      "evidence": "Declared",
-      "source": "declaration: implemented interface"
-    },
-    {
-      "from": "DSAExperimentation.Values.Numbers.Integers.ArithmeticFunctions.ArithmeticFunctionRing\u00602",
-      "kind": "implements",
-      "to": "DSAExperimentation.Operations.Semirings.Rings.IRing\u00601",
-      "evidence": "Declared",
-      "source": "declaration: implemented interface"
-    },
-    {
-      "from": "DSAExperimentation.Values.Numbers.Integers.ArithmeticFunctions.ArithmeticFunctionRing\u00602",
-      "kind": "requires",
-      "to": "DSAExperimentation.Operations.Semirings.Rings.ICommutativeRing\u00601",
-      "evidence": "Declared",
-      "source": "declaration: generic constraint"
-    },
-    {
-      "from": "DSAExperimentation.Values.Numbers.Integers.ArithmeticFunctions.ArithmeticFunction\u00602",
-      "kind": "requires",
-      "to": "DSAExperimentation.Operations.Semirings.Rings.ICommutativeRing\u00601",
-      "evidence": "Declared",
-      "source": "declaration: generic constraint"
     },
     {
       "from": "DSAExperimentation.Values.Numbers.Integers.Binomials.FactorialTable\u00601",
@@ -180164,19 +181900,6 @@
       ]
     },
     {
-      "from": "DSAExperimentation.Learning.Concepts.MaintainedFold",
-      "to": "DSAExperimentation.Learning.Concepts.RangeAggregation",
-      "kind": "refinement",
-      "evidence": "DSAExperimentation.Benchmarks.StrategySwaps.FoldMaintenanceBenchmarks",
-      "fromImplementations": [
-        "DSAExperimentation.Relations.Graphs.Acyclic.Folding.Maintenance.MaintainedFold\u00603"
-      ],
-      "toImplementations": [
-        "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Segment.BottomUpSegmentTree\u00602",
-        "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Segment.SegmentTree\u00602"
-      ]
-    },
-    {
       "from": "DSAExperimentation.Learning.Concepts.MemoizedRecurrence",
       "to": "DSAExperimentation.Learning.Concepts.AdversarialSearch",
       "kind": "composition",
@@ -180322,6 +182045,18 @@
     },
     {
       "from": "DSAExperimentation.Learning.Concepts.RangeAggregation",
+      "to": "DSAExperimentation.Learning.Concepts.MaintainedFold",
+      "kind": "composition",
+      "evidence": "DSAExperimentation.Benchmarks.StrategySwaps.FoldMaintenanceBenchmarks",
+      "fromImplementations": [
+        "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Segment.BottomUpSegmentTree\u00602"
+      ],
+      "toImplementations": [
+        "DSAExperimentation.Relations.Graphs.Acyclic.Folding.Maintenance.KeepChildTree\u00602"
+      ]
+    },
+    {
+      "from": "DSAExperimentation.Learning.Concepts.RangeAggregation",
       "to": "DSAExperimentation.Learning.Concepts.PrefixDifference",
       "kind": "refinement",
       "evidence": "DSAExperimentation.Benchmarks.ProblemSolutions.RangeSumQueryImmutableBenchmarks",
@@ -180446,6 +182181,18 @@
       "contract": "tree successors",
       "realization": "Trusted",
       "basis": "Hand-built QuadTreeNode\u0027s full-or-none shape is checked per access, not frozen."
+    },
+    {
+      "witness": "DagRows",
+      "contract": "DAG successors",
+      "realization": "Validated",
+      "basis": "EditableDag refuses an edit that would close a cycle and leaves the graph as it was."
+    },
+    {
+      "witness": "DagReaders",
+      "contract": "DAG successors",
+      "realization": "Validated",
+      "basis": "The same edges turned round, and a graph without cycles has none in that direction either."
     },
     {
       "witness": "BinaryTreeForm",

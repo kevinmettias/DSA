@@ -29,15 +29,17 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 - `ArraySequence`: answers `IRandomAccessSequence`; part of `BinarySearch`, `CheckedSearch`, `PrefixSums`, `SortedOrder`
 - `DynamicArrayIndexedSequence`: answers `IMutableRandomAccessSequence`; built from `DynamicArray`
 - `DynamicArraySequence`: answers `IRandomAccessSequence`; built from `DynamicArray`
+- `EmptyStart`: part of `BinaryHeap`, `BoundedMonotonicWindow`, `BranchAndBound`, `CappedDeque`, `CappedQueue`, `ComposedHeap`, `HeapSelection`, `MinimumSpanningTree`, `PriorityReadyFrontier`, `QueueReadyFrontier`, `StackReadyFrontier`, `TopologicalSort` and 15 more
 - `IMutableRandomAccessSequence`: refines `IRandomAccessSequence`
 - `IRandomAccessSequence`
 - `InversionReadings`: takes `IPointAddRangeQuery`
 - `ListIndexedSequence`: answers `IMutableRandomAccessSequence`; part of `SortedArrayMap`, `SortedArraySet`
 - `MatrixSequence`: answers `IRandomAccessSequence`
 - `OffsetSequence`: answers `IRandomAccessSequence`; part of `CompressedCoordinates`
-- `RangeBounds`: part of `DifferenceTrees`, `DirectCommonPrefix`, `FenwickTree`, `HashedCommonPrefix`, `LongestCommonPrefixQueries`, `MatrixPrefixSums`, `MatrixShape`, `PointAddArray`, `PrefixSums`, `RangeAddArray`, `SparseTable`, `SqrtBlocks` and 8 more
+- `RangeBounds`: part of `DifferenceTrees`, `DirectCommonPrefix`, `FenwickPrefixes`, `HashedCommonPrefix`, `LongestCommonPrefixQueries`, `MatrixPrefixSums`, `MatrixShape`, `PointAddArray`, `PrefixSums`, `RangeAddArray`, `SparseTable`, `SqrtBlocks` and 8 more
 - `RrbVector`: answers `IRandomAccessSequence`; part of `StackProgram`
 - `SegmentedIndexedSequence`: answers `IMutableRandomAccessSequence`
+- `Subsequences`: part of `FrameLaws`, `MatroidLaws`, `SheafAndLocaleLaws`
 
 ## Products/Sequences/Aggregates
 
@@ -120,7 +122,7 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 
 - `BlockDeque`: answers `IDeque`
 - `BoundedDeque`: answers `IBoundedDeque`; built from `BoundedCapacity`, `CircularBuffer`
-- `CappedDeque`: answers `IBoundedDeque`; takes `IDeque`
+- `CappedDeque`: answers `IBoundedDeque`; takes `IDeque`; built from `EmptyStart`
 - `Deque`: answers `IDeque`; built from `CircularBuffer`, `UnboundedCapacity`; part of `ZeroOneBreadthFirstDistances`
 - `IBoundedDeque`
 - `IDeque`
@@ -133,7 +135,7 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 
 [Products/Sequences/Deques/Monotonic](../../../DSAExperimentation/Products/Sequences/Deques/Monotonic)
 
-- `BoundedMonotonicWindow`: answers `IWindowAggregate`; takes `IBoundedDeque`, `IWindowOrder`
+- `BoundedMonotonicWindow`: answers `IWindowAggregate`; takes `IBoundedDeque`, `IWindowOrder`; built from `EmptyStart`
 - `IWindowOrder`
 - `MaxWindowOrder`: answers `ITotalOrder`, `IWindowOrder`; part of `MinMaxWindow`
 - `MinMaxWindow`: built from `MaxWindowOrder`, `MinWindowOrder`, `MonotonicDeque`
@@ -146,7 +148,7 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 
 - `BoundedDequeAsBoundedQueue`: answers `IBoundedQueue`; takes `IBoundedDeque`
 - `BoundedQueue`: answers `IBoundedQueue`; built from `BoundedCapacity`, `CircularBuffer`
-- `CappedQueue`: answers `IBoundedQueue`; takes `IQueue`
+- `CappedQueue`: answers `IBoundedQueue`; takes `IQueue`; built from `EmptyStart`
 - `DequeAsQueue`: answers `IQueue`; takes `IDeque`
 - `IBoundedQueue`
 - `IQueue`
@@ -254,7 +256,7 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 
 [Products/Sequences/Selection](../../../DSAExperimentation/Products/Sequences/Selection)
 
-- `HeapSelection`: takes `IHeapOrder`, `IPriorityQueue`; built from `BinaryHeapIndex`, `DaryHeap`, `FixedIndexedBuffer`; part of `VickreyAuction`
+- `HeapSelection`: takes `IHeapOrder`, `IPriorityQueue`; built from `BinaryHeapIndex`, `DaryHeap`, `EmptyStart`, `FixedIndexedBuffer`; part of `VickreyAuction`
 - `HeapTreeSelection`: takes `ICompleteTreeHeap`, `IHeapOrder`; built from `BinaryHeapIndex`, `Heap`
 - `MajorityVote`
 - `MedianOfMedians`
@@ -331,7 +333,7 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 - `RollingHashLane`: part of `RollingHash`
 - `RollingHashValue`: part of `HashedCommonPrefix`, `HashedTextIndex`, `LengthBucketMatcher`, `RollingHashSearch`, `RollingHash`
 - `Rope`
-- `SuffixArray`: answers `ILongestRepeatIndex`; built from `SubstringOccurrence`; part of `LongestCommonPrefixQueries`, `SuffixArrayIndex`, `SuffixTree`
+- `SuffixArray`: answers `ILongestRepeatIndex`; built from `Permutation`, `SubstringOccurrence`; part of `LongestCommonPrefixQueries`, `SuffixArrayIndex`, `SuffixTree`
 - `SuffixArrayIndex`: answers `ICountingSubstringIndex`, `ILocatingSubstringIndex`; built from `SearchRange`, `SuffixArray`
 
 ## Products/Tuples

@@ -100,7 +100,9 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 
 [Relations/Graphs](../../../DSAExperimentation/Relations/Graphs)
 
-- `ArrayWeights`: answers `IWeightMatrix`; part of `ComplexElimination`, `DenseMap`, `KalmanFilter`, `MatrixProduct`, `MolecularVibrations`, `StoneVonNeumann`, `SymmetryAdaptedLinearCombination`, `WeightedTransducer`
+- `AgainstEdges`: answers `IStepDirection`; takes `IEdges`, `ISemiringOperations`, `IWeightedSuccessors`; part of `BlahutArimoto`, `DenseMap`, `Freivalds`, `GraphLaplacian`, `KalmanFilter`, `MatrixRingBimodule`, `MolecularVibrations`, `ReplicatorDynamics`, `SparseMatrix`, `StandardModel`, `SubshiftOfFiniteType`, `SymmetryAdaptedLinearCombination` and 2 more
+- `AlongEdges`: answers `IStepDirection`; takes `IEdges`, `ISemiringOperations`, `IWeightedSuccessors`; part of `MarkovChains`, `WeightedAutomaton`, `WeightedComposition`, `WeightedTransducer`
+- `ArrayWeights`: answers `IWeightMatrix`; part of `CholeskyFactorization`, `ComplexElimination`, `DenseMap`, `ForcingPoset`, `GlDecision`, `MatrixProduct`, `MolecularVibrations`, `QrFactorization`, `RealMatrix`, `SchurDecomposition`, `SymmetryAdaptedLinearCombination`, `WeightedTransducer` and 2 more
 - `Bisimulation`: built from `SetGraph`
 - `CycleDetection`: takes `ITrySuccessor`
 - `DenseRangeVertices`: answers `IDenseVertices`; part of `BidirectionalWeightedSearch`, `BinaryTreeFormVertices`, `DeadlockDetection`, `DenseMemoizer`, `HopDistanceReadings`, `ParentArrayVertices`, `ReactionNetworkCrownLaws`, `ResortedOrder`, `RetrogradeAnalysis`, `ReweightedDistances`, `SimplePathsByLength`
@@ -118,18 +120,20 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 - `IGraphTopology`: takes `IChildren`
 - `IPredecessors`: takes `IChildren`
 - `IResumableChildren`: refines `IChildren`
+- `IStepDirection`: takes `IEdges`, `ISemiringOperations`, `IWeightedSuccessors`
 - `ISuccessors`: takes `IChildren`
 - `ITrySuccessor`
 - `IVertices`
 - `IWeightMatrix`
 - `IWeightedSuccessors`: takes `IEdges`
 - `IndexRangeChildren`: answers `IChildren`; part of `DaryHeapSuccessors`, `WalkSift`
-- `JaggedWeights`: answers `IWeightMatrix`; part of `BlahutArimoto`, `GraphLaplacian`, `MatrixDifferentialOperator`, `MatrixProduct`, `MatrixRank`, `MatrixRingBimodule`, `MoritaEquivalence`, `ReplicatorDynamics`, `StandardModel`, `StateSpaceModel`, `TsirelsonBound`
+- `JaggedWeights`: answers `IWeightMatrix`; part of `BlahutArimoto`, `EpistemicLogic`, `FreeResolution`, `GraphLaplacian`, `LinearSystem`, `LuFactorization`, `MatrixProduct`, `MatrixRank`, `MatrixRingBimodule`, `Mereology`, `MoritaEquivalence`, `StandardModel` and 4 more
 - `ListChildren`: answers `IChildren`; part of `AdjacencyTopology`, `CayleyDiagram`, `DynkinDiagram`, `EditableDag`, `PreOrderTour`, `PullOnDemand`, `ReactionNetworkCrownLaws`, `RecomputedFold`, `ReversedSuccessors`, `RootedTreeTopology`, `ScannedPredecessors`, `SynthesisPlanning` and 11 more
 - `ListEdges`: answers `IEdges`; part of `ContractionHierarchy`, `FlowAlgorithms`, `FlowLaws`, `JumpPointSearch`, `JumpPoints`, `MinCut`, `ResidualNetwork`, `WeightedAdjacencyArray`, `WeightedAdjacencyTopology`, `WeightedAutomaton`, `WeightedGridTopology`
 - `MatrixRow`: answers `IEdges`; takes `IWeightMatrix`; part of `DenseMap`, `DenseWeights`, `MarkovChains`, `MatrixProduct`, `WeightedStep`
 - `NaturalChildOrder`: answers `IChildOrder`; takes `IChildren`; part of `AllRootToLeafPaths`, `BipartiteCheck`, `BridgesAndArticulationPoints`, `DagFold`, `GoBoard`, `LevelGroupedBreadthFirstTraversal`, `LowestCommonAncestor`, `PositionalDag`, `RightToLeftBinaryTreeViews`, `TopologicalSort`, `TreeFold`, `TreeMetrics` and 9 more
 - `RamseyFacts`
+- `RelationLaws`: takes `IWeightMatrix`; part of `EpistemicLogic`, `ForcingPoset`, `GlDecision`, `Mereology`
 - `ReverseChildOrder`: answers `IChildOrder`; takes `IChildren`; built from `ReversedChildren`; part of `BoundedTreeAsRightToLeftTree`, `PositionalDagAsRightToLeftBinaryTree`, `PositionalGraphAsRightToLeftBinaryTree`, `PositionalRightToLeftBinaryTree`, `SlotTreeAsRightToLeftBinaryTree`
 - `ReversedChildren`: answers `IChildren`; part of `BoundedTreeAsRightToLeftTree`, `PositionalDagAsRightToLeftBinaryTree`, `PositionalGraphAsRightToLeftBinaryTree`, `PositionalRightToLeftBinaryTree`, `ReverseChildOrder`
 - `ReversedSuccessors`: answers `IPredecessors`; takes `IChildren`, `IDenseVertices`, `ISuccessors`; built from `ListChildren`; part of `RetrogradeAnalysis`
@@ -139,18 +143,19 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 - `SparseArrayChildren`: answers `IChildren`
 - `StaticGraphSuccessors`: answers `ISuccessors`; takes `IChildren`, `IGraphTopology`; part of `BipartiteCheck`, `BridgesAndArticulationPoints`, `CheckedFold`, `ConnectedComponents`, `Reduce`, `StronglyConnectedComponents`, `TopDownTraversal`, `TopologicalSort`
 - `StaticWeightedSuccessors`: answers `IWeightedSuccessors`; takes `IEdgeTopology`, `IEdges`; part of `AllPairsShortestPaths`, `BellmanFord`, `MinimumSpanningTree`, `ShortestPath`
-- `StridedWeights`: answers `IWeightMatrix`; part of `FiniteFieldMatrix`, `FiniteFieldVectorCategory`, `MatrixLieAlgebra`, `MatrixProduct`, `MatrixRing`, `StandardModel`
+- `StridedWeights`: answers `IWeightMatrix`; part of `FiniteFieldMatrix`, `FiniteFieldVectorCategory`, `MatrixLieAlgebra`, `MatrixProduct`, `MatrixRing`, `MetricAtPoint`, `StandardModel`
 - `SuccessorsAsPredecessors`: answers `IPredecessors`; takes `IChildren`, `ISuccessors`
 - `TensorWeights`: answers `IWeightMatrix`; takes `ISemiringOperations`; part of `FiniteFieldVectorCategory`, `MoritaEquivalence`, `TsirelsonBound`
+- `TransposedWeights`: answers `IWeightMatrix`; part of `CholeskyFactorization`, `FreeResolution`, `LuFactorization`, `MatrixLieAlgebra`, `RealMatrix`, `StateSpaceModel`
 - `TreeProperty`
 - `UnitEdges`: answers `IEdges`; takes `IChildren`, `ISemiringOperations`; part of `SubshiftOfFiniteType`, `UnitWeights`
 - `UnitWeights`: answers `IWeightedSuccessors`; takes `IChildren`, `ISemiringOperations`, `ISuccessors`; built from `UnitEdges`; part of `SubshiftOfFiniteType`
 - `VertexEnumeration`: takes `IVertices`; part of `BellmanFord`, `BipartiteCheck`, `BridgesAndArticulationPoints`, `ConnectedComponents`, `MinimumSpanningTree`, `StronglyConnectedComponents`, `TopologicalSort`
-- `WeightedComposition`: takes `IEdges`, `IRoundedSemiring`, `IWeightedSuccessors`; built from `WeightedStep`; part of `MatrixProduct`, `SparseMatrix`
+- `WeightedComposition`: takes `IEdges`, `IRoundedSemiring`, `IWeightedSuccessors`; built from `AlongEdges`; part of `MatrixProduct`, `SparseMatrix`
 - `WeightedEdgeCollection`: takes `IEdges`, `IWeightedSuccessors`; part of `BellmanFord`, `MinimumSpanningTree`
-- `WeightedStep`: takes `IEdges`, `ISemiringOperations`, `IWeightMatrix`, `IWeightedSuccessors`; built from `DenseWeights`, `MatrixRow`; part of `BlahutArimoto`, `DenseMap`, `Freivalds`, `GraphLaplacian`, `MatrixRingBimodule`, `MolecularVibrations`, `StandardModel`, `SubshiftOfFiniteType`, `SymmetryAdaptedLinearCombination`, `WeightedAutomaton`, `WeightedComposition`, `WeightedTransducer` and 6 more
+- `WeightedStep`: takes `IEdges`, `ISemiringOperations`, `IStepDirection`, `IWeightMatrix`, `IWeightedSuccessors`; built from `DenseWeights`, `MatrixRow`; part of `BlahutArimoto`, `DenseMap`, `Freivalds`, `GraphLaplacian`, `MatrixRingBimodule`, `MolecularVibrations`, `SparseMatrix`, `StandardModel`, `SubshiftOfFiniteType`, `SymmetryAdaptedLinearCombination`, `WeightedAutomaton`, `WeightedTransducer` and 5 more
 - `WeightedSuccessorsAsSuccessors`: answers `ISuccessors`; takes `IEdges`, `IWeightedSuccessors`; built from `EdgeTargets`
-- `WrittenWeights`: takes `IWeightMatrix`; part of `ComplexElimination`, `FiniteFieldVectorCategory`, `MatrixRank`, `MoritaEquivalence`, `StoneVonNeumann`, `TsirelsonBound`
+- `WrittenWeights`: takes `IWeightMatrix`; part of `ComplexElimination`, `FiniteFieldVectorCategory`, `FreeResolution`, `MatrixLieAlgebra`, `MatrixRank`, `MoritaEquivalence`, `RealMatrix`, `StateSpaceModel`, `StoneVonNeumann`, `TsirelsonBound`
 
 ## Relations/Graphs/Acyclic
 
@@ -222,13 +227,13 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 
 - `IChainAlgebra`
 - `IParentStep`: refines `ITrySuccessor`
-- `ParentChain`: takes `IChainAlgebra`, `ITrySuccessor`; part of `FenwickTree`, `PrefixFenwickTree`
+- `ParentChain`: takes `IChainAlgebra`, `ITrySuccessor`; part of `FenwickPrefixes`
 
 ## Relations/Graphs/Acyclic/Forests/DisjointSets
 
 [Relations/Graphs/Acyclic/Forests/DisjointSets](../../../DSAExperimentation/Relations/Graphs/Acyclic/Forests/DisjointSets)
 
-- `DisjointSet`: answers `IDisjointSets`; built from `DisjointSetForest`; part of `CardinalityModelCounting`, `CycleContraction`, `EdgeUnions`, `HexBoard`, `KeyedDisjointSet`, `LanguageEquivalence`, `MinimumSpanningTree`, `ProofNet`, `ReactionNetworkCrownLaws`, `UnionFindUnifier`, `VirtualConnections`
+- `DisjointSet`: answers `IDisjointSets`; built from `DisjointSetForest`; part of `CardinalityModelCounting`, `CycleContraction`, `EdgeUnions`, `HexBoard`, `KargerMinCut`, `KeyedDisjointSet`, `LanguageEquivalence`, `MinimumSpanningTree`, `ProofNet`, `ReactionNetworkCrownLaws`, `UnionFindUnifier`, `VirtualConnections`
 - `DisjointSetForest`: part of `DisjointSet`
 - `FullCompression`: answers `ICompressionPolicy`
 - `ICompressionPolicy`
@@ -248,20 +253,21 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 
 [Relations/Graphs/Acyclic/Forests/Fenwick](../../../DSAExperimentation/Relations/Graphs/Acyclic/Forests/Fenwick)
 
-- `FenwickArray`: part of `FenwickCombineAlgebra`, `FenwickPrefixAlgebra`, `FenwickTree`, `PrefixFenwickTree`
-- `FenwickCombineAlgebra`: answers `IChainAlgebra`; takes `IMonoid`; built from `FenwickArray`; part of `FenwickTree`, `PrefixFenwickTree`
+- `FenwickArray`: part of `FenwickCombineAlgebra`, `FenwickPrefixAlgebra`, `FenwickPrefixes`
+- `FenwickCombineAlgebra`: answers `IChainAlgebra`; takes `IMonoid`; built from `FenwickArray`; part of `FenwickPrefixes`
 - `FenwickForestLayout`: takes `IParentStep`; built from `FenwickQueryTreeParent`, `FenwickUpdateTreeParent`, `OffsetChildren`; part of `FenwickQueryTreeSuccessors`, `FenwickUpdateTreeSuccessors`
 - `FenwickIndex`: part of `FenwickQueryTreeParent`, `FenwickUpdateTreeParent`
 - `FenwickOrderStatisticSet`: answers `IOrderStatisticSet`; built from `Addition`, `FenwickTree`, `SearchRange`
-- `FenwickPrefixAlgebra`: answers `IChainAlgebra`; takes `IMonoid`; built from `FenwickArray`; part of `FenwickTree`, `PrefixFenwickTree`
-- `FenwickQueryTreeParent`: answers `IParentStep`; built from `FenwickIndex`; part of `FenwickForestLayout`, `FenwickTree`, `PrefixFenwickTree`
+- `FenwickPrefixAlgebra`: answers `IChainAlgebra`; takes `IMonoid`; built from `FenwickArray`; part of `FenwickPrefixes`
+- `FenwickPrefixes`: takes `ICommutativeMonoid`; built from `FenwickArray`, `FenwickCombineAlgebra`, `FenwickPrefixAlgebra`, `FenwickQueryTreeParent`, `FenwickUpdateTreeParent`, `ParentChain`, `RangeBounds`; part of `FenwickTree`, `PrefixFenwickTree`
+- `FenwickQueryTreeParent`: answers `IParentStep`; built from `FenwickIndex`; part of `FenwickForestLayout`, `FenwickPrefixes`
 - `FenwickQueryTreeSuccessors`: answers `ITreeSuccessors`; built from `FenwickForestLayout`
-- `FenwickTree`: answers `IPointAddRangeQuery`; takes `IAbelianGroup`; built from `FenwickArray`, `FenwickCombineAlgebra`, `FenwickPrefixAlgebra`, `FenwickQueryTreeParent`, `FenwickUpdateTreeParent`, `ParentChain`, `RangeBounds`; part of `FenwickOrderStatisticSet`, `RangeFenwickTree`, `RowFenwickTrees`
-- `FenwickUpdateTreeParent`: answers `IParentStep`; built from `FenwickIndex`; part of `FenwickForestLayout`, `FenwickTree`, `PrefixFenwickTree`
+- `FenwickTree`: answers `IPointAddRangeQuery`; takes `IAbelianGroup`; built from `FenwickPrefixes`, `RangeBounds`; part of `FenwickOrderStatisticSet`, `RangeFenwickTree`, `RowFenwickTrees`
+- `FenwickUpdateTreeParent`: answers `IParentStep`; built from `FenwickIndex`; part of `FenwickForestLayout`, `FenwickPrefixes`
 - `FenwickUpdateTreeSuccessors`: answers `ITreeSuccessors`; built from `FenwickForestLayout`
 - `FenwickVertices`: answers `IDenseVertices`
 - `MatrixFenwickTree`: answers `IPointAddRectangleQuery`; takes `IAbelianGroup`; built from `MatrixShape`
-- `PrefixFenwickTree`: takes `ICommutativeMonoid`; built from `FenwickArray`, `FenwickCombineAlgebra`, `FenwickPrefixAlgebra`, `FenwickQueryTreeParent`, `FenwickUpdateTreeParent`, `ParentChain`, `RangeBounds`
+- `PrefixFenwickTree`: takes `ICommutativeMonoid`; built from `FenwickPrefixes`
 - `RangeFenwickTree`: answers `IRangeAddRangeQuery`; takes `IIntegerModule`; built from `DirectProduct`, `FenwickTree`, `RangeBounds`
 - `RowFenwickTrees`: answers `IPointAddRectangleQuery`; takes `IAbelianGroup`; built from `FenwickTree`, `MatrixShape`
 - `SumFenwickTree`: answers `IPointAddRangeQuery`; built from `RangeBounds`
@@ -294,7 +300,7 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 - `ParentArrayTree`: built from `ParentArrayFault`, `ParentArrayValidation`, `RootedTreeNode`
 - `ParentArrayValidation`: built from `ParentArrayFault`; part of `ParentArraySuccessors`, `ParentArrayTree`
 - `ParentArrayVertices`: answers `IDenseVertices`; built from `DenseRangeVertices`
-- `PreOrderTour`: built from `ListChildren`, `RootedTreeNode`, `RootedTreeTopology`, `Stack`; part of `ClimbingAncestors`, `JumpPointerAncestors`, `PreOrderLowestCommonAncestor`, `TourAncestors`, `TourDepths`
+- `PreOrderTour`: built from `ListChildren`, `Permutation`, `RootedTreeNode`, `RootedTreeTopology`, `Stack`; part of `ClimbingAncestors`, `JumpPointerAncestors`, `PreOrderLowestCommonAncestor`, `TourAncestors`, `TourDepths`
 - `RootedTreeNode`: part of `ParentArrayTree`, `PreOrderTour`, `RootedTreeTopology`
 - `RootedTreeTopology`: answers `ITreeTopology`; built from `ListChildren`, `RootedTreeNode`; part of `PreOrderTour`
 - `StaticTreeSuccessors`: answers `ITreeSuccessors`; takes `IChildren`, `ITreeTopology`; part of `AllRootToLeafPaths`, `LevelGroupedBreadthFirstTraversal`, `LowestCommonAncestor`, `Reduce`, `TopDownTraversal`, `TreeFold`
@@ -321,7 +327,7 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 - `BinaryChildSlotConstants`
 - `BinaryCutFold`: takes `IBinaryCutAlgebra`, `IBinarySplit`; part of `Relations/Graphs/Acyclic/Forests/Trees/Binary/Segment/SegmentTree<Element, TUpdate, TOperation, TAction>`, `SegmentTreeBuild`
 - `BinaryEdges`: part of `RightToLeftBinaryTree`
-- `BinaryNode`: answers `IBinaryChildLinks`; built from `BinaryNode`; part of `BinaryNode`, `BinaryTreeForm`, `BinaryTreeNode`, `BinaryTreeSlots`, `HeapShape`, `IMeldChoice`, `InOrderTraversal`, `LeftistHeap`, `MeldNode`, `MeldableHeap`, `RandomizedMeldableHeap`, `RankedMeldNode` and 24 more
+- `BinaryNode`: answers `IBinaryChildLinks`; built from `BinaryNode`; part of `BinaryNode`, `BinaryTreeForm`, `BinaryTreeNode`, `BinaryTreeSlots`, `HeapShape`, `IMeldChoice`, `LeftistHeap`, `MeldNode`, `MeldableHeap`, `RandomizedMeldableHeap`, `RankedMeldNode`, `RankedMeld` and 23 more
 - `BinaryTreeChildren`: answers `IChildren`; built from `BinaryTreeNode`, `BinaryTreeSlots`, `ChildSlotCompaction`; part of `BinaryTreeTopology`
 - `BinaryTreeFormDagSuccessors`: answers `IDagSuccessors`; built from `BinaryTreeFormSlots`, `BinaryTreeForm`
 - `BinaryTreeFormSlotsSource`: answers `IBinaryChildSlotsSource`; built from `BinaryTreeFormSlots`, `BinaryTreeForm`
@@ -332,8 +338,8 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 - `BinaryTreeForm`: built from `BinaryNode`, `BinaryTreeNode`; part of `BinaryTreeFormDagSuccessors`, `BinaryTreeFormSlotsSource`, `BinaryTreeFormSlots`, `BinaryTreeFormSuccessors`, `BinaryTreeFormTreeSuccessors`, `BinaryTreeFormVertices`
 - `BinaryTreeNode`: answers `IBinaryChildLinks`; built from `BinaryNode`; part of `BinarySearchTree`, `BinaryTreeChildren`, `BinaryTreeForm`, `BinaryTreeSlots`, `FindClosest`, `InOrderReduceOrder`, `InOrderTraversal`
 - `BinaryTreeRotations`: takes `IBinaryChildLinks`; part of `LeftLeaningLinks`, `PriorityLinks`, `Relations/Graphs/Acyclic/Forests/Trees/Binary/Search/Balanced/AvlTree<TValue, TComparer>`, `SearchTreeRotator`
-- `BinaryTreeSlotsSource`: answers `IBinaryChildSlotsSource`; built from `BinaryTreeSlots`; part of `InOrderReduceOrder`
-- `BinaryTreeSlots`: answers `IMutableBinaryChildSlots`; built from `BinaryNode`, `BinaryTreeNode`; part of `BinaryTreeChildren`, `BinaryTreeSlotsSource`, `InOrderReduceOrder`
+- `BinaryTreeSlotsSource`: answers `IBinaryChildSlotsSource`; built from `BinaryTreeSlots`; part of `InOrderReduceOrder`, `InOrderTraversal`
+- `BinaryTreeSlots`: answers `IMutableBinaryChildSlots`; built from `BinaryNode`, `BinaryTreeNode`; part of `BinaryTreeChildren`, `BinaryTreeSlotsSource`, `InOrderReduceOrder`, `InOrderTraversal`
 - `BinaryTreeTopology`: answers `ITreeTopology`; built from `BinaryTreeChildren`
 - `ChildSide`: part of `BinarySearchTree`
 - `ChildSlotCompaction`: takes `IBinaryChildSlots`; part of `BinaryTreeChildren`, `ChildSlotsChildren`
@@ -347,7 +353,9 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 - `IInOrderHooks`
 - `IMutableBinaryChildSlots`: refines `IBinaryChildSlots`
 - `IRightToLeftBinaryTree`: refines `IBinaryTree`, `IRightToLeftTree`; takes `IBinaryChildSlots`, `IChildren`
-- `InOrderTraversal`: takes `IInOrderHooks`; built from `BinaryNode`, `BinaryTreeNode`
+- `InOrderTraversal`: takes `IBinaryChildSlotsSource`, `IBinaryChildSlots`, `IInOrderHooks`; built from `BinaryTreeNode`, `BinaryTreeSlotsSource`, `BinaryTreeSlots`, `InOrderSlotReduceOrder`, `MirroredSlotsSource`, `MirroredSlots`, `Reduce`
+- `MirroredSlotsSource`: answers `IBinaryChildSlotsSource`; takes `IBinaryChildSlots`; built from `MirroredSlots`; part of `InOrderTraversal`
+- `MirroredSlots`: answers `IBinaryChildSlots`; part of `InOrderTraversal`, `MirroredSlotsSource`
 - `RightToLeftBinaryChildren`: answers `IChildren`; part of `RightToLeftBinaryTree`
 - `RightToLeftBinarySlots`: answers `IBinaryChildSlots`; part of `RightToLeftBinaryTree`
 - `RightToLeftBinaryTree`: answers `IRightToLeftBinaryTree`; built from `BinaryEdges`, `RightToLeftBinaryChildren`, `RightToLeftBinarySlots`, `TreeShapeCheck`
@@ -392,9 +400,14 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 
 [Relations/Graphs/Acyclic/Forests/Trees/Binary/Reducing](../../../DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Binary/Reducing)
 
+- `EnteredBetween`: answers `IEntryMoment`; part of `InOrderReduceOrder`, `InOrderSlotReduceOrder`
+- `EnteredFirst`: answers `IEntryMoment`
+- `EnteredLast`: answers `IEntryMoment`
 - `IBinaryOrderStrategy`: takes `IBinaryChildSlotsSource`, `IBinaryChildSlots`, `IReduceAlgebra`
-- `InOrderSlotReduceOrder`: answers `IBinaryOrderStrategy`; takes `IBinaryChildSlotsSource`, `IBinaryChildSlots`, `IReduceAlgebra`; built from `InOrderSlotsRecursion`, `UnguardedVisit`
-- `InOrderSlotsRecursion`: takes `IBinaryChildSlotsSource`, `IBinaryChildSlots`, `IReduceAlgebra`, `IStopCheck`, `IVisitGuard`; built from `AlgebraStopCheck`, `EnterOnlyOrder`, `NoStopCheck`; part of `InOrderReduceOrder`, `InOrderSlotReduceOrder`
+- `IEntryMoment`
+- `InOrderSlotReduceOrder`: answers `IBinaryOrderStrategy`; takes `IBinaryChildSlotsSource`, `IBinaryChildSlots`, `IReduceAlgebra`; built from `EnteredBetween`, `SlotsRecursion`, `UnguardedVisit`; part of `InOrderTraversal`
+- `SlotReduceOrder`: answers `IBinaryOrderStrategy`; takes `IBinaryChildSlotsSource`, `IBinaryChildSlots`, `IEntryMoment`, `IReduceAlgebra`; built from `SlotsRecursion`, `UnguardedVisit`
+- `SlotsRecursion`: takes `IBinaryChildSlotsSource`, `IBinaryChildSlots`, `IEntryMoment`, `IReduceAlgebra`, `IStopCheck`, `IVisitGuard`; built from `AlgebraStopCheck`, `EnterOnlyOrder`, `NoStopCheck`; part of `InOrderReduceOrder`, `InOrderSlotReduceOrder`, `SlotReduceOrder`
 
 ## Relations/Graphs/Acyclic/Forests/Trees/Binary/Search
 
@@ -510,9 +523,9 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 
 [Relations/Graphs/Acyclic/Forests/Trees/Complete/Heaps](../../../DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Complete/Heaps)
 
-- `BinaryHeap`: answers `ICompleteTreeHeap`; takes `IHeapOrder`, `IIndexedBuffer`; built from `QueueWorkspace`
+- `BinaryHeap`: answers `ICompleteTreeHeap`; takes `IHeapOrder`, `IIndexedBuffer`; built from `EmptyStart`, `QueueWorkspace`
 - `BottomUpSift`: answers `IHeapMaintenance`; takes `ICompleteTreeIndex`, `IHeapOrder`, `IIndexedBuffer`; built from `HeapChildren`, `HoleSift`
-- `ComposedHeap`: answers `ICompleteTreeHeap`; takes `ICompleteTreeIndex`, `IHeapMaintenance`, `IHeapOrder`, `IIndexedBuffer`; built from `QueueWorkspace`; part of `ComposedIndexedHeap`, `DaryHeap`
+- `ComposedHeap`: answers `ICompleteTreeHeap`; takes `ICompleteTreeIndex`, `IHeapMaintenance`, `IHeapOrder`, `IIndexedBuffer`; built from `EmptyStart`, `QueueWorkspace`; part of `ComposedIndexedHeap`, `DaryHeap`
 - `ComposedIndexedHeap`: answers `IIndexedPriorityQueue`; takes `ICompleteTreeIndex`, `IHeapMaintenance`, `IHeapOrder`, `IIndexedBuffer`, `IPropertyMap`; built from `ComposedHeap`, `EntryOrder`, `KeyedEntries`
 - `DaryHeap`: answers `ICompleteTreeHeap`; takes `ICompleteTreeIndex`, `IHeapOrder`, `IIndexedBuffer`; built from `ComposedHeap`, `DaryHeapSuccessors`, `DaryHeapVertices`, `SwapSift`; part of `HeapSelection`
 - `HeapChildren`: takes `ICompleteTreeIndex`, `IHeapOrder`, `IIndexedBuffer`; part of `BottomUpSift`, `HoleSift`, `SwapSift`
@@ -666,7 +679,7 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 
 [Relations/Graphs/Acyclic/Forests/Trees/Terms/Arithmetic](../../../DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Terms/Arithmetic)
 
-- `ArithmeticExpression`: answers `INamedTerm`; built from `OptionalPlace`, `Products/Places/Place<TWhole, TPart>`, `TermNames`, `TermRecursion`; part of `ArithmeticIdentity`, `ArithmeticRewriter`, `ArithmeticRule`, `ArithmeticRules`, `ChosenFormula`, `Differentiation`, `FormulaArithmetic`, `GateCost`, `HighLevelSynthesis`, `PricedOperations`, `StackProgram`, `StraightLineProgram`
+- `ArithmeticExpression`: answers `INamedTerm`; built from `OptionalPlace`, `Products/Places/Place<TWhole, TPart>`, `TermNames`, `TermRecursion`; part of `ArithmeticIdentity`, `ArithmeticRewriter`, `ArithmeticRule`, `ArithmeticRules`, `ChosenFormula`, `Differentiation`, `FormulaArithmetic`, `GateCost`, `HighLevelSynthesis`, `PricedOperations`, `StackProgram`, `StraightLineProgram` and 1 more
 - `ArithmeticIdentity`: built from `ArithmeticExpression`, `Evaluation`, `TermPosition`; part of `ArithmeticRule`
 - `ArithmeticOperation`: part of `StackInstruction`, `StraightLineStep`
 - `ArithmeticRewriter`: takes `IFormulaCost`, `ILawfulArithmetic`; built from `ArithmeticExpression`, `ArithmeticLaw`, `ArithmeticRule`, `ChosenFormula`, `RewriteRule`, `RewriteSystem`, `RewrittenTerm`
@@ -674,7 +687,7 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 - `ArithmeticRules`: takes `ILawfulArithmetic`; built from `ArithmeticExpression`, `ArithmeticRule`
 - `ChosenFormula`: built from `ArithmeticExpression`, `ArithmeticRule`; part of `ArithmeticRewriter`
 - `Differentiation`: answers `IReading`; built from `ArithmeticExpression`
-- `Evaluation`: answers `IReading`; takes `IArithmetic`; part of `ArithmeticIdentity`
+- `Evaluation`: answers `IReading`; takes `IArithmetic`; part of `ArithmeticIdentity`, `SmoothFormula`
 - `FormulaArithmetic`: answers `IArithmetic`; built from `ArithmeticExpression`
 - `IFormulaCost`
 - `OperationPrices`: part of `PricedOperations`, `Pricing`
@@ -811,13 +824,13 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 - `IOnlineOrder`: takes `IChildren`, `ISuccessors`
 - `IReadyFrontier`
 - `PrecedenceSchedules`: built from `TaskPlacement`
-- `PriorityReadyFrontier`: answers `IReadyFrontier`; takes `IHeapOrder`, `IPriorityQueue`
-- `QueueReadyFrontier`: answers `IReadyFrontier`; takes `IQueue`; part of `TopologicalSort`
+- `PriorityReadyFrontier`: answers `IReadyFrontier`; takes `IHeapOrder`, `IPriorityQueue`; built from `EmptyStart`
+- `QueueReadyFrontier`: answers `IReadyFrontier`; takes `IQueue`; built from `EmptyStart`; part of `TopologicalSort`
 - `ResortedOrder`: answers `IOnlineOrder`; takes `IChildren`, `ISuccessors`; built from `DenseRangeVertices`, `TopologicalSort`
 - `ShiftedOrder`: answers `IOnlineOrder`; takes `IChildren`, `ISuccessors`; part of `EditableDag`
-- `StackReadyFrontier`: answers `IReadyFrontier`; takes `IStack`
+- `StackReadyFrontier`: answers `IReadyFrontier`; takes `IStack`; built from `EmptyStart`
 - `TaskPlacement`: part of `PrecedenceSchedules`
-- `TopologicalSort`: takes `IChildOrder`, `IChildren`, `IGraphTopology`, `IReadyFrontier`, `ISuccessors`, `IVertexMap`, `IVertices`; built from `NaturalChildOrder`, `QueueReadyFrontier`, `Queue`, `Relations/Graphs/Properties/HashVertexMap<TVertex, TValue>`, `StaticGraphSuccessors`, `VertexEnumeration`; part of `DeadlockDetection`, `PositionalDag`, `ResortedOrder`
+- `TopologicalSort`: takes `IChildOrder`, `IChildren`, `IGraphTopology`, `IReadyFrontier`, `ISuccessors`, `IVertexMap`, `IVertices`; built from `EmptyStart`, `NaturalChildOrder`, `QueueReadyFrontier`, `Queue`, `Relations/Graphs/Properties/HashVertexMap<TVertex, TValue>`, `StaticGraphSuccessors`, `VertexEnumeration`; part of `DeadlockDetection`, `PositionalDag`, `ResortedOrder`
 
 ## Relations/Graphs/Acyclic/Positional
 
@@ -901,8 +914,8 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 - `TreeAutomaton`: built from `TreeTerm`
 - `TreeTerm`: part of `TreeAutomaton`
 - `UnionRegex`: answers `IRegex`, `IRegularLanguage`; built from `RegexNode`; part of `AutomataAlgorithms`, `RegexNode`
-- `WeightedAutomaton`: takes `IRoundedSemiring`; built from `ListEdges`, `WeightedAdjacencyArray`, `WeightedStep`
-- `WeightedTransducer`: takes `ISemiring`; built from `ArrayWeights`, `TransducerEdge`, `WeightedStep`
+- `WeightedAutomaton`: takes `IRoundedSemiring`; built from `AlongEdges`, `ListEdges`, `WeightedAdjacencyArray`, `WeightedStep`
+- `WeightedTransducer`: takes `ISemiring`; built from `AlongEdges`, `ArrayWeights`, `TransducerEdge`, `WeightedStep`
 
 ## Relations/Graphs/Bipartiteness
 
@@ -1005,7 +1018,7 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 
 - `GraphBisection`
 - `HypergraphBisection`: part of `MinCutPlacement`
-- `KargerMinCut`: built from `Pcg32`
+- `KargerMinCut`: built from `DisjointSet`, `Pcg32`
 - `MinCutPlacement`: built from `GridCell`, `HypergraphBisection`, `Pcg32`
 
 ## Relations/Graphs/Dominance
@@ -1064,9 +1077,9 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 - `DynamicModel`: built from `ChoiceProgram`, `DynamicFormula`, `DynamicProgram`, `RepeatProgram`, `SequenceProgram`, `StepProgram`, `TestProgram`
 - `DynamicNot`: answers `INamedTerm`; built from `DynamicFormula`; part of `DynamicFormula`, `DynamicProgram`
 - `DynamicProgram`: built from `DynamicNot`, `RepeatProgram`, `SequenceProgram`, `TestProgram`; part of `ChoiceProgram`, `DynamicBox`, `DynamicFormula`, `DynamicModel`, `RepeatProgram`, `SequenceProgram`, `StepProgram`, `TestProgram`
-- `EpistemicLogic`: part of `DeonticLogic`, `DoxasticLogic`
+- `EpistemicLogic`: built from `JaggedWeights`, `ReachableVertices`, `RelationLaws`; part of `DeonticLogic`, `DoxasticLogic`
 - `FrameProperties`: part of `ModalDecision`
-- `GlDecision`: built from `KripkeModel`, `KripkeValidity`, `ModalDecision`, `ModalFormula`
+- `GlDecision`: built from `ArrayWeights`, `KripkeModel`, `KripkeValidity`, `ModalDecision`, `ModalFormula`, `RelationLaws`
 - `KripkeModel`: built from `ModalFormula`; part of `GlDecision`, `KripkeValidity`, `ModalDecision`
 - `KripkeSemantics`: built from `ModalFormula`
 - `KripkeValidity`: built from `KripkeModel`, `ModalFormula`; part of `GlDecision`
@@ -1152,7 +1165,7 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 [Relations/Graphs/Laplacian](../../../DSAExperimentation/Relations/Graphs/Laplacian)
 
 - `ConservativeNetwork`
-- `GraphLaplacian`: takes `IChildren`, `ISuccessors`; built from `FloatingPlusTimes`, `JaggedWeights`, `SymmetricEigenbasis`, `WeightedStep`
+- `GraphLaplacian`: takes `IChildren`, `ISuccessors`; built from `AgainstEdges`, `FloatingPlusTimes`, `JaggedWeights`, `SymmetricEigenbasis`, `WeightedStep`
 - `GridLaplacian`: answers `ILinearMap`; built from `LatticeBox`, `LatticeVector`, `MapShape`
 - `PathLaplacian`: answers `IDifferentialOperator`; part of `Diffusion`
 - `PotentialNetwork`: takes `IElimination`; part of `FlowNetwork`, `QuadraticPlacement`
@@ -1191,7 +1204,7 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 
 [Relations/Graphs/MinimumSpanningTrees](../../../DSAExperimentation/Relations/Graphs/MinimumSpanningTrees)
 
-- `MinimumSpanningTree`: takes `IDenseVertices`, `IDisjointSets`, `IEdgeTopology`, `IEdges`, `IIndexedPriorityQueue`, `IWeightedSuccessors`; built from `DenseKeying`, `DenseVertexMap`, `DisjointSet`, `GraphSearch`, `IndexedHeap`, `IndexedVertices`, `KeyedDisjointSet`, `LastWeight`, `MinHeapOrder`, `QueueWorkspace`, `StaticWeightedSuccessors`, `VertexEnumeration`, `WeightedEdgeCollection`
+- `MinimumSpanningTree`: takes `IDenseVertices`, `IDisjointSets`, `IEdgeTopology`, `IEdges`, `IIndexedPriorityQueue`, `IWeightedSuccessors`; built from `DenseKeying`, `DenseVertexMap`, `DisjointSet`, `EmptyStart`, `GraphSearch`, `IndexedHeap`, `IndexedVertices`, `KeyedDisjointSet`, `LastWeight`, `MinHeapOrder`, `StaticWeightedSuccessors`, `VertexEnumeration`, `WeightedEdgeCollection`
 
 ## Relations/Graphs/Paths
 
@@ -1200,7 +1213,7 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 - `AlgebraicPathClosure`: takes `IIdempotentSemiring`; part of `AllPairsShortestPaths`
 - `RelaxationOutcome`
 - `SemiringOrder`: answers `IHeapOrder`; takes `ISelectiveSemiring`; part of `SemiringPathSearch`, `SemiringRelaxation`
-- `SemiringPathSearch`: takes `IDenseVertices`, `IEdges`, `IFrontierKeying`, `IIndexedPriorityQueue`, `ISelectiveSemiring`, `IVertexMap`, `IWeightedSuccessors`; built from `DenseKeying`, `DenseVertexMap`, `DiscardingVertexSink`, `EveryVertex`, `GraphSearch`, `IndexedHeap`, `IndexedVertices`, `QueueWorkspace`, `SelfKeying`, `SemiringOrder`, `SemiringProduct`
+- `SemiringPathSearch`: takes `IDenseVertices`, `IEdges`, `IFrontierKeying`, `IIndexedPriorityQueue`, `ISelectiveSemiring`, `IVertexMap`, `IWeightedSuccessors`; built from `DenseKeying`, `DenseVertexMap`, `DiscardingVertexSink`, `EmptyStart`, `EveryVertex`, `GraphSearch`, `IndexedHeap`, `IndexedVertices`, `SelfKeying`, `SemiringOrder`, `SemiringProduct`
 - `SemiringRelaxation`: takes `IDenseVertices`, `IEdges`, `ISelectiveSemiring`, `IVertexMap`, `IWeightedSuccessors`; built from `DenseVertexMap`, `SemiringOrder`
 
 ## Relations/Graphs/Positional
@@ -1248,7 +1261,7 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 [Relations/Graphs/Reachability](../../../DSAExperimentation/Relations/Graphs/Reachability)
 
 - `ListedSuccessors`: answers `ISuccessors`; built from `ListChildren`; part of `ReachableVertices`
-- `ReachableVertices`: built from `FewestSteps`, `ListChildren`, `ListedSuccessors`, `Relations/Graphs/Properties/HashVertexMap<TVertex, TValue>`, `ShortestPath`; part of `AumannAgreement`, `AutomataAlgorithms`, `Centrality`, `Dbscan`, `FlowAlgorithms`, `FlowLaws`, `MinCut`, `ReversibleAutomaton`, `RewritingGrammar`, `RootSystem`, `SubshiftOfFiniteType`, `TransitiveClosure` and 5 more
+- `ReachableVertices`: built from `FewestSteps`, `ListChildren`, `ListedSuccessors`, `Relations/Graphs/Properties/HashVertexMap<TVertex, TValue>`, `ShortestPath`; part of `AumannAgreement`, `AutomataAlgorithms`, `Centrality`, `EpistemicLogic`, `FlowAlgorithms`, `FlowLaws`, `MinCut`, `ReversibleAutomaton`, `RewritingGrammar`, `RootSystem`, `SubshiftOfFiniteType`, `TransitiveClosure` and 6 more
 - `ReachingDefinitions`: built from `Dominators`
 
 ## Relations/Graphs/Reducing
@@ -1260,12 +1273,12 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 - `BreadthFirstReduceOrder`: answers `IReduceOrderStrategy`; takes `IChildOrder`, `IChildren`, `IReduceAlgebra`, `ISuccessors`, `IVisitGuard`; built from `AlgebraStopCheck`, `BreadthFirstWalk`, `EnterOnlyOrder`, `NoStopCheck`; part of `BreadthFirstDistances`, `BreadthFirstTraversal`, `GoBoard`, `GraphEccentricity`, `ReachabilityPartition`
 - `DepthFirstReduceOrder`: answers `IReduceOrderStrategy`; takes `IChildOrder`, `IChildren`, `IReduceAlgebra`, `ISuccessors`, `IVisitGuard`; built from `AlgebraStopCheck`, `DepthFirstWalk`, `NoStopCheck`; part of `DepthFirstTraversal`
 - `DistanceMapReduceAlgebra`: answers `IReduceAlgebra`; part of `BreadthFirstDistances`
-- `EnterOnlyOrder`: takes `IReduceAlgebra`; part of `BreadthFirstReduceOrder`, `InOrderSlotsRecursion`, `SweepReduce`
+- `EnterOnlyOrder`: takes `IReduceAlgebra`; part of `BreadthFirstReduceOrder`, `SlotsRecursion`, `SweepReduce`
 - `IReduceAlgebra`
 - `IReduceOrderStrategy`: takes `IChildOrder`, `IChildren`, `IReduceAlgebra`, `ISuccessors`, `IVisitGuard`
-- `InOrderReduceOrder`: answers `IReduceOrderStrategy`; takes `IChildOrder`, `IChildren`, `IReduceAlgebra`, `ISuccessors`, `IVisitGuard`; built from `BinaryTreeNode`, `BinaryTreeSlotsSource`, `BinaryTreeSlots`, `InOrderSlotsRecursion`
+- `InOrderReduceOrder`: answers `IReduceOrderStrategy`; takes `IChildOrder`, `IChildren`, `IReduceAlgebra`, `ISuccessors`, `IVisitGuard`; built from `BinaryTreeNode`, `BinaryTreeSlotsSource`, `BinaryTreeSlots`, `EnteredBetween`, `SlotsRecursion`
 - `NodeCountReduceAlgebra`: answers `IReduceAlgebra`
-- `Reduce`: takes `IBinaryChildSlotsSource`, `IBinaryChildSlots`, `IBinaryOrderStrategy`, `IChildOrder`, `IChildren`, `IDenseVertices`, `IReduceAlgebra`, `IReduceOrderStrategy`, `ITreeSuccessors`, `ITreeTopology`, `IVertexSet`; built from `DenseVertexSet`, `NaturalChildOrder`, `Relations/Graphs/Properties/HashVertexSet<TVertex>`, `SetVisitGuard`, `StaticGraphSuccessors`, `StaticTreeSuccessors`, `UnguardedVisit`; part of `BreadthFirstDistances`, `BreadthFirstTraversal`, `ConnectedComponents`, `DepthFirstTraversal`, `GoBoard`, `GraphEccentricity`, `ReachabilityPartition`
+- `Reduce`: takes `IBinaryChildSlotsSource`, `IBinaryChildSlots`, `IBinaryOrderStrategy`, `IChildOrder`, `IChildren`, `IDenseVertices`, `IReduceAlgebra`, `IReduceOrderStrategy`, `ITreeSuccessors`, `ITreeTopology`, `IVertexSet`; built from `DenseVertexSet`, `NaturalChildOrder`, `Relations/Graphs/Properties/HashVertexSet<TVertex>`, `SetVisitGuard`, `StaticGraphSuccessors`, `StaticTreeSuccessors`, `UnguardedVisit`; part of `BreadthFirstDistances`, `BreadthFirstTraversal`, `ConnectedComponents`, `DepthFirstTraversal`, `GoBoard`, `GraphEccentricity`, `InOrderTraversal`, `ReachabilityPartition`
 - `RunOutcome`: part of `BoundedRun`
 - `VertexMapDistanceAlgebra`: answers `IReduceAlgebra`; takes `IVertexMap`; part of `BreadthFirstDistances`, `GraphEccentricity`
 - `WalkFrame`: part of `BoundedDepthFirstWalk`, `StronglyConnectedComponents`
@@ -1317,10 +1330,10 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 - `IdaStar`: takes `IEdges`, `ISearchKey`, `IWeightedSuccessors`
 - `ManhattanHeuristic`: answers `IPathHeuristic`; built from `GridCell`, `GridStep`, `WeightedGridNode`
 - `ReweightedDistances`: built from `BellmanFord`, `CompressedWeightedEdges`, `CompressedWeightedGraph`, `CompressedWeightedSuccessors`, `DenseRangeVertices`, `DenseVertexMap`, `ShortestPath`
-- `ShortestPath`: takes `IDenseVertices`, `IEdgeTopology`, `IEdges`, `IIndexedPriorityQueue`, `IPathHeuristic`, `IPriorityQueue`, `ISearchKey`, `ISearchVisitor`, `IVertexMap`, `IVertexSet`, `IWeightedSuccessors`; built from `ByPriorityOrder`, `DenseKeying`, `DenseVertexMap`, `DenseVertexSet`, `DiscardingVertexSink`, `EveryVertex`, `FrontierAndPredecessors`, `GraphSearch`, `Heap`, `HeapedVertices`, `IndexedHeap`, `IndexedVertices`, `LesserNumber`, `MinHeapOrder`, `QueueWorkspace`, `Relations/Graphs/Properties/HashVertexMap<TVertex, TValue>`, `Relations/Graphs/Properties/HashVertexSet<TVertex>`, `StaticWeightedSuccessors`, `WeightSum`; part of `BreadthFirstPath`, `ContractionHierarchy`, `ReachableVertices`, `ReweightedDistances`, `SimplePathsByLength`
+- `ShortestPath`: takes `IDenseVertices`, `IEdgeTopology`, `IEdges`, `IIndexedPriorityQueue`, `IPathHeuristic`, `IPriorityQueue`, `ISearchKey`, `ISearchVisitor`, `IVertexMap`, `IVertexSet`, `IWeightedSuccessors`; built from `ByPriorityOrder`, `DenseKeying`, `DenseVertexMap`, `DenseVertexSet`, `DiscardingVertexSink`, `EmptyStart`, `EveryVertex`, `FrontierAndPredecessors`, `GraphSearch`, `Heap`, `HeapedVertices`, `IndexedHeap`, `IndexedVertices`, `LesserNumber`, `MinHeapOrder`, `Relations/Graphs/Properties/HashVertexMap<TVertex, TValue>`, `Relations/Graphs/Properties/HashVertexSet<TVertex>`, `StaticWeightedSuccessors`, `WeightSum`; part of `BreadthFirstPath`, `ContractionHierarchy`, `ReachableVertices`, `ReweightedDistances`, `SimplePathsByLength`
 - `SimplePathsByLength`: built from `ByPriorityOrder`, `CompressedWeightedEdges`, `CompressedWeightedGraph`, `CompressedWeightedSuccessors`, `DenseRangeVertices`, `DenseVertexMap`, `DenseVertexSet`, `Heap`, `Relations/Graphs/Properties/HashVertexMap<TVertex, TValue>`, `SequenceEquality`, `ShortestPath`
 - `ZeroHeuristic`: answers `IPathHeuristic`
-- `ZeroOneBreadthFirstDistances`: takes `IDeque`, `IEdges`, `IVertexMap`, `IWeightedSuccessors`; built from `DequeVertices`, `Deque`, `DiscardingVertexSink`, `EveryVertex`, `GraphSearch`, `Relations/Graphs/Properties/HashVertexMap<TVertex, TValue>`, `ZeroOneSum`
+- `ZeroOneBreadthFirstDistances`: takes `IDeque`, `IEdges`, `IVertexMap`, `IWeightedSuccessors`; built from `DequeVertices`, `Deque`, `DiscardingVertexSink`, `EmptyStart`, `EveryVertex`, `GraphSearch`, `Relations/Graphs/Properties/HashVertexMap<TVertex, TValue>`, `ZeroOneSum`
 
 ## Relations/Graphs/ShortestPaths/Grids
 
@@ -1391,17 +1404,17 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 
 [Relations/Graphs/Walking](../../../DSAExperimentation/Relations/Graphs/Walking)
 
-- `AlgebraStopCheck`: answers `IStopCheck`; part of `BreadthFirstReduceOrder`, `DepthFirstReduceOrder`, `InOrderSlotsRecursion`
+- `AlgebraStopCheck`: answers `IStopCheck`; part of `BreadthFirstReduceOrder`, `DepthFirstReduceOrder`, `SlotsRecursion`
 - `BoundedDepthFirstWalk`: takes `IChildren`, `IFrameCursor`, `IIndexedBuffer`, `IReduceAlgebra`, `ISuccessors`, `IVisitGuard`; built from `BoundedRun`, `BoundedStack`, `WalkFrame`; part of `BoundedReduce`
 - `BreadthFirstWalk`: takes `IChildOrder`, `IChildren`, `IReduceAlgebra`, `IStopCheck`, `ISuccessors`, `IVisitGuard`; part of `BreadthFirstReduceOrder`, `LevelGroupedBreadthFirstTraversal`, `RightToLeftBinaryTreeViews`
 - `DepthFirstWalk`: takes `IChildOrder`, `IChildren`, `IReduceAlgebra`, `IStopCheck`, `ISuccessors`, `IVisitGuard`; part of `DepthFirstReduceOrder`
 - `HopDistanceReadings`: takes `IChildren`, `ISuccessors`; built from `DenseRangeVertices`, `DenseVertexMap`, `DiscardingVertexSink`, `EveryVertex`, `FewestSteps`
 - `IStopCheck`
 - `IVisitGuard`
-- `NoStopCheck`: answers `IStopCheck`; part of `BreadthFirstReduceOrder`, `DepthFirstReduceOrder`, `InOrderSlotsRecursion`
+- `NoStopCheck`: answers `IStopCheck`; part of `BreadthFirstReduceOrder`, `DepthFirstReduceOrder`, `SlotsRecursion`
 - `SetVisitGuard`: answers `IVisitGuard`; takes `IVertexSet`; part of `BoundedReduce`, `Reduce`, `TopDownTraversal`
 - `TopDownWalk`: takes `IChildOrder`, `IChildren`, `ISuccessors`, `ITopDownHooks`, `IVisitGuard`; part of `TopDownTraversal`
-- `UnguardedVisit`: answers `IVisitGuard`; part of `BoundedReduce`, `InOrderSlotReduceOrder`, `LevelGroupedBreadthFirstTraversal`, `Reduce`, `RightToLeftBinaryTreeViews`, `TopDownTraversal`
+- `UnguardedVisit`: answers `IVisitGuard`; part of `BoundedReduce`, `InOrderSlotReduceOrder`, `LevelGroupedBreadthFirstTraversal`, `Reduce`, `RightToLeftBinaryTreeViews`, `SlotReduceOrder`, `TopDownTraversal`
 - `Unit`: part of `ConnectedComponents`
 
 ## Relations/Joins
@@ -1470,22 +1483,26 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 [Relations/Maps/Probabilistic](../../../DSAExperimentation/Relations/Maps/Probabilistic)
 
 - `AccuracyComparison`: part of `ProbabilisticAccuracyExperiment`
-- `BloomFilter`: answers `IMembershipFilter`; built from `StableHash`; part of `LsmKeyValueStore`, `ProbabilisticAccuracyExperiment`
-- `CountMinSketch`: answers `IFrequencySketch`; built from `StableHash`; part of `ProbabilisticAccuracyExperiment`, `WindowTinyLfuEvictionPolicy`
-- `CountSketch`: answers `IFrequencySketch`; built from `SplitMix64`, `StableHash`
-- `CountingBloomFilter`: answers `IMembershipFilter`; built from `StableHash`
+- `BloomFilter`: answers `IMembershipFilter`; built from `ProbeSequence`; part of `LsmKeyValueStore`, `ProbabilisticAccuracyExperiment`
+- `CountAllDown`: answers `IFullCounters`
+- `CountingBloomFilter`: answers `IMembershipFilter`; built from `ProbeSequence`
 - `CuckooFilter`: answers `IMembershipFilter`; built from `StableHash`
+- `FrequencySketch`: answers `IFrequencySketch`; takes `ISketchReading`; built from `ProbeSequence`; part of `ProbabilisticAccuracyExperiment`, `WindowTinyLfuEvictionPolicy`
 - `GreenwaldKhannaSketch`: answers `IQuantileSketch`; built from `UnitInterval`
+- `HeavyHitters`: answers `IFrequencySketch`; takes `IFullCounters`
 - `HyperLogLog`: answers `ICardinalityEstimator`; built from `StableHash`; part of `ProbabilisticAccuracyExperiment`
 - `ICardinalityEstimator`
 - `IFrequencySketch`
+- `IFullCounters`
 - `IMembershipFilter`
 - `IQuantileSketch`
+- `ISketchReading`
 - `KllSketch`: answers `IQuantileSketch`; built from `UnitInterval`
-- `MisraGries`
-- `ProbabilisticAccuracyExperiment`: built from `AccuracyComparison`, `BloomFilter`, `CountMinSketch`, `HyperLogLog`
-- `SpaceSaving`
+- `LeastOfRows`: answers `ISketchReading`; part of `ProbabilisticAccuracyExperiment`, `WindowTinyLfuEvictionPolicy`
+- `MedianOfSignedRows`: answers `ISketchReading`; built from `SplitMix64`
+- `ProbabilisticAccuracyExperiment`: built from `AccuracyComparison`, `BloomFilter`, `FrequencySketch`, `HyperLogLog`, `LeastOfRows`
 - `TDigestSketch`: answers `IQuantileSketch`; built from `UnitInterval`
+- `TakeOverTheLeast`: answers `IFullCounters`
 
 ## Relations/Orders
 
@@ -1501,7 +1518,7 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 - `IStrictOrder`
 - `ITotalOrder`: refines `IPartialOrder`
 - `LexicographicOrder`: answers `ILexicographicOrder`; takes `IPartialOrder`
-- `Mereology`
+- `Mereology`: built from `JaggedWeights`, `RelationLaws`
 - `ReverseOrder`: answers `IReverseOrder`; takes `IPartialOrder`
 
 ## Relations/Orders/BitPatternSets
@@ -1520,9 +1537,9 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 
 [Relations/Orders/FixedPoints](../../../DSAExperimentation/Relations/Orders/FixedPoints)
 
-- `AscendingFixedPoint`: answers `ILeastFixedPoint`; takes `ICompleteLattice`, `IMonotoneMap`
+- `AscendingFixedPoint`: answers `ILeastFixedPoint`; takes `ICompleteLattice`, `IMonotoneMap`; part of `DescendingFixedPoint`
 - `Assign`: built from `ProgramStatement`; part of `HoareLogic`
-- `DescendingFixedPoint`: answers `IGreatestFixedPoint`; takes `ICompleteLattice`, `IMonotoneMap`
+- `DescendingFixedPoint`: answers `IGreatestFixedPoint`; takes `ICompleteLattice`, `IMonotoneMap`; built from `AscendingFixedPoint`, `OppositeLattice`
 - `HoareLogic`: built from `Assign`, `If`, `Sequence`, `While`
 - `IGreatestFixedPoint`: takes `IMonotoneMap`
 - `ILeastFixedPoint`: takes `IMonotoneMap`
@@ -1580,6 +1597,7 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 - `LukasiewiczMVAlgebra5`: answers `IMVAlgebra`
 - `LukasiewiczTNorm5`: answers `ITNorm`
 - `MinimumTNorm5`: answers `ITNorm`
+- `OppositeLattice`: answers `ICompleteLattice`; takes `ILattice`; part of `DescendingFixedPoint`
 - `ProductTNorm2`: answers `ITNorm`
 
 ## Relations/Orders/OrderedSets
@@ -1657,7 +1675,7 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 - `MinHeapOrder`: answers `IHeapOrder`, `IStrictOrder`; part of `BoundedAllocator`, `ByPriorityOrder`, `ContractionHierarchy`, `IndexedExpirySet`, `MinimumSpanningTree`, `QueueSmallestFreeAllocator`, `RepairedGridDistances`, `ShortestPath`, `SmallestFreeAllocator`, `VickreyAuction`
 - `PriorityBucketKey`: answers `IBucketKey`
 - `QueueAsMeldable`: answers `IMeldablePriorityQueue`; takes `IHeapOrder`, `IPriorityQueue`; built from `QueueWorkspace`
-- `QueueWorkspace`: part of `BinaryHeap`, `BinomialHeap`, `BranchAndBound`, `ComposedHeap`, `Heap`, `IntMinBinaryHeap`, `LeftistHeap`, `MeldableHeap`, `MinimumSpanningTree`, `PairingHeap`, `RandomizedMeldableHeap`, `SkewHeap` and 4 more
+- `QueueWorkspace`: part of `BinaryHeap`, `BinomialHeap`, `ComposedHeap`, `Heap`, `IntMinBinaryHeap`, `LeftistHeap`, `MeldableHeap`, `PairingHeap`, `QueueAsMeldable`, `RandomizedMeldableHeap`, `ScanMeldQueue`, `SkewHeap`
 - `ScanMeldQueue`: answers `IMeldablePriorityQueue`; takes `IHeapOrder`; built from `QueueWorkspace`
 
 ## Relations/Orders/PriorityQueues/Indexed
@@ -1666,8 +1684,8 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 
 - `IIndexedPriorityQueue`: takes `IHeapOrder`
 - `IndexedQueueConstants`
-- `KeyedEntries`: answers `IIndexedBuffer`; takes `IPropertyMap`; part of `ComposedIndexedHeap`, `ScanIndexedQueue`
-- `OrderedSetAsIndexedQueue`: answers `IIndexedPriorityQueue`; takes `IHeapOrder`, `IRemovableOrderedSet`; built from `HashMap`, `QueuedEntry`
+- `KeyedEntries`: answers `IIndexedBuffer`; takes `IPropertyMap`; built from `EmptyStart`; part of `ComposedIndexedHeap`, `ScanIndexedQueue`
+- `OrderedSetAsIndexedQueue`: answers `IIndexedPriorityQueue`; takes `IHeapOrder`, `IRemovableOrderedSet`; built from `EmptyStart`, `HashMap`, `QueuedEntry`
 - `QueuedEntry`: takes `IHeapOrder`; part of `OrderedSetAsIndexedQueue`
 - `ScanIndexedQueue`: answers `IIndexedPriorityQueue`; takes `IHeapOrder`, `IIndexedBuffer`, `IPropertyMap`; built from `KeyedEntries`
 
@@ -1753,11 +1771,11 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 - `ISimplicialComplex`
 - `ISimplicialSet`
 - `IndexSpine`: takes `ISimplicialComplex`; built from `DiracIndexSpine`
-- `MatroidLaws`: takes `IMatroid`
+- `MatroidLaws`: takes `IMatroid`; built from `Subsequences`
 - `NerveSimplicialSet`: answers `ISimplicialSet`; built from `FiniteCategory`
 - `OrderedComplexSimplicialSet`: answers `ISimplicialSet`; takes `ISimplicialComplex`
 - `OrientedMatroid`: built from `CommonIntegerMultiple`
-- `PersistenceEngine`: takes `IFilteredChainComplex`, `IPrimeModulus`; built from `LeastResidue`, `PersistenceInterval`, `PrimeField`
+- `PersistenceEngine`: takes `IFilteredChainComplex`, `IPrimeModulus`; built from `LeastResidue`, `Permutation`, `PersistenceInterval`, `PrimeField`
 - `PersistenceInterval`: part of `PersistenceEngine`
 - `SimplicialChainComplex`: answers `IChainComplex`; takes `IModulus`, `ISimplicialComplex`; built from `SimplicialHomology`; part of `SimplicialHomology`
 - `SimplicialHomology`: takes `IPrimeModulus`, `ISimplicialComplex`; built from `AbelianInvariants`, `FiniteChainHomology`, `SimplicialChainComplex`; part of `SimplicialChainComplex`
@@ -1791,7 +1809,7 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 
 - `CurveCrossing`: built from `CurvePlace`; part of `JonesPolynomial`, `MobiusLadder`, `SpaceCurves`
 - `CurvePlace`: built from `Rational`; part of `CurveCrossing`, `JonesPolynomial`, `MobiusLadder`, `SpaceCurves`
-- `JonesPolynomial`: built from `CurveCrossing`, `CurvePlace`, `LaurentPolynomial`, `Rational`, `SpaceCurves`
+- `JonesPolynomial`: built from `Addition`, `CheckedInteger`, `CurveCrossing`, `CurvePlace`, `FormalSum`, `FreeModule`, `GroupAlgebra`, `Rational`, `SpaceCurves`
 - `MobiusLadder`: built from `CurveCrossing`, `CurvePlace`, `SpaceCurves`
 - `SpaceCurves`: built from `CurveCrossing`, `CurvePlace`, `Rational`; part of `JonesPolynomial`, `MobiusLadder`
 
@@ -1896,28 +1914,31 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 - `BarycentricCoordinates`: built from `PlanarPoint`
 - `BezierCurve`: built from `BernsteinPolynomial`, `PlanarPoint`
 - `CatmullClark`: built from `Point3`, `QuadMesh`
-- `ConformalEquivalence`: takes `IRiemannianMetric`
-- `ConformalScaledMetric`: answers `IRiemannianMetric`
+- `ConformalEquivalence`: takes `IManifold`; built from `MetricReadings`
+- `ConformalScaledMetric`: answers `IRiemannianMetric`; takes `IManifold`, `ISmoothFunction`, `ISmoothNumber`
 - `ConstantCurvatureSurface`
-- `EuclideanManifold`: answers `IManifold`; part of `EuclideanRiemannianMetric`, `Gl2RealLieGroup`, `MinkowskiMetric`, `RoundSphereMetric`, `StaticSphereSpacetimeMetric`
-- `EuclideanRiemannianMetric`: answers `IRiemannianMetric`; built from `EuclideanManifold`
-- `EulerLagrange`
+- `EuclideanManifold`: answers `IManifold`; part of `Gl2RealLieGroup`
+- `EulerLagrange`: takes `ISmoothFunction`; built from `PartialDerivative`, `SmoothFunctions`
 - `FinslerNormLaws`: takes `IFinslerMetric`
+- `FlatMetric`: answers `IRiemannianMetric`; takes `ISmoothNumber`; part of `StaticSpacetimes`
 - `Gl2RealLieGroup`: answers `ILieGroup`; built from `EuclideanManifold`, `Matrix2`
 - `IFinslerMetric`
 - `ILieGroup`
 - `IManifold`
-- `IRiemannianMetric`
+- `IRiemannianMetric`: refines `IManifold`; takes `ISmoothNumber`
 - `ImplicitSurface`: built from `Point3`
 - `LoopSubdivision`: built from `Point3`, `TriangleMesh`
 - `MarchingCubes`: built from `Point3`, `TriangleSurface`
 - `Matrix2`: part of `Gl2RealLieGroup`
+- `MetricAtPoint`: takes `IRiemannianMetric`, `ISmoothNumber`; built from `DualNumber`, `LinearSystem`, `MatrixProduct`, `StridedWeights`; part of `RiemannianCurvature`
+- `MetricReadings`: takes `IRiemannianMetric`; built from `RealNumber`; part of `ConformalEquivalence`, `RiemannianFinslerMetric`
 - `Point3`: part of `CatmullClark`, `ImplicitSurface`, `LoopSubdivision`, `MarchingCubes`, `QuadMesh`, `TriangleMesh`, `TriangleSurface`
+- `ProductMetric`: answers `IRiemannianMetric`; takes `IManifold`, `ISmoothFunction`, `ISmoothNumber`; built from `SmoothFormula`; part of `SchwarzschildMetric`, `StaticSpacetimes`
 - `QuadMesh`: built from `Point3`; part of `CatmullClark`
 - `RandersFinslerMetric`: answers `IFinslerMetric`
-- `RiemannianCurvature`: takes `IRiemannianMetric`; built from `LinearSystem`; part of `SpacetimeLaws`
-- `RiemannianFinslerMetric`: answers `IFinslerMetric`; takes `IRiemannianMetric`
-- `RoundSphereMetric`: answers `IRiemannianMetric`; built from `EuclideanManifold`
+- `RiemannianCurvature`: takes `IManifold`; built from `MetricAtPoint`, `RealNumber`; part of `SpacetimeLaws`
+- `RiemannianFinslerMetric`: answers `IFinslerMetric`; takes `IRiemannianMetric`; built from `MetricReadings`
+- `RoundSphereMetric`: answers `IRiemannianMetric`; takes `ISmoothNumber`; part of `SchwarzschildMetric`
 - `TriangleMesh`: built from `Point3`; part of `LoopSubdivision`
 - `TriangleSurface`: built from `Point3`; part of `MarchingCubes`
 
@@ -1937,19 +1958,19 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 
 - `FiniteBitSheaf`: answers `ISheaf`
 - `FiniteTopology`
-- `FrameLaws`: takes `IFrame`
+- `FrameLaws`: takes `IFrame`; built from `Subsequences`
 - `IFrame`: refines `ICompleteLattice`
 - `IPresheaf`
 - `ISheaf`: refines `IPresheaf`
 - `PowerSetFrame`: answers `IFrame`
-- `SheafAndLocaleLaws`: takes `IFrame`, `ISheaf`
+- `SheafAndLocaleLaws`: takes `IFrame`, `ISheaf`; built from `Subsequences`
 
 ## Relations/Spaces/Packings
 
 [Relations/Spaces/Packings](../../../DSAExperimentation/Relations/Spaces/Packings)
 
 - `FloorplanAnnealing`: built from `SequencePair`, `SimulatedAnnealing`
-- `SequencePair`: part of `FloorplanAnnealing`
+- `SequencePair`: built from `Permutation`; part of `FloorplanAnnealing`
 - `SlicingNode`
 
 ## Relations/Structures
@@ -1985,7 +2006,7 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 - `FirstOrderTheorems`
 - `ForAllFormula`: answers `IFormula`; takes `IStructure`
 - `ForallConcept`: answers `INamedTerm`; built from `Concept`; part of `Concept`
-- `ForcingPoset`: part of `ForcingRelation`
+- `ForcingPoset`: built from `ArrayWeights`, `RelationLaws`; part of `ForcingRelation`
 - `ForcingRelation`: built from `BooleanFormula`, `ForcingPoset`
 - `FreeLogic`
 - `IFormula`

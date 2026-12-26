@@ -102,29 +102,34 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 - `IBimodule`
 - `IModule`: refines `IAbelianGroup`
 - `IVectorSpace`: refines `IModule`
-- `MatrixRingBimodule`: answers `IBimodule`; takes `IPrimeModulus`; built from `JaggedWeights`, `PrimeField`, `RingSemiring`, `WeightedStep`
+- `MatrixRingBimodule`: answers `IBimodule`; takes `IPrimeModulus`; built from `AgainstEdges`, `JaggedWeights`, `PrimeField`, `RingSemiring`, `WeightedStep`
 - `MoritaEquivalence`: takes `IPrimeModulus`; built from `CommutingEquations`, `JaggedWeights`, `MatrixProduct`, `ModularLinearSystem`, `PrimeField`, `RingSemiring`, `TensorWeights`, `WrittenWeights`
+- `RingModule`: answers `IModule`; takes `ICommutativeRing`; part of `PolynomialValues`
 
 ## Operations/Modules/Algebras
 
 [Operations/Modules/Algebras](../../../DSAExperimentation/Operations/Modules/Algebras)
 
-- `C2HopfAlgebra`: answers `IHopfAlgebra`; built from `C2HopfElement`, `C2HopfTensor`
-- `C2HopfElement`: part of `C2HopfAlgebra`
-- `C2HopfTensor`: part of `C2HopfAlgebra`
+- `CliffordAlgebra`: takes `ICommutativeRing`; built from `FreeModule`
 - `ComplexNumbersCStar`: answers `ICStarAlgebra`; built from `Complex`
 - `ComplexPair`: built from `Complex`; part of `ComplexPairCStar`
 - `ComplexPairCStar`: answers `IVonNeumannAlgebra`; built from `ComplexPair`, `Complex`
-- `FiniteCliffordAlgebra`: takes `IField`
 - `HochschildCohomology`: takes `IField`; built from `CheckedInteger`, `FieldElimination`, `MultiplicativeMonoid`, `RepeatedCombination`
 - `ICStarAlgebra`: refines `IRing`
-- `IGroupAlgebra`
-- `IHopfAlgebra`: refines `IMonoid`
+- `IHopfAlgebra`: refines `IRing`
 - `IVonNeumannAlgebra`: refines `ICStarAlgebra`
 - `QuantumIntegers`
-- `SymmetricGroupThreeAlgebra`: answers `IGroupAlgebra`, `IRing`; takes `IField`; built from `Permutation`, `SymmetricGroupThreeElement`
-- `SymmetricGroupThreeElement`: part of `SymmetricGroupThreeAlgebra`
 - `TruncatedPolynomials`: takes `IField`
+
+## Operations/Modules/Free
+
+[Operations/Modules/Free](../../../DSAExperimentation/Operations/Modules/Free)
+
+- `CommutativeMonoidAlgebra`: answers `ICommutativeRing`; takes `ICommutativeMonoid`; built from `MonoidAlgebra`; part of `OrderedRingMachine`
+- `FormalSum`: part of `FreeModule`, `GroebnerBasis`, `GroupAlgebra`, `JonesPolynomial`, `LieOperad`, `LinearOperad`, `MassActionEquilibrium`, `MonoidAlgebra`, `OperadAlgebras`, `OperationSum`, `PolynomialValues`, `SullivanAlgebra` and 3 more
+- `FreeModule`: answers `IModule`; takes `ICommutativeRing`; built from `FormalSum`; part of `CliffordAlgebra`, `GroebnerBasis`, `GroupAlgebra`, `JonesPolynomial`, `LinearOperad`, `MassActionEquilibrium`, `MonoidAlgebra`, `OrderedRingMachine`, `PolynomialValues`, `SullivanAlgebra`, `SullivanMinimalModels`
+- `GroupAlgebra`: answers `IHopfAlgebra`; takes `ICommutativeRing`; built from `FormalSum`, `FreeModule`, `MonoidAlgebra`; part of `JonesPolynomial`
+- `MonoidAlgebra`: answers `IRing`; takes `ICommutativeRing`; built from `FormalSum`, `FreeModule`; part of `CommutativeMonoidAlgebra`, `GroupAlgebra`
 
 ## Operations/Modules/LieAlgebras
 
@@ -168,15 +173,15 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 - `Maximum`: answers `ICommutativeMonoid`, `IIdempotentMonoid`; part of `RangeAssignMaxOperation`
 - `Minimum`: answers `ICommutativeMonoid`, `IIdempotentMonoid`; part of `PreOrderLowestCommonAncestor`
 - `Multiplication`: answers `ICommutativeMonoid`; part of `EnglishNumberNames`
-- `RepeatedCombination`: takes `IBinaryOperation`, `IRoundedMonoid`; part of `EllipticCurve`, `EnglishNumberNames`, `FiniteFourier`, `HochschildCohomology`, `ModularPower`, `RingInteger`
+- `RepeatedCombination`: takes `IBinaryOperation`, `IRoundedMonoid`; part of `EllipticCurve`, `EnglishNumberNames`, `FiniteFourier`, `HochschildCohomology`, `ModularPower`, `Monomial`, `RingInteger`
 - `SeparationAlgebra`
 
 ## Operations/Monoids/Groups
 
 [Operations/Monoids/Groups](../../../DSAExperimentation/Operations/Monoids/Groups)
 
-- `Addition`: answers `IIntegerModule`; part of `CalendarMonths`, `FenwickOrderStatisticSet`
-- `BitwiseXor`: answers `IAbelianGroup`; part of `NimPlay`, `OctalGrundyTable`, `TakeAndBreakGrundyTable`
+- `Addition`: answers `IIntegerModule`; part of `CalendarMonths`, `FenwickOrderStatisticSet`, `JonesPolynomial`
+- `BitwiseXor`: answers `IAbelianGroup`; part of `HeapGrundyTable`, `NimPlay`, `TakeAndBreakHeapMoves`
 - `DirectProduct`: answers `IAbelianGroup`; takes `IGroup`; part of `RangeFenwickTree`
 - `FiniteGroup`: part of `CrystallographicGroupModel`, `ShortExactSequence`
 - `GrothendieckGroup`: answers `IAbelianGroup`, `IGrothendieckGroup`; takes `ICommutativeMonoid`, `IGroup`
@@ -220,16 +225,17 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 - `LawvereModels`: takes `ILawvereTheory`; built from `LawvereEquation`, `LawvereModel`, `LawvereOperation`, `LawvereTerm`
 - `LawvereOperation`: part of `GroupTheory`, `LawvereModels`, `MonoidTheory`
 - `LawvereTerm`: built from `OperationTerm`, `VariableTerm`; part of `GroupTheory`, `LawvereEquation`, `LawvereModels`, `MonoidTheory`, `OperationTerm`, `VariableTerm`
-- `LieOperad`: answers `IOperad`; built from `AssociativeOperad`, `OperadInputs`, `Permutation`, `WordCombination`
+- `LieOperad`: answers `IOperad`; built from `AssociativeOperad`, `CheckedInteger`, `FormalSum`, `LinearOperad`, `OperationSum`, `Permutation`
+- `LinearOperad`: answers `IOperad`; takes `ICommutativeRing`; built from `FormalSum`, `FreeModule`, `OperadInputs`, `OperationSum`, `Permutation`; part of `LieOperad`
 - `MonoidTheory`: answers `ILawvereTheory`; built from `LawvereEquation`, `LawvereOperation`, `LawvereTerm`
-- `OperadAlgebras`: takes `IField`; built from `MatrixLieAlgebra`, `Permutation`, `WordCombination`
+- `OperadAlgebras`: takes `IField`; built from `FormalSum`, `MatrixLieAlgebra`, `OperationSum`, `Permutation`, `RingInteger`
 - `OperadInput`: built from `OperadTree`; part of `FreeOperad`
-- `OperadInputs`: part of `AssociativeOperad`, `CommutativeOperad`, `FreeOperad`, `LieOperad`
+- `OperadInputs`: part of `AssociativeOperad`, `CommutativeOperad`, `FreeOperad`, `LinearOperad`
 - `OperadNode`: built from `OperadTree`; part of `FreeOperad`
 - `OperadTree`: part of `FreeOperad`, `OperadInput`, `OperadNode`
+- `OperationSum`: built from `FormalSum`; part of `LieOperad`, `LinearOperad`, `OperadAlgebras`
 - `OperationTerm`: built from `LawvereTerm`; part of `LawvereTerm`
 - `VariableTerm`: built from `LawvereTerm`; part of `LawvereTerm`
-- `WordCombination`: built from `Permutation`; part of `LieOperad`, `OperadAlgebras`
 
 ## Operations/Semirings
 
@@ -240,7 +246,8 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 - `CheckedMinPlus`: answers `ICancellativeSemiring`, `ISelectiveSemiring`
 - `ExtendedMinPlus`: answers `ISelectiveSemiring`, `ISemiring`; built from `AffinelyExtendedReal`
 - `FloatingMinPlus`: answers `ISelectiveSemiring`; built from `RoundingError`
-- `FloatingPlusTimes`: answers `ILawfulArithmetic`; built from `RoundingError`; part of `BlahutArimoto`, `DenseMap`, `GraphLaplacian`, `KalmanFilter`, `MatrixDifferentialOperator`, `MolecularVibrations`, `RealMatrix`, `ReplicatorDynamics`, `SparseMatrix`, `StateSpaceModel`, `SymmetryAdaptedLinearCombination`, `TsirelsonBound`
+- `FloatingPlusTimes`: answers `ILawfulArithmetic`; built from `RoundingError`; part of `BlahutArimoto`, `DenseMap`, `GraphLaplacian`, `KalmanFilter`, `Modulation`, `MolecularVibrations`, `RealMatrix`, `ReplicatorDynamics`, `SparseMatrix`, `StateSpaceModel`, `SymmetryAdaptedLinearCombination`, `TsirelsonBound` and 2 more
+- `HornerRule`: takes `IRoundedSemiring`; part of `Modulation`, `Polynomial`, `TransferFunction`, `TropicalPolynomial`
 - `IArithmetic`: refines `ISemiringOperations`
 - `ICancellativeSemiring`: refines `ISemiring`
 - `IIdempotentSemiring`: refines `IRoundedSemiring`
@@ -261,7 +268,7 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 
 [Operations/Semirings/Rings](../../../DSAExperimentation/Operations/Semirings/Rings)
 
-- `CheckedInteger`: answers `IEuclideanRing`, `ITotalOrder`; part of `ExtendedEuclid`, `HochschildCohomology`, `QuadraticIntegerRing`
+- `CheckedInteger`: answers `IEuclideanRing`, `ITotalOrder`; part of `ExtendedEuclid`, `HochschildCohomology`, `JonesPolynomial`, `LieOperad`, `QuadraticIntegerRing`
 - `EuclideanAlgorithm`: takes `IEuclideanRing`; part of `ExtendedEuclid`, `Fraction`, `QuadraticIntegerRing`
 - `ExtendedEuclid`: built from `CheckedInteger`, `EuclideanAlgorithm`; part of `ModularInverse`, `ResidueRingLinearSystem`
 - `GaussianExtension`: answers `ICommutativeRing`; takes `IRing`; part of `SpecialUnitaryGroup`
@@ -269,9 +276,9 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 - `IEuclideanRing`: refines `ICommutativeRing`
 - `IRing`: refines `IAbelianGroup`
 - `IntegerArithmetic`: answers `ILawfulArithmetic`, `ISemiring`; takes `IEuclideanRing`; built from `RingInteger`
-- `MultiplicativeCommutativeMonoid`: answers `ICommutativeMonoid`; takes `ICommutativeRing`
+- `MultiplicativeCommutativeMonoid`: answers `ICommutativeMonoid`; takes `ICommutativeRing`; part of `PolynomialValues`
 - `MultiplicativeMonoid`: answers `IMonoid`; takes `IRing`; part of `FiniteFourier`, `HochschildCohomology`
-- `RingInteger`: takes `IRing`; built from `RepeatedCombination`; part of `IntegerArithmetic`, `Operations/Semirings/Rings/Fields/FieldArithmetic<TField, Element>`
+- `RingInteger`: takes `IRing`; built from `RepeatedCombination`; part of `IntegerArithmetic`, `OperadAlgebras`, `Operations/Semirings/Rings/Fields/FieldArithmetic<TField, Element>`
 - `RingSemiring`: answers `ISemiring`; takes `IRing`; part of `DerivedFunctors`, `FiniteFieldVectorCategory`, `MatrixLieAlgebra`, `MatrixRingBimodule`, `MatrixRing`, `MoritaEquivalence`, `StandardModel`
 
 ## Operations/Semirings/Rings/Fields
@@ -279,7 +286,7 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 [Operations/Semirings/Rings/Fields](../../../DSAExperimentation/Operations/Semirings/Rings/Fields)
 
 - `ComplexField`: answers `IField`; built from `Complex`; part of `StoneVonNeumann`
-- `Operations/Semirings/Rings/Fields/FieldArithmetic<TField, Element>`: answers `ILawfulArithmetic`, `ISemiring`; takes `IField`; built from `RingInteger`; part of `FiniteFourier`
+- `Operations/Semirings/Rings/Fields/FieldArithmetic<TField, Element>`: answers `ILawfulArithmetic`, `ISemiring`; takes `IField`; built from `RingInteger`; part of `FiniteFourier`, `Polynomial`
 - `IField`: refines `ICommutativeRing`
 - `MultiplicativeGroup`: answers `IAbelianGroup`; takes `IField`
 
@@ -296,20 +303,21 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 
 [Operations/Semirings/Rings/Polynomials](../../../DSAExperimentation/Operations/Semirings/Rings/Polynomials)
 
-- `GroebnerBasis`: takes `IPrimeModulus`; built from `ModularInverse`, `MultivariatePolynomial`, `PolynomialTerm`; part of `MassActionEquilibrium`
+- `GradedLexicographicMonomials`: answers `IMonomialOrder`; built from `LexicographicMonomials`, `Monomial`
+- `GroebnerBasis`: takes `IField`, `IMonomialOrder`; built from `FormalSum`, `FreeModule`, `Monomial`; part of `MassActionEquilibrium`
+- `IMonomialOrder`: refines `ITotalOrder`
 - `IUnivariatePolynomial`: takes `IField`
-- `LaurentPolynomial`: answers `ICommutativeRing`; part of `JonesPolynomial`
-- `MultivariatePolynomial`: takes `IPrimeModulus`; built from `LeastResidue`, `PolynomialTerm`; part of `GroebnerBasis`, `MassActionEquilibrium`
+- `LexicographicMonomials`: answers `IMonomialOrder`; built from `Monomial`; part of `GradedLexicographicMonomials`, `MassActionEquilibrium`
+- `Monomial`: answers `ICommutativeMonoid`; takes `IUnitalMagma`; built from `RepeatedCombination`; part of `GradedLexicographicMonomials`, `GroebnerBasis`, `HaltingPath`, `LexicographicMonomials`, `MassActionEquilibrium`, `OrderedRingMachine`, `PolynomialValues`
 - `PolynomialFactorization`: takes `IPrimeModulus`; built from `Polynomial`, `PrimeField`
 - `PolynomialRing`: answers `ICommutativeRing`; takes `IField`; built from `Polynomial`
 - `PolynomialRoots`: part of `RootLocus`, `TransferFunction`
-- `PolynomialTerm`: part of `GroebnerBasis`, `MassActionEquilibrium`, `MultivariatePolynomial`
-- `Polynomial`: answers `IUnivariatePolynomial`; takes `IField`; part of `PolynomialFactorization`, `PolynomialRing`
-- `RationalPolynomial`: answers `ICommutativeRing`; built from `Rational`; part of `HaltingPath`, `OrderedRingMachine`
+- `PolynomialValues`: takes `ICommutativeRing`; built from `FormalSum`, `FreeModule`, `Monomial`, `MultiplicativeCommutativeMonoid`, `RingModule`; part of `HaltingPath`, `OrderedRingMachine`
+- `Polynomial`: answers `IUnivariatePolynomial`; takes `IField`; built from `HornerRule`, `Operations/Semirings/Rings/Fields/FieldArithmetic<TField, Element>`; part of `PolynomialFactorization`, `PolynomialRing`
 - `RouthHurwitzCriterion`: built from `CommonIntegerMultiple`; part of `TransferFunction`
 - `SturmChain`: part of `OpenLoopResponse`
 - `TropicalCurve`
-- `TropicalPolynomial`: takes `ISelectiveSemiring`
+- `TropicalPolynomial`: takes `ISelectiveSemiring`; built from `HornerRule`
 
 ## Operations/Semirings/Rings/Residues
 
@@ -318,8 +326,8 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 - `IModulus`
 - `IPrimeModulus`: refines `IModulus`
 - `IWordWidth`
-- `ModularInverse`: takes `IPrimeModulus`; built from `ExtendedEuclid`, `LeastResidue`, `ModularPower`; part of `EllipticCurve`, `FactorialTable`, `GroebnerBasis`, `PrimeField`, `ResidueArithmetic`, `ResidueRingLinearSystem`
+- `ModularInverse`: takes `IPrimeModulus`; built from `ExtendedEuclid`, `LeastResidue`, `ModularPower`; part of `EllipticCurve`, `FactorialTable`, `PrimeField`, `ResidueArithmetic`, `ResidueRingLinearSystem`
 - `ModularPower`: built from `RepeatedCombination`; part of `ModularInverse`, `ShorReduction`, `ShorsAlgorithm`
-- `PrimeField`: answers `IField`; takes `IPrimeModulus`; built from `LeastResidue`, `ModularInverse`; part of `CobordismVectorTqft`, `FiniteFieldVectorCategory`, `HammingCode`, `MasseyAInfinityAlgebra`, `MatrixRingBimodule`, `MoritaEquivalence`, `PersistenceEngine`, `PolynomialFactorization`, `QuantifierProtocol`, `StringLieTwoAlgebra`
+- `PrimeField`: answers `IField`; takes `IPrimeModulus`; built from `LeastResidue`, `ModularInverse`; part of `CobordismVectorTqft`, `FiniteFieldVectorCategory`, `HammingCode`, `MassActionEquilibrium`, `MasseyAInfinityAlgebra`, `MatrixRingBimodule`, `MoritaEquivalence`, `PersistenceEngine`, `PolynomialFactorization`, `QuantifierProtocol`, `StringLieTwoAlgebra`
 - `WrappedInteger`: answers `ILawfulArithmetic`, `ISemiring`; takes `IWordWidth`
 

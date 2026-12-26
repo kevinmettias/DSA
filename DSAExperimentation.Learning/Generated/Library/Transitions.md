@@ -35,15 +35,15 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 - `ISmallestFreeAllocator`: refines `IAllocator`
 - `MarkSweepCollector`: built from `ModeledObjectGraph`
 - `ModeledObjectGraph`: built from `ReachableVertices`; part of `MarkSweepCollector`
-- `OrderedSmallestFreeAllocator`: answers `ISmallestFreeAllocator`; takes `IRemovableOrderedSet`
+- `OrderedSmallestFreeAllocator`: answers `ISmallestFreeAllocator`; takes `IRemovableOrderedSet`; built from `EmptyStart`
 - `PoolSegment`: part of `SegmentPool`
-- `QueueSmallestFreeAllocator`: answers `ISmallestFreeAllocator`; takes `IPriorityQueue`; built from `MinHeapOrder`
+- `QueueSmallestFreeAllocator`: answers `ISmallestFreeAllocator`; takes `IPriorityQueue`; built from `EmptyStart`, `MinHeapOrder`; part of `SmallestFreeAllocator`
 - `ReferenceCountingCollector`
 - `ScanSmallestFreeAllocator`: answers `ISmallestFreeAllocator`
 - `SegmentPool`: takes `IContiguousAllocator`; built from `PoolSegment`
 - `SegregatedFreeListAllocator`
-- `SizeIndexedBestFitAllocator`: answers `IBestFitContiguousAllocator`; takes `IOrderStatisticSet`
-- `SmallestFreeAllocator`: answers `ISmallestFreeAllocator`; built from `Heap`, `MinHeapOrder`
+- `SizeIndexedBestFitAllocator`: answers `IBestFitContiguousAllocator`; takes `IOrderStatisticSet`; built from `EmptyStart`
+- `SmallestFreeAllocator`: answers `ISmallestFreeAllocator`; built from `Heap`, `MinHeapOrder`, `QueueSmallestFreeAllocator`
 
 ## Transitions/Allocation/Arenas
 
@@ -70,7 +70,7 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 - `IFiniteFiltration`
 - `IMarkovChain`: takes `IRoundedSemiring`
 - `IMartingale`
-- `MarkovChains`: takes `IEdges`, `IMarkovChain`, `IRoundedSemiring`, `IWeightedSuccessors`; built from `DenseWeights`, `MatrixRow`, `WeightedStep`
+- `MarkovChains`: takes `IEdges`, `IMarkovChain`, `IRoundedSemiring`, `IWeightedSuccessors`; built from `AlongEdges`, `DenseWeights`, `MatrixRow`, `WeightedStep`
 - `Martingales`: takes `IFiniteFiltration`, `IMartingale`
 - `MetropolisHastings`: built from `Pcg32`, `UnitInterval`
 
@@ -103,10 +103,12 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 - `FewestMoves`: takes `IMovesLeft`, `ITransition`; part of `TwoPhaseCubeSolver`
 - `GameOutcome`: part of `IterativeDeepening`, `RetrogradeAnalysis`, `SolvedGame`
 - `GameTreeSearch`: takes `IAlternatingGame`, `ICutoffRule`, `IMoveOrdering`, `IStaticEvaluation`, `ITranspositionTable`; built from `DepthLimitedSearch`
+- `HeapGrundyTable`: takes `IHeapMoves`; built from `BitwiseXor`, `MinimumExcludant`; part of `OctalPlay`
 - `IAlternatingGame`: refines `ITransition`
 - `ICandidateMoves`
 - `ICutoffRule`
 - `IGameGraph`: refines `ITransition`
+- `IHeapMoves`
 - `IImpartialGame`: refines `ITransition`
 - `IMoveOrdering`
 - `IMovesLeft`
@@ -117,7 +119,7 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 - `ITransition`
 - `ITranspositionTable`
 - `IterativeDeepening`: takes `IGameGraph`; built from `ClockedGame`, `GameOutcome`, `Negamax`, `Relations/Graphs/Properties/HashVertexMap<TVertex, TValue>`, `SolvedGame`
-- `MinimumExcludant`: part of `OctalGrundyTable`, `SpragueGrundy`, `TakeAndBreakGrundyTable`
+- `MinimumExcludant`: part of `HeapGrundyTable`, `SpragueGrundy`
 - `MoveNumberOrder`: answers `IMoveOrdering`; part of `Negamax`
 - `Negamax`: takes `IAlternatingGame`, `IPropertyMap`, `IRecurrence`, `IStaticEvaluation`; built from `DepthLimitedSearch`, `Memoizer`, `MoveNumberOrder`, `NoCutoff`, `NoTranspositions`; part of `IterativeDeepening`
 - `NoCutoff`: answers `ICutoffRule`; part of `Negamax`
@@ -128,7 +130,7 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 - `PartizanOutcome`
 - `PropertyMapTranspositionTable`: answers `ITranspositionTable`; takes `IPropertyMap`; built from `TableEntry`
 - `RepeatedGame`
-- `ReplicatorDynamics`: built from `FloatingPlusTimes`, `JaggedWeights`, `WeightedStep`
+- `ReplicatorDynamics`: built from `AgainstEdges`, `FloatingPlusTimes`, `JaggedWeights`, `WeightedStep`
 - `RetrogradeAnalysis`: takes `IChildren`, `IGameGraph`, `IPredecessors`; built from `CompressedPredecessors`, `DenseRangeVertices`, `GameOutcome`, `ListChildren`, `NumberedMoveChildren`, `NumberedMoves`, `OffsetChildren`, `ReversedSuccessors`, `SolvedGame`
 - `ScaledGame`: answers `IAlternatingGame`; takes `ITransition`
 - `ScoreBound`: part of `TableEntry`
@@ -216,9 +218,9 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 [Transitions/Games/OctalGames](../../../DSAExperimentation/Transitions/Games/OctalGames)
 
 - `NimPlay`: built from `BitwiseXor`, `OctalMove`, `OctalOption`
-- `OctalGrundyTable`: takes `IOctalCode`; built from `BitwiseXor`, `MinimumExcludant`, `OctalGame`, `OctalOption`; part of `OctalPlay`
+- `OctalHeapMoves`: answers `IHeapMoves`; takes `IOctalCode`; built from `OctalGame`, `OctalOption`; part of `OctalPlay`
 - `OctalMisereSearch`: takes `IOctalCode`; built from `OctalGame`, `OctalMove`, `OctalOption`
-- `OctalPlay`: takes `IOctalCode`; built from `OctalGame`, `OctalGrundyTable`, `OctalMove`, `OctalOption`
+- `OctalPlay`: takes `IOctalCode`; built from `HeapGrundyTable`, `OctalGame`, `OctalHeapMoves`, `OctalMove`, `OctalOption`
 
 ## Transitions/Games/PositionalGames
 
@@ -243,7 +245,7 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 
 [Transitions/Games/TakeAndBreak](../../../DSAExperimentation/Transitions/Games/TakeAndBreak)
 
-- `TakeAndBreakGrundyTable`: takes `ITakeAndBreakRule`; built from `BitwiseXor`, `MinimumExcludant`, `TakeAndBreakOption`, `TakeAndBreak`
+- `TakeAndBreakHeapMoves`: answers `IHeapMoves`; takes `ITakeAndBreakRule`; built from `BitwiseXor`, `TakeAndBreakOption`, `TakeAndBreak`
 
 ## Transitions/Games/Tetris
 
@@ -294,7 +296,7 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 - `DeterministicReplay`: built from `ReplayCheckpoint`
 - `LockMode`: part of `TwoPhaseLockTable`
 - `MvccStore`
-- `NavigationHistory`: takes `ICursorSequence`
+- `NavigationHistory`: takes `ICursorSequence`; built from `EmptyStart`
 - `ReplayCheckpoint`: part of `DeterministicReplay`
 - `ScheduleOperation`: part of `Serializability`
 - `Serializability`: built from `DeadlockDetection`, `ScheduleOperation`
@@ -306,25 +308,28 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 [Transitions/LinearSystems](../../../DSAExperimentation/Transitions/LinearSystems)
 
 - `FrequencyResponse`: part of `OpenLoopResponse`
-- `KalmanFilter`: built from `ArrayWeights`, `CholeskyFactorization`, `FloatingPlusTimes`, `QuadraticRegulator`, `RealMatrix`, `WeightedStep`
+- `KalmanFilter`: built from `AgainstEdges`, `ArrayWeights`, `CholeskyFactorization`, `FloatingPlusTimes`, `QuadraticRegulator`, `RealMatrix`, `WeightedStep`
 - `OpenLoopResponse`: built from `CommonIntegerMultiple`, `FrequencyResponse`, `SturmChain`, `TransferFunction`
 - `QuadraticRegulator`: built from `CholeskyFactorization`, `LuFactorization`, `RealMatrix`, `SymmetricEigenbasis`; part of `KalmanFilter`
 - `RootLocus`: built from `PolynomialRoots`, `TransferFunction`
 - `SignalFlowGraph`
-- `StateSpaceModel`: built from `CommonIntegerMultiple`, `FloatingPlusTimes`, `JaggedWeights`, `MatrixExponential`, `RealMatrix`, `WeightedStep`
-- `TransferFunction`: built from `PolynomialRoots`, `RouthHurwitzCriterion`; part of `OpenLoopResponse`, `RootLocus`
+- `StateSpaceModel`: built from `AgainstEdges`, `CommonIntegerMultiple`, `FloatingPlusTimes`, `JaggedWeights`, `MatrixExponential`, `RealMatrix`, `TransposedWeights`, `WeightedStep`, `WrittenWeights`
+- `TransferFunction`: built from `FloatingPlusTimes`, `HornerRule`, `PolynomialRoots`, `RouthHurwitzCriterion`; part of `OpenLoopResponse`, `RootLocus`
 
 ## Transitions/Machines
 
 [Transitions/Machines](../../../DSAExperimentation/Transitions/Machines)
 
-- `ArithmeticalClass`: answers `IPartialOrder`; built from `ArithmeticalKind`; part of `QuantifierPrefix`
-- `ArithmeticalKind`: part of `ArithmeticalClass`
+- `AlternationClass`: answers `IPartialOrder`; takes `IAlternationBase`; built from `AlternationKind`; part of `ArithmeticalHierarchy`, `PolynomialHierarchy`, `QuantifierPrefix`
+- `AlternationKind`: part of `AlternationClass`
+- `ArithmeticalHierarchy`: built from `AlternationClass`, `DecidableRelations`; part of `QuantifierPrefix`
+- `DecidableRelations`: answers `IAlternationBase`; part of `ArithmeticalHierarchy`, `QuantifierPrefix`
 - `DefinabilityLevel`
 - `DefinabilityOrder`: answers `IPartialOrder`
 - `Diagonalization`: part of `UndecidabilityModels`
 - `FiniteDescriptionMachine`
-- `HaltingPath`: built from `RationalPolynomial`, `Rational`; part of `OrderedRingMachine`
+- `HaltingPath`: built from `FormalSum`, `Monomial`, `PolynomialValues`, `Rational`; part of `OrderedRingMachine`
+- `IAlternationBase`
 - `IOracleMachine`: refines `ITuringMachine`
 - `ITuringMachine`
 - `InfiniteTimeMachine`: takes `ITuringMachine`; built from `InfiniteTimeRun`, `OrdinalCnF`, `TuringTransition`
@@ -333,9 +338,9 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 - `OracleDecisionTree`: built from `OracleLeaf`, `OracleQuery`; part of `OracleLeaf`, `OracleQuery`
 - `OracleLeaf`: built from `OracleDecisionTree`; part of `OracleDecisionTree`
 - `OracleQuery`: built from `OracleDecisionTree`; part of `OracleDecisionTree`
-- `OrderedRingMachine`: takes `ICommutativeRing`; built from `HaltingPath`, `RationalPolynomial`, `Rational`, `RingInstruction`
+- `OrderedRingMachine`: takes `ICommutativeRing`; built from `CommutativeMonoidAlgebra`, `FormalSum`, `FreeModule`, `HaltingPath`, `Monomial`, `PolynomialValues`, `Rational`, `RingInstruction`
 - `PostCorrespondence`: takes `ITuringMachine`; built from `PushdownAutomaton`, `PushdownTransition`, `TuringTransition`
-- `QuantifierPrefix`: built from `ArithmeticalClass`
+- `QuantifierPrefix`: built from `AlternationClass`, `ArithmeticalHierarchy`, `DecidableRelations`
 - `RiceReduction`: takes `ITuringMachine`; built from `TuringMachineRun`, `TuringMachineSimulator`
 - `RingInstruction`: built from `Rational`; part of `OrderedRingMachine`
 - `TuringDegree`: answers `IPartialOrder`
@@ -359,8 +364,8 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 - `IDecisionProblem`
 - `IReduction`
 - `KnownComplexityInclusions`: built from `StandardComplexityClass`
-- `PolynomialHierarchyClass`: answers `IPartialOrder`; built from `PolynomialKind`
-- `PolynomialKind`: part of `PolynomialHierarchyClass`
+- `PolynomialHierarchy`: built from `AlternationClass`, `PolynomialTimeRelations`
+- `PolynomialTimeRelations`: answers `IAlternationBase`; part of `PolynomialHierarchy`
 - `ProblemReduction`: built from `ComplexityClass`; part of `ReductionCategory`
 - `QuantifiedClauses`: part of `QuantifierProtocol`
 - `RandomizedDecider`: built from `Rational`
@@ -377,7 +382,7 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 
 - `HalvingLearner`
 - `LineKServers`
-- `ListUpdateAlgorithms`
+- `ListUpdateAlgorithms`: built from `InversionCountParity`
 - `MultiplicativeWeights`
 - `Secretary`
 - `SkiRental`
@@ -394,7 +399,7 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 - `ColoringProver`: answers `IColoringProver`; built from `ColorOpening`, `ColoringInteractiveProof`, `SplitMix64`; part of `ColoringInteractiveProof`
 - `GraphIsomorphismRound`: part of `GraphIsomorphismTranscript`, `GraphIsomorphismZeroKnowledge`
 - `GraphIsomorphismTranscript`: built from `GraphIsomorphismRound`; part of `GraphIsomorphismZeroKnowledge`
-- `GraphIsomorphismZeroKnowledge`: built from `GraphIsomorphismRound`, `GraphIsomorphismTranscript`, `SplitMix64`
+- `GraphIsomorphismZeroKnowledge`: built from `GraphIsomorphismRound`, `GraphIsomorphismTranscript`, `Permutation`, `SplitMix64`
 - `IColoringProver`
 - `ICommittedColoring`
 - `PcpVerifier`: built from `SplitMix64`
@@ -420,7 +425,7 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 - `RateLimiterMessages`
 - `RunningTotalRingLimiter`: answers `ISlidingWindowLimiter`; built from `ForwardTime`, `LeastResidue`
 - `SlidingWindowLimiter`: answers `ISlidingWindowLimiter`; built from `ForwardTime`, `LeastResidue`
-- `SlidingWindowLogLimiter`: answers `ISlidingWindowLimiter`; takes `IBoundedQueue`; built from `ForwardTime`
+- `SlidingWindowLogLimiter`: answers `ISlidingWindowLimiter`; takes `IBoundedQueue`; built from `EmptyStart`, `ForwardTime`
 - `TokenBucketLimiter`: answers `ITokenBucketLimiter`; built from `ForwardTime`
 
 ## Transitions/Retention/Caches
@@ -431,6 +436,7 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 - `AdmitOnSecondOffer`: answers `IAdmissionPolicy`
 - `AdmitUpTo`: answers `IAdmissionPolicy`
 - `ArcEvictionPolicy`: answers `IVictimSequence`; built from `KeyedSegments`
+- `Arrival`: answers `IUseRanking`
 - `CacheConstants`
 - `CacheReadings`: takes `ICache`; built from `HashMap`, `Relations/Graphs/Acyclic/Forests/Trees/Binary/Search/Balanced/AvlTree<TValue>`
 - `ClockEvictionPolicy`: answers `IVictimSequence`; built from `KeyedSegments`, `Set`
@@ -440,8 +446,10 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 - `ICache`
 - `IEntryWeight`
 - `IEvictionPolicy`
+- `IUseRanking`
 - `IVictimPreview`: refines `IVictimSequence`
 - `IVictimSequence`: refines `IEvictionPolicy`
+- `LastUse`: answers `IUseRanking`
 - `LfuCache`: answers `ICache`; built from `DoublyLinkedListNode`, `DoublyLinkedList`, `HashMap`, `LinkedNode`
 - `LfuEvictionPolicy`: answers `IVictimSequence`; built from `DoublyLinkedListNode`, `DoublyLinkedList`, `HashMap`, `LinkedNode`
 - `LirsEvictionPolicy`: answers `IVictimSequence`; built from `KeyedSegments`, `Set`
@@ -451,16 +459,15 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 - `PagingAlgorithms`
 - `PolicyCache`: answers `ICache`; takes `IEvictionPolicy`; built from `HashMap`
 - `RandomEvictionPolicy`: answers `IVictimSequence`; built from `HashMap`
-- `RankedLfuPolicy`: answers `IVictimSequence`; takes `IRemovableOrderedSet`
+- `RankedEvictionPolicy`: answers `IVictimSequence`; takes `IRemovableOrderedSet`, `IUseRanking`; built from `EmptyStart`
 - `S3FifoEvictionPolicy`: answers `IVictimSequence`; built from `HashMap`, `KeyedSegments`
-- `ScanLfuCache`: answers `ICache`
-- `ScanLruCache`: answers `ICache`
+- `ScanCache`: answers `ICache`; takes `IUseRanking`
 - `SegmentedLruEvictionPolicy`: answers `IVictimPreview`; built from `KeyedSegments`
-- `StampedLruPolicy`: answers `IVictimSequence`; takes `IRemovableOrderedSet`
 - `TwoQueueEvictionPolicy`: answers `IVictimSequence`; built from `KeyedSegments`
 - `UnitWeight`: answers `IEntryWeight`
+- `UseCount`: answers `IUseRanking`
 - `WeighedCache`: takes `IAdmissionPolicy`, `IEntryWeight`, `IVictimSequence`; built from `HashMap`
-- `WindowTinyLfuEvictionPolicy`: answers `IVictimSequence`; takes `IVictimPreview`; built from `CountMinSketch`, `KeyedSegments`
+- `WindowTinyLfuEvictionPolicy`: answers `IVictimSequence`; takes `IVictimPreview`; built from `FrequencySketch`, `KeyedSegments`, `LeastOfRows`
 
 ## Transitions/Retention/Expiry
 
@@ -472,9 +479,9 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 - `ExpiryTimes`: part of `ExpiringSet`, `IndexedExpirySet`, `ScanExpiringSet`, `TimedEntries`
 - `IExpiringSet`
 - `IdleCache`: built from `DeadlineQueue`, `TimedEntries`
-- `IndexedExpirySet`: answers `IExpiringSet`; takes `IIndexedPriorityQueue`; built from `ExpiryTimes`, `ForwardTime`, `MinHeapOrder`
+- `IndexedExpirySet`: answers `IExpiringSet`; takes `IIndexedPriorityQueue`; built from `EmptyStart`, `ExpiryTimes`, `ForwardTime`, `MinHeapOrder`
 - `LeaseSet`: built from `TtlCache`
-- `QueueExpirySet`: answers `IExpiringSet`; takes `IDeadlineQueue`; built from `TimedEntries`
+- `QueueExpirySet`: answers `IExpiringSet`; takes `IDeadlineQueue`; built from `EmptyStart`, `TimedEntries`
 - `ScanExpiringSet`: answers `IExpiringSet`; built from `ExpiryTimes`, `ForwardTime`
 - `TimedEntries`: takes `IDeadlineQueue`; built from `ExpiryTimes`, `HashMap`; part of `IdleCache`, `QueueExpirySet`, `TtlCache`
 - `TtlCache`: built from `DeadlineQueue`, `TimedEntries`; part of `LeaseSet`, `TtlSet`
@@ -486,7 +493,7 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 
 - `IReviewRule`
 - `LeitnerBoxes`: answers `IReviewRule`
-- `ReviewQueue`: takes `IDeadlineQueue`, `IReviewRule`; built from `HashMap`
+- `ReviewQueue`: takes `IDeadlineQueue`, `IReviewRule`; built from `EmptyStart`, `HashMap`
 - `SuperMemoTwo`: answers `IReviewRule`; built from `SuperMemoTwoMemory`
 - `SuperMemoTwoMemory`: part of `SuperMemoTwo`
 
@@ -500,7 +507,7 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 - `DeadlineQueue`: answers `IDeadlineQueue`; built from `DeadlineEntry`, `DeadlineOrder`, `Heap`, `PriorityDeadlineQueue`; part of `IdleCache`, `TtlCache`
 - `DeadlineReadings`: takes `IDeadlineQueue`
 - `IDeadlineQueue`
-- `PriorityDeadlineQueue`: answers `IDeadlineQueue`; takes `IPriorityQueue`; built from `DeadlineEntry`, `DeadlineOrder`, `ForwardTime`; part of `DeadlineQueue`
+- `PriorityDeadlineQueue`: answers `IDeadlineQueue`; takes `IPriorityQueue`; built from `DeadlineEntry`, `DeadlineOrder`, `EmptyStart`, `ForwardTime`; part of `DeadlineQueue`
 - `ScanDeadlineQueue`: answers `IDeadlineQueue`; built from `ForwardTime`
 
 ## Transitions/VectorFields
@@ -518,7 +525,7 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 - `LyapunovFunction`
 - `MapField`: answers `ITimeVaryingField`; takes `ILinearMap`
 - `MassActionField`: answers `ITimeVaryingField`; built from `SignedIncidence`; part of `RateNetworks`
-- `MatrixDifferentialOperator`: answers `IDifferentialOperator`; built from `FloatingPlusTimes`, `JaggedWeights`, `WeightedStep`
+- `MatrixDifferentialOperator`: answers `IDifferentialOperator`; built from `AgainstEdges`, `FloatingPlusTimes`, `JaggedWeights`, `WeightedStep`
 - `Trajectory`: part of `AdaptiveSteps`, `EvenSteps`, `ImplicitSteps`
 - `VelocityRule`: part of `FieldOf`
 

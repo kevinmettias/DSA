@@ -225,7 +225,7 @@ Evidence class: `DSAExperimentation.Benchmarks.StrategySwaps.FoldMaintenanceBenc
 
 Specialization records:
 - [DAG fold](../Concepts/DagFold.md) to [Maintained fold](../Concepts/MaintainedFold.md) — alternative implementation
-- [Maintained fold](../Concepts/MaintainedFold.md) to [Range aggregation](../Concepts/RangeAggregation.md) — refinement
+- [Range aggregation](../Concepts/RangeAggregation.md) to [Maintained fold](../Concepts/MaintainedFold.md) — composition
 
 Declared experiment families:
 - `DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations` — benchmark `FoldMaintenanceBenchmarks`

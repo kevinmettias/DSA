@@ -12,10 +12,10 @@ Only a test that puts another part in its place shows that.
 
 Each [specialization record](../Specializations/README.md), with the shortest way from one side's code to the other's.
 
-- The special one is built from the general one: 10
+- The special one is built from the general one: 11
 - The general one is built from the special one: 2
 - Both are built from one part: 9
-- Written apart: 1
+- Written apart: 0
 
 ### The special one is built from the general one
 
@@ -27,6 +27,7 @@ Each [specialization record](../Specializations/README.md), with the shortest wa
 - [Memoized recurrence](../Concepts/MemoizedRecurrence.md) to [Bounded optimization](../Concepts/BoundedOptimization.md) (alternative implementation): `ExhaustiveSearch` → `Memoizer`
 - [Memoized recurrence](../Concepts/MemoizedRecurrence.md) to [Shortest-path relaxation](../Concepts/ShortestPathRelaxation.md) (alternative implementation): `ShortestWalk` → `Memoizer`
 - [Prefix key index](../Concepts/PrefixKeyIndex.md) to [Suffix text index](../Concepts/SuffixTextIndex.md) (refinement): `SuffixTrie` → `Relations/Graphs/Acyclic/Forests/Trees/Tries/Trie<TStore, TValue>`
+- [Range aggregation](../Concepts/RangeAggregation.md) to [Maintained fold](../Concepts/MaintainedFold.md) (composition): `KeepChildTree` → `BottomUpSegmentTree`
 - [Tree fold](../Concepts/TreeFold.md) to [Binary-tree fold](../Concepts/BinaryTreeFold.md) (refinement): `SlotTreeFold` → `TreeFold`
 - [Tree fold](../Concepts/TreeFold.md) to [Range aggregation](../Concepts/RangeAggregation.md) (composition): `Relations/Graphs/Acyclic/Forests/Trees/Binary/Segment/SegmentTree<Element, TOperation>` → `Relations/Graphs/Acyclic/Forests/Trees/Binary/Segment/SegmentTree<Element, TUpdate, TOperation, TAction>` → `BinaryCutFold`
 
@@ -44,12 +45,8 @@ Each [specialization record](../Specializations/README.md), with the shortest wa
 - [Graph fold](../Concepts/GraphFold.md) to [DAG fold](../Concepts/DagFold.md) (refinement): `DenseVertexMap`, `FoldIteration`, `FoldRecursion`, `FoldStack`, `NaturalChildOrder`, `Relations/Graphs/Properties/HashVertexMap<TVertex, TValue>`
 - [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) to [Answer search over an integer range](../Concepts/AnswerSearch.md) (refinement): `SearchRange`
 - [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) to [Lower bound over a sorted array](../Concepts/LowerBoundSearch.md) (refinement): `SearchRange`
-- [Priority queue](../Concepts/PriorityQueue.md) to [Binary heap](../Concepts/BinaryHeap.md) (representation): `QueueWorkspace`
+- [Priority queue](../Concepts/PriorityQueue.md) to [Binary heap](../Concepts/BinaryHeap.md) (representation): `EmptyStart`, `QueueWorkspace`
 - [Range aggregation](../Concepts/RangeAggregation.md) to [Prefix difference](../Concepts/PrefixDifference.md) (refinement): `RangeBounds`
-
-### Written apart
-
-- [Maintained fold](../Concepts/MaintainedFold.md) to [Range aggregation](../Concepts/RangeAggregation.md) (refinement)
 
 ## The answers to one contract
 
@@ -58,7 +55,7 @@ in their own code. One of these is *together* with the others when it is built f
 another is built from too, and *apart* when it shares nothing. Apart is right where the ways are different ones. It is
 also what a copied loop looks like, so this is where to look for one.
 
-67 families: 104 types together, 108 apart.
+67 families: 99 types together, 111 apart.
 
 - `IWindowAggregate` (`IWindowAggregate<·>`): 0 together, 5 apart; apart `BoundedMonotonicWindow`, `HeapWindow`, `MonotonicDeque`, `ScanWindow`, `TwoStackWindow`
 - `ISuccessors` (`ISuccessors<int, OffsetChildren>`): 0 together, 5 apart; shared `FenwickForestLayout`; apart `AdjacencyArraySuccessors`, `CompressedSuccessors`, `HeapArraySuccessors`, `ParentArraySuccessors`, `SortedEdgeSuccessors`
@@ -89,25 +86,27 @@ also what a copied loop looks like, so this is where to look for one.
 - `IRegularLanguage` (`IRegularLanguage`): 2 together, 2 apart; shared `RegexNode`; apart `Dfa`, `Nfa`
 - `IFoldAlgebra` (`IFoldAlgebra<·, int>`): 0 together, 2 apart; apart `HeightAlgebra`, `SizeAlgebra`
 - `IChildren` (`IChildren<int>`): 0 together, 2 apart; apart `BitRowChildren`, `BoundedTreeChildren`
+- `IStepDirection` (`IStepDirection`): 0 together, 2 apart; apart `AgainstEdges`, `AlongEdges`
 - `ILattice` (`ILattice<int>`): 0 together, 2 apart; apart `CylindricAlgebra2`, `PowerSetFrame`
 - `IMatroid` (`IMatroid<int>`): 0 together, 2 apart; apart `GraphicMatroid`, `VectorMatroid`
 - `ISimplicialSet` (`ISimplicialSet`): 0 together, 2 apart; apart `NerveSimplicialSet`, `OrderedComplexSimplicialSet`
 - `IPointSequence` (`IPointSequence`): 0 together, 2 apart; apart `HaltonPoints`, `PseudorandomPoints`
+- `IHeapMoves` (`IHeapMoves`): 0 together, 2 apart; apart `OctalHeapMoves`, `TakeAndBreakHeapMoves`
 - `IMoveOrdering` (`IMoveOrdering<·>`): 0 together, 2 apart; apart `CandidateOrdering`, `MoveNumberOrder`
 - `IForcedWin` (`IForcedWin<·>`): 0 together, 2 apart; apart `ContinuousThreats`, `WinAtOnce`
-- `ICache` (`ICache<·, ·>`): 0 together, 2 apart; shared `DoublyLinkedList`, `HashMap`; apart `ScanLfuCache`, `ScanLruCache`
 - `ITimeVaryingField` (`ITimeVaryingField`): 0 together, 2 apart; apart `MapField`, `MassActionField`
 - `IPointAssignRangeQuery` (`IPointAssignRangeQuery<·>`): 2 together, 1 apart; shared `RangeBounds`, `Relations/Graphs/Acyclic/Forests/Trees/Binary/Segment/SegmentTree<Element, TUpdate, TOperation, TAction>`; apart `FoldedRange`
-- `IRangeQuery` (`IRangeQuery<·>`): 10 together, 1 apart; shared `RangeBounds`, `Relations/Graphs/Acyclic/Forests/Trees/Binary/Segment/SegmentTree<Element, TUpdate, TOperation, TAction>`; apart `FoldedRange`
+- `IRangeQuery` (`IRangeQuery<·>`): 9 together, 1 apart; shared `RangeBounds`, `Relations/Graphs/Acyclic/Forests/Trees/Binary/Segment/SegmentTree<Element, TUpdate, TOperation, TAction>`; apart `FoldedRange`
 - `ICountingSubstringIndex` (`ICountingSubstringIndex`): 4 together, 1 apart; shared `SearchRange`, `SuffixArray`, `TrieWalk`; apart `SuffixAutomaton`
 - `IHeapMaintenance` (`IHeapMaintenance`): 3 together, 1 apart; shared `HeapChildren`; apart `WalkSift`
+- `IMembershipFilter` (`IMembershipFilter<·>`): 2 together, 1 apart; shared `ProbeSequence`; apart `CuckooFilter`
 - `IRemovableOrderedSet` (`IRemovableOrderedSet<·>`): 3 together, 1 apart; shared `LeftLeaningLinks`, `PriorityLinks`, `SearchTreeDescent`, `SearchTreeExtremes`, `SearchTreeRotator`; apart `SkipList`
-- `IPriorityQueue` (`IPriorityQueue<·, ·>`): 10 together, 1 apart; shared `HeapArrayIndex`, `HeapArray`, `HeapShape`, `MeldedTree`, `QueueWorkspace`; apart `BucketQueue`
+- `IPriorityQueue` (`IPriorityQueue<·, ·>`): 10 together, 1 apart; shared `EmptyStart`, `HeapArrayIndex`, `HeapArray`, `HeapShape`, `MeldedTree`, `QueueWorkspace`; apart `BucketQueue`
 - `IIndexedPriorityQueue` (`IIndexedPriorityQueue<·, ·, ·>`): 1 together, 1 apart; shared `KeyedEntries`; apart `OrderedSetAsIndexedQueue`
-- `ILinearMap` (`ILinearMap`): 2 together, 1 apart; shared `FloatingPlusTimes`, `MapShape`, `WeightedStep`; apart `ShiftedMap`
+- `ILinearMap` (`ILinearMap`): 2 together, 1 apart; shared `AgainstEdges`, `FloatingPlusTimes`, `MapShape`, `WeightedStep`; apart `ShiftedMap`
 - `IVictimSequence` (`IVictimSequence<·>`): 7 together, 1 apart; shared `DoublyLinkedList`, `HashMap`, `KeyedSegments`, `Set`; apart `FifoEvictionPolicy`
 - `IFeedbackRule` (`IFeedbackRule`): 2 together, 0 apart; shared `CodeSpace`
-- `IPointAddRangeQuery` (`IPointAddRangeQuery<·>`): 4 together, 0 apart; shared `RangeBounds`
+- `IPointAddRangeQuery` (`IPointAddRangeQuery<·>`): 3 together, 0 apart; shared `RangeBounds`
 - `IPointAddRectangleQuery` (`IPointAddRectangleQuery<·>`): 3 together, 0 apart; shared `MatrixShape`
 - `IRangeAddRangeQuery` (`IRangeAddRangeQuery<·>`): 3 together, 0 apart; shared `RangeBounds`
 - `IRectangleQuery` (`IRectangleQuery<·>`): 6 together, 0 apart; shared `MatrixShape`
@@ -118,12 +117,10 @@ also what a copied loop looks like, so this is where to look for one.
 - `IRegex` (`IRegex`): 2 together, 0 apart; shared `RegexNode`
 - `IMatching` (`IMatching`): 2 together, 0 apart; shared `AlternatingPaths`
 - `IOpenVertices` (`IOpenVertices<·, ·>`): 2 together, 0 apart; shared `ByPriorityOrder`
-- `IFrequencySketch` (`IFrequencySketch<·>`): 2 together, 0 apart; shared `StableHash`
-- `IMembershipFilter` (`IMembershipFilter<·>`): 3 together, 0 apart; shared `StableHash`
 - `IPointRectangleCounts` (`IPointRectangleCounts`): 2 together, 0 apart; shared `AxisBox`
-- `ILinearSolver` (`ILinearSolver`): 4 together, 0 apart; shared `Vectors`
+- `ILinearSolver` (`ILinearSolver`): 4 together, 0 apart; shared `RoundedArithmetic`, `TransposedWeights`, `TriangularSystem`, `Vectors`
 - `IPermutationCanonicalForm` (`IPermutationCanonicalForm`): 2 together, 0 apart; shared `PermutationCycles`
 - `IMoveOrdering` (`IMoveOrdering<BitboardPosition>`): 2 together, 0 apart; shared `RankSelect`
 - `ISlidingWindowLimiter` (`ISlidingWindowLimiter`): 3 together, 0 apart; shared `ForwardTime`, `LeastResidue`
-- `IExpiringSet` (`IExpiringSet<·>`): 3 together, 0 apart; shared `ExpiryTimes`, `ForwardTime`
+- `IExpiringSet` (`IExpiringSet<·>`): 3 together, 0 apart; shared `EmptyStart`, `ExpiryTimes`, `ForwardTime`
 - `IDeadlineQueue` (`IDeadlineQueue<·>`): 2 together, 0 apart; shared `DeadlineOrder`, `ForwardTime`

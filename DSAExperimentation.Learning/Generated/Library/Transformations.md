@@ -23,13 +23,13 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 
 [Transformations/Codes/Channels](../../../DSAExperimentation/Transformations/Codes/Channels)
 
-- `BlahutArimoto`: built from `ChannelCapacity`, `CommunicationChannels`, `FloatingPlusTimes`, `InformationMeasures`, `JaggedWeights`, `RateDistortionPoint`, `WeightedStep`
+- `BlahutArimoto`: built from `AgainstEdges`, `ChannelCapacity`, `CommunicationChannels`, `FloatingPlusTimes`, `InformationMeasures`, `JaggedWeights`, `RateDistortionPoint`, `WeightedStep`
 - `ChannelCapacity`: part of `BlahutArimoto`
 - `CommunicationChannels`: built from `UnitInterval`; part of `BlahutArimoto`
 - `ConstellationPoint`: part of `Modulation`
 - `Detection`
 - `MatchedFilter`
-- `Modulation`: built from `ConstellationPoint`
+- `Modulation`: built from `ConstellationPoint`, `FloatingPlusTimes`, `HornerRule`
 - `NetworkInformationModels`
 - `Ofdm`: built from `FastFourierTransform`
 - `RateDistortionPoint`: part of `BlahutArimoto`
@@ -62,19 +62,19 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 [Transformations/LinearMaps](../../../DSAExperimentation/Transformations/LinearMaps)
 
 - `CommutingEquations`: answers `IWeightMatrix`; takes `IRing`; part of `MoritaEquivalence`, `StoneVonNeumann`
-- `DenseMap`: answers `ILinearMap`; built from `ArrayWeights`, `DenseWeights`, `FloatingPlusTimes`, `MapShape`, `MatrixRow`, `WeightedStep`
-- `Freivalds`: built from `PlusTimes`, `WeightedStep`
+- `DenseMap`: answers `ILinearMap`; built from `AgainstEdges`, `ArrayWeights`, `DenseWeights`, `FloatingPlusTimes`, `MapShape`, `MatrixRow`, `WeightedStep`
+- `Freivalds`: built from `AgainstEdges`, `PlusTimes`, `WeightedStep`
 - `ILinearMap`
 - `ILinearSolver`
 - `IMatrixSize`
 - `MapShape`: part of `DenseMap`, `GridLaplacian`, `SparseMatrix`
-- `MatrixLieAlgebra`: takes `IField`; built from `FieldElimination`, `MatrixProduct`, `RingSemiring`, `StridedWeights`; part of `ClassicalMatrices`, `FiniteLieAlgebra`, `OperadAlgebras`, `SpecialOrthogonalGroup`, `SpecialUnitaryGroup`, `StandardModel`
-- `MatrixProduct`: takes `IRoundedSemiring`, `IWeightMatrix`; built from `ArrayWeights`, `DenseWeights`, `JaggedWeights`, `MatrixRow`, `StridedWeights`, `WeightedComposition`; part of `DerivedFunctors`, `FiniteFieldVectorCategory`, `KrausChannel`, `MatrixLieAlgebra`, `MatrixRing`, `MoritaEquivalence`, `QuantumInteractiveProof`, `RealMatrix`, `SingleQubitSynthesis`, `StoneVonNeumann`, `TransferMatrixCascade`
+- `MatrixLieAlgebra`: takes `IField`; built from `FieldElimination`, `MatrixProduct`, `RingSemiring`, `StridedWeights`, `TransposedWeights`, `WrittenWeights`; part of `ClassicalMatrices`, `FiniteLieAlgebra`, `OperadAlgebras`, `SpecialOrthogonalGroup`, `SpecialUnitaryGroup`, `StandardModel`
+- `MatrixProduct`: takes `IRoundedSemiring`, `IWeightMatrix`; built from `ArrayWeights`, `DenseWeights`, `JaggedWeights`, `MatrixRow`, `StridedWeights`, `WeightedComposition`; part of `DerivedFunctors`, `FiniteFieldVectorCategory`, `KrausChannel`, `MatrixLieAlgebra`, `MatrixRing`, `MetricAtPoint`, `MoritaEquivalence`, `QuantumInteractiveProof`, `RealMatrix`, `SingleQubitSynthesis`, `StoneVonNeumann`, `TransferMatrixCascade`
 - `MatrixRing`: answers `IRing`; takes `IGroup`, `IMatrixSize`; built from `MatrixProduct`, `RingSemiring`, `StridedWeights`
 - `RealForm`: answers `IWeightMatrix`; built from `Complex`; part of `ComplexElimination`, `MatrixRank`
-- `RealMatrix`: takes `ILinearSolver`; built from `FloatingPlusTimes`, `LuFactorization`, `MatrixProduct`; part of `DualLattice`, `HuckelHamiltonian`, `MatrixExponential`, `MolecularVibrations`, `OrthogonalGroup`, `PointGroupModels`, `ReactionBoundary`, `ScrewChain`, `Screw`, `SlaterDeterminant`, `SubstitutionModels`, `TightBinding` and 3 more
+- `RealMatrix`: takes `ILinearSolver`; built from `ArrayWeights`, `FloatingPlusTimes`, `LuFactorization`, `MatrixProduct`, `TransposedWeights`, `WrittenWeights`; part of `DualLattice`, `HuckelHamiltonian`, `MatrixExponential`, `MolecularVibrations`, `OrthogonalGroup`, `PointGroupModels`, `ReactionBoundary`, `ScrewChain`, `Screw`, `SlaterDeterminant`, `SubstitutionModels`, `TightBinding` and 3 more
 - `ShiftedMap`: answers `ILinearMap`; part of `ImplicitMapSteps`
-- `SparseMatrix`: answers `ILinearMap`; built from `FloatingPlusTimes`, `MapShape`, `WeightedComposition`, `WeightedStep`
+- `SparseMatrix`: answers `ILinearMap`; built from `AgainstEdges`, `FloatingPlusTimes`, `MapShape`, `WeightedComposition`, `WeightedStep`
 - `Vectors`: part of `CholeskyFactorization`, `ConjugateGradient`, `DiagonalSolver`, `KrylovBasis`, `LuFactorization`, `MinimalResidual`, `PrincipalComponents`, `QrFactorization`, `Residuals`, `SchurDecomposition`, `SingularValues`, `TridiagonalFactorization` and 1 more
 
 ## Transformations/LinearMaps/ChainComplexes
@@ -87,7 +87,7 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 - `ExteriorDgAlgebra2`: answers `IDifferentialGradedAlgebra`; takes `IField`
 - `FiniteChainHomology`: takes `IChainComplex`, `IPrimeModulus`; built from `ResidueRingLinearSystem`; part of `DerivedFunctors`, `SimplicialHomology`, `SimplicialSetHomology`
 - `FiniteCochainAlgebra`: built from `FieldElimination`, `Rational`; part of `SullivanMinimalModels`
-- `FreeResolution`: takes `IModulus`; part of `DerivedFunctors`
+- `FreeResolution`: takes `IModulus`; built from `JaggedWeights`, `TransposedWeights`, `WrittenWeights`; part of `DerivedFunctors`
 - `GradedOperations`: takes `IField`, `IGradedOperations`; built from `BoundedTuples`; part of `AInfinityLaws`, `LInfinityLaws`
 - `IAInfinityAlgebra`: refines `IGradedOperations`; takes `IField`
 - `IChainComplex`
@@ -100,9 +100,9 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 - `MinimalSullivanModel`: part of `SullivanMinimalModels`
 - `StrictAInfinityAlgebra`: answers `IAInfinityAlgebra`; takes `IDifferentialGradedAlgebra`, `IField`
 - `StringLieTwoAlgebra`: answers `ILInfinityAlgebra`; takes `IPrimeModulus`; built from `PrimeField`
-- `SullivanAlgebra`: built from `FieldElimination`, `Rational`, `SullivanGenerator`; part of `SullivanMinimalModels`
-- `SullivanGenerator`: built from `Rational`; part of `SullivanAlgebra`
-- `SullivanMinimalModels`: built from `FieldElimination`, `FiniteCochainAlgebra`, `MinimalSullivanModel`, `Rational`, `SullivanAlgebra`
+- `SullivanAlgebra`: built from `FieldElimination`, `FormalSum`, `FreeModule`, `Rational`, `SullivanGenerator`; part of `SullivanMinimalModels`
+- `SullivanGenerator`: built from `FormalSum`, `Rational`; part of `SullivanAlgebra`
+- `SullivanMinimalModels`: built from `FieldElimination`, `FiniteCochainAlgebra`, `FreeModule`, `MinimalSullivanModel`, `Rational`, `SullivanAlgebra`
 
 ## Transformations/LinearMaps/Channels
 
@@ -130,28 +130,31 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 - `FiniteElement1D`: built from `TridiagonalFactorization`
 - `FirstPivot`: answers `IPivotRule`; takes `IEliminationArithmetic`; part of `ExactLinearSystem`
 - `GaussianElimination`: takes `IEliminationArithmetic`, `IPivotRule`; built from `RowEchelon`; part of `ExactLinearSystem`, `LinearSystem`, `LuFactorization`, `MatrixRank`
+- `IDiagonal`
 - `IEliminationArithmetic`
 - `IElimination`
 - `IPivotRule`
 - `LargestPivot`: answers `IPivotRule`; part of `LinearSystem`, `LuFactorization`
 - `LargestRemainingPivot`: answers `IPivotRule`; part of `MatrixRank`
-- `LinearSystem`: built from `GaussianElimination`, `LargestPivot`, `RoundedArithmetic`, `RowEchelon`; part of `ComplexElimination`, `ExponentialFamily`, `RealElimination`, `RiemannianCurvature`, `ScrewChain`
+- `LinearSystem`: built from `GaussianElimination`, `JaggedWeights`, `LargestPivot`, `RoundedArithmetic`, `RowEchelon`, `TriangularSystem`; part of `ComplexElimination`, `ExponentialFamily`, `MetricAtPoint`, `RealElimination`, `ScrewChain`
 - `MatrixRank`: built from `Complex`, `GaussianElimination`, `JaggedWeights`, `LargestRemainingPivot`, `RealForm`, `RoundedArithmetic`, `RowEchelon`, `WrittenWeights`; part of `DiracIndexSpine`, `ReactionNetworkCrownLaws`, `StoneVonNeumann`, `ThermodynamicCrownLaws`
 - `ModularLinearSystem`: takes `IPrimeModulus`; built from `ExactLinearSystem`, `LeastResidue`, `ResidueArithmetic`; part of `MoritaEquivalence`
 - `RealElimination`: answers `IElimination`; built from `LinearSystem`; part of `QuadraticPlacement`
 - `ResidueArithmetic`: answers `IEliminationArithmetic`; takes `IPrimeModulus`; built from `ModularInverse`; part of `ModularLinearSystem`
 - `ResidueRingLinearSystem`: takes `IModulus`; built from `ExtendedEuclid`, `LeastResidue`, `ModularInverse`; part of `DerivedFunctors`, `FiniteChainHomology`
 - `RingDeterminant`: takes `ICommutativeRing`; part of `GeneralLinearGroup`, `SpecialLinearGroup`, `SpecialOrthogonalGroup`, `SpecialUnitaryGroup`
-- `RoundedArithmetic`: answers `IEliminationArithmetic`; part of `LinearSystem`, `LuFactorization`, `MatrixRank`
+- `RoundedArithmetic`: answers `IEliminationArithmetic`; part of `CholeskyFactorization`, `LinearSystem`, `LuFactorization`, `MatrixRank`, `MinimalResidual`, `QrFactorization`, `SchurDecomposition`
 - `RowEchelon`: part of `ExactLinearSystem`, `GaussianElimination`, `LinearSystem`, `LuFactorization`, `MatrixRank`
+- `TriangularSystem`: takes `IDiagonal`, `IEliminationArithmetic`, `IWeightMatrix`; part of `CholeskyFactorization`, `LinearSystem`, `LuFactorization`, `MinimalResidual`, `QrFactorization`, `SchurDecomposition`
+- `UnitDiagonal`: answers `IDiagonal`; part of `LuFactorization`
 
 ## Transformations/LinearMaps/Factorizations
 
 [Transformations/LinearMaps/Factorizations](../../../DSAExperimentation/Transformations/LinearMaps/Factorizations)
 
-- `CholeskyFactorization`: answers `ILinearSolver`; built from `Vectors`; part of `KalmanFilter`, `QuadraticRegulator`
-- `LuFactorization`: answers `ILinearSolver`; built from `GaussianElimination`, `LargestPivot`, `RoundedArithmetic`, `RowEchelon`, `Vectors`; part of `DualLattice`, `NewtonSystem`, `PadeApproximant`, `QuadraticRegulator`, `RealMatrix`
-- `QrFactorization`: built from `Vectors`; part of `SecondMomentEstimators`
+- `CholeskyFactorization`: answers `ILinearSolver`; built from `ArrayWeights`, `RoundedArithmetic`, `TransposedWeights`, `TriangularSystem`, `Vectors`; part of `KalmanFilter`, `QuadraticRegulator`
+- `LuFactorization`: answers `ILinearSolver`; built from `GaussianElimination`, `JaggedWeights`, `LargestPivot`, `RoundedArithmetic`, `RowEchelon`, `TransposedWeights`, `TriangularSystem`, `UnitDiagonal`, `Vectors`; part of `DualLattice`, `NewtonSystem`, `PadeApproximant`, `QuadraticRegulator`, `RealMatrix`
+- `QrFactorization`: built from `ArrayWeights`, `RoundedArithmetic`, `TriangularSystem`, `Vectors`; part of `SecondMomentEstimators`
 - `TridiagonalFactorization`: answers `ILinearSolver`; built from `Vectors`; part of `FiniteElement1D`, `SplineSlopes`
 
 ## Transformations/LinearMaps/Fourier
@@ -221,7 +224,7 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 - `IdentitySolver`: answers `ILinearSolver`; part of `ConjugateGradient`, `MinimalResidual`
 - `IterativeSolution`: part of `ImplicitMapSteps`, `Residuals`
 - `KrylovBasis`: takes `ILinearMap`; built from `Vectors`; part of `MinimalResidual`, `RitzPairs`
-- `MinimalResidual`: takes `ILinearMap`, `ILinearSolver`; built from `IdentitySolver`, `KrylovBasis`, `Residuals`, `Vectors`
+- `MinimalResidual`: takes `ILinearMap`, `ILinearSolver`; built from `IdentitySolver`, `KrylovBasis`, `Residuals`, `RoundedArithmetic`, `TriangularSystem`, `Vectors`
 - `Residuals`: takes `ILinearMap`, `ILinearSolver`; built from `IterativeSolution`, `Vectors`; part of `ConjugateGradient`, `MinimalResidual`
 - `RitzPair`: part of `RitzPairs`
 - `RitzPairs`: takes `ILinearMap`; built from `KrylovBasis`, `RitzPair`, `SchurDecomposition`
@@ -232,7 +235,7 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 
 - `HermitianSpectrum`: built from `Complex`, `SymmetricEigenbasis`; part of `DensityMatrixOperations`, `DensityMatrix`, `LocalHamiltonian`
 - `PrincipalComponents`: built from `SingularValues`, `Vectors`
-- `SchurDecomposition`: built from `Vectors`; part of `RitzPairs`, `SubshiftOfFiniteType`
+- `SchurDecomposition`: built from `ArrayWeights`, `RoundedArithmetic`, `TriangularSystem`, `Vectors`; part of `RitzPairs`, `SubshiftOfFiniteType`
 - `SingularValues`: built from `Vectors`; part of `PrincipalComponents`
 - `SymmetricEigenbasis`: built from `Vectors`; part of `AdversaryMethod`, `GraphLaplacian`, `HermitianSpectrum`, `HuckelHamiltonian`, `QuadraticRegulator`, `SecondMomentEstimators`, `SemidefiniteProgramming`, `StandingWaves`, `TightBinding`
 
@@ -285,7 +288,7 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 - `GeneratorStep`: part of `GeneratorWords`, `LayerWordSolver`
 - `GeneratorWords`: built from `GeneratorStep`, `Permutation`, `StabilizerChain`; part of `LayerWordSolver`
 - `IPermutationDegree`
-- `Permutation`: part of `AssociativeOperad`, `CharacterProjection`, `CommutativeOperad`, `CosetEnumeration`, `CosetTable`, `FaceMove`, `FreeOperad`, `RubiksCube`, `SlaterDeterminant`, `SlidingPuzzle`, `SymmetricGroupThreeAlgebra`, `SymmetryAdaptedLinearCombination` and 18 more
+- `Permutation`: part of `AssociativeOperad`, `CharacterProjection`, `CommutativeOperad`, `CosetEnumeration`, `CosetTable`, `FaceMove`, `FreeOperad`, `PentagoRules`, `RubiksCube`, `SlaterDeterminant`, `SlidingPuzzle`, `SymmetryAdaptedLinearCombination` and 23 more
 - `PermutationCycles`: built from `GreatestCommonDivisor`, `Permutation`; part of `ConjugatePermutationEquivalence`, `CycleCountParity`, `CycleIndex`, `CycleRelabellingCanonicalForm`, `CycleTypeCanonicalForm`, `SlaterDeterminant`, `SlidingPuzzle`
 - `StabilizerChain`: built from `Permutation`; part of `GeneratorWords`, `TwoPhaseCubeSolver`
 - `SymmetricGroup`: answers `IGroup`; takes `IPermutationDegree`; built from `Permutation`
@@ -303,7 +306,7 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 - `IPermutationCanonicalForm`
 - `IPermutationEquivalence`
 - `IPermutationParity`
-- `InversionCountParity`: answers `IPermutationParity`; built from `Permutation`
+- `InversionCountParity`: answers `IPermutationParity`; built from `Permutation`; part of `ListUpdateAlgorithms`
 - `SpeciesGeneratingFunctions`
 
 ## Transformations/RealFunctions
@@ -311,7 +314,7 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 [Transformations/RealFunctions](../../../DSAExperimentation/Transformations/RealFunctions)
 
 - `ContractionIteration`: part of `OverlappingGenerations`, `PopulationGeneticsModels`
-- `FiniteDifferences`: part of `EnvelopeCorollaries`, `NewtonSystem`
+- `FiniteDifferences`: part of `EnvelopeCorollaries`, `EnvelopeTheorem`, `NewtonSystem`
 
 ## Transformations/RealFunctions/Extrema
 
@@ -365,6 +368,16 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 - `RootEstimate`: part of `BracketedRoot`, `OverlappingGenerations`
 - `SystemRoot`: part of `ImplicitSteps`, `NewtonSystem`
 - `TangentStep`: answers `IBracketStep`; built from `RootBracket`
+
+## Transformations/RealFunctions/Smooth
+
+[Transformations/RealFunctions/Smooth](../../../DSAExperimentation/Transformations/RealFunctions/Smooth)
+
+- `ISmoothFunction`: takes `ISmoothNumber`
+- `PartialDerivative`: answers `ISmoothFunction`; takes `ISmoothNumber`; built from `DualNumber`; part of `EnvelopeTheorem`, `EulerLagrange`, `GaugeSpine`, `PoissonBracket`, `SmoothFunctions`, `SpacetimeLaws`, `U1Connection`, `U1FieldStrength`
+- `SmoothFormula`: answers `ISmoothFunction`; takes `ISmoothNumber`; built from `ArithmeticExpression`, `Evaluation`; part of `ProductMetric`, `SchwarzschildMetric`
+- `SmoothFunctions`: takes `ISmoothFunction`; built from `PartialDerivative`, `RealNumber`; part of `EnvelopeTheorem`, `EulerLagrange`, `GaugeSpine`, `PoissonBracket`, `SpacetimeLaws`, `U1Connection`, `U1FieldStrength`, `YangMills`
+- `SmoothSum`: answers `ISmoothFunction`; takes `ISmoothNumber`; part of `U1Connection`
 
 ## Transformations/Sorting
 

@@ -20,7 +20,7 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 
 [Recursion/BranchAndBound](../../../DSAExperimentation/Recursion/BranchAndBound)
 
-- `BranchAndBound`: takes `IBranchAndBoundRules`, `IPriorityQueue`; built from `BranchAndBoundResult`, `BranchAndBoundSteps`, `ByPriorityOrder`, `Heap`, `Incumbent`, `QueueWorkspace`
+- `BranchAndBound`: takes `IBranchAndBoundRules`, `IPriorityQueue`; built from `BranchAndBoundResult`, `BranchAndBoundSteps`, `ByPriorityOrder`, `EmptyStart`, `Heap`, `Incumbent`
 - `BranchAndBoundResult`: part of `BranchAndBound`, `ExhaustiveSearch`, `Incumbent`
 - `BranchAndBoundSteps`: answers `IBranchAndBoundRules`; part of `BranchAndBound`, `ExhaustiveSearch`
 - `ExhaustiveSearch`: takes `IBranchAndBoundRules`, `IRecurrence`; built from `BranchAndBoundResult`, `BranchAndBoundSteps`, `Incumbent`, `Memoizer`
