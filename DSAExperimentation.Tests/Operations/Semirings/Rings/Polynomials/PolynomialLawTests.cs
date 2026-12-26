@@ -18,42 +18,8 @@ public sealed class PolynomialLawTests
     ];
 
     [Fact]
-    public void PolynomialRing_HoldsTheCommutativeRingLaws()
-    {
-        foreach (var left in Sample)
-        {
-            Assert.Equal(left, PolynomialRing<PrimeField<ModulusSeven>>.Combine(left, PolynomialRing<PrimeField<ModulusSeven>>.Identity));
-            Assert.Equal(left, PolynomialRing<PrimeField<ModulusSeven>>.Multiply(left, PolynomialRing<PrimeField<ModulusSeven>>.One));
-            Assert.Equal(PolynomialRing<PrimeField<ModulusSeven>>.Identity, PolynomialRing<PrimeField<ModulusSeven>>.Combine(left, PolynomialRing<PrimeField<ModulusSeven>>.Invert(left)));
-
-            foreach (var right in Sample)
-            {
-                Assert.Equal(
-                    PolynomialRing<PrimeField<ModulusSeven>>.Combine(left, right),
-                    PolynomialRing<PrimeField<ModulusSeven>>.Combine(right, left));
-
-                foreach (var third in Sample)
-                {
-                    Assert.Equal(
-                        PolynomialRing<PrimeField<ModulusSeven>>.Combine(
-                            PolynomialRing<PrimeField<ModulusSeven>>.Combine(left, right), third),
-                        PolynomialRing<PrimeField<ModulusSeven>>.Combine(
-                            left, PolynomialRing<PrimeField<ModulusSeven>>.Combine(right, third)));
-                    Assert.Equal(
-                        PolynomialRing<PrimeField<ModulusSeven>>.Multiply(
-                            PolynomialRing<PrimeField<ModulusSeven>>.Multiply(left, right), third),
-                        PolynomialRing<PrimeField<ModulusSeven>>.Multiply(
-                            left, PolynomialRing<PrimeField<ModulusSeven>>.Multiply(right, third)));
-                    Assert.Equal(
-                        PolynomialRing<PrimeField<ModulusSeven>>.Multiply(
-                            left, PolynomialRing<PrimeField<ModulusSeven>>.Combine(right, third)),
-                        PolynomialRing<PrimeField<ModulusSeven>>.Combine(
-                            PolynomialRing<PrimeField<ModulusSeven>>.Multiply(left, right),
-                            PolynomialRing<PrimeField<ModulusSeven>>.Multiply(left, third)));
-                }
-            }
-        }
-    }
+    public void PolynomialRing_HoldsTheCommutativeRingLaws() =>
+        RingLaws.HoldAndCommute<Polynomial<PrimeField<ModulusSeven>>, PolynomialRing<PrimeField<ModulusSeven>>>(Sample);
 
     [Fact]
     public void Degree_AddsUnderMultiplicationAndIsBoundedByAddition()

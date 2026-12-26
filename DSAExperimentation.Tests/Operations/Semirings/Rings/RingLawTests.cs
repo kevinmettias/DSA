@@ -18,7 +18,7 @@ public sealed class RingLawTests
 
     [Fact]
     public void MatrixRing_HoldsTheRingLawsWithoutCommuting() =>
-        AssertRingLaws<int[], MatrixRing<int, IntegerRing, Two>>(Matrices);
+        RingLaws.Hold<int[], MatrixRing<int, IntegerRing, Two>>(Matrices);
 
     [Fact]
     public void MatrixRing_DoesNotCommute() =>
@@ -28,86 +28,15 @@ public sealed class RingLawTests
 
     [Fact]
     public void IntegerRing_HoldsTheCommutativeRingLaws() =>
-        AssertCommutativeRingLaws<int, IntegerRing>(Integers);
+        RingLaws.HoldAndCommute<int, IntegerRing>(Integers);
 
     [Fact]
     public void PrimeResidueField_HoldsTheFieldLaws() =>
-        AssertFieldLaws<int, ResidueField>(Residues);
+        RingLaws.HoldForAField<int, ResidueField>(Residues);
 
     [Fact]
     public void PrimeResidueField_HasNoInverseForZero() =>
         Assert.Throws<DivideByZeroException>(() => ResidueField.MultiplicativeInverse(0));
-
-    private static void AssertRingLaws<TElement, TRing>(IReadOnlyList<TElement> sample)
-        where TElement : notnull
-        where TRing : struct, IRing<TElement>
-    {
-        foreach (var value in sample)
-        {
-            Assert.Equal(value, TRing.Combine(value, TRing.Identity));
-            Assert.Equal(value, TRing.Combine(TRing.Identity, value));
-            Assert.Equal(TRing.Identity, TRing.Combine(value, TRing.Invert(value)));
-            Assert.Equal(TRing.Identity, TRing.Combine(TRing.Invert(value), value));
-            Assert.Equal(value, TRing.Multiply(value, TRing.One));
-            Assert.Equal(value, TRing.Multiply(TRing.One, value));
-            Assert.Equal(TRing.Identity, TRing.Multiply(value, TRing.Identity));
-            Assert.Equal(TRing.Identity, TRing.Multiply(TRing.Identity, value));
-
-            foreach (var other in sample)
-            {
-                Assert.Equal(TRing.Combine(value, other), TRing.Combine(other, value));
-
-                foreach (var third in sample)
-                {
-                    Assert.Equal(
-                        TRing.Combine(TRing.Combine(value, other), third),
-                        TRing.Combine(value, TRing.Combine(other, third)));
-                    Assert.Equal(
-                        TRing.Multiply(TRing.Multiply(value, other), third),
-                        TRing.Multiply(value, TRing.Multiply(other, third)));
-                    Assert.Equal(
-                        TRing.Multiply(value, TRing.Combine(other, third)),
-                        TRing.Combine(TRing.Multiply(value, other), TRing.Multiply(value, third)));
-                    Assert.Equal(
-                        TRing.Multiply(TRing.Combine(value, other), third),
-                        TRing.Combine(TRing.Multiply(value, third), TRing.Multiply(other, third)));
-                }
-            }
-        }
-    }
-
-    private static void AssertCommutativeRingLaws<TElement, TRing>(IReadOnlyList<TElement> sample)
-        where TElement : notnull
-        where TRing : struct, ICommutativeRing<TElement>
-    {
-        AssertRingLaws<TElement, TRing>(sample);
-
-        foreach (var left in sample)
-        {
-            foreach (var right in sample)
-            {
-                Assert.Equal(TRing.Multiply(left, right), TRing.Multiply(right, left));
-            }
-        }
-    }
-
-    private static void AssertFieldLaws<TElement, TField>(IReadOnlyList<TElement> sample)
-        where TElement : notnull
-        where TField : struct, IField<TElement>
-    {
-        AssertCommutativeRingLaws<TElement, TField>(sample);
-
-        var equality = EqualityComparer<TElement>.Default;
-
-        foreach (var value in sample.Where(value => !equality.Equals(value, TField.Identity)))
-        {
-            var inverse = TField.MultiplicativeInverse(value);
-
-            Assert.False(equality.Equals(inverse, TField.Identity));
-            Assert.Equal(TField.One, TField.Multiply(value, inverse));
-            Assert.Equal(TField.One, TField.Multiply(inverse, value));
-        }
-    }
 
     private readonly struct IntegerRing : ICommutativeRing<int>
     {
