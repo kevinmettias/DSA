@@ -43,10 +43,11 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 
 - applies [Tree fold](../Concepts/TreeFold.md) / Digit-disjoint subtree score
 - made: from a general computation
-  - [`TreeFold.Fold`](../Library/ProblemsByComputation.md#treefoldfold) with `RootedTreeTopology` as `TTopology`, `ListChildren<·>` as `TChildren`, its own `GoodSubtreeScoreAlgebra` as `TAlgebra`, `NaturalChildOrder<·, ·>` as `TOrder`, `RecursiveFoldEvaluation<·>` as `TStrategy`, `StaticTreeSuccessors<·, ·, ·>` as `TSuccessors`
+  - [`AssistedFold.KeptAside`](../Library/ProblemsByComputation.md#assistedfoldkeptaside) with `RootedTreeTopology` as `TTopology`, `ListChildren<·>` as `TChildren`, its own `GoodSubtreeScoreAlgebra` as `THelper`, its own `BestScore` as `TShare`, `Addition<·>` as `TMonoid`, `StaticTreeSuccessors<·, ·, ·>` as `TSuccessors`
+    - which is [`TreeFold.Fold`](../Library/ProblemsByComputation.md#treefoldfold) with `AssistedFold.SharesAside<·, ·, ·, ·, ·, ·>` as `TAlgebra`, `NaturalChildOrder<·, ·>` as `TOrder`
 - also uses: `ParentArrayTree`
 - one part away, in `TreeFold.Fold`:
-  - a part of its own as `TAlgebra` makes [Count Ways to Build Rooms in an Ant Colony](../Problems/count-ways-to-build-rooms-in-an-ant-colony.md), [Longest Path With Different Adjacent Characters](../Problems/longest-path-with-different-adjacent-characters.md), [Maximum Points After Collecting Coins From All Nodes](../Problems/maximum-points-after-collecting-coins-from-all-nodes.md), [Minimum Edge Toggles on a Tree](../Problems/minimum-edge-toggles-on-a-tree.md)
+  - `AssistedFoldAlgebra<·, ·, ·, ·, ·>` as `TAlgebra` makes [Smallest Subtree with all the Deepest Nodes](../Problems/smallest-subtree-with-all-the-deepest-nodes.md)
 - verdicts: judged 4, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### GoodSubtreeScoreSumByBruteForce

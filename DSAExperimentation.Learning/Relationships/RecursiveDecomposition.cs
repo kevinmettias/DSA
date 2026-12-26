@@ -76,6 +76,11 @@ internal static class RecursiveDecompositionRelationships
             BinaryTreeFold.BalancedVerdict,
             BalancedSource),
         Relationship.ReducesTo(
+            (typeof(BalancedBinaryTreeSolution), nameof(BalancedBinaryTreeSolution.IsBalancedByGreatestDifference)),
+            typeof(BinaryTreeFold),
+            BinaryTreeFold.BalancedVerdict,
+            BalancedSource),
+        Relationship.ReducesTo(
             (typeof(MinimumDepthOfBinaryTreeSolution),
                 nameof(MinimumDepthOfBinaryTreeSolution.MinDepthByBreadthFirstReduce)),
             typeof(TreeFold),
@@ -109,6 +114,11 @@ internal static class RecursiveDecompositionRelationships
             BinaryTreeFold.BentPathExtremum,
             MaxPathSumSource),
         Relationship.ReducesTo(
+            (typeof(BinaryTreeMaximumPathSumSolution), nameof(BinaryTreeMaximumPathSumSolution.MaxPathSumByPathsKeptAside)),
+            typeof(BinaryTreeFold),
+            BinaryTreeFold.BentPathExtremum,
+            MaxPathSumSource),
+        Relationship.ReducesTo(
             (typeof(BinaryTreeMaximumPathSumSolution), nameof(BinaryTreeMaximumPathSumSolution.MaxPathSumByWrittenOutPathSum)),
             typeof(BinaryTreeFold),
             BinaryTreeFold.BentPathExtremum,
@@ -128,6 +138,11 @@ internal static class RecursiveDecompositionRelationships
             (typeof(DiameterOfBinaryTreeSolution), nameof(DiameterOfBinaryTreeSolution.DiameterByPathSum)),
             typeof(TreeFold),
             TreeFold.DiameterMeasure,
+            DiameterSource),
+        Relationship.ReducesTo(
+            (typeof(DiameterOfBinaryTreeSolution), nameof(DiameterOfBinaryTreeSolution.DiameterByHeightsKeptAside)),
+            typeof(BinaryTreeFold),
+            BinaryTreeFold.DiameterMeasure,
             DiameterSource),
         Relationship.ReducesTo(
             (typeof(DiameterOfBinaryTreeSolution), nameof(DiameterOfBinaryTreeSolution.DiameterByWrittenOutPathSum)),

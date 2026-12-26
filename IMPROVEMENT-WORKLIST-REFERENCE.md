@@ -14,7 +14,7 @@ Repository-wide documentation map: [DOCUMENTS.md](DOCUMENTS.md).
 ## Documents
 
 - [IMPROVEMENT-WORKLIST.md](IMPROVEMENT-WORKLIST.md) — Active ledger: open work, owner queue, open programmes and recorded objectives (3115 lines).
-- [IMPROVEMENT-WORKLIST-PROGRAM.md](IMPROVEMENT-WORKLIST-PROGRAM.md) — Programme records: detailed programme specifications and decision records (5847 lines).
+- [IMPROVEMENT-WORKLIST-PROGRAM.md](IMPROVEMENT-WORKLIST-PROGRAM.md) — Programme records: detailed programme specifications and decision records (5863 lines).
 - [IMPROVEMENT-WORKLIST-HISTORY.md](IMPROVEMENT-WORKLIST-HISTORY.md) — History: closed phase ledgers and loop decisions (20780 lines).
 
 ## Active worklist
@@ -311,10 +311,10 @@ Repository-wide documentation map: [DOCUMENTS.md](DOCUMENTS.md).
 - [Batch 4: move one family at a time](IMPROVEMENT-WORKLIST-PROGRAM.md#batch-4-move-one-family-at-a-time) (line 5235)
 - [Batch 5: domains, views and measurement](IMPROVEMENT-WORKLIST-PROGRAM.md#batch-5-domains-views-and-measurement) (line 5533)
 - [Batch 6: derivations that run, and results that follow a change](IMPROVEMENT-WORKLIST-PROGRAM.md#batch-6-derivations-that-run-and-results-that-follow-a-change) (line 5579)
-- [How progress is counted](IMPROVEMENT-WORKLIST-PROGRAM.md#how-progress-is-counted) (line 5681)
-- [Where AI fits](IMPROVEMENT-WORKLIST-PROGRAM.md#where-ai-fits) (line 5686)
-- [Where each proposed rule went](IMPROVEMENT-WORKLIST-PROGRAM.md#where-each-proposed-rule-went) (line 5708)
-- [What the owner decided about the large changes](IMPROVEMENT-WORKLIST-PROGRAM.md#what-the-owner-decided-about-the-large-changes) (line 5827)
+- [How progress is counted](IMPROVEMENT-WORKLIST-PROGRAM.md#how-progress-is-counted) (line 5697)
+- [Where AI fits](IMPROVEMENT-WORKLIST-PROGRAM.md#where-ai-fits) (line 5702)
+- [Where each proposed rule went](IMPROVEMENT-WORKLIST-PROGRAM.md#where-each-proposed-rule-went) (line 5724)
+- [What the owner decided about the large changes](IMPROVEMENT-WORKLIST-PROGRAM.md#what-the-owner-decided-about-the-large-changes) (line 5843)
 
 ## Programme item index
 

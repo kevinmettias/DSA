@@ -53,7 +53,7 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
   - [`TreeFold.Fold`](../Library/ProblemsByComputation.md#treefoldfold) with `RootedTreeTopology` as `TTopology`, `ListChildren<·>` as `TChildren`, its own `EdgeToggleAlgebra` as `TAlgebra`, `NaturalChildOrder<·, ·>` as `TOrder`, `RecursiveFoldEvaluation<·>` as `TStrategy`, `StaticTreeSuccessors<·, ·, ·>` as `TSuccessors`
 - also uses: `EdgeListTree`, `ParentArrayTree`
 - one part away, in `TreeFold.Fold`:
-  - a part of its own as `TAlgebra` makes [Count Ways to Build Rooms in an Ant Colony](../Problems/count-ways-to-build-rooms-in-an-ant-colony.md), [Longest Path With Different Adjacent Characters](../Problems/longest-path-with-different-adjacent-characters.md), [Maximum Good Subtree Score](../Problems/maximum-good-subtree-score.md), [Maximum Points After Collecting Coins From All Nodes](../Problems/maximum-points-after-collecting-coins-from-all-nodes.md)
+  - a part of its own as `TAlgebra` makes [Maximum Points After Collecting Coins From All Nodes](../Problems/maximum-points-after-collecting-coins-from-all-nodes.md)
 - verdicts: judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

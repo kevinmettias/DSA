@@ -247,8 +247,8 @@ fold.
 A type's line names the curation that claims it, the derived count of enrolled
 strategies whose code reaches it, or both.
 
-- `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.BinaryTreeChildren`1` — named by the curated implementation relationship (DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Binary/BinaryTreeChildren.cs); reached by 26 enrolled strategies (derived)
-- `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.BinaryTreeTopology`1` — named by the curated implementation relationship (DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Binary/BinaryTreeTopology.cs); reached by 26 enrolled strategies (derived)
+- `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.BinaryTreeChildren`1` — named by the curated implementation relationship (DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Binary/BinaryTreeChildren.cs); reached by 31 enrolled strategies (derived)
+- `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.BinaryTreeTopology`1` — named by the curated implementation relationship (DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Binary/BinaryTreeTopology.cs); reached by 31 enrolled strategies (derived)
 - `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Folding.BinarySlotFold` — reached by 0 enrolled strategies (derived)
 - `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Folding.SlotTreeFold` — reached by 0 enrolled strategies (derived)
 - `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Metrics.TreeMetrics` — named by the curated implementation relationship (DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Metrics/TreeMetrics.cs); reached by 2 enrolled strategies (derived)
@@ -319,6 +319,7 @@ strategies whose code reaches it, or both.
 
 - **[Balanced Binary Tree](../Problems/balanced-binary-tree.md)** (`balanced-binary-tree`)
   - constraints: The number of nodes in the tree is in the range [0, 5000].; -10^4 <= Node.val <= 10^4
+  - `IsBalancedByGreatestDifference` [from a general computation] — judged 105, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
   - `IsBalancedByHeightRecursion` [Interview, by hand] — judged 105, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
   - `IsBalancedByTopDownHeightCheck` [Reference, by hand] — judged 105, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
@@ -327,6 +328,7 @@ strategies whose code reaches it, or both.
 - **[Binary Tree Maximum Path Sum](../Problems/binary-tree-maximum-path-sum.md)** (`binary-tree-maximum-path-sum`)
   - constraints: The number of nodes in the tree is in the range [1, 3 * 10^4].; -1000 <= Node.val <= 1000
   - `MaxPathSumByGainRecursion` [Interview, by hand] — judged 96, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MaxPathSumByPathsKeptAside` [from a general computation] — judged 96, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
   - `MaxPathSumByProductFold` [from a general computation] — judged 96, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
   - `MaxPathSumByWrittenOutPathSum` [Specialized, from what a program wrote out] — judged 96, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
@@ -352,6 +354,7 @@ strategies whose code reaches it, or both.
 
 - **[Diameter of Binary Tree](../Problems/diameter-of-binary-tree.md)** (`diameter-of-binary-tree`)
   - constraints: The number of nodes in the tree is in the range [1, 10^4].; -100 <= Node.val <= 100
+  - `DiameterByHeightsKeptAside` [from a general computation] — judged 93, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
   - `DiameterByRecomputedHeightPerNode` [Reference, by hand] — judged 93, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
   - `DiameterByWrittenOutPathSum` [Specialized, from what a program wrote out] — judged 93, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 

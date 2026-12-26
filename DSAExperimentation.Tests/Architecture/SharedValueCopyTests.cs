@@ -69,8 +69,6 @@ public sealed partial class SharedValueCopyTests
             "The halving a binary search makes, not how many binary digits there are.",
         ["DSAExperimentation.LeetCode.Solutions.NumberOfStepsToReduceANumberInBinaryRepresentationToOne.NumberOfStepsToReduceANumberInBinaryRepresentationToOneSolution.StepsForOddDigit"] =
             "The two steps LC 1404 takes on an odd number, add one then halve, not how many binary digits there are.",
-        ["DSAExperimentation.LeetCode.Solutions.NumberOfWaysToReorderArrayToGetSameBST.NumberOfWaysToReorderArrayToGetSameBSTSolution.BinaryChildCount"] =
-            "The children a binary tree's node has, not how many binary digits there are.",
         ["DSAExperimentation.LeetCode.Solutions.QueriesOnAPermutationWithKey.QueriesOnAPermutationWithKeyConstants.FirstPermutationValue"] =
             "The first value of LC 1409's list P = [1..m], not a permutation's sign.",
         ["DSAExperimentation.LeetCode.Solutions.StringTransformation.StringTransformationSolution.EvenExponentSign"] =

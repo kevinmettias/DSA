@@ -41,6 +41,16 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 - made: by hand
 - verdicts: judged 96, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+### MaxSumBSTByGatheredSums
+
+- applies no curated concept
+- made: from a general computation
+  - [`AssistedFold.KeptAside`](../Library/ProblemsByComputation.md#assistedfoldkeptaside) with `BinaryTreeTopology<·>` as `TTopology`, `BinaryTreeChildren<·>` as `TChildren`, its own `SummaryAlgebra` as `THelper`, its own `SumOfSearchTree` as `TShare`, `Maximum<·>` as `TMonoid`, `StaticTreeSuccessors<·, ·, ·>` as `TSuccessors`
+    - which is [`TreeFold.Fold`](../Library/ProblemsByComputation.md#treefoldfold) with `AssistedFold.SharesAside<·, ·, ·, ·, ·, ·>` as `TAlgebra`, `NaturalChildOrder<·, ·>` as `TOrder`
+- one part away, in `TreeFold.Fold`:
+  - `AssistedFoldAlgebra<·, ·, ·, ·, ·>` as `TAlgebra` makes [Smallest Subtree with all the Deepest Nodes](../Problems/smallest-subtree-with-all-the-deepest-nodes.md)
+- verdicts: judged 96, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### MaxSumBSTByRevalidatingEachNode
 
 - applies no curated concept
@@ -56,6 +66,6 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 - correctness tests: per-strategy verdict counts under Strategies.
 - operation counts: per-strategy complexity bounds, assumptions and composed costs under Strategies.
 - benchmark class: `DSAExperimentation.Benchmarks.ProblemSolutions.MaximumSumBSTInBinaryTreeBenchmarks`
-- benchmark arms: `RevalidatePerNode` (baseline), `OnePassBottomUpScan`.
+- benchmark arms: `RevalidatePerNode` (baseline), `OnePassBottomUpScan`, `GatheredSums`.
 - workload dimensions: `NodeCount` (Int32): 200, 2000.
 

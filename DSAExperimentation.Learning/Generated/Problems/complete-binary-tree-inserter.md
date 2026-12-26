@@ -19,7 +19,7 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 - computational model: [Frontier exploration](../Concepts/FrontierExploration.md) (definition, laws, contracts, implementations, experiments and evidence).
 - change from shared computation: Support inserting into a complete binary tree while preserving completeness
 - why the structure fits: A complete tree fills level by level left to right, so the first node missing a child is always the next parent and a queue tracks that order.
-- alternatives and mismatches: Rescanning the tree level by level per insert is O(n); storing the tree as an array makes parent index arithmetic direct.
+- alternatives and mismatches: Rescanning the tree level by level per insert is O(n). The number of nodes alone also says where the next one goes, by the parent arithmetic of a heap: O(log n) per insert and no kept nodes, and the count itself takes O(log² n), because below at least one child of every node the tree is perfect.
 - minimal correct solution: Explicit stack, queue, or priority queue loop or recursive DFS
 - machinery eliminated: Per-start independent traversal, recursion stack when an explicit frontier is used, re-expansion of settled states
 
@@ -44,6 +44,17 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 - made: by hand
 - verdicts: judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+### CreateByCount
+
+- applies no curated concept
+- made: from what a program wrote out of `FoldRecurrence<·, ·, ·, ·, ·>`
+  - [`TwoSlotFoldRecurrence<·, ·, ·, ·, ·>`](../Library/ProblemsByComputation.md#twoslotfoldrecurrence----) with `BinaryTreeSlotsSource<·>` as `TSource`, `BinaryTreeSlots<·>` as `TSlots`, `DownwardPathSumAlgebra<·, PlusTimes<·>, ·, EqualWeight<·, ·>>` as `TAlgebra`
+  - [`ShortcutRecurrence<·, ·, ·>`](../Library/ProblemsByComputation.md#shortcutrecurrence--) with `PerfectPathSums<BinaryTreeSlotsSource<·>, ·, BinaryTreeSlots<·>, PlusTimes<·>, ·>` as `TKnown`
+- also uses: `BinaryHeapIndex`
+- one part away, in `ShortcutRecurrence<·, ·, ·>`:
+  - a part of its own as `TKnown` makes [Logical OR of Two Binary Grids Represented as Quad-Trees](../Problems/logical-or-of-two-binary-grids-represented-as-quad-trees.md)
+- verdicts: judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### CreateByIncompleteQueue
 
 - applies [Frontier exploration](../Concepts/FrontierExploration.md) / Level order
@@ -64,6 +75,6 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 - correctness tests: per-strategy verdict counts under Strategies.
 - operation counts: per-strategy complexity bounds, assumptions and composed costs under Strategies.
 - benchmark class: `DSAExperimentation.Benchmarks.ProblemSolutions.CompleteBinaryTreeInserterBenchmarks`
-- benchmark arms: `NaiveRescanPerInsert` (baseline), `QueueTrackedInserter`.
+- benchmark arms: `NaiveRescanPerInsert` (baseline), `QueueTrackedInserter`, `CountedInserter`.
 - workload dimensions: `NodeCount` (Int32): 63, 1000.
 

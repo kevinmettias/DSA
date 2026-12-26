@@ -137,7 +137,7 @@ in their own code. One of these is *together* with the others when it is built f
 another is built from too, and *apart* when it shares nothing. Apart is right where the ways are different ones. It is
 also what a copied loop looks like, so this is where to look for one.
 
-70 families: 99 types together, 109 apart.
+71 families: 99 types together, 111 apart.
 
 - `IMultiPatternMatcher` (`IMultiPatternMatcher`): 0 together, 4 apart; apart `AhoCorasick`, `LengthBucketMatcher`, `NaivePatternMatcher`, `PerPatternMatcher`
 - `IDisjointSets` (`IDisjointSets`): 0 together, 4 apart; apart `DisjointSet`, `QuickFind`, `SignedSizeForest`, `UnionFindForest`
@@ -170,6 +170,7 @@ also what a copied loop looks like, so this is where to look for one.
 - `IFoldAlgebra` (`IFoldAlgebra<·, ·>`): 0 together, 2 apart; apart `DownwardPathSumAlgebra`, `LeafPathSumAlgebra`
 - `IChildren` (`IChildren<int>`): 0 together, 2 apart; apart `BitRowChildren`, `BoundedTreeChildren`
 - `IStepDirection` (`IStepDirection`): 0 together, 2 apart; apart `AgainstEdges`, `AlongEdges`
+- `IPropertySource` (`IPropertySource<·, ·>`): 0 together, 2 apart; apart `AssociationList`, `PerfectPathSums`
 - `ILattice` (`ILattice<int>`): 0 together, 2 apart; apart `CylindricAlgebra2`, `PowerSetFrame`
 - `IMatroid` (`IMatroid<int>`): 0 together, 2 apart; apart `GraphicMatroid`, `VectorMatroid`
 - `ISimplicialSet` (`ISimplicialSet`): 0 together, 2 apart; apart `NerveSimplicialSet`, `OrderedComplexSimplicialSet`

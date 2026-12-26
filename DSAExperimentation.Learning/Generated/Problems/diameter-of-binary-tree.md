@@ -35,6 +35,24 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 
 ## Strategies
 
+### DiameterByHeightsKeptAside
+
+- applies [Binary-tree fold](../Concepts/BinaryTreeFold.md) / Diameter measure
+- made: from a general computation
+  - [`AssistedFold.KeptAside`](../Library/ProblemsByComputation.md#assistedfoldkeptaside) with `BinaryTreeTopology<·>` as `TTopology`, `BinaryTreeChildren<·>` as `TChildren`, `HeightAlgebra<·>` as `THelper`, its own `HeightsTogether` as `TShare`, `Maximum<·>` as `TMonoid`, `StaticTreeSuccessors<·, ·, ·>` as `TSuccessors`
+    - which is [`TreeFold.Fold`](../Library/ProblemsByComputation.md#treefoldfold) with `AssistedFold.SharesAside<·, ·, ·, ·, ·, ·>` as `TAlgebra`, `NaturalChildOrder<·, ·>` as `TOrder`
+- one part away, in `AssistedFold.KeptAside`:
+  - a part of its own as `TShare` makes [Balanced Binary Tree](../Problems/balanced-binary-tree.md)
+- verdicts: judged 93, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+- time: O(n), worst case
+- auxiliary space: O(h)
+- where: n = the number of nodes; h = the tree's height in nodes
+- composes: AssistedFold.KeptAside: heights folded upwards, the longest path kept beside the walk, one Combine per node: O(n)
+- composes: FoldStack, the open nodes' child results: O(h)
+- assumes: the input is a binary tree of n nodes and height h, h at most n
+- assumes: combining a node with its children's results takes O(1)
+- assumes: the call stack is the auxiliary space, one frame per level of the path being folded
+
 ### DiameterByPathSum
 
 - applies [Tree fold](../Concepts/TreeFold.md) / Diameter measure
@@ -44,7 +62,7 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
   - `DownwardPathSumAlgebra<·, MaxPlus<·>, ·, EqualWeight<·, ·>>` as `TAlgebra` makes [Maximum Depth of Binary Tree](../Problems/maximum-depth-of-binary-tree.md)
   - `LeafPathSumAlgebra<·, MinPlus<·>, ·, EqualWeight<·, ·>>` as `TAlgebra` makes [Minimum Depth of Binary Tree](../Problems/minimum-depth-of-binary-tree.md)
   - `PathSumAlgebra<·, MaxPlus<·>, ·, NodeValue>` as `TAlgebra` makes [Binary Tree Maximum Path Sum](../Problems/binary-tree-maximum-path-sum.md)
-  - a part of its own as `TAlgebra` makes [House Robber III](../Problems/house-robber-iii.md), [Number of Ways to Reorder Array to Get Same BST](../Problems/number-of-ways-to-reorder-array-to-get-same-bst.md), [Smallest Subtree with all the Deepest Nodes](../Problems/smallest-subtree-with-all-the-deepest-nodes.md)
+  - a part of its own as `TAlgebra` makes [House Robber III](../Problems/house-robber-iii.md)
 - verdicts: judged 93, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 - time: O(n), worst case
 - auxiliary space: O(h)
@@ -114,6 +132,6 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 - correctness tests: per-strategy verdict counts under Strategies.
 - operation counts: per-strategy complexity bounds, assumptions and composed costs under Strategies.
 - benchmark class: `DSAExperimentation.Benchmarks.ProblemSolutions.DiameterOfBinaryTreeBenchmarks`
-- benchmark arms: `RecomputedHeightPerNode` (baseline), `TreeMetricsDiameter`, `PathSum`, `WrittenOutPathSum`.
+- benchmark arms: `RecomputedHeightPerNode` (baseline), `TreeMetricsDiameter`, `PathSum`, `WrittenOutPathSum`, `HeightsKeptAside`.
 - workload dimensions: `NodeCount` (Int32): 200, 2000.
 

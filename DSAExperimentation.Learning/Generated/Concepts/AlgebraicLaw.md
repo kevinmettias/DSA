@@ -155,10 +155,10 @@ interfaces, and the contracts that refine it.
 A type's line names the curation that claims it, the derived count of enrolled
 strategies whose code reaches it, or both.
 
-- `DSAExperimentation.Operations.Monoids.Groups.Addition`1` — named by the curated implementation relationship (DSAExperimentation/Operations/Monoids/Groups/Addition.cs); reached by 51 enrolled strategies (derived)
+- `DSAExperimentation.Operations.Monoids.Groups.Addition`1` — named by the curated implementation relationship (DSAExperimentation/Operations/Monoids/Groups/Addition.cs); reached by 52 enrolled strategies (derived)
 - `DSAExperimentation.Operations.Monoids.Groups.BitwiseXor`1` — named by the curated implementation relationship (DSAExperimentation/Operations/Monoids/Groups/BitwiseXor.cs); reached by 2 enrolled strategies (derived)
 - `DSAExperimentation.Operations.Monoids.Groups.DirectProduct`4` — named by the curated implementation relationship (DSAExperimentation/Operations/Monoids/Groups/DirectProduct.cs); reached by 4 enrolled strategies (derived)
-- `DSAExperimentation.Operations.Monoids.Maximum`1` — named by the curated implementation relationship (DSAExperimentation/Operations/Monoids/Maximum.cs); reached by 12 enrolled strategies (derived)
+- `DSAExperimentation.Operations.Monoids.Maximum`1` — named by the curated implementation relationship (DSAExperimentation/Operations/Monoids/Maximum.cs); reached by 17 enrolled strategies (derived)
 - `DSAExperimentation.Operations.Monoids.Minimum`1` — named by the curated implementation relationship (DSAExperimentation/Operations/Monoids/Minimum.cs); reached by 4 enrolled strategies (derived)
 
 ## Experiments

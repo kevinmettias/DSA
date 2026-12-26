@@ -653,7 +653,7 @@ public sealed partial class ProblemPagesTests
             candidate.RelativePath.EndsWith($"{Path.DirectorySeparatorChar}coin-change.md", StringComparison.Ordinal));
 
         Assert.Contains("- benchmark class: `DSAExperimentation.Benchmarks.ProblemSolutions.CoinChangeBenchmarks`", page.Content, StringComparison.Ordinal);
-        Assert.Contains("- benchmark arms: `Tabulation` (baseline), `Memoized`.", page.Content, StringComparison.Ordinal);
+        Assert.Contains("- benchmark arms: `Tabulation` (baseline), `Memoized`, `LineWalk`.", page.Content, StringComparison.Ordinal);
         Assert.Contains("- workload dimensions: `Amount` (Int32): 200, 2000.", page.Content, StringComparison.Ordinal);
     }
 

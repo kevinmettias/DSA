@@ -42,19 +42,28 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 - made: by hand
 - verdicts: judged 26, differential 0, execution only 0, not applicable 0, skipped 47, failed 0
 
+### CountWaysBySubtreeSizes
+
+- applies no curated concept
+- made: from a general computation
+  - [`LinearExtensions.CountModulo`](../Library/ProblemsByComputation.md#linearextensionscountmodulo) with `BinaryTreeTopology<·>` as `TTopology`, `BinaryTreeChildren<·>` as `TChildren`, `LeetCodeModulus` as `TModulus`, `StaticTreeSuccessors<·, ·, ·>` as `TSuccessors`
+    - which is [`AssistedFold.KeptAside`](../Library/ProblemsByComputation.md#assistedfoldkeptaside) with `SizeAlgebra<·>` as `THelper`, `LinearExtensions.OwnSize<·>` as `TShare`, `MultiplicativeCommutativeMonoid<PrimeField<·>, ·>` as `TMonoid`
+      - which is [`TreeFold.Fold`](../Library/ProblemsByComputation.md#treefoldfold) with `AssistedFold.SharesAside<·, ·, ·, ·, ·, ·>` as `TAlgebra`, `NaturalChildOrder<·, ·>` as `TOrder`
+- also uses: `BinarySearchTree<·>`
+- one part away, in `TreeFold.Fold`:
+  - `AssistedFoldAlgebra<·, ·, ·, ·, ·>` as `TAlgebra` makes [Smallest Subtree with all the Deepest Nodes](../Problems/smallest-subtree-with-all-the-deepest-nodes.md)
+- verdicts: judged 26, differential 0, execution only 0, not applicable 0, skipped 47, failed 0
+
 ### CountWaysByTreeFold
 
 - applies [Tree fold](../Concepts/TreeFold.md) / Subtree ordering count
 - made: from a general computation
-  - [`TreeFold.Fold`](../Library/ProblemsByComputation.md#treefoldfold) with `BinaryTreeTopology<·>` as `TTopology`, `BinaryTreeChildren<·>` as `TChildren`, its own `WaysAlgebra` as `TAlgebra`, `NaturalChildOrder<·, ·>` as `TOrder`, `RecursiveFoldEvaluation<·>` as `TStrategy`, `StaticTreeSuccessors<·, ·, ·>` as `TSuccessors`
+  - [`AssistedFold.KeptAside`](../Library/ProblemsByComputation.md#assistedfoldkeptaside) with `BinaryTreeTopology<·>` as `TTopology`, `BinaryTreeChildren<·>` as `TChildren`, `SizeAlgebra<·>` as `THelper`, its own `Interleavings` as `TShare`, `MultiplicativeCommutativeMonoid<PrimeField<LeetCodeModulus>, ·>` as `TMonoid`, `StaticTreeSuccessors<·, ·, ·>` as `TSuccessors`
+    - which is [`TreeFold.Fold`](../Library/ProblemsByComputation.md#treefoldfold) with `AssistedFold.SharesAside<·, ·, ·, ·, ·, ·>` as `TAlgebra`, `NaturalChildOrder<·, ·>` as `TOrder`
   - [`Memoizer.Memoize`](../Library/ProblemsByComputation.md#memoizermemoize) with `HashVertexMap<·, ·>` as `TMemo`
 - also uses: `BinarySearchTree<·>`
 - one part away, in `TreeFold.Fold`:
-  - `DownwardPathSumAlgebra<·, MaxPlus<·>, ·, EqualWeight<·, ·>>` as `TAlgebra` makes [Maximum Depth of Binary Tree](../Problems/maximum-depth-of-binary-tree.md)
-  - `LeafPathSumAlgebra<·, MinPlus<·>, ·, EqualWeight<·, ·>>` as `TAlgebra` makes [Minimum Depth of Binary Tree](../Problems/minimum-depth-of-binary-tree.md)
-  - `PathSumAlgebra<·, MaxPlus<·>, ·, EqualWeight<·, ·>>` as `TAlgebra` makes [Diameter of Binary Tree](../Problems/diameter-of-binary-tree.md)
-  - `PathSumAlgebra<·, MaxPlus<·>, ·, NodeValue>` as `TAlgebra` makes [Binary Tree Maximum Path Sum](../Problems/binary-tree-maximum-path-sum.md)
-  - a part of its own as `TAlgebra` makes [House Robber III](../Problems/house-robber-iii.md), [Smallest Subtree with all the Deepest Nodes](../Problems/smallest-subtree-with-all-the-deepest-nodes.md)
+  - `AssistedFoldAlgebra<·, ·, ·, ·, ·>` as `TAlgebra` makes [Smallest Subtree with all the Deepest Nodes](../Problems/smallest-subtree-with-all-the-deepest-nodes.md)
 - verdicts: judged 26, differential 0, execution only 0, not applicable 0, skipped 47, failed 0
 
 ## Required concepts
@@ -66,6 +75,6 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 - correctness tests: per-strategy verdict counts under Strategies.
 - operation counts: per-strategy complexity bounds, assumptions and composed costs under Strategies.
 - benchmark class: `DSAExperimentation.Benchmarks.ProblemSolutions.NumberOfWaysToReorderArrayToGetSameBSTBenchmarks`
-- benchmark arms: `NaiveListSplitting` (baseline), `PrimitiveComposed`.
+- benchmark arms: `NaiveListSplitting` (baseline), `PrimitiveComposed`, `SubtreeSizes`.
 - workload dimensions: `Length` (Int32): 200, 1000.
 

@@ -378,7 +378,7 @@ A type's line names the curation that claims it, the derived count of enrolled
 strategies whose code reaches it, or both.
 
 - `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.BinaryCutFold` — reached by 27 enrolled strategies (derived)
-- `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Folding.TreeFold` — reached by 16 enrolled strategies (derived)
+- `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Folding.TreeFold` — reached by 22 enrolled strategies (derived)
 
 ## Experiments
 

@@ -8,7 +8,7 @@ ring. A special case is the same computation with that part chosen. Each entry i
 each type that chooses a part for it, with the part and the place it takes. A dot stands for a type that the caller
 chooses. A part that is passed as a function, or handed over while the program runs, does not show here.
 
-257 general computations, 318 types that choose parts for them.
+262 general computations, 322 types that choose parts for them.
 
 ## Domain
 
@@ -86,6 +86,8 @@ chooses. A part that is passed as a function, or handed over while the program r
 - `EuclideanAlgorithm.WithCoefficients` in [Operations/Semirings/Rings](../../../DSAExperimentation/Operations/Semirings/Rings)
   - `ExtendedEuclid`: `CheckedInteger<long>` as `TRing`
   - `QuadraticIntegerRing`: `CheckedInteger<BigInteger>` as `TRing`
+- `MultiplicativeCommutativeMonoid<·, ·>` in [Operations/Semirings/Rings](../../../DSAExperimentation/Operations/Semirings/Rings)
+  - `LinearExtensions`: `PrimeField<·>` as `TRing`
 - `MultiplicativeMonoid<·, ·>` in [Operations/Semirings/Rings](../../../DSAExperimentation/Operations/Semirings/Rings)
   - `HochschildCohomology`: `CheckedInteger<int>` as `TRing`
 - `RingSemiring<·, ·>` in [Operations/Semirings/Rings](../../../DSAExperimentation/Operations/Semirings/Rings)
@@ -164,6 +166,7 @@ chooses. A part that is passed as a function, or handed over while the program r
 - `Memoizer.Memoize` in [Recursion/Recurrences](../../../DSAExperimentation/Recursion/Recurrences)
   - `DenseMemoizer`: `DenseVertexMap<int, ·, DenseRangeVertices>` as `TMemo`
 - `WalkSumRecurrence<·, ·, ·, ·, ·, ·>` in [Recursion/Recurrences](../../../DSAExperimentation/Recursion/Recurrences)
+  - `LineWalks`: `LineOfListedSteps<·, ·>` as `TWeighted`, `ListedStepsBack<·, ·>` as `TEdges`, `OnlyEnd<·, int, ·>` as `TEnds`
   - `LineWalks`: `LineOfSteps<·, ·>` as `TWeighted`, `StepsBack<·, ·>` as `TEdges`, `OnlyEnd<·, int, ·>` as `TEnds`
 
 ## Relations
@@ -282,6 +285,8 @@ chooses. A part that is passed as a function, or handed over while the program r
   - `ComputationGraph`: `RecombineChildren<·, ComputationGraph.Evaluation<·>>` as `TRepair`, `PushInOrder` as `TSchedule`
 - `RecombineChildren<·, ·>` in [Relations/Graphs/Acyclic/Folding/Maintenance](../../../DSAExperimentation/Relations/Graphs/Acyclic/Folding/Maintenance)
   - `ComputationGraph`: `ComputationGraph.Evaluation<·>` as `TAlgebra`
+- `DownwardPathSumAlgebra<·, ·, ·, ·>` in [Relations/Graphs/Acyclic/Folding/PathSums](../../../DSAExperimentation/Relations/Graphs/Acyclic/Folding/PathSums)
+  - `PerfectPathSums`: `EqualWeight<·, ·>` as `TWeight`
 - `ParentChain.Reduce` in [Relations/Graphs/Acyclic/Forests](../../../DSAExperimentation/Relations/Graphs/Acyclic/Forests)
   - `FenwickPrefixes`: `FenwickQueryTreeParent` as `TStep`, `FenwickPrefixAlgebra<·, ·>` as `TAlgebra`
   - `FenwickPrefixes`: `FenwickUpdateTreeParent` as `TStep`, `FenwickCombineAlgebra<·, ·>` as `TAlgebra`
@@ -386,8 +391,14 @@ chooses. A part that is passed as a function, or handed over while the program r
   - `ContractionHierarchy`: `MinHeapOrder<(int, int)>` as `TOrder`
   - `ShortestPath`: `MinHeapOrder<·>` as `TOrder`
   - `RepairedGridDistances`: `MinHeapOrder<(long, int)>` as `TOrder`
+- `AssistedFold.KeptAside` in [Relations/Graphs/Acyclic/Forests/Trees/Folding](../../../DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Folding)
+  - `LinearExtensions`: `SizeAlgebra<·>` as `THelper`, `LinearExtensions.OwnSize<·>` as `TShare`, `MultiplicativeCommutativeMonoid<PrimeField<·>, long>` as `TMonoid`
 - `TreeFold.Fold` in [Relations/Graphs/Acyclic/Forests/Trees/Folding](../../../DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Folding)
   - `SlotTreeFold`: `SlotTreeFold.SlotsBelow<·, ·, ·>` as `TSuccessors`, `SlotTreeFold.TwoSlots<·, ·>` as `TChildren`, `SlotTreeFold.SlotAlgebra<·, ·, ·>` as `TAlgebra`
+- `TreeFold.Fold` in [Relations/Graphs/Acyclic/Forests/Trees/Folding](../../../DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Folding)
+  - `AssistedFold`: `AssistedFold.HelpedAfresh<·, ·, ·, ·, ·, ·, ·>` as `TAlgebra`
+  - `AssistedFold`: `AssistedFold.SharesAside<·, ·, ·, ·, ·, ·>` as `TAlgebra`
+  - `AssistedFold`: `AssistedFoldAlgebra<·, ·, ·, ·, ·>` as `TAlgebra`
 - `TreeFold.Fold` in [Relations/Graphs/Acyclic/Forests/Trees/Folding](../../../DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Folding)
   - `TreeMetrics`: `DiameterAlgebra<·>` as `TAlgebra`
   - `TreeMetrics`: `HeightAlgebra<·>` as `TAlgebra`
@@ -531,6 +542,8 @@ chooses. A part that is passed as a function, or handed over while the program r
   - `GoBoard`: `GridSuccessors` as `TSuccessors`, `GridVertices` as `TVertices`, `CellChildren` as `TChildren`, `BreadthFirstReduceOrder<GridCell>` as `TOrderStrategy`, `GoBoard.MeasureRegion` as `TAlgebra`
 - `StronglyConnectedComponents.TarjanDense` in [Relations/Graphs/Connectivity](../../../DSAExperimentation/Relations/Graphs/Connectivity)
   - `ReactionNetworkCrownLaws`: `ReactionNetworkCrownLaws.ComplexGraph` as `TSuccessors`, `DenseRangeVertices` as `TVertices`, `ListChildren<int>` as `TChildren`
+- `AssistedFoldAlgebra<·, ·, ·, ·, ·>` in [Relations/Graphs/Folding](../../../DSAExperimentation/Relations/Graphs/Folding)
+  - `ZipFoldAlgebra`: `ZipFoldAlgebra.OnItsOwn<·, ·, ·, ·, ·>` as `TAssisted`
 - `CycleCheckedFold<·, ·, ·, ·>` in [Relations/Graphs/Folding](../../../DSAExperimentation/Relations/Graphs/Folding)
   - `CheckedFold`: `DenseVertexMap<·, ·, ·>` as `TMap`, `DenseVertexSet<·, ·>` as `TSet`
   - `CheckedFold`: `HashVertexMap<·, ·>` as `TMap`, `HashVertexSet<·>` as `TSet`

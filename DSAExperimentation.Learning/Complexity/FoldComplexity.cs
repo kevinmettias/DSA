@@ -143,6 +143,18 @@ internal static class FoldComplexity
             [BinaryTree, RecursionDepth],
             [new("one post-order visit per node, each returning its height or the unbalanced marker", "O(n)")]),
         new(
+            typeof(BalancedBinaryTreeSolution),
+            nameof(BalancedBinaryTreeSolution.IsBalancedByGreatestDifference),
+            "O(n)",
+            ComplexityBound.WorstCase,
+            "O(h)",
+            [Nodes, Height],
+            [BinaryTree, ConstantCombine, RecursionDepth],
+            [
+                new("AssistedFold.KeptAside: heights folded upwards, the greatest difference kept beside the walk, one Combine per node", "O(n)"),
+                new("FoldStack, the open nodes' child heights", "O(h)"),
+            ]),
+        new(
             typeof(DiameterOfBinaryTreeSolution),
             nameof(DiameterOfBinaryTreeSolution.DiameterByRecomputedHeightPerNode),
             "O(n h)",
@@ -180,6 +192,18 @@ internal static class FoldComplexity
             ]),
         new(
             typeof(DiameterOfBinaryTreeSolution),
+            nameof(DiameterOfBinaryTreeSolution.DiameterByHeightsKeptAside),
+            "O(n)",
+            ComplexityBound.WorstCase,
+            "O(h)",
+            [Nodes, Height],
+            [BinaryTree, ConstantCombine, RecursionDepth],
+            [
+                new("AssistedFold.KeptAside: heights folded upwards, the longest path kept beside the walk, one Combine per node", "O(n)"),
+                new("FoldStack, the open nodes' child results", "O(h)"),
+            ]),
+        new(
+            typeof(DiameterOfBinaryTreeSolution),
             nameof(DiameterOfBinaryTreeSolution.DiameterByWrittenOutPathSum),
             "O(n)",
             ComplexityBound.WorstCase,
@@ -206,6 +230,18 @@ internal static class FoldComplexity
             [BinaryTree, ConstantCombine, RecursionDepth, "node values fit an int, and so does every path sum, as the statement's bounds give"],
             [
                 new("TreeFold over the binary topology, one Combine per node producing the product report", "O(n)"),
+                new("FoldStack, the open nodes' child results", "O(h)"),
+            ]),
+        new(
+            typeof(BinaryTreeMaximumPathSumSolution),
+            nameof(BinaryTreeMaximumPathSumSolution.MaxPathSumByPathsKeptAside),
+            "O(n)",
+            ComplexityBound.WorstCase,
+            "O(h)",
+            [Nodes, Height],
+            [BinaryTree, ConstantCombine, RecursionDepth, "node values fit an int, and so does every path sum, as the statement's bounds give"],
+            [
+                new("AssistedFold.KeptAside: greatest downward sums folded upwards, the best bent path kept beside the walk, one Combine per node", "O(n)"),
                 new("FoldStack, the open nodes' child results", "O(h)"),
             ]),
         new(

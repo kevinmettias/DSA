@@ -5619,6 +5619,13 @@ From the owner's discussion of 2026-12-25 about recursive strategies, refined wh
   `WrittenOutWalks` with everything fixed. Whether the first places need formulas of their own follows from one question,
   whether a weight would be asked for a step from before the beginning. The steps are on a generated page,
   [walks along a line](DSAExperimentation.Learning/Generated/Derivations/WalksAlongALine.md).
+  A line may also list its steps in place of taking every step up to a longest one: `LineOfListedSteps` holds LeetCode 322
+  and 377, and 139 where a word is a step that must also match the text.
+
+  Done 2026-12-25 for a fold that needs another fold's results. `AssistedFold` has three ways to it, each worked out of the
+  one before: `Afresh` folds the help again at every vertex, `InPairs` hands it up beside the result, and `KeptAside` leaves
+  a total in one place while the helps travel. LeetCode 110, 124, 543 and 1373 are read through it, and `LinearExtensions`
+  counts the orders of a tree for 1569 and 1916.
 
   Done 2026-12-25 for results that are known without work. `ShortcutRecurrence` tries what is known first and leaves the
   rest to the recurrence, at every state again. What is known can be an earlier run's results, a plain case or a theorem.

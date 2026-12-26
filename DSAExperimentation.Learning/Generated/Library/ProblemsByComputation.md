@@ -10,12 +10,12 @@ named. A part that is passed as a function does not show here. The computations 
 
 | How a strategy is made | Strategies | Problems |
 | --- | ---: | ---: |
-| from a general computation | 421 | 377 |
+| from a general computation | 431 | 381 |
 | with the library | 722 | 671 |
-| from what a program wrote out | 12 | 11 |
+| from what a program wrote out | 13 | 12 |
 | by hand | 1118 | 1004 |
 
-117 of the 1105 problems have only strategies written by hand.
+115 of the 1105 problems have only strategies written by hand.
 
 ## `Memoizer.Memoize`
 
@@ -148,25 +148,27 @@ In [Products/Sequences/Searching](../../../DSAExperimentation/Products/Sequences
 - `DynamicArraySequence<·>` as `TSequence`: [Find Maximum Non-decreasing Array Length](../Problems/find-maximum-non-decreasing-array-length.md), [Find the Longest Valid Obstacle Course at Each Position](../Problems/find-the-longest-valid-obstacle-course-at-each-position.md), [Implement Router](../Problems/implement-router.md), [Online Majority Element In Subarray](../Problems/online-majority-element-in-subarray.md), [Range Frequency Queries](../Problems/range-frequency-queries.md), [Snapshot Array](../Problems/snapshot-array.md), [Threshold Majority Queries](../Problems/threshold-majority-queries.md), [Time Based Key-Value Store](../Problems/time-based-key-value-store.md)
 - a part of its own as `TSequence`: [Range Module](../Problems/range-module.md)
 
+## `TreeFold.Fold`
+
+In [Relations/Graphs/Acyclic/Forests/Trees/Folding](../../../DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Folding), 15 problems.
+
+- `AssistedFold.SharesAside<·, ·, ·, ·, ·, ·>` as `TAlgebra`, `NaturalChildOrder<·, ·>` as `TOrder`: [Balanced Binary Tree](../Problems/balanced-binary-tree.md), [Binary Tree Maximum Path Sum](../Problems/binary-tree-maximum-path-sum.md), [Count Ways to Build Rooms in an Ant Colony](../Problems/count-ways-to-build-rooms-in-an-ant-colony.md), [Diameter of Binary Tree](../Problems/diameter-of-binary-tree.md), [Longest Path With Different Adjacent Characters](../Problems/longest-path-with-different-adjacent-characters.md), [Maximum Good Subtree Score](../Problems/maximum-good-subtree-score.md), [Maximum Sum BST in Binary Tree](../Problems/maximum-sum-bst-in-binary-tree.md), [Number of Ways to Reorder Array to Get Same BST](../Problems/number-of-ways-to-reorder-array-to-get-same-bst.md)
+- `AssistedFoldAlgebra<·, ·, ·, ·, ·>` as `TAlgebra`, `NaturalChildOrder<·, ·>` as `TOrder`: [Smallest Subtree with all the Deepest Nodes](../Problems/smallest-subtree-with-all-the-deepest-nodes.md)
+- `BinaryTreeTopology<·>` as `TTopology`, `BinaryTreeChildren<·>` as `TChildren`, `DownwardPathSumAlgebra<·, MaxPlus<·>, ·, EqualWeight<·, ·>>` as `TAlgebra`, `NaturalChildOrder<·, ·>` as `TOrder`, `RecursiveFoldEvaluation<·>` as `TStrategy`, `StaticTreeSuccessors<·, ·, ·>` as `TSuccessors`: [Maximum Depth of Binary Tree](../Problems/maximum-depth-of-binary-tree.md)
+- `BinaryTreeTopology<·>` as `TTopology`, `BinaryTreeChildren<·>` as `TChildren`, `LeafPathSumAlgebra<·, MinPlus<·>, ·, EqualWeight<·, ·>>` as `TAlgebra`, `NaturalChildOrder<·, ·>` as `TOrder`, `RecursiveFoldEvaluation<·>` as `TStrategy`, `StaticTreeSuccessors<·, ·, ·>` as `TSuccessors`: [Minimum Depth of Binary Tree](../Problems/minimum-depth-of-binary-tree.md)
+- `BinaryTreeTopology<·>` as `TTopology`, `BinaryTreeChildren<·>` as `TChildren`, `PathSumAlgebra<·, MaxPlus<·>, ·, EqualWeight<·, ·>>` as `TAlgebra`, `NaturalChildOrder<·, ·>` as `TOrder`, `RecursiveFoldEvaluation<·>` as `TStrategy`, `StaticTreeSuccessors<·, ·, ·>` as `TSuccessors`: [Diameter of Binary Tree](../Problems/diameter-of-binary-tree.md)
+- `BinaryTreeTopology<·>` as `TTopology`, `BinaryTreeChildren<·>` as `TChildren`, `PathSumAlgebra<·, MaxPlus<·>, ·, NodeValue>` as `TAlgebra`, `NaturalChildOrder<·, ·>` as `TOrder`, `RecursiveFoldEvaluation<·>` as `TStrategy`, `StaticTreeSuccessors<·, ·, ·>` as `TSuccessors`: [Binary Tree Maximum Path Sum](../Problems/binary-tree-maximum-path-sum.md)
+- `BinaryTreeTopology<·>` as `TTopology`, `BinaryTreeChildren<·>` as `TChildren`, a part of its own as `TAlgebra`, `NaturalChildOrder<·, ·>` as `TOrder`, `RecursiveFoldEvaluation<·>` as `TStrategy`, `StaticTreeSuccessors<·, ·, ·>` as `TSuccessors`: [House Robber III](../Problems/house-robber-iii.md)
+- `DiameterAlgebra<·>` as `TAlgebra`, `RecursiveFoldEvaluation<·>` as `TStrategy`, `StaticTreeSuccessors<·, ·, ·>` as `TSuccessors`: [Diameter of Binary Tree](../Problems/diameter-of-binary-tree.md)
+- `HeightAlgebra<·>` as `TAlgebra`, `RecursiveFoldEvaluation<·>` as `TStrategy`, `StaticTreeSuccessors<·, ·, ·>` as `TSuccessors`: [Maximum Depth of Binary Tree](../Problems/maximum-depth-of-binary-tree.md)
+- `RootedTreeTopology` as `TTopology`, `ListChildren<·>` as `TChildren`, a part of its own as `TAlgebra`, `NaturalChildOrder<·, ·>` as `TOrder`, `RecursiveFoldEvaluation<·>` as `TStrategy`, `StaticTreeSuccessors<·, ·, ·>` as `TSuccessors`: [Maximum Points After Collecting Coins From All Nodes](../Problems/maximum-points-after-collecting-coins-from-all-nodes.md), [Minimum Edge Toggles on a Tree](../Problems/minimum-edge-toggles-on-a-tree.md)
+- `TrieTopology<AlphabetSlots<EnglishLowercase, PackedTrieLayout, ·>, ·>` as `TTopology`, `TrieChildren<AlphabetSlots<EnglishLowercase, PackedTrieLayout, ·>, ·>` as `TChildren`, a part of its own as `TAlgebra`, `NaturalChildOrder<·, ·>` as `TOrder`, `RecursiveFoldEvaluation<·>` as `TStrategy`, `StaticTreeSuccessors<·, ·, ·>` as `TSuccessors`: [Map Sum Pairs](../Problems/map-sum-pairs.md)
+
 ## `RepeatedCombination.Of`
 
 In [Operations/Monoids](../../../DSAExperimentation/Operations/Monoids), 13 problems. Always with `ModularPower.Product` as `TOperation`.
 
 - [Count Collisions of Monkeys on a Polygon](../Problems/count-collisions-of-monkeys-on-a-polygon.md), [Count Good Numbers](../Problems/count-good-numbers.md), [Count K-Subsequences of a String With Maximum Beauty](../Problems/count-k-subsequences-of-a-string-with-maximum-beauty.md), [Count the Number of Arrays with K Matching Adjacent Elements](../Problems/count-the-number-of-arrays-with-k-matching-adjacent-elements.md), [Count the Number of Good Partitions](../Problems/count-the-number-of-good-partitions.md), [Count the Number of Infection Sequences](../Problems/count-the-number-of-infection-sequences.md), [Count the Number of Square-Free Subsets](../Problems/count-the-number-of-square-free-subsets.md), [Find Sum of Array Product of Magical Sequences](../Problems/find-sum-of-array-product-of-magical-sequences.md), [Find the Number of Possible Ways for an Event](../Problems/find-the-number-of-possible-ways-for-an-event.md), [Minimum Non-Zero Product of the Array Elements](../Problems/minimum-non-zero-product-of-the-array-elements.md), [Number of Effective Subsequences](../Problems/number-of-effective-subsequences.md), [Number of Strings Which Can Be Rearranged to Contain Substring](../Problems/number-of-strings-which-can-be-rearranged-to-contain-substring.md), [Sum of K-Digit Numbers in a Range](../Problems/sum-of-k-digit-numbers-in-a-range.md)
-
-## `TreeFold.Fold`
-
-In [Relations/Graphs/Acyclic/Forests/Trees/Folding](../../../DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Folding), 13 problems. Always with `RecursiveFoldEvaluation<·>` as `TStrategy`, `StaticTreeSuccessors<·, ·, ·>` as `TSuccessors`.
-
-- `BinaryTreeTopology<·>` as `TTopology`, `BinaryTreeChildren<·>` as `TChildren`, `DownwardPathSumAlgebra<·, MaxPlus<·>, ·, EqualWeight<·, ·>>` as `TAlgebra`, `NaturalChildOrder<·, ·>` as `TOrder`: [Maximum Depth of Binary Tree](../Problems/maximum-depth-of-binary-tree.md)
-- `BinaryTreeTopology<·>` as `TTopology`, `BinaryTreeChildren<·>` as `TChildren`, `LeafPathSumAlgebra<·, MinPlus<·>, ·, EqualWeight<·, ·>>` as `TAlgebra`, `NaturalChildOrder<·, ·>` as `TOrder`: [Minimum Depth of Binary Tree](../Problems/minimum-depth-of-binary-tree.md)
-- `BinaryTreeTopology<·>` as `TTopology`, `BinaryTreeChildren<·>` as `TChildren`, `PathSumAlgebra<·, MaxPlus<·>, ·, EqualWeight<·, ·>>` as `TAlgebra`, `NaturalChildOrder<·, ·>` as `TOrder`: [Diameter of Binary Tree](../Problems/diameter-of-binary-tree.md)
-- `BinaryTreeTopology<·>` as `TTopology`, `BinaryTreeChildren<·>` as `TChildren`, `PathSumAlgebra<·, MaxPlus<·>, ·, NodeValue>` as `TAlgebra`, `NaturalChildOrder<·, ·>` as `TOrder`: [Binary Tree Maximum Path Sum](../Problems/binary-tree-maximum-path-sum.md)
-- `BinaryTreeTopology<·>` as `TTopology`, `BinaryTreeChildren<·>` as `TChildren`, a part of its own as `TAlgebra`, `NaturalChildOrder<·, ·>` as `TOrder`: [House Robber III](../Problems/house-robber-iii.md), [Number of Ways to Reorder Array to Get Same BST](../Problems/number-of-ways-to-reorder-array-to-get-same-bst.md), [Smallest Subtree with all the Deepest Nodes](../Problems/smallest-subtree-with-all-the-deepest-nodes.md)
-- `DiameterAlgebra<·>` as `TAlgebra`: [Diameter of Binary Tree](../Problems/diameter-of-binary-tree.md)
-- `HeightAlgebra<·>` as `TAlgebra`: [Maximum Depth of Binary Tree](../Problems/maximum-depth-of-binary-tree.md)
-- `RootedTreeTopology` as `TTopology`, `ListChildren<·>` as `TChildren`, a part of its own as `TAlgebra`, `NaturalChildOrder<·, ·>` as `TOrder`: [Count Ways to Build Rooms in an Ant Colony](../Problems/count-ways-to-build-rooms-in-an-ant-colony.md), [Longest Path With Different Adjacent Characters](../Problems/longest-path-with-different-adjacent-characters.md), [Maximum Good Subtree Score](../Problems/maximum-good-subtree-score.md), [Maximum Points After Collecting Coins From All Nodes](../Problems/maximum-points-after-collecting-coins-from-all-nodes.md), [Minimum Edge Toggles on a Tree](../Problems/minimum-edge-toggles-on-a-tree.md)
-- `TrieTopology<AlphabetSlots<EnglishLowercase, PackedTrieLayout, ·>, ·>` as `TTopology`, `TrieChildren<AlphabetSlots<EnglishLowercase, PackedTrieLayout, ·>, ·>` as `TChildren`, a part of its own as `TAlgebra`, `NaturalChildOrder<·, ·>` as `TOrder`: [Map Sum Pairs](../Problems/map-sum-pairs.md)
 
 ## `QueueReadyFrontier<·, ·>`
 
@@ -213,6 +215,13 @@ In [Products/Sequences/Circular](../../../DSAExperimentation/Products/Sequences/
 
 - `BoundedCapacity` as `TCapacity`: [Design Circular Deque](../Problems/design-circular-deque.md)
 - `UnboundedCapacity` as `TCapacity`: [Count Non-Decreasing Subarrays After K Operations](../Problems/count-non-decreasing-subarrays-after-k-operations.md), [Cyclically Rotating a Grid](../Problems/cyclically-rotating-a-grid.md), [Design Front Middle Back Queue](../Problems/design-front-middle-back-queue.md), [Faulty Keyboard](../Problems/faulty-keyboard.md), [Find Consecutive Integers from a Data Stream](../Problems/find-consecutive-integers-from-a-data-stream.md), [Maximum Number of Tasks You Can Assign](../Problems/maximum-number-of-tasks-you-can-assign.md), [Maximum Sum of M Non-Overlapping Subarrays II](../Problems/maximum-sum-of-m-non-overlapping-subarrays-ii.md), [Maximum Twin Sum of a Linked List](../Problems/maximum-twin-sum-of-a-linked-list.md), [Shift 2D Grid](../Problems/shift-2d-grid.md)
+
+## `WalkSumRecurrence<·, ·, ·, ·, ·, ·>`
+
+In [Recursion/Recurrences](../../../DSAExperimentation/Recursion/Recurrences), 10 problems. Always with `OnlyEnd<·, ·, ·>` as `TEnds`.
+
+- `LineOfListedSteps<·, ·>` as `TWeighted`, `ListedStepsBack<·, ·>` as `TEdges`: [Coin Change](../Problems/coin-change.md), [Combination Sum IV](../Problems/combination-sum-iv.md), [Word Break](../Problems/word-break.md)
+- `LineOfSteps<·, ·>` as `TWeighted`, `StepsBack<·, ·>` as `TEdges`: [Climbing Stairs](../Problems/climbing-stairs.md), [Decode Ways](../Problems/decode-ways.md), [Fibonacci Number](../Problems/fibonacci-number.md), [House Robber II](../Problems/house-robber-ii.md), [House Robber](../Problems/house-robber.md), [Min Cost Climbing Stairs](../Problems/min-cost-climbing-stairs.md), [N-th Tribonacci Number](../Problems/n-th-tribonacci-number.md)
 
 ## `InOrderTraversal.WalkBySlot`
 
@@ -265,6 +274,19 @@ In [Products/Sequences/Searching](../../../DSAExperimentation/Products/Sequences
 
 - a part of its own as `TPredicate`: [Divide Two Integers](../Problems/divide-two-integers.md), [Last Day Where You Can Still Cross](../Problems/last-day-where-you-can-still-cross.md), [Longest Common Prefix](../Problems/longest-common-prefix.md), [Maximize the Minimum Powered City](../Problems/maximize-the-minimum-powered-city.md), [Maximum Number of Tasks You Can Assign](../Problems/maximum-number-of-tasks-you-can-assign.md), [Maximum Partition Factor](../Problems/maximum-partition-factor.md), [Maximum Total Beauty of the Gardens](../Problems/maximum-total-beauty-of-the-gardens.md), [Median of Two Sorted Arrays](../Problems/median-of-two-sorted-arrays.md)
 
+## `AssistedFold.KeptAside`
+
+In [Relations/Graphs/Acyclic/Forests/Trees/Folding](../../../DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Folding), 8 problems.
+
+- `BinaryTreeTopology<·>` as `TTopology`, `BinaryTreeChildren<·>` as `TChildren`, `DownwardPathSumAlgebra<·, MaxPlus<·>, ·, NodeValue>` as `THelper`, `JoinedArms<·, MaxPlus<·>, ·, NodeValue>` as `TShare`, `Maximum<·>` as `TMonoid`, `StaticTreeSuccessors<·, ·, ·>` as `TSuccessors`: [Binary Tree Maximum Path Sum](../Problems/binary-tree-maximum-path-sum.md)
+- `BinaryTreeTopology<·>` as `TTopology`, `BinaryTreeChildren<·>` as `TChildren`, `HeightAlgebra<·>` as `THelper`, a part of its own as `TShare`, `Maximum<·>` as `TMonoid`, `StaticTreeSuccessors<·, ·, ·>` as `TSuccessors`: [Balanced Binary Tree](../Problems/balanced-binary-tree.md), [Diameter of Binary Tree](../Problems/diameter-of-binary-tree.md)
+- `BinaryTreeTopology<·>` as `TTopology`, `BinaryTreeChildren<·>` as `TChildren`, `SizeAlgebra<·>` as `THelper`, a part of its own as `TShare`, `MultiplicativeCommutativeMonoid<PrimeField<LeetCodeModulus>, ·>` as `TMonoid`, `StaticTreeSuccessors<·, ·, ·>` as `TSuccessors`: [Number of Ways to Reorder Array to Get Same BST](../Problems/number-of-ways-to-reorder-array-to-get-same-bst.md)
+- `BinaryTreeTopology<·>` as `TTopology`, `BinaryTreeChildren<·>` as `TChildren`, a part of its own as `THelper`, a part of its own as `TShare`, `Maximum<·>` as `TMonoid`, `StaticTreeSuccessors<·, ·, ·>` as `TSuccessors`: [Maximum Sum BST in Binary Tree](../Problems/maximum-sum-bst-in-binary-tree.md)
+- `RootedTreeTopology` as `TTopology`, `ListChildren<·>` as `TChildren`, `SizeAlgebra<·>` as `THelper`, a part of its own as `TShare`, `MultiplicativeCommutativeMonoid<PrimeField<LeetCodeModulus>, ·>` as `TMonoid`, `StaticTreeSuccessors<·, ·, ·>` as `TSuccessors`: [Count Ways to Build Rooms in an Ant Colony](../Problems/count-ways-to-build-rooms-in-an-ant-colony.md)
+- `RootedTreeTopology` as `TTopology`, `ListChildren<·>` as `TChildren`, a part of its own as `THelper`, a part of its own as `TShare`, `Addition<·>` as `TMonoid`, `StaticTreeSuccessors<·, ·, ·>` as `TSuccessors`: [Maximum Good Subtree Score](../Problems/maximum-good-subtree-score.md)
+- `RootedTreeTopology` as `TTopology`, `ListChildren<·>` as `TChildren`, a part of its own as `THelper`, a part of its own as `TShare`, `Maximum<·>` as `TMonoid`, `StaticTreeSuccessors<·, ·, ·>` as `TSuccessors`: [Longest Path With Different Adjacent Characters](../Problems/longest-path-with-different-adjacent-characters.md)
+- `SizeAlgebra<·>` as `THelper`, `LinearExtensions.OwnSize<·>` as `TShare`, `MultiplicativeCommutativeMonoid<PrimeField<·>, ·>` as `TMonoid`: [Count Ways to Build Rooms in an Ant Colony](../Problems/count-ways-to-build-rooms-in-an-ant-colony.md), [Number of Ways to Reorder Array to Get Same BST](../Problems/number-of-ways-to-reorder-array-to-get-same-bst.md)
+
 ## `Grid.Where`
 
 In [Relations/Graphs/Grids](../../../DSAExperimentation/Relations/Graphs/Grids), 8 problems.
@@ -296,12 +318,6 @@ In [Recursion/Recurrences](../../../DSAExperimentation/Recursion/Recurrences), 7
 - `MinPlus<·>` as `TSemiring`, a part of its own as `TSteps`: [Min Cost Climbing Stairs](../Problems/min-cost-climbing-stairs.md)
 - `PlusTimes<·>` as `TSemiring`, `FreeSteps<·, PlusTimes<·>>` as `TSteps`: [Climbing Stairs](../Problems/climbing-stairs.md), [Fibonacci Number](../Problems/fibonacci-number.md), [N-th Tribonacci Number](../Problems/n-th-tribonacci-number.md)
 - `PlusTimes<·>` as `TSemiring`, a part of its own as `TSteps`: [Decode Ways](../Problems/decode-ways.md)
-
-## `WalkSumRecurrence<·, ·, ·, ·, ·, ·>`
-
-In [Recursion/Recurrences](../../../DSAExperimentation/Recursion/Recurrences), 7 problems. Always with `LineOfSteps<·, ·>` as `TWeighted`, `StepsBack<·, ·>` as `TEdges`, `OnlyEnd<·, ·, ·>` as `TEnds`.
-
-- [Climbing Stairs](../Problems/climbing-stairs.md), [Decode Ways](../Problems/decode-ways.md), [Fibonacci Number](../Problems/fibonacci-number.md), [House Robber II](../Problems/house-robber-ii.md), [House Robber](../Problems/house-robber.md), [Min Cost Climbing Stairs](../Problems/min-cost-climbing-stairs.md), [N-th Tribonacci Number](../Problems/n-th-tribonacci-number.md)
 
 ## `GridChildren<·>`
 
@@ -433,6 +449,14 @@ In [Transitions/Games](../../../DSAExperimentation/Transitions/Games), 4 problem
 
 - a part of its own as `TGame`: [Can I Win](../Problems/can-i-win.md), [Divisor Game](../Problems/divisor-game.md), [Nim Game](../Problems/nim-game.md), [Stone Game IV](../Problems/stone-game-iv.md)
 
+## `LineWalks.ToByList`
+
+In [Recursion/Recurrences](../../../DSAExperimentation/Recursion/Recurrences), 3 problems.
+
+- `BooleanSemiring` as `TSemiring`, a part of its own as `TSteps`: [Word Break](../Problems/word-break.md)
+- `CheckedMinPlus<·>` as `TSemiring`, `EquallyWorthSteps<·>` as `TSteps`: [Coin Change](../Problems/coin-change.md)
+- `PlusTimes<·>` as `TSemiring`, `EquallyWorthSteps<·>` as `TSteps`: [Combination Sum IV](../Problems/combination-sum-iv.md)
+
 ## `AlgorithmX.TrySearch`
 
 In [Relations/Constraints/ExactCovers](../../../DSAExperimentation/Relations/Constraints/ExactCovers), 3 problems.
@@ -440,6 +464,14 @@ In [Relations/Constraints/ExactCovers](../../../DSAExperimentation/Relations/Con
 - `CoverCount` as `TVisitor`: [N-Queens II](../Problems/n-queens-ii.md)
 - `FirstCover` as `TVisitor`: [Sudoku Solver](../Problems/sudoku-solver.md)
 - `NQueensCover` as `TProblem`, a part of its own as `TVisitor`: [N-Queens](../Problems/n-queens.md)
+
+## `DownwardPathSumAlgebra<·, ·, ·, ·>`
+
+In [Relations/Graphs/Acyclic/Folding/PathSums](../../../DSAExperimentation/Relations/Graphs/Acyclic/Folding/PathSums), 3 problems.
+
+- `MaxPlus<·>` as `TSemiring`, `EqualWeight<·, ·>` as `TWeight`: [Maximum Depth of Binary Tree](../Problems/maximum-depth-of-binary-tree.md)
+- `MaxPlus<·>` as `TSemiring`, a part of its own as `TWeight`: [Binary Tree Maximum Path Sum](../Problems/binary-tree-maximum-path-sum.md)
+- `PlusTimes<·>` as `TSemiring`, `EqualWeight<·, ·>` as `TWeight`: [Complete Binary Tree Inserter](../Problems/complete-binary-tree-inserter.md)
 
 ## `LowestCommonAncestor.Find`
 
@@ -531,6 +563,26 @@ In [Domain/Games/Sudoku](../../../DSAExperimentation/Domain/Games/Sudoku), 2 pro
 
 - [Sudoku Solver](../Problems/sudoku-solver.md), [Valid Sudoku](../Problems/valid-sudoku.md)
 
+## `MultiplicativeCommutativeMonoid<·, ·>`
+
+In [Operations/Semirings/Rings](../../../DSAExperimentation/Operations/Semirings/Rings), 2 problems.
+
+- `PrimeField<LeetCodeModulus>` as `TRing`: [Count Ways to Build Rooms in an Ant Colony](../Problems/count-ways-to-build-rooms-in-an-ant-colony.md), [Number of Ways to Reorder Array to Get Same BST](../Problems/number-of-ways-to-reorder-array-to-get-same-bst.md)
+- `PrimeField<·>` as `TRing`: [Count Ways to Build Rooms in an Ant Colony](../Problems/count-ways-to-build-rooms-in-an-ant-colony.md), [Number of Ways to Reorder Array to Get Same BST](../Problems/number-of-ways-to-reorder-array-to-get-same-bst.md)
+
+## `PrimeField<·>`
+
+In [Operations/Semirings/Rings/Residues](../../../DSAExperimentation/Operations/Semirings/Rings/Residues), 2 problems. Always with `LeetCodeModulus` as `TModulus`.
+
+- [Count Ways to Build Rooms in an Ant Colony](../Problems/count-ways-to-build-rooms-in-an-ant-colony.md), [Number of Ways to Reorder Array to Get Same BST](../Problems/number-of-ways-to-reorder-array-to-get-same-bst.md)
+
+## `ShortcutRecurrence<·, ·, ·>`
+
+In [Recursion/Recurrences](../../../DSAExperimentation/Recursion/Recurrences), 2 problems.
+
+- `PerfectPathSums<BinaryTreeSlotsSource<·>, ·, BinaryTreeSlots<·>, PlusTimes<·>, ·>` as `TKnown`: [Complete Binary Tree Inserter](../Problems/complete-binary-tree-inserter.md)
+- a part of its own as `TKnown`: [Logical OR of Two Binary Grids Represented as Quad-Trees](../Problems/logical-or-of-two-binary-grids-represented-as-quad-trees.md)
+
 ## `CycleDetection.FindCycleStart`
 
 In [Relations/Graphs](../../../DSAExperimentation/Relations/Graphs), 2 problems. Always with `LinkedSuccessors<SinglyLinkedListNode<·>, ·>` as `TStep`.
@@ -568,6 +620,13 @@ In [Relations/Graphs/Acyclic/Forests/Trees/Binary/Folding](../../../DSAExperimen
 
 - `EqualWeight<·, ·>` as `TWeight`: [Diameter of Binary Tree](../Problems/diameter-of-binary-tree.md)
 - a part of its own as `TWeight`: [Binary Tree Maximum Path Sum](../Problems/binary-tree-maximum-path-sum.md)
+
+## `LinearExtensions.CountModulo`
+
+In [Relations/Graphs/Acyclic/Forests/Trees/Metrics](../../../DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Metrics), 2 problems. Always with `LeetCodeModulus` as `TModulus`, `StaticTreeSuccessors<·, ·, ·>` as `TSuccessors`.
+
+- `BinaryTreeTopology<·>` as `TTopology`, `BinaryTreeChildren<·>` as `TChildren`: [Number of Ways to Reorder Array to Get Same BST](../Problems/number-of-ways-to-reorder-array-to-get-same-bst.md)
+- `RootedTreeTopology` as `TTopology`, `ListChildren<·>` as `TChildren`: [Count Ways to Build Rooms in an Ant Colony](../Problems/count-ways-to-build-rooms-in-an-ant-colony.md)
 
 ## `PathSumAlgebra<·, ·, ·, ·>`
 
@@ -746,6 +805,12 @@ In [Recursion/Recurrences](../../../DSAExperimentation/Recursion/Recurrences), 1
 
 - `PlusTimes<·>` as `TSemiring`, `FreeSteps<·, PlusTimes<·>>` as `TSteps`: [N-th Tribonacci Number](../Problems/n-th-tribonacci-number.md)
 
+## `TwoSlotFoldRecurrence<·, ·, ·, ·, ·>`
+
+In [Recursion/Recurrences](../../../DSAExperimentation/Recursion/Recurrences), 1 problem.
+
+- `BinaryTreeSlotsSource<·>` as `TSource`, `BinaryTreeSlots<·>` as `TSlots`, `DownwardPathSumAlgebra<·, PlusTimes<·>, ·, EqualWeight<·, ·>>` as `TAlgebra`: [Complete Binary Tree Inserter](../Problems/complete-binary-tree-inserter.md)
+
 ## `AlgorithmX.CountCovers`
 
 In [Relations/Constraints/ExactCovers](../../../DSAExperimentation/Relations/Constraints/ExactCovers), 1 problem.
@@ -782,12 +847,6 @@ In [Relations/Graphs](../../../DSAExperimentation/Relations/Graphs), 1 problem.
 
 - `StaticWeightedSuccessors<WeightedAdjacencyTopology<·>, ·, ListEdges<·, ·>, ·>` as `TWeighted`, `ListEdges<·, ·>` as `TEdges`: [Minimum Weighted Subgraph With the Required Paths](../Problems/minimum-weighted-subgraph-with-the-required-paths.md)
 
-## `DownwardPathSumAlgebra<·, ·, ·, ·>`
-
-In [Relations/Graphs/Acyclic/Folding/PathSums](../../../DSAExperimentation/Relations/Graphs/Acyclic/Folding/PathSums), 1 problem.
-
-- `MaxPlus<·>` as `TSemiring`, `EqualWeight<·, ·>` as `TWeight`: [Maximum Depth of Binary Tree](../Problems/maximum-depth-of-binary-tree.md)
-
 ## `LeafPathSumAlgebra<·, ·, ·, ·>`
 
 In [Relations/Graphs/Acyclic/Folding/PathSums](../../../DSAExperimentation/Relations/Graphs/Acyclic/Folding/PathSums), 1 problem.
@@ -823,6 +882,24 @@ In [Relations/Graphs/Acyclic/Forests/Trees/Binary/Folding](../../../DSAExperimen
 In [Relations/Graphs/Acyclic/Forests/Trees/Binary/Folding](../../../DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Binary/Folding), 1 problem.
 
 - `BinaryTreeSlotsSource<·>` as `TSource`, `BinaryTreeSlots<·>` as `TSlots`, `MinPlus<·>` as `TSemiring`, `EqualWeight<·, ·>` as `TWeight`: [Minimum Depth of Binary Tree](../Problems/minimum-depth-of-binary-tree.md)
+
+## `PerfectPathSums<·, ·, ·, ·, ·>`
+
+In [Relations/Graphs/Acyclic/Forests/Trees/Binary/Folding](../../../DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Binary/Folding), 1 problem.
+
+- `BinaryTreeSlotsSource<·>` as `TSource`, `BinaryTreeSlots<·>` as `TSlots`, `PlusTimes<·>` as `TSemiring`: [Complete Binary Tree Inserter](../Problems/complete-binary-tree-inserter.md)
+
+## `AssistedFold.InPairs`
+
+In [Relations/Graphs/Acyclic/Forests/Trees/Folding](../../../DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Folding), 1 problem.
+
+- `BinaryTreeTopology<·>` as `TTopology`, `BinaryTreeChildren<·>` as `TChildren`, `HeightAlgebra<·>` as `THelper`, a part of its own as `TAssisted`, `StaticTreeSuccessors<·, ·, ·>` as `TSuccessors`: [Smallest Subtree with all the Deepest Nodes](../Problems/smallest-subtree-with-all-the-deepest-nodes.md)
+
+## `JoinedArms<·, ·, ·, ·>`
+
+In [Relations/Graphs/Acyclic/Forests/Trees/Metrics](../../../DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Metrics), 1 problem.
+
+- `MaxPlus<·>` as `TSemiring`, a part of its own as `TWeight`: [Binary Tree Maximum Path Sum](../Problems/binary-tree-maximum-path-sum.md)
 
 ## `TreeMetrics.Diameter`
 

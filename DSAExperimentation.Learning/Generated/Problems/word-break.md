@@ -44,6 +44,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 - made: by hand
 - verdicts: judged 85, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
 
+### CanBreakByLineWalk
+
+- applies no curated concept
+- made: from a general computation
+  - [`LineWalks.ToByList`](../Library/ProblemsByComputation.md#linewalkstobylist) with `BooleanSemiring` as `TSemiring`, its own `WordsWrittenIn` as `TSteps`
+    - which is [`WalkSumRecurrence<·, ·, ·, ·, ·, ·>`](../Library/ProblemsByComputation.md#walksumrecurrence-----) with `LineOfListedSteps<·, ·>` as `TWeighted`, `ListedStepsBack<·, ·>` as `TEdges`, `OnlyEnd<·, ·, ·>` as `TEnds`
+- verdicts: judged 85, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
+
 ### CanBreakByTrieMemoized
 
 - applies [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
@@ -65,6 +73,6 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 - correctness tests: per-strategy verdict counts under Strategies.
 - operation counts: per-strategy complexity bounds, assumptions and composed costs under Strategies.
 - benchmark class: `DSAExperimentation.Benchmarks.ProblemSolutions.WordBreakBenchmarks`
-- benchmark arms: `CanBreakByTrieMemoized`, `IterativeReachability` (baseline).
+- benchmark arms: `CanBreakByTrieMemoized`, `IterativeReachability` (baseline), `LineWalk`.
 - workload dimensions: `Length` (Int32): 30, 300.
 

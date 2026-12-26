@@ -50,10 +50,11 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 
 - applies [Tree fold](../Concepts/TreeFold.md) / Label-filtered diameter
 - made: from a general computation
-  - [`TreeFold.Fold`](../Library/ProblemsByComputation.md#treefoldfold) with `RootedTreeTopology` as `TTopology`, `ListChildren<·>` as `TChildren`, its own `LongestPathAlgebra` as `TAlgebra`, `NaturalChildOrder<·, ·>` as `TOrder`, `RecursiveFoldEvaluation<·>` as `TStrategy`, `StaticTreeSuccessors<·, ·, ·>` as `TSuccessors`
+  - [`AssistedFold.KeptAside`](../Library/ProblemsByComputation.md#assistedfoldkeptaside) with `RootedTreeTopology` as `TTopology`, `ListChildren<·>` as `TChildren`, its own `LongestArmAlgebra` as `THelper`, its own `TwoLongestArms` as `TShare`, `Maximum<·>` as `TMonoid`, `StaticTreeSuccessors<·, ·, ·>` as `TSuccessors`
+    - which is [`TreeFold.Fold`](../Library/ProblemsByComputation.md#treefoldfold) with `AssistedFold.SharesAside<·, ·, ·, ·, ·, ·>` as `TAlgebra`, `NaturalChildOrder<·, ·>` as `TOrder`
 - also uses: `ParentArrayTree`
 - one part away, in `TreeFold.Fold`:
-  - a part of its own as `TAlgebra` makes [Count Ways to Build Rooms in an Ant Colony](../Problems/count-ways-to-build-rooms-in-an-ant-colony.md), [Maximum Good Subtree Score](../Problems/maximum-good-subtree-score.md), [Maximum Points After Collecting Coins From All Nodes](../Problems/maximum-points-after-collecting-coins-from-all-nodes.md), [Minimum Edge Toggles on a Tree](../Problems/minimum-edge-toggles-on-a-tree.md)
+  - `AssistedFoldAlgebra<·, ·, ·, ·, ·>` as `TAlgebra` makes [Smallest Subtree with all the Deepest Nodes](../Problems/smallest-subtree-with-all-the-deepest-nodes.md)
 - verdicts: judged 12, differential 0, execution only 0, not applicable 0, skipped 37, failed 0
 
 ## Required concepts

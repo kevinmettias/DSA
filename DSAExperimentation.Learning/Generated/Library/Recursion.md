@@ -35,12 +35,13 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 - `FoldRecurrence`: answers `IRecurrence`; takes `IChildren`, `IFoldAlgebra`, `ISuccessors`; part of `RecurrenceFold`
 - `IRecurrence`
 - `LayeredRecurrence`: answers `IRecurrence`
-- `LineWalks`: takes `ISemiringOperations`, `IStepWeights`; built from `LineOfSteps`, `OnlyEnd`, `RollingTabulation`, `StepsBack`, `WalkSumRecurrence`
+- `LineWalks`: takes `IListedSteps`, `ISemiringOperations`, `IStepWeights`; built from `LineOfListedSteps`, `LineOfSteps`, `ListedStepsBack`, `OnlyEnd`, `RollingTabulation`, `StepsBack`, `WalkSumRecurrence`
 - `MemoizedRecurrence`: answers `IRecurrence`; takes `IPropertyMap`; part of `Memoizer`
 - `Memoizer`: takes `IPropertyMap`; built from `MemoizedRecurrence`, `Relations/Graphs/Properties/HashVertexMap<TVertex, TValue>`; part of `DenseMemoizer`, `ExhaustiveSearch`, `Negamax`, `RecurrenceFold`, `ShortestWalk`, `SpragueGrundy`
 - `RecurrenceFold`: takes `IChildren`, `IDagSuccessors`, `IFoldAlgebra`; built from `FoldRecurrence`, `Memoizer`
 - `RollingTabulation`: takes `IRecurrence`; part of `LineWalks`
 - `ShortStepWalks`: takes `ISemiringOperations`, `IStepWeights`
+- `ShortcutRecurrence`: answers `IRecurrence`; takes `IPropertySource`
 - `ShortestWalk`: takes `IEdges`, `IRecurrence`, `IWeightedSuccessors`; built from `Memoizer`
 - `Tabulation`: takes `IRecurrence`
 - `TwoSlotFoldRecurrence`: answers `IRecurrence`; takes `IBinaryChildSlotsSource`, `IBinaryChildSlots`, `IFoldAlgebra`

@@ -127,6 +127,8 @@ public sealed partial class LawStrengthTests
         [typeof(DownwardPathSumAlgebra<,,,>).Name] = Strength.Operations,
         [typeof(LeafPathSumAlgebra<,,,>).Name] = Strength.Operations,
         [typeof(PerfectPathSums<,,,,>).Name] = Strength.Operations,
+        [typeof(JoinedArms<,,,>).Name] = Strength.Operations,
+        [typeof(Arms<,>).Name] = Strength.Operations,
         [typeof(OnlyEnd<,,>).Name] = Strength.Operations,
         [typeof(FreeSteps<,>).Name] = Strength.Operations,
         [typeof(WalkSumRecurrence<,,,,,>).Name] = Strength.Operations,

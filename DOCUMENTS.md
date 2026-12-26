@@ -20,7 +20,7 @@ you need; the generated indexes join the authored documents without replacing th
 - [ARCHITECTURE-INVENTORY.md](ARCHITECTURE-INVENTORY.md) — Inventory: the folder and type inventories (399 lines).
 - [IMPROVEMENT-WORKLIST-REFERENCE.md](IMPROVEMENT-WORKLIST-REFERENCE.md) — Generated worklist index: active, programme and historical worklist headings (705 lines).
 - [IMPROVEMENT-WORKLIST.md](IMPROVEMENT-WORKLIST.md) — Active ledger: open work, owner queue, open programmes and recorded objectives (3115 lines).
-- [IMPROVEMENT-WORKLIST-PROGRAM.md](IMPROVEMENT-WORKLIST-PROGRAM.md) — Programme records: detailed programme specifications and decision records (5847 lines).
+- [IMPROVEMENT-WORKLIST-PROGRAM.md](IMPROVEMENT-WORKLIST-PROGRAM.md) — Programme records: detailed programme specifications and decision records (5863 lines).
 - [IMPROVEMENT-WORKLIST-HISTORY.md](IMPROVEMENT-WORKLIST-HISTORY.md) — History: closed phase ledgers and loop decisions (20780 lines).
 - [DSAExperimentation.Learning/Generated/README.md](DSAExperimentation.Learning/Generated/README.md) — Learning front door: concepts grouped by family and study path (119 lines).
 - [DSAExperimentation.Learning/Generated/Problems/README.md](DSAExperimentation.Learning/Generated/Problems/README.md) — Problem index: all 1,105 problems grouped by specialization chain (2536 lines).
@@ -32,7 +32,7 @@ you need; the generated indexes join the authored documents without replacing th
 - [DSAExperimentation.Learning/Generated/Library/README.md](DSAExperimentation.Learning/Generated/Library/README.md) — The library's structure: what each type is built from, what can take its place and which special cases are built from the general one (30 lines).
 - [DSAExperimentation.Learning/Generated/Derivations/BinaryTreeFolds.md](DSAExperimentation.Learning/Generated/Derivations/BinaryTreeFolds.md) — From a fold over any graph to the program one writes by hand: each written-out fold of a binary tree, step by step from the general fold (225 lines).
 - [DSAExperimentation.Learning/Generated/Derivations/WalksAlongALine.md](DSAExperimentation.Learning/Generated/Derivations/WalksAlongALine.md) — From the walks of any graph to a loop with two variables: each written-out sum over the walks along a line, step by step from the general recurrence (139 lines).
-- [DSAExperimentation.Learning/Generated/knowledge-model.json](DSAExperimentation.Learning/Generated/knowledge-model.json) — Machine-readable knowledge model: concepts, relationships, specializations and invariant assurances for external tools (185934 lines).
+- [DSAExperimentation.Learning/Generated/knowledge-model.json](DSAExperimentation.Learning/Generated/knowledge-model.json) — Machine-readable knowledge model: concepts, relationships, specializations and invariant assurances for external tools (188461 lines).
 
 ## Quick routes
 

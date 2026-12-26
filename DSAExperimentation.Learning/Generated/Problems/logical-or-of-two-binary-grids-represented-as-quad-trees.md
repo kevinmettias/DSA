@@ -61,6 +61,15 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
   - `BitwiseXor<·>` as `TOperation` makes [Palindromic Path Queries in a Tree](../Problems/palindromic-path-queries-in-a-tree.md)
 - verdicts: judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+### OrByShortcutRecurrence
+
+- applies no curated concept
+- made: from a general computation
+  - [`ShortcutRecurrence<·, ·, ·>`](../Library/ProblemsByComputation.md#shortcutrecurrence--) with its own `OneSideOfOneColour` as `TKnown`
+- one part away, in `ShortcutRecurrence<·, ·, ·>`:
+  - `PerfectPathSums<BinaryTreeSlotsSource<·>, ·, BinaryTreeSlots<·>, PlusTimes<·>, ·>` as `TKnown` makes [Complete Binary Tree Inserter](../Problems/complete-binary-tree-inserter.md)
+- verdicts: judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ## Required concepts
 
 - none
@@ -70,6 +79,6 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 - correctness tests: per-strategy verdict counts under Strategies.
 - operation counts: per-strategy complexity bounds, assumptions and composed costs under Strategies.
 - benchmark class: `DSAExperimentation.Benchmarks.ProblemSolutions.LogicalOrOfTwoBinaryGridsRepresentedAsQuadTreesBenchmarks`
-- benchmark arms: `BruteForceGridMaterialize`, `FenwickGridMaterialize`, `DirectRecursiveMerge` (baseline).
+- benchmark arms: `BruteForceGridMaterialize`, `FenwickGridMaterialize`, `DirectRecursiveMerge` (baseline), `ShortcutRecurrence`.
 - workload dimensions: `Size` (Int32): 16, 128.
 

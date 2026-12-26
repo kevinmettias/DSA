@@ -279,7 +279,7 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 - `IEuclideanRing`: refines `ICommutativeRing`
 - `IRing`: refines `IAbelianGroup`
 - `IntegerArithmetic`: answers `ILawfulArithmetic`, `ISemiring`; takes `IEuclideanRing`; built from `RingInteger`
-- `MultiplicativeCommutativeMonoid`: answers `ICommutativeMonoid`; takes `ICommutativeRing`; part of `PolynomialValues`
+- `MultiplicativeCommutativeMonoid`: answers `ICommutativeMonoid`; takes `ICommutativeRing`; part of `LinearExtensions`, `PolynomialValues`
 - `MultiplicativeMonoid`: answers `IMonoid`; takes `IRing`; part of `FiniteFourier`, `HochschildCohomology`
 - `RingInteger`: takes `IRing`; built from `RepeatedCombination`; part of `IntegerArithmetic`, `OperadAlgebras`, `Operations/Semirings/Rings/Fields/FieldArithmetic<TField, Element>`
 - `RingSemiring`: answers `ISemiring`; takes `IRing`; part of `DerivedFunctors`, `FiniteFieldVectorCategory`, `MatrixLieAlgebra`, `MatrixRingBimodule`, `MatrixRing`, `MoritaEquivalence`, `Polynomial`, `StandardModel`
@@ -329,8 +329,8 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 - `IModulus`
 - `IPrimeModulus`: refines `IModulus`
 - `IWordWidth`
-- `ModularInverse`: takes `IPrimeModulus`; built from `ExtendedEuclid`, `LeastResidue`, `ModularPower`; part of `EllipticCurve`, `FactorialTable`, `PrimeField`, `ResidueArithmetic`, `ResidueRingLinearSystem`
+- `ModularInverse`: takes `IPrimeModulus`; built from `ExtendedEuclid`, `LeastResidue`, `ModularPower`; part of `EllipticCurve`, `FactorialTable`, `LinearExtensions`, `PrimeField`, `ResidueArithmetic`, `ResidueRingLinearSystem`
 - `ModularPower`: built from `RepeatedCombination`; part of `ModularInverse`, `ShorReduction`, `ShorsAlgorithm`
-- `PrimeField`: answers `IField`; takes `IPrimeModulus`; built from `LeastResidue`, `ModularInverse`; part of `CobordismVectorTqft`, `FiniteFieldVectorCategory`, `HammingCode`, `MassActionEquilibrium`, `MasseyAInfinityAlgebra`, `MatrixRingBimodule`, `MoritaEquivalence`, `PersistenceEngine`, `PolynomialFactorization`, `QuantifierProtocol`, `StringLieTwoAlgebra`
+- `PrimeField`: answers `IField`; takes `IPrimeModulus`; built from `LeastResidue`, `ModularInverse`; part of `CobordismVectorTqft`, `FiniteFieldVectorCategory`, `HammingCode`, `LinearExtensions`, `MassActionEquilibrium`, `MasseyAInfinityAlgebra`, `MatrixRingBimodule`, `MoritaEquivalence`, `PersistenceEngine`, `PolynomialFactorization`, `QuantifierProtocol`, `StringLieTwoAlgebra`
 - `WrappedInteger`: answers `ILawfulArithmetic`, `ISemiring`; takes `IWordWidth`
 

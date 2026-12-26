@@ -42,11 +42,12 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 
 - applies no curated concept
 - made: from a general computation
-  - [`TreeFold.Fold`](../Library/ProblemsByComputation.md#treefoldfold) with `RootedTreeTopology` as `TTopology`, `ListChildren<·>` as `TChildren`, its own `RoomWaysAlgebra` as `TAlgebra`, `NaturalChildOrder<·, ·>` as `TOrder`, `RecursiveFoldEvaluation<·>` as `TStrategy`, `StaticTreeSuccessors<·, ·, ·>` as `TSuccessors`
+  - [`AssistedFold.KeptAside`](../Library/ProblemsByComputation.md#assistedfoldkeptaside) with `RootedTreeTopology` as `TTopology`, `ListChildren<·>` as `TChildren`, `SizeAlgebra<·>` as `THelper`, its own `InterleavingsFromScratch` as `TShare`, `MultiplicativeCommutativeMonoid<PrimeField<LeetCodeModulus>, ·>` as `TMonoid`, `StaticTreeSuccessors<·, ·, ·>` as `TSuccessors`
+    - which is [`TreeFold.Fold`](../Library/ProblemsByComputation.md#treefoldfold) with `AssistedFold.SharesAside<·, ·, ·, ·, ·, ·>` as `TAlgebra`, `NaturalChildOrder<·, ·>` as `TOrder`
   - [`ModularInverse.ByFermat`](../Library/ProblemsByComputation.md#modularinversebyfermat) with `LeetCodeModulus` as `TModulus`
 - also uses: `ParentArrayTree`
 - one part away, in `TreeFold.Fold`:
-  - a part of its own as `TAlgebra` makes [Longest Path With Different Adjacent Characters](../Problems/longest-path-with-different-adjacent-characters.md), [Maximum Good Subtree Score](../Problems/maximum-good-subtree-score.md), [Maximum Points After Collecting Coins From All Nodes](../Problems/maximum-points-after-collecting-coins-from-all-nodes.md), [Minimum Edge Toggles on a Tree](../Problems/minimum-edge-toggles-on-a-tree.md)
+  - `AssistedFoldAlgebra<·, ·, ·, ·, ·>` as `TAlgebra` makes [Smallest Subtree with all the Deepest Nodes](../Problems/smallest-subtree-with-all-the-deepest-nodes.md)
 - verdicts: judged 88, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 ### WaysToBuildOrderByPostOrderRecursion
@@ -61,10 +62,23 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 - applies [Tree fold](../Concepts/TreeFold.md) / Subtree ordering count
 - made: from a general computation
   - [`FactorialTable<·>`](../Library/ProblemsByComputation.md#factorialtable) with `LeetCodeModulus` as `TModulus`
-  - [`TreeFold.Fold`](../Library/ProblemsByComputation.md#treefoldfold) with `RootedTreeTopology` as `TTopology`, `ListChildren<·>` as `TChildren`, its own `RoomWaysPrecomputedFactorialAlgebra` as `TAlgebra`, `NaturalChildOrder<·, ·>` as `TOrder`, `RecursiveFoldEvaluation<·>` as `TStrategy`, `StaticTreeSuccessors<·, ·, ·>` as `TSuccessors`
+  - [`AssistedFold.KeptAside`](../Library/ProblemsByComputation.md#assistedfoldkeptaside) with `RootedTreeTopology` as `TTopology`, `ListChildren<·>` as `TChildren`, `SizeAlgebra<·>` as `THelper`, its own `InterleavingsFromTable` as `TShare`, `MultiplicativeCommutativeMonoid<PrimeField<LeetCodeModulus>, ·>` as `TMonoid`, `StaticTreeSuccessors<·, ·, ·>` as `TSuccessors`
+    - which is [`TreeFold.Fold`](../Library/ProblemsByComputation.md#treefoldfold) with `AssistedFold.SharesAside<·, ·, ·, ·, ·, ·>` as `TAlgebra`, `NaturalChildOrder<·, ·>` as `TOrder`
 - also uses: `ParentArrayTree`
 - one part away, in `TreeFold.Fold`:
-  - a part of its own as `TAlgebra` makes [Longest Path With Different Adjacent Characters](../Problems/longest-path-with-different-adjacent-characters.md), [Maximum Good Subtree Score](../Problems/maximum-good-subtree-score.md), [Maximum Points After Collecting Coins From All Nodes](../Problems/maximum-points-after-collecting-coins-from-all-nodes.md), [Minimum Edge Toggles on a Tree](../Problems/minimum-edge-toggles-on-a-tree.md)
+  - `AssistedFoldAlgebra<·, ·, ·, ·, ·>` as `TAlgebra` makes [Smallest Subtree with all the Deepest Nodes](../Problems/smallest-subtree-with-all-the-deepest-nodes.md)
+- verdicts: judged 88, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+
+### WaysToBuildOrderBySubtreeSizes
+
+- applies no curated concept
+- made: from a general computation
+  - [`LinearExtensions.CountModulo`](../Library/ProblemsByComputation.md#linearextensionscountmodulo) with `RootedTreeTopology` as `TTopology`, `ListChildren<·>` as `TChildren`, `LeetCodeModulus` as `TModulus`, `StaticTreeSuccessors<·, ·, ·>` as `TSuccessors`
+    - which is [`AssistedFold.KeptAside`](../Library/ProblemsByComputation.md#assistedfoldkeptaside) with `SizeAlgebra<·>` as `THelper`, `LinearExtensions.OwnSize<·>` as `TShare`, `MultiplicativeCommutativeMonoid<PrimeField<·>, ·>` as `TMonoid`
+      - which is [`TreeFold.Fold`](../Library/ProblemsByComputation.md#treefoldfold) with `AssistedFold.SharesAside<·, ·, ·, ·, ·, ·>` as `TAlgebra`, `NaturalChildOrder<·, ·>` as `TOrder`
+- also uses: `ParentArrayTree`
+- one part away, in `TreeFold.Fold`:
+  - `AssistedFoldAlgebra<·, ·, ·, ·, ·>` as `TAlgebra` makes [Smallest Subtree with all the Deepest Nodes](../Problems/smallest-subtree-with-all-the-deepest-nodes.md)
 - verdicts: judged 88, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 ## Required concepts
@@ -76,6 +90,6 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 - correctness tests: per-strategy verdict counts under Strategies.
 - operation counts: per-strategy complexity bounds, assumptions and composed costs under Strategies.
 - benchmark class: `DSAExperimentation.Benchmarks.ProblemSolutions.CountWaysToBuildRoomsInAnAntColonyBenchmarks`
-- benchmark arms: `PostOrderRecursion` (baseline), `PerNodeFactorials`, `PrecomputedFactorials`.
+- benchmark arms: `PostOrderRecursion` (baseline), `PerNodeFactorials`, `PrecomputedFactorials`, `SubtreeSizes`.
 - workload dimensions: `RoomCount` (Int32): 200, 2000.
 

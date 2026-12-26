@@ -52,7 +52,6 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
   - `LeafPathSumAlgebra<·, MinPlus<·>, ·, EqualWeight<·, ·>>` as `TAlgebra` makes [Minimum Depth of Binary Tree](../Problems/minimum-depth-of-binary-tree.md)
   - `PathSumAlgebra<·, MaxPlus<·>, ·, EqualWeight<·, ·>>` as `TAlgebra` makes [Diameter of Binary Tree](../Problems/diameter-of-binary-tree.md)
   - `PathSumAlgebra<·, MaxPlus<·>, ·, NodeValue>` as `TAlgebra` makes [Binary Tree Maximum Path Sum](../Problems/binary-tree-maximum-path-sum.md)
-  - a part of its own as `TAlgebra` makes [Number of Ways to Reorder Array to Get Same BST](../Problems/number-of-ways-to-reorder-array-to-get-same-bst.md), [Smallest Subtree with all the Deepest Nodes](../Problems/smallest-subtree-with-all-the-deepest-nodes.md)
 - verdicts: judged 91, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

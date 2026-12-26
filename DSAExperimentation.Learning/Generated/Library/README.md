@@ -19,12 +19,12 @@ A type lives in one folder, by the structure it is built from. These pages answe
 | [Domain](Domain.md) | 475 | 41 | 175 | 70 | 301 | 33 |
 | [Operations](Operations.md) | 172 | 51 | 62 | 48 | 92 | 22 |
 | [Products](Products.md) | 175 | 25 | 83 | 50 | 86 | 17 |
-| [Recursion](Recursion.md) | 22 | 3 | 7 | 17 | 10 | 0 |
-| [Relations](Relations.md) | 1221 | 214 | 577 | 361 | 756 | 75 |
+| [Recursion](Recursion.md) | 23 | 3 | 8 | 18 | 10 | 0 |
+| [Relations](Relations.md) | 1231 | 218 | 584 | 370 | 762 | 75 |
 | [Transformations](Transformations.md) | 236 | 27 | 68 | 65 | 149 | 23 |
 | [Transitions](Transitions.md) | 317 | 62 | 132 | 94 | 172 | 40 |
 | [Values](Values.md) | 59 | 8 | 19 | 11 | 20 | 9 |
-| All | 2677 | 431 | 1123 | 716 | 1586 | 219 |
+| All | 2688 | 435 | 1131 | 726 | 1592 | 219 |
 
 A type stands alone when it answers no contract, takes no part and neither uses another type of the library nor is used
 by one.

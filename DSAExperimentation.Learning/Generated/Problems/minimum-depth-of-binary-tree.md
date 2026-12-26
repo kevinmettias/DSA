@@ -58,7 +58,7 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
   - `DownwardPathSumAlgebra<·, MaxPlus<·>, ·, EqualWeight<·, ·>>` as `TAlgebra` makes [Maximum Depth of Binary Tree](../Problems/maximum-depth-of-binary-tree.md)
   - `PathSumAlgebra<·, MaxPlus<·>, ·, EqualWeight<·, ·>>` as `TAlgebra` makes [Diameter of Binary Tree](../Problems/diameter-of-binary-tree.md)
   - `PathSumAlgebra<·, MaxPlus<·>, ·, NodeValue>` as `TAlgebra` makes [Binary Tree Maximum Path Sum](../Problems/binary-tree-maximum-path-sum.md)
-  - a part of its own as `TAlgebra` makes [House Robber III](../Problems/house-robber-iii.md), [Number of Ways to Reorder Array to Get Same BST](../Problems/number-of-ways-to-reorder-array-to-get-same-bst.md), [Smallest Subtree with all the Deepest Nodes](../Problems/smallest-subtree-with-all-the-deepest-nodes.md)
+  - a part of its own as `TAlgebra` makes [House Robber III](../Problems/house-robber-iii.md)
 - verdicts: judged 95, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 - time: O(n), worst case
 - auxiliary space: O(h)

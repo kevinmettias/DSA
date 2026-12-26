@@ -36,6 +36,16 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 
 ## Strategies
 
+### FewestCoinsByLineWalk
+
+- applies no curated concept
+- made: from a general computation
+  - [`LineWalks.ToByList`](../Library/ProblemsByComputation.md#linewalkstobylist) with `CheckedMinPlus<·>` as `TSemiring`, `EquallyWorthSteps<·>` as `TSteps`
+    - which is [`WalkSumRecurrence<·, ·, ·, ·, ·, ·>`](../Library/ProblemsByComputation.md#walksumrecurrence-----) with `LineOfListedSteps<·, ·>` as `TWeighted`, `ListedStepsBack<·, ·>` as `TEdges`, `OnlyEnd<·, ·, ·>` as `TEnds`
+- one part away, in `LineWalks.ToByList`:
+  - `PlusTimes<·>` as `TSemiring` makes [Combination Sum IV](../Problems/combination-sum-iv.md)
+- verdicts: judged 116, differential 0, execution only 0, not applicable 0, skipped 9, failed 0
+
 ### FewestCoinsByMemoization
 
 - applies [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
@@ -61,6 +71,6 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 - correctness tests: per-strategy verdict counts under Strategies.
 - operation counts: per-strategy complexity bounds, assumptions and composed costs under Strategies.
 - benchmark class: `DSAExperimentation.Benchmarks.ProblemSolutions.CoinChangeBenchmarks`
-- benchmark arms: `Tabulation` (baseline), `Memoized`.
+- benchmark arms: `Tabulation` (baseline), `Memoized`, `LineWalk`.
 - workload dimensions: `Amount` (Int32): 200, 2000.
 

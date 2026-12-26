@@ -225,8 +225,8 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 
 [Relations/Graphs/Acyclic/Folding/PathSums](../../../DSAExperimentation/Relations/Graphs/Acyclic/Folding/PathSums)
 
-- `DownwardPathSumAlgebra`: answers `IFoldAlgebra`; takes `ISemiringOperations`, `IVertexWeight`
-- `EqualWeight`: answers `IVertexWeight`
+- `DownwardPathSumAlgebra`: answers `IFoldAlgebra`; takes `ISemiringOperations`, `IVertexWeight`; part of `PerfectPathSums`
+- `EqualWeight`: answers `IVertexWeight`; part of `PerfectPathSums`
 - `IVertexWeight`
 - `LeafPathSumAlgebra`: answers `IFoldAlgebra`; takes `ISemiringOperations`, `IVertexWeight`
 - `OnlyEnd`: answers `IVertexWeight`; takes `ISemiringOperations`; part of `LineWalks`
@@ -314,7 +314,7 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 - `PreOrderTour`: built from `ListChildren`, `Permutation`, `RootedTreeNode`, `RootedTreeTopology`, `Stack`; part of `ClimbingAncestors`, `JumpPointerAncestors`, `PreOrderLowestCommonAncestor`, `TourAncestors`, `TourDepths`
 - `RootedTreeNode`: part of `ParentArrayTree`, `PreOrderTour`, `RootedTreeTopology`
 - `RootedTreeTopology`: answers `ITreeTopology`; built from `ListChildren`, `RootedTreeNode`; part of `PreOrderTour`
-- `StaticTreeSuccessors`: answers `ITreeSuccessors`; takes `IChildren`, `ITreeTopology`; part of `AllRootToLeafPaths`, `LevelGroupedBreadthFirstTraversal`, `LowestCommonAncestor`, `Reduce`, `TopDownTraversal`, `TreeFold`
+- `StaticTreeSuccessors`: answers `ITreeSuccessors`; takes `IChildren`, `ITreeTopology`; part of `AllRootToLeafPaths`, `AssistedFold`, `LevelGroupedBreadthFirstTraversal`, `LinearExtensions`, `LowestCommonAncestor`, `Reduce`, `TopDownTraversal`, `TreeFold`
 - `TreeShapeCheck`: takes `IParentStep`; part of `BoundedTree`, `PositionalDagAsRightToLeftBinaryTree`, `PositionalForest`, `PositionalGraphAsRightToLeftBinaryTree`, `PositionalRootedTree`, `RightToLeftBinaryTree`
 
 ## Relations/Graphs/Acyclic/Forests/Trees/Ancestry
@@ -382,6 +382,7 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 - `BinaryPathSum`: takes `IBinaryChildSlotsSource`, `IBinaryChildSlots`, `IRoundedSemiring`, `IVertexWeight`; built from `PathSums`
 - `BinarySlotFold`: takes `IBinaryChildSlotsSource`, `IBinaryChildSlots`, `IBinarySlotFoldAlgebra`
 - `IBinarySlotFoldAlgebra`
+- `PerfectPathSums`: answers `IPropertySource`; takes `IBinaryChildSlotsSource`, `IBinaryChildSlots`, `ISemiringOperations`; built from `DownwardPathSumAlgebra`, `EqualWeight`
 - `SlotTreeFold`: takes `IBinaryChildSlotsSource`, `IBinaryChildSlots`, `IBinarySlotFoldAlgebra`, `IFoldEvaluationStrategy`; built from `IterativeFoldEvaluation`, `RecursiveFoldEvaluation`, `TreeFold`
 
 ## Relations/Graphs/Acyclic/Forests/Trees/Binary/Heaps
@@ -554,10 +555,11 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 
 [Relations/Graphs/Acyclic/Forests/Trees/Folding](../../../DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Folding)
 
+- `AssistedFold`: takes `IAssistedFoldAlgebra`, `IChildren`, `IFoldAlgebra`, `IMonoid`, `ITreeSuccessors`, `ITreeTopology`, `IVertexShare`; built from `AssistedFoldAlgebra`, `StaticTreeSuccessors`, `TreeFold`; part of `LinearExtensions`
 - `IFoldEvaluationStrategy`: takes `IChildOrder`, `IChildren`, `IFoldAlgebra`, `ITreeSuccessors`
 - `IterativeFoldEvaluation`: answers `IFoldEvaluationStrategy`; takes `IChildOrder`, `IChildren`, `IFoldAlgebra`, `ITreeSuccessors`; part of `SlotTreeFold`
 - `RecursiveFoldEvaluation`: answers `IFoldEvaluationStrategy`; takes `IChildOrder`, `IChildren`, `IFoldAlgebra`, `ITreeSuccessors`; built from `FoldStack`, `TreeFoldRecursion`; part of `SlotTreeFold`, `TreeFold`
-- `TreeFold`: takes `IChildOrder`, `IChildren`, `IFoldAlgebra`, `IFoldEvaluationStrategy`, `IFrameCursor`, `ITreeSuccessors`, `ITreeTopology`; built from `FoldIteration`, `FoldStack`, `FoldWorkspace`, `NaturalChildOrder`, `RecursiveFoldEvaluation`, `StaticTreeSuccessors`, `TreeFoldRecursion`, `UnmemoizedFold`; part of `SlotTreeFold`, `SuffixTrie`, `TermNames`, `TermRecursion`, `TreeMetrics`
+- `TreeFold`: takes `IChildOrder`, `IChildren`, `IFoldAlgebra`, `IFoldEvaluationStrategy`, `IFrameCursor`, `ITreeSuccessors`, `ITreeTopology`; built from `FoldIteration`, `FoldStack`, `FoldWorkspace`, `NaturalChildOrder`, `RecursiveFoldEvaluation`, `StaticTreeSuccessors`, `TreeFoldRecursion`, `UnmemoizedFold`; part of `AssistedFold`, `SlotTreeFold`, `SuffixTrie`, `TermNames`, `TermRecursion`, `TreeMetrics`
 - `TreeFoldRecursion`: takes `IChildOrder`, `IChildren`, `IFoldAlgebra`, `ITreeSuccessors`; built from `FoldStack`; part of `RecursiveFoldEvaluation`, `TreeFold`
 
 ## Relations/Graphs/Acyclic/Forests/Trees/Heaps
@@ -574,12 +576,15 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 
 [Relations/Graphs/Acyclic/Forests/Trees/Metrics](../../../DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Metrics)
 
+- `Arms`: takes `ISemiringOperations`; part of `JoinedArms`, `PathSumAlgebra`
 - `DiameterAlgebra`: answers `IFoldAlgebra`; built from `HeightDiameterState`; part of `TreeMetrics`
 - `HeightAlgebra`: answers `IFoldAlgebra`; part of `TreeMetrics`
 - `HeightDiameterState`: part of `DiameterAlgebra`, `TreeMetrics`
-- `PathSumAlgebra`: answers `IFoldAlgebra`; takes `ISemiringOperations`, `IVertexWeight`; built from `PathSums`
+- `JoinedArms`: answers `IVertexShare`; takes `ISemiringOperations`, `IVertexWeight`; built from `Arms`
+- `LinearExtensions`: takes `IChildren`, `IPrimeModulus`, `ITreeSuccessors`, `ITreeTopology`; built from `AssistedFold`, `ModularInverse`, `MultiplicativeCommutativeMonoid`, `PrimeField`, `SizeAlgebra`, `StaticTreeSuccessors`
+- `PathSumAlgebra`: answers `IFoldAlgebra`; takes `ISemiringOperations`, `IVertexWeight`; built from `Arms`, `PathSums`
 - `PathSums`: part of `BinaryPathSum`, `PathSumAlgebra`
-- `SizeAlgebra`: answers `IFoldAlgebra`; part of `TreeMetrics`
+- `SizeAlgebra`: answers `IFoldAlgebra`; part of `LinearExtensions`, `TreeMetrics`
 - `TreeMetrics`: takes `IChildOrder`, `IChildren`, `ITreeSuccessors`, `ITreeTopology`; built from `DiameterAlgebra`, `HeightAlgebra`, `HeightDiameterState`, `NaturalChildOrder`, `SizeAlgebra`, `TreeFold`, `ZipFoldAlgebra`
 
 ## Relations/Graphs/Acyclic/Forests/Trees/Paths
@@ -1065,18 +1070,22 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 
 [Relations/Graphs/Folding](../../../DSAExperimentation/Relations/Graphs/Folding)
 
+- `AssistedFoldAlgebra`: answers `IFoldAlgebra`; takes `IAssistedFoldAlgebra`; part of `AssistedFold`, `ZipFoldAlgebra`
 - `CheckedFold`: takes `IChildOrder`, `IChildren`, `IDenseVertices`, `IFoldAlgebra`, `IGraphTopology`, `ISuccessors`; built from `CycleCheckedFold`, `DenseVertexMap`, `DenseVertexSet`, `FoldIteration`, `FoldRecursion`, `FoldStack`, `NaturalChildOrder`, `OrderedFrameCursor`, `Relations/Graphs/Properties/HashVertexMap<TVertex, TValue>`, `Relations/Graphs/Properties/HashVertexSet<TVertex>`, `StaticGraphSuccessors`
 - `CycleCheckedFold`: answers `IFoldMemo`; takes `IVertexMap`, `IVertexSet`; part of `CheckedFold`
 - `FoldIteration`: takes `IChildren`, `IFoldAlgebra`, `IFoldMemo`, `IFrameCursor`, `ISuccessors`; built from `FoldStack`; part of `CheckedFold`, `DagFold`, `TreeFold`
 - `FoldRecursion`: takes `IChildOrder`, `IChildren`, `IFoldAlgebra`, `IFoldMemo`, `ISuccessors`; built from `FoldStack`; part of `CheckedFold`, `DagFold`
 - `FoldStack`: part of `CheckedFold`, `DagFold`, `FoldIteration`, `FoldRecursion`, `FoldWorkspace`, `RecursiveFoldEvaluation`, `TreeFoldRecursion`, `TreeFold`
 - `FoldWorkspace`: built from `FoldStack`; part of `DagFold`, `TreeFold`
+- `GatheredShares`: answers `IAssistedFoldAlgebra`; takes `IMonoid`, `IVertexShare`
+- `IAssistedFoldAlgebra`
 - `IFoldAlgebra`
 - `IFoldMemo`
+- `IVertexShare`
 - `MemoizedFold`: answers `IFoldMemo`; takes `IVertexMap`; part of `DagFold`
 - `OrderedFrameCursor`: answers `IFrameCursor`; takes `IChildOrder`, `IChildren`, `ISuccessors`; built from `IndexedFrameCursor`; part of `CheckedFold`, `DagFold`
 - `UnmemoizedFold`: answers `IFoldMemo`; part of `TreeFold`
-- `ZipFoldAlgebra`: answers `IFoldAlgebra`; part of `TreeMetrics`
+- `ZipFoldAlgebra`: answers `IFoldAlgebra`; built from `AssistedFoldAlgebra`; part of `TreeMetrics`
 
 ## Relations/Graphs/Frames
 
@@ -1199,9 +1208,13 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 
 [Relations/Graphs/Lines](../../../DSAExperimentation/Relations/Graphs/Lines)
 
+- `EquallyWorthSteps`: answers `IListedSteps`
 - `FreeSteps`: answers `IStepWeights`; takes `ISemiringOperations`
+- `IListedSteps`
 - `IStepWeights`
+- `LineOfListedSteps`: answers `IWeightedSuccessors`; takes `IListedSteps`; built from `ListedStepsBack`; part of `LineWalks`
 - `LineOfSteps`: answers `IWeightedSuccessors`; takes `IStepWeights`; built from `StepsBack`; part of `LineWalks`
+- `ListedStepsBack`: answers `IEdges`; takes `IListedSteps`; part of `LineOfListedSteps`, `LineWalks`
 - `StepsBack`: answers `IEdges`; takes `IStepWeights`; part of `LineOfSteps`, `LineWalks`
 
 ## Relations/Graphs/Matching
@@ -1483,9 +1496,10 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 - `HashMapPosition`: part of `HashMapLiveEntriesEnumerator`, `HashMapStorage`, `HashMap`
 - `HashMapStorage`: built from `HashMapEntry`, `HashMapPosition`; part of `HashMapLiveEntriesEnumerator`, `HashMapLiveEntries`, `HashMap`
 - `HashMap`: built from `HashMapEntry`, `HashMapLiveEntries`, `HashMapPosition`, `HashMapStorage`, `ScopeIssuer`; part of `AhoCorasickNode`, `AhoCorasickTransitionLookup`, `AhoCorasickTransitionStore`, `AhoCorasick`, `HammingGraph`, `HashedChildren`, `HashedNodeChildren`, `HashedRanks`, `KeyedDisjointSet`, `SuffixAutomatonState`, `SuffixAutomatonTransitions`, `SuffixAutomaton` and 22 more
-- `IPropertyMap`: refines `IPropertySink`
+- `IPropertyMap`: refines `IPropertySink`, `IPropertySource`
 - `IPropertySet`
 - `IPropertySink`
+- `IPropertySource`
 - `KeyedSegments`: built from `DoublyLinkedListNode`, `DoublyLinkedList`, `HashMap`, `LinkedNode`; part of `ArcEvictionPolicy`, `ClockEvictionPolicy`, `LirsEvictionPolicy`, `S3FifoEvictionPolicy`, `SegmentedLruEvictionPolicy`, `TwoQueueEvictionPolicy`, `WindowTinyLfuEvictionPolicy`
 - `LsmKeyValueStore`: built from `BloomFilter`
 - `MapReadings`: takes `IPropertyMap`

@@ -35,6 +35,24 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 
 ## Strategies
 
+### IsBalancedByGreatestDifference
+
+- applies [Binary-tree fold](../Concepts/BinaryTreeFold.md) / Balanced verdict
+- made: from a general computation
+  - [`AssistedFold.KeptAside`](../Library/ProblemsByComputation.md#assistedfoldkeptaside) with `BinaryTreeTopology<·>` as `TTopology`, `BinaryTreeChildren<·>` as `TChildren`, `HeightAlgebra<·>` as `THelper`, its own `HeightDifference` as `TShare`, `Maximum<·>` as `TMonoid`, `StaticTreeSuccessors<·, ·, ·>` as `TSuccessors`
+    - which is [`TreeFold.Fold`](../Library/ProblemsByComputation.md#treefoldfold) with `AssistedFold.SharesAside<·, ·, ·, ·, ·, ·>` as `TAlgebra`, `NaturalChildOrder<·, ·>` as `TOrder`
+- one part away, in `AssistedFold.KeptAside`:
+  - a part of its own as `TShare` makes [Diameter of Binary Tree](../Problems/diameter-of-binary-tree.md)
+- verdicts: judged 105, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+- time: O(n), worst case
+- auxiliary space: O(h)
+- where: n = the number of nodes; h = the tree's height in nodes
+- composes: AssistedFold.KeptAside: heights folded upwards, the greatest difference kept beside the walk, one Combine per node: O(n)
+- composes: FoldStack, the open nodes' child heights: O(h)
+- assumes: the input is a binary tree of n nodes and height h, h at most n
+- assumes: combining a node with its children's results takes O(1)
+- assumes: the call stack is the auxiliary space, one frame per level of the path being folded
+
 ### IsBalancedByHeightRecursion
 
 - applies [Binary-tree fold](../Concepts/BinaryTreeFold.md) / Balanced verdict
@@ -72,6 +90,6 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 - correctness tests: per-strategy verdict counts under Strategies.
 - operation counts: per-strategy complexity bounds, assumptions and composed costs under Strategies.
 - benchmark class: `DSAExperimentation.Benchmarks.ProblemSolutions.BalancedBinaryTreeBenchmarks`
-- benchmark arms: `IsBalancedByHeightRecursion` (baseline), `TopDownHeightCheck`.
+- benchmark arms: `IsBalancedByHeightRecursion` (baseline), `TopDownHeightCheck`, `GreatestDifference`.
 - workload dimensions: `NodeCount` (Int32): 50, 500, 5000.
 

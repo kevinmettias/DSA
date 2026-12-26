@@ -81,6 +81,15 @@ unchanged. `Tabulation.Fill` runs it over an integer range in ascending order, h
 that reads the filled table instead of recursing, so the same recurrence is evaluated with a constant
 stack.
 
+The memo is one of three ways to know a result without working it out. `ShortcutRecurrence` looks a state
+up in what is known and leaves the others to the recurrence, and it does not ask where the knowledge comes
+from: from an earlier run, from one case of the problem whose answer is plain, or from a theorem. In a
+complete tree whose vertices all weigh the same, the part below a vertex is perfect when its two outer sides
+are equally long, and the sum over its paths then follows from the height (`PerfectPathSums`). Counting such
+a tree this way looks at one way down in place of every vertex: O(log² n) for O(n). The recurrence stays the
+definition, and the known result has to be the one it would have given. Where a theorem needs a condition that the
+type cannot say, such as a tree being complete, the caller answers for it.
+
 ## Specialization axes
 
 Two axes. The cache's representation is the variation: a dictionary for arbitrary states valued when
@@ -544,7 +553,7 @@ what the index derives from the code about it: the library types declaring it am
 interfaces, and the contracts that refine it.
 
 - `DSAExperimentation.Recursion.Recurrences.IRecurrence`2` — stated in `DSAExperimentation/Recursion/Recurrences/IRecurrence.cs`
-  - implemented by `DSAExperimentation.Recursion.BranchAndBound.ExhaustiveSearch+BestCompletion`3`, `DSAExperimentation.Recursion.Recurrences.FoldRecurrence`5`, `DSAExperimentation.Recursion.Recurrences.LayeredRecurrence`2`, `DSAExperimentation.Recursion.Recurrences.MemoizedRecurrence`3`, `DSAExperimentation.Recursion.Recurrences.RollingTabulation+RingRun`1`, `DSAExperimentation.Recursion.Recurrences.ShortestWalk+Walks`4`, `DSAExperimentation.Recursion.Recurrences.Tabulation+TableRun`1`, `DSAExperimentation.Recursion.Recurrences.TwoSlotFoldRecurrence`5`, `DSAExperimentation.Recursion.Recurrences.WalkSumRecurrence`6`, `DSAExperimentation.Transitions.Games.Negamax+BestReply`3`, `DSAExperimentation.Transitions.Games.SpragueGrundy+ExcludedOptions`2`
+  - implemented by `DSAExperimentation.Recursion.BranchAndBound.ExhaustiveSearch+BestCompletion`3`, `DSAExperimentation.Recursion.Recurrences.FoldRecurrence`5`, `DSAExperimentation.Recursion.Recurrences.LayeredRecurrence`2`, `DSAExperimentation.Recursion.Recurrences.MemoizedRecurrence`3`, `DSAExperimentation.Recursion.Recurrences.RollingTabulation+RingRun`1`, `DSAExperimentation.Recursion.Recurrences.ShortcutRecurrence`3`, `DSAExperimentation.Recursion.Recurrences.ShortestWalk+Walks`4`, `DSAExperimentation.Recursion.Recurrences.Tabulation+TableRun`1`, `DSAExperimentation.Recursion.Recurrences.TwoSlotFoldRecurrence`5`, `DSAExperimentation.Recursion.Recurrences.WalkSumRecurrence`6`, `DSAExperimentation.Transitions.Games.Negamax+BestReply`3`, `DSAExperimentation.Transitions.Games.SpragueGrundy+ExcludedOptions`2`
   - refined by none declared
 
 ## Implementations
@@ -554,7 +563,7 @@ strategies whose code reaches it, or both.
 
 - `DSAExperimentation.Recursion.Recurrences.DenseMemoizer` — named by the curated implementation relationship (DSAExperimentation/Recursion/Recurrences/DenseMemoizer.cs); reached by 1 enrolled strategies (derived)
 - `DSAExperimentation.Recursion.Recurrences.Memoizer` — named by the curated implementation relationship (DSAExperimentation/Recursion/Recurrences/Memoizer.cs); reached by 147 enrolled strategies (derived)
-- `DSAExperimentation.Recursion.Recurrences.RollingTabulation` — named by the curated implementation relationship (DSAExperimentation/Recursion/Recurrences/RollingTabulation.cs); reached by 6 enrolled strategies (derived)
+- `DSAExperimentation.Recursion.Recurrences.RollingTabulation` — named by the curated implementation relationship (DSAExperimentation/Recursion/Recurrences/RollingTabulation.cs); reached by 9 enrolled strategies (derived)
 - `DSAExperimentation.Recursion.Recurrences.Tabulation` — named by the curated implementation relationship (DSAExperimentation/Recursion/Recurrences/Tabulation.cs)
 
 ## Experiments
