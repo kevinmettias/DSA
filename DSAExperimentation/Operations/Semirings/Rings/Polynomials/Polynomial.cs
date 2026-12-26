@@ -60,10 +60,10 @@ public readonly struct Polynomial<TField> : IUnivariatePolynomial<TField>, IEqua
     }
 
     /// <inheritdoc/>
-    public IUnivariatePolynomial<TField> Add(IUnivariatePolynomial<TField> other) => Add(this, Require(other));
+    public IUnivariatePolynomial<TField> Add(IUnivariatePolynomial<TField> other) => Add(this, Read(other));
 
     /// <inheritdoc/>
-    public IUnivariatePolynomial<TField> Multiply(IUnivariatePolynomial<TField> other) => Multiply(this, Require(other));
+    public IUnivariatePolynomial<TField> Multiply(IUnivariatePolynomial<TField> other) => Multiply(this, Read(other));
 
     /// <summary>Adds two polynomials.</summary>
     /// <param name="left">One polynomial.</param>
@@ -142,8 +142,11 @@ public readonly struct Polynomial<TField> : IUnivariatePolynomial<TField>, IEqua
         return hash.ToHashCode();
     }
 
-    private static Polynomial<TField> Require(IUnivariatePolynomial<TField> other) =>
-        other is Polynomial<TField> polynomial
-            ? polynomial
-            : throw new ArgumentException("The polynomial is not a value of this field witness.", nameof(other));
+    // The other polynomial may keep its terms in any way. The contract says how to ask for them.
+    private static Polynomial<TField> Read(IUnivariatePolynomial<TField> other)
+    {
+        ArgumentNullException.ThrowIfNull(other);
+
+        return FromCoefficients([.. Enumerable.Range(0, other.Degree + 1).Select(other.CoefficientAt)]);
+    }
 }

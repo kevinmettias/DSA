@@ -5544,6 +5544,16 @@ From the owner's discussion of 2026-12-25 about recursive strategies, refined wh
   `FiniteDifferences` stays for functions known only by their values, such as the best value of a problem.
 
   Its cost: C# has no generic lambda, so a function that is no `SmoothFormula` needs a small type of its own.
+- **A contract stays open.** The discussion asks for a provider from outside for every dimension that is said to be
+  open, because an algorithm could know its own implementations and no others while every test passes. 142 contracts had
+  none. Writing 142 examples would show 142 cases. `OpenContractTests` shows all of them, also those nobody has written:
+  no code of the library asks which implementation it was given. It found one that did. `Polynomial` promised to add any
+  `IUnivariatePolynomial` and refused all but its own; it reads the coefficients through the contract now.
+
+  Two proposals beside it need nothing new. *Which strategy was entered* is open only where code chooses at run time.
+  Here a strategy is a type argument, so what was passed is what runs. `RankSelect` does choose, by processor, and its
+  tests compare both ways. *Every case exactly once* is what `PositionalTreeChainTests` already does: its counts of
+  graphs, forests and trees come from formulas and from a second enumeration.
 
 #### How progress is counted
 

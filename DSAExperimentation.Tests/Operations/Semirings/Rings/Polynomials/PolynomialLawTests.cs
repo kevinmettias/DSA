@@ -94,6 +94,33 @@ public sealed class PolynomialLawTests
             left.Multiply(right).Evaluate(point));
     }
 
+    // Whoever has another way to keep a polynomial can add it to this one and multiply by it.
+    [Fact]
+    public void AddAndMultiply_TakeAPolynomialThatTheLibraryDoesNotKnow()
+    {
+        var polynomial = Polynomial<PrimeField<ModulusSeven>>.FromCoefficients(1, 2);
+        var term = new SingleTerm(3, 4);
+
+        Assert.Equal(Polynomial<PrimeField<ModulusSeven>>.FromCoefficients(1, 2, 0, 0, 3), polynomial.Add(term));
+        Assert.Equal(Polynomial<PrimeField<ModulusSeven>>.FromCoefficients(0, 0, 0, 0, 3, 6), polynomial.Multiply(term));
+    }
+
+    // A coefficient and a power of x, and none of the zeros below it.
+    private sealed record SingleTerm(long Coefficient, int Degree) : IUnivariatePolynomial<PrimeField<ModulusSeven>>
+    {
+        public long CoefficientAt(int degree) => degree == Degree ? Coefficient : 0;
+
+        public long Evaluate(long value) => Dense().Evaluate(value);
+
+        public IUnivariatePolynomial<PrimeField<ModulusSeven>> Add(IUnivariatePolynomial<PrimeField<ModulusSeven>> other) =>
+            Dense().Add(other);
+
+        public IUnivariatePolynomial<PrimeField<ModulusSeven>> Multiply(IUnivariatePolynomial<PrimeField<ModulusSeven>> other) =>
+            Dense().Multiply(other);
+
+        private IUnivariatePolynomial<PrimeField<ModulusSeven>> Dense() => Polynomial<PrimeField<ModulusSeven>>.Zero.Add(this);
+    }
+
     private readonly struct ModulusSeven : IPrimeModulus
     {
         public static long Value => 7;
