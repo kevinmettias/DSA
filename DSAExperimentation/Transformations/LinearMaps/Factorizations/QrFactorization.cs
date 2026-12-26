@@ -1,4 +1,6 @@
 using DSAExperimentation.Domain.Computing.FloatingPoint;
+using DSAExperimentation.Relations.Graphs;
+using DSAExperimentation.Transformations.LinearMaps.Elimination;
 
 namespace DSAExperimentation.Transformations.LinearMaps.Factorizations;
 
@@ -80,17 +82,11 @@ public sealed class QrFactorization
 
         misfit = Vectors.Length(turned.AsSpan(Columns));
 
-        for (var row = Columns - 1; row >= 0; row--)
-        {
-            for (var column = row + 1; column < Columns; column++)
-            {
-                turned[row] -= _work[row, column] * turned[column];
-            }
+        var solution = turned[..Columns];
+        TriangularSystem<double, RoundedArithmetic<double>>.SolveUpper(
+            new ArrayWeights<double>(_work), new DiagonalBeside(_diagonal), solution);
 
-            turned[row] /= _diagonal[row];
-        }
-
-        return turned[..Columns];
+        return solution;
     }
 
     /// <summary>Writes out the triangular factor.</summary>
@@ -176,5 +172,11 @@ public sealed class QrFactorization
         {
             vector[row] -= 2 * along * _work[row, column];
         }
+    }
+
+    // The mirrors' normals reach up to the diagonal, so the triangle's own entries on it are kept beside the table.
+    private readonly struct DiagonalBeside(double[] entries) : IDiagonal<double>
+    {
+        public double Undo(double value, int row) => value / entries[row];
     }
 }

@@ -195,5 +195,5 @@ public sealed class StateSpaceModel
     }
 
     private static double[][] Transpose(double[][] matrix) =>
-        [.. matrix[0].Select((_, column) => matrix.Select(row => row[column]).ToArray())];
+        WrittenWeights.AsRows<double, TransposedWeights<double, JaggedWeights<double>>>(new(new(matrix, matrix[0].Length)));
 }

@@ -1,3 +1,4 @@
+using DSAExperimentation.Relations.Graphs;
 using DSAExperimentation.Transformations.LinearMaps.Elimination;
 
 namespace DSAExperimentation.Transformations.LinearMaps.Factorizations;
@@ -77,26 +78,12 @@ public sealed class LuFactorization : ILinearSolver
 
         for (var row = 0; row < Size; row++)
         {
-            var value = right[_rows[row]];
-
-            for (var column = 0; column < row; column++)
-            {
-                value -= _factors[row][column] * ordered[column];
-            }
-
-            ordered[row] = value;
+            ordered[row] = right[_rows[row]];
         }
 
-        for (var row = Size - 1; row >= 0; row--)
-        {
-            for (var column = row + 1; column < Size; column++)
-            {
-                ordered[row] -= _factors[row][column] * ordered[column];
-            }
-
-            ordered[row] /= _factors[row][row];
-        }
-
+        var factors = new JaggedWeights<double>(_factors, Size);
+        TriangularSystem<double, RoundedArithmetic<double>>.SolveLower(factors, default(UnitDiagonal<double>), ordered);
+        TriangularSystem<double, RoundedArithmetic<double>>.SolveUpper(factors, ordered);
         ordered.CopyTo(solution);
     }
 
@@ -153,24 +140,9 @@ public sealed class LuFactorization : ILinearSolver
 
     private double[] SolveTransposed(double[] right)
     {
-        for (var row = 0; row < Size; row++)
-        {
-            for (var earlier = 0; earlier < row; earlier++)
-            {
-                right[row] -= _factors[earlier][row] * right[earlier];
-            }
-
-            right[row] /= _factors[row][row];
-        }
-
-        for (var row = Size - 1; row >= 0; row--)
-        {
-            for (var later = row + 1; later < Size; later++)
-            {
-                right[row] -= _factors[later][row] * right[later];
-            }
-        }
-
+        var turned = new TransposedWeights<double, JaggedWeights<double>>(new(_factors, Size));
+        TriangularSystem<double, RoundedArithmetic<double>>.SolveLower(turned, right);
+        TriangularSystem<double, RoundedArithmetic<double>>.SolveUpper(turned, default(UnitDiagonal<double>), right);
         var solution = new double[Size];
 
         for (var row = 0; row < Size; row++)

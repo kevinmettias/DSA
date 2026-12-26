@@ -1,4 +1,5 @@
 using DSAExperimentation.Operations.Semirings.Rings.Residues;
+using DSAExperimentation.Relations.Graphs;
 
 namespace DSAExperimentation.Transformations.LinearMaps.ChainComplexes;
 
@@ -106,7 +107,7 @@ public sealed class FreeResolution
     }
 
     private static long[][] Transpose(long[][] matrix, int columns) =>
-        [.. Enumerable.Range(0, columns).Select(column => matrix.Select(row => row[column]).ToArray())];
+        WrittenWeights.AsRows<long, TransposedWeights<long, JaggedWeights<long>>>(new(new(matrix, columns)));
 
     private sealed class MatrixComplex<TModulus>(int[] ranks, long[][][] boundaries) : IChainComplex<TModulus>
         where TModulus : struct, IModulus

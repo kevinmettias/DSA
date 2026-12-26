@@ -1,4 +1,6 @@
 using DSAExperimentation.Domain.Computing.FloatingPoint;
+using DSAExperimentation.Relations.Graphs;
+using DSAExperimentation.Transformations.LinearMaps.Elimination;
 
 namespace DSAExperimentation.Transformations.LinearMaps.Krylov;
 
@@ -140,21 +142,25 @@ public static class MinimalResidual
         public double[] Solution()
         {
             var shares = _right.Take(Steps).ToArray();
-
-            for (var row = Steps - 1; row >= 0; row--)
-            {
-                for (var column = row + 1; column < Steps; column++)
-                {
-                    shares[row] -= _triangle[column][row] * shares[column];
-                }
-
-                shares[row] = _triangle[row][row] > 0 ? shares[row] / _triangle[row][row] : 0;
-            }
+            var triangle = new Triangle(_triangle);
+            TriangularSystem<double, RoundedArithmetic<double>>.SolveUpper(triangle, triangle, shares);
 
             return _basis.Combine(shares);
         }
 
         private static (double First, double Second) Turned(double first, double second, (double Cosine, double Sine) turn) =>
             ((turn.Cosine * first) + (turn.Sine * second), (turn.Cosine * second) - (turn.Sine * first));
+    }
+
+    // Kept as columns, one for each step. A pivot of 0 is a direction that gains nothing, so none of it is taken.
+    private readonly struct Triangle(List<double[]> columns) : IWeightMatrix<double>, IDiagonal<double>
+    {
+        public int SourceCount => columns.Count;
+
+        public int TargetCount => columns.Count;
+
+        public double Weight(int from, int to) => columns[to][from];
+
+        public double Undo(double value, int row) => columns[row][row] > 0 ? value / columns[row][row] : 0;
     }
 }

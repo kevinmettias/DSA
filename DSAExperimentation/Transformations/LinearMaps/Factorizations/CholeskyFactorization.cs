@@ -1,3 +1,6 @@
+using DSAExperimentation.Relations.Graphs;
+using DSAExperimentation.Transformations.LinearMaps.Elimination;
+
 namespace DSAExperimentation.Transformations.LinearMaps.Factorizations;
 
 // A symmetric matrix with positive squares, xAx > 0, is LL' for one lower triangular L with a positive
@@ -49,26 +52,10 @@ public sealed class CholeskyFactorization : ILinearSolver
     {
         Vectors.RequireSize(Size, right.Length, solution.Length);
         right.CopyTo(solution);
-
-        for (var row = 0; row < Size; row++)
-        {
-            for (var column = 0; column < row; column++)
-            {
-                solution[row] -= _lower[row, column] * solution[column];
-            }
-
-            solution[row] /= _lower[row, row];
-        }
-
-        for (var row = Size - 1; row >= 0; row--)
-        {
-            for (var column = row + 1; column < Size; column++)
-            {
-                solution[row] -= _lower[column, row] * solution[column];
-            }
-
-            solution[row] /= _lower[row, row];
-        }
+        var lower = new ArrayWeights<double>(_lower);
+        TriangularSystem<double, RoundedArithmetic<double>>.SolveLower(lower, solution);
+        TriangularSystem<double, RoundedArithmetic<double>>.SolveUpper(
+            new TransposedWeights<double, ArrayWeights<double>>(lower), solution);
     }
 
     /// <summary>Copies the factor out.</summary>

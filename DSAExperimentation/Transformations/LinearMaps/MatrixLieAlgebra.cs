@@ -35,7 +35,7 @@ public static class MatrixLieAlgebra<TElement, TField>
     /// <param name="size">The matrix size.</param>
     /// <returns>The transpose.</returns>
     public static TElement[] Transpose(TElement[] matrix, int size) =>
-        [.. Enumerable.Range(0, size * size).Select(index => matrix[(index % size * size) + (index / size)])];
+        WrittenWeights.AsRowMajor<TElement, TransposedWeights<TElement, StridedWeights<TElement>>>(new(new(matrix, size, size)));
 
     // These combinations form a Lie algebra of their own: if A and B take v to 0, so does AB − BA. It says which symmetries are
     // left once v has been singled out.

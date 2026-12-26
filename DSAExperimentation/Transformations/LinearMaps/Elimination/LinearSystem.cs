@@ -1,4 +1,5 @@
 using DSAExperimentation.Domain.Computing.FloatingPoint;
+using DSAExperimentation.Relations.Graphs;
 
 namespace DSAExperimentation.Transformations.LinearMaps.Elimination;
 
@@ -23,7 +24,7 @@ public static class LinearSystem
         ArgumentNullException.ThrowIfNull(right);
         var size = SideOf(matrix, right.Count);
 
-        return Eliminated(matrix, row => [right[row]]) is { } equations ? SubstituteBack(equations, size) : null;
+        return Eliminated(matrix, row => [right[row]]) is { } equations ? SubstituteBack(new(equations, size + 1), size) : null;
     }
 
     /// <summary>Inverts a matrix, by solving for every column of the identity at once.</summary>
@@ -42,7 +43,7 @@ public static class LinearSystem
         var inverse = new double[size, size];
         for (var column = 0; column < size; column++)
         {
-            var solution = SubstituteBack(equations, size + column);
+            var solution = SubstituteBack(new(equations, 2 * size), size + column);
             for (var row = 0; row < size; row++)
             {
                 inverse[row, column] = solution[row];
@@ -82,19 +83,10 @@ public static class LinearSystem
         return largest > 0.0 ? [.. equation.Select(entry => entry / largest)] : equation;
     }
 
-    private static double[] SubstituteBack(double[][] equations, int right)
+    private static double[] SubstituteBack(JaggedWeights<double> equations, int right)
     {
-        var solution = new double[equations.Length];
-        for (var row = equations.Length - 1; row >= 0; row--)
-        {
-            var rest = equations[row][right];
-            for (var column = row + 1; column < solution.Length; column++)
-            {
-                rest -= equations[row][column] * solution[column];
-            }
-
-            solution[row] = rest / equations[row][row];
-        }
+        double[] solution = [.. Enumerable.Range(0, equations.SourceCount).Select(row => equations.Weight(row, right))];
+        TriangularSystem<double, RoundedArithmetic<double>>.SolveUpper(equations, solution);
 
         return solution;
     }
@@ -116,20 +108,11 @@ public static class LinearSystem
         // Writes the column as nearly as possible as a combination of the earlier ones, and adds up the sizes of its parts.
         private double Weight(double[][] equations, int column)
         {
-            var (shares, weight) = (new double[column], largest[column]);
-            for (var row = column - 1; row >= 0; row--)
-            {
-                var rest = equations[row][column];
-                for (var later = row + 1; later < column; later++)
-                {
-                    rest -= equations[row][later] * shares[later];
-                }
+            double[] shares = [.. equations.Take(column).Select(equation => equation[column])];
+            TriangularSystem<double, RoundedArithmetic<double>>.SolveUpper(
+                new JaggedWeights<double>(equations, equations[0].Length), shares);
 
-                shares[row] = rest / equations[row][row];
-                weight += Math.Abs(shares[row]) * largest[row];
-            }
-
-            return weight;
+            return largest[column] + shares.Zip(largest, (share, size) => Math.Abs(share) * size).Sum();
         }
     }
 }

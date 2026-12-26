@@ -1,5 +1,7 @@
 using System.Numerics;
 using DSAExperimentation.Domain.Computing.FloatingPoint;
+using DSAExperimentation.Relations.Graphs;
+using DSAExperimentation.Transformations.LinearMaps.Elimination;
 
 namespace DSAExperimentation.Transformations.LinearMaps.Spectra;
 
@@ -96,22 +98,12 @@ public sealed class SchurDecomposition
         ArgumentOutOfRangeException.ThrowIfNegative(index);
         ArgumentOutOfRangeException.ThrowIfGreaterThanOrEqual(index, Size);
         var smallest = Binary64.MachineEpsilon * Math.Max(LargestOf(_triangle), double.Epsilon / Binary64.MachineEpsilon);
-        var inBasis = new Complex[Size];
-        inBasis[index] = 1;
 
-        for (var row = index - 1; row >= 0; row--)
-        {
-            var sum = Complex.Zero;
-
-            for (var column = row + 1; column <= index; column++)
-            {
-                sum += _triangle[row, column] * inBasis[column];
-            }
-
-            var gap = Eigenvalues[index] - Eigenvalues[row];
-            inBasis[row] = sum / (gap.Magnitude > smallest ? gap : smallest);
-        }
-
+        // The triangle less the eigenvalue takes the vector to 0. Its own coordinate there is free, so it is 1, and the ones
+        // before it solve the equations above.
+        Complex[] inBasis = [.. Enumerable.Range(0, index + 1).Select(row => row < index ? -_triangle[row, index] : 1)];
+        TriangularSystem<Complex, RoundedArithmetic<Complex>>.SolveUpper(
+            new ArrayWeights<Complex>(_triangle), new Gaps(Eigenvalues, Eigenvalues[index], smallest), inBasis.AsSpan(0, index));
         Complex[] vector = [.. Enumerable.Range(0, Size).Select(row => Enumerable.Range(0, index + 1).Aggregate(Complex.Zero, (sum, column) => sum + (_basis[row, column] * inBasis[column])))];
         var largest = vector.Max(entry => entry.Magnitude);
         var length = largest * Math.Sqrt(vector.Sum(entry => Square(entry / largest)));
@@ -300,4 +292,16 @@ public sealed class SchurDecomposition
     }
 
     private readonly record struct Block(int First, int Last);
+
+    // How far the eigenvalues lie from a chosen one. Where one is as good as equal to it, the smallest gap that can be told
+    // from rounding is taken instead.
+    private readonly struct Gaps(IReadOnlyList<Complex> eigenvalues, Complex chosen, double smallest) : IDiagonal<Complex>
+    {
+        public Complex Undo(Complex value, int row)
+        {
+            var gap = eigenvalues[row] - chosen;
+
+            return value / (gap.Magnitude > smallest ? gap : -smallest);
+        }
+    }
 }

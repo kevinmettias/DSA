@@ -117,6 +117,15 @@ public sealed class SchurDecompositionTests
         Assert.All(Enumerable.Range(0, 3), index => Assert.Equal(1, spectrum.Eigenvector(index)[0].Magnitude, 12));
     }
 
+    // One divided by the gap between these two is past the largest number, so the gap has to be taken as larger than it is.
+    [Fact]
+    public void Eigenvector_OfEigenvaluesAlmostTheSame_IsTheirOnlyOne()
+    {
+        var spectrum = SchurDecomposition.Of(new[,] { { 0, 1 }, { 0, 1e-310 } });
+
+        Assert.All(Enumerable.Range(0, 2), index => Assert.Equal(1, spectrum.Eigenvector(index)[0].Magnitude, 12));
+    }
+
     [Fact]
     public void Of_HandlesTheSmallestCasesAndRefusesTheRest()
     {

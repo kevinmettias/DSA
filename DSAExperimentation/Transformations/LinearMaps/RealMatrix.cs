@@ -1,4 +1,5 @@
 using DSAExperimentation.Operations.Semirings;
+using DSAExperimentation.Relations.Graphs;
 using DSAExperimentation.Transformations.LinearMaps.Factorizations;
 
 namespace DSAExperimentation.Transformations.LinearMaps;
@@ -99,7 +100,7 @@ public static class RealMatrix
     {
         ArgumentNullException.ThrowIfNull(matrix);
 
-        return Tabulate(matrix.GetLength(1), matrix.GetLength(0), (row, column) => matrix[column, row]);
+        return WrittenWeights.AsTable<double, TransposedWeights<double, ArrayWeights<double>>>(new(new(matrix)));
     }
 
     /// <summary>Computes the determinant, the factor by which the map scales signed volume.</summary>
