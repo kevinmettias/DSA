@@ -41,11 +41,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### MaxDartsByDynamicArrayCandidates
 
 - applies [Geometric computation](../Concepts/GeometricComputation.md) / Candidate-circle dart sweep
+- made: with the library
+- uses: `DynamicArray<·>`
 - verdicts: judged 119, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
 
 ### MaxDartsByListCandidates
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 119, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
 
 ## Required concepts

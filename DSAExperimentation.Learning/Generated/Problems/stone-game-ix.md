@@ -38,11 +38,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CanAliceWinByClosedFormCounting
 
 - applies no curated concept
+- made: with the library
+- uses: `HashMap<·, ·>`
 - verdicts: judged 101, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
 
 ### CanAliceWinByGameTreeMinimax
 
 - applies [Adversarial search](../Concepts/AdversarialSearch.md) / Exhaustive value
+- made: by hand
 - verdicts: judged 101, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
 
 ## Required concepts

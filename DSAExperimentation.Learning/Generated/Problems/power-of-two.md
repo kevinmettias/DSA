@@ -37,11 +37,13 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### IsPowerOfTwoByBitTrick
 
 - applies [Bounded integer arithmetic](../Concepts/BoundedIntegerArithmetic.md) / Bit-pattern power check
+- made: by hand
 - verdicts: judged 93, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### IsPowerOfTwoByRepeatedDivision
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 93, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

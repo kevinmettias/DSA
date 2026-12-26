@@ -40,11 +40,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CountMatchingSubseqByTwoPointerPerWord
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 55, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 ### CountMatchingSubseqByWaitingBuckets
 
 - applies [Character-sequence scanning](../Concepts/CharacterSequenceScanning.md) / Subsequence waiting buckets
+- made: with the library
+- uses: `Queue<·>`, `HashMap<·, ·>`
 - verdicts: judged 55, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 ## Required concepts

@@ -39,11 +39,13 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### GetDecimalValueByCollectThenFold
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 51, differential 0, execution only 0, not applicable 0, skipped 10, failed 0
 
 ### GetDecimalValueBySinglePassShift
 
 - applies [Bounded integer arithmetic](../Concepts/BoundedIntegerArithmetic.md) / Binary digit accumulation
+- made: by hand
 - verdicts: judged 51, differential 0, execution only 0, not applicable 0, skipped 10, failed 0
 
 ## Required concepts

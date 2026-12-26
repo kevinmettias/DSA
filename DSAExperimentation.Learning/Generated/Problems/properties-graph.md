@@ -40,11 +40,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### NumberOfComponentsByBruteForce
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 91, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 ### NumberOfComponentsByDisjointSet
 
 - applies [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
+- made: with the library
+- uses: `DisjointSet`, `Set<·>`
 - verdicts: judged 91, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 ## Required concepts

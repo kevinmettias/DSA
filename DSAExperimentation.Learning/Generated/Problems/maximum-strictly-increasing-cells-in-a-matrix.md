@@ -41,11 +41,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### MaxIncreasingCellsByMemoizedRowColumnScan
 
 - applies [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
+- made: by hand
 - verdicts: judged 102, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### MaxIncreasingCellsBySortedBatchDp
 
 - applies no curated concept
+- made: with the library
+  - [`MergeSort.Sort`](../Library/ProblemsByComputation.md#mergesortsort) with `ArrayIndexedSequence<·>` as `TSequence`
 - verdicts: judged 102, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

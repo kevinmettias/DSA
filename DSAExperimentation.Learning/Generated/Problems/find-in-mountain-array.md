@@ -39,12 +39,19 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### FindIndexByLinearScan
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### FindIndexByPeakBisection
 
 - applies [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Unimodal slope
-- roles: Composed
+- made: from a general computation
+  - [`BinarySearch.Find`](../Library/ProblemsByComputation.md#binarysearchfind) with `OffsetSequence<·>` as `TSequence`
+- also uses: `SearchRange<·>`
+- one part away, in `BinarySearch.Find`:
+  - `MatrixSequence<·>` as `TSequence` makes [Search a 2D Matrix](../Problems/search-a-2d-matrix.md)
+  - `ArraySequence<·>` as `TSequence` makes [Binary Search](../Problems/binary-search.md), [Power of Three](../Problems/power-of-three.md), [Search a 2D Matrix II](../Problems/search-a-2d-matrix-ii.md)
+  - a part of its own as `TSequence` makes [Find Positive Integer Solution for a Given Equation](../Problems/find-positive-integer-solution-for-a-given-equation.md), [Guess Number Higher or Lower](../Problems/guess-number-higher-or-lower.md) and 1 more
 - verdicts: judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

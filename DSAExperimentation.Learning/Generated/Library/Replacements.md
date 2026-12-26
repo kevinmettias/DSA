@@ -296,9 +296,9 @@ Asked for by `WindowReadings`.
 
 [Operations/Monoids](../../../DSAExperimentation/Operations/Monoids)
 
+- `ICommutativeMonoid<(·, ·)>`: `DirectProduct`, `GaussianExtension`, `GrothendieckGroup`
 - `ICommutativeMonoid<Complex>`: `ComplexField`, `ComplexNumbersCStar`
 - `ICommutativeMonoid<FormalSum<·, ·>>`: `CommutativeMonoidAlgebra`, `FreeModule`, `GroupAlgebra`, `MonoidAlgebra`
-- `ICommutativeMonoid<ValueTuple<·, ·>>`: `DirectProduct`, `GaussianExtension`, `GrothendieckGroup`
 - `ICommutativeMonoid<·>`: `Addition`, `BitwiseXor`, `CheckedInteger`, `GcdOperation`, `Maximum`, `Minimum`, `Multiplication`, `MultiplicativeCommutativeMonoid`, `MultiplicativeGroup`, `RingModule`
 
 Asked for by `CommutativeMonoidAlgebra`, `FenwickPrefixes`, `GrothendieckGroup`, `PointAddArray`, `PrefixFenwickTree`, `SqrtBlocks`.
@@ -315,21 +315,23 @@ Asked for by `SparseTable`.
 
 [Operations/Monoids](../../../DSAExperimentation/Operations/Monoids)
 
+- `IMagma<(·, ·)>`: `DirectProduct`, `GaussianExtension`, `GrothendieckGroup`
 - `IMagma<Complex>`: `ComplexField`, `ComplexNumbersCStar`
 - `IMagma<FormalSum<·, ·>>`: `CommutativeMonoidAlgebra`, `FreeModule`, `GroupAlgebra`, `MonoidAlgebra`
-- `IMagma<ValueTuple<·, ·>>`: `DirectProduct`, `GaussianExtension`, `GrothendieckGroup`
 - `IMagma<int>`: `LargestEnd`, `LukasiewiczTNorm5`, `MinimumTNorm5`, `ProductTNorm2`, `SubtreeSize`
 - `IMagma<·>`: `Addition`, `BitwiseXor`, `CheckedInteger`, `FloatingAddition`, `GcdOperation`, `Maximum`, `Minimum`, `Multiplication`, `MultiplicativeCommutativeMonoid`, `MultiplicativeGroup`, `MultiplicativeMonoid`, `RangeAddSumOperation`, `RangeAssignMaxOperation`, `RingModule`
+- `IMagma<·[]>`: `ConvolutionMonoid`, `MatrixRing`
 
 ## `IMonoid`
 
 [Operations/Monoids](../../../DSAExperimentation/Operations/Monoids)
 
+- `IMonoid<(·, ·)>`: `DirectProduct`, `GaussianExtension`, `GrothendieckGroup`
 - `IMonoid<Complex>`: `ComplexField`, `ComplexNumbersCStar`
 - `IMonoid<FormalSum<·, ·>>`: `CommutativeMonoidAlgebra`, `FreeModule`, `GroupAlgebra`, `MonoidAlgebra`
-- `IMonoid<ValueTuple<·, ·>>`: `DirectProduct`, `GaussianExtension`, `GrothendieckGroup`
 - `IMonoid<int>`: `LargestEnd`, `LukasiewiczTNorm5`, `MinimumTNorm5`, `ProductTNorm2`, `SubtreeSize`
 - `IMonoid<·>`: `Addition`, `BitwiseXor`, `CheckedInteger`, `GcdOperation`, `Maximum`, `Minimum`, `Multiplication`, `MultiplicativeCommutativeMonoid`, `MultiplicativeGroup`, `MultiplicativeMonoid`, `RangeAddSumOperation`, `RangeAssignMaxOperation`, `RingModule`
+- `IMonoid<·[]>`: `ConvolutionMonoid`, `MatrixRing`
 
 Asked for by `FenwickCombineAlgebra`, `FenwickPrefixAlgebra`, `KeepChildTree`, `MonoidCategory`, `PointAssignAsPointAdd`, `RowPointAddRangeQueries`, `RowRangeQueries`, `SumWithChildren`.
 
@@ -337,11 +339,12 @@ Asked for by `FenwickCombineAlgebra`, `FenwickPrefixAlgebra`, `KeepChildTree`, `
 
 [Operations/Monoids](../../../DSAExperimentation/Operations/Monoids)
 
+- `IRoundedMonoid<(·, ·)>`: `DirectProduct`, `GaussianExtension`, `GrothendieckGroup`
 - `IRoundedMonoid<Complex>`: `ComplexField`, `ComplexNumbersCStar`
 - `IRoundedMonoid<FormalSum<·, ·>>`: `CommutativeMonoidAlgebra`, `FreeModule`, `GroupAlgebra`, `MonoidAlgebra`
-- `IRoundedMonoid<ValueTuple<·, ·>>`: `DirectProduct`, `GaussianExtension`, `GrothendieckGroup`
 - `IRoundedMonoid<int>`: `LargestEnd`, `LukasiewiczTNorm5`, `MinimumTNorm5`, `ProductTNorm2`, `SubtreeSize`
 - `IRoundedMonoid<·>`: `Addition`, `BitwiseXor`, `CheckedInteger`, `FloatingAddition`, `GcdOperation`, `Maximum`, `Minimum`, `Multiplication`, `MultiplicativeCommutativeMonoid`, `MultiplicativeGroup`, `MultiplicativeMonoid`, `RangeAddSumOperation`, `RangeAssignMaxOperation`, `RingModule`
+- `IRoundedMonoid<·[]>`: `ConvolutionMonoid`, `MatrixRing`
 
 Asked for by `BottomUpSegmentTree`, `ExceptSelf`, `Relations/Graphs/Acyclic/Forests/Trees/Binary/Segment/SegmentTree<Element, TOperation>`, `Relations/Graphs/Acyclic/Forests/Trees/Binary/Segment/SegmentTree<Element, TUpdate, TOperation, TAction>`, `RepeatedCombination`, `Scan`, `SegmentTreeBuild`, `TwoStackWindow`.
 
@@ -349,21 +352,23 @@ Asked for by `BottomUpSegmentTree`, `ExceptSelf`, `Relations/Graphs/Acyclic/Fore
 
 [Operations/Monoids](../../../DSAExperimentation/Operations/Monoids)
 
+- `ISemigroup<(·, ·)>`: `DirectProduct`, `GaussianExtension`, `GrothendieckGroup`
 - `ISemigroup<Complex>`: `ComplexField`, `ComplexNumbersCStar`
 - `ISemigroup<FormalSum<·, ·>>`: `CommutativeMonoidAlgebra`, `FreeModule`, `GroupAlgebra`, `MonoidAlgebra`
-- `ISemigroup<ValueTuple<·, ·>>`: `DirectProduct`, `GaussianExtension`, `GrothendieckGroup`
 - `ISemigroup<int>`: `LargestEnd`, `LukasiewiczTNorm5`, `MinimumTNorm5`, `ProductTNorm2`, `SubtreeSize`
 - `ISemigroup<·>`: `Addition`, `BitwiseXor`, `CheckedInteger`, `GcdOperation`, `Maximum`, `Minimum`, `Multiplication`, `MultiplicativeCommutativeMonoid`, `MultiplicativeGroup`, `MultiplicativeMonoid`, `RangeAddSumOperation`, `RangeAssignMaxOperation`, `RingModule`
+- `ISemigroup<·[]>`: `ConvolutionMonoid`, `MatrixRing`
 
 ## `IUnitalMagma`
 
 [Operations/Monoids](../../../DSAExperimentation/Operations/Monoids)
 
+- `IUnitalMagma<(·, ·)>`: `DirectProduct`, `GaussianExtension`, `GrothendieckGroup`
 - `IUnitalMagma<Complex>`: `ComplexField`, `ComplexNumbersCStar`
 - `IUnitalMagma<FormalSum<·, ·>>`: `CommutativeMonoidAlgebra`, `FreeModule`, `GroupAlgebra`, `MonoidAlgebra`
-- `IUnitalMagma<ValueTuple<·, ·>>`: `DirectProduct`, `GaussianExtension`, `GrothendieckGroup`
 - `IUnitalMagma<int>`: `LargestEnd`, `LukasiewiczTNorm5`, `MinimumTNorm5`, `ProductTNorm2`, `SubtreeSize`
 - `IUnitalMagma<·>`: `Addition`, `BitwiseXor`, `CheckedInteger`, `FloatingAddition`, `GcdOperation`, `Maximum`, `Minimum`, `Multiplication`, `MultiplicativeCommutativeMonoid`, `MultiplicativeGroup`, `MultiplicativeMonoid`, `RangeAddSumOperation`, `RangeAssignMaxOperation`, `RingModule`
+- `IUnitalMagma<·[]>`: `ConvolutionMonoid`, `MatrixRing`
 
 Asked for by `FoldedRange`, `Monomial`, `ScanWindow`.
 
@@ -371,9 +376,9 @@ Asked for by `FoldedRange`, `Monomial`, `ScanWindow`.
 
 [Operations/Monoids/Groups](../../../DSAExperimentation/Operations/Monoids/Groups)
 
+- `IAbelianGroup<(·, ·)>`: `DirectProduct`, `GaussianExtension`, `GrothendieckGroup`
 - `IAbelianGroup<Complex>`: `ComplexField`, `ComplexNumbersCStar`
 - `IAbelianGroup<FormalSum<·, ·>>`: `CommutativeMonoidAlgebra`, `FreeModule`, `GroupAlgebra`, `MonoidAlgebra`
-- `IAbelianGroup<ValueTuple<·, ·>>`: `DirectProduct`, `GaussianExtension`, `GrothendieckGroup`
 - `IAbelianGroup<·>`: `Addition`, `BitwiseXor`, `CheckedInteger`, `MultiplicativeGroup`, `RingModule`
 
 Asked for by `AddDifferences`, `FenwickTree`, `MatrixFenwickTree`, `MatrixPrefixSums`, `MatrixScan`, `PrefixSums`, `RowFenwickTrees`, `RowPrefixSums`.
@@ -382,12 +387,12 @@ Asked for by `AddDifferences`, `FenwickTree`, `MatrixFenwickTree`, `MatrixPrefix
 
 [Operations/Monoids/Groups](../../../DSAExperimentation/Operations/Monoids/Groups)
 
+- `IGroup<(·, ·)>`: `DirectProduct`, `GaussianExtension`, `GrothendieckGroup`
 - `IGroup<Complex>`: `ComplexField`, `ComplexNumbersCStar`
 - `IGroup<FormalSum<·, ·>>`: `CommutativeMonoidAlgebra`, `FreeModule`, `GroupAlgebra`, `MonoidAlgebra`
-- `IGroup<ValueTuple<·, ·>>`: `DirectProduct`, `GaussianExtension`, `GrothendieckGroup`
 - `IGroup<·>`: `Addition`, `BitwiseXor`, `CheckedInteger`, `MultiplicativeGroup`, `RingModule`
 
-Asked for by `DirectProduct`, `GrothendieckGroup`, `MatrixRing`.
+Asked for by `DirectProduct`, `GrothendieckGroup`, `MatrixRing`, `TotalInGroup`.
 
 ## `ILawvereTheory`
 
@@ -409,7 +414,7 @@ Asked for by `DualNumber`, `EightPointTransform`, `Evaluation`, `FourierByDefini
 
 [Operations/Semirings](../../../DSAExperimentation/Operations/Semirings)
 
-- `ICancellativeSemiring<·>`: `CheckedMinPlus`, `MinPlus`
+- `ICancellativeSemiring<·>`: `CheckedMinPlus`, `MaxPlus`, `MinPlus`
 
 Asked for by `LexicographicProduct`.
 
@@ -417,7 +422,7 @@ Asked for by `LexicographicProduct`.
 
 [Operations/Semirings](../../../DSAExperimentation/Operations/Semirings)
 
-- `IIdempotentSemiring<·>`: `CheckedMinPlus`, `FloatingMinPlus`, `MaxMin`, `MaxTimes`, `MinPlus`
+- `IIdempotentSemiring<·>`: `CheckedMinPlus`, `FloatingMinPlus`, `MaxMin`, `MaxPlus`, `MaxTimes`, `MinPlus`
 
 Asked for by `AlgebraicPathClosure`.
 
@@ -433,15 +438,15 @@ Asked for by `ArithmeticRewriter`, `ArithmeticRules`.
 
 [Operations/Semirings](../../../DSAExperimentation/Operations/Semirings)
 
-- `IRoundedSemiring<·>`: `CheckedMinPlus`, `FloatingMinPlus`, `FloatingPlusTimes`, `IntegerArithmetic`, `MaxMin`, `MaxTimes`, `MinPlus`, `Operations/Semirings/Rings/Fields/FieldArithmetic<TField, Element>`, `PlusTimes`, `RingSemiring`
+- `IRoundedSemiring<·>`: `CheckedMinPlus`, `FloatingMinPlus`, `FloatingPlusTimes`, `IntegerArithmetic`, `MaxMin`, `MaxPlus`, `MaxTimes`, `MinPlus`, `Operations/Semirings/Rings/Fields/FieldArithmetic<TField, Element>`, `PlusTimes`, `RingSemiring`
 
-Asked for by `DualNumber`, `HornerRule`, `IMarkovChain`, `MarkovChains`, `MatrixProduct`, `WeightedAutomaton`, `WeightedComposition`.
+Asked for by `BinaryPathSum`, `Convolution`, `DualNumber`, `HornerRule`, `IMarkovChain`, `MarkovChains`, `MatrixProduct`, `WeightedAutomaton`, `WeightedComposition`.
 
 ## `ISelectiveSemiring`
 
 [Operations/Semirings](../../../DSAExperimentation/Operations/Semirings)
 
-- `ISelectiveSemiring<·>`: `CheckedMinPlus`, `FloatingMinPlus`, `MaxMin`, `MaxTimes`, `MinPlus`
+- `ISelectiveSemiring<·>`: `CheckedMinPlus`, `FloatingMinPlus`, `MaxMin`, `MaxPlus`, `MaxTimes`, `MinPlus`
 
 Asked for by `SemiringOrder`, `SemiringPathSearch`, `SemiringRelaxation`, `TropicalPolynomial`.
 
@@ -449,17 +454,17 @@ Asked for by `SemiringOrder`, `SemiringPathSearch`, `SemiringRelaxation`, `Tropi
 
 [Operations/Semirings](../../../DSAExperimentation/Operations/Semirings)
 
-- `ISemiringOperations<·>`: `CheckedMinPlus`, `FloatingMinPlus`, `FloatingPlusTimes`, `IntegerArithmetic`, `MaxMin`, `MaxTimes`, `MinPlus`, `Operations/Semirings/Rings/Fields/FieldArithmetic<TField, Element>`, `OperatorArithmetic`, `PlusTimes`, `RingSemiring`
+- `ISemiringOperations<·>`: `CheckedMinPlus`, `FloatingMinPlus`, `FloatingPlusTimes`, `IntegerArithmetic`, `MaxMin`, `MaxPlus`, `MaxTimes`, `MinPlus`, `Operations/Semirings/Rings/Fields/FieldArithmetic<TField, Element>`, `OperatorArithmetic`, `PlusTimes`, `RingSemiring`
 
-Asked for by `AgainstEdges`, `AlongEdges`, `IStepDirection`, `SemiringProduct`, `TensorWeights`, `UnitEdges`, `UnitWeights`, `WeightedStep`.
+Asked for by `AgainstEdges`, `AlongEdges`, `DownwardPathSumAlgebra`, `FreeSteps`, `IStepDirection`, `LeafPathSumAlgebra`, `LineWalks`, `ListedPositions`, `OneEach`, `OnlyEnd`, `PathSumAlgebra`, `SemiringProduct`, `ShortStepWalks`, `StretchSum`, `StretchesInTrees`, `SummedPositions`, `TensorWeights`, `UnitEdges`, `UnitWeights`, `WalkSumRecurrence`, `WeightedStep`.
 
 ## `ISemiring`
 
 [Operations/Semirings](../../../DSAExperimentation/Operations/Semirings)
 
-- `ISemiring<·>`: `CheckedMinPlus`, `IntegerArithmetic`, `MaxMin`, `MinPlus`, `Operations/Semirings/Rings/Fields/FieldArithmetic<TField, Element>`, `PlusTimes`, `RingSemiring`
+- `ISemiring<·>`: `CheckedMinPlus`, `IntegerArithmetic`, `MaxMin`, `MaxPlus`, `MinPlus`, `Operations/Semirings/Rings/Fields/FieldArithmetic<TField, Element>`, `PlusTimes`, `RingSemiring`
 
-Asked for by `WeightedTransducer`.
+Asked for by `ConvolutionMonoid`, `WeightedTransducer`.
 
 ## `IRing`
 
@@ -539,9 +544,9 @@ Asked for by `NavigationHistory`.
 
 [Products/Sequences/Deques](../../../DSAExperimentation/Products/Sequences/Deques)
 
-- `IBoundedDeque<·>`: `BoundedDeque`, `CappedDeque`
+- `IBoundedDeque<·>`: `BoundedDeque`, `CappedDeque`, `NeverFull`
 
-Asked for by `BoundedDequeAsBoundedQueue`, `BoundedDequeReadings`, `BoundedMonotonicWindow`.
+Asked for by `BoundedDequeAsBoundedQueue`, `BoundedDequeReadings`, `BoundedMonotonicWindow`, `MonotonicEntries`.
 
 ## `IDeque`
 
@@ -557,7 +562,7 @@ Asked for by `CappedDeque`, `DequeAsQueue`, `DequeAsStack`, `DequeVertices`, `Ze
 
 - `IWindowOrder<·>`: `MaxWindowOrder`, `MinWindowOrder`
 
-Asked for by `BoundedMonotonicWindow`, `MonotonicDeque`.
+Asked for by `BoundedMonotonicWindow`, `MonotonicDeque`, `MonotonicEntries`.
 
 ## `IBoundedQueue`
 
@@ -645,6 +650,22 @@ Asked for by `PeriodReadings`.
 
 - `ISubstringIndex`: `HashedTextIndex`, `SuffixArrayIndex`, `SuffixAutomaton`, `SuffixTree`, `SuffixTrie`
 
+## `ISynchronousStep`
+
+[Products/Sequences/Synchronous](../../../DSAExperimentation/Products/Sequences/Synchronous)
+
+- `ISynchronousStep<bool>`: `ElementaryAutomaton`, `LifeBoard`
+
+Asked for by `SynchronousSteps`.
+
+## `IRecurrence`
+
+[Recursion/Recurrences](../../../DSAExperimentation/Recursion/Recurrences)
+
+- `IRecurrence<·, ·>`: `FoldRecurrence`, `LayeredRecurrence`, `MemoizedRecurrence`, `TwoSlotFoldRecurrence`, `WalkSumRecurrence`
+
+Asked for by `ExhaustiveSearch`, `Negamax`, `RollingTabulation`, `ShortestWalk`, `SpragueGrundy`, `Tabulation`.
+
 ## `IAllDifferent`
 
 [Relations/Constraints](../../../DSAExperimentation/Relations/Constraints)
@@ -704,7 +725,7 @@ Asked for by `KeyedPartitionReadings`.
 - `IChildren<int>`: `BitRowChildren`, `BoundedTreeChildren`, `IndexRangeChildren`, `NeighborChildren`, `NumberedMoveChildren`, `OffsetChildren`, `ParentSlots`, `PositionalChildren`, `RightToLeftBinaryChildren`
 - `IChildren<·>`: `ChildSlotsChildren`, `EdgeTargets`, `LinkedSuccessorsChildren`, `ListChildren`, `ReversedChildren`, `RowResults`, `SparseArrayChildren`, `StateChildren`, `TermParts`, `TransitionChildren`, `TrieNodeChildren`
 
-Asked for by `AllRootToLeafPaths`, `BidirectionalDistance`, `BipartiteCheck`, `BoundedDepthFirstWalk`, `BoundedReduce`, `BoundedTreeSuccessors`, `BreadthFirstDistances`, `BreadthFirstPath`, `BreadthFirstReduceOrder`, `BreadthFirstTraversal`, `BreadthFirstWalk`, `BridgesAndArticulationPoints`, `CheckedFold`, `CompressedPredecessors`, `ConnectedComponents`, `CountedStepEdges`, `CountedSteps`, `CycleContraction`, `DagFold`, `DepthFirstReduceOrder`, `DepthFirstTraversal`, `DepthFirstWalk`, `EdgeUnions`, `FewestSteps`, `FoldIteration`, `FoldRecurrence`, `FoldRecursion`, `GraphEccentricity`, `GraphLaplacian`, `GraphPathCategory`, `HomotopyGroups`, `HopDistanceReadings`, `IBinaryTree`, `IChildOrder`, `IDagSuccessors`, `IDagTopology`, `IFoldEvaluationStrategy`, `IFrameCursor`, `IGraphTopology`, `IOnlineOrder`, `IPredecessors`, `IReduceOrderStrategy`, `IRightToLeftBinaryTree`, `IRightToLeftTree`, `ISuccessors`, `ITreeSuccessors`, `ITreeTopology`, `InOrderReduceOrder`, `IndexedFrameCursor`, `IterativeFoldEvaluation`, `LevelGroupedBreadthFirstTraversal`, `LowestCommonAncestor`, `MaterializedFrameCursor`, `NaturalChildOrder`, `OrderedFrameCursor`, `PositionalDagSuccessors`, `PositionalGraphSuccessors`, `RecurrenceFold`, `RecursiveFoldEvaluation`, `Reduce`, `ResortedOrder`, `RetrogradeAnalysis`, `ReverseChildOrder`, `ReversedSuccessors`, `RightToLeftBinaryTreeViews`, `ScannedPredecessors`, `ShiftedOrder`, `StaticDagSuccessors`, `StaticGraphSuccessors`, `StaticTreeSuccessors`, `StronglyConnectedComponents`, `SuccessorsAsPredecessors`, `TopDownTraversal`, `TopDownWalk`, `TopologicalSort`, `TreeFoldRecursion`, `TreeFold`, `TreeMetrics`, `UnitEdges`, `UnitWeights`.
+Asked for by `AllRootToLeafPaths`, `BidirectionalDistance`, `BipartiteCheck`, `BoundedDepthFirstWalk`, `BoundedReduce`, `BoundedTreeSuccessors`, `BreadthFirstDistances`, `BreadthFirstPath`, `BreadthFirstReduceOrder`, `BreadthFirstTraversal`, `BreadthFirstWalk`, `BridgesAndArticulationPoints`, `CheckedFold`, `CompressedPredecessors`, `ConnectedComponents`, `CountedStepEdges`, `CountedSteps`, `CycleContraction`, `DagFold`, `DepthFirstReduceOrder`, `DepthFirstTraversal`, `DepthFirstWalk`, `EdgeUnions`, `FewestSteps`, `FoldIteration`, `FoldRecurrence`, `FoldRecursion`, `GraphEccentricity`, `GraphLaplacian`, `GraphPathCategory`, `HomotopyGroups`, `HopDistanceReadings`, `IBinaryTree`, `IChildOrder`, `IDagSuccessors`, `IDagTopology`, `IFoldEvaluationStrategy`, `IFrameCursor`, `IGraphTopology`, `IOnlineOrder`, `IPredecessors`, `IReduceOrderStrategy`, `IRightToLeftBinaryTree`, `IRightToLeftTree`, `ISuccessors`, `ITreeSuccessors`, `ITreeTopology`, `InOrderReduceOrder`, `IndexedFrameCursor`, `IterativeFoldEvaluation`, `LevelGroupedBreadthFirstTraversal`, `LowestCommonAncestor`, `MaterializedFrameCursor`, `NaturalChildOrder`, `OrderedFrameCursor`, `PositionalDagSuccessors`, `PositionalGraphSuccessors`, `RecurrenceFold`, `RecursiveFoldEvaluation`, `Reduce`, `ResortedOrder`, `RetrogradeAnalysis`, `ReverseChildOrder`, `ReversedSuccessors`, `RightToLeftBinaryTreeViews`, `ScannedPredecessors`, `ShiftedOrder`, `StaticDagSuccessors`, `StaticGraphSuccessors`, `StaticTreeSuccessors`, `StretchesInTrees`, `StronglyConnectedComponents`, `SuccessorsAsPredecessors`, `TopDownTraversal`, `TopDownWalk`, `TopologicalSort`, `TreeFoldRecursion`, `TreeFold`, `TreeMetrics`, `UnitEdges`, `UnitWeights`.
 
 ## `IDenseVertices`
 
@@ -719,9 +740,9 @@ Asked for by `AllPairsShortestPaths`, `BreadthFirstDistances`, `BridgesAndArticu
 
 [Relations/Graphs](../../../DSAExperimentation/Relations/Graphs)
 
-- `IEdges<int, ·>`: `CompressedWeightedEdges`, `MatrixRow`, `UnitEdges`
+- `IEdges<int, ·>`: `CompressedWeightedEdges`, `MatrixRow`, `StepsBack`, `UnitEdges`
 
-Asked for by `AgainstEdges`, `AllPairsShortestPaths`, `AlongEdges`, `BellmanFord`, `DenseDistanceMatrix`, `EdgeTargets`, `EdgeTopologyAsGraphTopology`, `GraphSearch`, `IEdgeTopology`, `IStepDirection`, `IWeightedSuccessors`, `IdaStar`, `MarkovChains`, `MinimumSpanningTree`, `SemiringPathSearch`, `SemiringRelaxation`, `ShortestPath`, `ShortestWalk`, `StaticWeightedSuccessors`, `WeightedComposition`, `WeightedEdgeCollection`, `WeightedStep`, `WeightedSuccessorsAsSuccessors`, `ZeroOneBreadthFirstDistances`.
+Asked for by `AgainstEdges`, `AllPairsShortestPaths`, `AlongEdges`, `BellmanFord`, `DenseDistanceMatrix`, `EdgeTargets`, `EdgeTopologyAsGraphTopology`, `GraphSearch`, `IEdgeTopology`, `IStepDirection`, `IWeightedSuccessors`, `IdaStar`, `MarkovChains`, `MinimumSpanningTree`, `SemiringPathSearch`, `SemiringRelaxation`, `ShortestPath`, `ShortestWalk`, `StaticWeightedSuccessors`, `WalkSumRecurrence`, `WeightedComposition`, `WeightedEdgeCollection`, `WeightedStep`, `WeightedSuccessorsAsSuccessors`, `ZeroOneBreadthFirstDistances`.
 
 ## `IStepDirection`
 
@@ -807,6 +828,14 @@ Asked for by `MaintainedFold`.
 
 Asked for by `MaintainedFold`.
 
+## `IVertexWeight`
+
+[Relations/Graphs/Acyclic/Folding/PathSums](../../../DSAExperimentation/Relations/Graphs/Acyclic/Folding/PathSums)
+
+- `IVertexWeight<·, ·>`: `EqualWeight`, `OnlyEnd`, `OwnValue`
+
+Asked for by `BinaryPathSum`, `DownwardPathSumAlgebra`, `LeafPathSumAlgebra`, `PathSumAlgebra`, `RemainderOfTotal`, `TotalInGroup`, `WalkSumRecurrence`.
+
 ## `IChainAlgebra`
 
 [Relations/Graphs/Acyclic/Forests](../../../DSAExperimentation/Relations/Graphs/Acyclic/Forests)
@@ -878,7 +907,7 @@ Asked for by `BinaryTreeRotations`, `SearchTreeExtremes`.
 - `IBinaryChildSlotsSource<int, PositionalSlots>`: `PositionalDagAsRightToLeftBinaryTree`, `PositionalGraphAsRightToLeftBinaryTree`, `PositionalRightToLeftBinaryTree`
 - `IBinaryChildSlotsSource<·, ·>`: `SlotTreeAsBinaryTree`, `SlotTreeAsRightToLeftBinaryTree`
 
-Asked for by `BinarySlotFold`, `IBinaryOrderStrategy`, `InOrderSlotReduceOrder`, `InOrderTraversal`, `Reduce`, `SlotReduceOrder`, `SlotTreeAsBinaryTree`, `SlotTreeAsRightToLeftBinaryTree`, `SlotTreeFold`, `SlotTreeSuccessors`, `SlotsRecursion`.
+Asked for by `BinaryPathSum`, `BinarySlotFold`, `IBinaryOrderStrategy`, `InOrderSlotReduceOrder`, `InOrderTraversal`, `Reduce`, `SlotReduceOrder`, `SlotTreeAsBinaryTree`, `SlotTreeAsRightToLeftBinaryTree`, `SlotTreeFold`, `SlotTreeSuccessors`, `SlotsRecursion`, `TwoSlotFoldRecurrence`.
 
 ## `IBinaryChildSlots`
 
@@ -887,7 +916,7 @@ Asked for by `BinarySlotFold`, `IBinaryOrderStrategy`, `InOrderSlotReduceOrder`,
 - `IBinaryChildSlots<int>`: `BinaryTreeFormSlots`, `BoundedTreeSlots`, `HeapArraySlots`, `PositionalSlots`, `RightToLeftBinarySlots`
 - `IBinaryChildSlots<·>`: `BinaryTrieSlots`, `MirroredSlots`
 
-Asked for by `BinarySlotFold`, `ChildSlotCompaction`, `ChildSlotsChildren`, `IBinaryChildSlotsSource`, `IBinaryOrderStrategy`, `IBinaryTree`, `IRightToLeftBinaryTree`, `InOrderSlotReduceOrder`, `InOrderTraversal`, `MirroredSlotsSource`, `Reduce`, `RightToLeftBinaryTreeViews`, `SlotReduceOrder`, `SlotTreeAsBinaryTree`, `SlotTreeAsRightToLeftBinaryTree`, `SlotTreeFold`, `SlotTreeSuccessors`, `SlotsRecursion`.
+Asked for by `BinaryPathSum`, `BinarySlotFold`, `ChildSlotCompaction`, `ChildSlotsChildren`, `IBinaryChildSlotsSource`, `IBinaryOrderStrategy`, `IBinaryTree`, `IRightToLeftBinaryTree`, `InOrderSlotReduceOrder`, `InOrderTraversal`, `MirroredSlotsSource`, `Reduce`, `RightToLeftBinaryTreeViews`, `SlotReduceOrder`, `SlotTreeAsBinaryTree`, `SlotTreeAsRightToLeftBinaryTree`, `SlotTreeFold`, `SlotTreeSuccessors`, `SlotsRecursion`, `TwoSlotFoldRecurrence`.
 
 ## `IBinaryTree`
 
@@ -1074,8 +1103,9 @@ Asked for by `MinCut`.
 [Relations/Graphs/Folding](../../../DSAExperimentation/Relations/Graphs/Folding)
 
 - `IFoldAlgebra<·, int>`: `HeightAlgebra`, `SizeAlgebra`
+- `IFoldAlgebra<·, ·>`: `DownwardPathSumAlgebra`, `LeafPathSumAlgebra`
 
-Asked for by `CheckedFold`, `DagFold`, `FoldIteration`, `FoldRecurrence`, `FoldRecursion`, `IFoldEvaluationStrategy`, `IterativeFoldEvaluation`, `RecombineChildren`, `RecomputedFold`, `RecurrenceFold`, `RecursiveFoldEvaluation`, `TermRecursion`, `TreeFoldRecursion`, `TreeFold`.
+Asked for by `CheckedFold`, `DagFold`, `FoldIteration`, `FoldRecurrence`, `FoldRecursion`, `IFoldEvaluationStrategy`, `IterativeFoldEvaluation`, `RecombineChildren`, `RecomputedFold`, `RecurrenceFold`, `RecursiveFoldEvaluation`, `TermRecursion`, `TreeFoldRecursion`, `TreeFold`, `TwoSlotFoldRecurrence`.
 
 ## `IFoldMemo`
 
@@ -1242,13 +1272,21 @@ Asked for by `BreadthFirstWalk`, `DepthFirstWalk`, `SlotsRecursion`.
 
 Asked for by `BoundedDepthFirstWalk`, `BreadthFirstReduceOrder`, `BreadthFirstWalk`, `DepthFirstReduceOrder`, `DepthFirstWalk`, `IReduceOrderStrategy`, `InOrderReduceOrder`, `SlotsRecursion`, `TopDownWalk`.
 
+## `IEarlierPositions`
+
+[Relations/Joins/Earlier](../../../DSAExperimentation/Relations/Joins/Earlier)
+
+- `IEarlierPositions<·, ·>`: `ListedPositions`, `SummedPositions`
+
+Asked for by `StretchSum`, `StretchesInTrees`.
+
 ## `IPropertyMap`
 
 [Relations/Maps](../../../DSAExperimentation/Relations/Maps)
 
 - `IPropertyMap<·, ·>`: `AssociationList`, `DenseVertexMap`, `HashMapVertexMap`, `ProbingVertexMap`, `Relations/Graphs/Properties/HashVertexMap<TVertex, TValue, TIdentity>`, `Relations/Graphs/Properties/HashVertexMap<TVertex, TValue>`, `SortedArrayMap`, `StampedDenseVertexMap`
 
-Asked for by `ComposedIndexedHeap`, `IndexedDisjointSets`, `KeyedEntries`, `MapReadings`, `Memoizer`, `Negamax`, `PropertyMapTranspositionTable`, `ScanIndexedQueue`.
+Asked for by `ComposedIndexedHeap`, `IndexedDisjointSets`, `KeyedEntries`, `MapReadings`, `MemoizedRecurrence`, `Memoizer`, `Negamax`, `PropertyMapTranspositionTable`, `ScanIndexedQueue`, `SummedPositions`.
 
 ## `IPropertySet`
 
@@ -1407,7 +1445,7 @@ Asked for by `PrefixMapAsPrefixSet`.
 
 [Relations/Orders/PriorityQueues](../../../DSAExperimentation/Relations/Orders/PriorityQueues)
 
-- `IHeapOrder<ValueTuple<·, ·>>`: `ByPriorityOrder`, `EntryOrder`
+- `IHeapOrder<(·, ·)>`: `ByPriorityOrder`, `EntryOrder`
 - `IHeapOrder<·>`: `LesserNumber`, `MaxHeapOrder`, `MinHeapOrder`, `SemiringOrder`
 
 Asked for by `BinaryHeap`, `BinomialHeap`, `BottomUpSift`, `BucketQueue`, `ComposedHeap`, `ComposedIndexedHeap`, `DaryHeap`, `HeapByTopology`, `HeapChildren`, `HeapSelection`, `HeapTreeSelection`, `HeapWindow`, `Heap`, `HeapedVertices`, `HoleSift`, `ICompleteTreeHeap`, `IHeapMaintenance`, `IIndexedPriorityQueue`, `IMeldablePriorityQueue`, `IPriorityQueue`, `IndexedHeap`, `IndexedVertices`, `LeftistHeap`, `MeldReadings`, `MeldableHeap`, `OrderedSetAsIndexedQueue`, `PairingHeap`, `PriorityReadyFrontier`, `QueueAsMeldable`, `QueuedEntry`, `RandomizedMeldableHeap`, `ReopenableVertices`, `ScanIndexedQueue`, `ScanMeldQueue`, `SkewHeap`, `SwapSift`, `TreeMeld`, `WalkSift`.
@@ -1540,7 +1578,7 @@ Asked for by `ConjugateGradient`, `MinimalResidual`, `RealMatrix`, `Residuals`.
 
 [Transformations/LinearMaps/ChainComplexes](../../../DSAExperimentation/Transformations/LinearMaps/ChainComplexes)
 
-- `IChainComplex<·>`: `ExteriorDgAlgebra2`, `SimplicialChainComplex`, `SimplicialSetChainComplex`
+- `IChainComplex<·>`: `KoszulComplex`, `SimplicialChainComplex`, `SimplicialSetChainComplex`
 
 Asked for by `DerivedFunctors`, `EulerCharacteristic`, `FiniteChainHomology`.
 

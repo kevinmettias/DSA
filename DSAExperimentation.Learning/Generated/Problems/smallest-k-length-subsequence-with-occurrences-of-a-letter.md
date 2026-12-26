@@ -39,11 +39,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### SmallestSubsequenceByMonotonicStack
 
 - applies [Candidate dominance](../Concepts/CandidateDominance.md) / Monotone selection
+- made: with the library
+- uses: `Stack<·>`
 - verdicts: judged 43, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
 
 ### SmallestSubsequenceByWindowRescan
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 43, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
 
 ## Required concepts

@@ -160,7 +160,7 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 - from: Frontier exploration
 - to: Shortest-path relaxation
 - kind: refinement
-- implementations realizing Frontier exploration: `DSAExperimentation.Relations.Graphs.Traversal.BreadthFirst.BreadthFirstTraversal`, `DSAExperimentation.Relations.Graphs.Traversal.DepthFirst.DepthFirstTraversal`, `DSAExperimentation.Relations.Graphs.Traversal.DepthFirst.DepthFirstSearch`
+- implementations realizing Frontier exploration: `DSAExperimentation.Relations.Graphs.Traversal.BreadthFirst.BreadthFirstTraversal`, `DSAExperimentation.Relations.Graphs.Traversal.DepthFirst.DepthFirstTraversal`, `DSAExperimentation.Relations.Graphs.Traversal.DepthFirst.DepthFirstSearch`, `DSAExperimentation.Relations.Graphs.Searching.GraphSearch`
 - implementations realizing Shortest-path relaxation: `DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath`
 - evidence: DSAExperimentation.Benchmarks.StrategySwaps.ShortestPathHeuristicBenchmarks
 
@@ -245,9 +245,10 @@ instead of O(1). A* can save states explored, and the predecessor map for a path
 A type's line names the curation that claims it, the derived count of enrolled
 strategies whose code reaches it, or both.
 
+- `DSAExperimentation.Relations.Graphs.Searching.GraphSearch` — reached by 28 enrolled strategies (derived)
 - `DSAExperimentation.Relations.Graphs.Traversal.BreadthFirst.BreadthFirstTraversal` — named by the curated implementation relationship (DSAExperimentation/Relations/Graphs/Traversal/BreadthFirst/BreadthFirstTraversal.cs)
 - `DSAExperimentation.Relations.Graphs.Traversal.DepthFirst.DepthFirstSearch` — named by the curated implementation relationship (DSAExperimentation/Relations/Graphs/Traversal/DepthFirst/DepthFirstSearch.cs); reached by 16 enrolled strategies (derived)
-- `DSAExperimentation.Relations.Graphs.Traversal.DepthFirst.DepthFirstTraversal` — named by the curated implementation relationship (DSAExperimentation/Relations/Graphs/Traversal/DepthFirst/DepthFirstTraversal.cs); reached by 3 enrolled strategies (derived)
+- `DSAExperimentation.Relations.Graphs.Traversal.DepthFirst.DepthFirstTraversal` — named by the curated implementation relationship (DSAExperimentation/Relations/Graphs/Traversal/DepthFirst/DepthFirstTraversal.cs); reached by 4 enrolled strategies (derived)
 
 ## Experiments
 
@@ -263,351 +264,351 @@ strategies whose code reaches it, or both.
 
 - **[Check if There is a Valid Path in a Grid](../Problems/check-if-there-is-a-valid-path-in-a-grid.md)** (`check-if-there-is-a-valid-path-in-a-grid`)
   - constraints: m == grid.length; n == grid[i].length; 1 <= m, n <= 300; 1 <= grid[i][j] <= 6
-  - `HasValidPathByDepthFirstTraverse` [no role] — judged 77, differential 3, execution only 0, not applicable 0, skipped 0, failed 0
+  - `HasValidPathByDepthFirstTraverse` [with the library] — judged 77, differential 3, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Circular Array Loop](../Problems/circular-array-loop.md)** (`circular-array-loop`)
   - constraints: 1 <= nums.length <= 5000; -1000 <= nums[i] <= 1000; nums[i] != 0
-  - `HasLoopByHashSetWalk` [no role] — judged 110, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `HasLoopByHashSetWalk` [by hand] — judged 110, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Clone Graph](../Problems/clone-graph.md)** (`clone-graph`)
   - constraints: The number of nodes in the graph is in the range [0, 100].; 1 <= Node.val <= 100; Node.val is unique for each node.; There are no repeated edges and no self-loops in the graph.; The Graph is connected and all nodes can be visited starting from the given node.
-  - `CloneByHashMapDfs` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CloneByHashMapDfs` [with the library] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Contain Virus](../Problems/contain-virus.md)** (`contain-virus`)
   - constraints: m == isInfected.length; n == isInfected[i].length; 1 <= m, n <= 50; isInfected[i][j] is either 0 or 1.; There is always a contiguous viral region throughout the described process that will infect strictly more uncontaminated squares in the next round.
-  - `MinimumWallsByDepthFirstSearchTraversal` [no role] — judged 58, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MinimumWallsByDepthFirstSearchTraversal` [from a general computation] — judged 58, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Count Sub Islands](../Problems/count-sub-islands.md)** (`count-sub-islands`)
   - constraints: m == grid1.length == grid2.length; n == grid1[i].length == grid2[i].length; 1 <= m, n <= 500; grid1[i][j] and grid2[i][j] are either 0 or 1.
-  - `CountByDepthFirstSearchTraverse` [no role] — judged 67, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CountByDepthFirstSearchTraverse` [from a general computation] — judged 67, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Course Schedule](../Problems/course-schedule.md)** (`course-schedule`)
   - constraints: 1 <= numCourses <= 2000; 0 <= prerequisites.length <= 5000; prerequisites[i].length == 2; 0 <= ai, bi < numCourses; All the pairs prerequisites[i] are unique.
-  - `CanFinishByDepthFirstColoring` [no role] — judged 79, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CanFinishByDepthFirstColoring` [by hand] — judged 79, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Critical Connections in a Network](../Problems/critical-connections-in-a-network.md)** (`critical-connections-in-a-network`)
   - constraints: 2 <= n <= 10^5; n - 1 <= connections.length <= 10^5; 0 <= ai, bi <= n - 1; ai != bi; There are no repeated connections.
-  - `CriticalConnectionsByLowLinkSearch` [no role] — judged 65, differential 0, execution only 0, not applicable 0, skipped 6, failed 0
+  - `CriticalConnectionsByLowLinkSearch` [from a general computation] — judged 65, differential 0, execution only 0, not applicable 0, skipped 6, failed 0
 
 - **[Detect Cycles in 2D Grid](../Problems/detect-cycles-in-2d-grid.md)** (`detect-cycles-in-2d-grid`)
   - constraints: m == grid.length; n == grid[i].length; 1 <= m, n <= 500; grid consists only of lowercase English letters.
-  - `HasCycleByParentTrackedDepthFirstSearch` [no role] — judged 70, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `HasCycleByParentTrackedDepthFirstSearch` [with the library] — judged 70, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Detonate the Maximum Bombs](../Problems/detonate-the-maximum-bombs.md)** (`detonate-the-maximum-bombs`)
   - constraints: 1 <= bombs.length <= 100; bombs[i].length == 3; 1 <= xi, yi, ri <= 10^5
-  - `MaxDetonationsByBlastGraphReduce` [no role] — judged 113, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MaxDetonationsByBlastGraphReduce` [from a general computation] — judged 113, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Evaluate Division](../Problems/evaluate-division.md)** (`evaluate-division`)
   - constraints: 1 <= equations.length <= 20; equations[i].length == 2; 1 <= Ai.length, Bi.length <= 5; values.length == equations.length; 0.0 < values[i] <= 20.0; 1 <= queries.length <= 20; queries[i].length == 2; 1 <= Cj.length, Dj.length <= 5; Ai, Bi, Cj, Dj consist of lower case English letters and digits.
-  - `EvaluateByHashMapStackDfs` [no role] — judged 41, differential 0, execution only 0, not applicable 0, skipped 16, failed 0
+  - `EvaluateByHashMapStackDfs` [with the library] — judged 41, differential 0, execution only 0, not applicable 0, skipped 16, failed 0
 
 - **[Find Eventual Safe States](../Problems/find-eventual-safe-states.md)** (`find-eventual-safe-states`)
   - constraints: n == graph.length; 1 <= n <= 10^4; 0 <= graph[i].length <= n; 0 <= graph[i][j] <= n - 1; graph[i] is sorted in a strictly increasing order.; The graph may contain self-loops.; The number of edges in the graph will be in the range [1, 4 * 10^4].
-  - `EventualSafeNodesByDfsThreeColoring` [no role] — judged 67, differential 0, execution only 0, not applicable 0, skipped 14, failed 0
+  - `EventualSafeNodesByDfsThreeColoring` [by hand] — judged 67, differential 0, execution only 0, not applicable 0, skipped 14, failed 0
 
 - **[Flatten Nested List Iterator](../Problems/flatten-nested-list-iterator.md)** (`flatten-nested-list-iterator`)
   - constraints: 1 <= nestedList.length <= 500; The values of the integers in the nested list is in the range [-10^6, 10^6].
-  - `FlattenByLazyStack` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `FlattenByLazyStack` [with the library] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Flatten a Multilevel Doubly Linked List](../Problems/flatten-a-multilevel-doubly-linked-list.md)** (`flatten-a-multilevel-doubly-linked-list`)
   - constraints: The number of Nodes will not exceed 1000.; 1 <= Node.val <= 10^5
-  - `FlattenByStack` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `FlattenByStack` [with the library] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Is Graph Bipartite?](../Problems/is-graph-bipartite.md)** (`is-graph-bipartite`)
   - constraints: graph.length == n; 1 <= n <= 100; 0 <= graph[u].length < n; 0 <= graph[u][i] <= n - 1; graph[u] does not contain u.; All the values of graph[u] are unique.; If graph[u] contains v, then graph[v] contains u.
-  - `IsBipartiteByColorArrayDfs` [no role] — judged 63, differential 0, execution only 0, not applicable 0, skipped 40, failed 0
+  - `IsBipartiteByColorArrayDfs` [by hand] — judged 63, differential 0, execution only 0, not applicable 0, skipped 40, failed 0
 
 - **[Jump Game III](../Problems/jump-game-iii.md)** (`jump-game-iii`)
   - constraints: 1 <= arr.length <= 5 * 10^4; 0 <= arr[i] < arr.length; 0 <= start < arr.length
-  - `CanReachByDepthFirstSearch` [no role] — judged 111, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CanReachByDepthFirstSearch` [with the library] — judged 111, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[K-th Smallest in Lexicographical Order](../Problems/k-th-smallest-in-lexicographical-order.md)** (`k-th-smallest-in-lexicographical-order`)
   - constraints: 1 <= k <= n <= 10^9
-  - `FindKthNumberByDepthFirstTraversal` [no role] — judged 20, differential 0, execution only 0, not applicable 0, skipped 74, failed 0
+  - `FindKthNumberByDepthFirstTraversal` [with the library] — judged 20, differential 0, execution only 0, not applicable 0, skipped 74, failed 0
 
 - **[Lexicographical Numbers](../Problems/lexicographical-numbers.md)** (`lexicographical-numbers`)
   - constraints: 1 <= n <= 5 * 10^4
-  - `LexicalOrderByDepthFirstDigitTree` [no role] — judged 37, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `LexicalOrderByDepthFirstDigitTree` [with the library] — judged 37, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Making A Large Island](../Problems/making-a-large-island.md)** (`making-a-large-island`)
   - constraints: n == grid.length; n == grid[i].length; 1 <= n <= 500; grid[i][j] is either 0 or 1.
-  - `LargestIslandByLabeledFloodFill` [no role] — judged 81, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `LargestIslandByLabeledFloodFill` [from a general computation] — judged 81, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Max Area of Island](../Problems/max-area-of-island.md)** (`max-area-of-island`)
   - constraints: m == grid.length; n == grid[i].length; 1 <= m, n <= 50; grid[i][j] is either 0 or 1.
-  - `MaxAreaByDepthFirstSearch` [no role] — judged 59, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MaxAreaByDepthFirstSearch` [from a general computation] — judged 59, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Maximum Number of Fish in a Grid](../Problems/maximum-number-of-fish-in-a-grid.md)** (`maximum-number-of-fish-in-a-grid`)
   - constraints: m == grid.length; n == grid[i].length; 1 <= m, n <= 10; 0 <= grid[i][j] <= 10
-  - `MaxFishByDepthFirstSearch` [no role] — judged 98, differential 0, execution only 0, not applicable 0, skipped 7, failed 0
+  - `MaxFishByDepthFirstSearch` [from a general computation] — judged 98, differential 0, execution only 0, not applicable 0, skipped 7, failed 0
 
 - **[Minimum Number of Days to Disconnect Island](../Problems/minimum-number-of-days-to-disconnect-island.md)** (`minimum-number-of-days-to-disconnect-island`)
   - constraints: m == grid.length; n == grid[i].length; 1 <= m, n <= 30; grid[i][j] is either 0 or 1.
-  - `MinDaysByDepthFirstSearch` [no role] — judged 73, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MinDaysByDepthFirstSearch` [from a general computation] — judged 73, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Number of Closed Islands](../Problems/number-of-closed-islands.md)** (`number-of-closed-islands`)
   - constraints: 1 <= grid.length, grid[0].length <= 100; 0 <= grid[i][j] <=1
-  - `CountClosedIslandsByDepthFirstSearch` [no role] — judged 63, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CountClosedIslandsByDepthFirstSearch` [from a general computation] — judged 63, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Number of Enclaves](../Problems/number-of-enclaves.md)** (`number-of-enclaves`)
   - constraints: m == grid.length; n == grid[i].length; 1 <= m, n <= 500; grid[i][j] is either 0 or 1.
-  - `CountEnclavesByDepthFirstSearch` [no role] — judged 67, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CountEnclavesByDepthFirstSearch` [from a general computation] — judged 67, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Operations on Tree](../Problems/operations-on-tree.md)** (`operations-on-tree`)
   - constraints: n == parent.length; 2 <= n <= 2000; 0 <= parent[i] <= n - 1 for i != 0; parent[0] == -1; 0 <= num <= n - 1; 1 <= user <= 10^4; parent represents a valid tree.; At most 2000 calls in total will be made to lock, unlock, and upgrade.
-  - `CreateBySubtreeDepthFirstSearch` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CreateBySubtreeDepthFirstSearch` [from a general computation] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Possible Bipartition](../Problems/possible-bipartition.md)** (`possible-bipartition`)
   - constraints: 1 <= n <= 2000; 0 <= dislikes.length <= 10^4; dislikes[i].length == 2; 1 <= ai < bi <= n; All the pairs of dislikes are unique.
-  - `CanBipartitionByColorArrayDfs` [no role] — judged 76, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CanBipartitionByColorArrayDfs` [by hand] — judged 76, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Reachable Nodes With Restrictions](../Problems/reachable-nodes-with-restrictions.md)** (`reachable-nodes-with-restrictions`)
   - constraints: 2 <= n <= 10^5; edges.length == n - 1; edges[i].length == 2; 0 <= ai, bi < n; ai != bi; edges represents a valid tree.; 1 <= restricted.length < n; 1 <= restricted[i] < n; All the values of restricted are unique.
-  - `ReachableNodesByDepthFirstFloodFill` [no role] — judged 61, differential 0, execution only 0, not applicable 0, skipped 10, failed 0
+  - `ReachableNodesByDepthFirstFloodFill` [with the library] — judged 61, differential 0, execution only 0, not applicable 0, skipped 10, failed 0
 
 - **[Reconstruct Itinerary](../Problems/reconstruct-itinerary.md)** (`reconstruct-itinerary`)
   - constraints: 1 <= tickets.length <= 300; tickets[i].length == 2; fromi.length == 3; toi.length == 3; fromi and toi consist of uppercase English letters.; fromi != toi
-  - `FindItineraryByHeapSelection` [no role] — judged 67, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `FindItineraryByHeapSelection` [from a general computation] — judged 67, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Valid Arrangement of Pairs](../Problems/valid-arrangement-of-pairs.md)** (`valid-arrangement-of-pairs`)
   - constraints: 1 <= pairs.length <= 10^5; pairs[i].length == 2; 0 <= starti, endi <= 10^9; starti != endi; No two pairs are exactly the same.; There exists a valid arrangement of pairs.
-  - `ValidArrangementByRepoHashMapWithStack` [no role] — judged 66, differential 0, execution only 0, not applicable 0, skipped 11, failed 0
+  - `ValidArrangementByRepoHashMapWithStack` [with the library] — judged 66, differential 0, execution only 0, not applicable 0, skipped 11, failed 0
 
 - **[Water and Jug Problem](../Problems/water-and-jug-problem.md)** (`water-and-jug-problem`)
   - constraints: 1 <= x, y, target <= 10^3
-  - `CanMeasureWaterByDepthFirstSearch` [no role] — judged 184, differential 1, execution only 0, not applicable 0, skipped 7, failed 0
+  - `CanMeasureWaterByDepthFirstSearch` [with the library] — judged 184, differential 1, execution only 0, not applicable 0, skipped 7, failed 0
 
 ### Furthest-reach bound
 
 - **[Jump Game](../Problems/jump-game.md)** (`jump-game`)
   - constraints: 1 <= nums.length <= 10^4; 0 <= nums[i] <= 10^5
-  - `CanJumpByGreedyFarthestReach` [no role] — judged 66, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CanJumpByGreedyFarthestReach` [by hand] — judged 66, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Level order
 
 - **[01 Matrix](../Problems/01-matrix.md)** (`01-matrix`)
   - constraints: m == mat.length; n == mat[i].length; 1 <= m, n <= 10^4; 1 <= m * n <= 10^4; mat[i][j] is either 0 or 1.; There is at least one 0 in mat.
-  - `UpdateMatrixByMultiSourceBfs` [no role] — judged 67, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `UpdateMatrixByMultiSourceBfs` [with the library] — judged 67, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[All Ancestors of a Node in a Directed Acyclic Graph](../Problems/all-ancestors-of-a-node-in-a-directed-acyclic-graph.md)** (`all-ancestors-of-a-node-in-a-directed-acyclic-graph`)
   - constraints: 1 <= n <= 1000; 0 <= edges.length <= min(2000, n * (n - 1) / 2); edges[i].length == 2; 0 <= fromi, toi <= n - 1; fromi != toi; There are no duplicate edges.; The graph is directed and acyclic.
-  - `GetAncestorsByTopologicalDpPass` [no role] — judged 62, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+  - `GetAncestorsByTopologicalDpPass` [from a general computation] — judged 62, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 - **[Build a Matrix With Conditions](../Problems/build-a-matrix-with-conditions.md)** (`build-a-matrix-with-conditions`)
   - constraints: 2 <= k <= 400; 1 <= rowConditions.length, colConditions.length <= 10^4; rowConditions[i].length == colConditions[i].length == 2; 1 <= abovei, belowi, lefti, righti <= k; abovei != belowi; lefti != righti
-  - `BuildMatrixByKahnsTopologicalSort` [no role] — judged 85, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `BuildMatrixByKahnsTopologicalSort` [from a general computation] — judged 85, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Check if Point Is Reachable](../Problems/check-if-point-is-reachable.md)** (`check-if-point-is-reachable`)
   - constraints: 1 <= targetX, targetY <= 10^9
-  - `IsReachableByBruteForceBfs` [no role] — judged 58, differential 0, execution only 0, not applicable 0, skipped 28, failed 0
+  - `IsReachableByBruteForceBfs` [by hand] — judged 58, differential 0, execution only 0, not applicable 0, skipped 28, failed 0
 
 - **[Collect Coins in a Tree](../Problems/collect-coins-in-a-tree.md)** (`collect-coins-in-a-tree`)
   - constraints: n == coins.length; 1 <= n <= 3 * 10^4; 0 <= coins[i] <= 1; edges.length == n - 1; edges[i].length == 2; 0 <= ai, bi < n; ai != bi; edges represents a valid tree.
-  - `MinEdgesByLeafQueue` [no role] — judged 56, differential 0, execution only 0, not applicable 0, skipped 9, failed 0
+  - `MinEdgesByLeafQueue` [with the library] — judged 56, differential 0, execution only 0, not applicable 0, skipped 9, failed 0
 
 - **[Complete Binary Tree Inserter](../Problems/complete-binary-tree-inserter.md)** (`complete-binary-tree-inserter`)
   - constraints: The number of nodes in the tree will be in the range [1, 1000].; 0 <= Node.val <= 5000; root is a complete binary tree.; 0 <= val <= 5000; At most 10^4 calls will be made to insert and get_root.
-  - `CreateByIncompleteQueue` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CreateByIncompleteQueue` [from a general computation] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Count Subtrees With Max Distance Between Cities](../Problems/count-subtrees-with-max-distance-between-cities.md)** (`count-subtrees-with-max-distance-between-cities`)
   - constraints: 2 <= n <= 15; edges.length == n-1; edges[i].length == 2; 1 <= ui, vi <= n; All pairs (ui, vi) are distinct.
-  - `CountSubtreesByDoubleBfs` [no role] — judged 45, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CountSubtreesByDoubleBfs` [with the library] — judged 45, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Course Schedule II](../Problems/course-schedule-ii.md)** (`course-schedule-ii`)
   - constraints: 1 <= numCourses <= 2000; 0 <= prerequisites.length <= numCourses * (numCourses - 1); prerequisites[i].length == 2; 0 <= ai, bi < numCourses; ai != bi; All the pairs [ai, bi] are distinct.
-  - `FindOrderByKahnsTopologicalSort` [no role] — judged 91, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `FindOrderByKahnsTopologicalSort` [from a general computation] — judged 91, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Course Schedule IV](../Problems/course-schedule-iv.md)** (`course-schedule-iv`)
   - constraints: 2 <= numCourses <= 100; 0 <= prerequisites.length <= (numCourses * (numCourses - 1) / 2); prerequisites[i].length == 2; 0 <= ai, bi <= numCourses - 1; ai != bi; All the pairs [ai, bi] are unique.; The prerequisites graph has no cycles.; 1 <= queries.length <= 10^4; 0 <= ui, vi <= numCourses - 1; ui != vi
-  - `CheckIfPrerequisiteByBreadthFirstSearchPerQuery` [no role] — judged 181, differential 3, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CheckIfPrerequisiteByBreadthFirstSearchPerQuery` [with the library] — judged 181, differential 3, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Divide Nodes Into the Maximum Number of Groups](../Problems/divide-nodes-into-the-maximum-number-of-groups.md)** (`divide-nodes-into-the-maximum-number-of-groups`)
   - constraints: 1 <= n <= 500; 1 <= edges.length <= 10^4; edges[i].length == 2; 1 <= ai, bi <= n; ai != bi; There is at most one edge between any pair of vertices.
-  - `MagnificentSetsByArrayAdjacencyBfs` [no role] — judged 83, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MagnificentSetsByArrayAdjacencyBfs` [by hand] — judged 83, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Escape a Large Maze](../Problems/escape-a-large-maze.md)** (`escape-a-large-maze`)
   - constraints: 0 <= blocked.length <= 200; blocked[i].length == 2; 0 <= xi, yi < 10^6; source.length == target.length == 2; 0 <= sx, sy, tx, ty < 10^6; source != target; It is guaranteed that source and target are not blocked.
-  - `CanEscapeByCappedBreadthFirstSearch` [no role] — judged 109, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CanEscapeByCappedBreadthFirstSearch` [with the library] — judged 109, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Find All Possible Recipes from Given Supplies](../Problems/find-all-possible-recipes-from-given-supplies.md)** (`find-all-possible-recipes-from-given-supplies`)
   - constraints: n == recipes.length == ingredients.length; 1 <= n <= 100; 1 <= ingredients[i].length, supplies.length <= 100; 1 <= recipes[i].length, ingredients[i][j].length, supplies[k].length <= 10; recipes[i], ingredients[i][j], and supplies[k] consist only of lowercase English letters.; All the values of recipes and supplies combined are unique.; Each ingredients[i] does not contain any duplicate values.
-  - `FindAllRecipesByKahnsAlgorithm` [no role] — judged 68, differential 0, execution only 0, not applicable 0, skipped 35, failed 0
+  - `FindAllRecipesByKahnsAlgorithm` [with the library] — judged 68, differential 0, execution only 0, not applicable 0, skipped 35, failed 0
 
 - **[Frequencies of Shortest Supersequences](../Problems/frequencies-of-shortest-supersequences.md)** (`frequencies-of-shortest-supersequences`)
   - constraints: 1 <= words.length <= 256; words[i].length == 2; All strings in words will altogether be composed of no more than 16 unique lowercase letters.; All strings in words are unique.
-  - `SupersequenceFrequenciesByTopologicalSort` [no role] — judged 107, differential 0, execution only 0, not applicable 0, skipped 19, failed 0
+  - `SupersequenceFrequenciesByTopologicalSort` [from a general computation] — judged 107, differential 0, execution only 0, not applicable 0, skipped 19, failed 0
 
 - **[Jump Game II](../Problems/jump-game-ii.md)** (`jump-game-ii`)
   - constraints: 1 <= nums.length <= 10^4; 0 <= nums[i] <= 1000; It's guaranteed that you can reach nums[n - 1].
-  - `MinJumpsByBreadthFirstDistances` [no role] — judged 35, differential 0, execution only 0, not applicable 0, skipped 8, failed 0
+  - `MinJumpsByBreadthFirstDistances` [from a general computation] — judged 35, differential 0, execution only 0, not applicable 0, skipped 8, failed 0
 
 - **[Jump Game IV](../Problems/jump-game-iv.md)** (`jump-game-iv`)
   - constraints: 1 <= arr.length <= 5 * 10^4; -10^8 <= arr[i] <= 10^8
-  - `MinJumpsByBfsWithGroupPruning` [no role] — judged 59, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MinJumpsByBfsWithGroupPruning` [by hand] — judged 59, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Jump Game VII](../Problems/jump-game-vii.md)** (`jump-game-vii`)
   - constraints: 2 <= s.length <= 10^5; s[i] is either '0' or '1'.; s[0] == '0'; 1 <= minJump <= maxJump < s.length
-  - `CanReachByVisitedTrackingTraversal` [no role] — judged 49, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CanReachByVisitedTrackingTraversal` [with the library] — judged 49, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Largest Color Value in a Directed Graph](../Problems/largest-color-value-in-a-directed-graph.md)** (`largest-color-value-in-a-directed-graph`)
   - constraints: n == colors.length; m == edges.length; 1 <= n <= 10^5; 0 <= m <= 10^5; colors consists of lowercase English letters.; 0 <= aj, bj < n
-  - `LargestPathValueByKahnsTopologicalSort` [no role] — judged 84, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `LargestPathValueByKahnsTopologicalSort` [from a general computation] — judged 84, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Loud and Rich](../Problems/loud-and-rich.md)** (`loud-and-rich`)
   - constraints: n == quiet.length; 1 <= n <= 500; 0 <= quiet[i] < n; All the values of quiet are unique.; 0 <= richer.length <= n * (n - 1) / 2; 0 <= ai, bi < n; ai != bi; All the pairs of richer are unique.; The observations in richer are all logically consistent.
-  - `QuietestByTopologicalDpPass` [no role] — judged 93, differential 0, execution only 0, not applicable 0, skipped 7, failed 0
+  - `QuietestByTopologicalDpPass` [from a general computation] — judged 93, differential 0, execution only 0, not applicable 0, skipped 7, failed 0
 
 - **[Matrix Cells in Distance Order](../Problems/matrix-cells-in-distance-order.md)** (`matrix-cells-in-distance-order`)
   - constraints: 1 <= rows, cols <= 100; 0 <= rCenter < rows; 0 <= cCenter < cols
-  - `AllCellsDistOrderByGridBfs` [no role] — judged 73, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `AllCellsDistOrderByGridBfs` [from a general computation] — judged 73, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Minimum Genetic Mutation](../Problems/minimum-genetic-mutation.md)** (`minimum-genetic-mutation`)
   - constraints: 0 <= bank.length <= 10; startGene.length == endGene.length == bank[i].length == 8; startGene, endGene, and bank[i] consist of only the characters ['A', 'C', 'G', 'T'].
-  - `MinMutationByReduceGraph` [no role] — judged 58, differential 0, execution only 0, not applicable 0, skipped 23, failed 0
+  - `MinMutationByReduceGraph` [with the library] — judged 58, differential 0, execution only 0, not applicable 0, skipped 23, failed 0
 
 - **[Minimum Height Trees](../Problems/minimum-height-trees.md)** (`minimum-height-trees`)
   - constraints: 1 <= n <= 2 * 10^4; edges.length == n - 1; 0 <= ai, bi < n; ai != bi; All the pairs (ai, bi) are distinct.; The given input is guaranteed to be a tree and there will be no repeated edges.
-  - `FindRootsByLeafPeeling` [no role] — judged 61, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
+  - `FindRootsByLeafPeeling` [with the library] — judged 61, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
 
 - **[Minimum Moves to Reach Target in Grid](../Problems/minimum-moves-to-reach-target-in-grid.md)** (`minimum-moves-to-reach-target-in-grid`)
   - constraints: 0 <= sx <= tx <= 10^9; 0 <= sy <= ty <= 10^9
-  - `MinMovesByBoundedForwardBfs` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MinMovesByBoundedForwardBfs` [by hand] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Minimum One Bit Operations to Make Integers Zero](../Problems/minimum-one-bit-operations-to-make-integers-zero.md)** (`minimum-one-bit-operations-to-make-integers-zero`)
   - constraints: 0 <= n <= 10^9
-  - `MinimumOneBitOperationsByBreadthFirstSearch` [no role] — judged 45, differential 0, execution only 0, not applicable 0, skipped 26, failed 0
+  - `MinimumOneBitOperationsByBreadthFirstSearch` [with the library] — judged 45, differential 0, execution only 0, not applicable 0, skipped 26, failed 0
 
 - **[Minimum Operations to Equalize Binary String](../Problems/minimum-operations-to-equalize-binary-string.md)** (`minimum-operations-to-equalize-binary-string`)
   - constraints: 1 <= s.length <= 10^​​​​​​​5; s[i] is either '0' or '1'.; 1 <= k <= s.length
-  - `MinOperationsByMutationQueue` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MinOperationsByMutationQueue` [by hand] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Minimum Reverse Operations](../Problems/minimum-reverse-operations.md)** (`minimum-reverse-operations`)
   - constraints: 1 <= n <= 10^5; 0 <= p <= n - 1; 0 <= banned.length <= n - 1; 0 <= banned[i] <= n - 1; 1 <= k <= n; banned[i] != p; all values in banned are unique
-  - `MinOperationsByReduceGraph` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MinOperationsByReduceGraph` [from a general computation] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Number of Islands](../Problems/number-of-islands.md)** (`number-of-islands`)
   - constraints: m == grid.length; n == grid[i].length; 1 <= m, n <= 300; grid[i][j] is '0' or '1'.
-  - `CountIslandsByBreadthFirstSink` [no role] — judged 59, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CountIslandsByBreadthFirstSink` [by hand] — judged 59, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Open the Lock](../Problems/open-the-lock.md)** (`open-the-lock`)
   - constraints: 1 <= deadends.length <= 500; deadends[i].length == 4; target.length == 4; target will not be in the list deadends.; target and deadends[i] consist of digits only.
-  - `MinTurnsByMutationQueue` [no role] — judged 100, differential 0, execution only 0, not applicable 0, skipped 9, failed 0
+  - `MinTurnsByMutationQueue` [with the library] — judged 100, differential 0, execution only 0, not applicable 0, skipped 9, failed 0
 
 - **[Pacific Atlantic Water Flow](../Problems/pacific-atlantic-water-flow.md)** (`pacific-atlantic-water-flow`)
   - constraints: m == heights.length; n == heights[r].length; 1 <= m, n <= 200; 0 <= heights[r][c] <= 10^5
-  - `FindCellsByMultiSourceFloodFill` [no role] — judged 61, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `FindCellsByMultiSourceFloodFill` [from a general computation] — judged 61, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Parallel Courses III](../Problems/parallel-courses-iii.md)** (`parallel-courses-iii`)
   - constraints: 1 <= n <= 5 * 10^4; 0 <= relations.length <= min(n * (n - 1) / 2, 5 * 10^4); relations[j].length == 2; 1 <= prevCoursej, nextCoursej <= n; prevCoursej != nextCoursej; All the pairs [prevCoursej, nextCoursej] are unique.; time.length == n; 1 <= time[i] <= 10^4; The given graph is a directed acyclic graph.
-  - `MinimumTimeByKahnsTopologicalSortDp` [no role] — judged 60, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MinimumTimeByKahnsTopologicalSortDp` [from a general computation] — judged 60, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Race Car](../Problems/race-car.md)** (`race-car`)
   - constraints: 1 <= target <= 10^4
-  - `MinCommandsByMutationQueue` [no role] — judged 44, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
+  - `MinCommandsByMutationQueue` [by hand] — judged 44, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
 
 - **[Remove Invalid Parentheses](../Problems/remove-invalid-parentheses.md)** (`remove-invalid-parentheses`)
   - constraints: 1 <= s.length <= 25; s consists of lowercase English letters and parentheses '(' and ')'.; There will be at most 20 parentheses in s.
-  - `RemoveByQueueBfs` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `RemoveByQueueBfs` [with the library] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Rotting Oranges](../Problems/rotting-oranges.md)** (`rotting-oranges`)
   - constraints: m == grid.length; n == grid[i].length; 1 <= m, n <= 10; grid[i][j] is 0, 1, or 2.
-  - `OrangesRottingByMultiSourceBfs` [no role] — judged 96, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `OrangesRottingByMultiSourceBfs` [with the library] — judged 96, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Second Minimum Time to Reach Destination](../Problems/second-minimum-time-to-reach-destination.md)** (`second-minimum-time-to-reach-destination`)
   - constraints: 2 <= n <= 10^4; n - 1 <= edges.length <= min(2 * 10^4, n * (n - 1) / 2); edges[i].length == 2; 1 <= ui, vi <= n; ui != vi; There are no duplicate edges.; Each vertex can be reached directly or indirectly from every other vertex.; 1 <= time, change <= 10^3
-  - `SecondMinimumTimeByQueueFrontier` [no role] — judged 84, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `SecondMinimumTimeByQueueFrontier` [with the library] — judged 84, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Shortest Distance to Target String in a Circular Array](../Problems/shortest-distance-to-target-string-in-a-circular-array.md)** (`shortest-distance-to-target-string-in-a-circular-array`)
   - constraints: 1 <= words.length <= 100; 1 <= words[i].length <= 100; words[i] and target consist of only lowercase English letters.; 0 <= startIndex < words.length
-  - `ClosestTargetByReduceGraph` [no role] — judged 247, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `ClosestTargetByReduceGraph` [from a general computation] — judged 247, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Shortest Path Visiting All Nodes](../Problems/shortest-path-visiting-all-nodes.md)** (`shortest-path-visiting-all-nodes`)
   - constraints: n == graph.length; 1 <= n <= 12; 0 <= graph[i].length < n; graph[i] does not contain i.; If graph[a] contains b, then graph[b] contains a.; The input graph is always connected.
-  - `ShortestPathLengthByMutationQueue` [no role] — judged 52, differential 0, execution only 0, not applicable 0, skipped 11, failed 0
+  - `ShortestPathLengthByMutationQueue` [by hand] — judged 52, differential 0, execution only 0, not applicable 0, skipped 11, failed 0
 
 - **[Shortest Path in Binary Matrix](../Problems/shortest-path-in-binary-matrix.md)** (`shortest-path-in-binary-matrix`)
   - constraints: n == grid.length; n == grid[i].length; 1 <= n <= 100; grid[i][j] is 0 or 1
-  - `ShortestPathBinaryMatrixByQueueFrontier` [no role] — judged 67, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `ShortestPathBinaryMatrixByQueueFrontier` [with the library] — judged 67, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Sliding Puzzle](../Problems/sliding-puzzle.md)** (`sliding-puzzle`)
   - constraints: board.length == 2; board[i].length == 3; 0 <= board[i][j] <= 5; Each value board[i][j] is unique.
-  - `MinMovesByReduceGraph` [no role] — judged 78, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MinMovesByReduceGraph` [from a general computation] — judged 78, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Smallest Integer Divisible by K](../Problems/smallest-integer-divisible-by-k.md)** (`smallest-integer-divisible-by-k`)
   - constraints: 1 <= k <= 10^5
-  - `SmallestRepunitLengthByReduceGraph` [no role] — judged 70, differential 0, execution only 0, not applicable 0, skipped 20, failed 0
+  - `SmallestRepunitLengthByReduceGraph` [from a general computation] — judged 70, differential 0, execution only 0, not applicable 0, skipped 20, failed 0
 
 - **[Sort Items by Groups Respecting Dependencies](../Problems/sort-items-by-groups-respecting-dependencies.md)** (`sort-items-by-groups-respecting-dependencies`)
   - constraints: 1 <= m <= n <= 3 * 10^4; group.length == beforeItems.length == n; -1 <= group[i] <= m - 1; 0 <= beforeItems[i].length <= n - 1; 0 <= beforeItems[i][j] <= n - 1; i != beforeItems[i][j]; beforeItems[i] does not contain duplicates elements.
-  - `SortItemsByKahnsTopologicalSort` [no role] — judged 72, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `SortItemsByKahnsTopologicalSort` [from a general computation] — judged 72, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Strange Printer II](../Problems/strange-printer-ii.md)** (`strange-printer-ii`)
   - constraints: m == targetGrid.length; n == targetGrid[i].length; 1 <= m, n <= 60; 1 <= targetGrid[row][col] <= 60
-  - `IsPrintableByKahnsTopologicalSort` [no role] — judged 65, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `IsPrintableByKahnsTopologicalSort` [from a general computation] — judged 65, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Surrounded Regions](../Problems/surrounded-regions.md)** (`surrounded-regions`)
   - constraints: m == board.length; n == board[i].length; 1 <= m, n <= 200; board[i][j] is 'X' or 'O'.
-  - `SolveByBorderBreadthFirstSearch` [no role] — judged 2, differential 63, execution only 0, not applicable 0, skipped 0, failed 0
+  - `SolveByBorderBreadthFirstSearch` [by hand] — judged 2, differential 63, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Word Ladder](../Problems/word-ladder.md)** (`word-ladder`)
   - constraints: 1 <= beginWord.length <= 10; endWord.length == beginWord.length; 1 <= wordList.length <= 5000; wordList[i].length == beginWord.length; beginWord, endWord, and wordList[i] consist of lowercase English letters.; beginWord != endWord; All the words in wordList are unique.
-  - `LadderLengthByMutationQueue` [no role] — judged 6, differential 0, execution only 0, not applicable 0, skipped 7, failed 0
+  - `LadderLengthByMutationQueue` [with the library] — judged 6, differential 0, execution only 0, not applicable 0, skipped 7, failed 0
 
 - **[Word Ladder II](../Problems/word-ladder-ii.md)** (`word-ladder-ii`)
   - constraints: 1 <= beginWord.length <= 5; endWord.length == beginWord.length; 1 <= wordList.length <= 500; wordList[i].length == beginWord.length; beginWord, endWord, and wordList[i] consist of lowercase English letters.; beginWord != endWord; All the words in wordList are unique.; The sum of all shortest transformation sequences does not exceed 10^5.
-  - `FindLaddersByLayeredMutation` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `FindLaddersByLayeredMutation` [with the library] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Zuma Game](../Problems/zuma-game.md)** (`zuma-game`)
   - constraints: 1 <= board.length <= 16; 1 <= hand.length <= 5; board and hand consist of the characters 'R', 'Y', 'B', 'G', and 'W'.; The initial row of balls on the board will not have any groups of three or more consecutive balls of the same color.
-  - `FindMinStepByQueueBfsDedup` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+  - `FindMinStepByQueueBfsDedup` [from a general computation] — judged 3, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 ### Pointer cycle detection
 
 - **[Find the Duplicate Number](../Problems/find-the-duplicate-number.md)** (`find-the-duplicate-number`)
   - constraints: 1 <= n <= 10^5; nums.length == n + 1; 1 <= nums[i] <= n; All the integers in nums appear only once except for precisely one integer which appears two or more times.
-  - `FindDuplicateByCycleDetection` [no role] — judged 77, differential 0, execution only 0, not applicable 0, skipped 10, failed 0
+  - `FindDuplicateByCycleDetection` [from a general computation] — judged 77, differential 0, execution only 0, not applicable 0, skipped 10, failed 0
 
 - **[Happy Number](../Problems/happy-number.md)** (`happy-number`)
   - constraints: 1 <= n <= 2^31 - 1
-  - `IsHappyByFloydCycleDetection` [no role] — judged 53, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `IsHappyByFloydCycleDetection` [by hand] — judged 53, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Linked List Cycle](../Problems/linked-list-cycle.md)** (`linked-list-cycle`)
   - constraints: The number of the nodes in the list is in the range [0, 10^4].; -10^5 <= Node.val <= 10^5; pos is -1 or a valid index in the linked-list.
-  - `HasCycleByFloydCycleDetection` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `HasCycleByFloydCycleDetection` [from a general computation] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Linked List Cycle II](../Problems/linked-list-cycle-ii.md)** (`linked-list-cycle-ii`)
   - constraints: The number of the nodes in the list is in the range [0, 10^4].; -10^5 <= Node.val <= 10^5; pos is -1 or a valid index in the linked-list.
-  - `DetectCycleByFloydCycleDetection` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `DetectCycleByFloydCycleDetection` [from a general computation] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Priority order
 
 - **[Cheapest Flights Within K Stops](../Problems/cheapest-flights-within-k-stops.md)** (`cheapest-flights-within-k-stops`)
   - constraints: 2 <= n <= 100; 0 <= flights.length <= (n * (n - 1) / 2); flights[i].length == 3; 0 <= fromi, toi < n; fromi != toi; 1 <= pricei <= 10^4; There will not be any multiple flights between two cities.; 0 <= src, dst, k < n; src != dst
-  - `FindCheapestPriceByDijkstraOverStopLayers` [no role] — judged 94, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `FindCheapestPriceByDijkstraOverStopLayers` [from a general computation] — judged 94, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Maximum Number of Points From Grid Queries](../Problems/maximum-number-of-points-from-grid-queries.md)** (`maximum-number-of-points-from-grid-queries`)
   - constraints: m == grid.length; n == grid[i].length; 2 <= m, n <= 1000; 4 <= m * n <= 10^5; k == queries.length; 1 <= k <= 10^4; 1 <= grid[i][j], queries[i] <= 10^6
-  - `MaxPointsByMinHeapFrontier` [no role] — judged 97, differential 0, execution only 0, not applicable 0, skipped 6, failed 0
+  - `MaxPointsByMinHeapFrontier` [from a general computation] — judged 97, differential 0, execution only 0, not applicable 0, skipped 6, failed 0
 
 - **[Network Delay Time](../Problems/network-delay-time.md)** (`network-delay-time`)
   - constraints: 1 <= k <= n <= 100; 1 <= times.length <= 6000; times[i].length == 3; 1 <= ui, vi <= n; ui != vi; 0 <= wi <= 100; All the pairs (ui, vi) are unique. (i.e., no multiple edges.)
-  - `MinutesToReachAllByDijkstra` [no role] — judged 100, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MinutesToReachAllByDijkstra` [from a general computation] — judged 100, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Trapping Rain Water II](../Problems/trapping-rain-water-ii.md)** (`trapping-rain-water-ii`)
   - constraints: m == heightMap.length; n == heightMap[i].length; 1 <= m, n <= 200; 0 <= heightMap[i][j] <= 2 * 10^4
-  - `TrapRainWaterByHeapFloodFill` [no role] — judged 78, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `TrapRainWaterByHeapFloodFill` [from a general computation] — judged 78, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Source vertices of a DAG
 
 - **[Minimum Number of Vertices to Reach All Nodes](../Problems/minimum-number-of-vertices-to-reach-all-nodes.md)** (`minimum-number-of-vertices-to-reach-all-nodes`)
   - constraints: 2 <= n <= 10^5; 1 <= edges.length <= min(10^5, n * (n - 1) / 2); edges[i].length == 2; 0 <= fromi, toi < n; All pairs (fromi, toi) are distinct.
-  - `FindSmallestSetOfVerticesByInDegreeSet` [no role] — judged 77, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `FindSmallestSetOfVerticesByInDegreeSet` [with the library] — judged 77, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### State cycle skip
 
 - **[Prison Cells After N Days](../Problems/prison-cells-after-n-days.md)** (`prison-cells-after-n-days`)
   - constraints: cells.length == 8; cells[i] is either 0 or 1.; 1 <= n <= 10^9
-  - `CellsAfterNDaysByCycleDetection` [no role] — judged 100, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
+  - `CellsAfterNDaysByCycleDetection` [with the library] — judged 100, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
 
 ## Proposed applications
 

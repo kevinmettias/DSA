@@ -40,16 +40,28 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CountVisitedNodesByPerStartWalk
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 54, differential 0, execution only 0, not applicable 0, skipped 37, failed 0
 
 ### CountVisitedNodesByReversedSuccessors
 
 - applies no curated concept
+- made: from a general computation
+  - [`StronglyConnectedComponents.Tarjan`](../Library/ProblemsByComputation.md#stronglyconnectedcomponentstarjan) with `AdjacencyTopology` as `TTopology`, `ListChildren<·>` as `TChildren`, `NaturalChildOrder<·, ·>` as `TOrder`
+    - which is [`StronglyConnectedComponents.TarjanState<·, ·, ·, ·>`](../Library/ProblemsByComputation.md#stronglyconnectedcomponentstarjanstate---) with `HashVertexMap<·, ·>` as `TIndex`, `HashVertexMap<·, ·>` as `TLow`, `HashVertexSet<·>` as `TOnStack`
+    - which is [`StronglyConnectedComponents.TarjanCore`](../Library/ProblemsByComputation.md#stronglyconnectedcomponentstarjancore) with `StaticGraphSuccessors<·, ·, ·>` as `TSuccessors`, `HashVertexMap<·, ·>` as `TIndex`, `HashVertexMap<·, ·>` as `TLow`, `HashVertexSet<·>` as `TOnStack`
+  - [`ReversedSuccessors<·, ·, ·, ·>`](../Library/ProblemsByComputation.md#reversedsuccessors---) with `StaticGraphSuccessors<AdjacencyTopology, ·, ListChildren<·>>` as `TSuccessors`, `ListChildren<·>` as `TChildren`, its own `FunctionalVertices` as `TVertices`
+- also uses: `Queue<·>`
 - verdicts: judged 54, differential 0, execution only 0, not applicable 0, skipped 37, failed 0
 
 ### CountVisitedNodesBySccAndReverseBfs
 
 - applies [Strongly connected components](../Concepts/MutualReachabilityComponents.md) / Tarjan pass
+- made: from a general computation
+  - [`StronglyConnectedComponents.Tarjan`](../Library/ProblemsByComputation.md#stronglyconnectedcomponentstarjan) with `AdjacencyTopology` as `TTopology`, `ListChildren<·>` as `TChildren`, `NaturalChildOrder<·, ·>` as `TOrder`
+    - which is [`StronglyConnectedComponents.TarjanState<·, ·, ·, ·>`](../Library/ProblemsByComputation.md#stronglyconnectedcomponentstarjanstate---) with `HashVertexMap<·, ·>` as `TIndex`, `HashVertexMap<·, ·>` as `TLow`, `HashVertexSet<·>` as `TOnStack`
+    - which is [`StronglyConnectedComponents.TarjanCore`](../Library/ProblemsByComputation.md#stronglyconnectedcomponentstarjancore) with `StaticGraphSuccessors<·, ·, ·>` as `TSuccessors`, `HashVertexMap<·, ·>` as `TIndex`, `HashVertexMap<·, ·>` as `TLow`, `HashVertexSet<·>` as `TOnStack`
+- also uses: `Queue<·>`
 - verdicts: judged 54, differential 0, execution only 0, not applicable 0, skipped 37, failed 0
 
 ## Required concepts

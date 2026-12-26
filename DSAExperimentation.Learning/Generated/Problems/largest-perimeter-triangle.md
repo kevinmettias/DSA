@@ -38,11 +38,15 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### LargestPerimeterByBruteForceTriples
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 107, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
 
 ### LargestPerimeterBySortedScan
 
 - applies [Geometric computation](../Concepts/GeometricComputation.md) / Sorted triangle triple scan
+- made: with the library
+  - [`MergeSort.Sort`](../Library/ProblemsByComputation.md#mergesortsort) with `ArrayIndexedSequence<·>` as `TSequence`
+- also uses: `EuclideanPolygons`
 - verdicts: judged 107, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
 
 ## Required concepts

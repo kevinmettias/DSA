@@ -39,11 +39,13 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CreateByPerimeterFormula
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### CreateByStepSimulation
 
 - applies [State-machine simulation](../Concepts/StateMachineSimulation.md) / Direction-vector simulation
+- made: by hand
 - verdicts: judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

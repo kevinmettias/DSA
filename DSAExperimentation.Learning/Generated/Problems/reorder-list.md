@@ -38,6 +38,7 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### ReorderByReverseAndMergeInPlace
 
 - applies [Linked-list traversal](../Concepts/LinkedListTraversal.md) / Split-reverse-interleave
+- made: by hand
 - verdicts: judged 2, differential 0, execution only 65, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

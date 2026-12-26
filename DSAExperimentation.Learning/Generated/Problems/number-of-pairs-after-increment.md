@@ -45,16 +45,21 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CountPairsByDirectArray
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### CountPairsByRangeFenwickTree
 
 - applies [Range aggregation](../Concepts/RangeAggregation.md) / Low-bit blocks
+- made: from a general computation
+  - [`RangeFenwickTree<·, ·>`](../Library/ProblemsByComputation.md#rangefenwicktree-) with `Addition<·>` as `TOperation`
 - verdicts: judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### CountPairsByValueBlocks
 
 - applies no curated concept
+- made: with the library
+- uses: `HashMap<·, ·>`
 - verdicts: judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

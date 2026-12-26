@@ -43,11 +43,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### LargestSquareAreaByBruteForcePairs
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 102, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### LargestSquareAreaBySortedPrunedPairs
 
 - applies [Geometric computation](../Concepts/GeometricComputation.md) / Sorted pair-square scan
+- made: with the library
+  - [`MergeSort.Sort`](../Library/ProblemsByComputation.md#mergesortsort) with `ArrayIndexedSequence<·>` as `TSequence`
 - verdicts: judged 102, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

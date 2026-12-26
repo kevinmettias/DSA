@@ -42,11 +42,15 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### GetPalindromeFlagsByBruteForce
 
 - applies no curated concept
+- made: with the library
+- uses: `ParentArrayTree`, `RootedTreeNode`
 - verdicts: judged 14, differential 0, execution only 0, not applicable 0, skipped 25, failed 0
 
 ### GetPalindromeFlagsByEulerTourRollingHash
 
 - applies [Suffix text index](../Concepts/SuffixTextIndex.md) / Rolling-hash equality
+- made: with the library
+- uses: `RollingHash`, `ParentArrayTree`, `RootedTreeNode`
 - verdicts: judged 14, differential 0, execution only 0, not applicable 0, skipped 25, failed 0
 
 ## Required concepts

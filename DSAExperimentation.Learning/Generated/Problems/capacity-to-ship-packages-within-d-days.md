@@ -38,6 +38,7 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### ShipWithinDaysByManualBisection
 
 - applies [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Computed feasibility
+- made: by hand
 - roles: Interview
 - verdicts: judged 73, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
 - time: O(n log(S - W + 1)), worst case
@@ -52,7 +53,11 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### ShipWithinDaysByPredicateSearch
 
 - applies [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Computed feasibility
-- roles: Composed
+- made: from a general computation
+  - [`MonotonePredicateSearch.FirstTrue`](../Library/ProblemsByComputation.md#monotonepredicatesearchfirsttrue) with its own `ShipsWithinDays` as `TPredicate`
+- one part away, in `MonotonePredicateSearch.FirstTrue`:
+  - `SquareExceeds` as `TPredicate` makes [Closest Divisors](../Problems/closest-divisors.md), [Four Divisors](../Problems/four-divisors.md), [Sqrt(x)](../Problems/sqrtx.md), [The kth Factor of n](../Problems/the-kth-factor-of-n.md), [Three Divisors](../Problems/three-divisors.md)
+  - a part of its own as `TPredicate` makes [Booking Concert Tickets in Groups](../Problems/booking-concert-tickets-in-groups.md) and 17 more
 - verdicts: judged 73, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
 - time: O(n log(S - W + 1)), worst case
 - auxiliary space: O(1)

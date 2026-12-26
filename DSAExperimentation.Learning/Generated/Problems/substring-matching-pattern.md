@@ -40,11 +40,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### HasMatchByBruteForce
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 78, differential 0, execution only 0, not applicable 0, skipped 131, failed 0
 
 ### HasMatchByPrefixFunctionSearch
 
 - applies [Suffix text index](../Concepts/SuffixTextIndex.md) / Prefix-function borders
+- made: with the library
+- uses: `PrefixFunctionSearch`
 - verdicts: judged 78, differential 0, execution only 0, not applicable 0, skipped 131, failed 0
 
 ## Required concepts

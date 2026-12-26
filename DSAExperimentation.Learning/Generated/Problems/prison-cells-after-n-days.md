@@ -39,11 +39,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CellsAfterNDaysByCycleDetection
 
 - applies [Frontier exploration](../Concepts/FrontierExploration.md) / State cycle skip
+- made: with the library
+- uses: `HashMap<·, ·>`
 - verdicts: judged 100, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
 
 ### CellsAfterNDaysByDailySimulation
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 83, differential 0, execution only 0, not applicable 0, skipped 19, failed 0
 
 ## Required concepts

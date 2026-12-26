@@ -80,51 +80,51 @@ strategies whose code reaches it, or both.
 
 - **[Longest Binary Subsequence Less Than or Equal to K](../Problems/longest-binary-subsequence-less-than-or-equal-to-k.md)** (`longest-binary-subsequence-less-than-or-equal-to-k`)
   - constraints: 1 <= s.length <= 1000; s[i] is either '0' or '1'.; 1 <= k <= 10^9
-  - `LongestSubsequenceByGreedyScan` [no role] — judged 92, differential 0, execution only 0, not applicable 0, skipped 9, failed 0
+  - `LongestSubsequenceByGreedyScan` [by hand] — judged 92, differential 0, execution only 0, not applicable 0, skipped 9, failed 0
 
 - **[Maximum Ice Cream Bars](../Problems/maximum-ice-cream-bars.md)** (`maximum-ice-cream-bars`)
   - constraints: costs.length == n; 1 <= n <= 10^5; 1 <= costs[i] <= 10^5; 1 <= coins <= 10^8
-  - `MaxIceCreamByMergeSortGreedy` [no role] — judged 70, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
+  - `MaxIceCreamByMergeSortGreedy` [with the library] — judged 70, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
 
 - **[Maximum Number of Groups With Increasing Length](../Problems/maximum-number-of-groups-with-increasing-length.md)** (`maximum-number-of-groups-with-increasing-length`)
   - constraints: 1 <= usageLimits.length <= 10^5; 1 <= usageLimits[i] <= 10^9
-  - `MaxIncreasingGroupsByMergeSort` [no role] — judged 64, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MaxIncreasingGroupsByMergeSort` [with the library] — judged 64, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Interval-end greedy
 
 - **[Minimum Number of Arrows to Burst Balloons](../Problems/minimum-number-of-arrows-to-burst-balloons.md)** (`minimum-number-of-arrows-to-burst-balloons`)
   - constraints: 1 <= points.length <= 10^5; points[i].length == 2; -2^31 <= xstart < xend <= 2^31 - 1
-  - `FindMinArrowShotsBySortEndsThenGreedyScan` [no role] — judged 106, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `FindMinArrowShotsBySortEndsThenGreedyScan` [by hand] — judged 106, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Non-overlapping Intervals](../Problems/non-overlapping-intervals.md)** (`non-overlapping-intervals`)
   - constraints: 1 <= intervals.length <= 10^5; intervals[i].length == 2; -5 * 10^4 <= starti < endi <= 5 * 10^4
-  - `EraseOverlapIntervalsBySortThenGreedy` [no role] — judged 104, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `EraseOverlapIntervalsBySortThenGreedy` [by hand] — judged 104, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Sorted difference greedy
 
 - **[Two City Scheduling](../Problems/two-city-scheduling.md)** (`two-city-scheduling`)
   - constraints: 2 * n == costs.length; 2 <= costs.length <= 100; costs.length is even.; 1 <= aCosti, bCosti <= 1000
-  - `TwoCityCostMinimumByMergeSortGreedy` [no role] — judged 68, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `TwoCityCostMinimumByMergeSortGreedy` [with the library] — judged 68, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Sorted pairing greedy
 
 - **[Assign Cookies](../Problems/assign-cookies.md)** (`assign-cookies`)
   - constraints: 1 <= g.length <= 3 * 10^4; 0 <= s.length <= 3 * 10^4; 1 <= g[i], s[j] <= 2^31 - 1
-  - `FindContentChildrenBySortThenTwoPointer` [no role] — judged 112, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
+  - `FindContentChildrenBySortThenTwoPointer` [with the library] — judged 112, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
 
 - **[Boats to Save People](../Problems/boats-to-save-people.md)** (`boats-to-save-people`)
   - constraints: 1 <= people.length <= 5 * 10^4; 1 <= people[i] <= limit <= 3 * 10^4
-  - `NumberOfRescueBoatsBySortThenTwoPointer` [no role] — judged 82, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `NumberOfRescueBoatsBySortThenTwoPointer` [with the library] — judged 82, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Minimum Number of Moves to Seat Everyone](../Problems/minimum-number-of-moves-to-seat-everyone.md)** (`minimum-number-of-moves-to-seat-everyone`)
   - constraints: n == seats.length == students.length; 1 <= n <= 100; 1 <= seats[i], students[j] <= 100
-  - `MinMovesToSeatByMergeSort` [no role] — judged 96, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
+  - `MinMovesToSeatByMergeSort` [with the library] — judged 96, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
 
 ### Sorted stride selection
 
 - **[Maximum Number of Coins You Can Get](../Problems/maximum-number-of-coins-you-can-get.md)** (`maximum-number-of-coins-you-can-get`)
   - constraints: 3 <= piles.length <= 10^5; piles.length % 3 == 0; 1 <= piles[i] <= 10^4
-  - `MaxCoinsByMergeSort` [no role] — judged 59, differential 0, execution only 0, not applicable 0, skipped 37, failed 0
+  - `MaxCoinsByMergeSort` [with the library] — judged 59, differential 0, execution only 0, not applicable 0, skipped 37, failed 0
 
 ## Proposed applications
 

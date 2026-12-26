@@ -82,259 +82,259 @@ strategies whose code reaches it, or both.
 
 - **[Closest Prime Numbers in Range](../Problems/closest-prime-numbers-in-range.md)** (`closest-prime-numbers-in-range`)
   - constraints: 1 <= left <= right <= 10^6
-  - `ClosestPrimesBySieve` [no role] — judged 95, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `ClosestPrimesBySieve` [with the library] — judged 95, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Base-division predicate
 
 - **[Power of Four](../Problems/power-of-four.md)** (`power-of-four`)
   - constraints: -2^31 <= n <= 2^31 - 1
-  - `IsPowerOfFourByDivisionLoop` [no role] — judged 41, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `IsPowerOfFourByDivisionLoop` [by hand] — judged 41, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Power of Three](../Problems/power-of-three.md)** (`power-of-three`)
   - constraints: -2^31 <= n <= 2^31 - 1
-  - `IsPowerOfThreeByDivisionLoop` [no role] — judged 69, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `IsPowerOfThreeByDivisionLoop` [by hand] — judged 69, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Binary carry scan
 
 - **[Number of Steps to Reduce a Number in Binary Representation to One](../Problems/number-of-steps-to-reduce-a-number-in-binary-representation-to-one.md)** (`number-of-steps-to-reduce-a-number-in-binary-representation-to-one`)
   - constraints: 1 <= s.length <= 500; s consists of characters '0' or '1'; s[0] == '1'
-  - `CountStepsByCarryPropagationScan` [no role] — judged 101, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CountStepsByCarryPropagationScan` [by hand] — judged 101, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Binary digit accumulation
 
 - **[Convert Binary Number in a Linked List to Integer](../Problems/convert-binary-number-in-a-linked-list-to-integer.md)** (`convert-binary-number-in-a-linked-list-to-integer`)
   - constraints: The Linked List is not empty.; Number of nodes will not exceed 30.; Each node's value is either 0 or 1.
-  - `GetDecimalValueBySinglePassShift` [no role] — judged 51, differential 0, execution only 0, not applicable 0, skipped 10, failed 0
+  - `GetDecimalValueBySinglePassShift` [by hand] — judged 51, differential 0, execution only 0, not applicable 0, skipped 10, failed 0
 
 ### Binomial reduction projection
 
 - **[Check If Digits Are Equal in String After Operations II](../Problems/check-if-digits-are-equal-in-string-after-operations-ii.md)** (`check-if-digits-are-equal-in-string-after-operations-ii`)
   - constraints: 3 <= s.length <= 10^5; s consists of only digits.
-  - `IsEqualByLucasBinomialCoefficients` [no role] — judged 108, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `IsEqualByLucasBinomialCoefficients` [with the library] — judged 108, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Bit modulo counter
 
 - **[Single Number II](../Problems/single-number-ii.md)** (`single-number-ii`)
   - constraints: 1 <= nums.length <= 3 * 10^4; -2^31 <= nums[i] <= 2^31 - 1; Each element in nums appears exactly three times except for one element which appears once.
-  - `FindSingleByBitCountModThree` [no role] — judged 83, differential 0, execution only 0, not applicable 0, skipped 14, failed 0
+  - `FindSingleByBitCountModThree` [by hand] — judged 83, differential 0, execution only 0, not applicable 0, skipped 14, failed 0
 
 ### Bit reversal shift
 
 - **[Reverse Bits](../Problems/reverse-bits.md)** (`reverse-bits`)
   - constraints: 0 <= n <= 2^31 - 2; n is even.
-  - `ReverseByBitShift` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+  - `ReverseByBitShift` [by hand] — judged 3, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 ### Bit-count prime lookup
 
 - **[Prime Number of Set Bits in Binary Representation](../Problems/prime-number-of-set-bits-in-binary-representation.md)** (`prime-number-of-set-bits-in-binary-representation`)
   - constraints: 1 <= left <= right <= 10^6; 0 <= right - left <= 10^4
-  - `CountPrimeSetBitsByPrecomputedSet` [no role] — judged 79, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CountPrimeSetBitsByPrecomputedSet` [with the library] — judged 79, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Bit-mask counting scan
 
 - **[Number of 1 Bits](../Problems/number-of-1-bits.md)** (`number-of-1-bits`)
   - constraints: 1 <= n <= 2^31 - 1
-  - `CountByBitClear` [no role] — judged 127, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+  - `CountByBitClear` [by hand] — judged 127, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 ### Bit-pattern power check
 
 - **[Power of Two](../Problems/power-of-two.md)** (`power-of-two`)
   - constraints: -2^31 <= n <= 2^31 - 1
-  - `IsPowerOfTwoByBitTrick` [no role] — judged 93, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `IsPowerOfTwoByBitTrick` [by hand] — judged 93, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Bitwise carry loop
 
 - **[Sum of Two Integers](../Problems/sum-of-two-integers.md)** (`sum-of-two-integers`)
   - constraints: -1000 <= a, b <= 1000
-  - `GetSumByBitwiseCarryLoop` [no role] — judged 76, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
+  - `GetSumByBitwiseCarryLoop` [by hand] — judged 76, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
 
 ### Bounded split counting
 
 - **[Distribute Candies Among Children I](../Problems/distribute-candies-among-children-i.md)** (`distribute-candies-among-children-i`)
   - constraints: 1 <= n <= 50; 1 <= limit <= 50
-  - `CountWaysByInclusionExclusion` [no role] — judged 71, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CountWaysByInclusionExclusion` [by hand] — judged 71, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Distribute Candies Among Children II](../Problems/distribute-candies-among-children-ii.md)** (`distribute-candies-among-children-ii`)
   - constraints: 1 <= n <= 10^6; 1 <= limit <= 10^6
-  - `CountWaysByInclusionExclusion` [no role] — judged 90, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CountWaysByInclusionExclusion` [by hand] — judged 90, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Bracket progressive tax sum
 
 - **[Calculate Amount Paid in Taxes](../Problems/calculate-amount-paid-in-taxes.md)** (`calculate-amount-paid-in-taxes`)
   - constraints: 1 <= brackets.length <= 100; 1 <= upperi <= 1000; 0 <= percenti <= 100; 0 <= income <= 1000; upperi is sorted in ascending order.; All the values of upperi are unique.; The upper bound of the last tax bracket is greater than or equal to income.
-  - `CalculateTaxByBracketArrayWalk` [no role] — judged 119, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
+  - `CalculateTaxByBracketArrayWalk` [by hand] — judged 119, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
 
 ### Closest factor-pair search
 
 - **[Closest Divisors](../Problems/closest-divisors.md)** (`closest-divisors`)
   - constraints: 1 <= num <= 10^9
-  - `ClosestPairByDivisorScan` [no role] — judged 21, differential 0, execution only 0, not applicable 0, skipped 32, failed 0
+  - `ClosestPairByDivisorScan` [by hand] — judged 21, differential 0, execution only 0, not applicable 0, skipped 32, failed 0
 
 ### Column digit product
 
 - **[Multiply Strings](../Problems/multiply-strings.md)** (`multiply-strings`)
   - constraints: 1 <= num1.length, num2.length <= 200; num1 and num2 consist of digits only.; Both num1 and num2 do not contain any leading zero, except the number 0 itself.
-  - `MultiplyByColumnSums` [no role] — judged 71, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MultiplyByColumnSums` [by hand] — judged 71, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Common-factor enumeration
 
 - **[Number of Common Factors](../Problems/number-of-common-factors.md)** (`number-of-common-factors`)
   - constraints: 1 <= a, b <= 1000
-  - `CountCommonFactorsByDivisorEnumeration` [no role] — judged 99, differential 0, execution only 0, not applicable 0, skipped 8, failed 0
+  - `CountCommonFactorsByDivisorEnumeration` [with the library] — judged 99, differential 0, execution only 0, not applicable 0, skipped 8, failed 0
 
 ### Coprime pair enumeration
 
 - **[Simplified Fractions](../Problems/simplified-fractions.md)** (`simplified-fractions`)
   - constraints: 1 <= n <= 100
-  - `ListFractionsByEuclideanGcd` [no role] — judged 22, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `ListFractionsByEuclideanGcd` [by hand] — judged 22, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Cyclic-cut symmetry count
 
 - **[Minimum Cuts to Divide a Circle](../Problems/minimum-cuts-to-divide-a-circle.md)** (`minimum-cuts-to-divide-a-circle`)
   - constraints: 1 <= n <= 100
-  - `NumberOfCutsByClosedFormParity` [no role] — judged 44, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `NumberOfCutsByClosedFormParity` [by hand] — judged 44, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Digit carry addition
 
 - **[Add Binary](../Problems/add-binary.md)** (`add-binary`)
   - constraints: 1 <= a.length, b.length <= 10^4; a and b consist only of '0' or '1' characters.; Each string does not contain leading zeros except for the zero itself.
-  - `AddByCharArrayReverse` [no role] — judged 86, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `AddByCharArrayReverse` [by hand] — judged 86, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Add Strings](../Problems/add-strings.md)** (`add-strings`)
   - constraints: 1 <= num1.length, num2.length <= 10^4; num1 and num2 consist of only digits.; num1 and num2 don't have any leading zeros except for the zero itself.
-  - `AddByCharArrayReverse` [no role] — judged 92, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `AddByCharArrayReverse` [by hand] — judged 92, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Add Two Numbers](../Problems/add-two-numbers.md)** (`add-two-numbers`)
   - constraints: The number of nodes in each linked list is in the range [1, 100].; 0 <= Node.val <= 9; It is guaranteed that the list represents a number that does not have leading zeros.
-  - `AddByDigitwiseListWalk` [no role] — judged 49, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
+  - `AddByDigitwiseListWalk` [by hand] — judged 49, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
 
 - **[Add Two Numbers II](../Problems/add-two-numbers-ii.md)** (`add-two-numbers-ii`)
   - constraints: The number of nodes in each linked list is in the range [1, 100].; 0 <= Node.val <= 9; It is guaranteed that the list represents a number that does not have leading zeros.
-  - `AddByTwoStacks` [no role] — judged 62, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `AddByTwoStacks` [with the library] — judged 62, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Double a Number Represented as a Linked List](../Problems/double-a-number-represented-as-a-linked-list.md)** (`double-a-number-represented-as-a-linked-list`)
   - constraints: The number of nodes in the list is in the range [1, 10^4]; 0 <= Node.val <= 9; The input is generated such that the list represents a number that does not have leading zeros, except the number 0 itself.
-  - `DoubleNumberByDigitStack` [no role] — judged 71, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `DoubleNumberByDigitStack` [with the library] — judged 71, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Plus One](../Problems/plus-one.md)** (`plus-one`)
   - constraints: 1 <= digits.length <= 100; 0 <= digits[i] <= 9; digits does not contain any leading 0's.
-  - `IncrementByArrayWalk` [no role] — judged 77, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `IncrementByArrayWalk` [by hand] — judged 77, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Digit reversal accumulation
 
 - **[Reverse Integer](../Problems/reverse-integer.md)** (`reverse-integer`)
   - constraints: -2^31 <= x <= 2^31 - 1
-  - `ReverseByArithmetic` [no role] — judged 51, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `ReverseByArithmetic` [by hand] — judged 51, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Digit triple enumeration
 
 - **[Finding 3-Digit Even Numbers](../Problems/finding-3-digit-even-numbers.md)** (`finding-3-digit-even-numbers`)
   - constraints: 3 <= digits.length <= 100; 0 <= digits[i] <= 9
-  - `FindEvenNumbersBySetDedupe` [no role] — judged 91, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `FindEvenNumbersBySetDedupe` [with the library] — judged 91, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Digit-position counting
 
 - **[Number of Digit One](../Problems/number-of-digit-one.md)** (`number-of-digit-one`)
   - constraints: 0 <= n <= 10^9
-  - `CountDigitOneByDigitPositionTally` [no role] — judged 67, differential 0, execution only 0, not applicable 0, skipped 7, failed 0
+  - `CountDigitOneByDigitPositionTally` [with the library] — judged 67, differential 0, execution only 0, not applicable 0, skipped 7, failed 0
 
 ### Digital-root reduction
 
 - **[Add Digits](../Problems/add-digits.md)** (`add-digits`)
   - constraints: 0 <= num <= 2^31 - 1
-  - `AddDigitsByArithmetic` [no role] — judged 37, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `AddDigitsByArithmetic` [by hand] — judged 37, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Divisor pair enumeration
 
 - **[Four Divisors](../Problems/four-divisors.md)** (`four-divisors`)
   - constraints: 1 <= nums.length <= 10^4; 1 <= nums[i] <= 10^5
-  - `SumFourDivisorsByFullRangeScan` [no role] — judged 133, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+  - `SumFourDivisorsByFullRangeScan` [by hand] — judged 133, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 - **[Three Divisors](../Problems/three-divisors.md)** (`three-divisors`)
   - constraints: 1 <= n <= 10^4
-  - `IsThreeByFullRangeScan` [no role] — judged 78, differential 0, execution only 0, not applicable 0, skipped 66, failed 0
+  - `IsThreeByFullRangeScan` [by hand] — judged 78, differential 0, execution only 0, not applicable 0, skipped 66, failed 0
 
 ### Exponential coverage check
 
 - **[Poor Pigs](../Problems/poor-pigs.md)** (`poor-pigs`)
   - constraints: 1 <= buckets <= 1000; 1 <= minutesToDie <= minutesToTest <= 100
-  - `MinPigsByBinarySearch` [no role] — judged 91, differential 0, execution only 0, not applicable 0, skipped 8, failed 0
+  - `MinPigsByBinarySearch` [with the library] — judged 91, differential 0, execution only 0, not applicable 0, skipped 8, failed 0
 
 ### Factor enumeration
 
 - **[The kth Factor of n](../Problems/the-kth-factor-of-n.md)** (`the-kth-factor-of-n`)
   - constraints: 1 <= k <= n <= 1000
-  - `KthFactorByFullRangeScan` [no role] — judged 81, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `KthFactorByFullRangeScan` [by hand] — judged 81, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### First-last predicate span
 
 - **[Maximum Prime Difference](../Problems/maximum-prime-difference.md)** (`maximum-prime-difference`)
   - constraints: 1 <= nums.length <= 3 * 10^5; 1 <= nums[i] <= 100; The input is generated such that the number of prime numbers in the nums is at least one.
-  - `MaxDistanceByEndpointScanWithSieve` [no role] — judged 37, differential 0, execution only 0, not applicable 0, skipped 16, failed 0
+  - `MaxDistanceByEndpointScanWithSieve` [with the library] — judged 37, differential 0, execution only 0, not applicable 0, skipped 16, failed 0
 
 ### Letter-set mask index
 
 - **[Maximum Product of Word Lengths](../Problems/maximum-product-of-word-lengths.md)** (`maximum-product-of-word-lengths`)
   - constraints: 2 <= words.length <= 1000; 1 <= words[i].length <= 1000; words[i] consists only of lowercase English letters.
-  - `MaxProductByBitmaskHashMap` [no role] — judged 67, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MaxProductByBitmaskHashMap` [with the library] — judged 67, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Multinomial frequency signature
 
 - **[Count Anagrams](../Problems/count-anagrams.md)** (`count-anagrams`)
   - constraints: 1 <= s.length <= 10^5; s consists of lowercase English letters and spaces ' '.; There is single space between consecutive words.
-  - `CountAnagramsByModularFactorial` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CountAnagramsByModularFactorial` [from a general computation] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Palindrome-prime search
 
 - **[Prime Palindrome](../Problems/prime-palindrome.md)** (`prime-palindrome`)
   - constraints: 1 <= n <= 10^8
-  - `SmallestPrimePalindromeByPalindromeGeneration` [no role] — judged 44, differential 0, execution only 0, not applicable 0, skipped 7, failed 0
+  - `SmallestPrimePalindromeByPalindromeGeneration` [with the library] — judged 44, differential 0, execution only 0, not applicable 0, skipped 7, failed 0
 
 ### Reflection divisibility check
 
 - **[Mirror Reflection](../Problems/mirror-reflection.md)** (`mirror-reflection`)
   - constraints: 1 <= q <= p <= 1000
-  - `ReceptorByGcdReduction` [no role] — judged 84, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `ReceptorByGcdReduction` [with the library] — judged 84, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Reverse-subtraction reachability
 
 - **[Reaching Points](../Problems/reaching-points.md)** (`reaching-points`)
   - constraints: 1 <= sx, sy, tx, ty <= 10^9
-  - `IsReachableByModuloReduction` [no role] — judged 101, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `IsReachableByModuloReduction` [by hand] — judged 101, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Running GCD accumulation
 
 - **[Check If It Is a Good Array](../Problems/check-if-it-is-a-good-array.md)** (`check-if-it-is-a-good-array`)
   - constraints: 1 <= nums.length <= 10^5; 1 <= nums[i] <= 10^9
-  - `IsGoodArrayByEuclideanGcd` [no role] — judged 122, differential 0, execution only 0, not applicable 0, skipped 9, failed 0
+  - `IsGoodArrayByEuclideanGcd` [with the library] — judged 122, differential 0, execution only 0, not applicable 0, skipped 9, failed 0
 
 - **[Find Greatest Common Divisor of Array](../Problems/find-greatest-common-divisor-of-array.md)** (`find-greatest-common-divisor-of-array`)
   - constraints: 2 <= nums.length <= 1000; 1 <= nums[i] <= 1000
-  - `FindGcdByEuclidean` [no role] — judged 96, differential 0, execution only 0, not applicable 0, skipped 18, failed 0
+  - `FindGcdByEuclidean` [with the library] — judged 96, differential 0, execution only 0, not applicable 0, skipped 18, failed 0
 
 ### Short-scale word composition
 
 - **[Integer to English Words](../Problems/integer-to-english-words.md)** (`integer-to-english-words`)
   - constraints: 0 <= num <= 2^31 - 1
-  - `NumberToWordsByShortScaleComposer` [no role] — judged 70, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `NumberToWordsByShortScaleComposer` [from a general computation] — judged 70, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Sieve marking scan
 
 - **[Count Primes](../Problems/count-primes.md)** (`count-primes`)
   - constraints: 0 <= n <= 5 * 10^6
-  - `CountPrimesBySieveOfEratosthenes` [no role] — judged 17, differential 3, execution only 0, not applicable 0, skipped 13, failed 0
+  - `CountPrimesBySieveOfEratosthenes` [with the library] — judged 17, differential 3, execution only 0, not applicable 0, skipped 13, failed 0
 
 ### Timed-cycle lookup
 
 - **[Traffic Signal Color](../Problems/traffic-signal-color.md)** (`traffic-signal-color`)
   - constraints: 0 <= timer <= 1000
-  - `ColorByRangeCheck` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `ColorByRangeCheck` [by hand] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### XOR-basis partition maximum
 
 - **[Partition Array for Maximum XOR and AND](../Problems/partition-array-for-maximum-xor-and-and.md)** (`partition-array-for-maximum-xor-and-and`)
   - constraints: 1 <= nums.length <= 19; 1 <= nums[i] <= 10^9
-  - `MaxPartitionValueBySubsetXorBasis` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MaxPartitionValueBySubsetXorBasis` [by hand] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Specialized problems
 

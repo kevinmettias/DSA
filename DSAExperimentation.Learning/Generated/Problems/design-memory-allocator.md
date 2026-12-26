@@ -38,11 +38,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CreateByArrayScan
 
 - applies [Stateful data-structure operations](../Concepts/StatefulDataStructure.md) / Contiguous-block allocation
+- made: by hand
 - verdicts: judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### CreateByHashMapIndex
 
 - applies no curated concept
+- made: with the library
+- uses: `DynamicArray<·>`, `HashMap<·, ·>`
 - verdicts: judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

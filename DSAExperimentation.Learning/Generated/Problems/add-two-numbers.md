@@ -39,11 +39,13 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### AddByBigIntegerConvertAndBack
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 49, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
 
 ### AddByDigitwiseListWalk
 
 - applies [Bounded integer arithmetic](../Concepts/BoundedIntegerArithmetic.md) / Digit carry addition
+- made: by hand
 - verdicts: judged 49, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
 
 ## Required concepts

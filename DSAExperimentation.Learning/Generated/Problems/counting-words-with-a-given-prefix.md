@@ -39,13 +39,20 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CountWordsWithPrefixByStartsWithScan
 
 - applies no curated concept
+- made: by hand
 - roles: Reference
 - verdicts: judged 153, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### CountWordsWithPrefixByTriePerWord
 
 - applies [Prefix key index](../Concepts/PrefixKeyIndex.md) / Packed slots
-- roles: Composed
+- made: from a general computation
+  - [`Trie<·, ·>`](../Library/ProblemsByComputation.md#trie-) with `AlphabetSlots<EnglishLowercase, PackedTrieLayout, ·>` as `TStore`
+  - [`Trie<·, ·, ·, ·>`](../Library/ProblemsByComputation.md#trie---) with `TextKey` as `TKey`, `AlphabetSlots<EnglishLowercase, PackedTrieLayout, ·>` as `TStore`
+- one part away, in `Trie<·, ·>`:
+  - `AlphabetSlots<DecimalDigits, PackedTrieLayout, ·>` as `TStore` makes [Find the Length of the Longest Common Prefix](../Problems/find-the-length-of-the-longest-common-prefix.md)
+  - `HashedChildren<·>` as `TStore` makes [Implement Trie (Prefix Tree)](../Problems/implement-trie-prefix-tree.md)
+  - `AlphabetSlots<EnglishLowercase, DenseTrieLayout, ·>` as `TStore` makes [Concatenated Words](../Problems/concatenated-words.md), [Implement Trie (Prefix Tree)](../Problems/implement-trie-prefix-tree.md), [Longest Common Suffix Queries](../Problems/longest-common-suffix-queries.md), [Stream of Characters](../Problems/stream-of-characters.md)
 - verdicts: judged 153, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

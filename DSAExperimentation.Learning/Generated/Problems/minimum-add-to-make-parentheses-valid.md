@@ -38,11 +38,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### MinAddToMakeValidByOpenerStack
 
 - applies no curated concept
+- made: with the library
+- uses: `Stack<·>`
 - verdicts: judged 115, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 ### MinAddToMakeValidByRunningCounter
 
 - applies [Running prefix accumulation](../Concepts/PrefixAccumulation.md) / Balance-deficit scan
+- made: by hand
 - verdicts: judged 115, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 ## Required concepts

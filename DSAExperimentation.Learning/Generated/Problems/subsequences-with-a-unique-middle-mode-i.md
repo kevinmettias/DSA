@@ -38,11 +38,13 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CountMiddleModeSubsequencesByBruteForce
 
 - applies [Backtracking search](../Concepts/BacktrackingSearch.md) / Nested combination enumeration
+- made: by hand
 - verdicts: judged 44, differential 0, execution only 0, not applicable 0, skipped 89, failed 0
 
 ### CountMiddleModeSubsequencesByModularCombinatorics
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 133, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

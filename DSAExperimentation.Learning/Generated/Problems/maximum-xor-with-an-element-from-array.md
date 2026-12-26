@@ -39,11 +39,15 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### MaximizeXorByLinearScanPerQuery
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 79, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
 
 ### MaximizeXorByOfflineBitTrieSweep
 
 - applies [Prefix key index](../Concepts/PrefixKeyIndex.md) / Fixed depth bit key
+- made: with the library
+  - [`MergeSort.Sort`](../Library/ProblemsByComputation.md#mergesortsort) with `ArrayIndexedSequence<·>` as `TSequence`
+- also uses: `BitTrie`
 - verdicts: judged 79, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
 
 ## Required concepts

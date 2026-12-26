@@ -40,12 +40,18 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### HasTargetByBinarySearch
 
 - applies [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Explicit sorted sequence
+- made: from a general computation
+  - [`BinarySearch.Find`](../Library/ProblemsByComputation.md#binarysearchfind) with `MatrixSequence<·>` as `TSequence`
+- one part away, in `BinarySearch.Find`:
+  - `ArraySequence<·>` as `TSequence` makes [Binary Search](../Problems/binary-search.md), [Power of Three](../Problems/power-of-three.md), [Search a 2D Matrix II](../Problems/search-a-2d-matrix-ii.md)
+  - a part of its own as `TSequence` makes [Find Positive Integer Solution for a Given Equation](../Problems/find-positive-integer-solution-for-a-given-equation.md), [Guess Number Higher or Lower](../Problems/guess-number-higher-or-lower.md), [Power of Four](../Problems/power-of-four.md)
 - roles: Reference
 - verdicts: judged 129, differential 0, execution only 0, not applicable 0, skipped 10, failed 0
 
 ### HasTargetByLinearScan
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 129, differential 0, execution only 0, not applicable 0, skipped 10, failed 0
 
 ## Required concepts

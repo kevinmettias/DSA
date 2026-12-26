@@ -38,6 +38,7 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### IsBalancedByHeightRecursion
 
 - applies [Binary-tree fold](../Concepts/BinaryTreeFold.md) / Balanced verdict
+- made: by hand
 - roles: Interview
 - verdicts: judged 105, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 - time: O(n), worst case
@@ -50,6 +51,7 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### IsBalancedByTopDownHeightCheck
 
 - applies [Binary-tree fold](../Concepts/BinaryTreeFold.md) / Balanced verdict
+- made: by hand
 - roles: Reference
 - verdicts: judged 105, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 - time: O(n d), worst case

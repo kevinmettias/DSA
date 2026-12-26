@@ -70,7 +70,7 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 - `IFiniteFiltration`
 - `IMarkovChain`: takes `IRoundedSemiring`
 - `IMartingale`
-- `MarkovChains`: takes `IEdges`, `IMarkovChain`, `IRoundedSemiring`, `IWeightedSuccessors`; built from `AlongEdges`, `DenseWeights`, `MatrixRow`, `WeightedStep`
+- `MarkovChains`: takes `IEdges`, `IMarkovChain`, `IRoundedSemiring`, `IWeightedSuccessors`; built from `AlongEdges`, `DenseWeights`, `MatrixRow`, `SynchronousSteps`, `WeightedStep`
 - `Martingales`: takes `IFiniteFiltration`, `IMartingale`
 - `MetropolisHastings`: built from `Pcg32`, `UnitInterval`
 
@@ -273,7 +273,7 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 [Transitions/Games/TwistyPuzzles](../../../DSAExperimentation/Transitions/Games/TwistyPuzzles)
 
 - `ColoringOrbit`: built from `Permutation`; part of `OrbitPairDistances`, `TwoPhaseCubeSolver`
-- `CornerCoordinates`: built from `MoveMap`; part of `CornerFrame`, `PocketCubeSolver`
+- `CornerCoordinates`: built from `HornerRule`, `MoveMap`, `PlusTimes`; part of `CornerFrame`, `PocketCubeSolver`
 - `CornerFrame`: built from `CornerCoordinates`, `Facelet`, `MoveMap`, `Permutation`, `RubiksCube`; part of `PocketCubeSolver`
 - `LayerWordSolver`: built from `Facelet`, `GeneratorStep`, `GeneratorWords`, `LayerMove`, `Permutation`, `RubiksCube`
 - `MoveMap`: part of `CornerCoordinates`, `CornerFrame`, `PocketCubeSolver`
@@ -309,12 +309,12 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 
 - `FrequencyResponse`: part of `OpenLoopResponse`
 - `KalmanFilter`: built from `AgainstEdges`, `ArrayWeights`, `CholeskyFactorization`, `FloatingPlusTimes`, `QuadraticRegulator`, `RealMatrix`, `WeightedStep`
-- `OpenLoopResponse`: built from `CommonIntegerMultiple`, `FrequencyResponse`, `SturmChain`, `TransferFunction`
+- `OpenLoopResponse`: built from `CommonIntegerMultiple`, `Convolution`, `FrequencyResponse`, `PlusTimes`, `SturmChain`, `TransferFunction`
 - `QuadraticRegulator`: built from `CholeskyFactorization`, `LuFactorization`, `RealMatrix`, `SymmetricEigenbasis`; part of `KalmanFilter`
 - `RootLocus`: built from `PolynomialRoots`, `TransferFunction`
 - `SignalFlowGraph`
 - `StateSpaceModel`: built from `AgainstEdges`, `CommonIntegerMultiple`, `FloatingPlusTimes`, `JaggedWeights`, `MatrixExponential`, `RealMatrix`, `TransposedWeights`, `WeightedStep`, `WrittenWeights`
-- `TransferFunction`: built from `FloatingPlusTimes`, `HornerRule`, `PolynomialRoots`, `RouthHurwitzCriterion`; part of `OpenLoopResponse`, `RootLocus`
+- `TransferFunction`: built from `Convolution`, `FloatingPlusTimes`, `HornerRule`, `PolynomialRoots`, `RouthHurwitzCriterion`; part of `OpenLoopResponse`, `RootLocus`
 
 ## Transitions/Machines
 
@@ -335,9 +335,7 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 - `InfiniteTimeMachine`: takes `ITuringMachine`; built from `InfiniteTimeRun`, `OrdinalCnF`, `TuringTransition`
 - `InfiniteTimeRun`: built from `OrdinalCnF`; part of `InfiniteTimeMachine`
 - `MachineRunClauses`: takes `ITuringMachine`; built from `TuringTransition`
-- `OracleDecisionTree`: built from `OracleLeaf`, `OracleQuery`; part of `OracleLeaf`, `OracleQuery`
-- `OracleLeaf`: built from `OracleDecisionTree`; part of `OracleDecisionTree`
-- `OracleQuery`: built from `OracleDecisionTree`; part of `OracleDecisionTree`
+- `OracleDecisionTree`
 - `OrderedRingMachine`: takes `ICommutativeRing`; built from `CommutativeMonoidAlgebra`, `FormalSum`, `FreeModule`, `HaltingPath`, `Monomial`, `PolynomialValues`, `Rational`, `RingInstruction`
 - `PostCorrespondence`: takes `ITuringMachine`; built from `PushdownAutomaton`, `PushdownTransition`, `TuringTransition`
 - `QuantifierPrefix`: built from `AlternationClass`, `ArithmeticalHierarchy`, `DecidableRelations`

@@ -38,11 +38,25 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### LongestWpiByBruteForce
 
 - applies no curated concept
+- made: by hand
+- roles: Reference
 - verdicts: judged 97, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### LongestWpiByPrefixScoreMap
 
 - applies [Running prefix accumulation](../Concepts/PrefixAccumulation.md) / Prefix totals
+- made: with the library
+- uses: `HashMap<·, ·>`
+- roles: Interview
+- verdicts: judged 97, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### LongestWpiByStretchSum
+
+- applies [Running prefix accumulation](../Concepts/PrefixAccumulation.md) / Prefix totals
+- made: from a general computation
+  - [`StretchSum<·, ·, ·, ·, ·, ·, ·>`](../Library/ProblemsByComputation.md#stretchsum------) with `MaxPlus<·>` as `TSemiring`, `TotalInGroup<·, ·, Addition<·>, OwnValue<·>>` as `TKeys`, `LengthInSteps` as `TWorth`, `SummedPositions<·, ·, MaxPlus<·>, HashVertexMap<·, ·>>` as `TEarlier`
+- one part away, in `StretchSum<·, ·, ·, ·, ·, ·, ·>`:
+  - `RemainderOfTotal<·, OwnValue<·>>` as `TKeys` makes [Continuous Subarray Sum](../Problems/continuous-subarray-sum.md)
 - verdicts: judged 97, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts
@@ -54,6 +68,6 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 - correctness tests: per-strategy verdict counts under Strategies.
 - operation counts: per-strategy complexity bounds, assumptions and composed costs under Strategies.
 - benchmark class: `DSAExperimentation.Benchmarks.ProblemSolutions.LongestWellPerformingIntervalBenchmarks`
-- benchmark arms: `BruteForce` (baseline), `HashMapPrefixScore`.
+- benchmark arms: `BruteForce` (baseline), `HashMapPrefixScore`, `StretchSum`.
 - workload dimensions: `Length` (Int32): 200, 5000.
 

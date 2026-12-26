@@ -41,11 +41,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### FindSmallestSetOfVerticesByInDegreeSet
 
 - applies [Frontier exploration](../Concepts/FrontierExploration.md) / Source vertices of a DAG
+- made: with the library
+- uses: `Set<·>`
 - verdicts: judged 77, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### FindSmallestSetOfVerticesByNestedScan
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 77, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

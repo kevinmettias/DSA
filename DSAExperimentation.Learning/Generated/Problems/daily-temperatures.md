@@ -38,11 +38,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### WaitDaysByBruteForceScan
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 75, differential 0, execution only 0, not applicable 0, skipped 32, failed 0
 
 ### WaitDaysByMonotonicStackSweep
 
 - applies [Candidate dominance](../Concepts/CandidateDominance.md) / Next-greater resolution
+- made: with the library
+- uses: `NearestBoundary`
 - verdicts: judged 75, differential 0, execution only 0, not applicable 0, skipped 32, failed 0
 
 ## Required concepts

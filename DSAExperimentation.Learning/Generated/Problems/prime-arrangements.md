@@ -37,11 +37,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CountPrimeArrangementsBySieveOfEratosthenes
 
 - applies [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Ascending tabulation
+- made: with the library
+- uses: `DynamicArray<·>`
 - verdicts: judged 27, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### CountPrimeArrangementsByTrialDivision
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 27, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

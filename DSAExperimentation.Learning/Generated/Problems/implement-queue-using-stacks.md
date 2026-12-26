@@ -39,11 +39,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CreateByTwoBclStacks
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### CreateByTwoStacks
 
 - applies [Stateful data-structure operations](../Concepts/StatefulDataStructure.md) / Two-stack queue operations
+- made: with the library
+- uses: `Stack<·>`
 - verdicts: judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

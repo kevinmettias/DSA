@@ -40,11 +40,15 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### QueensAttackTheKingByLinearScan
 
 - applies no curated concept
+- made: with the library
+- uses: `ChessPiece`, `PieceMove`
 - verdicts: judged 102, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### QueensAttackTheKingBySetLookup
 
 - applies [Geometric computation](../Concepts/GeometricComputation.md) / Directional queen reach
+- made: with the library
+- uses: `ChessPiece`, `PieceMove`, `Set<·>`
 - verdicts: judged 102, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

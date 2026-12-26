@@ -39,11 +39,13 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### SurfaceAreaByBoundsCheckedNeighbors
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 73, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
 
 ### SurfaceAreaByPaddedBorder
 
 - applies [Grid traversal](../Concepts/GridTraversal.md) / Exposed-surface accumulation
+- made: by hand
 - verdicts: judged 73, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
 
 ## Required concepts

@@ -39,11 +39,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### SumByFactorialCombinatorics
 
 - applies no curated concept
+- made: from a general computation
+  - [`FactorialTable<·>`](../Library/ProblemsByComputation.md#factorialtable) with `LeetCodeModulus` as `TModulus`
 - verdicts: judged 104, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
 
 ### SumByPascalTriangle
 
 - applies [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dense states
+- made: by hand
 - verdicts: judged 104, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
 
 ## Required concepts

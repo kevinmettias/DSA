@@ -39,17 +39,22 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CreateByAliasTable
 
 - applies no curated concept
+- made: with the library
+- uses: `AliasSampler`
 - verdicts: judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### CreateByBinarySearchUpperBound
 
 - applies [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Explicit sorted sequence
+- made: with the library
+- uses: `PrefixSumSampler`
 - roles: Reference
 - verdicts: judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### CreateByLinearScan
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

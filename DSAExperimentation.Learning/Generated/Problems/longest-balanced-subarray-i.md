@@ -38,11 +38,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### FindLongestBalancedLengthByBruteForce
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### FindLongestBalancedLengthByDistinctSetScan
 
 - applies [Sliding-window maintenance](../Concepts/SlidingWindowMaintenance.md) / Repeated start expansion
+- made: with the library
+- uses: `Set<·>`
 - verdicts: judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

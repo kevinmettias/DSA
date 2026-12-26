@@ -39,11 +39,13 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CreateByClosedFormPolar
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### CreateByRejectionSampling
 
 - applies [Randomized sampling](../Concepts/RandomizedSampling.md) / Circle rejection sampling
+- made: by hand
 - verdicts: judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

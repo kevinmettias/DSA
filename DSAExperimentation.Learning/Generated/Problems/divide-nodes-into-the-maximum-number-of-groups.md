@@ -42,11 +42,19 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### MagnificentSetsByArrayAdjacencyBfs
 
 - applies [Frontier exploration](../Concepts/FrontierExploration.md) / Level order
+- made: by hand
 - verdicts: judged 83, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### MagnificentSetsByReducePrimitives
 
 - applies no curated concept
+- made: from a general computation
+  - [`BipartiteCheck.IsBipartite`](../Library/ProblemsByComputation.md#bipartitecheckisbipartite) with `AdjacencyTopology` as `TTopology`, `ListChildren<·>` as `TChildren`, `NaturalChildOrder<·, ·>` as `TOrder`
+    - which is [`BipartiteCheck.IsBipartiteCore`](../Library/ProblemsByComputation.md#bipartitecheckisbipartitecore) with `StaticGraphSuccessors<·, ·, ·>` as `TSuccessors`
+  - [`Reduce.Graph`](../Library/ProblemsByComputation.md#reducegraph) with `AdjacencyTopology` as `TTopology`, `ListChildren<·>` as `TChildren`, `BreadthFirstReduceOrder<·>` as `TOrderStrategy`, `DistanceMapReduceAlgebra<·>` as `TAlgebra`, `NaturalChildOrder<·, ·>` as `TOrder`, `HashVertexSet<·>` as `TVisited`, `StaticGraphSuccessors<·, ·, ·>` as `TSuccessors`
+- also uses: `KeyedDisjointSet<·>`
+- one part away, in `BipartiteCheck.IsBipartite`:
+  - a part of its own as `TTopology` makes [Maximum Partition Factor](../Problems/maximum-partition-factor.md)
 - verdicts: judged 83, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

@@ -38,11 +38,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### GetPermutationByBacktrackEnumeration
 
 - applies [Backtracking search](../Concepts/BacktrackingSearch.md) / First solution
+- made: by hand
 - verdicts: judged 56, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
 
 ### GetPermutationByFactoradicSelection
 
 - applies no curated concept
+- made: with the library
+- uses: `DynamicArray<·>`
 - verdicts: judged 56, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
 
 ## Required concepts

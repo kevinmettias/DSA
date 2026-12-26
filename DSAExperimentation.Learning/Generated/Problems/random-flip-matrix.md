@@ -39,11 +39,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CreateByHashMapSwapRemove
 
 - applies [Randomized sampling](../Concepts/RandomizedSampling.md) / Swap-remove grid flip
+- made: with the library
+- uses: `HashMap<·, ·>`
 - verdicts: judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### CreateByListScan
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

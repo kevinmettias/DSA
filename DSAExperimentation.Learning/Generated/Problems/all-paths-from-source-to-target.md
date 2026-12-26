@@ -42,11 +42,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### AllPathsByBacktracking
 
 - applies [Backtracking search](../Concepts/BacktrackingSearch.md) / Every solution
+- made: with the library
+  - [`Backtrack.TrySearch`](../Library/ProblemsByComputation.md#backtracktrysearch) with `BacktrackingSteps<·, ·>` as `TRules`
 - verdicts: judged 71, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### AllPathsByRecursiveWalk
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 71, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

@@ -45,11 +45,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### EvaluateByDictionaryDfs
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 41, differential 0, execution only 0, not applicable 0, skipped 16, failed 0
 
 ### EvaluateByHashMapStackDfs
 
 - applies [Frontier exploration](../Concepts/FrontierExploration.md) / Depth order
+- made: with the library
+- uses: `Stack<·>`, `HashMap<·, ·>`
 - verdicts: judged 41, differential 0, execution only 0, not applicable 0, skipped 16, failed 0
 
 ## Required concepts

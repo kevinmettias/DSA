@@ -40,11 +40,13 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### SearchBstByBstDescent
 
 - applies [Binary-tree fold](../Concepts/BinaryTreeFold.md) / BST order bounds
+- made: by hand
 - verdicts: judged 39, differential 0, execution only 0, not applicable 0, skipped 9, failed 0
 
 ### SearchBstByLinearScan
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 39, differential 0, execution only 0, not applicable 0, skipped 9, failed 0
 
 ## Required concepts

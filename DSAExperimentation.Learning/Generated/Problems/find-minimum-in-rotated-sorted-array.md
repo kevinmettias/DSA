@@ -41,12 +41,17 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### FindMinByLinearScan
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 87, differential 0, execution only 0, not applicable 0, skipped 8, failed 0
 
 ### FindMinByPredicateSearch
 
 - applies [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Explicit sorted sequence
-- roles: Composed
+- made: from a general computation
+  - [`MonotonePredicateSearch.FirstTrue`](../Library/ProblemsByComputation.md#monotonepredicatesearchfirsttrue) with its own `OnLowSideOfRotation` as `TPredicate`
+- one part away, in `MonotonePredicateSearch.FirstTrue`:
+  - `SquareExceeds` as `TPredicate` makes [Closest Divisors](../Problems/closest-divisors.md), [Four Divisors](../Problems/four-divisors.md), [Sqrt(x)](../Problems/sqrtx.md), [The kth Factor of n](../Problems/the-kth-factor-of-n.md), [Three Divisors](../Problems/three-divisors.md)
+  - a part of its own as `TPredicate` makes [Booking Concert Tickets in Groups](../Problems/booking-concert-tickets-in-groups.md) and 17 more
 - verdicts: judged 87, differential 0, execution only 0, not applicable 0, skipped 8, failed 0
 
 ## Required concepts

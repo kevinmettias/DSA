@@ -39,11 +39,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CreateByFullHistoryRescan
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### CreateBySlidingWindowQueue
 
 - applies [Sliding-window maintenance](../Concepts/SlidingWindowMaintenance.md) / Longest window
+- made: with the library
+- uses: `Queue<·>`
 - verdicts: judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

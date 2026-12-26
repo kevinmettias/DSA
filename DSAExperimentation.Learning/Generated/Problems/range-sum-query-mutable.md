@@ -42,11 +42,18 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CreateByArrayRescan
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### CreateBySegmentTreeQuery
 
 - applies [Range aggregation](../Concepts/RangeAggregation.md) / Hierarchical halving
+- made: from a general computation
+  - [`SegmentTree<·, ·, ·, ·>`](../Library/ProblemsByComputation.md#segmenttree---) with `Addition<·>` as `TOperation`, `NoAction<·>` as `TAction`
+- one part away, in `SegmentTree<·, ·, ·, ·>`:
+  - `GcdOperation<·>` as `TOperation` makes [Good Subsequence Queries](../Problems/good-subsequence-queries.md), [Minimum Stability Factor of Array](../Problems/minimum-stability-factor-of-array.md)
+  - `Minimum<·>` as `TOperation` makes [Count Subarrays With Fixed Bounds](../Problems/count-subarrays-with-fixed-bounds.md), [Minimum Number of Coins for Fruits](../Problems/minimum-number-of-coins-for-fruits.md)
+  - a part of its own as `TOperation` makes [Find X Value of Array II](../Problems/find-x-value-of-array-ii.md), [Longest Substring of One Repeating Character](../Problems/longest-substring-of-one-repeating-character.md) and 4 more
 - verdicts: judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

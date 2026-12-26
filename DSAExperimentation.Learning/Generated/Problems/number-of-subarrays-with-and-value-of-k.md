@@ -38,11 +38,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CountByAndValueCompression
 
 - applies [Range aggregation](../Concepts/RangeAggregation.md) / Compressed aggregate runs
+- made: with the library
+- uses: `HashMap<·, ·>`
 - verdicts: judged 118, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
 
 ### CountByBruteForce
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 118, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
 
 ## Required concepts

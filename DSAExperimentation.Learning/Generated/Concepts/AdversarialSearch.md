@@ -430,71 +430,71 @@ strategies whose code reaches it, or both.
 
 - **[Guess the Word](../Problems/guess-the-word.md)** (`guess-the-word`)
   - constraints: 1 <= words.length <= 100; words[i].length == 6; words[i] consist of lowercase English letters.; All the strings of words are unique.; secret exists in words.; 10 <= allowedGuesses <= 30
-  - `FindSecretWordByShrinkingPool` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `FindSecretWordByShrinkingPool` [with the library] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Circle counting elimination
 
 - **[Find the Winner of the Circular Game](../Problems/find-the-winner-of-the-circular-game.md)** (`find-the-winner-of-the-circular-game`)
   - constraints: 1 <= k <= n <= 500
-  - `FindTheWinnerByQueueRotation` [no role] — judged 83, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `FindTheWinnerByQueueRotation` [with the library] — judged 83, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Deterministic turn parity
 
 - **[Find the Winning Player in Coin Game](../Problems/find-the-winning-player-in-coin-game.md)** (`find-the-winning-player-in-coin-game`)
   - constraints: 1 <= x, y <= 100
-  - `WinningPlayerByTurnParity` [no role] — judged 102, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
+  - `WinningPlayerByTurnParity` [by hand] — judged 102, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
 
 ### Exhaustive value
 
 - **[Predict the Winner](../Problems/predict-the-winner.md)** (`predict-the-winner`)
   - constraints: 1 <= nums.length <= 20; 0 <= nums[i] <= 10^7
-  - `CanWinByNegamax` [no role] — judged 101, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CanWinByNegamax` [from a general computation] — judged 101, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Stone Game](../Problems/stone-game.md)** (`stone-game`)
   - constraints: 2 <= piles.length <= 500; piles.length is even.; 1 <= piles[i] <= 500; sum(piles[i]) is odd.
-  - `CanAliceWinByNegamax` [no role] — judged 106, differential 0, execution only 0, not applicable 0, skipped 12, failed 0
+  - `CanAliceWinByNegamax` [from a general computation] — judged 106, differential 0, execution only 0, not applicable 0, skipped 12, failed 0
 
 - **[Stone Game II](../Problems/stone-game-ii.md)** (`stone-game-ii`)
   - constraints: 1 <= piles.length <= 100; 1 <= piles[i] <= 10^4
-  - `MaxStonesByNegamax` [no role] — judged 91, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+  - `MaxStonesByNegamax` [from a general computation] — judged 91, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 - **[Stone Game III](../Problems/stone-game-iii.md)** (`stone-game-iii`)
   - constraints: 1 <= stoneValue.length <= 5 * 10^4; -1000 <= stoneValue[i] <= 1000
-  - `WinnerByNegamax` [no role] — judged 95, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
+  - `WinnerByNegamax` [from a general computation] — judged 95, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
 
 - **[Stone Game IX](../Problems/stone-game-ix.md)** (`stone-game-ix`)
   - constraints: 1 <= stones.length <= 10^5; 1 <= stones[i] <= 10^4
-  - `CanAliceWinByGameTreeMinimax` [no role] — judged 101, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
+  - `CanAliceWinByGameTreeMinimax` [by hand] — judged 101, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
 
 - **[Stone Game VII](../Problems/stone-game-vii.md)** (`stone-game-vii`)
   - constraints: n == stones.length; 2 <= n <= 1000; 1 <= stones[i] <= 1000
-  - `MaxScoreDifferenceByNegamax` [no role] — judged 93, differential 0, execution only 0, not applicable 0, skipped 13, failed 0
+  - `MaxScoreDifferenceByNegamax` [from a general computation] — judged 93, differential 0, execution only 0, not applicable 0, skipped 13, failed 0
 
 - **[Stone Game VIII](../Problems/stone-game-viii.md)** (`stone-game-viii`)
   - constraints: n == stones.length; 2 <= n <= 10^5; -10^4 <= stones[i] <= 10^4
-  - `MaxScoreDifferenceByNegamax` [no role] — judged 73, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
+  - `MaxScoreDifferenceByNegamax` [from a general computation] — judged 73, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
 
 - **[Vowels Game in a String](../Problems/vowels-game-in-a-string.md)** (`vowels-game-in-a-string`)
   - constraints: 1 <= s.length <= 10^5; s consists only of lowercase English letters.
-  - `CanAliceWinByGameSearch` [no role] — judged 82, differential 0, execution only 0, not applicable 0, skipped 39, failed 0
+  - `CanAliceWinByGameSearch` [with the library] — judged 82, differential 0, execution only 0, not applicable 0, skipped 39, failed 0
 
 ### Line-tally replay
 
 - **[Find Winner on a Tic Tac Toe Game](../Problems/find-winner-on-a-tic-tac-toe-game.md)** (`find-winner-on-a-tic-tac-toe-game`)
   - constraints: 1 <= moves.length <= 9; moves[i].length == 2; 0 <= rowi, coli <= 2; There are no repeated elements on moves.; moves follow the rules of tic tac toe.
-  - `FindWinnerByRunningCounts` [no role] — judged 84, differential 0, execution only 0, not applicable 0, skipped 30, failed 0
+  - `FindWinnerByRunningCounts` [with the library] — judged 84, differential 0, execution only 0, not applicable 0, skipped 30, failed 0
 
 ### Move-budget comparison
 
 - **[Remove Colored Pieces if Both Neighbors are the Same Color](../Problems/remove-colored-pieces-if-both-neighbors-are-the-same-color.md)** (`remove-colored-pieces-if-both-neighbors-are-the-same-color`)
   - constraints: 1 <= colors.length <= 10^5; colors consists of only the letters 'A' and 'B'
-  - `CanAliceWinByRunLengthCounting` [no role] — judged 182, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CanAliceWinByRunLengthCounting` [with the library] — judged 182, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Sorted-turn greedy
 
 - **[Stone Game VI](../Problems/stone-game-vi.md)** (`stone-game-vi`)
   - constraints: n == aliceValues.length == bobValues.length; 1 <= n <= 10^5; 1 <= aliceValues[i], bobValues[i] <= 100
-  - `WinnerByMergeSortGreedy` [no role] — judged 96, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
+  - `WinnerByMergeSortGreedy` [with the library] — judged 96, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
 
 ## Specialized problems
 

@@ -42,11 +42,18 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### GetDirectionsByLowestCommonAncestorPaths
 
 - applies [Tree path traversal](../Concepts/TreePathTraversal.md) / Ancestor-path directions
+- made: from a general computation
+  - [`LowestCommonAncestor.Find`](../Library/ProblemsByComputation.md#lowestcommonancestorfind) with `BinaryTreeTopology<·>` as `TTopology`, `BinaryTreeChildren<·>` as `TChildren`, `NaturalChildOrder<·, ·>` as `TOrder`
+    - which is [`LowestCommonAncestor.Visit`](../Library/ProblemsByComputation.md#lowestcommonancestorvisit) with `StaticTreeSuccessors<·, ·, ·>` as `TSuccessors`
+  - [`AllRootToLeafPaths.Find`](../Library/ProblemsByComputation.md#allroottoleafpathsfind) with `BinaryTreeTopology<·>` as `TTopology`, `BinaryTreeChildren<·>` as `TChildren`, `NaturalChildOrder<·, ·>` as `TOrder`, `StaticTreeSuccessors<·, ·, ·>` as `TSuccessors`
+    - which is [`TopDownTraversal.Walk`](../Library/ProblemsByComputation.md#topdowntraversalwalk) with `AllRootToLeafPaths.CollectPathsHooks<·>` as `THooks`
+      - which is [`TopDownWalk.Walk`](../Library/ProblemsByComputation.md#topdownwalkwalk) with `UnguardedVisit<·>` as `TGuard`
 - verdicts: judged 73, differential 0, execution only 0, not applicable 0, skipped 11, failed 0
 
 ### GetDirectionsByPathSearch
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 73, differential 0, execution only 0, not applicable 0, skipped 11, failed 0
 
 ## Required concepts

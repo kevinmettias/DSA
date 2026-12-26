@@ -38,11 +38,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CountByDirectBinomial
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### CountByPrecomputedFactorials
 
 - applies [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Ascending tabulation
+- made: from a general computation
+  - [`FactorialTable<·>`](../Library/ProblemsByComputation.md#factorialtable) with `LeetCodeModulus` as `TModulus`
 - verdicts: judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

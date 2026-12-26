@@ -111,147 +111,147 @@ strategies whose code reaches it, or both.
 
 - **[Insert Greatest Common Divisors in Linked List](../Problems/insert-greatest-common-divisors-in-linked-list.md)** (`insert-greatest-common-divisors-in-linked-list`)
   - constraints: The number of nodes in the list is in the range [1, 5000].; 1 <= Node.val <= 1000
-  - `InsertGreatestCommonDivisorsByNodeSplice` [no role] — judged 114, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `InsertGreatestCommonDivisorsByNodeSplice` [by hand] — judged 114, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Fast-slow midpoint
 
 - **[Delete the Middle Node of a Linked List](../Problems/delete-the-middle-node-of-a-linked-list.md)** (`delete-the-middle-node-of-a-linked-list`)
   - constraints: The number of nodes in the list is in the range [1, 10^5].; 1 <= Node.val <= 10^5
-  - `DeleteMiddleBySlowFastPointers` [no role] — judged 58, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `DeleteMiddleBySlowFastPointers` [by hand] — judged 58, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Middle of the Linked List](../Problems/middle-of-the-linked-list.md)** (`middle-of-the-linked-list`)
   - constraints: The number of nodes in the list is in the range [1, 100].; 1 <= Node.val <= 100
-  - `MiddleNodeBySlowFastTwoPointer` [no role] — judged 72, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MiddleNodeBySlowFastTwoPointer` [by hand] — judged 72, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Gap-window pointers
 
 - **[Remove Nth Node From End of List](../Problems/remove-nth-node-from-end-of-list.md)** (`remove-nth-node-from-end-of-list`)
   - constraints: The number of nodes in the list is sz.; 1 <= sz <= 30; 0 <= Node.val <= 100; 1 <= n <= sz
-  - `RemoveByTwoRunner` [no role] — judged 79, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `RemoveByTwoRunner` [by hand] — judged 79, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Swapping Nodes in a Linked List](../Problems/swapping-nodes-in-a-linked-list.md)** (`swapping-nodes-in-a-linked-list`)
   - constraints: The number of nodes in the list is n.; 1 <= k <= n <= 10^5; 0 <= Node.val <= 100
-  - `SwapNodesByTwoPointerWalk` [no role] — judged 96, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `SwapNodesByTwoPointerWalk` [by hand] — judged 96, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Interleaved random-pointer clone
 
 - **[Copy List with Random Pointer](../Problems/copy-list-with-random-pointer.md)** (`copy-list-with-random-pointer`)
   - constraints: 0 <= n <= 1000; -10^4 <= Node.val <= 10^4; Node.random is null or is pointing to some node in the linked list.
-  - `CopyByHashMapMemo` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CopyByHashMapMemo` [with the library] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Length-aligned walk
 
 - **[Intersection of Two Linked Lists](../Problems/intersection-of-two-linked-lists.md)** (`intersection-of-two-linked-lists`)
   - constraints: The number of nodes of listA is in the m.; The number of nodes of listB is in the n.; 1 <= m, n <= 3 * 10^4; 1 <= Node.val <= 10^5; 0 <= skipA <= m; 0 <= skipB <= n; intersectVal is 0 if listA and listB do not intersect.; intersectVal == listA[skipA] == listB[skipB] if listA and listB intersect.
-  - `GetIntersectionNodeByTwoPointerWalk` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `GetIntersectionNodeByTwoPointerWalk` [by hand] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Local-extremum index scan
 
 - **[Find the Minimum and Maximum Number of Nodes Between Critical Points](../Problems/find-the-minimum-and-maximum-number-of-nodes-between-critical-points.md)** (`find-the-minimum-and-maximum-number-of-nodes-between-critical-points`)
   - constraints: The number of nodes in the list is in the range [2, 10^5].; 1 <= Node.val <= 10^5
-  - `NodesBetweenCriticalPointsBySinglePassScan` [no role] — judged 115, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `NodesBetweenCriticalPointsBySinglePassScan` [by hand] — judged 115, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Mirror-pointer scan
 
 - **[Palindrome Linked List](../Problems/palindrome-linked-list.md)** (`palindrome-linked-list`)
   - constraints: The number of nodes in the list is in the range [1, 10^5].; 0 <= Node.val <= 9
-  - `IsPalindromeByFastSlowReversal` [no role] — judged 91, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `IsPalindromeByFastSlowReversal` [by hand] — judged 91, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Paired-end sum scan
 
 - **[Maximum Twin Sum of a Linked List](../Problems/maximum-twin-sum-of-a-linked-list.md)** (`maximum-twin-sum-of-a-linked-list`)
   - constraints: The number of nodes in the list is an even integer in the range [2, 10^5].; 1 <= Node.val <= 10^5
-  - `PairSumByArrayIndexTwoPointer` [no role] — judged 80, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `PairSumByArrayIndexTwoPointer` [by hand] — judged 80, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Pointer chunk split
 
 - **[Split Linked List in Parts](../Problems/split-linked-list-in-parts.md)** (`split-linked-list-in-parts`)
   - constraints: The number of nodes in the list is in the range [0, 1000].; 0 <= Node.val <= 1000; 1 <= k <= 50
-  - `SplitListToPartsByInPlaceRewire` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `SplitListToPartsByInPlaceRewire` [by hand] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Pointer relink compaction
 
 - **[Delete Node in a Linked List](../Problems/delete-node-in-a-linked-list.md)** (`delete-node-in-a-linked-list`)
   - constraints: The number of the nodes in the given list is in the range [2, 1000].; -1000 <= Node.val <= 1000; The value of each node in the list is unique.; The node to be deleted is in the list and is not a tail node.
-  - `DeleteByNextValueCopy` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `DeleteByNextValueCopy` [by hand] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Merge In Between Linked Lists](../Problems/merge-in-between-linked-lists.md)** (`merge-in-between-linked-lists`)
   - constraints: 3 <= list1.length <= 10^4; 1 <= a <= b < list1.length - 1; 1 <= list2.length <= 10^4
-  - `MergeInBetweenByPointerSplice` [no role] — judged 97, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MergeInBetweenByPointerSplice` [by hand] — judged 97, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Remove Duplicates from Sorted List](../Problems/remove-duplicates-from-sorted-list.md)** (`remove-duplicates-from-sorted-list`)
   - constraints: The number of nodes in the list is in the range [0, 300].; -100 <= Node.val <= 100; The list is guaranteed to be sorted in ascending order.
-  - `DeleteDuplicatesByInPlaceScan` [no role] — judged 107, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `DeleteDuplicatesByInPlaceScan` [by hand] — judged 107, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Remove Duplicates from Sorted List II](../Problems/remove-duplicates-from-sorted-list-ii.md)** (`remove-duplicates-from-sorted-list-ii`)
   - constraints: The number of nodes in the list is in the range [0, 300].; -100 <= Node.val <= 100; The list is guaranteed to be sorted in ascending order.
-  - `DeleteDuplicatesByTwoPointerScan` [no role] — judged 104, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+  - `DeleteDuplicatesByTwoPointerScan` [by hand] — judged 104, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 - **[Remove Linked List Elements](../Problems/remove-linked-list-elements.md)** (`remove-linked-list-elements`)
   - constraints: The number of nodes in the list is in the range [0, 10^4].; 1 <= Node.val <= 50; 0 <= val <= 50
-  - `RemoveElementsByDummyHeadSplice` [no role] — judged 114, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+  - `RemoveElementsByDummyHeadSplice` [by hand] — judged 114, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 ### Pointer reversal
 
 - **[Reverse Linked List](../Problems/reverse-linked-list.md)** (`reverse-linked-list`)
   - constraints: The number of nodes in the list is the range [0, 5000].; -5000 <= Node.val <= 5000
-  - `ReverseListByIterativeRewire` [no role] — judged 84, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `ReverseListByIterativeRewire` [by hand] — judged 84, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Reverse Linked List II](../Problems/reverse-linked-list-ii.md)** (`reverse-linked-list-ii`)
   - constraints: The number of nodes in the list is n.; 1 <= n <= 500; -500 <= Node.val <= 500; 1 <= left <= right <= n
-  - `ReverseBetweenByHeadInsertion` [no role] — judged 99, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `ReverseBetweenByHeadInsertion` [by hand] — judged 99, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Reverse Nodes in Even Length Groups](../Problems/reverse-nodes-in-even-length-groups.md)** (`reverse-nodes-in-even-length-groups`)
   - constraints: The number of nodes in the list is in the range [1, 10^5].; 0 <= Node.val <= 10^5
-  - `ReverseEvenLengthGroupsByPointerReversal` [no role] — judged 98, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `ReverseEvenLengthGroupsByPointerReversal` [by hand] — judged 98, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Reverse Nodes in k-Group](../Problems/reverse-nodes-in-k-group.md)** (`reverse-nodes-in-k-group`)
   - constraints: The number of nodes in the list is n.; 1 <= k <= n <= 5000; 0 <= Node.val <= 1000
-  - `ReverseKGroupByPointerReversal` [no role] — judged 108, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `ReverseKGroupByPointerReversal` [by hand] — judged 108, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Swap Nodes in Pairs](../Problems/swap-nodes-in-pairs.md)** (`swap-nodes-in-pairs`)
   - constraints: The number of nodes in the list is in the range [0, 100].; 0 <= Node.val <= 100
-  - `SwapPairsByPointerRewiring` [no role] — judged 84, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `SwapPairsByPointerRewiring` [by hand] — judged 84, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Pointer ring rotation
 
 - **[Rotate List](../Problems/rotate-list.md)** (`rotate-list`)
   - constraints: The number of nodes in the list is in the range [0, 500].; -100 <= Node.val <= 100; 0 <= k <= 2 * 10^9
-  - `RotateRightByPointerRewire` [no role] — judged 99, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+  - `RotateRightByPointerRewire` [by hand] — judged 99, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 ### Pointer stable grouping
 
 - **[Odd Even Linked List](../Problems/odd-even-linked-list.md)** (`odd-even-linked-list`)
   - constraints: The number of nodes in the linked list is in the range [0, 10^4].; -10^6 <= Node.val <= 10^6
-  - `GroupOddEvenByInPlaceRewire` [no role] — judged 86, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `GroupOddEvenByInPlaceRewire` [by hand] — judged 86, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Partition List](../Problems/partition-list.md)** (`partition-list`)
   - constraints: The number of nodes in the list is in the range [0, 200].; -100 <= Node.val <= 100; -200 <= x <= 200
-  - `PartitionByPointerSplice` [no role] — judged 98, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `PartitionByPointerSplice` [by hand] — judged 98, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Segment sum relink
 
 - **[Merge Nodes in Between Zeros](../Problems/merge-nodes-in-between-zeros.md)** (`merge-nodes-in-between-zeros`)
   - constraints: The number of nodes in the list is in the range [3, 2 * 10^5].; 0 <= Node.val <= 1000; There are no two consecutive nodes with Node.val == 0.; The beginning and end of the linked list have Node.val == 0.
-  - `MergeNodesBySinglePassSum` [no role] — judged 93, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MergeNodesBySinglePassSum` [by hand] — judged 93, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Sorted merge selection
 
 - **[Merge Two Sorted Lists](../Problems/merge-two-sorted-lists.md)** (`merge-two-sorted-lists`)
   - constraints: The number of nodes in both lists is in the range [0, 50].; -100 <= Node.val <= 100; Both list1 and list2 are sorted in non-decreasing order.
-  - `MergeByDummyHeadSplice` [no role] — judged 104, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MergeByDummyHeadSplice` [by hand] — judged 104, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Sorted pointer insertion
 
 - **[Insertion Sort List](../Problems/insertion-sort-list.md)** (`insertion-sort-list`)
   - constraints: The number of nodes in the list is in the range [1, 5000].; -5000 <= Node.val <= 5000
-  - `SortByDummyHeadInsertion` [no role] — judged 112, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `SortByDummyHeadInsertion` [by hand] — judged 112, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Split-reverse-interleave
 
 - **[Reorder List](../Problems/reorder-list.md)** (`reorder-list`)
   - constraints: The number of nodes in the list is in the range [1, 5 * 10^4].; 1 <= Node.val <= 1000
-  - `ReorderByReverseAndMergeInPlace` [no role] — judged 2, differential 0, execution only 65, not applicable 0, skipped 0, failed 0
+  - `ReorderByReverseAndMergeInPlace` [by hand] — judged 2, differential 0, execution only 65, not applicable 0, skipped 0, failed 0
 
 ## Proposed applications
 

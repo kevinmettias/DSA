@@ -38,11 +38,15 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### FindEvenNumbersByListScanDedupe
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 91, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### FindEvenNumbersBySetDedupe
 
 - applies [Bounded integer arithmetic](../Concepts/BoundedIntegerArithmetic.md) / Digit triple enumeration
+- made: with the library
+  - [`MergeSort.Sort`](../Library/ProblemsByComputation.md#mergesortsort) with `ArrayIndexedSequence<·>` as `TSequence`
+- also uses: `Set<·>`
 - verdicts: judged 91, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

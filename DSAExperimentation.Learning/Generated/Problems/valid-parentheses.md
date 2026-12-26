@@ -38,11 +38,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### IsValidByBracketStack
 
 - applies [Tree fold](../Concepts/TreeFold.md) / Nested-scope validation
+- made: with the library
+- uses: `Stack<·>`
 - verdicts: judged 147, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 ### IsValidByRepeatedPairRemoval
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 147, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 ## Required concepts

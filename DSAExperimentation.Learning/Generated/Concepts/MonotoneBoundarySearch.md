@@ -330,244 +330,244 @@ strategies whose code reaches it, or both.
 
 - **[Split Array Largest Sum](../Problems/split-array-largest-sum.md)** (`split-array-largest-sum`)
   - constraints: 1 <= nums.length <= 1000; 0 <= nums[i] <= 10^6; 1 <= k <= min(50, nums.length)
-  - `MinimizedLargestSumByManualBinarySearch` [Interview] — judged 75, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
-  - `MinimizedLargestSumByPredicateSearch` [Composed] — judged 75, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MinimizedLargestSumByManualBinarySearch` [Interview, by hand] — judged 75, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MinimizedLargestSumByPredicateSearch` [from a general computation] — judged 75, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Computed feasibility
 
 - **[Capacity To Ship Packages Within D Days](../Problems/capacity-to-ship-packages-within-d-days.md)** (`capacity-to-ship-packages-within-d-days`)
   - constraints: 1 <= days <= weights.length <= 5 * 10^4; 1 <= weights[i] <= 500
-  - `ShipWithinDaysByManualBisection` [Interview] — judged 73, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
-  - `ShipWithinDaysByPredicateSearch` [Composed] — judged 73, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
+  - `ShipWithinDaysByManualBisection` [Interview, by hand] — judged 73, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
+  - `ShipWithinDaysByPredicateSearch` [from a general computation] — judged 73, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
 
 - **[Find Minimum Time to Finish All Jobs](../Problems/find-minimum-time-to-finish-all-jobs.md)** (`find-minimum-time-to-finish-all-jobs`)
   - constraints: 1 <= k <= jobs.length <= 12; 1 <= jobs[i] <= 10^7
-  - `MinimumTimeByFeasibilityBinarySearch` [Composed] — judged 100, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+  - `MinimumTimeByFeasibilityBinarySearch` [from a general computation] — judged 100, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 - **[House Robber IV](../Problems/house-robber-iv.md)** (`house-robber-iv`)
   - constraints: 1 <= nums.length <= 10^5; 1 <= nums[i] <= 10^9; 1 <= k <= (nums.length + 1)/2
-  - `MinCapabilityByPredicateSearch` [Composed] — judged 94, differential 0, execution only 0, not applicable 0, skipped 7, failed 0
+  - `MinCapabilityByPredicateSearch` [from a general computation] — judged 94, differential 0, execution only 0, not applicable 0, skipped 7, failed 0
 
 - **[Koko Eating Bananas](../Problems/koko-eating-bananas.md)** (`koko-eating-bananas`)
   - constraints: 1 <= piles.length <= 10^4; piles.length <= h <= 10^9; 1 <= piles[i] <= 10^9
-  - `MinEatingSpeedByManualBisection` [Interview] — judged 95, differential 0, execution only 0, not applicable 0, skipped 20, failed 0
-  - `MinEatingSpeedByPredicateSearch` [Composed] — judged 95, differential 0, execution only 0, not applicable 0, skipped 20, failed 0
+  - `MinEatingSpeedByManualBisection` [Interview, by hand] — judged 95, differential 0, execution only 0, not applicable 0, skipped 20, failed 0
+  - `MinEatingSpeedByPredicateSearch` [from a general computation] — judged 95, differential 0, execution only 0, not applicable 0, skipped 20, failed 0
 
 - **[Kth Smallest Amount With Single Denomination Combination](../Problems/kth-smallest-amount-with-single-denomination-combination.md)** (`kth-smallest-amount-with-single-denomination-combination`)
   - constraints: 1 <= coins.length <= 15; 1 <= coins[i] <= 25; 1 <= k <= 2 * 10^9; coins contains pairwise distinct integers.
-  - `KthSmallestAmountByInclusionExclusionSearch` [Reference] — judged 56, differential 0, execution only 0, not applicable 0, skipped 51, failed 0
+  - `KthSmallestAmountByInclusionExclusionSearch` [Reference, from a general computation] — judged 56, differential 0, execution only 0, not applicable 0, skipped 51, failed 0
 
 - **[Last Day Where You Can Still Cross](../Problems/last-day-where-you-can-still-cross.md)** (`last-day-where-you-can-still-cross`)
   - constraints: 2 <= row, col <= 2 * 10^4; 4 <= row * col <= 2 * 10^4; cells.length == row * col; 1 <= ri <= row; 1 <= ci <= col; All the values of cells are unique.
-  - `LatestDayToCrossByPredicateSearch` [Composed] — judged 35, differential 0, execution only 0, not applicable 0, skipped 19, failed 0
+  - `LatestDayToCrossByPredicateSearch` [from a general computation] — judged 35, differential 0, execution only 0, not applicable 0, skipped 19, failed 0
 
 - **[Longest Common Prefix](../Problems/longest-common-prefix.md)** (`longest-common-prefix`)
   - constraints: 1 <= strs.length <= 200; 0 <= strs[i].length <= 200; strs[i] consists of only lowercase English letters if it is non-empty.
-  - `PrefixByBinarySearch` [Reference] — judged 148, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `PrefixByBinarySearch` [Reference, from a general computation] — judged 148, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Longest Common Subpath](../Problems/longest-common-subpath.md)** (`longest-common-subpath`)
   - constraints: 1 <= n <= 10^5; m == paths.length; 2 <= m <= 10^5; sum(paths[i].length) <= 10^5; 0 <= paths[i][j] < n; The same city is not listed multiple times consecutively in paths[i].
-  - `LongestCommonSubpathByRollingHash` [Reference] — judged 55, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `LongestCommonSubpathByRollingHash` [Reference, with the library] — judged 55, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Maximize Spanning Tree Stability with Upgrades](../Problems/maximize-spanning-tree-stability-with-upgrades.md)** (`maximize-spanning-tree-stability-with-upgrades`)
   - constraints: 2 <= n <= 10^5; 1 <= edges.length <= 10^5; edges[i] = [ui, vi, si, musti]; 0 <= ui, vi < n; ui != vi; 1 <= si <= 10^5; musti is either 0 or 1.; 0 <= k <= n; There are no duplicate edges.
-  - `MaxStabilityByDisjointSet` [Composed] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MaxStabilityByDisjointSet` [with the library] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Maximize the Distance Between Points on a Square](../Problems/maximize-the-distance-between-points-on-a-square.md)** (`maximize-the-distance-between-points-on-a-square`)
   - constraints: 1 <= side <= 10^9; 4 <= points.length <= min(4 * side, 15 * 10^3); points[i] == [xi, yi]; The input is generated such that: points[i] lies on the boundary of the square.; All points[i] are unique.
-  - `MaxDistanceBySortedGreedy` [Composed] — judged 36, differential 0, execution only 0, not applicable 0, skipped 30, failed 0
+  - `MaxDistanceBySortedGreedy` [from a general computation] — judged 36, differential 0, execution only 0, not applicable 0, skipped 30, failed 0
 
 - **[Maximize the Minimum Powered City](../Problems/maximize-the-minimum-powered-city.md)** (`maximize-the-minimum-powered-city`)
   - constraints: n == stations.length; 1 <= n <= 10^5; 0 <= stations[i] <= 10^5; 0 <= r <= n - 1; 0 <= k <= 10^9
-  - `MaxPowerByPredicateSearch` [Reference] — judged 114, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MaxPowerByPredicateSearch` [Reference, from a general computation] — judged 114, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Maximum Number of Tasks You Can Assign](../Problems/maximum-number-of-tasks-you-can-assign.md)** (`maximum-number-of-tasks-you-can-assign`)
   - constraints: n == tasks.length; m == workers.length; 1 <= n, m <= 5 * 10^4; 0 <= pills <= m; 0 <= tasks[i], workers[j], strength <= 10^9
-  - `MaxTaskAssignmentByPredicateSearch` [Reference] — judged 119, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MaxTaskAssignmentByPredicateSearch` [Reference, from a general computation] — judged 119, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Maximum Partition Factor](../Problems/maximum-partition-factor.md)** (`maximum-partition-factor`)
   - constraints: 2 <= points.length <= 500; points[i] = [xi, yi]; -10^8 <= xi, yi <= 10^8
-  - `MaxPartitionFactorByBinarySearchBipartiteCheck` [Composed] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MaxPartitionFactorByBinarySearchBipartiteCheck` [from a general computation] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Maximum Total Beauty of the Gardens](../Problems/maximum-total-beauty-of-the-gardens.md)** (`maximum-total-beauty-of-the-gardens`)
   - constraints: 1 <= flowers.length <= 10^5; 1 <= flowers[i], target <= 10^5; 1 <= newFlowers <= 10^10; 1 <= full, partial <= 10^5
-  - `MaximumBeautyBySortAndBinarySearch` [Reference] — judged 106, differential 0, execution only 0, not applicable 0, skipped 7, failed 0
+  - `MaximumBeautyBySortAndBinarySearch` [Reference, from a general computation] — judged 106, differential 0, execution only 0, not applicable 0, skipped 7, failed 0
 
 - **[Minimize the Maximum Edge Weight of Graph](../Problems/minimize-the-maximum-edge-weight-of-graph.md)** (`minimize-the-maximum-edge-weight-of-graph`)
   - constraints: 2 <= n <= 10^5; 1 <= threshold <= n - 1; 1 <= edges.length <= min(10^5, n * (n - 1) / 2).; edges[i].length == 3; 0 <= Ai, Bi < n; Ai != Bi; 1 <= Wi <= 10^6; There may be multiple edges between a pair of nodes, but they must have unique weights.
-  - `MinMaxWeightByReduceGraphBinarySearch` [Composed] — judged 83, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MinMaxWeightByReduceGraphBinarySearch` [from a general computation] — judged 83, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Minimize the Maximum of Two Arrays](../Problems/minimize-the-maximum-of-two-arrays.md)** (`minimize-the-maximum-of-two-arrays`)
   - constraints: 2 <= divisor1, divisor2 <= 10^5; 1 <= uniqueCnt1, uniqueCnt2 < 10^9; 2 <= uniqueCnt1 + uniqueCnt2 <= 10^9
-  - `MinimizeSetByPredicateSearch` [Reference] — judged 102, differential 0, execution only 0, not applicable 0, skipped 6, failed 0
+  - `MinimizeSetByPredicateSearch` [Reference, from a general computation] — judged 102, differential 0, execution only 0, not applicable 0, skipped 6, failed 0
 
 - **[Nth Magical Number](../Problems/nth-magical-number.md)** (`nth-magical-number`)
   - constraints: 1 <= n <= 10^9; 2 <= a, b <= 4 * 10^4
-  - `NthMagicalNumberByBinarySearch` [Reference] — judged 81, differential 0, execution only 0, not applicable 0, skipped 23, failed 0
+  - `NthMagicalNumberByBinarySearch` [Reference, from a general computation] — judged 81, differential 0, execution only 0, not applicable 0, skipped 23, failed 0
 
 - **[Smallest Unique Subarray](../Problems/smallest-unique-subarray.md)** (`smallest-unique-subarray`)
   - constraints: 1 <= nums.length <= 10^5; 1 <= nums[i] <= 10^5
-  - `SmallestUniqueLengthByRollingHash` [Reference] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `SmallestUniqueLengthByRollingHash` [Reference, from a general computation] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Ugly Number III](../Problems/ugly-number-iii.md)** (`ugly-number-iii`)
   - constraints: 1 <= n, a, b, c <= 10^9; 1 <= a * b * c <= 10^18; It is guaranteed that the result will be in range [1, 2 * 10^9].
-  - `NthUglyNumberByBinarySearch` [Reference] — judged 121, differential 0, execution only 0, not applicable 0, skipped 12, failed 0
+  - `NthUglyNumberByBinarySearch` [Reference, from a general computation] — judged 121, differential 0, execution only 0, not applicable 0, skipped 12, failed 0
 
 ### Explicit sorted sequence
 
 - **[Count Elements With at Least K Greater Values](../Problems/count-elements-with-at-least-k-greater-values.md)** (`count-elements-with-at-least-k-greater-values`)
   - constraints: 1 <= n == nums.length <= 10^5; 1 <= nums[i] <= 10^9; 0 <= k < n
-  - `CountQualifiedBySortedUpperBound` [Composed] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CountQualifiedBySortedUpperBound` [from a general computation] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Count Number of Rectangles Containing Each Point](../Problems/count-number-of-rectangles-containing-each-point.md)** (`count-number-of-rectangles-containing-each-point`)
   - constraints: 1 <= rectangles.length, points.length <= 5 * 10^4; rectangles[i].length == points[j].length == 2; 1 <= li, xj <= 10^9; 1 <= hi, yj <= 100; All the rectangles are unique.; All the points are unique.
-  - `CountRectanglesByGroupedLowerBound` [Composed] — judged 61, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
+  - `CountRectanglesByGroupedLowerBound` [with the library] — judged 61, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
 
 - **[Find First and Last Position of Element in Sorted Array](../Problems/find-first-and-last-position-of-element-in-sorted-array.md)** (`find-first-and-last-position-of-element-in-sorted-array`)
   - constraints: 0 <= nums.length <= 10^5; -10^9 <= nums[i] <= 10^9; nums is a non-decreasing array.; -10^9 <= target <= 10^9
-  - `SearchRangeByBinarySearchBounds` [Composed] — judged 130, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
-  - `SearchRangeByLinearScan` [Reference] — judged 130, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `SearchRangeByBinarySearchBounds` [with the library] — judged 130, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `SearchRangeByLinearScan` [Reference, by hand] — judged 130, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Find Minimum in Rotated Sorted Array](../Problems/find-minimum-in-rotated-sorted-array.md)** (`find-minimum-in-rotated-sorted-array`)
   - constraints: n == nums.length; 1 <= n <= 5000; -5000 <= nums[i] <= 5000; All the integers of nums are unique.; nums is sorted and rotated between 1 and n times.
-  - `FindMinByPredicateSearch` [Composed] — judged 87, differential 0, execution only 0, not applicable 0, skipped 8, failed 0
+  - `FindMinByPredicateSearch` [from a general computation] — judged 87, differential 0, execution only 0, not applicable 0, skipped 8, failed 0
 
 - **[Find Minimum in Rotated Sorted Array II](../Problems/find-minimum-in-rotated-sorted-array-ii.md)** (`find-minimum-in-rotated-sorted-array-ii`)
   - constraints: n == nums.length; 1 <= n <= 5000; -5000 <= nums[i] <= 5000; nums is sorted and rotated between 1 and n times.
-  - `FindMinByDuplicateTolerantBinaryShrink` [Interview] — judged 120, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `FindMinByDuplicateTolerantBinaryShrink` [Interview, by hand] — judged 120, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Find the Longest Valid Obstacle Course at Each Position](../Problems/find-the-longest-valid-obstacle-course-at-each-position.md)** (`find-the-longest-valid-obstacle-course-at-each-position`)
   - constraints: n == obstacles.length; 1 <= n <= 10^5; 1 <= obstacles[i] <= 10^7
-  - `LongestObstacleCourseByPatienceSorting` [Composed] — judged 126, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `LongestObstacleCourseByPatienceSorting` [from a general computation] — judged 126, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[How Many Numbers Are Smaller Than the Current Number](../Problems/how-many-numbers-are-smaller-than-the-current-number.md)** (`how-many-numbers-are-smaller-than-the-current-number`)
   - constraints: 2 <= nums.length <= 500; 0 <= nums[i] <= 100
-  - `SmallerNumbersThanCurrentBySortAndLowerBound` [Composed] — judged 101, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
+  - `SmallerNumbersThanCurrentBySortAndLowerBound` [with the library] — judged 101, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
 
 - **[Longest Increasing Subsequence](../Problems/longest-increasing-subsequence.md)** (`longest-increasing-subsequence`)
   - constraints: 1 <= nums.length <= 2500; -10^4 <= nums[i] <= 10^4
-  - `LengthOfLisByPatienceSortingBinarySearch` [Reference] — judged 128, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+  - `LengthOfLisByPatienceSortingBinarySearch` [Reference, from a general computation] — judged 128, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 - **[Median of Two Sorted Arrays](../Problems/median-of-two-sorted-arrays.md)** (`median-of-two-sorted-arrays`)
   - constraints: nums1.length == m; nums2.length == n; 0 <= m <= 1000; 0 <= n <= 1000; 1 <= m + n <= 2000; -10^6 <= nums1[i], nums2[i] <= 10^6
-  - `FindMedianByBinarySearchPartition` [Reference] — judged 97, differential 0, execution only 0, not applicable 0, skipped 7, failed 0
+  - `FindMedianByBinarySearchPartition` [Reference, from a general computation] — judged 97, differential 0, execution only 0, not applicable 0, skipped 7, failed 0
 
 - **[Minimum Absolute Sum Difference](../Problems/minimum-absolute-sum-difference.md)** (`minimum-absolute-sum-difference`)
   - constraints: n == nums1.length; n == nums2.length; 1 <= n <= 10^5; 1 <= nums1[i], nums2[i] <= 10^5
-  - `MinAbsoluteSumDiffBySortedBinarySearch` [Reference] — judged 78, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
+  - `MinAbsoluteSumDiffBySortedBinarySearch` [Reference, from a general computation] — judged 78, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
 
 - **[Minimum Size Subarray Sum](../Problems/minimum-size-subarray-sum.md)** (`minimum-size-subarray-sum`)
   - constraints: 1 <= target <= 10^9; 1 <= nums.length <= 10^5; 1 <= nums[i] <= 10^4
-  - `MinLengthByBinarySearchPrefixSum` [Reference] — judged 72, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+  - `MinLengthByBinarySearchPrefixSum` [Reference, from a general computation] — judged 72, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 - **[Number of Flowers in Full Bloom](../Problems/number-of-flowers-in-full-bloom.md)** (`number-of-flowers-in-full-bloom`)
   - constraints: 1 <= flowers.length <= 5 * 10^4; flowers[i].length == 2; 1 <= starti <= endi <= 10^9; 1 <= people.length <= 5 * 10^4; 1 <= people[i] <= 10^9
-  - `FullBloomFlowersBySortedBounds` [Reference] — judged 99, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
+  - `FullBloomFlowersBySortedBounds` [Reference, from a general computation] — judged 99, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
 
 - **[Online Election](../Problems/online-election.md)** (`online-election`)
   - constraints: 1 <= persons.length <= 5000; times.length == persons.length; 0 <= persons[i] < persons.length; 0 <= times[i] <= 10^9; times is sorted in a strictly increasing order.; times[0] <= t <= 10^9; At most 10^4 calls will be made to q.
-  - `CreateByPrecomputedBinarySearch` [Reference] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CreateByPrecomputedBinarySearch` [Reference, with the library] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Online Majority Element In Subarray](../Problems/online-majority-element-in-subarray.md)** (`online-majority-element-in-subarray`)
   - constraints: 1 <= arr.length <= 2 * 10^4; 1 <= arr[i] <= 2 * 10^4; 0 <= left <= right < arr.length; threshold <= right - left + 1; 2 * threshold > right - left + 1; At most 10^4 calls will be made to query.
-  - `CreateByPositionIndex` [Reference] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CreateByPositionIndex` [Reference, from a general computation] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Queries on Number of Points Inside a Circle](../Problems/queries-on-number-of-points-inside-a-circle.md)** (`queries-on-number-of-points-inside-a-circle`)
   - constraints: 1 <= points.length <= 500; points[i].length == 2; 0 <= x​​​​​​i, y​​​​​​i <= 500; 1 <= queries.length <= 500; queries[j].length == 3; 0 <= xj, yj <= 500; 1 <= rj <= 500; All coordinates are integers.
-  - `CountPointsBySortedXPruning` [Reference] — judged 51, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CountPointsBySortedXPruning` [Reference, from a general computation] — judged 51, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Random Pick with Weight](../Problems/random-pick-with-weight.md)** (`random-pick-with-weight`)
   - constraints: 1 <= w.length <= 10^4; 1 <= w[i] <= 10^5; pickIndex will be called at most 10^4 times.
-  - `CreateByBinarySearchUpperBound` [Reference] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CreateByBinarySearchUpperBound` [Reference, with the library] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Random Point in Non-overlapping Rectangles](../Problems/random-point-in-non-overlapping-rectangles.md)** (`random-point-in-non-overlapping-rectangles`)
   - constraints: 1 <= rects.length <= 100; rects[i].length == 4; -10^9 <= ai < xi <= 10^9; -10^9 <= bi < yi <= 10^9; xi - ai <= 2000; yi - bi <= 2000; All the rectangles do not overlap.; At most 10^4 calls will be made to pick.
-  - `CreateByBinarySearchUpperBound` [Reference] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CreateByBinarySearchUpperBound` [Reference, with the library] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Range Frequency Queries](../Problems/range-frequency-queries.md)** (`range-frequency-queries`)
   - constraints: 1 <= arr.length <= 10^5; 1 <= arr[i], value <= 10^4; 0 <= left <= right < arr.length; At most 10^5 calls will be made to query
-  - `CreateByBinarySearchIndex` [Reference] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CreateByBinarySearchIndex` [Reference, from a general computation] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Russian Doll Envelopes](../Problems/russian-doll-envelopes.md)** (`russian-doll-envelopes`)
   - constraints: 1 <= envelopes.length <= 10^5; envelopes[i].length == 2; 1 <= wi, hi <= 10^5
-  - `MaxEnvelopesBySortThenPatience` [Composed] — judged 96, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MaxEnvelopesBySortThenPatience` [from a general computation] — judged 96, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Search Insert Position](../Problems/search-insert-position.md)** (`search-insert-position`)
   - constraints: 1 <= nums.length <= 10^4; -10^4 <= nums[i] <= 10^4; nums contains distinct values sorted in ascending order.; -10^4 <= target <= 10^4
-  - `SearchInsertByBinarySearchLowerBound` [Composed] — judged 113, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
-  - `SearchInsertByLinearScan` [Reference] — judged 113, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
+  - `SearchInsertByBinarySearchLowerBound` [with the library] — judged 113, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
+  - `SearchInsertByLinearScan` [Reference, by hand] — judged 113, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
 
 - **[Search Suggestions System](../Problems/search-suggestions-system.md)** (`search-suggestions-system`)
   - constraints: 1 <= products.length <= 1000; 1 <= products[i].length <= 3000; 1 <= sum(products[i].length) <= 2 * 10^4; All the strings of products are unique.; products[i] consists of lowercase English letters.; 1 <= searchWord.length <= 1000; searchWord consists of lowercase English letters.
-  - `SuggestedProductsBySortedPrefixSearch` [Reference] — judged 109, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `SuggestedProductsBySortedPrefixSearch` [Reference, with the library] — judged 109, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Search a 2D Matrix](../Problems/search-a-2d-matrix.md)** (`search-a-2d-matrix`)
   - constraints: m == matrix.length; n == matrix[i].length; 1 <= m, n <= 100; -10^4 <= matrix[i][j], target <= 10^4
-  - `HasTargetByBinarySearch` [Reference] — judged 129, differential 0, execution only 0, not applicable 0, skipped 10, failed 0
+  - `HasTargetByBinarySearch` [Reference, from a general computation] — judged 129, differential 0, execution only 0, not applicable 0, skipped 10, failed 0
 
 - **[Search in Rotated Sorted Array](../Problems/search-in-rotated-sorted-array.md)** (`search-in-rotated-sorted-array`)
   - constraints: 1 <= nums.length <= 5000; -10^4 <= nums[i] <= 10^4; All values of nums are unique.; nums is an ascending array that is possibly rotated.; -10^4 <= target <= 10^4
-  - `SearchByBinarySearchPivotAndSlice` [Reference] — judged 122, differential 0, execution only 0, not applicable 0, skipped 9, failed 0
+  - `SearchByBinarySearchPivotAndSlice` [Reference, from a general computation] — judged 122, differential 0, execution only 0, not applicable 0, skipped 9, failed 0
 
 - **[Search in Rotated Sorted Array II](../Problems/search-in-rotated-sorted-array-ii.md)** (`search-in-rotated-sorted-array-ii`)
   - constraints: 1 <= nums.length <= 5000; -10^4 <= nums[i] <= 10^4; nums is guaranteed to be rotated at some pivot.; -10^4 <= target <= 10^4
-  - `HasTargetByTrimDuplicatesThenBinarySearch` [Reference] — judged 77, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `HasTargetByTrimDuplicatesThenBinarySearch` [Reference, from a general computation] — judged 77, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Shortest Subarray to be Removed to Make Array Sorted](../Problems/shortest-subarray-to-be-removed-to-make-array-sorted.md)** (`shortest-subarray-to-be-removed-to-make-array-sorted`)
   - constraints: 1 <= arr.length <= 10^5; 0 <= arr[i] <= 10^9
-  - `FindLengthOfShortestSubarrayByBinarySearchStitch` [Reference] — judged 187, differential 3, execution only 0, not applicable 0, skipped 0, failed 0
+  - `FindLengthOfShortestSubarrayByBinarySearchStitch` [Reference, from a general computation] — judged 187, differential 3, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Snapshot Array](../Problems/snapshot-array.md)** (`snapshot-array`)
   - constraints: 1 <= length <= 5 * 10^4; 0 <= index < length; 0 <= val <= 10^9; 0 <= snap_id < (the total number of times we call snap()); At most 5 * 10^4 calls will be made to set, snap, and get.
-  - `CreateByBinarySearchFloor` [Reference] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CreateByBinarySearchFloor` [Reference, from a general computation] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Time Based Key-Value Store](../Problems/time-based-key-value-store.md)** (`time-based-key-value-store`)
   - constraints: 1 <= key.length, value.length <= 100; key and value consist of lowercase English letters and digits.; 1 <= timestamp <= 10^7; All the timestamps timestamp of set are strictly increasing.; At most 2 * 10^5 calls will be made to set and get.
-  - `CreateByBinarySearchFloor` [Reference] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CreateByBinarySearchFloor` [Reference, from a general computation] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Two Sum II - Input Array Is Sorted](../Problems/two-sum-ii-input-array-is-sorted.md)** (`two-sum-ii-input-array-is-sorted`)
   - constraints: 2 <= numbers.length <= 3 * 10^4; -1000 <= numbers[i] <= 1000; numbers is sorted in non-decreasing order.; -1000 <= target <= 1000; The tests are generated such that there is exactly one solution.
-  - `TryFindIndicesByBinarySearch` [Reference] — judged 22, differential 0, execution only 0, not applicable 0, skipped 66, failed 0
+  - `TryFindIndicesByBinarySearch` [Reference, from a general computation] — judged 22, differential 0, execution only 0, not applicable 0, skipped 66, failed 0
 
 ### Implicit numeric range
 
 - **[Divide Two Integers](../Problems/divide-two-integers.md)** (`divide-two-integers`)
   - constraints: -2^31 <= dividend, divisor <= 2^31 - 1; divisor != 0
-  - `DivideByBinarySearchProduct` [Composed] — judged 134, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `DivideByBinarySearchProduct` [from a general computation] — judged 134, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[First Bad Version](../Problems/first-bad-version.md)** (`first-bad-version`)
   - constraints: 1 <= bad <= n <= 2^31 - 1
-  - `FirstBadVersionByLinearScan` [Reference] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
-  - `FirstBadVersionByPredicateSearch` [Composed] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `FirstBadVersionByLinearScan` [Reference, by hand] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `FirstBadVersionByPredicateSearch` [from a general computation] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Guess Number Higher or Lower](../Problems/guess-number-higher-or-lower.md)** (`guess-number-higher-or-lower`)
   - constraints: 1 <= n <= 2^31 - 1; 1 <= pick <= n
-  - `GuessNumberByBinarySearch` [Composed] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `GuessNumberByBinarySearch` [from a general computation] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Sqrt(x)](../Problems/sqrtx.md)** (`sqrtx`)
   - constraints: 0 <= x <= 2^31 - 1
-  - `RootByBinarySearch` [Composed] — judged 56, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
-  - `RootByNewtonIteration` [Interview] — judged 56, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `RootByBinarySearch` [with the library] — judged 56, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `RootByNewtonIteration` [Interview, by hand] — judged 56, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Monotone matrix staircase
 
 - **[Find Positive Integer Solution for a Given Equation](../Problems/find-positive-integer-solution-for-a-given-equation.md)** (`find-positive-integer-solution-for-a-given-equation`)
   - constraints: 1 <= function_id <= 9; 1 <= z <= 100; It is guaranteed that the solutions of f(x, y) == z will be in the range 1 <= x, y <= 1000.; It is also guaranteed that f(x, y) will fit in 32 bit signed integer if 1 <= x, y <= 1000.
-  - `FindSolutionsByTwoPointer` [Interview] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `FindSolutionsByTwoPointer` [Interview, by hand] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Search a 2D Matrix II](../Problems/search-a-2d-matrix-ii.md)** (`search-a-2d-matrix-ii`)
   - constraints: m == matrix.length; n == matrix[i].length; 1 <= n, m <= 300; -10^9 <= matrix[i][j] <= 10^9; All the integers in each row are sorted in ascending order.; All the integers in each column are sorted in ascending order.; -10^9 <= target <= 10^9
-  - `HasTargetByStaircaseSearch` [Interview] — judged 84, differential 0, execution only 0, not applicable 0, skipped 9, failed 0
+  - `HasTargetByStaircaseSearch` [Interview, by hand] — judged 84, differential 0, execution only 0, not applicable 0, skipped 9, failed 0
 
 ### Unimodal slope
 
 - **[Find in Mountain Array](../Problems/find-in-mountain-array.md)** (`find-in-mountain-array`)
   - constraints: 3 <= mountainArr.length() <= 10^4; 0 <= target <= 10^9; 0 <= mountainArr.get(index) <= 10^9
-  - `FindIndexByPeakBisection` [Composed] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `FindIndexByPeakBisection` [from a general computation] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Peak Index in a Mountain Array](../Problems/peak-index-in-a-mountain-array.md)** (`peak-index-in-a-mountain-array`)
   - constraints: 3 <= arr.length <= 10^5; 0 <= arr[i] <= 10^6; arr is guaranteed to be a mountain array.
-  - `PeakIndexByPredicateSearch` [Reference] — judged 76, differential 0, execution only 0, not applicable 0, skipped 6, failed 0
+  - `PeakIndexByPredicateSearch` [Reference, from a general computation] — judged 76, differential 0, execution only 0, not applicable 0, skipped 6, failed 0
 
 ## Proposed applications
 

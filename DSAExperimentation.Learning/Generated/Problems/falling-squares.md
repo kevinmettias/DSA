@@ -39,11 +39,18 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### HeightsByBruteForceOverlapScan
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 102, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### HeightsByLazySegmentTree
 
 - applies [Range aggregation](../Concepts/RangeAggregation.md) / Hierarchical halving
+- made: from a general computation
+  - [`SegmentTree<·, ·, ·>`](../Library/ProblemsByComputation.md#segmenttree--) with `RangeAssignMaxOperation<·>` as `TOperation`
+  - [`SegmentTree<·, ·, ·, ·>`](../Library/ProblemsByComputation.md#segmenttree---) with `RangeAssignMaxOperation<·>` as `TOperation`, `RangeAssignMaxOperation<·>` as `TAction`
+- also uses: `CompressedCoordinates<·>`
+- one part away, in `SegmentTree<·, ·, ·>`:
+  - a part of its own as `TOperation` makes [Fancy Sequence](../Problems/fancy-sequence.md), [Handling Sum Queries After Update](../Problems/handling-sum-queries-after-update.md), [Longest Balanced Subarray II](../Problems/longest-balanced-subarray-ii.md)
 - verdicts: judged 102, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

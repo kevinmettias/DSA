@@ -44,11 +44,20 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### FindWordsByBruteForceDfs
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 70, differential 0, execution only 0, not applicable 0, skipped 10, failed 0
 
 ### FindWordsByTrieBacktrack
 
 - applies [Prefix key index](../Concepts/PrefixKeyIndex.md) / Packed slots
+- made: from a general computation
+  - [`Trie<·, ·>`](../Library/ProblemsByComputation.md#trie-) with `AlphabetSlots<EnglishLowercase, PackedTrieLayout, ·>` as `TStore`
+  - [`Trie<·, ·, ·, ·>`](../Library/ProblemsByComputation.md#trie---) with `TextKey` as `TKey`, `AlphabetSlots<EnglishLowercase, PackedTrieLayout, ·>` as `TStore`
+  - [`Backtrack.TrySearch`](../Library/ProblemsByComputation.md#backtracktrysearch) with `BacktrackingSteps<·, ·>` as `TRules`
+- one part away, in `Trie<·, ·>`:
+  - `AlphabetSlots<DecimalDigits, PackedTrieLayout, ·>` as `TStore` makes [Find the Length of the Longest Common Prefix](../Problems/find-the-length-of-the-longest-common-prefix.md)
+  - `HashedChildren<·>` as `TStore` makes [Implement Trie (Prefix Tree)](../Problems/implement-trie-prefix-tree.md)
+  - `AlphabetSlots<EnglishLowercase, DenseTrieLayout, ·>` as `TStore` makes [Concatenated Words](../Problems/concatenated-words.md), [Implement Trie (Prefix Tree)](../Problems/implement-trie-prefix-tree.md), [Longest Common Suffix Queries](../Problems/longest-common-suffix-queries.md), [Stream of Characters](../Problems/stream-of-characters.md)
 - verdicts: judged 70, differential 0, execution only 0, not applicable 0, skipped 10, failed 0
 
 ## Required concepts

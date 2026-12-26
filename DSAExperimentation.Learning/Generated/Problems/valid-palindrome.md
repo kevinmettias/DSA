@@ -38,11 +38,13 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### IsPalindromeByNormalizedReversal
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 21, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### IsPalindromeByTwoPointerScan
 
 - applies [Character-sequence scanning](../Concepts/CharacterSequenceScanning.md) / Mirror-pointer scan
+- made: by hand
 - verdicts: judged 21, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

@@ -38,11 +38,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### LengthByDynamicProgrammingArray
 
 - applies [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Ascending tabulation
+- made: by hand
 - verdicts: judged 133, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### LengthByStackScan
 
 - applies no curated concept
+- made: with the library
+- uses: `Stack<·>`
 - verdicts: judged 133, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

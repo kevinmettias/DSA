@@ -41,11 +41,15 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### DeleteByBinarySearchTreeDelete
 
 - applies [Binary-tree fold](../Concepts/BinaryTreeFold.md) / BST ordered rewrite
+- made: with the library
+- uses: `BinarySearchTree<·>`
 - verdicts: judged 59, differential 0, execution only 0, not applicable 0, skipped 77, failed 0
 
 ### DeleteByCollectFilterRebuild
 
 - applies no curated concept
+- made: with the library
+- uses: `BinarySearchTree<·>`
 - verdicts: judged 59, differential 0, execution only 0, not applicable 0, skipped 77, failed 0
 
 ## Required concepts

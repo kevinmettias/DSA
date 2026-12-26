@@ -41,11 +41,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### MaxSubarraysByBruteForce
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 70, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### MaxSubarraysByGroupedBoundSweep
 
 - applies [Two-largest blocking-bound gain](../Concepts/TwoLargestBoundGain.md) / Two-largest bound gain
+- made: with the library
+- uses: `DynamicArray<·>`
 - verdicts: judged 70, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

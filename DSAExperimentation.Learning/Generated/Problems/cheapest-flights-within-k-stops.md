@@ -45,11 +45,19 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### FindCheapestPriceByDijkstraOverStopLayers
 
 - applies [Frontier exploration](../Concepts/FrontierExploration.md) / Priority order
+- made: from a general computation
+  - [`ShortestPath.Dijkstra`](../Library/ProblemsByComputation.md#shortestpathdijkstra) with its own `FlightStateTopology` as `TTopology`, `ListEdges<·, ·>` as `TEdges`, `StaticWeightedSuccessors<·, ·, ·, ·>` as `TWeighted`
+    - which is [`ShortestPath.Explore`](../Library/ProblemsByComputation.md#shortestpathexplore) with `EveryVertex<·, ·>` as `TGoal`, `Heap<·, ByPriorityOrder<·, ·>>` as `TFrontier`, `HashVertexMap<·, ·>` as `TDistances`, `HashVertexSet<·>` as `TSettled`, `DiscardingVertexSink<·, ·>` as `TPredecessors`
+      - which is [`GraphSearch.Run`](../Library/ProblemsByComputation.md#graphsearchrun) with `WeightSum<·>` as `TExtension`, `HeapedVertices<·, ·, ·, ·, LesserNumber<·>, ·, ·, ·>` as `TOpen`
+- one part away, in `ShortestPath.Dijkstra`:
+  - `WeightedGridTopology` as `TTopology` makes [Find a Safe Walk Through a Grid](../Problems/find-a-safe-walk-through-a-grid.md), [Minimum Obstacle Removal to Reach Corner](../Problems/minimum-obstacle-removal-to-reach-corner.md)
+  - a part of its own as `TTopology` makes [Minimum Cost Path with Alternating Directions III](../Problems/minimum-cost-path-with-alternating-directions-iii.md), [Minimum Cost to Buy Apples II](../Problems/minimum-cost-to-buy-apples-ii.md), [Minimum Cost to Reach Destination in Time](../Problems/minimum-cost-to-reach-destination-in-time.md), [Minimum Time to Reach Target With Limited Power](../Problems/minimum-time-to-reach-target-with-limited-power.md) and 4 more
 - verdicts: judged 94, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### FindCheapestPriceByNaiveDfs
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 94, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

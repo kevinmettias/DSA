@@ -41,11 +41,17 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### MaxPowerByDescendingLinearScan
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 114, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### MaxPowerByPredicateSearch
 
 - applies [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Computed feasibility
+- made: from a general computation
+  - [`MonotonePredicateSearch.LastTrue`](../Library/ProblemsByComputation.md#monotonepredicatesearchlasttrue) with its own `EveryCityReachesTarget` as `TPredicate`
+  - [`RangeFenwickTree<·, ·>`](../Library/ProblemsByComputation.md#rangefenwicktree-) with `Addition<·>` as `TOperation`
+- one part away, in `MonotonePredicateSearch.LastTrue`:
+  - a part of its own as `TPredicate` makes [Divide Two Integers](../Problems/divide-two-integers.md), [Last Day Where You Can Still Cross](../Problems/last-day-where-you-can-still-cross.md), [Longest Common Prefix](../Problems/longest-common-prefix.md), [Maximum Number of Tasks You Can Assign](../Problems/maximum-number-of-tasks-you-can-assign.md), [Maximum Partition Factor](../Problems/maximum-partition-factor.md), [Maximum Total Beauty of the Gardens](../Problems/maximum-total-beauty-of-the-gardens.md) and 1 more
 - roles: Reference
 - verdicts: judged 114, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 

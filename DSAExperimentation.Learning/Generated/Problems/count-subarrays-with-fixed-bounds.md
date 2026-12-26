@@ -38,11 +38,19 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CountFixedBoundSubarraysByRescan
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 113, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 ### CountFixedBoundSubarraysBySegmentTreeQueries
 
 - applies [Range aggregation](../Concepts/RangeAggregation.md) / Hierarchical halving
+- made: from a general computation
+  - [`SegmentTree<·, ·, ·, ·>`](../Library/ProblemsByComputation.md#segmenttree---) with `Minimum<·>` as `TOperation`, `NoAction<·>` as `TAction`
+  - [`SegmentTree<·, ·, ·, ·>`](../Library/ProblemsByComputation.md#segmenttree---) with `Maximum<·>` as `TOperation`, `NoAction<·>` as `TAction`
+- one part away, in `SegmentTree<·, ·, ·, ·>`:
+  - `Addition<·>` as `TOperation` makes [Range Sum Query - Mutable](../Problems/range-sum-query-mutable.md)
+  - `GcdOperation<·>` as `TOperation` makes [Good Subsequence Queries](../Problems/good-subsequence-queries.md), [Minimum Stability Factor of Array](../Problems/minimum-stability-factor-of-array.md)
+  - a part of its own as `TOperation` makes [Find X Value of Array II](../Problems/find-x-value-of-array-ii.md), [Longest Substring of One Repeating Character](../Problems/longest-substring-of-one-repeating-character.md), [Maximum Sum of Subsequence With Non-adjacent Elements](../Problems/maximum-sum-of-subsequence-with-non-adjacent-elements.md) and 3 more
 - verdicts: judged 113, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 ## Required concepts

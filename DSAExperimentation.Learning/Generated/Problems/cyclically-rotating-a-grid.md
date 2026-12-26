@@ -42,11 +42,17 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### RotateGridByDequeRings
 
 - applies [Grid traversal](../Concepts/GridTraversal.md) / Concentric-ring rotation
+- made: from a general computation
+  - [`CircularBuffer<·, ·>`](../Library/ProblemsByComputation.md#circularbuffer-) with `UnboundedCapacity` as `TCapacity`
+- also uses: `Deque<·>`
+- one part away, in `CircularBuffer<·, ·>`:
+  - `BoundedCapacity` as `TCapacity` makes [Design Circular Deque](../Problems/design-circular-deque.md)
 - verdicts: judged 51, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
 
 ### RotateGridByStepwiseQueue
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 16, differential 0, execution only 0, not applicable 0, skipped 39, failed 0
 
 ## Required concepts

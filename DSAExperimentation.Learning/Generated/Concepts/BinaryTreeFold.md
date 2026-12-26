@@ -247,8 +247,8 @@ fold.
 A type's line names the curation that claims it, the derived count of enrolled
 strategies whose code reaches it, or both.
 
-- `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.BinaryTreeChildren`1` — named by the curated implementation relationship (DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Binary/BinaryTreeChildren.cs); reached by 22 enrolled strategies (derived)
-- `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.BinaryTreeTopology`1` — named by the curated implementation relationship (DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Binary/BinaryTreeTopology.cs); reached by 22 enrolled strategies (derived)
+- `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.BinaryTreeChildren`1` — named by the curated implementation relationship (DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Binary/BinaryTreeChildren.cs); reached by 26 enrolled strategies (derived)
+- `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.BinaryTreeTopology`1` — named by the curated implementation relationship (DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Binary/BinaryTreeTopology.cs); reached by 26 enrolled strategies (derived)
 - `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Folding.BinarySlotFold` — reached by 0 enrolled strategies (derived)
 - `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Folding.SlotTreeFold` — reached by 0 enrolled strategies (derived)
 - `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Metrics.TreeMetrics` — named by the curated implementation relationship (DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Metrics/TreeMetrics.cs); reached by 2 enrolled strategies (derived)
@@ -260,10 +260,12 @@ strategies whose code reaches it, or both.
 - `DSAExperimentation.Benchmarks.StrategySwaps.BinaryTreeFoldFormBenchmarks.IncrementalCombination` benchmarked against `DSAExperimentation.Benchmarks.StrategySwaps.BinaryTreeFoldFormBenchmarks.HandWrittenRecursion`: no measured row
 - `DSAExperimentation.Benchmarks.StrategySwaps.BinaryTreeFoldFormBenchmarks.MaterializedProjections` benchmarked against `DSAExperimentation.Benchmarks.StrategySwaps.BinaryTreeFoldFormBenchmarks.HandWrittenRecursion`: no measured row
 - `DSAExperimentation.Benchmarks.StrategySwaps.BinaryTreeFoldFormBenchmarks.ProjectedChildViews` benchmarked against `DSAExperimentation.Benchmarks.StrategySwaps.BinaryTreeFoldFormBenchmarks.HandWrittenRecursion`: no measured row
+- `DSAExperimentation.Benchmarks.StrategySwaps.BinaryTreeFoldFormBenchmarks.WrittenOutForTwoSlots` benchmarked against `DSAExperimentation.Benchmarks.StrategySwaps.BinaryTreeFoldFormBenchmarks.HandWrittenRecursion`: no measured row
+- `DSAExperimentation.Benchmarks.StrategySwaps.BinaryTreeFoldFormBenchmarks.WrittenOutInFull` benchmarked against `DSAExperimentation.Benchmarks.StrategySwaps.BinaryTreeFoldFormBenchmarks.HandWrittenRecursion`: no measured row
 
 ## Evidence
 
-- [BinaryTreeFoldFormBenchmarks](../Evidence/README.md#binarytreefoldformbenchmarks) — declared by `DSAExperimentation.Experiments.Families.Folding.BinaryTreeFoldFormConfigurations`; benchmarked configurations: `HandWrittenRecursion`, `MaterializedProjections`, `ProjectedChildViews`, `IncrementalCombination`, `BinaryFoldOverSlots`, `HandFusedProduct`; benchmark arms: `HandWrittenRecursion`, `MaterializedProjections`, `ProjectedChildViews`, `IncrementalCombination`, `BinaryFoldOverSlots`, `HandFusedProduct`; workload dimensions: `Shape`: Balanced, Skewed; `NodeCount`: 500, 1000; measured rows: none in baseline.tsv; architecture evidence: none.
+- [BinaryTreeFoldFormBenchmarks](../Evidence/README.md#binarytreefoldformbenchmarks) — declared by `DSAExperimentation.Experiments.Families.Folding.BinaryTreeFoldFormConfigurations`; benchmarked configurations: `HandWrittenRecursion`, `MaterializedProjections`, `ProjectedChildViews`, `IncrementalCombination`, `BinaryFoldOverSlots`, `HandFusedProduct`, `WrittenOutForTwoSlots`, `WrittenOutInFull`; benchmark arms: `HandWrittenRecursion`, `MaterializedProjections`, `ProjectedChildViews`, `IncrementalCombination`, `BinaryFoldOverSlots`, `HandFusedProduct`, `WrittenOutForTwoSlots`, `WrittenOutInFull`; workload dimensions: `Shape`: Balanced, Skewed; `NodeCount`: 500, 1000; measured rows: none in baseline.tsv; architecture evidence: none.
 
 ## Problems
 
@@ -271,238 +273,244 @@ strategies whose code reaches it, or both.
 
 - **[Kth Smallest Element in a BST](../Problems/kth-smallest-element-in-a-bst.md)** (`kth-smallest-element-in-a-bst`)
   - constraints: The number of nodes in the tree is n.; 1 <= k <= n <= 10^4; 0 <= Node.val <= 10^4
-  - `KthSmallestByRecursiveWalk` [no role] — judged 42, differential 0, execution only 0, not applicable 0, skipped 36, failed 0
+  - `KthSmallestByRecursiveWalk` [by hand] — judged 42, differential 0, execution only 0, not applicable 0, skipped 36, failed 0
 
 - **[Lowest Common Ancestor of a Binary Search Tree](../Problems/lowest-common-ancestor-of-a-binary-search-tree.md)** (`lowest-common-ancestor-of-a-binary-search-tree`)
   - constraints: The number of nodes in the tree is in the range [2, 10^5].; -10^9 <= Node.val <= 10^9; All Node.val are unique.; p != q; p and q will exist in the BST.
-  - `FindLcaByBstValueComparison` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `FindLcaByBstValueComparison` [by hand] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Range Sum of BST](../Problems/range-sum-of-bst.md)** (`range-sum-of-bst`)
   - constraints: The number of nodes in the tree is in the range [1, 2 * 10^4].; 1 <= Node.val <= 10^5; 1 <= low <= high <= 10^5; All Node.val are unique.
-  - `RangeSumBySearchTreePruning` [no role] — judged 52, differential 0, execution only 0, not applicable 0, skipped 29, failed 0
+  - `RangeSumBySearchTreePruning` [by hand] — judged 52, differential 0, execution only 0, not applicable 0, skipped 29, failed 0
 
 - **[Search in a Binary Search Tree](../Problems/search-in-a-binary-search-tree.md)** (`search-in-a-binary-search-tree`)
   - constraints: The number of nodes in the tree is in the range [1, 5000].; 1 <= Node.val <= 10^7; root is a binary search tree.; 1 <= val <= 10^7
-  - `SearchBstByBstDescent` [no role] — judged 39, differential 0, execution only 0, not applicable 0, skipped 9, failed 0
+  - `SearchBstByBstDescent` [by hand] — judged 39, differential 0, execution only 0, not applicable 0, skipped 9, failed 0
 
 - **[Validate Binary Search Tree](../Problems/validate-binary-search-tree.md)** (`validate-binary-search-tree`)
   - constraints: The number of nodes in the tree is in the range [1, 10^4].; -2^31 <= Node.val <= 2^31 - 1
-  - `IsValidByBoundsRecursion` [no role] — judged 95, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `IsValidByBoundsRecursion` [by hand] — judged 95, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### BST ordered rewrite
 
 - **[Delete Node in a BST](../Problems/delete-node-in-a-bst.md)** (`delete-node-in-a-bst`)
   - constraints: The number of nodes in the tree is in the range [0, 10^4].; -10^5 <= Node.val <= 10^5; Each node has a unique value.; root is a valid binary search tree.; -10^5 <= key <= 10^5
-  - `DeleteByBinarySearchTreeDelete` [no role] — judged 59, differential 0, execution only 0, not applicable 0, skipped 77, failed 0
+  - `DeleteByBinarySearchTreeDelete` [with the library] — judged 59, differential 0, execution only 0, not applicable 0, skipped 77, failed 0
 
 - **[Increasing Order Search Tree](../Problems/increasing-order-search-tree.md)** (`increasing-order-search-tree`)
   - constraints: The number of nodes in the given tree will be in the range [1, 100].; 0 <= Node.val <= 1000
-  - `IncreasingBstByInOrderHooks` [no role] — judged 75, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `IncreasingBstByInOrderHooks` [from a general computation] — judged 75, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Insert into a Binary Search Tree](../Problems/insert-into-a-binary-search-tree.md)** (`insert-into-a-binary-search-tree`)
   - constraints: The number of nodes in the tree will be in the range [0, 10^4].; -10^8 <= Node.val <= 10^8; All the values Node.val are unique.; -10^8 <= val <= 10^8; It's guaranteed that val does not exist in the original BST.
-  - `InsertByBstInsert` [no role] — judged 58, differential 0, execution only 0, not applicable 0, skipped 32, failed 0
+  - `InsertByBstInsert` [with the library] — judged 58, differential 0, execution only 0, not applicable 0, skipped 32, failed 0
 
 - **[Trim a Binary Search Tree](../Problems/trim-a-binary-search-tree.md)** (`trim-a-binary-search-tree`)
   - constraints: The number of nodes in the tree is in the range [1, 10^4].; 0 <= Node.val <= 10^4; The value of each node in the tree is unique.; root is guaranteed to be a valid binary search tree.; 0 <= low <= high <= 10^4
-  - `TrimByInPlaceMutation` [no role] — judged 27, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `TrimByInPlaceMutation` [by hand] — judged 27, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### BST subtree extremum
 
 - **[Maximum Sum BST in Binary Tree](../Problems/maximum-sum-bst-in-binary-tree.md)** (`maximum-sum-bst-in-binary-tree`)
   - constraints: The number of nodes in the tree is in the range [1, 4 * 10^4].; -4 * 10^4 <= Node.val <= 4 * 10^4
-  - `MaxSumBSTByBottomUpScan` [no role] — judged 96, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MaxSumBSTByBottomUpScan` [by hand] — judged 96, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Balanced verdict
 
 - **[Balanced Binary Tree](../Problems/balanced-binary-tree.md)** (`balanced-binary-tree`)
   - constraints: The number of nodes in the tree is in the range [0, 5000].; -10^4 <= Node.val <= 10^4
-  - `IsBalancedByHeightRecursion` [Interview] — judged 105, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
-  - `IsBalancedByTopDownHeightCheck` [Reference] — judged 105, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `IsBalancedByHeightRecursion` [Interview, by hand] — judged 105, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `IsBalancedByTopDownHeightCheck` [Reference, by hand] — judged 105, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Bent path extremum
 
 - **[Binary Tree Maximum Path Sum](../Problems/binary-tree-maximum-path-sum.md)** (`binary-tree-maximum-path-sum`)
   - constraints: The number of nodes in the tree is in the range [1, 3 * 10^4].; -1000 <= Node.val <= 1000
-  - `MaxPathSumByGainRecursion` [Interview] — judged 96, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
-  - `MaxPathSumByProductFold` [Composed] — judged 96, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MaxPathSumByGainRecursion` [Interview, by hand] — judged 96, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MaxPathSumByProductFold` [from a general computation] — judged 96, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MaxPathSumByWrittenOutPathSum` [Specialized, from what a program wrote out] — judged 96, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Branching ancestor
 
 - **[Lowest Common Ancestor of a Binary Tree](../Problems/lowest-common-ancestor-of-a-binary-tree.md)** (`lowest-common-ancestor-of-a-binary-tree`)
   - constraints: The number of nodes in the tree is in the range [2, 10^5].; -10^9 <= Node.val <= 10^9; All Node.val are unique.; p != q; p and q will exist in the tree.
-  - `FindLcaByAncestryWalk` [no role] — judged 18, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
+  - `FindLcaByAncestryWalk` [from a general computation] — judged 18, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
 
 ### Complement lookup
 
 - **[Two Sum IV - Input is a BST](../Problems/two-sum-iv-input-is-a-bst.md)** (`two-sum-iv-input-is-a-bst`)
   - constraints: The number of nodes in the tree is in the range [1, 10^4].; -10^4 <= Node.val <= 10^4; root is guaranteed to be a valid binary search tree.; -10^5 <= k <= 10^5
-  - `HasTargetPairByDepthFirstSetLookup` [no role] — judged 89, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `HasTargetPairByDepthFirstSetLookup` [with the library] — judged 89, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Deepest leaves subtree
 
 - **[Smallest Subtree with all the Deepest Nodes](../Problems/smallest-subtree-with-all-the-deepest-nodes.md)** (`smallest-subtree-with-all-the-deepest-nodes`)
   - constraints: The number of nodes in the tree will be in the range [1, 500].; 0 <= Node.val <= 500; The values of the nodes in the tree are unique.
-  - `SubtreeWithAllDeepestByTreeFold` [no role] — judged 113, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `SubtreeWithAllDeepestByTreeFold` [from a general computation] — judged 113, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Diameter measure
 
 - **[Diameter of Binary Tree](../Problems/diameter-of-binary-tree.md)** (`diameter-of-binary-tree`)
   - constraints: The number of nodes in the tree is in the range [1, 10^4].; -100 <= Node.val <= 100
-  - `DiameterByRecomputedHeightPerNode` [Reference] — judged 93, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `DiameterByRecomputedHeightPerNode` [Reference, by hand] — judged 93, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `DiameterByWrittenOutPathSum` [Specialized, from what a program wrote out] — judged 93, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Height measure
 
 - **[Maximum Depth of Binary Tree](../Problems/maximum-depth-of-binary-tree.md)** (`maximum-depth-of-binary-tree`)
   - constraints: The number of nodes in the tree is in the range [0, 10^4].; -100 <= Node.val <= 100
-  - `MaxDepthByRecursion` [Reference] — judged 100, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MaxDepthByRecursion` [Reference, by hand] — judged 100, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MaxDepthByWrittenOutPathSum` [Specialized, from what a program wrote out] — judged 100, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### In-order projection
 
 - **[All Elements in Two Binary Search Trees](../Problems/all-elements-in-two-binary-search-trees.md)** (`all-elements-in-two-binary-search-trees`)
   - constraints: The number of nodes in each tree is in the range [0, 5000].; -10^5 <= Node.val <= 10^5
-  - `GetAllElementsByInOrderMerge` [no role] — judged 48, differential 0, execution only 0, not applicable 0, skipped 46, failed 0
+  - `GetAllElementsByInOrderMerge` [from a general computation] — judged 48, differential 0, execution only 0, not applicable 0, skipped 46, failed 0
 
 - **[Binary Search Tree Iterator](../Problems/binary-search-tree-iterator.md)** (`binary-search-tree-iterator`)
   - constraints: The number of nodes in the tree is in the range [1, 10^5].; 0 <= Node.val <= 10^6; At most 10^5 calls will be made to hasNext, and next.
-  - `CreateByLeftSpineStack` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CreateByLeftSpineStack` [with the library] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Convert BST to Greater Tree](../Problems/convert-bst-to-greater-tree.md)** (`convert-bst-to-greater-tree`)
   - constraints: The number of nodes in the tree is in the range [0, 10^4].; -10^4 <= Node.val <= 10^4; All the values in the tree are unique.; root is guaranteed to be a valid binary search tree.
-  - `ConvertByReverseInOrder` [no role] — judged 97, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `ConvertByReverseInOrder` [by hand] — judged 97, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Find Mode in Binary Search Tree](../Problems/find-mode-in-binary-search-tree.md)** (`find-mode-in-binary-search-tree`)
   - constraints: The number of nodes in the tree is in the range [1, 10^4].; -10^5 <= Node.val <= 10^5
-  - `FindModeByInOrderTraversalStreak` [no role] — judged 41, differential 0, execution only 0, not applicable 0, skipped 48, failed 0
+  - `FindModeByInOrderTraversalStreak` [from a general computation] — judged 41, differential 0, execution only 0, not applicable 0, skipped 48, failed 0
 
 - **[Minimum Absolute Difference in BST](../Problems/minimum-absolute-difference-in-bst.md)** (`minimum-absolute-difference-in-bst`)
   - constraints: The number of nodes in the tree is in the range [2, 10^4].; 0 <= Node.val <= 10^5
-  - `GetMinimumDifferenceByInOrderHooks` [no role] — judged 87, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `GetMinimumDifferenceByInOrderHooks` [from a general computation] — judged 87, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Recover Binary Search Tree](../Problems/recover-binary-search-tree.md)** (`recover-binary-search-tree`)
   - constraints: The number of nodes in the tree is in the range [2, 1000].; -2^31 <= Node.val <= 2^31 - 1
-  - `RecoverByInOrderHooks` [no role] — judged 2, differential 63, execution only 0, not applicable 0, skipped 0, failed 0
+  - `RecoverByInOrderHooks` [from a general computation] — judged 2, differential 63, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Include/exclude optimum
 
 - **[House Robber III](../Problems/house-robber-iii.md)** (`house-robber-iii`)
   - constraints: The number of nodes in the tree is in the range [1, 10^4].; 0 <= Node.val <= 10^4
-  - `RobByRecursivePair` [Reference] — judged 91, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
-  - `RobByTreeFoldAlgebra` [Composed] — judged 91, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `RobByRecursivePair` [Reference, by hand] — judged 91, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `RobByTreeFoldAlgebra` [from a general computation] — judged 91, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Leaf-merge union
 
 - **[Merge BSTs to Create Single BST](../Problems/merge-bsts-to-create-single-bst.md)** (`merge-bsts-to-create-single-bst`)
   - constraints: n == trees.length; 1 <= n <= 5 * 10^4; The number of nodes in each tree is in the range [1, 3].; Each node in the input may have children but no grandchildren.; No two roots of trees have the same value.; All the trees in the input are valid BSTs.; 1 <= TreeNode.val <= 5 * 10^4.
-  - `CanMergeByHashMapIndex` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CanMergeByHashMapIndex` [from a general computation] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Level projection
 
 - **[Binary Tree Level Order Traversal](../Problems/binary-tree-level-order-traversal.md)** (`binary-tree-level-order-traversal`)
   - constraints: The number of nodes in the tree is in the range [0, 2000].; -1000 <= Node.val <= 1000
-  - `LevelOrderByQueueLevels` [no role] — judged 67, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `LevelOrderByQueueLevels` [by hand] — judged 67, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Binary Tree Level Order Traversal II](../Problems/binary-tree-level-order-traversal-ii.md)** (`binary-tree-level-order-traversal-ii`)
   - constraints: The number of nodes in the tree is in the range [0, 2000].; -1000 <= Node.val <= 1000
-  - `LevelOrderBottomByQueue` [no role] — judged 64, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `LevelOrderBottomByQueue` [by hand] — judged 64, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Binary Tree Right Side View](../Problems/binary-tree-right-side-view.md)** (`binary-tree-right-side-view`)
   - constraints: The number of nodes in the tree is in the range [0, 100].; -100 <= Node.val <= 100
-  - `RightSideViewByLevelGroupedTraversal` [no role] — judged 93, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `RightSideViewByLevelGroupedTraversal` [from a general computation] — judged 93, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Populating Next Right Pointers in Each Node](../Problems/populating-next-right-pointers-in-each-node.md)** (`populating-next-right-pointers-in-each-node`)
   - constraints: The number of nodes in the tree is in the range [0, 2^12 - 1].; -1000 <= Node.val <= 1000
-  - `ConnectByLevelGroupedTraversal` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `ConnectByLevelGroupedTraversal` [from a general computation] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Populating Next Right Pointers in Each Node II](../Problems/populating-next-right-pointers-in-each-node-ii.md)** (`populating-next-right-pointers-in-each-node-ii`)
   - constraints: The number of nodes in the tree is in the range [0, 6000].; -100 <= Node.val <= 100
-  - `ConnectByLevelGroupedTraversal` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `ConnectByLevelGroupedTraversal` [from a general computation] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Root-path summary
 
 - **[Count Good Nodes in Binary Tree](../Problems/count-good-nodes-in-binary-tree.md)** (`count-good-nodes-in-binary-tree`)
   - constraints: The number of nodes in the binary tree is in the range [1, 10^5].; Each node's value is between [-10^4, 10^4].
-  - `CountGoodNodesByRecursiveDfs` [no role] — judged 83, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CountGoodNodesByRecursiveDfs` [by hand] — judged 83, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Linked List in Binary Tree](../Problems/linked-list-in-binary-tree.md)** (`linked-list-in-binary-tree`)
   - constraints: The number of nodes in the tree will be in the range [1, 2500].; The number of nodes in the list will be in the range [1, 100].; 1 <= Node.val <= 100 for each node in the linked list and binary tree.
-  - `IsSubPathByLinkedNodeWalk` [no role] — judged 85, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `IsSubPathByLinkedNodeWalk` [by hand] — judged 85, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Path Sum III](../Problems/path-sum-iii.md)** (`path-sum-iii`)
   - constraints: The number of nodes in the tree is in the range [0, 1000].; -10^9 <= Node.val <= 10^9; -1000 <= targetSum <= 1000
-  - `PathSumByPrefixSumHashMap` [no role] — judged 68, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `PathSumByPrefixSumHashMap` [Interview, with the library] — judged 68, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `PathSumByStretchSum` [from a general computation] — judged 68, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Serialization round trip
 
 - **[Serialize and Deserialize BST](../Problems/serialize-and-deserialize-bst.md)** (`serialize-and-deserialize-bst`)
   - constraints: The number of nodes in the tree is in the range [0, 10^4].; 0 <= Node.val <= 10^4; The input tree is guaranteed to be a binary search tree.
-  - `RoundTripByPreOrderValues` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `RoundTripByPreOrderValues` [with the library] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Serialize and Deserialize Binary Tree](../Problems/serialize-and-deserialize-binary-tree.md)** (`serialize-and-deserialize-binary-tree`)
   - constraints: The number of nodes in the tree is in the range [0, 10^4].; -1000 <= Node.val <= 1000
-  - `RoundTripByQueue` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `RoundTripByQueue` [with the library] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Shape rewrite
 
 - **[Flatten Binary Tree to Linked List](../Problems/flatten-binary-tree-to-linked-list.md)** (`flatten-binary-tree-to-linked-list`)
   - constraints: The number of nodes in the tree is in the range [0, 2000].; -100 <= Node.val <= 100
-  - `FlattenByRecursiveSplice` [no role] — judged 3, differential 81, execution only 0, not applicable 0, skipped 0, failed 0
+  - `FlattenByRecursiveSplice` [by hand] — judged 3, differential 81, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Invert Binary Tree](../Problems/invert-binary-tree.md)** (`invert-binary-tree`)
   - constraints: The number of nodes in the tree is in the range [0, 100].; -100 <= Node.val <= 100
-  - `InvertByRecursiveSwap` [no role] — judged 70, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `InvertByRecursiveSwap` [by hand] — judged 70, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Shortest leaf
 
 - **[Minimum Depth of Binary Tree](../Problems/minimum-depth-of-binary-tree.md)** (`minimum-depth-of-binary-tree`)
   - constraints: The number of nodes in the tree is in the range [0, 10^5].; -1000 <= Node.val <= 1000
-  - `MinDepthByRecursion` [Interview] — judged 95, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MinDepthByPathSum` [from a general computation] — judged 95, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MinDepthByRecursion` [Interview, by hand] — judged 95, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MinDepthByWrittenOutPathSum` [Specialized, from what a program wrote out] — judged 95, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Structural equality
 
 - **[Same Tree](../Problems/same-tree.md)** (`same-tree`)
   - constraints: The number of nodes in both trees is in the range [0, 100].; -10^4 <= Node.val <= 10^4
-  - `IsSameByRecursiveCompare` [no role] — judged 132, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `IsSameByRecursiveCompare` [by hand] — judged 132, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Subtree of Another Tree](../Problems/subtree-of-another-tree.md)** (`subtree-of-another-tree`)
   - constraints: The number of nodes in the root tree is in the range [1, 2000].; The number of nodes in the subRoot tree is in the range [1, 1000].; -10^4 <= root.val <= 10^4; -10^4 <= subRoot.val <= 10^4
-  - `IsSubtreeByRecursiveCompareAtEveryNode` [no role] — judged 127, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `IsSubtreeByRecursiveCompareAtEveryNode` [by hand] — judged 127, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Top-down derivation
 
 - **[Find Elements in a Contaminated Binary Tree](../Problems/find-elements-in-a-contaminated-binary-tree.md)** (`find-elements-in-a-contaminated-binary-tree`)
   - constraints: TreeNode.val == -1; The height of the binary tree is less than or equal to 20; The total number of nodes is between [1, 10^4]; Total calls of find() is between [1, 10^4]; 0 <= target <= 10^6
-  - `CreateByTopDownSet` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CreateByTopDownSet` [from a general computation] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Traversal reconstruction
 
 - **[Balance a Binary Search Tree](../Problems/balance-a-binary-search-tree.md)** (`balance-a-binary-search-tree`)
   - constraints: The number of nodes in the tree is in the range [1, 10^4].; 1 <= Node.val <= 10^5
-  - `BalanceByInOrderTraversal` [no role] — judged 66, differential 2, execution only 0, not applicable 0, skipped 0, failed 0
+  - `BalanceByInOrderTraversal` [from a general computation] — judged 66, differential 2, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Construct Binary Search Tree from Preorder Traversal](../Problems/construct-binary-search-tree-from-preorder-traversal.md)** (`construct-binary-search-tree-from-preorder-traversal`)
   - constraints: 1 <= preorder.length <= 100; 1 <= preorder[i] <= 1000; All the values of preorder are unique.
-  - `BstFromPreorderByUpperBoundRecursion` [no role] — judged 64, differential 0, execution only 0, not applicable 0, skipped 30, failed 0
+  - `BstFromPreorderByUpperBoundRecursion` [by hand] — judged 64, differential 0, execution only 0, not applicable 0, skipped 30, failed 0
 
 - **[Construct Binary Tree from Inorder and Postorder Traversal](../Problems/construct-binary-tree-from-inorder-and-postorder-traversal.md)** (`construct-binary-tree-from-inorder-and-postorder-traversal`)
   - constraints: 1 <= inorder.length <= 3000; postorder.length == inorder.length; -3000 <= inorder[i], postorder[i] <= 3000; inorder and postorder consist of unique values.; Each value of postorder also appears in inorder.; inorder is guaranteed to be the inorder traversal of the tree.; postorder is guaranteed to be the postorder traversal of the tree.
-  - `BuildByPostorderIndexMap` [no role] — judged 42, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `BuildByPostorderIndexMap` [with the library] — judged 42, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Construct Binary Tree from Preorder and Inorder Traversal](../Problems/construct-binary-tree-from-preorder-and-inorder-traversal.md)** (`construct-binary-tree-from-preorder-and-inorder-traversal`)
   - constraints: 1 <= preorder.length <= 3000; inorder.length == preorder.length; -3000 <= preorder[i], inorder[i] <= 3000; preorder and inorder consist of unique values.; Each value of inorder also appears in preorder.; preorder is guaranteed to be the preorder traversal of the tree.; inorder is guaranteed to be the inorder traversal of the tree.
-  - `BuildByPreorderIndexMap` [no role] — judged 61, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `BuildByPreorderIndexMap` [with the library] — judged 61, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Construct Binary Tree from Preorder and Postorder Traversal](../Problems/construct-binary-tree-from-preorder-and-postorder-traversal.md)** (`construct-binary-tree-from-preorder-and-postorder-traversal`)
   - constraints: 1 <= preorder.length <= 30; 1 <= preorder[i] <= preorder.length; All the values of preorder are unique.; postorder.length == preorder.length; 1 <= postorder[i] <= postorder.length; All the values of postorder are unique.; It is guaranteed that preorder and postorder are the preorder traversal and postorder traversal of the same binary tree.
-  - `BuildByPostorderIndexMap` [no role] — judged 29, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `BuildByPostorderIndexMap` [with the library] — judged 29, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Convert Sorted Array to Binary Search Tree](../Problems/convert-sorted-array-to-binary-search-tree.md)** (`convert-sorted-array-to-binary-search-tree`)
   - constraints: 1 <= nums.length <= 10^4; -10^4 <= nums[i] <= 10^4; nums is sorted in a strictly increasing order.
-  - `BuildByMidpointRecursion` [no role] — judged 69, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `BuildByMidpointRecursion` [by hand] — judged 69, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Convert Sorted List to Binary Search Tree](../Problems/convert-sorted-list-to-binary-search-tree.md)** (`convert-sorted-list-to-binary-search-tree`)
   - constraints: The number of nodes in head is in the range [0, 2 * 10^4].; -10^5 <= Node.val <= 10^5
-  - `BuildByMidpointRecursion` [no role] — judged 70, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `BuildByMidpointRecursion` [by hand] — judged 70, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Proposed applications
 

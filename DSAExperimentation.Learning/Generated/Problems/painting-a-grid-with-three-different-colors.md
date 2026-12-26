@@ -38,11 +38,17 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### ColorTheGridByBruteForce
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 20, differential 0, execution only 0, not applicable 0, skipped 41, failed 0
 
 ### ColorTheGridByColumnPatternDynamicProgramming
 
 - applies [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
+- made: with the library
+  - [`Memoizer.Memoize`](../Library/ProblemsByComputation.md#memoizermemoize) with `HashVertexMap<·, ·>` as `TMemo`
+  - [`Backtrack.TrySearch`](../Library/ProblemsByComputation.md#backtracktrysearch) with `BacktrackingSteps<·, ·>` as `TRules`
+- one part away, in `Memoizer.Memoize`:
+  - `DenseVertexMap<·, ·, DenseRangeVertices>` as `TMemo` makes [Maximum Profit from Valid Topological Order in DAG](../Problems/maximum-profit-from-valid-topological-order-in-dag.md)
 - verdicts: judged 61, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

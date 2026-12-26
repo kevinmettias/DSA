@@ -80,135 +80,135 @@ strategies whose code reaches it, or both.
 
 - **[Cyclically Rotating a Grid](../Problems/cyclically-rotating-a-grid.md)** (`cyclically-rotating-a-grid`)
   - constraints: m == grid.length; n == grid[i].length; 2 <= m, n <= 50; Both m and n are even integers.; 1 <= grid[i][j] <=^ 5000; 1 <= k <= 10^9
-  - `RotateGridByDequeRings` [no role] — judged 51, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
+  - `RotateGridByDequeRings` [from a general computation] — judged 51, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
 
 ### Diagonal zigzag traversal
 
 - **[Diagonal Traverse](../Problems/diagonal-traverse.md)** (`diagonal-traverse`)
   - constraints: m == mat.length; n == mat[i].length; 1 <= m, n <= 10^4; 1 <= m * n <= 10^4; -10^5 <= mat[i][j] <= 10^5
-  - `FindDiagonalOrderByDirectionToggle` [no role] — judged 62, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `FindDiagonalOrderByDirectionToggle` [by hand] — judged 62, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Dimension-swap traversal
 
 - **[Transpose Matrix](../Problems/transpose-matrix.md)** (`transpose-matrix`)
   - constraints: m == matrix.length; n == matrix[i].length; 1 <= m, n <= 1000; 1 <= m * n <= 10^5; -10^9 <= matrix[i][j] <= 10^9
-  - `TransposeByIndexSwap` [no role] — judged 64, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `TransposeByIndexSwap` [by hand] — judged 64, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Exposed-surface accumulation
 
 - **[Surface Area of 3D Shapes](../Problems/surface-area-of-3d-shapes.md)** (`surface-area-of-3d-shapes`)
   - constraints: n == grid.length == grid[i].length; 1 <= n <= 50; 0 <= grid[i][j] <= 50
-  - `SurfaceAreaByPaddedBorder` [no role] — judged 73, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
+  - `SurfaceAreaByPaddedBorder` [by hand] — judged 73, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
 
 ### Flatten-transform-rebuild
 
 - **[Rotate Image](../Problems/rotate-image.md)** (`rotate-image`)
   - constraints: n == matrix.length == matrix[i].length; 1 <= n <= 20; -1000 <= matrix[i][j] <= 1000
-  - `RotateByArrayReverse` [no role] — judged 2, differential 38, execution only 0, not applicable 0, skipped 1, failed 0
+  - `RotateByArrayReverse` [by hand] — judged 2, differential 38, execution only 0, not applicable 0, skipped 1, failed 0
 
 ### Grid adjacent number frequency
 
 - **[Most Frequent Prime](../Problems/most-frequent-prime.md)** (`most-frequent-prime`)
   - constraints: m == mat.length; n == mat[i].length; 1 <= m, n <= 6; 1 <= mat[i][j] <= 9
-  - `MostFrequentPrimeBySieve` [no role] — judged 54, differential 0, execution only 0, not applicable 0, skipped 27, failed 0
+  - `MostFrequentPrimeBySieve` [with the library] — judged 54, differential 0, execution only 0, not applicable 0, skipped 27, failed 0
 
 ### Grid valley-run tracking
 
 - **[Length of Longest V-Shaped Diagonal Segment](../Problems/length-of-longest-v-shaped-diagonal-segment.md)** (`length-of-longest-v-shaped-diagonal-segment`)
   - constraints: n == grid.length; m == grid[i].length; 1 <= n, m <= 500; grid[i][j] is either 0, 1 or 2.
-  - `LongestLengthByDirectionalDp` [no role] — judged 76, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `LongestLengthByDirectionalDp` [by hand] — judged 76, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Growing-stride spiral walk
 
 - **[Spiral Matrix III](../Problems/spiral-matrix-iii.md)** (`spiral-matrix-iii`)
   - constraints: 1 <= rows, cols <= 100; 0 <= rStart < rows; 0 <= cStart < cols
-  - `SpiralWalkByGrowingStride` [no role] — judged 74, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `SpiralWalkByGrowingStride` [with the library] — judged 74, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Knight-move grid validation
 
 - **[Check Knight Tour Configuration](../Problems/check-knight-tour-configuration.md)** (`check-knight-tour-configuration`)
   - constraints: n == grid.length == grid[i].length; 3 <= n <= 7; 0 <= grid[row][col] < n * n; All integers in grid are unique.
-  - `IsValidGridByPositionLookup` [no role] — judged 54, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `IsValidGridByPositionLookup` [with the library] — judged 54, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Neighbourhood state update
 
 - **[Game of Life](../Problems/game-of-life.md)** (`game-of-life`)
   - constraints: m == board.length; n == board[i].length; 1 <= m, n <= 25; board[i][j] is 0 or 1.
-  - `AdvanceByFullBoardCopy` [no role] — judged 2, differential 74, execution only 0, not applicable 0, skipped 0, failed 0
+  - `AdvanceByFullBoardCopy` [from a general computation] — judged 2, differential 74, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Orthogonal projection sum
 
 - **[Projection Area of 3D Shapes](../Problems/projection-area-of-3d-shapes.md)** (`projection-area-of-3d-shapes`)
   - constraints: n == grid.length == grid[i].length; 1 <= n <= 50; 0 <= grid[i][j] <= 50
-  - `ProjectionAreaBySingleCombinedPass` [no role] — judged 69, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `ProjectionAreaBySingleCombinedPass` [by hand] — judged 69, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Rook direction capture scan
 
 - **[Available Captures for Rook](../Problems/available-captures-for-rook.md)** (`available-captures-for-rook`)
   - constraints: board.length == 8; board[i].length == 8; board[i][j] is either 'R', '.', 'B', or 'p'; There is exactly one cell with board[i][j] == 'R'
-  - `CountRookCapturesByRayWalk` [no role] — judged 55, differential 3, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CountRookCapturesByRayWalk` [with the library] — judged 55, differential 3, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Row extremum sum
 
 - **[Delete Greatest Value in Each Row](../Problems/delete-greatest-value-in-each-row.md)** (`delete-greatest-value-in-each-row`)
   - constraints: m == grid.length; n == grid[i].length; 1 <= m, n <= 50; 1 <= grid[i][j] <= 100
-  - `DeleteGreatestValueByMergeSortColumnMax` [no role] — judged 86, differential 0, execution only 0, not applicable 0, skipped 6, failed 0
+  - `DeleteGreatestValueByMergeSortColumnMax` [with the library] — judged 86, differential 0, execution only 0, not applicable 0, skipped 6, failed 0
 
 ### Row-column count scan
 
 - **[Count Servers that Communicate](../Problems/count-servers-that-communicate.md)** (`count-servers-that-communicate`)
   - constraints: m == grid.length; n == grid[i].length; 1 <= m <= 250; 1 <= n <= 250; grid[i][j] == 0 or 1
-  - `CountServersByRowAndColumnCounts` [no role] — judged 50, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CountServersByRowAndColumnCounts` [with the library] — judged 50, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Row-column marker scan
 
 - **[Set Matrix Zeroes](../Problems/set-matrix-zeroes.md)** (`set-matrix-zeroes`)
   - constraints: m == matrix.length; n == matrix[0].length; 1 <= m, n <= 200; -2^31 <= matrix[i][j] <= 2^31 - 1
-  - `SetZeroesByRowColumnSets` [no role] — judged 2, differential 100, execution only 0, not applicable 0, skipped 0, failed 0
+  - `SetZeroesByRowColumnSets` [with the library] — judged 2, differential 100, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Row-column right-triangle tally
 
 - **[Right Triangles](../Problems/right-triangles.md)** (`right-triangles`)
   - constraints: 1 <= grid.length <= 1000; 1 <= grid[i].length <= 1000; 0 <= grid[i][j] <= 1
-  - `CountByTalliedRowsAndColumns` [no role] — judged 67, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CountByTalliedRowsAndColumns` [with the library] — judged 67, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Row-major reshape
 
 - **[Reshape the Matrix](../Problems/reshape-the-matrix.md)** (`reshape-the-matrix`)
   - constraints: m == mat.length; n == mat[i].length; 1 <= m, n <= 100; -1000 <= mat[i][j] <= 1000; 1 <= r, c <= 300
-  - `ReshapeByLinearIndexDivMod` [no role] — judged 93, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `ReshapeByLinearIndexDivMod` [by hand] — judged 93, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Row-major rotation
 
 - **[Shift 2D Grid](../Problems/shift-2d-grid.md)** (`shift-2d-grid`)
   - constraints: m == grid.length; n == grid[i].length; 1 <= m <= 50; 1 <= n <= 50; -1000 <= grid[i][j] <= 1000; 0 <= k <= 100
-  - `ShiftGridByIndexArithmetic` [no role] — judged 80, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
+  - `ShiftGridByIndexArithmetic` [by hand] — judged 80, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
 
 ### Row-mirror inversion
 
 - **[Flipping an Image](../Problems/flipping-an-image.md)** (`flipping-an-image`)
   - constraints: n == image.length; n == image[i].length; 1 <= n <= 20; images[i][j] is either 0 or 1.
-  - `FlipAndInvertImageByTwoPointerReverse` [no role] — judged 53, differential 0, execution only 0, not applicable 0, skipped 8, failed 0
+  - `FlipAndInvertImageByTwoPointerReverse` [by hand] — judged 53, differential 0, execution only 0, not applicable 0, skipped 8, failed 0
 
 ### Row-zigzag skip traversal
 
 - **[Zigzag Grid Traversal With Skip](../Problems/zigzag-grid-traversal-with-skip.md)** (`zigzag-grid-traversal-with-skip`)
   - constraints: 2 <= n == grid.length <= 50; 2 <= m == grid[i].length <= 50; 1 <= grid[i][j] <= 2500
-  - `TraverseByIndexFormula` [no role] — judged 64, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
+  - `TraverseByIndexFormula` [by hand] — judged 64, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
 
 ### Spiral boundary walk
 
 - **[Spiral Matrix](../Problems/spiral-matrix.md)** (`spiral-matrix`)
   - constraints: m == matrix.length; n == matrix[i].length; 1 <= m, n <= 10; -100 <= matrix[i][j] <= 100
-  - `SpiralOrderByBoundaryPointerShrink` [no role] — judged 52, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+  - `SpiralOrderByBoundaryPointerShrink` [by hand] — judged 52, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 - **[Spiral Matrix II](../Problems/spiral-matrix-ii.md)** (`spiral-matrix-ii`)
   - constraints: 1 <= n <= 20
-  - `GenerateMatrixByBoundaryShrinking` [no role] — judged 20, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `GenerateMatrixByBoundaryShrinking` [by hand] — judged 20, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Spiral Matrix IV](../Problems/spiral-matrix-iv.md)** (`spiral-matrix-iv`)
   - constraints: 1 <= m, n <= 10^5; 1 <= m * n <= 10^5; The number of nodes in the list is in the range [1, m * n].; 0 <= Node.val <= 1000
-  - `SpiralMatrixByBoundaryShrink` [no role] — judged 99, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `SpiralMatrixByBoundaryShrink` [by hand] — judged 99, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Proposed applications
 

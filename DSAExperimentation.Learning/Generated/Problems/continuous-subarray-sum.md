@@ -40,11 +40,25 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### HasSubarraySumMultipleOfKByBruteForce
 
 - applies no curated concept
+- made: by hand
+- roles: Reference
 - verdicts: judged 120, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### HasSubarraySumMultipleOfKByHashMapPrefixRemainder
 
 - applies [Running prefix accumulation](../Concepts/PrefixAccumulation.md) / Prefix totals
+- made: with the library
+- uses: `HashMap<·, ·>`
+- roles: Interview
+- verdicts: judged 120, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### HasSubarraySumMultipleOfKByStretchSum
+
+- applies [Running prefix accumulation](../Concepts/PrefixAccumulation.md) / Prefix totals
+- made: from a general computation
+  - [`StretchSum<·, ·, ·, ·, ·, ·, ·>`](../Library/ProblemsByComputation.md#stretchsum------) with `MaxPlus<·>` as `TSemiring`, `RemainderOfTotal<·, OwnValue<·>>` as `TKeys`, `LengthInSteps` as `TWorth`, `SummedPositions<·, ·, MaxPlus<·>, HashVertexMap<·, ·>>` as `TEarlier`
+- one part away, in `StretchSum<·, ·, ·, ·, ·, ·, ·>`:
+  - `TotalInGroup<·, ·, Addition<·>, OwnValue<·>>` as `TKeys` makes [Longest Well-Performing Interval](../Problems/longest-well-performing-interval.md)
 - verdicts: judged 120, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts
@@ -56,6 +70,6 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 - correctness tests: per-strategy verdict counts under Strategies.
 - operation counts: per-strategy complexity bounds, assumptions and composed costs under Strategies.
 - benchmark class: `DSAExperimentation.Benchmarks.ProblemSolutions.ContinuousSubarraySumBenchmarks`
-- benchmark arms: `HasSubarraySumMultipleOfKByBruteForce` (baseline), `HasSubarraySumMultipleOfKByHashMapPrefixRemainder`.
+- benchmark arms: `HasSubarraySumMultipleOfKByBruteForce` (baseline), `HasSubarraySumMultipleOfKByHashMapPrefixRemainder`, `HasSubarraySumMultipleOfKByStretchSum`.
 - workload dimensions: `Length` (Int32): 200, 5000.
 

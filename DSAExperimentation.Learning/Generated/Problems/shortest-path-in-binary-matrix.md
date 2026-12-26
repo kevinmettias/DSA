@@ -40,16 +40,28 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### ShortestPathBinaryMatrixByBclQueue
 
 - applies no curated concept
+- made: with the library
+- uses: `GridDirections`
 - verdicts: judged 67, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### ShortestPathBinaryMatrixByGridShortestPath
 
 - applies no curated concept
+- made: from a general computation
+  - [`Grid.Where`](../Library/ProblemsByComputation.md#gridwhere) with its own `ClearCells` as `TFilter`
+  - [`GridShortestPath.Distance`](../Library/ProblemsByComputation.md#gridshortestpathdistance) with `NodePerCell` as `TNodes`
+    - which is [`BreadthFirstDistances.To`](../Library/ProblemsByComputation.md#breadthfirstdistancesto) with `GridTopology<·>` as `TTopology`, `GridChildren<·>` as `TChildren`
+      - which is [`Reduce.Graph`](../Library/ProblemsByComputation.md#reducegraph) with `BreadthFirstReduceOrder<·>` as `TOrderStrategy`, `BreadthFirstDistances.DistanceToTarget<·>` as `TAlgebra`, `HashVertexSet<·>` as `TVisited`, `NaturalChildOrder<·, ·>` as `TOrder`, `StaticGraphSuccessors<·, ·, ·>` as `TSuccessors`
+- also uses: `GridSize`, `GridDirections`
+- one part away, in `Grid.Where`:
+  - a part of its own as `TFilter` makes [Count Islands With Total Value Divisible by K](../Problems/count-islands-with-total-value-divisible-by-k.md), [Find the Safest Path in a Grid](../Problems/find-the-safest-path-in-a-grid.md), [Last Day Where You Can Still Cross](../Problems/last-day-where-you-can-still-cross.md), [Maximum Number of Moves to Kill All Pawns](../Problems/maximum-number-of-moves-to-kill-all-pawns.md), [Maximum Number of Points From Grid Queries](../Problems/maximum-number-of-points-from-grid-queries.md), [Number of Islands](../Problems/number-of-islands.md) and 1 more
 - verdicts: judged 67, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### ShortestPathBinaryMatrixByQueueFrontier
 
 - applies [Frontier exploration](../Concepts/FrontierExploration.md) / Level order
+- made: with the library
+- uses: `Queue<·>`, `GridDirections`
 - verdicts: judged 67, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

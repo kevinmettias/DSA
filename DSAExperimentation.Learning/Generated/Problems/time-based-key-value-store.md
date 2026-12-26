@@ -41,12 +41,19 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CreateByBinarySearchFloor
 
 - applies [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Explicit sorted sequence
+- made: from a general computation
+  - [`BinarySearch.UpperBound`](../Library/ProblemsByComputation.md#binarysearchupperbound) with `DynamicArraySequence<·>` as `TSequence`
+- also uses: `DynamicArray<·>`, `HashMap<·, ·>`
+- one part away, in `BinarySearch.UpperBound`:
+  - a part of its own as `TSequence` makes [Range Module](../Problems/range-module.md)
+  - `ArraySequence<·>` as `TSequence` makes [Count Elements With at Least K Greater Values](../Problems/count-elements-with-at-least-k-greater-values.md), [Find First and Last Position of Element in Sorted Array](../Problems/find-first-and-last-position-of-element-in-sorted-array.md), [Number of Flowers in Full Bloom](../Problems/number-of-flowers-in-full-bloom.md), [Online Election](../Problems/online-election.md), [Path Existence Queries in a Graph II](../Problems/path-existence-queries-in-a-graph-ii.md) and 2 more
 - roles: Reference
 - verdicts: judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### CreateByLinearFloorScan
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

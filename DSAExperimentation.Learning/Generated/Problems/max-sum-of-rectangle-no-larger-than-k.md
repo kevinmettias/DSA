@@ -41,11 +41,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### MaxSumSubmatrixByBruteForceWindowScan
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 198, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
 
 ### MaxSumSubmatrixByBstCeilingScan
 
 - applies [Ordered set](../Concepts/OrderedSet.md) / Nearest value
+- made: with the library
+- uses: `BinarySearchTree<·>`
 - verdicts: judged 198, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
 
 ## Required concepts

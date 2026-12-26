@@ -41,11 +41,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### MaximumSegmentSumsByRescanAfterEachRemoval
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 80, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
 
 ### MaximumSegmentSumsByReverseTimeDisjointSet
 
 - applies [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
+- made: with the library
+- uses: `DisjointSet`
 - verdicts: judged 80, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
 
 ## Required concepts

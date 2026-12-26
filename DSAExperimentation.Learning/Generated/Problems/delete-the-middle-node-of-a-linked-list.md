@@ -38,11 +38,13 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### DeleteMiddleByCountThenRebuild
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 58, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### DeleteMiddleBySlowFastPointers
 
 - applies [Linked-list traversal](../Concepts/LinkedListTraversal.md) / Fast-slow midpoint
+- made: by hand
 - verdicts: judged 58, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

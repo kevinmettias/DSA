@@ -38,11 +38,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CountPrimeSetBitsByPrecomputedSet
 
 - applies [Bounded integer arithmetic](../Concepts/BoundedIntegerArithmetic.md) / Bit-count prime lookup
+- made: with the library
+- uses: `Set<·>`
 - verdicts: judged 79, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### CountPrimeSetBitsByTrialDivision
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 79, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

@@ -42,17 +42,36 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### LatestDayToCrossByCellVertices
 
 - applies no curated concept
+- made: from a general computation
+  - [`MonotonePredicateSearch.LastTrue`](../Library/ProblemsByComputation.md#monotonepredicatesearchlasttrue) with its own `CrossableOnDayByCells` as `TPredicate`
+  - [`Grid.Where`](../Library/ProblemsByComputation.md#gridwhere) with its own `DryOnDay` as `TFilter`
+  - [`Reduce.GraphFromAll`](../Library/ProblemsByComputation.md#reducegraphfromall) with `GridSuccessors` as `TSuccessors`, `GridVertices` as `TVertices`, `CellChildren` as `TChildren`, `NaturalChildOrder<·, CellChildren>` as `TOrder`, `CellChildren` as `TOrderedChildren`, `DepthFirstReduceOrder<·>` as `TOrderStrategy`, its own `ReachesLastRowCell` as `TAlgebra`
+    - which is [`SetVisitGuard<·, ·>`](../Library/ProblemsByComputation.md#setvisitguard-) with `DenseVertexSet<·, ·>` as `TSet`
+- also uses: `GridSize`
+- one part away, in `MonotonePredicateSearch.LastTrue`:
+  - a part of its own as `TPredicate` makes [Divide Two Integers](../Problems/divide-two-integers.md), [Longest Common Prefix](../Problems/longest-common-prefix.md), [Maximize the Minimum Powered City](../Problems/maximize-the-minimum-powered-city.md), [Maximum Number of Tasks You Can Assign](../Problems/maximum-number-of-tasks-you-can-assign.md), [Maximum Partition Factor](../Problems/maximum-partition-factor.md), [Maximum Total Beauty of the Gardens](../Problems/maximum-total-beauty-of-the-gardens.md) and 1 more
 - verdicts: judged 35, differential 0, execution only 0, not applicable 0, skipped 19, failed 0
 
 ### LatestDayToCrossByManualBisection
 
 - applies no curated concept
+- made: with the library
+- uses: `GridDirections`
 - verdicts: judged 35, differential 0, execution only 0, not applicable 0, skipped 19, failed 0
 
 ### LatestDayToCrossByPredicateSearch
 
 - applies [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Computed feasibility
-- roles: Composed
+- made: from a general computation
+  - [`MonotonePredicateSearch.LastTrue`](../Library/ProblemsByComputation.md#monotonepredicatesearchlasttrue) with its own `CrossableOnDay` as `TPredicate`
+  - [`Grid.Where`](../Library/ProblemsByComputation.md#gridwhere) with its own `DryOnDay` as `TFilter`
+  - [`Grid.PassableNodes`](../Library/ProblemsByComputation.md#gridpassablenodes) with `NodePerCell` as `TNodes`
+  - [`ConnectedComponents.ReduceEach`](../Library/ProblemsByComputation.md#connectedcomponentsreduceeach) with `GridTopology<NodePerCell>` as `TTopology`, `GridChildren<NodePerCell>` as `TChildren`, `DepthFirstReduceOrder<·>` as `TOrderStrategy`, its own `ReachesLastRow` as `TAlgebra`
+    - which is [`ConnectedComponents.ReduceEachCore`](../Library/ProblemsByComputation.md#connectedcomponentsreduceeachcore) with `StaticGraphSuccessors<·, ·, ·>` as `TSuccessors`
+      - which is [`Reduce.Graph`](../Library/ProblemsByComputation.md#reducegraph) with `HashVertexSet<·>` as `TVisited`, `NaturalChildOrder<·, ·>` as `TOrder`
+- also uses: `GridSize`
+- one part away, in `MonotonePredicateSearch.LastTrue`:
+  - a part of its own as `TPredicate` makes [Divide Two Integers](../Problems/divide-two-integers.md), [Longest Common Prefix](../Problems/longest-common-prefix.md), [Maximize the Minimum Powered City](../Problems/maximize-the-minimum-powered-city.md), [Maximum Number of Tasks You Can Assign](../Problems/maximum-number-of-tasks-you-can-assign.md), [Maximum Partition Factor](../Problems/maximum-partition-factor.md), [Maximum Total Beauty of the Gardens](../Problems/maximum-total-beauty-of-the-gardens.md) and 1 more
 - verdicts: judged 35, differential 0, execution only 0, not applicable 0, skipped 19, failed 0
 
 ## Required concepts

@@ -38,11 +38,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### LongestDecompositionByRollingHash
 
 - applies [Suffix text index](../Concepts/SuffixTextIndex.md) / Rolling-hash equality
+- made: with the library
+- uses: `RollingHash`
 - verdicts: judged 181, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### LongestDecompositionByStringConcatenation
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 181, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

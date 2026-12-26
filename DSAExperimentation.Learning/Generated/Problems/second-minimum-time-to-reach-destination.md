@@ -44,11 +44,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### SecondMinimumTimeByListFrontier
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 84, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### SecondMinimumTimeByQueueFrontier
 
 - applies [Frontier exploration](../Concepts/FrontierExploration.md) / Level order
+- made: with the library
+- uses: `Queue<·>`
 - verdicts: judged 84, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

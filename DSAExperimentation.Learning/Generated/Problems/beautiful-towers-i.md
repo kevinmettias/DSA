@@ -38,11 +38,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### MaximumSumOfHeightsByBruteForce
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 164, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
 
 ### MaximumSumOfHeightsByMonotonicStack
 
 - applies [Candidate dominance](../Concepts/CandidateDominance.md) / Histogram span
+- made: with the library
+- uses: `NearestBoundary`
 - verdicts: judged 164, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
 
 ## Required concepts

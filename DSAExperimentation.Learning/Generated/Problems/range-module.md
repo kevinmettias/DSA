@@ -38,11 +38,17 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CreateByIntervalSetBinarySearch
 
 - applies [Ordered set](../Concepts/OrderedSet.md) / Nearest value
+- made: from a general computation
+  - [`BinarySearch.UpperBound`](../Library/ProblemsByComputation.md#binarysearchupperbound) with its own `StartsView` as `TSequence`
+- also uses: `IntervalSet<·>`
+- one part away, in `BinarySearch.UpperBound`:
+  - `ArraySequence<·>` as `TSequence` makes [Count Elements With at Least K Greater Values](../Problems/count-elements-with-at-least-k-greater-values.md), [Find First and Last Position of Element in Sorted Array](../Problems/find-first-and-last-position-of-element-in-sorted-array.md), [Number of Flowers in Full Bloom](../Problems/number-of-flowers-in-full-bloom.md), [Online Election](../Problems/online-election.md), [Path Existence Queries in a Graph II](../Problems/path-existence-queries-in-a-graph-ii.md), [Queries on Number of Points Inside a Circle](../Problems/queries-on-number-of-points-inside-a-circle.md) and 1 more
 - verdicts: judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### CreateByLinearScan
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

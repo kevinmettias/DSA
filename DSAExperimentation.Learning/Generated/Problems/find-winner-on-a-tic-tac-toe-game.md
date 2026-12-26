@@ -41,16 +41,24 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### FindWinnerByBoardRescan
 
 - applies no curated concept
+- made: with the library
+- uses: `TicTacToeRules`
 - verdicts: judged 84, differential 0, execution only 0, not applicable 0, skipped 30, failed 0
 
 ### FindWinnerByPositionalGame
 
 - applies no curated concept
+- made: from a general computation
+  - [`PositionalGame<·>.Replay`](../Library/ProblemsByComputation.md#positionalgamereplay) with `TwoPlayersAlternating` as `TTurns`, `FreePlacement` as `TPlacement`
+  - [`MnkGame<·>`](../Library/ProblemsByComputation.md#mnkgame) with `TicTacToeBoard` as `TShape`
+- also uses: `TicTacToeRules`
 - verdicts: judged 84, differential 0, execution only 0, not applicable 0, skipped 30, failed 0
 
 ### FindWinnerByRunningCounts
 
 - applies [Adversarial search](../Concepts/AdversarialSearch.md) / Line-tally replay
+- made: with the library
+- uses: `TicTacToeRules`
 - verdicts: judged 84, differential 0, execution only 0, not applicable 0, skipped 30, failed 0
 
 ## Required concepts

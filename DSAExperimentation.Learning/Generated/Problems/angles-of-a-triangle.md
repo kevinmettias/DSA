@@ -38,11 +38,15 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### InternalAnglesByAngleSum
 
 - applies no curated concept
+- made: with the library
+- uses: `EuclideanPolygons`
 - verdicts: judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### InternalAnglesByLawOfCosines
 
 - applies [Geometric computation](../Concepts/GeometricComputation.md) / Triangle angle computation
+- made: with the library
+- uses: `EuclideanPolygons`
 - verdicts: judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

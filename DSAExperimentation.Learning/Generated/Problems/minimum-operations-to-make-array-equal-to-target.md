@@ -38,11 +38,13 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### MinOperationsByBruteForceSimulation
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 97, differential 0, execution only 0, not applicable 0, skipped 8, failed 0
 
 ### MinOperationsByDifferenceScan
 
 - applies [Running prefix accumulation](../Concepts/PrefixAccumulation.md) / Prefix totals
+- made: by hand
 - verdicts: judged 105, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

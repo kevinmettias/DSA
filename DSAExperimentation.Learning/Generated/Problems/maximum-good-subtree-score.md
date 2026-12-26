@@ -42,11 +42,17 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### GoodSubtreeScoreSumByBitmaskTreeFold
 
 - applies [Tree fold](../Concepts/TreeFold.md) / Digit-disjoint subtree score
+- made: from a general computation
+  - [`TreeFold.Fold`](../Library/ProblemsByComputation.md#treefoldfold) with `RootedTreeTopology` as `TTopology`, `ListChildren<·>` as `TChildren`, its own `GoodSubtreeScoreAlgebra` as `TAlgebra`, `NaturalChildOrder<·, ·>` as `TOrder`, `RecursiveFoldEvaluation<·>` as `TStrategy`, `StaticTreeSuccessors<·, ·, ·>` as `TSuccessors`
+- also uses: `ParentArrayTree`
+- one part away, in `TreeFold.Fold`:
+  - a part of its own as `TAlgebra` makes [Count Ways to Build Rooms in an Ant Colony](../Problems/count-ways-to-build-rooms-in-an-ant-colony.md), [Longest Path With Different Adjacent Characters](../Problems/longest-path-with-different-adjacent-characters.md), [Maximum Points After Collecting Coins From All Nodes](../Problems/maximum-points-after-collecting-coins-from-all-nodes.md), [Minimum Edge Toggles on a Tree](../Problems/minimum-edge-toggles-on-a-tree.md)
 - verdicts: judged 4, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### GoodSubtreeScoreSumByBruteForce
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 4, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

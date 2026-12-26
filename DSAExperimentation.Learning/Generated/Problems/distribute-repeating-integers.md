@@ -43,11 +43,16 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CanDistributeByGenericBacktrack
 
 - applies [Backtracking search](../Concepts/BacktrackingSearch.md) / First solution
+- made: with the library
+  - [`Backtrack.TrySearch`](../Library/ProblemsByComputation.md#backtracktrysearch) with `BacktrackingSteps<·, ·>` as `TRules`
+- also uses: `DynamicArray<·>`
 - verdicts: judged 62, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### CanDistributeByNaiveBacktracking
 
 - applies no curated concept
+- made: with the library
+- uses: `DynamicArray<·>`
 - verdicts: judged 62, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

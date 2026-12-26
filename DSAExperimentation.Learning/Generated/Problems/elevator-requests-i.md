@@ -39,11 +39,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### TotalTimeByInlineAbsoluteDifference
 
 - applies [Linear sequence scan](../Concepts/LinearSequenceScan.md) / Consecutive-distance accumulation
+- made: by hand
 - verdicts: judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### TotalTimeByManhattanHeuristic
 
 - applies no curated concept
+- made: with the library
+- uses: `WeightedGridNode`, `ManhattanHeuristic`
 - verdicts: judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

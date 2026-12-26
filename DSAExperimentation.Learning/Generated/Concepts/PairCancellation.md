@@ -80,11 +80,11 @@ strategies whose code reaches it, or both.
 
 - **[Majority Element](../Problems/majority-element.md)** (`majority-element`)
   - constraints: n == nums.length; 1 <= n <= 5 * 10^4; -10^9 <= nums[i] <= 10^9; The input is generated such that a majority element will exist in the array.
-  - `MajorityByBoyerMooreVoting` [no role] — judged 38, differential 0, execution only 0, not applicable 0, skipped 7, failed 0
+  - `MajorityByBoyerMooreVoting` [by hand] — judged 38, differential 0, execution only 0, not applicable 0, skipped 7, failed 0
 
 - **[Majority Element II](../Problems/majority-element-ii.md)** (`majority-element-ii`)
   - constraints: 1 <= nums.length <= 5 * 10^4; -10^9 <= nums[i] <= 10^9
-  - `MajorityByExtendedBoyerMooreVoting` [no role] — judged 77, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MajorityByExtendedBoyerMooreVoting` [by hand] — judged 77, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Proposed applications
 

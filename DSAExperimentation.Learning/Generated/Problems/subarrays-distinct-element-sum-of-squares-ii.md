@@ -38,11 +38,15 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### SumOfSquaresByBruteForce
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 101, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### SumOfSquaresByRangeFenwickTree
 
 - applies [Range aggregation](../Concepts/RangeAggregation.md) / Low-bit blocks
+- made: from a general computation
+  - [`RangeFenwickTree<·, ·>`](../Library/ProblemsByComputation.md#rangefenwicktree-) with `Addition<·>` as `TOperation`
+- also uses: `HashMap<·, ·>`
 - verdicts: judged 101, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

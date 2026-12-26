@@ -378,7 +378,7 @@ A type's line names the curation that claims it, the derived count of enrolled
 strategies whose code reaches it, or both.
 
 - `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.BinaryCutFold` — reached by 27 enrolled strategies (derived)
-- `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Folding.TreeFold` — reached by 13 enrolled strategies (derived)
+- `DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Folding.TreeFold` — reached by 16 enrolled strategies (derived)
 
 ## Experiments
 
@@ -388,12 +388,14 @@ strategies whose code reaches it, or both.
 - `DSAExperimentation.Benchmarks.StrategySwaps.BinaryTreeFoldFormBenchmarks.IncrementalCombination` benchmarked against `DSAExperimentation.Benchmarks.StrategySwaps.BinaryTreeFoldFormBenchmarks.HandWrittenRecursion`: no measured row
 - `DSAExperimentation.Benchmarks.StrategySwaps.BinaryTreeFoldFormBenchmarks.MaterializedProjections` benchmarked against `DSAExperimentation.Benchmarks.StrategySwaps.BinaryTreeFoldFormBenchmarks.HandWrittenRecursion`: no measured row
 - `DSAExperimentation.Benchmarks.StrategySwaps.BinaryTreeFoldFormBenchmarks.ProjectedChildViews` benchmarked against `DSAExperimentation.Benchmarks.StrategySwaps.BinaryTreeFoldFormBenchmarks.HandWrittenRecursion`: no measured row
+- `DSAExperimentation.Benchmarks.StrategySwaps.BinaryTreeFoldFormBenchmarks.WrittenOutForTwoSlots` benchmarked against `DSAExperimentation.Benchmarks.StrategySwaps.BinaryTreeFoldFormBenchmarks.HandWrittenRecursion`: no measured row
+- `DSAExperimentation.Benchmarks.StrategySwaps.BinaryTreeFoldFormBenchmarks.WrittenOutInFull` benchmarked against `DSAExperimentation.Benchmarks.StrategySwaps.BinaryTreeFoldFormBenchmarks.HandWrittenRecursion`: no measured row
 - `DSAExperimentation.Benchmarks.StrategySwaps.SkewedFoldTierBenchmarks.DagTier` benchmarked against `DSAExperimentation.Benchmarks.StrategySwaps.SkewedFoldTierBenchmarks.TreeTier`: no measured row
 - `DSAExperimentation.Benchmarks.StrategySwaps.SkewedFoldTierBenchmarks.GraphTier` benchmarked against `DSAExperimentation.Benchmarks.StrategySwaps.SkewedFoldTierBenchmarks.TreeTier`: no measured row
 
 ## Evidence
 
-- [BinaryTreeFoldFormBenchmarks](../Evidence/README.md#binarytreefoldformbenchmarks) — declared by `DSAExperimentation.Experiments.Families.Folding.BinaryTreeFoldFormConfigurations`; benchmarked configurations: `HandWrittenRecursion`, `MaterializedProjections`, `ProjectedChildViews`, `IncrementalCombination`, `BinaryFoldOverSlots`, `HandFusedProduct`; benchmark arms: `HandWrittenRecursion`, `MaterializedProjections`, `ProjectedChildViews`, `IncrementalCombination`, `BinaryFoldOverSlots`, `HandFusedProduct`; workload dimensions: `Shape`: Balanced, Skewed; `NodeCount`: 500, 1000; measured rows: none in baseline.tsv; architecture evidence: none.
+- [BinaryTreeFoldFormBenchmarks](../Evidence/README.md#binarytreefoldformbenchmarks) — declared by `DSAExperimentation.Experiments.Families.Folding.BinaryTreeFoldFormConfigurations`; benchmarked configurations: `HandWrittenRecursion`, `MaterializedProjections`, `ProjectedChildViews`, `IncrementalCombination`, `BinaryFoldOverSlots`, `HandFusedProduct`, `WrittenOutForTwoSlots`, `WrittenOutInFull`; benchmark arms: `HandWrittenRecursion`, `MaterializedProjections`, `ProjectedChildViews`, `IncrementalCombination`, `BinaryFoldOverSlots`, `HandFusedProduct`, `WrittenOutForTwoSlots`, `WrittenOutInFull`; workload dimensions: `Shape`: Balanced, Skewed; `NodeCount`: 500, 1000; measured rows: none in baseline.tsv; architecture evidence: none.
 - [RangeSumQueryMutableBenchmarks](../Evidence/README.md#rangesumquerymutablebenchmarks) — no declared experiment family; benchmark arms: `ArrayRescan`, `SegmentTreeQuery`; workload dimensions: `Length`: 200, 5000; measured rows: none in baseline.tsv; architecture evidence: none.
 - [SkewedFoldTierBenchmarks](../Evidence/README.md#skewedfoldtierbenchmarks) — declared by `DSAExperimentation.Experiments.Families.Folding.FoldTierConfigurations`; benchmarked configurations: `TreeTier`, `DagTier`, `GraphTier`; benchmark arms: `TreeTier`, `DagTier`, `GraphTier`; workload dimensions: `NodeCount`: 1000, 3000; measured rows: none in baseline.tsv; architecture evidence: none.
 
@@ -403,163 +405,165 @@ strategies whose code reaches it, or both.
 
 - **[Number Of Ways To Reconstruct A Tree](../Problems/number-of-ways-to-reconstruct-a-tree.md)** (`number-of-ways-to-reconstruct-a-tree`)
   - constraints: 1 <= pairs.length <= 10^5; 1 <= xi < yi <= 500; The elements in pairs are unique.
-  - `CheckWaysByHashMapAndMergeSort` [no role] — judged 80, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CheckWaysByHashMapAndMergeSort` [with the library] — judged 80, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Balanced-scope fold
 
 - **[Score of Parentheses](../Problems/score-of-parentheses.md)** (`score-of-parentheses`)
   - constraints: 2 <= s.length <= 50; s consists of only '(' and ')'.; s is a balanced parentheses string.
-  - `ScoreByMonotonicStackFold` [no role] — judged 55, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `ScoreByMonotonicStackFold` [with the library] — judged 55, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Balanced-string subtree rewrite
 
 - **[Special Binary String](../Problems/special-binary-string.md)** (`special-binary-string`)
   - constraints: 1 <= s.length <= 50; s[i] is either '0' or '1'.; s is a special binary string.
-  - `MakeLargestSpecialByMergeSort` [no role] — judged 92, differential 0, execution only 0, not applicable 0, skipped 35, failed 0
+  - `MakeLargestSpecialByMergeSort` [with the library] — judged 92, differential 0, execution only 0, not applicable 0, skipped 35, failed 0
 
 ### Binary-lifting ancestor
 
 - **[Kth Ancestor of a Tree Node](../Problems/kth-ancestor-of-a-tree-node.md)** (`kth-ancestor-of-a-tree-node`)
   - constraints: 1 <= k <= n <= 5 * 10^4; parent.length == n; parent[0] == -1; 0 <= parent[i] < n for all 0 < i < n; 0 <= node < n; There will be at most 5 * 10^4 queries.
-  - `CreateByBinaryLifting` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CreateByBinaryLifting` [by hand] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Bottom-up parity toggles
 
 - **[Minimum Edge Toggles on a Tree](../Problems/minimum-edge-toggles-on-a-tree.md)** (`minimum-edge-toggles-on-a-tree`)
   - constraints: 2 <= n == start.length == target.length <= 10^5; edges.length == n - 1; edges[i] = [ai, bi]; 0 <= ai, bi < n; start[i] is either '0' or '1'.; target[i] is either '0' or '1'.; The input is generated such that edges represents a valid tree.
-  - `MinTogglesByTreeFold` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MinTogglesByTreeFold` [from a general computation] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Diameter measure
 
 - **[Diameter of Binary Tree](../Problems/diameter-of-binary-tree.md)** (`diameter-of-binary-tree`)
   - constraints: The number of nodes in the tree is in the range [1, 10^4].; -100 <= Node.val <= 100
-  - `DiameterByTreeMetricsFold` [Composed] — judged 93, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `DiameterByPathSum` [from a general computation] — judged 93, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `DiameterByTreeMetricsFold` [from a general computation] — judged 93, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Digit-disjoint subtree score
 
 - **[Maximum Good Subtree Score](../Problems/maximum-good-subtree-score.md)** (`maximum-good-subtree-score`)
   - constraints: 1 <= n == vals.length <= 500; 1 <= vals[i] <= 10^9; par.length == n; par[0] == -1; 0 <= par[i] < n for i in [1, n - 1]; The input is generated such that the parent array par represents a valid tree.
-  - `GoodSubtreeScoreSumByBitmaskTreeFold` [no role] — judged 4, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `GoodSubtreeScoreSumByBitmaskTreeFold` [from a general computation] — judged 4, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Expression-scope fold
 
 - **[Basic Calculator](../Problems/basic-calculator.md)** (`basic-calculator`)
   - constraints: 1 <= s.length <= 3 * 10^5; s consists of digits, '+', '-', '(', ')', and ' '.; s represents a valid expression.; '+' is not used as a unary operation (i.e., "+1" and "+(2 + 3)" is invalid).; '-' could be used as a unary operation (i.e., "-1" and "-(2 + 3)" is valid).; There will be no two consecutive operators in the input.; Every number and running calculation will fit in a signed 32-bit integer.
-  - `CalculateByStackScan` [no role] — judged 77, differential 0, execution only 0, not applicable 0, skipped 97, failed 0
+  - `CalculateByStackScan` [with the library] — judged 77, differential 0, execution only 0, not applicable 0, skipped 97, failed 0
 
 - **[Basic Calculator IV](../Problems/basic-calculator-iv.md)** (`basic-calculator-iv`)
   - constraints: 1 <= expression.length <= 250; expression consists of lowercase English letters, digits, '+', '-', '*', '(', ')', ' '.; expression does not contain any leading or trailing spaces.; All the tokens in expression are separated by a single space.; 0 <= evalvars.length <= 100; 1 <= evalvars[i].length <= 20; evalvars[i] consists of lowercase English letters.; evalints.length == evalvars.length; -100 <= evalints[i] <= 100
-  - `EvaluateByHashMapMergeSort` [no role] — judged 122, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
+  - `EvaluateByHashMapMergeSort` [with the library] — judged 122, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
 
 - **[Parsing A Boolean Expression](../Problems/parsing-a-boolean-expression.md)** (`parsing-a-boolean-expression`)
   - constraints: 1 <= expression.length <= 2 * 10^4; expression[i] is one following characters: '(', ')', '&', '|', '!', 't', 'f', and ','.
-  - `IsBoolExprTrueByParserStack` [no role] — judged 104, differential 0, execution only 0, not applicable 0, skipped 26, failed 0
+  - `IsBoolExprTrueByParserStack` [with the library] — judged 104, differential 0, execution only 0, not applicable 0, skipped 26, failed 0
 
 ### Heap-parent index walk
 
 - **[Cycle Length Queries in a Tree](../Problems/cycle-length-queries-in-a-tree.md)** (`cycle-length-queries-in-a-tree`)
   - constraints: 2 <= n <= 30; m == queries.length; 1 <= m <= 10^5; queries[i].length == 2; 1 <= ai, bi <= 2^n - 1; ai != bi
-  - `CycleLengthQueriesByParentIndexWalk` [no role] — judged 67, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
+  - `CycleLengthQueriesByParentIndexWalk` [with the library] — judged 67, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
 
 ### Height measure
 
 - **[Maximum Depth of Binary Tree](../Problems/maximum-depth-of-binary-tree.md)** (`maximum-depth-of-binary-tree`)
   - constraints: The number of nodes in the tree is in the range [0, 10^4].; -100 <= Node.val <= 100
-  - `MaxDepthByTreeMetrics` [Composed] — judged 100, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MaxDepthByPathSum` [from a general computation] — judged 100, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MaxDepthByTreeMetrics` [from a general computation] — judged 100, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Implicit doubling trace
 
 - **[Find the K-th Character in String Game I](../Problems/find-the-k-th-character-in-string-game-i.md)** (`find-the-k-th-character-in-string-game-i`)
   - constraints: 1 <= k <= 500
-  - `KthCharacterByBitCount` [no role] — judged 37, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `KthCharacterByBitCount` [with the library] — judged 37, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Find the K-th Character in String Game II](../Problems/find-the-k-th-character-in-string-game-ii.md)** (`find-the-k-th-character-in-string-game-ii`)
   - constraints: 1 <= k <= 10^14; 1 <= operations.length <= 100; operations[i] is either 0 or 1.; The input is generated such that word has at least k characters after all operations.
-  - `KthCharacterByBackwardTrace` [no role] — judged 45, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
+  - `KthCharacterByBackwardTrace` [with the library] — judged 45, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
 
 - **[K-th Symbol in Grammar](../Problems/k-th-symbol-in-grammar.md)** (`k-th-symbol-in-grammar`)
   - constraints: 1 <= n <= 30; 1 <= k <= 2^n - 1
-  - `KthGrammarByRecursiveHalving` [no role] — judged 50, differential 0, execution only 0, not applicable 0, skipped 36, failed 0
+  - `KthGrammarByRecursiveHalving` [by hand] — judged 50, differential 0, execution only 0, not applicable 0, skipped 36, failed 0
 
 ### Implicit mirror bisection
 
 - **[Find Kth Bit in Nth Binary String](../Problems/find-kth-bit-in-nth-binary-string.md)** (`find-kth-bit-in-nth-binary-string`)
   - constraints: 1 <= n <= 20; 1 <= k <= 2^n - 1
-  - `FindKthBitByRecursiveBisection` [no role] — judged 70, differential 0, execution only 0, not applicable 0, skipped 15, failed 0
+  - `FindKthBitByRecursiveBisection` [by hand] — judged 70, differential 0, execution only 0, not applicable 0, skipped 15, failed 0
 
 ### Label-filtered diameter
 
 - **[Longest Path With Different Adjacent Characters](../Problems/longest-path-with-different-adjacent-characters.md)** (`longest-path-with-different-adjacent-characters`)
   - constraints: n == parent.length == s.length; 1 <= n <= 10^5; 0 <= parent[i] <= n - 1 for all i >= 1; parent[0] == -1; parent represents a valid tree.; s consists of only lowercase English letters.
-  - `LongestPathByTreeFold` [no role] — judged 12, differential 0, execution only 0, not applicable 0, skipped 37, failed 0
+  - `LongestPathByTreeFold` [from a general computation] — judged 12, differential 0, execution only 0, not applicable 0, skipped 37, failed 0
 
 ### Level-order first leaf
 
 - **[Minimum Depth of Binary Tree](../Problems/minimum-depth-of-binary-tree.md)** (`minimum-depth-of-binary-tree`)
   - constraints: The number of nodes in the tree is in the range [0, 10^5].; -1000 <= Node.val <= 1000
-  - `MinDepthByBreadthFirstReduce` [Composed] — judged 95, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MinDepthByBreadthFirstReduce` [from a general computation] — judged 95, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Lexical-scope fold
 
 - **[Parse Lisp Expression](../Problems/parse-lisp-expression.md)** (`parse-lisp-expression`)
   - constraints: 1 <= expression.length <= 2000; There are no leading or trailing spaces in expression.; All tokens are separated by a single space in expression.; The answer and all intermediate calculations of that answer are guaranteed to fit in a 32-bit integer.; The expression is guaranteed to be legal and evaluate to an integer.
-  - `EvaluateByScopeChain` [no role] — judged 88, differential 0, execution only 0, not applicable 0, skipped 23, failed 0
+  - `EvaluateByScopeChain` [with the library] — judged 88, differential 0, execution only 0, not applicable 0, skipped 23, failed 0
 
 ### Nested-scope expansion
 
 - **[Decode String](../Problems/decode-string.md)** (`decode-string`)
   - constraints: 1 <= s.length <= 30; s consists of lowercase English letters, digits, and square brackets '[]'.; s is guaranteed to be a valid input.; All the integers in s are in the range [1, 300].
-  - `DecodeByStackScan` [no role] — judged 127, differential 0, execution only 0, not applicable 0, skipped 6, failed 0
+  - `DecodeByStackScan` [with the library] — judged 127, differential 0, execution only 0, not applicable 0, skipped 6, failed 0
 
 ### Nested-scope reversal
 
 - **[Reverse Substrings Between Each Pair of Parentheses](../Problems/reverse-substrings-between-each-pair-of-parentheses.md)** (`reverse-substrings-between-each-pair-of-parentheses`)
   - constraints: 1 <= s.length <= 2000; s only contains lower case English characters and parentheses.; It is guaranteed that all parentheses are balanced.
-  - `ReverseParenthesesByCharBufferStack` [no role] — judged 63, differential 0, execution only 0, not applicable 0, skipped 30, failed 0
+  - `ReverseParenthesesByCharBufferStack` [with the library] — judged 63, differential 0, execution only 0, not applicable 0, skipped 30, failed 0
 
 ### Nested-scope validation
 
 - **[Valid Parentheses](../Problems/valid-parentheses.md)** (`valid-parentheses`)
   - constraints: 1 <= s.length <= 10^4; s consists of parentheses only '()[]{}'.
-  - `IsValidByBracketStack` [no role] — judged 147, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+  - `IsValidByBracketStack` [with the library] — judged 147, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 ### Postfix stack fold
 
 - **[Evaluate Reverse Polish Notation](../Problems/evaluate-reverse-polish-notation.md)** (`evaluate-reverse-polish-notation`)
   - constraints: 1 <= tokens.length <= 10^4; tokens[i] is either an operator: "+", "-", "*", or "/", or an integer in the range [-200, 200].
-  - `EvaluateByOperandStack` [no role] — judged 80, differential 0, execution only 0, not applicable 0, skipped 16, failed 0
+  - `EvaluateByOperandStack` [with the library] — judged 80, differential 0, execution only 0, not applicable 0, skipped 16, failed 0
 
 ### Quadrant recursion
 
 - **[Fill a Special Grid](../Problems/fill-a-special-grid.md)** (`fill-a-special-grid`)
   - constraints: 0 <= n <= 10
-  - `SpecialGridByRecursiveQuadrants` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `SpecialGridByRecursiveQuadrants` [by hand] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Logical OR of Two Binary Grids Represented as Quad-Trees](../Problems/logical-or-of-two-binary-grids-represented-as-quad-trees.md)** (`logical-or-of-two-binary-grids-represented-as-quad-trees`)
   - constraints: quadTree1 and quadTree2 are both valid Quad-Trees each representing a n * n grid.; n == 2^x where 0 <= x <= 9.
-  - `OrByDirectRecursiveMerge` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `OrByDirectRecursiveMerge` [by hand] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Root-path XOR projection
 
 - **[Kth Smallest Path XOR Sum](../Problems/kth-smallest-path-xor-sum.md)** (`kth-smallest-path-xor-sum`)
   - constraints: 1 <= n == vals.length <= 5 * 10^4; 0 <= vals[i] <= 10^5; par.length == n; par[0] == -1; 0 <= par[i] < n for i in [1, n - 1]; 1 <= queries.length <= 5 * 10^4; queries[j] == [uj, kj]; 0 <= uj < n; 1 <= kj <= n; The input is generated such that the parent array par represents a valid tree.
-  - `KthSmallestXorSumByEulerTourCache` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `KthSmallestXorSumByEulerTourCache` [with the library] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Subtree missing value
 
 - **[Smallest Missing Genetic Value in Each Subtree](../Problems/smallest-missing-genetic-value-in-each-subtree.md)** (`smallest-missing-genetic-value-in-each-subtree`)
   - constraints: n == parents.length == nums.length; 2 <= n <= 10^5; 0 <= parents[i] <= n - 1 for i != 0; parents[0] == -1; parents represents a valid tree.; 1 <= nums[i] <= 10^5; Each nums[i] is distinct.
-  - `SmallestMissingValuesByAncestorChain` [no role] — judged 33, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
+  - `SmallestMissingValuesByAncestorChain` [with the library] — judged 33, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
 
 ### Subtree ordering count
 
 - **[Count Ways to Build Rooms in an Ant Colony](../Problems/count-ways-to-build-rooms-in-an-ant-colony.md)** (`count-ways-to-build-rooms-in-an-ant-colony`)
   - constraints: n == prevRoom.length; 2 <= n <= 10^5; prevRoom[0] == -1; 0 <= prevRoom[i] < n for all 1 <= i < n; Every room is reachable from room 0 once all the rooms are built.
-  - `WaysToBuildOrderByPrecomputedFactorials` [no role] — judged 88, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+  - `WaysToBuildOrderByPrecomputedFactorials` [from a general computation] — judged 88, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 - **[Number of Ways to Reorder Array to Get Same BST](../Problems/number-of-ways-to-reorder-array-to-get-same-bst.md)** (`number-of-ways-to-reorder-array-to-get-same-bst`)
   - constraints: 1 <= nums.length <= 1000; 1 <= nums[i] <= nums.length; All integers in nums are distinct.
-  - `CountWaysByTreeFold` [no role] — judged 26, differential 0, execution only 0, not applicable 0, skipped 47, failed 0
+  - `CountWaysByTreeFold` [from a general computation] — judged 26, differential 0, execution only 0, not applicable 0, skipped 47, failed 0
 
 ## Proposed applications
 

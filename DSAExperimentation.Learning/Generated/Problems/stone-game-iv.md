@@ -37,16 +37,22 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CanAliceWinByBottomUpTable
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 24, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### CanAliceWinBySpragueGrundy
 
 - applies [Impartial game value](../Concepts/ImpartialGameValue.md) / Grundy zero test
+- made: from a general computation
+  - [`SpragueGrundy.Number`](../Library/ProblemsByComputation.md#spraguegrundynumber) with its own `SquareRemovalGame` as `TGame`
+- one part away, in `SpragueGrundy.Number`:
+  - a part of its own as `TGame` makes [Can I Win](../Problems/can-i-win.md), [Divisor Game](../Problems/divisor-game.md), [Nim Game](../Problems/nim-game.md)
 - verdicts: judged 24, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### CanAliceWinByUnmemoizedRecursion
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 14, differential 0, execution only 0, not applicable 0, skipped 10, failed 0
 
 ## Required concepts

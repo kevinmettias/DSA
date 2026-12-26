@@ -39,11 +39,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### ReverseParenthesesByCharBufferStack
 
 - applies [Tree fold](../Concepts/TreeFold.md) / Nested-scope reversal
+- made: with the library
+- uses: `Stack<·>`
 - verdicts: judged 63, differential 0, execution only 0, not applicable 0, skipped 30, failed 0
 
 ### ReverseParenthesesByRepeatedSplice
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 63, differential 0, execution only 0, not applicable 0, skipped 30, failed 0
 
 ## Required concepts

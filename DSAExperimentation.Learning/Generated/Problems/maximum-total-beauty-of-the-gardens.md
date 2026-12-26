@@ -40,11 +40,18 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### MaximumBeautyByLinearSearchOnAnswer
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 106, differential 0, execution only 0, not applicable 0, skipped 7, failed 0
 
 ### MaximumBeautyBySortAndBinarySearch
 
 - applies [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Computed feasibility
+- made: from a general computation
+  - [`MergeSort.Sort`](../Library/ProblemsByComputation.md#mergesortsort) with `ArrayIndexedSequence<·>` as `TSequence`
+  - [`MonotonePredicateSearch.LastTrue`](../Library/ProblemsByComputation.md#monotonepredicatesearchlasttrue) with its own `AffordsHeight` as `TPredicate`
+  - [`BinarySearch.LowerBound`](../Library/ProblemsByComputation.md#binarysearchlowerbound) with `ArraySequence<·>` as `TSequence`
+- one part away, in `MonotonePredicateSearch.LastTrue`:
+  - a part of its own as `TPredicate` makes [Divide Two Integers](../Problems/divide-two-integers.md), [Last Day Where You Can Still Cross](../Problems/last-day-where-you-can-still-cross.md), [Longest Common Prefix](../Problems/longest-common-prefix.md), [Maximize the Minimum Powered City](../Problems/maximize-the-minimum-powered-city.md), [Maximum Number of Tasks You Can Assign](../Problems/maximum-number-of-tasks-you-can-assign.md), [Maximum Partition Factor](../Problems/maximum-partition-factor.md) and 1 more
 - roles: Reference
 - verdicts: judged 106, differential 0, execution only 0, not applicable 0, skipped 7, failed 0
 

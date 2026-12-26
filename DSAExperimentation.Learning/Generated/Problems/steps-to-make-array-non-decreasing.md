@@ -38,11 +38,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### TotalStepsByMonotonicStackSweep
 
 - applies [Candidate dominance](../Concepts/CandidateDominance.md) / Next-greater resolution
+- made: with the library
+- uses: `Stack<·>`
 - verdicts: judged 114, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
 
 ### TotalStepsBySimulatingRounds
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 114, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
 
 ## Required concepts

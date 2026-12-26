@@ -33,7 +33,7 @@ Specialization records:
 
 Declared experiment families: none names this benchmark class.
 
-Benchmark arms: `IterativeRollingTotals` (baseline), `MemoizedRecurrence`.
+Benchmark arms: `IterativeRollingTotals` (baseline), `MemoizedRecurrence`, `LineWalk`, `WrittenOutWalk`.
 Workload dimensions: `StepCount` (Int32): 10, 25, 40.
 Measured rows: no rows in baseline.tsv.
 Architecture evidence: no section names this class.
@@ -192,8 +192,10 @@ Declared experiment families:
   - `IncrementalCombination`: General, Closed, Admitted
   - `BinaryFoldOverSlots`: General, Closed, Admitted
   - `HandFusedProduct`: General, Closed, Admitted
+  - `WrittenOutForTwoSlots`: General, Closed, Admitted
+  - `WrittenOutInFull`: Dedicated, FullySpecialized, Admitted
 
-Benchmark arms: `HandWrittenRecursion` (baseline), `MaterializedProjections`, `ProjectedChildViews`, `IncrementalCombination`, `BinaryFoldOverSlots`, `HandFusedProduct`.
+Benchmark arms: `HandWrittenRecursion` (baseline), `MaterializedProjections`, `ProjectedChildViews`, `IncrementalCombination`, `BinaryFoldOverSlots`, `HandFusedProduct`, `WrittenOutForTwoSlots`, `WrittenOutInFull`.
 Workload dimensions: `Shape` (BinaryTreeShape): Balanced, Skewed; `NodeCount` (Int32): 500, 1000.
 Measured rows: no rows in baseline.tsv.
 Architecture evidence: no section names this class.

@@ -39,11 +39,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CanFormTargetByBruteForceSubsets
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 119, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### CanFormTargetBySetTrackedLinearScan
 
 - applies [Linear sequence scan](../Concepts/LinearSequenceScan.md) / Triplet coordinate cap
+- made: with the library
+- uses: `Set<·>`
 - verdicts: judged 119, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

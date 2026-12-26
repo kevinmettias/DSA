@@ -38,17 +38,39 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### MinCostByIterativeConstantSpace
 
 - applies no curated concept
+- made: by hand
+- verdicts: judged 95, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
+
+### MinCostByLineWalk
+
+- applies no curated concept
+- made: from a general computation
+  - [`LineWalks.To`](../Library/ProblemsByComputation.md#linewalksto) with `MinPlus<·>` as `TSemiring`, its own `CostOfLeaving` as `TSteps`
+    - which is [`WalkSumRecurrence<·, ·, ·, ·, ·, ·>`](../Library/ProblemsByComputation.md#walksumrecurrence-----) with `LineOfSteps<·, ·>` as `TWeighted`, `StepsBack<·, ·>` as `TEdges`, `OnlyEnd<·, ·, ·>` as `TEnds`
 - verdicts: judged 95, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
 
 ### MinCostByMemoizedRecurrence
 
 - applies [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
+- made: with the library
+  - [`Memoizer.Memoize`](../Library/ProblemsByComputation.md#memoizermemoize) with `HashVertexMap<·, ·>` as `TMemo`
+- one part away, in `Memoizer.Memoize`:
+  - `DenseVertexMap<·, ·, DenseRangeVertices>` as `TMemo` makes [Maximum Profit from Valid Topological Order in DAG](../Problems/maximum-profit-from-valid-topological-order-in-dag.md)
 - verdicts: judged 95, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
 
 ### MinCostByNaiveRecursive
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 87, differential 0, execution only 0, not applicable 0, skipped 13, failed 0
+
+### MinCostByWrittenOutWalk
+
+- applies no curated concept
+- made: from what a program wrote out of `WalkSumRecurrence<·, ·, ·, ·, ·, ·>`
+  - [`ShortStepWalks.ReachingTwo`](../Library/ProblemsByComputation.md#shortstepwalksreachingtwo) with `MinPlus<·>` as `TSemiring`, its own `CostOfLeaving` as `TSteps`
+- roles: Specialized
+- verdicts: judged 95, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
 
 ## Required concepts
 
@@ -59,6 +81,6 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 - correctness tests: per-strategy verdict counts under Strategies.
 - operation counts: per-strategy complexity bounds, assumptions and composed costs under Strategies.
 - benchmark class: `DSAExperimentation.Benchmarks.ProblemSolutions.MinCostClimbingStairsBenchmarks`
-- benchmark arms: `NaiveRecursive` (baseline), `MemoizedRecurrence`, `IterativeConstantSpace`.
+- benchmark arms: `NaiveRecursive` (baseline), `MemoizedRecurrence`, `IterativeConstantSpace`, `LineWalk`, `WrittenOutWalk`.
 - workload dimensions: `StepCount` (Int32): 20, 30.
 

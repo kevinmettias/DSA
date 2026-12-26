@@ -39,11 +39,17 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CountByMonotonicDequeWindow
 
 - applies [Sliding-window maintenance](../Concepts/SlidingWindowMaintenance.md) / Counting windows
+- made: from a general computation
+  - [`CircularBuffer<·, ·>`](../Library/ProblemsByComputation.md#circularbuffer-) with `UnboundedCapacity` as `TCapacity`
+- also uses: `Deque<·>`
+- one part away, in `CircularBuffer<·, ·>`:
+  - `BoundedCapacity` as `TCapacity` makes [Design Circular Deque](../Problems/design-circular-deque.md)
 - verdicts: judged 118, differential 0, execution only 0, not applicable 0, skipped 11, failed 0
 
 ### CountByPrefixMaxBruteForce
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 118, differential 0, execution only 0, not applicable 0, skipped 11, failed 0
 
 ## Required concepts

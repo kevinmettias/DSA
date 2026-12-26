@@ -38,6 +38,7 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### MaxPathSumByGainRecursion
 
 - applies [Binary-tree fold](../Concepts/BinaryTreeFold.md) / Bent path extremum
+- made: by hand
 - roles: Interview
 - verdicts: judged 96, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 - time: O(n), worst case
@@ -51,13 +52,37 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### MaxPathSumByProductFold
 
 - applies [Binary-tree fold](../Concepts/BinaryTreeFold.md) / Bent path extremum
-- roles: Composed
+- made: from a general computation
+  - [`TreeFold.Fold`](../Library/ProblemsByComputation.md#treefoldfold) with `BinaryTreeTopology<·>` as `TTopology`, `BinaryTreeChildren<·>` as `TChildren`, `PathSumAlgebra<·, MaxPlus<·>, ·, NodeValue>` as `TAlgebra`, `NaturalChildOrder<·, ·>` as `TOrder`, `RecursiveFoldEvaluation<·>` as `TStrategy`, `StaticTreeSuccessors<·, ·, ·>` as `TSuccessors`
+- one part away, in `TreeFold.Fold`:
+  - `DownwardPathSumAlgebra<·, MaxPlus<·>, ·, EqualWeight<·, ·>>` as `TAlgebra` makes [Maximum Depth of Binary Tree](../Problems/maximum-depth-of-binary-tree.md)
+  - `LeafPathSumAlgebra<·, MinPlus<·>, ·, EqualWeight<·, ·>>` as `TAlgebra` makes [Minimum Depth of Binary Tree](../Problems/minimum-depth-of-binary-tree.md)
+  - `PathSumAlgebra<·, MaxPlus<·>, ·, EqualWeight<·, ·>>` as `TAlgebra` makes [Diameter of Binary Tree](../Problems/diameter-of-binary-tree.md)
+  - a part of its own as `TAlgebra` makes [House Robber III](../Problems/house-robber-iii.md), [Number of Ways to Reorder Array to Get Same BST](../Problems/number-of-ways-to-reorder-array-to-get-same-bst.md), [Smallest Subtree with all the Deepest Nodes](../Problems/smallest-subtree-with-all-the-deepest-nodes.md)
 - verdicts: judged 96, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 - time: O(n), worst case
 - auxiliary space: O(h)
 - where: n = the number of nodes; h = the tree's height in nodes
 - composes: TreeFold over the binary topology, one Combine per node producing the product report: O(n)
 - composes: FoldStack, the open nodes' child results: O(h)
+- assumes: the input is a binary tree of n nodes and height h, h at most n
+- assumes: combining a node with its children's results takes O(1)
+- assumes: the call stack is the auxiliary space, one frame per level of the path being folded
+- assumes: node values fit an int, and so does every path sum, as the statement's bounds give
+
+### MaxPathSumByWrittenOutPathSum
+
+- applies [Binary-tree fold](../Concepts/BinaryTreeFold.md) / Bent path extremum
+- made: from what a program wrote out of `FoldRecurrence<·, ·, ·, ·, ·>`
+  - [`BinaryPathSum.Anywhere`](../Library/ProblemsByComputation.md#binarypathsumanywhere) with `BinaryTreeSlotsSource<·>` as `TSource`, `BinaryTreeSlots<·>` as `TSlots`, `MaxPlus<·>` as `TSemiring`, its own `NodeValue` as `TWeight`
+- one part away, in `BinaryPathSum.Anywhere`:
+  - `EqualWeight<·, ·>` as `TWeight` makes [Diameter of Binary Tree](../Problems/diameter-of-binary-tree.md)
+- roles: Specialized
+- verdicts: judged 96, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+- time: O(n), worst case
+- auxiliary space: O(h)
+- where: n = the number of nodes; h = the tree's height in nodes
+- composes: the sum of paths written out for two places, one visit per node: O(n)
 - assumes: the input is a binary tree of n nodes and height h, h at most n
 - assumes: combining a node with its children's results takes O(1)
 - assumes: the call stack is the auxiliary space, one frame per level of the path being folded
@@ -72,6 +97,6 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 - correctness tests: per-strategy verdict counts under Strategies.
 - operation counts: per-strategy complexity bounds, assumptions and composed costs under Strategies.
 - benchmark class: `DSAExperimentation.Benchmarks.ProblemSolutions.BinaryTreeMaximumPathSumBenchmarks`
-- benchmark arms: `GainRecursion` (baseline), `ProductFold`.
+- benchmark arms: `GainRecursion` (baseline), `ProductFold`, `WrittenOutPathSum`.
 - workload dimensions: `NodeCount` (Int32): 300, 3000, 30000.
 

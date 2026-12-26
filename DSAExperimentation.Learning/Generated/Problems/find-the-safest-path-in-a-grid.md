@@ -40,16 +40,34 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### MaximumSafenessFactorByBclBfs
 
 - applies no curated concept
+- made: with the library
+- uses: `GridDirections`
 - verdicts: judged 66, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### MaximumSafenessFactorByHeap
 
 - applies [Shortest-path relaxation](../Concepts/ShortestPathRelaxation.md) / Priority relaxation
+- made: from a general computation
+  - [`Heap<·, ·>`](../Library/ProblemsByComputation.md#heap-) with `ByPriorityOrder<·, ·>` as `TOrder`
+  - [`GridTopology<·>`](../Library/ProblemsByComputation.md#gridtopology) with `NodePerCell` as `TNodes`
+  - [`GridChildren<·>`](../Library/ProblemsByComputation.md#gridchildren) with `NodePerCell` as `TNodes`
+- also uses: `Queue<·>`, `Grid`, `GridDirections`
+- one part away, in `Heap<·, ·>`:
+  - a part of its own as `TOrder` makes [Merge k Sorted Lists](../Problems/merge-k-sorted-lists.md)
+  - `MinHeapOrder<·>` as `TOrder` makes [Design a Number Container System](../Problems/design-a-number-container-system.md), [Find Building Where Alice and Bob Can Meet](../Problems/find-building-where-alice-and-bob-can-meet.md), [Find Kth Largest XOR Coordinate Value](../Problems/find-kth-largest-xor-coordinate-value.md), [Find Servers That Handled Most Number of Requests](../Problems/find-servers-that-handled-most-number-of-requests.md), [Find the Kth Largest Integer in the Array](../Problems/find-the-kth-largest-integer-in-the-array.md) and 9 more
 - verdicts: judged 66, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### MaximumSafenessFactorByValueGridBfs
 
 - applies no curated concept
+- made: from a general computation
+  - [`Grid.Where`](../Library/ProblemsByComputation.md#gridwhere) with its own `SafenessFloor` as `TFilter`
+  - [`BreadthFirstDistances.To`](../Library/ProblemsByComputation.md#breadthfirstdistancesto) with `GridSuccessors` as `TSuccessors`, `GridVertices` as `TVertices`, `CellChildren` as `TChildren`
+    - which is [`Reduce.Graph`](../Library/ProblemsByComputation.md#reducegraph) with `NaturalChildOrder<·, ·>` as `TOrder`, `BreadthFirstReduceOrder<·>` as `TOrderStrategy`, `BreadthFirstDistances.DistanceToTarget<·>` as `TAlgebra`
+      - which is [`SetVisitGuard<·, ·>`](../Library/ProblemsByComputation.md#setvisitguard-) with `DenseVertexSet<·, ·>` as `TSet`
+- also uses: `Queue<·>`, `GridSize`, `GridDirections`
+- one part away, in `Grid.Where`:
+  - a part of its own as `TFilter` makes [Count Islands With Total Value Divisible by K](../Problems/count-islands-with-total-value-divisible-by-k.md), [Last Day Where You Can Still Cross](../Problems/last-day-where-you-can-still-cross.md), [Maximum Number of Moves to Kill All Pawns](../Problems/maximum-number-of-moves-to-kill-all-pawns.md), [Maximum Number of Points From Grid Queries](../Problems/maximum-number-of-points-from-grid-queries.md), [Number of Islands](../Problems/number-of-islands.md), [Shortest Path in Binary Matrix](../Problems/shortest-path-in-binary-matrix.md) and 1 more
 - verdicts: judged 66, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

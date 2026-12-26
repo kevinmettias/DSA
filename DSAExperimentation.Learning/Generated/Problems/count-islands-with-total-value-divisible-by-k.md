@@ -42,16 +42,34 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CountByCellVertices
 
 - applies no curated concept
+- made: from a general computation
+  - [`Grid.Where`](../Library/ProblemsByComputation.md#gridwhere) with its own `PositiveCell` as `TFilter`
+  - [`ConnectedComponents.ReduceEach`](../Library/ProblemsByComputation.md#connectedcomponentsreduceeach) with `GridSuccessors` as `TSuccessors`, `GridVertices` as `TVertices`, `CellChildren` as `TChildren`, `DepthFirstReduceOrder<·>` as `TOrderStrategy`, its own `CellIslandTotal` as `TAlgebra`
+    - which is [`Reduce.Graph`](../Library/ProblemsByComputation.md#reducegraph) with `HashVertexSet<·>` as `TVisited`, `NaturalChildOrder<·, ·>` as `TOrder`
+- also uses: `GridSize`
+- one part away, in `Grid.Where`:
+  - a part of its own as `TFilter` makes [Find the Safest Path in a Grid](../Problems/find-the-safest-path-in-a-grid.md), [Last Day Where You Can Still Cross](../Problems/last-day-where-you-can-still-cross.md), [Maximum Number of Moves to Kill All Pawns](../Problems/maximum-number-of-moves-to-kill-all-pawns.md), [Maximum Number of Points From Grid Queries](../Problems/maximum-number-of-points-from-grid-queries.md), [Number of Islands](../Problems/number-of-islands.md), [Shortest Path in Binary Matrix](../Problems/shortest-path-in-binary-matrix.md) and 1 more
 - verdicts: judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### CountByConnectedComponents
 
 - applies [Connected components](../Concepts/ReachabilityComponents.md) / Offline traversal
+- made: from a general computation
+  - [`Grid.Where`](../Library/ProblemsByComputation.md#gridwhere) with its own `PositiveCell` as `TFilter`
+  - [`Grid.PassableNodes`](../Library/ProblemsByComputation.md#gridpassablenodes) with `NodePerCell` as `TNodes`
+  - [`ConnectedComponents.ReduceEach`](../Library/ProblemsByComputation.md#connectedcomponentsreduceeach) with `GridTopology<NodePerCell>` as `TTopology`, `GridChildren<NodePerCell>` as `TChildren`, `DepthFirstReduceOrder<·>` as `TOrderStrategy`, its own `IslandTotal` as `TAlgebra`
+    - which is [`ConnectedComponents.ReduceEachCore`](../Library/ProblemsByComputation.md#connectedcomponentsreduceeachcore) with `StaticGraphSuccessors<·, ·, ·>` as `TSuccessors`
+      - which is [`Reduce.Graph`](../Library/ProblemsByComputation.md#reducegraph) with `HashVertexSet<·>` as `TVisited`, `NaturalChildOrder<·, ·>` as `TOrder`
+- also uses: `GridSize`
+- one part away, in `Grid.Where`:
+  - a part of its own as `TFilter` makes [Find the Safest Path in a Grid](../Problems/find-the-safest-path-in-a-grid.md), [Last Day Where You Can Still Cross](../Problems/last-day-where-you-can-still-cross.md), [Maximum Number of Moves to Kill All Pawns](../Problems/maximum-number-of-moves-to-kill-all-pawns.md), [Maximum Number of Points From Grid Queries](../Problems/maximum-number-of-points-from-grid-queries.md), [Number of Islands](../Problems/number-of-islands.md), [Shortest Path in Binary Matrix](../Problems/shortest-path-in-binary-matrix.md) and 1 more
 - verdicts: judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### CountByFloodFillStack
 
 - applies no curated concept
+- made: with the library
+- uses: `GridDirections`
 - verdicts: judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

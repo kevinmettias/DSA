@@ -38,11 +38,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### SortByArraySort
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 101, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### SortByMergeSortOverSequence
 
 - applies [Comparison sorting](../Concepts/ComparisonSorting.md) / Flatten-sort-rebuild
+- made: with the library
+  - [`MergeSort.Sort`](../Library/ProblemsByComputation.md#mergesortsort) with `ArrayIndexedSequence<·>` as `TSequence`
 - verdicts: judged 101, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

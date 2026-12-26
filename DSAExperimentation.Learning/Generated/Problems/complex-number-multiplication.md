@@ -37,11 +37,13 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### MultiplyBySpanParse
 
 - applies [Character-sequence scanning](../Concepts/CharacterSequenceScanning.md) / Complex-pair product parse
+- made: by hand
 - verdicts: judged 62, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### MultiplyByStringSplit
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 62, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

@@ -37,11 +37,13 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CountByBitClear
 
 - applies [Bounded integer arithmetic](../Concepts/BoundedIntegerArithmetic.md) / Bit-mask counting scan
+- made: by hand
 - verdicts: judged 127, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 ### CountByShiftAndMask
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 127, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 ## Required concepts

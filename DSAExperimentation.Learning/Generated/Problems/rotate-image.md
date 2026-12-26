@@ -39,11 +39,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### RotateByArrayReverse
 
 - applies [Grid traversal](../Concepts/GridTraversal.md) / Flatten-transform-rebuild
+- made: by hand
 - verdicts: judged 2, differential 38, execution only 0, not applicable 0, skipped 1, failed 0
 
 ### RotateByStackReverse
 
 - applies no curated concept
+- made: with the library
+- uses: `Stack<·>`
 - verdicts: judged 2, differential 38, execution only 0, not applicable 0, skipped 1, failed 0
 
 ## Required concepts

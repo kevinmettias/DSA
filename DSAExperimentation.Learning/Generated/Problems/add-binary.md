@@ -39,11 +39,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### AddByBitStack
 
 - applies no curated concept
+- made: with the library
+- uses: `Stack<·>`
 - verdicts: judged 86, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### AddByCharArrayReverse
 
 - applies [Bounded integer arithmetic](../Concepts/BoundedIntegerArithmetic.md) / Digit carry addition
+- made: by hand
 - verdicts: judged 86, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

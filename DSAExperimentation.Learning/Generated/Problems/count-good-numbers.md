@@ -37,11 +37,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CountGoodNumbersByExponentiationBySquaring
 
 - applies [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Exponentiation by squaring
+- made: with the library
+  - [`RepeatedCombination.Of`](../Library/ProblemsByComputation.md#repeatedcombinationof) with `ModularPower.Product` as `TOperation`
 - verdicts: judged 29, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### CountGoodNumbersByRepeatedMultiplication
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 29, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

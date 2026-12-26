@@ -39,11 +39,17 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### FinalStringByDeque
 
 - applies [Character-sequence scanning](../Concepts/CharacterSequenceScanning.md) / Reversed-prefix replay
+- made: from a general computation
+  - [`CircularBuffer<·, ·>`](../Library/ProblemsByComputation.md#circularbuffer-) with `UnboundedCapacity` as `TCapacity`
+- also uses: `Deque<·>`
+- one part away, in `CircularBuffer<·, ·>`:
+  - `BoundedCapacity` as `TCapacity` makes [Design Circular Deque](../Problems/design-circular-deque.md)
 - verdicts: judged 171, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### FinalStringByReversal
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 171, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

@@ -45,11 +45,15 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### ReachableNodesByDepthFirstFloodFill
 
 - applies [Frontier exploration](../Concepts/FrontierExploration.md) / Depth order
+- made: with the library
+- uses: `Set<·>`
 - verdicts: judged 61, differential 0, execution only 0, not applicable 0, skipped 10, failed 0
 
 ### ReachableNodesByDisjointSet
 
 - applies no curated concept
+- made: with the library
+- uses: `DisjointSet`, `Set<·>`
 - verdicts: judged 61, differential 0, execution only 0, not applicable 0, skipped 10, failed 0
 
 ## Required concepts

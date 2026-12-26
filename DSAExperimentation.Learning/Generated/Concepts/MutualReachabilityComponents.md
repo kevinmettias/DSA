@@ -251,15 +251,15 @@ strategies whose code reaches it, or both.
 
 - **[Count Visited Nodes in a Directed Graph](../Problems/count-visited-nodes-in-a-directed-graph.md)** (`count-visited-nodes-in-a-directed-graph`)
   - constraints: n == edges.length; 2 <= n <= 10^5; 0 <= edges[i] <= n - 1; edges[i] != i
-  - `CountVisitedNodesBySccAndReverseBfs` [no role] — judged 54, differential 0, execution only 0, not applicable 0, skipped 37, failed 0
+  - `CountVisitedNodesBySccAndReverseBfs` [from a general computation] — judged 54, differential 0, execution only 0, not applicable 0, skipped 37, failed 0
 
 - **[Longest Cycle in a Graph](../Problems/longest-cycle-in-a-graph.md)** (`longest-cycle-in-a-graph`)
   - constraints: n == edges.length; 2 <= n <= 10^5; -1 <= edges[i] < n; edges[i] != i
-  - `LongestCycleByTarjanComponents` [no role] — judged 67, differential 0, execution only 0, not applicable 0, skipped 39, failed 0
+  - `LongestCycleByTarjanComponents` [from a general computation] — judged 67, differential 0, execution only 0, not applicable 0, skipped 39, failed 0
 
 - **[Maximum Employees to Be Invited to a Meeting](../Problems/maximum-employees-to-be-invited-to-a-meeting.md)** (`maximum-employees-to-be-invited-to-a-meeting`)
   - constraints: n == favorite.length; 2 <= n <= 10^5; 0 <= favorite[i] <= n - 1; favorite[i] != i
-  - `MaximumInvitedByGraphPrimitiveComposition` [no role] — judged 61, differential 0, execution only 0, not applicable 0, skipped 63, failed 0
+  - `MaximumInvitedByGraphPrimitiveComposition` [from a general computation] — judged 61, differential 0, execution only 0, not applicable 0, skipped 63, failed 0
 
 ## Specialized problems
 

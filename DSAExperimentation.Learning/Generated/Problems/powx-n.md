@@ -41,11 +41,13 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### PowByExponentiationBySquaring
 
 - applies [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Exponentiation by squaring
+- made: by hand
 - verdicts: judged 63, differential 0, execution only 0, not applicable 0, skipped 15, failed 0
 
 ### PowByRepeatedMultiplication
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 57, differential 0, execution only 0, not applicable 0, skipped 21, failed 0
 
 ## Required concepts

@@ -46,11 +46,11 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 [Products/Sequences/Aggregates](../../../DSAExperimentation/Products/Sequences/Aggregates)
 
 - `DifferenceTrees`: answers `IRangeAddRangeQuery`; takes `IPointAddRangeQuery`; built from `RangeBounds`
-- `FoldedRange`: answers `IPointAssignRangeQuery`; takes `IUnitalMagma`
+- `FoldedRange`: answers `IPointAssignRangeQuery`; takes `IUnitalMagma`; built from `Scan`
 - `MatrixPrefixSums`: answers `IRectangleQuery`; takes `IAbelianGroup`; built from `MatrixShape`, `RangeBounds`
-- `MatrixScan`: answers `IPointAddRectangleQuery`; takes `IAbelianGroup`; built from `MatrixShape`
+- `MatrixScan`: answers `IPointAddRectangleQuery`; takes `IAbelianGroup`; built from `MatrixShape`, `Scan`
 - `MatrixShape`: built from `RangeBounds`; part of `MatrixFenwickTree`, `MatrixPrefixSums`, `MatrixScan`, `RowFenwickTrees`, `RowPointAddRangeQueries`, `RowPrefixSums`, `RowRangeQueries`
-- `PointAddArray`: answers `IPointAddRangeQuery`; takes `ICommutativeMonoid`; built from `RangeBounds`
+- `PointAddArray`: answers `IPointAddRangeQuery`; takes `ICommutativeMonoid`; built from `RangeBounds`, `Scan`
 - `PointAssignAsPointAdd`: answers `IPointAddRangeQuery`; takes `IMonoid`, `IPointAssignRangeQuery`
 - `PrefixSums`: answers `IRangeQuery`; takes `IAbelianGroup`; built from `ArraySequence`, `RangeBounds`, `Scan`; part of `RowPrefixSums`
 - `RangeAddArray`: answers `IRangeAddRangeQuery`; built from `RangeBounds`
@@ -62,7 +62,7 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 - `RowRangeQueries`: answers `IRectangleQuery`; takes `IMonoid`, `IRangeQuery`; built from `MatrixShape`; part of `RowPointAddRangeQueries`
 - `ScanWindow`: answers `IWindowAggregate`; takes `IUnitalMagma`
 - `SparseTable`: answers `IRangeQuery`; takes `IIdempotentMonoid`; built from `RangeBounds`
-- `SqrtBlocks`: answers `IPointAddRangeQuery`; takes `ICommutativeMonoid`; built from `RangeBounds`
+- `SqrtBlocks`: answers `IPointAddRangeQuery`; takes `ICommutativeMonoid`; built from `RangeBounds`, `Scan`
 - `TwoStackWindow`: answers `IWindowAggregate`; takes `IRoundedMonoid`
 
 ## Products/Sequences/Alignment
@@ -94,9 +94,9 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 [Products/Sequences/Circular](../../../DSAExperimentation/Products/Sequences/Circular)
 
 - `BoundedCapacity`: answers `IBufferCapacity`; part of `BoundedDeque`, `BoundedQueue`
-- `CircularBuffer`: takes `IBufferCapacity`; part of `BoundedDeque`, `BoundedQueue`, `Deque`, `MonotonicDeque`, `Queue`
+- `CircularBuffer`: takes `IBufferCapacity`; part of `BoundedDeque`, `BoundedQueue`, `Deque`, `MonotonicDeque`, `NeverFull`, `Queue`
 - `IBufferCapacity`
-- `UnboundedCapacity`: answers `IBufferCapacity`; part of `Deque`, `MonotonicDeque`, `Queue`
+- `UnboundedCapacity`: answers `IBufferCapacity`; part of `Deque`, `MonotonicDeque`, `NeverFull`, `Queue`
 
 ## Products/Sequences/Cursors
 
@@ -127,6 +127,7 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 - `IBoundedDeque`
 - `IDeque`
 - `LinkedDeque`: answers `IDeque`; built from `DoublyLinkedListNode`, `LinkedNode`
+- `NeverFull`: answers `IBoundedDeque`; built from `CircularBuffer`, `UnboundedCapacity`; part of `MonotonicDeque`
 - `ShiftingDeque`: answers `IDeque`
 - `StackTripleDeque`: answers `IDeque`; takes `IStack`
 - `TwoStackDeque`: answers `IDeque`
@@ -135,12 +136,13 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 
 [Products/Sequences/Deques/Monotonic](../../../DSAExperimentation/Products/Sequences/Deques/Monotonic)
 
-- `BoundedMonotonicWindow`: answers `IWindowAggregate`; takes `IBoundedDeque`, `IWindowOrder`; built from `EmptyStart`
+- `BoundedMonotonicWindow`: answers `IWindowAggregate`; takes `IBoundedDeque`, `IWindowOrder`; built from `EmptyStart`, `MonotonicEntries`
 - `IWindowOrder`
 - `MaxWindowOrder`: answers `ITotalOrder`, `IWindowOrder`; part of `MinMaxWindow`
 - `MinMaxWindow`: built from `MaxWindowOrder`, `MinWindowOrder`, `MonotonicDeque`
 - `MinWindowOrder`: answers `ITotalOrder`, `IWindowOrder`; part of `MinMaxWindow`
-- `MonotonicDeque`: answers `IWindowAggregate`; takes `IWindowOrder`; built from `CircularBuffer`, `UnboundedCapacity`; part of `MinMaxWindow`
+- `MonotonicDeque`: answers `IWindowAggregate`; takes `IWindowOrder`; built from `CircularBuffer`, `MonotonicEntries`, `NeverFull`, `UnboundedCapacity`; part of `MinMaxWindow`
+- `MonotonicEntries`: takes `IBoundedDeque`, `IWindowOrder`; part of `BoundedMonotonicWindow`, `MonotonicDeque`
 
 ## Products/Sequences/Deques/Queues
 
@@ -238,7 +240,7 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 
 [Products/Sequences/Scans](../../../DSAExperimentation/Products/Sequences/Scans)
 
-- `ExceptSelf`: takes `IRoundedMonoid`; built from `Scan`
+- `ExceptSelf`: takes `IRoundedMonoid`; built from `Scan`; part of `CardinalityModelCounting`
 
 ## Products/Sequences/Searching
 
@@ -310,6 +312,13 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 - `ILongestRepeatIndex`
 - `ISubstringIndex`
 - `SubstringOccurrence`: part of `HashedTextIndex`, `SuffixArray`, `SuffixAutomaton`, `SuffixTree`
+
+## Products/Sequences/Synchronous
+
+[Products/Sequences/Synchronous](../../../DSAExperimentation/Products/Sequences/Synchronous)
+
+- `ISynchronousStep`
+- `SynchronousSteps`: takes `ISynchronousStep`; part of `Centrality`, `ElementaryAutomaton`, `LaplacianSmoothing`, `LargerThanLifeBoard`, `LifeBoard`, `MarkovChains`
 
 ## Products/Sequences/Text
 

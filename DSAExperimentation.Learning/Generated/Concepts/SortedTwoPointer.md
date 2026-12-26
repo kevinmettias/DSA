@@ -80,15 +80,15 @@ strategies whose code reaches it, or both.
 
 - **[3Sum](../Problems/3sum.md)** (`3sum`)
   - constraints: 3 <= nums.length <= 3000; -10^5 <= nums[i] <= 10^5
-  - `FindTripletsByMergeSortTwoPointers` [no role] — judged 100, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `FindTripletsByMergeSortTwoPointers` [with the library] — judged 100, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[3Sum Closest](../Problems/3sum-closest.md)** (`3sum-closest`)
   - constraints: 3 <= nums.length <= 500; -1000 <= nums[i] <= 1000; -10^4 <= target <= 10^4
-  - `ClosestSumByMergeSortTwoPointers` [no role] — judged 92, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
+  - `ClosestSumByMergeSortTwoPointers` [with the library] — judged 92, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
 
 - **[3Sum With Multiplicity](../Problems/3sum-with-multiplicity.md)** (`3sum-with-multiplicity`)
   - constraints: 3 <= arr.length <= 3000; 0 <= arr[i] <= 100; 0 <= target <= 300
-  - `CountTripletsByMergeSortTwoPointers` [no role] — judged 84, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
+  - `CountTripletsByMergeSortTwoPointers` [with the library] — judged 84, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
 
 ## Proposed applications
 

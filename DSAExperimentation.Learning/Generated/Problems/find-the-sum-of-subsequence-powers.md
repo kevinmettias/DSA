@@ -39,11 +39,17 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### SumOfPowersByBruteForce
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 31, differential 0, execution only 0, not applicable 0, skipped 88, failed 0
 
 ### SumOfPowersByThresholdCounting
 
 - applies [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
+- made: with the library
+  - [`MergeSort.Sort`](../Library/ProblemsByComputation.md#mergesortsort) with `ArrayIndexedSequence<·>` as `TSequence`
+  - [`Memoizer.Memoize`](../Library/ProblemsByComputation.md#memoizermemoize) with `HashVertexMap<·, ·>` as `TMemo`
+- one part away, in `Memoizer.Memoize`:
+  - `DenseVertexMap<·, ·, DenseRangeVertices>` as `TMemo` makes [Maximum Profit from Valid Topological Order in DAG](../Problems/maximum-profit-from-valid-topological-order-in-dag.md)
 - verdicts: judged 114, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
 
 ## Required concepts

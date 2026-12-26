@@ -39,11 +39,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### PredictPartyVictoryByCircularRescan
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 177, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### PredictPartyVictoryByTwoQueueSimulation
 
 - applies [State-machine simulation](../Concepts/StateMachineSimulation.md) / Circular ban queue
+- made: with the library
+- uses: `Queue<·>`
 - verdicts: judged 177, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

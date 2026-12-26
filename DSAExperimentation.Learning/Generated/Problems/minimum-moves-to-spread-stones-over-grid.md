@@ -39,11 +39,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### MinimumMovesByBacktrackPermutation
 
 - applies [Backtracking search](../Concepts/BacktrackingSearch.md) / Every solution
+- made: with the library
+  - [`Backtrack.TrySearch`](../Library/ProblemsByComputation.md#backtracktrysearch) with `BacktrackingSteps<·, ·>` as `TRules`
 - verdicts: judged 26, differential 0, execution only 0, not applicable 0, skipped 13, failed 0
 
 ### MinimumMovesByBruteForcePermutation
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 26, differential 0, execution only 0, not applicable 0, skipped 13, failed 0
 
 ## Required concepts

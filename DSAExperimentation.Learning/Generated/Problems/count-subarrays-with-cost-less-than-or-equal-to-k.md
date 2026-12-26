@@ -39,11 +39,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CountByBruteForce
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### CountByMonotonicDeques
 
 - applies [Sliding-window maintenance](../Concepts/SlidingWindowMaintenance.md) / Counting windows
+- made: with the library
+- uses: `MinMaxWindow<·>`
 - verdicts: judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

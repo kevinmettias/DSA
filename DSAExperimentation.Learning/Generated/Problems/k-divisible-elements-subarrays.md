@@ -39,11 +39,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CountDistinctByHashSetDedupe
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 118, differential 0, execution only 0, not applicable 0, skipped 13, failed 0
 
 ### CountDistinctBySetDedupe
 
 - applies [Hash-backed lookup](../Concepts/HashBackedLookup.md) / Subarray signature set
+- made: with the library
+- uses: `Set<·>`
 - verdicts: judged 118, differential 0, execution only 0, not applicable 0, skipped 13, failed 0
 
 ## Required concepts

@@ -39,11 +39,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CountByBruteForceRowColumnScan
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 67, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### CountByTalliedRowsAndColumns
 
 - applies [Grid traversal](../Concepts/GridTraversal.md) / Row-column right-triangle tally
+- made: with the library
+- uses: `HashMap<·, ·>`
 - verdicts: judged 67, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

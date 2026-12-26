@@ -39,6 +39,7 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CountUnplacedByBruteForce
 
 - applies [Ordered set](../Concepts/OrderedSet.md) / Indexed capacity scan
+- made: by hand
 - verdicts: judged 98, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

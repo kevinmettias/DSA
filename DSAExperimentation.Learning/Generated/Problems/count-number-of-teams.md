@@ -40,11 +40,17 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CountTeamsByFenwickSweeps
 
 - applies [Range aggregation](../Concepts/RangeAggregation.md) / Low-bit blocks
+- made: from a general computation
+  - [`FenwickTree<·, ·>`](../Library/ProblemsByComputation.md#fenwicktree-) with `Addition<·>` as `TOperation`
+- also uses: `CompressedCoordinates<·>`
+- one part away, in `FenwickTree<·, ·>`:
+  - `BitwiseXor<·>` as `TOperation` makes [Palindromic Path Queries in a Tree](../Problems/palindromic-path-queries-in-a-tree.md)
 - verdicts: judged 103, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
 
 ### CountTeamsByTripleLoop
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 103, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
 
 ## Required concepts

@@ -43,11 +43,15 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### SmallestMissingValuesByAncestorChain
 
 - applies [Tree fold](../Concepts/TreeFold.md) / Subtree missing value
+- made: with the library
+- uses: `ParentArrayTree`, `RootedTreeNode`, `DepthFirstSearch`, `Set<·>`
 - verdicts: judged 33, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
 
 ### SmallestMissingValuesBySubtreeRescan
 
 - applies no curated concept
+- made: with the library
+- uses: `ParentArrayTree`, `RootedTreeNode`
 - verdicts: judged 33, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
 
 ## Required concepts

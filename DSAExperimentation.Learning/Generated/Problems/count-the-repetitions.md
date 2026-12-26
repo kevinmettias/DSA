@@ -39,11 +39,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### GetMaxRepetitionsByHashMapCycleDetection
 
 - applies [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
+- made: with the library
+- uses: `HashMap<·, ·>`
 - verdicts: judged 108, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### GetMaxRepetitionsByNaiveSimulation
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 108, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

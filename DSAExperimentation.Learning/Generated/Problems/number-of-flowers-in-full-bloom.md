@@ -41,11 +41,19 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### FullBloomFlowersByPerPersonScan
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 99, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
 
 ### FullBloomFlowersBySortedBounds
 
 - applies [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Explicit sorted sequence
+- made: from a general computation
+  - [`MergeSort.Sort`](../Library/ProblemsByComputation.md#mergesortsort) with `ArrayIndexedSequence<·>` as `TSequence`
+  - [`BinarySearch.UpperBound`](../Library/ProblemsByComputation.md#binarysearchupperbound) with `ArraySequence<·>` as `TSequence`
+  - [`BinarySearch.LowerBound`](../Library/ProblemsByComputation.md#binarysearchlowerbound) with `ArraySequence<·>` as `TSequence`
+- one part away, in `BinarySearch.UpperBound`:
+  - a part of its own as `TSequence` makes [Range Module](../Problems/range-module.md)
+  - `DynamicArraySequence<·>` as `TSequence` makes [Find Maximum Non-decreasing Array Length](../Problems/find-maximum-non-decreasing-array-length.md), [Find the Longest Valid Obstacle Course at Each Position](../Problems/find-the-longest-valid-obstacle-course-at-each-position.md), [Implement Router](../Problems/implement-router.md), [Online Majority Element In Subarray](../Problems/online-majority-element-in-subarray.md), [Range Frequency Queries](../Problems/range-frequency-queries.md) and 3 more
 - roles: Reference
 - verdicts: judged 99, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
 

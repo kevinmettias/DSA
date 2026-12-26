@@ -42,11 +42,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### MinValidStringsByBruteForce
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 166, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### MinValidStringsByZFunctionAcrossWords
 
 - applies [Suffix text index](../Concepts/SuffixTextIndex.md) / Z-function prefix match
+- made: with the library
+- uses: `ZFunction`
 - verdicts: judged 166, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

@@ -42,11 +42,15 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CountFleetsByMonotonicStackSweep
 
 - applies [Candidate dominance](../Concepts/CandidateDominance.md) / Next-greater resolution
+- made: with the library
+- uses: `DynamicArray<·>`, `Stack<·>`
 - verdicts: judged 121, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 ### CountFleetsByRecomputeMaxEachCar
 
 - applies no curated concept
+- made: with the library
+- uses: `DynamicArray<·>`
 - verdicts: judged 121, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 ## Required concepts

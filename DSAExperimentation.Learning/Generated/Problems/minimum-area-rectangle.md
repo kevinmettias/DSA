@@ -40,11 +40,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### MinAreaRectByLinearScan
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 80, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 ### MinAreaRectBySetLookup
 
 - applies [Geometric computation](../Concepts/GeometricComputation.md) / Diagonal-pair area scan
+- made: with the library
+- uses: `Set<·>`
 - verdicts: judged 80, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 ## Required concepts

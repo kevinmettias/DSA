@@ -40,11 +40,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CountLatticePointsByFullGridScan
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 82, differential 0, execution only 0, not applicable 0, skipped 32, failed 0
 
 ### CountLatticePointsByPerCircleSetUnion
 
 - applies [Geometric computation](../Concepts/GeometricComputation.md) / Lattice-circle enumeration
+- made: with the library
+- uses: `Set<·>`
 - verdicts: judged 82, differential 0, execution only 0, not applicable 0, skipped 32, failed 0
 
 ## Required concepts

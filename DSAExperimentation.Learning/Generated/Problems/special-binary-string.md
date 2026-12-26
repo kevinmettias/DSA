@@ -39,11 +39,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### MakeLargestSpecialByArraySort
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 92, differential 0, execution only 0, not applicable 0, skipped 35, failed 0
 
 ### MakeLargestSpecialByMergeSort
 
 - applies [Tree fold](../Concepts/TreeFold.md) / Balanced-string subtree rewrite
+- made: with the library
+  - [`MergeSort.Sort`](../Library/ProblemsByComputation.md#mergesortsort) with `ArrayIndexedSequence<·>` as `TSequence`
 - verdicts: judged 92, differential 0, execution only 0, not applicable 0, skipped 35, failed 0
 
 ## Required concepts

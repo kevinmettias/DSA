@@ -39,11 +39,25 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CountByBruteForce
 
 - applies no curated concept
+- made: by hand
+- roles: Reference
 - verdicts: judged 90, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
 
 ### CountByPrefixSumHashMap
 
 - applies [Running prefix accumulation](../Concepts/PrefixAccumulation.md) / Prefix totals
+- made: with the library
+- uses: `HashMap<·, ·>`
+- roles: Interview
+- verdicts: judged 90, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
+
+### CountByStretchSum
+
+- applies [Running prefix accumulation](../Concepts/PrefixAccumulation.md) / Prefix totals
+- made: from a general computation
+  - [`StretchSum<·, ·, ·, ·, ·, ·, ·>`](../Library/ProblemsByComputation.md#stretchsum------) with `PlusTimes<·>` as `TSemiring`, `TotalInGroup<·, ·, Addition<·>, OwnValue<·>>` as `TKeys`, `OneEach<·, PlusTimes<·>>` as `TWorth`, `SummedPositions<·, ·, PlusTimes<·>, HashVertexMap<·, ·>>` as `TEarlier`
+- one part away, in `StretchSum<·, ·, ·, ·, ·, ·, ·>`:
+  - `TotalInGroup<·, ·, Addition<·>, WideValue>` as `TKeys` makes [Path Sum III](../Problems/path-sum-iii.md)
 - verdicts: judged 90, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
 
 ## Required concepts
@@ -55,6 +69,6 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 - correctness tests: per-strategy verdict counts under Strategies.
 - operation counts: per-strategy complexity bounds, assumptions and composed costs under Strategies.
 - benchmark class: `DSAExperimentation.Benchmarks.ProblemSolutions.SubarraySumEqualsKBenchmarks`
-- benchmark arms: `BruteForce` (baseline), `PrefixSumHashMap`.
+- benchmark arms: `BruteForce` (baseline), `PrefixSumHashMap`, `StretchSum`.
 - workload dimensions: `Length` (Int32): 200, 5000.
 

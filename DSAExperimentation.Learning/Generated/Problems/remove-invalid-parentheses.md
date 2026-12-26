@@ -39,11 +39,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### RemoveByBruteForceAllSubsets
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### RemoveByQueueBfs
 
 - applies [Frontier exploration](../Concepts/FrontierExploration.md) / Level order
+- made: with the library
+- uses: `Queue<·>`, `Stack<·>`, `Set<·>`
 - verdicts: judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

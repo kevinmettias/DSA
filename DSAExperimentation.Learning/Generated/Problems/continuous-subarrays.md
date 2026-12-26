@@ -38,11 +38,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CountContinuousSubarraysByBruteForceWindows
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 191, differential 0, execution only 0, not applicable 0, skipped 12, failed 0
 
 ### CountContinuousSubarraysByMonotonicDeques
 
 - applies [Candidate dominance](../Concepts/CandidateDominance.md) / Paired extrema
+- made: with the library
+- uses: `MinMaxWindow<·>`
 - verdicts: judged 191, differential 0, execution only 0, not applicable 0, skipped 12, failed 0
 
 ## Required concepts

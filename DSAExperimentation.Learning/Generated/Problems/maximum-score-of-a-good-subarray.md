@@ -39,11 +39,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### MaximumScoreByBruteForceExpand
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 95, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### MaximumScoreByMonotonicStackBoundaries
 
 - applies [Candidate dominance](../Concepts/CandidateDominance.md) / Histogram span
+- made: with the library
+- uses: `NearestBoundary`
 - verdicts: judged 95, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

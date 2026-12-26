@@ -38,7 +38,8 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### MinDepthByBreadthFirstReduce
 
 - applies [Tree fold](../Concepts/TreeFold.md) / Level-order first leaf
-- roles: Composed
+- made: from a general computation
+  - [`Reduce.Tree`](../Library/ProblemsByComputation.md#reducetree) with `BinaryTreeTopology<·>` as `TTopology`, `BinaryTreeChildren<·>` as `TChildren`, `BreadthFirstReduceOrder<·>` as `TOrderStrategy`, its own `FirstLeaf` as `TAlgebra`, `NaturalChildOrder<·, ·>` as `TOrder`, `StaticTreeSuccessors<·, ·, ·>` as `TSuccessors`
 - verdicts: judged 95, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 - time: O(m), worst case
 - auxiliary space: O(w)
@@ -48,9 +49,30 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 - assumes: the reduce stops at the first leaf it enters
 - assumes: the queue is the auxiliary space
 
+### MinDepthByPathSum
+
+- applies [Binary-tree fold](../Concepts/BinaryTreeFold.md) / Shortest leaf
+- made: from a general computation
+  - [`TreeFold.Fold`](../Library/ProblemsByComputation.md#treefoldfold) with `BinaryTreeTopology<·>` as `TTopology`, `BinaryTreeChildren<·>` as `TChildren`, `LeafPathSumAlgebra<·, MinPlus<·>, ·, EqualWeight<·, ·>>` as `TAlgebra`, `NaturalChildOrder<·, ·>` as `TOrder`, `RecursiveFoldEvaluation<·>` as `TStrategy`, `StaticTreeSuccessors<·, ·, ·>` as `TSuccessors`
+- one part away, in `TreeFold.Fold`:
+  - `DownwardPathSumAlgebra<·, MaxPlus<·>, ·, EqualWeight<·, ·>>` as `TAlgebra` makes [Maximum Depth of Binary Tree](../Problems/maximum-depth-of-binary-tree.md)
+  - `PathSumAlgebra<·, MaxPlus<·>, ·, EqualWeight<·, ·>>` as `TAlgebra` makes [Diameter of Binary Tree](../Problems/diameter-of-binary-tree.md)
+  - `PathSumAlgebra<·, MaxPlus<·>, ·, NodeValue>` as `TAlgebra` makes [Binary Tree Maximum Path Sum](../Problems/binary-tree-maximum-path-sum.md)
+  - a part of its own as `TAlgebra` makes [House Robber III](../Problems/house-robber-iii.md), [Number of Ways to Reorder Array to Get Same BST](../Problems/number-of-ways-to-reorder-array-to-get-same-bst.md), [Smallest Subtree with all the Deepest Nodes](../Problems/smallest-subtree-with-all-the-deepest-nodes.md)
+- verdicts: judged 95, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+- time: O(n), worst case
+- auxiliary space: O(h)
+- where: n = the number of nodes; h = the tree's height in nodes
+- composes: TreeFold over the sum of paths, one Combine per node: O(n)
+- composes: FoldStack, the open nodes' child results: O(h)
+- assumes: the input is a binary tree of n nodes and height h, h at most n
+- assumes: combining a node with its children's results takes O(1)
+- assumes: the call stack is the auxiliary space, one frame per level of the path being folded
+
 ### MinDepthByRecursion
 
 - applies [Binary-tree fold](../Concepts/BinaryTreeFold.md) / Shortest leaf
+- made: by hand
 - roles: Interview
 - verdicts: judged 95, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 - time: O(n), worst case
@@ -58,6 +80,21 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 - where: n = the number of nodes; h = the tree's height in nodes
 - composes: one recursive visit per node, a one-child node descending into its child alone: O(n)
 - assumes: the input is a binary tree of n nodes and height h, h at most n
+- assumes: the call stack is the auxiliary space, one frame per level of the path being folded
+
+### MinDepthByWrittenOutPathSum
+
+- applies [Binary-tree fold](../Concepts/BinaryTreeFold.md) / Shortest leaf
+- made: from what a program wrote out of `FoldRecurrence<·, ·, ·, ·, ·>`
+  - [`BinaryPathSum.ToLeaves`](../Library/ProblemsByComputation.md#binarypathsumtoleaves) with `BinaryTreeSlotsSource<·>` as `TSource`, `BinaryTreeSlots<·>` as `TSlots`, `MinPlus<·>` as `TSemiring`, `EqualWeight<·, ·>` as `TWeight`
+- roles: Specialized
+- verdicts: judged 95, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+- time: O(n), worst case
+- auxiliary space: O(h)
+- where: n = the number of nodes; h = the tree's height in nodes
+- composes: the sum of paths written out for two places, one visit per node: O(n)
+- assumes: the input is a binary tree of n nodes and height h, h at most n
+- assumes: combining a node with its children's results takes O(1)
 - assumes: the call stack is the auxiliary space, one frame per level of the path being folded
 
 ## Required concepts
@@ -69,6 +106,6 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 - correctness tests: per-strategy verdict counts under Strategies.
 - operation counts: per-strategy complexity bounds, assumptions and composed costs under Strategies.
 - benchmark class: `DSAExperimentation.Benchmarks.ProblemSolutions.MinimumDepthOfBinaryTreeBenchmarks`
-- benchmark arms: `RecursiveMinDepth` (baseline), `BreadthFirstReduce`.
+- benchmark arms: `RecursiveMinDepth` (baseline), `BreadthFirstReduce`, `PathSum`, `WrittenOutPathSum`.
 - workload dimensions: `NodeCount` (Int32): 1000, 10000, 100000.
 

@@ -261,169 +261,169 @@ strategies whose code reaches it, or both.
 
 - **[Longest Palindromic Substring](../Problems/longest-palindromic-substring.md)** (`longest-palindromic-substring`)
   - constraints: 1 <= s.length <= 1000; s consist of only digits and English letters.
-  - `FindLongestPalindromeByManacher` [no role] — judged 124, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `FindLongestPalindromeByManacher` [with the library] — judged 124, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Maximum Product of the Length of Two Palindromic Substrings](../Problems/maximum-product-of-the-length-of-two-palindromic-substrings.md)** (`maximum-product-of-the-length-of-two-palindromic-substrings`)
   - constraints: 2 <= s.length <= 10^5; s consists of lowercase English letters.
-  - `MaxProductByManacherRadii` [no role] — judged 173, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MaxProductByManacherRadii` [with the library] — judged 173, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Palindromic Substrings](../Problems/palindromic-substrings.md)** (`palindromic-substrings`)
   - constraints: 1 <= s.length <= 1000; s consists of lowercase English letters.
-  - `CountSubstringsByManacher` [no role] — judged 139, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+  - `CountSubstringsByManacher` [with the library] — judged 139, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 ### Prefix-function borders
 
 - **[Find Beautiful Indices in the Given Array I](../Problems/find-beautiful-indices-in-the-given-array-i.md)** (`find-beautiful-indices-in-the-given-array-i`)
   - constraints: 1 <= k <= s.length <= 10^5; 1 <= a.length, b.length <= 10; s, a, and b contain only lowercase English letters.
-  - `FindBeautifulIndicesByPrefixFunctionSearch` [no role] — judged 113, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
+  - `FindBeautifulIndicesByPrefixFunctionSearch` [from a general computation] — judged 113, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
 
 - **[Form Array by Concatenating Subarrays of Another Array](../Problems/form-array-by-concatenating-subarrays-of-another-array.md)** (`form-array-by-concatenating-subarrays-of-another-array`)
   - constraints: groups.length == n; 1 <= n <= 10^3; 1 <= groups[i].length, sum(groups[i].length) <= 10^3; 1 <= nums.length <= 10^3; -10^7 <= groups[i][j], nums[k] <= 10^7
-  - `CanChooseByCharCompressedKmpSearch` [no role] — judged 140, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CanChooseByCharCompressedKmpSearch` [with the library] — judged 140, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Greatest Common Divisor of Strings](../Problems/greatest-common-divisor-of-strings.md)** (`greatest-common-divisor-of-strings`)
   - constraints: 1 <= str1.length, str2.length <= 1000; str1 and str2 consist of English uppercase letters.
-  - `GcdOfStringsByPrefixFunctionPeriod` [no role] — judged 173, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
+  - `GcdOfStringsByPrefixFunctionPeriod` [with the library] — judged 173, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
 
 - **[Longest Happy Prefix](../Problems/longest-happy-prefix.md)** (`longest-happy-prefix`)
   - constraints: 1 <= s.length <= 10^5; s contains only lowercase English letters.
-  - `LongestPrefixByPrefixFunction` [no role] — judged 162, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `LongestPrefixByPrefixFunction` [with the library] — judged 162, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Maximum Repeating Substring](../Problems/maximum-repeating-substring.md)** (`maximum-repeating-substring`)
   - constraints: 1 <= sequence.length <= 100; 1 <= word.length <= 100; sequence and word contains only lowercase English letters.
-  - `MaxRepeatingByPrefixFunctionSearch` [no role] — judged 154, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MaxRepeatingByPrefixFunctionSearch` [with the library] — judged 154, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Number of Subarrays That Match a Pattern I](../Problems/number-of-subarrays-that-match-a-pattern-i.md)** (`number-of-subarrays-that-match-a-pattern-i`)
   - constraints: 2 <= n == nums.length <= 100; 1 <= nums[i] <= 10^9; 1 <= m == pattern.length < n; -1 <= pattern[i] <= 1
-  - `CountMatchesByPrefixFunctionSearch` [no role] — judged 106, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
+  - `CountMatchesByPrefixFunctionSearch` [with the library] — judged 106, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
 
 - **[Repeated String Match](../Problems/repeated-string-match.md)** (`repeated-string-match`)
   - constraints: 1 <= a.length, b.length <= 10^4; a and b consist of lowercase English letters.
-  - `MinRepeatsByPrefixFunctionSearch` [no role] — judged 143, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+  - `MinRepeatsByPrefixFunctionSearch` [with the library] — judged 143, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 - **[Repeated Substring Pattern](../Problems/repeated-substring-pattern.md)** (`repeated-substring-pattern`)
   - constraints: 1 <= s.length <= 10^4; s consists of lowercase English letters.
-  - `HasRepeatedSubstringPatternByKmpFailureFunction` [no role] — judged 87, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `HasRepeatedSubstringPatternByKmpFailureFunction` [with the library] — judged 87, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Rotate String](../Problems/rotate-string.md)** (`rotate-string`)
   - constraints: 1 <= s.length, goal.length <= 100; s and goal consist of lowercase English letters.
-  - `CanRotateByPrefixFunction` [no role] — judged 113, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CanRotateByPrefixFunction` [with the library] — judged 113, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Shortest Matching Substring](../Problems/shortest-matching-substring.md)** (`shortest-matching-substring`)
   - constraints: 1 <= s.length <= 10^5; 2 <= p.length <= 10^5; s contains only lowercase English letters.; p contains only lowercase English letters and exactly two '*'.
-  - `ShortestLengthByKmpBinarySearch` [no role] — judged 52, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+  - `ShortestLengthByKmpBinarySearch` [from a general computation] — judged 52, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 - **[Shortest Palindrome](../Problems/shortest-palindrome.md)** (`shortest-palindrome`)
   - constraints: 0 <= s.length <= 5 * 10^4; s consists of lowercase English letters only.
-  - `BuildShortestPalindromeByKmpFailureFunction` [no role] — judged 157, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `BuildShortestPalindromeByKmpFailureFunction` [with the library] — judged 157, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[String Matching in an Array](../Problems/string-matching-in-an-array.md)** (`string-matching-in-an-array`)
   - constraints: 1 <= words.length <= 100; 1 <= words[i].length <= 30; words[i] contains only lowercase English letters.; All the strings of words are unique.
-  - `FindContainedWordsByPrefixFunctionSearch` [no role] — judged 93, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
+  - `FindContainedWordsByPrefixFunctionSearch` [with the library] — judged 93, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
 
 - **[Substring Matching Pattern](../Problems/substring-matching-pattern.md)** (`substring-matching-pattern`)
   - constraints: 1 <= s.length <= 50; 1 <= p.length <= 50; s contains only lowercase English letters.; p contains only lowercase English letters and exactly one '*'
-  - `HasMatchByPrefixFunctionSearch` [no role] — judged 78, differential 0, execution only 0, not applicable 0, skipped 131, failed 0
+  - `HasMatchByPrefixFunctionSearch` [with the library] — judged 78, differential 0, execution only 0, not applicable 0, skipped 131, failed 0
 
 ### Reversed word trie
 
 - **[Longest Common Suffix Queries](../Problems/longest-common-suffix-queries.md)** (`longest-common-suffix-queries`)
   - constraints: 1 <= wordsContainer.length, wordsQuery.length <= 10^4; 1 <= wordsContainer[i].length <= 5 * 10^3; 1 <= wordsQuery[i].length <= 5 * 10^3; wordsContainer[i] consists only of lowercase English letters.; wordsQuery[i] consists only of lowercase English letters.; Sum of wordsContainer[i].length is at most 5 * 10^5.; Sum of wordsQuery[i].length is at most 5 * 10^5.
-  - `FindIndicesByTrie` [no role] — judged 78, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
+  - `FindIndicesByTrie` [from a general computation] — judged 78, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
 
 - **[Short Encoding of Words](../Problems/short-encoding-of-words.md)** (`short-encoding-of-words`)
   - constraints: 1 <= words.length <= 2000; 1 <= words[i].length <= 7; words[i] consists of only lowercase letters.
-  - `MinimumLengthByReversedTrieLeaves` [no role] — judged 80, differential 0, execution only 0, not applicable 0, skipped 36, failed 0
+  - `MinimumLengthByReversedTrieLeaves` [from a general computation] — judged 80, differential 0, execution only 0, not applicable 0, skipped 36, failed 0
 
 - **[Stream of Characters](../Problems/stream-of-characters.md)** (`stream-of-characters`)
   - constraints: 1 <= words.length <= 2000; 1 <= words[i].length <= 200; words[i] consists of lowercase English letters.; letter is a lowercase English letter.; At most 4 * 10^4 calls will be made to query.
-  - `CreateByReversedTrie` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CreateByReversedTrie` [from a general computation] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Rolling-hash equality
 
 - **[Check if DFS Strings Are Palindromes](../Problems/check-if-dfs-strings-are-palindromes.md)** (`check-if-dfs-strings-are-palindromes`)
   - constraints: n == parent.length == s.length; 1 <= n <= 10^5; 0 <= parent[i] <= n - 1 for all i >= 1.; parent[0] == -1; parent represents a valid tree.; s consists only of lowercase English letters.
-  - `GetPalindromeFlagsByEulerTourRollingHash` [no role] — judged 14, differential 0, execution only 0, not applicable 0, skipped 25, failed 0
+  - `GetPalindromeFlagsByEulerTourRollingHash` [with the library] — judged 14, differential 0, execution only 0, not applicable 0, skipped 25, failed 0
 
 - **[Count Prefix and Suffix Pairs I](../Problems/count-prefix-and-suffix-pairs-i.md)** (`count-prefix-and-suffix-pairs-i`)
   - constraints: 1 <= words.length <= 50; 1 <= words[i].length <= 10; words[i] consists only of lowercase English letters.
-  - `CountPairsByRollingHash` [no role] — judged 85, differential 0, execution only 0, not applicable 0, skipped 33, failed 0
+  - `CountPairsByRollingHash` [with the library] — judged 85, differential 0, execution only 0, not applicable 0, skipped 33, failed 0
 
 - **[Distinct Echo Substrings](../Problems/distinct-echo-substrings.md)** (`distinct-echo-substrings`)
   - constraints: 1 <= text.length <= 2000; text has only lowercase English letters.
-  - `CountDistinctEchoesByRollingHashScreen` [no role] — judged 97, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+  - `CountDistinctEchoesByRollingHashScreen` [with the library] — judged 97, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 - **[Find the Index of the First Occurrence in a String](../Problems/find-the-index-of-the-first-occurrence-in-a-string.md)** (`find-the-index-of-the-first-occurrence-in-a-string`)
   - constraints: 1 <= haystack.length, needle.length <= 10^4; haystack and needle consist of only lowercase English characters.
-  - `IndexOfByRollingHash` [no role] — judged 139, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
+  - `IndexOfByRollingHash` [with the library] — judged 139, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
 
 - **[Longest Chunked Palindrome Decomposition](../Problems/longest-chunked-palindrome-decomposition.md)** (`longest-chunked-palindrome-decomposition`)
   - constraints: 1 <= text.length <= 1000; text consists only of lowercase English characters.
-  - `LongestDecompositionByRollingHash` [no role] — judged 181, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `LongestDecompositionByRollingHash` [with the library] — judged 181, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Maximum Deletions on a String](../Problems/maximum-deletions-on-a-string.md)** (`maximum-deletions-on-a-string`)
   - constraints: 1 <= s.length <= 4000; s consists only of lowercase English letters.
-  - `MaxOperationsByRollingHashScreen` [no role] — judged 103, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MaxOperationsByRollingHashScreen` [with the library] — judged 103, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Sorted suffixes
 
 - **[Last Substring in Lexicographical Order](../Problems/last-substring-in-lexicographical-order.md)** (`last-substring-in-lexicographical-order`)
   - constraints: 1 <= s.length <= 4 * 10^5; s contains only lowercase English letters.
-  - `LastSubstringBySuffixArray` [no role] — judged 80, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `LastSubstringBySuffixArray` [with the library] — judged 80, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Longest Duplicate Substring](../Problems/longest-duplicate-substring.md)** (`longest-duplicate-substring`)
   - constraints: 2 <= s.length <= 3 * 10^4; s consists of lowercase English letters.
-  - `LongestDuplicateSubstringBySuffixArray` [no role] — judged 117, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `LongestDuplicateSubstringBySuffixArray` [with the library] — judged 117, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Orderly Queue](../Problems/orderly-queue.md)** (`orderly-queue`)
   - constraints: 1 <= k <= s.length <= 1000; s consist of lowercase English letters.
-  - `SmallestStringBySuffixArray` [no role] — judged 118, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `SmallestStringBySuffixArray` [with the library] — judged 118, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Z-function prefix match
 
 - **[Count Cells in Overlapping Horizontal and Vertical Substrings](../Problems/count-cells-in-overlapping-horizontal-and-vertical-substrings.md)** (`count-cells-in-overlapping-horizontal-and-vertical-substrings`)
   - constraints: m == grid.length; n == grid[i].length; 1 <= m, n <= 1000; 1 <= m * n <= 10^5; 1 <= pattern.length <= m * n; grid and pattern consist of only lowercase English letters.
-  - `CountCellsByZFunction` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CountCellsByZFunction` [with the library] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Find Beautiful Indices in the Given Array II](../Problems/find-beautiful-indices-in-the-given-array-ii.md)** (`find-beautiful-indices-in-the-given-array-ii`)
   - constraints: 1 <= k <= s.length <= 5 * 10^5; 1 <= a.length, b.length <= 5 * 10^5; s, a, and b contain only lowercase English letters.
-  - `FindBeautifulIndicesByZFunction` [no role] — judged 122, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `FindBeautifulIndicesByZFunction` [from a general computation] — judged 122, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Find the Occurrence of First Almost Equal Substring](../Problems/find-the-occurrence-of-first-almost-equal-substring.md)** (`find-the-occurrence-of-first-almost-equal-substring`)
   - constraints: 1 <= pattern.length < s.length <= 10^5; s and pattern consist only of lowercase English letters.
-  - `IndexOfFirstAlmostEqualSubstringByZFunction` [no role] — judged 134, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `IndexOfFirstAlmostEqualSubstringByZFunction` [with the library] — judged 134, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Lexicographically Smallest Generated String](../Problems/lexicographically-smallest-generated-string.md)** (`lexicographically-smallest-generated-string`)
   - constraints: 1 <= n == str1.length <= 10^4; 1 <= m == str2.length <= 500; str1 consists only of 'T' or 'F'.; str2 consists only of lowercase English characters.
-  - `GenerateStringByZFunctionConsistency` [no role] — judged 263, differential 3, execution only 0, not applicable 0, skipped 0, failed 0
+  - `GenerateStringByZFunctionConsistency` [with the library] — judged 263, differential 3, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Minimum Number of Valid Strings to Form Target I](../Problems/minimum-number-of-valid-strings-to-form-target-i.md)** (`minimum-number-of-valid-strings-to-form-target-i`)
   - constraints: 1 <= words.length <= 100; 1 <= words[i].length <= 5 * 10^3; The input is generated such that sum(words[i].length) <= 10^5.; words[i] consists only of lowercase English letters.; 1 <= target.length <= 5 * 10^3; target consists only of lowercase English letters.
-  - `MinValidStringsByZFunctionAcrossWords` [no role] — judged 143, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MinValidStringsByZFunctionAcrossWords` [with the library] — judged 143, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Minimum Number of Valid Strings to Form Target II](../Problems/minimum-number-of-valid-strings-to-form-target-ii.md)** (`minimum-number-of-valid-strings-to-form-target-ii`)
   - constraints: 1 <= words.length <= 100; 1 <= words[i].length <= 5 * 10^4; The input is generated such that sum(words[i].length) <= 10^5.; words[i] consists only of lowercase English letters.; 1 <= target.length <= 5 * 10^4; target consists only of lowercase English letters.
-  - `MinValidStringsByZFunctionAcrossWords` [no role] — judged 166, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MinValidStringsByZFunctionAcrossWords` [with the library] — judged 166, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Minimum Time to Revert Word to Initial State I](../Problems/minimum-time-to-revert-word-to-initial-state-i.md)** (`minimum-time-to-revert-word-to-initial-state-i`)
   - constraints: 1 <= word.length <= 50; 1 <= k <= word.length; word consists only of lowercase English letters.
-  - `MinTimeByZFunction` [no role] — judged 108, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MinTimeByZFunction` [with the library] — judged 108, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Minimum Time to Revert Word to Initial State II](../Problems/minimum-time-to-revert-word-to-initial-state-ii.md)** (`minimum-time-to-revert-word-to-initial-state-ii`)
   - constraints: 1 <= word.length <= 10^6; 1 <= k <= word.length; word consists only of lowercase English letters.
-  - `MinTimeByZFunction` [no role] — judged 108, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MinTimeByZFunction` [with the library] — judged 108, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Number of Subarrays That Match a Pattern II](../Problems/number-of-subarrays-that-match-a-pattern-ii.md)** (`number-of-subarrays-that-match-a-pattern-ii`)
   - constraints: 2 <= n == nums.length <= 10^6; 1 <= nums[i] <= 10^9; 1 <= m == pattern.length < n; -1 <= pattern[i] <= 1
-  - `CountMatchesByZFunction` [no role] — judged 109, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CountMatchesByZFunction` [with the library] — judged 109, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[String Transformation](../Problems/string-transformation.md)** (`string-transformation`)
   - constraints: 2 <= s.length <= 5 * 10^5; 1 <= k <= 10^15; s.length == t.length; s and t consist of only lowercase English alphabets.
-  - `NumberOfWaysByZFunction` [no role] — judged 59, differential 0, execution only 0, not applicable 0, skipped 26, failed 0
+  - `NumberOfWaysByZFunction` [with the library] — judged 59, differential 0, execution only 0, not applicable 0, skipped 26, failed 0
 
 - **[Sum of Scores of Built Strings](../Problems/sum-of-scores-of-built-strings.md)** (`sum-of-scores-of-built-strings`)
   - constraints: 1 <= s.length <= 10^5; s consists of lowercase English letters.
-  - `SumScoresByZFunction` [no role] — judged 123, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `SumScoresByZFunction` [with the library] — judged 123, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Proposed applications
 

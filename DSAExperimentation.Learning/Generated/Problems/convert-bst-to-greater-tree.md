@@ -40,11 +40,16 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### ConvertByInOrderHooks
 
 - applies no curated concept
+- made: from a general computation
+  - [`InOrderTraversal.WalkBackwards`](../Library/ProblemsByComputation.md#inordertraversalwalkbackwards) with its own `RunningSumHooks` as `THooks`
+    - which is [`InOrderTraversal.WalkBySlot`](../Library/ProblemsByComputation.md#inordertraversalwalkbyslot) with `MirroredSlotsSource<·, BinaryTreeSlots<·>, BinaryTreeSlotsSource<·>>` as `TSource`, `MirroredSlots<·, BinaryTreeSlots<·>>` as `TSlots`
+      - which is [`Reduce.Binary`](../Library/ProblemsByComputation.md#reducebinary) with `InOrderSlotReduceOrder<·, ·>` as `TOrderStrategy`, `InOrderTraversal.CallHooks<·, ·>` as `TAlgebra`
 - verdicts: judged 97, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### ConvertByReverseInOrder
 
 - applies [Binary-tree fold](../Concepts/BinaryTreeFold.md) / In-order projection
+- made: by hand
 - verdicts: judged 97, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

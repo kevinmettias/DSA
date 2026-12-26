@@ -39,11 +39,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### ClosestSumByBruteForce
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 92, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
 
 ### ClosestSumByMergeSortTwoPointers
 
 - applies [Sorted two-pointer convergence](../Concepts/SortedTwoPointer.md) / Sorted two-pointer convergence
+- made: with the library
+  - [`MergeSort.Sort`](../Library/ProblemsByComputation.md#mergesortsort) with `ArrayIndexedSequence<·>` as `TSequence`
 - verdicts: judged 92, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
 
 ## Required concepts

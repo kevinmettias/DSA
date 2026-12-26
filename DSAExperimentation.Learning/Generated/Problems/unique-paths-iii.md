@@ -42,11 +42,16 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CountUniquePathsByBacktrackEngine
 
 - applies [Backtracking search](../Concepts/BacktrackingSearch.md) / Every solution
+- made: with the library
+  - [`Backtrack.TrySearch`](../Library/ProblemsByComputation.md#backtracktrysearch) with `BacktrackingSteps<·, ·>` as `TRules`
+- also uses: `GridDirections`
 - verdicts: judged 60, differential 0, execution only 0, not applicable 0, skipped 25, failed 0
 
 ### CountUniquePathsBySpecializedRecursion
 
 - applies no curated concept
+- made: with the library
+- uses: `GridDirections`
 - verdicts: judged 60, differential 0, execution only 0, not applicable 0, skipped 25, failed 0
 
 ## Required concepts

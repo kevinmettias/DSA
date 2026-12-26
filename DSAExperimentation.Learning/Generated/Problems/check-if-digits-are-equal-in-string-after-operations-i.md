@@ -38,11 +38,13 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### IsEqualByAdjacentSumReduction
 
 - applies [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Rolling window
+- made: by hand
 - verdicts: judged 126, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 ### IsEqualByPascalRowCoefficients
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 126, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 ## Required concepts

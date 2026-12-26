@@ -37,11 +37,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### MaxDepthAfterSplitByDepthRescan
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 144, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
 
 ### MaxDepthAfterSplitByOpenerStack
 
 - applies [Running prefix accumulation](../Concepts/PrefixAccumulation.md) / Depth-parity projection
+- made: with the library
+- uses: `Stack<·>`
 - verdicts: judged 144, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
 
 ## Required concepts

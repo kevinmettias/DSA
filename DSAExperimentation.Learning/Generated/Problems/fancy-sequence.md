@@ -39,11 +39,18 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CreateByArrayRescan
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### CreateByLazySegmentTreeAffine
 
 - applies [Range aggregation](../Concepts/RangeAggregation.md) / Hierarchical halving
+- made: from a general computation
+  - [`SegmentTree<·, ·, ·>`](../Library/ProblemsByComputation.md#segmenttree--) with its own `AffineOperation` as `TOperation`
+  - [`SegmentTree<·, ·, ·, ·>`](../Library/ProblemsByComputation.md#segmenttree---) with its own `AffineOperation` as `TOperation`, its own `AffineOperation` as `TAction`
+- one part away, in `SegmentTree<·, ·, ·>`:
+  - `RangeAssignMaxOperation<·>` as `TOperation` makes [Falling Squares](../Problems/falling-squares.md)
+  - a part of its own as `TOperation` makes [Handling Sum Queries After Update](../Problems/handling-sum-queries-after-update.md), [Longest Balanced Subarray II](../Problems/longest-balanced-subarray-ii.md)
 - verdicts: judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

@@ -38,11 +38,16 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### MinWeightByMemoizer
 
 - applies [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
+- made: with the library
+  - [`Memoizer.Memoize`](../Library/ProblemsByComputation.md#memoizermemoize) with `HashVertexMap<·, ·>` as `TMemo`
+- one part away, in `Memoizer.Memoize`:
+  - `DenseVertexMap<·, ·, DenseRangeVertices>` as `TMemo` makes [Maximum Profit from Valid Topological Order in DAG](../Problems/maximum-profit-from-valid-topological-order-in-dag.md)
 - verdicts: judged 81, differential 0, execution only 0, not applicable 0, skipped 12, failed 0
 
 ### MinWeightByTabulation
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 81, differential 0, execution only 0, not applicable 0, skipped 12, failed 0
 
 ## Required concepts

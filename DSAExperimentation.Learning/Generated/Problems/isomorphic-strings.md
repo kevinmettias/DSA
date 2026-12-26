@@ -39,11 +39,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### IsIsomorphicByDictionary
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 91, differential 3, execution only 0, not applicable 0, skipped 37, failed 0
 
 ### IsIsomorphicByHashMap
 
 - applies [Character-sequence scanning](../Concepts/CharacterSequenceScanning.md) / Bijective character mapping
+- made: with the library
+- uses: `HashMap<·, ·>`
 - verdicts: judged 91, differential 3, execution only 0, not applicable 0, skipped 37, failed 0
 
 ## Required concepts

@@ -40,16 +40,21 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### MinSwapsByDisjointSet
 
 - applies [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
+- made: with the library
+- uses: `DisjointSet`, `Set<·>`
 - verdicts: judged 77, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
 
 ### MinSwapsByGreedySwap
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 77, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
 
 ### MinSwapsByPermutationCycles
 
 - applies no curated concept
+- made: with the library
+- uses: `Permutation`, `PermutationCycles`
 - verdicts: judged 77, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
 
 ## Required concepts

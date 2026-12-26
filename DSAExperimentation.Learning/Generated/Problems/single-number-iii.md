@@ -39,11 +39,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### FindSingleNumbersByBruteForce
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 60, differential 0, execution only 0, not applicable 0, skipped 37, failed 0
 
 ### FindSingleNumbersByHashMapFrequencyCount
 
 - applies [Hash-backed lookup](../Concepts/HashBackedLookup.md) / Hash membership probe
+- made: with the library
+- uses: `HashMap<·, ·>`
 - verdicts: judged 60, differential 0, execution only 0, not applicable 0, skipped 37, failed 0
 
 ## Required concepts

@@ -40,12 +40,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### FindMinByDuplicateTolerantBinaryShrink
 
 - applies [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Explicit sorted sequence
+- made: by hand
 - roles: Interview
 - verdicts: judged 120, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### FindMinByLinearScan
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 120, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

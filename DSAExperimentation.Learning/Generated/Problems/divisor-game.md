@@ -37,16 +37,25 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CanAliceWinByMemoizedRecursion
 
 - applies [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
+- made: with the library
+  - [`Memoizer.Memoize`](../Library/ProblemsByComputation.md#memoizermemoize) with `HashVertexMap<·, ·>` as `TMemo`
+- one part away, in `Memoizer.Memoize`:
+  - `DenseVertexMap<·, ·, DenseRangeVertices>` as `TMemo` makes [Maximum Profit from Valid Topological Order in DAG](../Problems/maximum-profit-from-valid-topological-order-in-dag.md)
 - verdicts: judged 50, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 ### CanAliceWinByParityFormula
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 50, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 ### CanAliceWinBySpragueGrundy
 
 - applies [Impartial game value](../Concepts/ImpartialGameValue.md) / Grundy zero test
+- made: from a general computation
+  - [`SpragueGrundy.Number`](../Library/ProblemsByComputation.md#spraguegrundynumber) with its own `ProperDivisorSubtraction` as `TGame`
+- one part away, in `SpragueGrundy.Number`:
+  - a part of its own as `TGame` makes [Can I Win](../Problems/can-i-win.md), [Nim Game](../Problems/nim-game.md), [Stone Game IV](../Problems/stone-game-iv.md)
 - verdicts: judged 50, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 ## Required concepts

@@ -80,61 +80,61 @@ strategies whose code reaches it, or both.
 
 - **[Time Needed to Buy Tickets](../Problems/time-needed-to-buy-tickets.md)** (`time-needed-to-buy-tickets`)
   - constraints: n == tickets.length; 1 <= n <= 100; 1 <= tickets[i] <= 100; 0 <= k < n
-  - `TimeRequiredToBuyByClosedFormSum` [no role] — judged 95, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `TimeRequiredToBuyByClosedFormSum` [by hand] — judged 95, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Circular ban queue
 
 - **[Dota2 Senate](../Problems/dota2-senate.md)** (`dota2-senate`)
   - constraints: n == senate.length; 1 <= n <= 10^4; senate[i] is either 'R' or 'D'.
-  - `PredictPartyVictoryByTwoQueueSimulation` [no role] — judged 177, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `PredictPartyVictoryByTwoQueueSimulation` [with the library] — judged 177, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Circular queue simulation
 
 - **[Number of Students Unable to Eat Lunch](../Problems/number-of-students-unable-to-eat-lunch.md)** (`number-of-students-unable-to-eat-lunch`)
   - constraints: 1 <= students.length, sandwiches.length <= 100; students.length == sandwiches.length; sandwiches[i] is 0 or 1.; students[i] is 0 or 1.
-  - `CountStudentsByQueueStackSimulation` [no role] — judged 86, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
+  - `CountStudentsByQueueStackSimulation` [with the library] — judged 86, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
 
 ### Cooldown map scan
 
 - **[Task Scheduler II](../Problems/task-scheduler-ii.md)** (`task-scheduler-ii`)
   - constraints: 1 <= tasks.length <= 10^5; 1 <= tasks[i] <= 10^9; 1 <= space <= tasks.length
-  - `CountDaysByHashMapOnePass` [no role] — judged 99, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CountDaysByHashMapOnePass` [with the library] — judged 99, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Deque reveal order
 
 - **[Reveal Cards In Increasing Order](../Problems/reveal-cards-in-increasing-order.md)** (`reveal-cards-in-increasing-order`)
   - constraints: 1 <= deck.length <= 1000; 1 <= deck[i] <= 10^6; All the values of deck are unique.
-  - `DeckRevealedIncreasingByQueueRotation` [no role] — judged 74, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
+  - `DeckRevealedIncreasingByQueueRotation` [with the library] — judged 74, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
 
 ### Direction-vector simulation
 
 - **[Robot Bounded In Circle](../Problems/robot-bounded-in-circle.md)** (`robot-bounded-in-circle`)
   - constraints: 1 <= instructions.length <= 100; instructions[i] is 'G', 'L' or, 'R'.
-  - `IsRobotBoundedByDirectionSwitch` [no role] — judged 140, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `IsRobotBoundedByDirectionSwitch` [with the library] — judged 140, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Robot Return to Origin](../Problems/robot-return-to-origin.md)** (`robot-return-to-origin`)
   - constraints: 1 <= moves.length <= 2 * 10^4; moves only contains the characters 'U', 'D', 'L' and 'R'.
-  - `IsAtOriginBySwitch` [no role] — judged 112, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `IsAtOriginBySwitch` [by hand] — judged 112, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Walking Robot Simulation](../Problems/walking-robot-simulation.md)** (`walking-robot-simulation`)
   - constraints: 1 <= commands.length <= 10^4; commands[i] is either -2, -1, or an integer in the range [1, 9].; 0 <= obstacles.length <= 10^4; -3 * 10^4 <= xi, yi <= 3 * 10^4; The answer is guaranteed to be less than 2^31.
-  - `MaxDistanceSquaredByObstacleSet` [no role] — judged 112, differential 3, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MaxDistanceSquaredByObstacleSet` [with the library] — judged 112, differential 3, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Walking Robot Simulation II](../Problems/walking-robot-simulation-ii.md)** (`walking-robot-simulation-ii`)
   - constraints: 2 <= width, height <= 100; 1 <= num <= 10^5; At most 10^4 calls in total will be made to step, getPos, and getDir.
-  - `CreateByStepSimulation` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CreateByStepSimulation` [by hand] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Path-neighbour colour choice
 
 - **[Flower Planting With No Adjacent](../Problems/flower-planting-with-no-adjacent.md)** (`flower-planting-with-no-adjacent`)
   - constraints: 1 <= n <= 10^4; 0 <= paths.length <= 2 * 10^4; paths[i].length == 2; 1 <= xi, yi <= n; xi != yi; Every garden has at most 3 paths coming into or leaving it.
-  - `GardenNoAdjByAdjacencyList` [no role] — judged 59, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `GardenNoAdjByAdjacencyList` [with the library] — judged 59, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Stack score replay
 
 - **[Baseball Game](../Problems/baseball-game.md)** (`baseball-game`)
   - constraints: 1 <= operations.length <= 1000; operations[i] is "C", "D", "+", or a string representing an integer in the range [-3 * 10^4, 3 * 10^4].; For operation "+", there will always be at least two previous scores on the record.; For operations "C" and "D", there will always be at least one previous score on the record.
-  - `CalPointsByStackReplay` [no role] — judged 72, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
+  - `CalPointsByStackReplay` [with the library] — judged 72, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
 
 ## Specialized problems
 

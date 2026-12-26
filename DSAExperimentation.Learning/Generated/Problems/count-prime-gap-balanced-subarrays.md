@@ -39,11 +39,17 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CountByBruteForce
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### CountByPrimeWindowDeque
 
 - applies [Candidate dominance](../Concepts/CandidateDominance.md) / Paired extrema
+- made: from a general computation
+  - [`PrefixSums<·, ·>`](../Library/ProblemsByComputation.md#prefixsums-) with `Addition<·>` as `TOperation`
+- also uses: `MinMaxWindow<·>`
+- one part away, in `PrefixSums<·, ·>`:
+  - `BitwiseXor<·>` as `TOperation` makes [Maximum Subarray XOR with Bounded Range](../Problems/maximum-subarray-xor-with-bounded-range.md)
 - verdicts: judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

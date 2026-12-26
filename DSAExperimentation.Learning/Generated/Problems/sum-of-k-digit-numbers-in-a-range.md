@@ -38,11 +38,15 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### SumOfKDigitNumbersByBruteForceEnumeration
 
 - applies [Backtracking search](../Concepts/BacktrackingSearch.md) / Nested combination enumeration
+- made: by hand
 - verdicts: judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### SumOfKDigitNumbersByModularRepunit
 
 - applies no curated concept
+- made: from a general computation
+  - [`RepeatedCombination.Of`](../Library/ProblemsByComputation.md#repeatedcombinationof) with `ModularPower.Product` as `TOperation`
+  - [`ModularInverse.ByFermat`](../Library/ProblemsByComputation.md#modularinversebyfermat) with `LeetCodeModulus` as `TModulus`
 - verdicts: judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

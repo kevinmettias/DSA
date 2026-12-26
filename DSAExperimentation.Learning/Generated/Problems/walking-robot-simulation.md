@@ -41,11 +41,15 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### MaxDistanceSquaredByLinearScan
 
 - applies no curated concept
+- made: with the library
+- uses: `CompassRules`, `CompassStep`
 - verdicts: judged 112, differential 3, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### MaxDistanceSquaredByObstacleSet
 
 - applies [State-machine simulation](../Concepts/StateMachineSimulation.md) / Direction-vector simulation
+- made: with the library
+- uses: `CompassRules`, `CompassStep`, `Set<·>`
 - verdicts: judged 112, differential 3, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

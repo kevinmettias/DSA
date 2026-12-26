@@ -34,9 +34,15 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 - `DenseMemoizer`: built from `DenseRangeVertices`, `DenseVertexMap`, `Memoizer`
 - `FoldRecurrence`: answers `IRecurrence`; takes `IChildren`, `IFoldAlgebra`, `ISuccessors`; part of `RecurrenceFold`
 - `IRecurrence`
-- `Memoizer`: takes `IPropertyMap`, `IRecurrence`; built from `Relations/Graphs/Properties/HashVertexMap<TVertex, TValue>`; part of `DenseMemoizer`, `ExhaustiveSearch`, `Negamax`, `RecurrenceFold`, `ShortestWalk`, `SpragueGrundy`
+- `LayeredRecurrence`: answers `IRecurrence`
+- `LineWalks`: takes `ISemiringOperations`, `IStepWeights`; built from `LineOfSteps`, `OnlyEnd`, `RollingTabulation`, `StepsBack`, `WalkSumRecurrence`
+- `MemoizedRecurrence`: answers `IRecurrence`; takes `IPropertyMap`; part of `Memoizer`
+- `Memoizer`: takes `IPropertyMap`; built from `MemoizedRecurrence`, `Relations/Graphs/Properties/HashVertexMap<TVertex, TValue>`; part of `DenseMemoizer`, `ExhaustiveSearch`, `Negamax`, `RecurrenceFold`, `ShortestWalk`, `SpragueGrundy`
 - `RecurrenceFold`: takes `IChildren`, `IDagSuccessors`, `IFoldAlgebra`; built from `FoldRecurrence`, `Memoizer`
-- `RollingTabulation`: takes `IRecurrence`
+- `RollingTabulation`: takes `IRecurrence`; part of `LineWalks`
+- `ShortStepWalks`: takes `ISemiringOperations`, `IStepWeights`
 - `ShortestWalk`: takes `IEdges`, `IRecurrence`, `IWeightedSuccessors`; built from `Memoizer`
 - `Tabulation`: takes `IRecurrence`
+- `TwoSlotFoldRecurrence`: answers `IRecurrence`; takes `IBinaryChildSlotsSource`, `IBinaryChildSlots`, `IFoldAlgebra`
+- `WalkSumRecurrence`: answers `IRecurrence`; takes `IEdges`, `ISemiringOperations`, `IVertexWeight`, `IWeightedSuccessors`; part of `LineWalks`
 

@@ -41,11 +41,16 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### RemoveSubfoldersByMergeSortThenScan
 
 - applies [Prefix key index](../Concepts/PrefixKeyIndex.md) / Sorted path keys
+- made: from a general computation
+  - [`MergeSort.Sort`](../Library/ProblemsByComputation.md#mergesortsort) with `ArrayIndexedSequence<·>` as `TSequence`
+  - [`NamePath<·>`](../Library/ProblemsByComputation.md#namepath) with `FolderPaths` as `TNotation`
 - verdicts: judged 92, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
 
 ### RemoveSubfoldersByPairwisePrefixCheck
 
 - applies no curated concept
+- made: from a general computation
+  - [`NamePath<·>`](../Library/ProblemsByComputation.md#namepath) with `FolderPaths` as `TNotation`
 - verdicts: judged 92, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
 
 ## Required concepts

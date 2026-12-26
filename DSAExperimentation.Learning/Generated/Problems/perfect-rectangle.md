@@ -40,11 +40,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### IsRectangleCoverByCornerToggle
 
 - applies [Geometric computation](../Concepts/GeometricComputation.md) / Rectangle-coverage validation
+- made: with the library
+- uses: `Set<·>`
 - verdicts: judged 88, differential 0, execution only 0, not applicable 0, skipped 9, failed 0
 
 ### IsRectangleCoverByPairwiseOverlap
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 88, differential 0, execution only 0, not applicable 0, skipped 9, failed 0
 
 ## Required concepts

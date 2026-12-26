@@ -80,7 +80,7 @@ strategies whose code reaches it, or both.
 
 - **[Binary Search](../Problems/binary-search.md)** (`binary-search`)
   - constraints: 1 <= nums.length <= 10^4; -10^4 < nums[i], target < 10^4; All the integers in nums are unique.; nums is sorted in ascending order.
-  - `FindIndexByBinarySearch` [no role] — judged 96, differential 0, execution only 0, not applicable 0, skipped 18, failed 0
+  - `FindIndexByBinarySearch` [with the library] — judged 96, differential 0, execution only 0, not applicable 0, skipped 18, failed 0
 
 ## Proposed applications
 

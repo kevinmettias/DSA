@@ -38,11 +38,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### MinMovesByDestinationEnumeration
 
 - applies no curated concept
+- made: with the library
+- uses: `ChessPiece`, `PieceMove`
 - verdicts: judged 88, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 ### MinMovesByLineOfSight
 
 - applies [Geometric computation](../Concepts/GeometricComputation.md) / Line-of-sight move check
+- made: by hand
 - verdicts: judged 88, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 ## Required concepts

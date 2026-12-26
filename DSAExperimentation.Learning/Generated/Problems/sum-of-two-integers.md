@@ -37,11 +37,13 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### GetSumByBitwiseCarryLoop
 
 - applies [Bounded integer arithmetic](../Concepts/BoundedIntegerArithmetic.md) / Bitwise carry loop
+- made: by hand
 - verdicts: judged 76, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
 
 ### GetSumByRippleCarryAdder
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 76, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
 
 ## Required concepts

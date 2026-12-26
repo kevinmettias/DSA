@@ -39,11 +39,13 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### FindCoordinatesByRebuildAndRescan
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 78, differential 0, execution only 0, not applicable 0, skipped 15, failed 0
 
 ### FindCoordinatesBySliceAndCheck
 
 - applies [Character-sequence scanning](../Concepts/CharacterSequenceScanning.md) / Parenthesis-insertion enumeration
+- made: by hand
 - verdicts: judged 78, differential 0, execution only 0, not applicable 0, skipped 15, failed 0
 
 ## Required concepts

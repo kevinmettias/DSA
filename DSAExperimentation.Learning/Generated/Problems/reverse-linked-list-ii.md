@@ -40,11 +40,13 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### ReverseBetweenByArrayRebuild
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 99, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### ReverseBetweenByHeadInsertion
 
 - applies [Linked-list traversal](../Concepts/LinkedListTraversal.md) / Pointer reversal
+- made: by hand
 - verdicts: judged 99, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

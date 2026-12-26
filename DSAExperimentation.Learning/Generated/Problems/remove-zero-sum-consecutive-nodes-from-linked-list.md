@@ -38,11 +38,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### RemoveZeroSumSublistsByNestedRescan
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 115, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### RemoveZeroSumSublistsByPrefixSumMap
 
 - applies [Running prefix accumulation](../Concepts/PrefixAccumulation.md) / Prefix totals
+- made: with the library
+- uses: `HashMap<·, ·>`
 - verdicts: judged 115, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

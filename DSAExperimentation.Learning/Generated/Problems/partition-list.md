@@ -39,11 +39,13 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### PartitionByArrayRebuild
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 98, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### PartitionByPointerSplice
 
 - applies [Linked-list traversal](../Concepts/LinkedListTraversal.md) / Pointer stable grouping
+- made: by hand
 - verdicts: judged 98, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

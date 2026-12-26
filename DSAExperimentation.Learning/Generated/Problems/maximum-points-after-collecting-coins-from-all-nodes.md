@@ -42,11 +42,17 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### MaxPointsByMemoizedRecursion
 
 - applies [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
+- made: by hand
 - verdicts: judged 50, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
 
 ### MaxPointsByTreeFold
 
 - applies no curated concept
+- made: from a general computation
+  - [`TreeFold.Fold`](../Library/ProblemsByComputation.md#treefoldfold) with `RootedTreeTopology` as `TTopology`, `ListChildren<·>` as `TChildren`, its own `CoinPointsAlgebra` as `TAlgebra`, `NaturalChildOrder<·, ·>` as `TOrder`, `RecursiveFoldEvaluation<·>` as `TStrategy`, `StaticTreeSuccessors<·, ·, ·>` as `TSuccessors`
+- also uses: `EdgeListTree`, `ParentArrayTree`
+- one part away, in `TreeFold.Fold`:
+  - a part of its own as `TAlgebra` makes [Count Ways to Build Rooms in an Ant Colony](../Problems/count-ways-to-build-rooms-in-an-ant-colony.md), [Longest Path With Different Adjacent Characters](../Problems/longest-path-with-different-adjacent-characters.md), [Maximum Good Subtree Score](../Problems/maximum-good-subtree-score.md), [Minimum Edge Toggles on a Tree](../Problems/minimum-edge-toggles-on-a-tree.md)
 - verdicts: judged 50, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
 
 ## Required concepts

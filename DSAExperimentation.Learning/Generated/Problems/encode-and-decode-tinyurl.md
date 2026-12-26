@@ -38,11 +38,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### RoundTripByHashMap
 
 - applies [Stateful data-structure operations](../Concepts/StatefulDataStructure.md) / Short-URL registry lookup
+- made: with the library
+- uses: `HashMap<·, ·>`
 - verdicts: judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### RoundTripByLinearScan
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

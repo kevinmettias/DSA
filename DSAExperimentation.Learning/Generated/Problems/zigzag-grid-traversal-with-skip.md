@@ -39,11 +39,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### TraverseByIndexFormula
 
 - applies [Grid traversal](../Concepts/GridTraversal.md) / Row-zigzag skip traversal
+- made: by hand
 - verdicts: judged 64, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
 
 ### TraverseByRowStack
 
 - applies no curated concept
+- made: with the library
+- uses: `Stack<·>`
 - verdicts: judged 64, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
 
 ## Required concepts

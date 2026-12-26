@@ -40,11 +40,13 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### MergeNodesBySinglePassSum
 
 - applies [Linked-list traversal](../Concepts/LinkedListTraversal.md) / Segment sum relink
+- made: by hand
 - verdicts: judged 93, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### MergeNodesByTwoPassValueBuffer
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 93, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

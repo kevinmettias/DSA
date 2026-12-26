@@ -39,11 +39,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### LongestSubarrayByBruteForceWindows
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 174, differential 0, execution only 0, not applicable 0, skipped 6, failed 0
 
 ### LongestSubarrayByMonotonicDeques
 
 - applies [Candidate dominance](../Concepts/CandidateDominance.md) / Paired extrema
+- made: with the library
+- uses: `MinMaxWindow<·>`
 - verdicts: judged 174, differential 0, execution only 0, not applicable 0, skipped 6, failed 0
 
 ## Required concepts

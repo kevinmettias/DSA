@@ -14,7 +14,7 @@ Repository-wide documentation map: [DOCUMENTS.md](DOCUMENTS.md).
 ## Documents
 
 - [IMPROVEMENT-WORKLIST.md](IMPROVEMENT-WORKLIST.md) — Active ledger: open work, owner queue, open programmes and recorded objectives (3115 lines).
-- [IMPROVEMENT-WORKLIST-PROGRAM.md](IMPROVEMENT-WORKLIST-PROGRAM.md) — Programme records: detailed programme specifications and decision records (5753 lines).
+- [IMPROVEMENT-WORKLIST-PROGRAM.md](IMPROVEMENT-WORKLIST-PROGRAM.md) — Programme records: detailed programme specifications and decision records (5847 lines).
 - [IMPROVEMENT-WORKLIST-HISTORY.md](IMPROVEMENT-WORKLIST-HISTORY.md) — History: closed phase ledgers and loop decisions (20780 lines).
 
 ## Active worklist
@@ -309,12 +309,12 @@ Repository-wide documentation map: [DOCUMENTS.md](DOCUMENTS.md).
 - [Batch 2: prove each idea first](IMPROVEMENT-WORKLIST-PROGRAM.md#batch-2-prove-each-idea-first) (line 4763)
 - [Batch 3: make nomos see it](IMPROVEMENT-WORKLIST-PROGRAM.md#batch-3-make-nomos-see-it) (line 5226)
 - [Batch 4: move one family at a time](IMPROVEMENT-WORKLIST-PROGRAM.md#batch-4-move-one-family-at-a-time) (line 5235)
-- [Batch 5: domains, views and measurement](IMPROVEMENT-WORKLIST-PROGRAM.md#batch-5-domains-views-and-measurement) (line 5477)
-- [Batch 6: derivations that run, and results that follow a change](IMPROVEMENT-WORKLIST-PROGRAM.md#batch-6-derivations-that-run-and-results-that-follow-a-change) (line 5523)
-- [How progress is counted](IMPROVEMENT-WORKLIST-PROGRAM.md#how-progress-is-counted) (line 5587)
-- [Where AI fits](IMPROVEMENT-WORKLIST-PROGRAM.md#where-ai-fits) (line 5592)
-- [Where each proposed rule went](IMPROVEMENT-WORKLIST-PROGRAM.md#where-each-proposed-rule-went) (line 5614)
-- [What the owner decided about the large changes](IMPROVEMENT-WORKLIST-PROGRAM.md#what-the-owner-decided-about-the-large-changes) (line 5733)
+- [Batch 5: domains, views and measurement](IMPROVEMENT-WORKLIST-PROGRAM.md#batch-5-domains-views-and-measurement) (line 5533)
+- [Batch 6: derivations that run, and results that follow a change](IMPROVEMENT-WORKLIST-PROGRAM.md#batch-6-derivations-that-run-and-results-that-follow-a-change) (line 5579)
+- [How progress is counted](IMPROVEMENT-WORKLIST-PROGRAM.md#how-progress-is-counted) (line 5681)
+- [Where AI fits](IMPROVEMENT-WORKLIST-PROGRAM.md#where-ai-fits) (line 5686)
+- [Where each proposed rule went](IMPROVEMENT-WORKLIST-PROGRAM.md#where-each-proposed-rule-went) (line 5708)
+- [What the owner decided about the large changes](IMPROVEMENT-WORKLIST-PROGRAM.md#what-the-owner-decided-about-the-large-changes) (line 5827)
 
 ## Programme item index
 

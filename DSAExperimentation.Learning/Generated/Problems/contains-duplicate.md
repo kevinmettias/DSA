@@ -38,11 +38,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### HasDuplicateByBruteForce
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 81, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
 
 ### HasDuplicateBySetProbe
 
 - applies [Hash-backed lookup](../Concepts/HashBackedLookup.md) / Hash membership probe
+- made: with the library
+- uses: `Set<·>`
 - verdicts: judged 81, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
 
 ## Required concepts

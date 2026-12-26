@@ -39,11 +39,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### MultiplyByColumnSums
 
 - applies [Bounded integer arithmetic](../Concepts/BoundedIntegerArithmetic.md) / Column digit product
+- made: by hand
 - verdicts: judged 71, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### MultiplyByDigitStack
 
 - applies no curated concept
+- made: with the library
+- uses: `Stack<·>`
 - verdicts: judged 71, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

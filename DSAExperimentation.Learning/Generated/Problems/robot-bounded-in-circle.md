@@ -38,11 +38,15 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### IsRobotBoundedByDirectionSwitch
 
 - applies [State-machine simulation](../Concepts/StateMachineSimulation.md) / Direction-vector simulation
+- made: with the library
+- uses: `CompassRules`
 - verdicts: judged 140, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### IsRobotBoundedByStepDeltaMap
 
 - applies no curated concept
+- made: with the library
+- uses: `CompassRules`, `CompassStep`, `HashMap<·, ·>`
 - verdicts: judged 140, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

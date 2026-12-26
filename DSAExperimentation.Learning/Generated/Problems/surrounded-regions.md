@@ -40,16 +40,31 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### SolveByBorderBreadthFirstSearch
 
 - applies [Frontier exploration](../Concepts/FrontierExploration.md) / Level order
+- made: by hand
 - verdicts: judged 2, differential 63, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### SolveByBorderDepthFirstSearch
 
 - applies no curated concept
+- made: from a general computation
+  - [`Grid.Where`](../Library/ProblemsByComputation.md#gridwhere) with its own `OpenCell` as `TFilter`
+  - [`DepthFirstTraversal.WalkGraph`](../Library/ProblemsByComputation.md#depthfirsttraversalwalkgraph) with `GridTopology<NodePerStep>` as `TTopology`, `GridChildren<NodePerStep>` as `TChildren`, its own `BorderConnectedMarker` as `THooks`, `HashVertexSet<·>` as `TVisited`, `NaturalChildOrder<·, ·>` as `TOrder`
+    - which is [`Reduce.Graph`](../Library/ProblemsByComputation.md#reducegraph) with `DepthFirstReduceOrder<·>` as `TOrderStrategy`, `DepthFirstTraversal.HooksStep<·, ·>` as `TAlgebra`, `StaticGraphSuccessors<·, ·, ·>` as `TSuccessors`
+- also uses: `GridSize`
+- one part away, in `Grid.Where`:
+  - a part of its own as `TFilter` makes [Count Islands With Total Value Divisible by K](../Problems/count-islands-with-total-value-divisible-by-k.md), [Find the Safest Path in a Grid](../Problems/find-the-safest-path-in-a-grid.md), [Last Day Where You Can Still Cross](../Problems/last-day-where-you-can-still-cross.md), [Maximum Number of Moves to Kill All Pawns](../Problems/maximum-number-of-moves-to-kill-all-pawns.md), [Maximum Number of Points From Grid Queries](../Problems/maximum-number-of-points-from-grid-queries.md), [Number of Islands](../Problems/number-of-islands.md) and 1 more
 - verdicts: judged 2, differential 63, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### SolveByCellVertices
 
 - applies no curated concept
+- made: from a general computation
+  - [`Grid.Where`](../Library/ProblemsByComputation.md#gridwhere) with its own `OpenCell` as `TFilter`
+  - [`Reduce.GraphFromAll`](../Library/ProblemsByComputation.md#reducegraphfromall) with `GridSuccessors` as `TSuccessors`, `GridVertices` as `TVertices`, `CellChildren` as `TChildren`, `NaturalChildOrder<·, CellChildren>` as `TOrder`, `CellChildren` as `TOrderedChildren`, `DepthFirstReduceOrder<·>` as `TOrderStrategy`, its own `BorderConnectedCells` as `TAlgebra`
+    - which is [`SetVisitGuard<·, ·>`](../Library/ProblemsByComputation.md#setvisitguard-) with `DenseVertexSet<·, ·>` as `TSet`
+- also uses: `GridSize`
+- one part away, in `Grid.Where`:
+  - a part of its own as `TFilter` makes [Count Islands With Total Value Divisible by K](../Problems/count-islands-with-total-value-divisible-by-k.md), [Find the Safest Path in a Grid](../Problems/find-the-safest-path-in-a-grid.md), [Last Day Where You Can Still Cross](../Problems/last-day-where-you-can-still-cross.md), [Maximum Number of Moves to Kill All Pawns](../Problems/maximum-number-of-moves-to-kill-all-pawns.md), [Maximum Number of Points From Grid Queries](../Problems/maximum-number-of-points-from-grid-queries.md), [Number of Islands](../Problems/number-of-islands.md) and 1 more
 - verdicts: judged 2, differential 63, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

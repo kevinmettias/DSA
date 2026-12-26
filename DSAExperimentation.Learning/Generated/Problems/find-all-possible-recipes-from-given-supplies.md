@@ -43,11 +43,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### FindAllRecipesByFixedPointSweep
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 68, differential 0, execution only 0, not applicable 0, skipped 35, failed 0
 
 ### FindAllRecipesByKahnsAlgorithm
 
 - applies [Frontier exploration](../Concepts/FrontierExploration.md) / Level order
+- made: with the library
+- uses: `Queue<·>`, `HashMap<·, ·>`, `Set<·>`
 - verdicts: judged 68, differential 0, execution only 0, not applicable 0, skipped 35, failed 0
 
 ## Required concepts

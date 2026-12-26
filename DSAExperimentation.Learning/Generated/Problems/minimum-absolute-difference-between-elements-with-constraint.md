@@ -39,11 +39,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### MinAbsoluteDifferenceByBruteForcePairScan
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 191, differential 0, execution only 0, not applicable 0, skipped 7, failed 0
 
 ### MinAbsoluteDifferenceByBstSlidingWindow
 
 - applies [Ordered set](../Concepts/OrderedSet.md) / Nearest value
+- made: with the library
+- uses: `BinarySearchTree<·>`, `FindClosest`
 - verdicts: judged 191, differential 0, execution only 0, not applicable 0, skipped 7, failed 0
 
 ## Required concepts

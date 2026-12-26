@@ -80,107 +80,107 @@ strategies whose code reaches it, or both.
 
 - **[Sort Integers by The Power Value](../Problems/sort-integers-by-the-power-value.md)** (`sort-integers-by-the-power-value`)
   - constraints: 1 <= lo <= hi <= 1000; 1 <= k <= hi - lo + 1
-  - `GetKthByMergeSort` [no role] — judged 93, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `GetKthByMergeSort` [with the library] — judged 93, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Custom-order ranking
 
 - **[Relative Sort Array](../Problems/relative-sort-array.md)** (`relative-sort-array`)
   - constraints: 1 <= arr1.length, arr2.length <= 1000; 0 <= arr1[i], arr2[i] <= 1000; All the elements of arr2 are distinct.; Each arr2[i] is in arr1.
-  - `RelativeSortByHashMapMergeSort` [no role] — judged 127, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
+  - `RelativeSortByHashMapMergeSort` [with the library] — judged 127, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
 
 ### Divide-conquer merge sort
 
 - **[Sort an Array](../Problems/sort-an-array.md)** (`sort-an-array`)
   - constraints: 1 <= nums.length <= 5 * 10^4; -5 * 10^4 <= nums[i] <= 5 * 10^4
-  - `SortArrayByMergeSort` [no role] — judged 7, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `SortArrayByMergeSort` [with the library] — judged 7, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Divisibility rank selection
 
 - **[Minimum Deletions to Make Array Divisible](../Problems/minimum-deletions-to-make-array-divisible.md)** (`minimum-deletions-to-make-array-divisible`)
   - constraints: 1 <= nums.length, numsDivide.length <= 10^5; 1 <= nums[i], numsDivide[i] <= 10^9
-  - `MinDeletionsByMergeSort` [no role] — judged 153, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MinDeletionsByMergeSort` [with the library] — judged 153, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Flatten-sort-rebuild
 
 - **[Sort List](../Problems/sort-list.md)** (`sort-list`)
   - constraints: The number of nodes in the list is in the range [0, 5 * 10^4].; -10^5 <= Node.val <= 10^5
-  - `SortByMergeSortOverSequence` [no role] — judged 101, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `SortByMergeSortOverSequence` [with the library] — judged 101, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Sorted adjacent gap scan
 
 - **[Maximum Gap](../Problems/maximum-gap.md)** (`maximum-gap`)
   - constraints: 1 <= nums.length <= 10^5; 0 <= nums[i] <= 10^9
-  - `MaximumGapByMergeSort` [no role] — judged 109, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
+  - `MaximumGapByMergeSort` [with the library] — judged 109, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
 
 ### Sorted extreme pairing
 
 - **[Maximum Product Difference Between Two Pairs](../Problems/maximum-product-difference-between-two-pairs.md)** (`maximum-product-difference-between-two-pairs`)
   - constraints: 4 <= nums.length <= 10^4; 1 <= nums[i] <= 10^4
-  - `MaxProductDifferenceByMergeSortExtremes` [no role] — judged 90, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
+  - `MaxProductDifferenceByMergeSortExtremes` [with the library] — judged 90, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
 
 ### Sorted half interleave
 
 - **[Wiggle Sort II](../Problems/wiggle-sort-ii.md)** (`wiggle-sort-ii`)
   - constraints: 1 <= nums.length <= 5 * 10^4; 0 <= nums[i] <= 5000; It is guaranteed that there will be an answer for the given input nums.
-  - `WiggleSortByMergeSort` [no role] — judged 2, differential 0, execution only 105, not applicable 0, skipped 4, failed 0
+  - `WiggleSortByMergeSort` [with the library] — judged 2, differential 0, execution only 105, not applicable 0, skipped 4, failed 0
 
 ### Sorted rank comparison
 
 - **[Height Checker](../Problems/height-checker.md)** (`height-checker`)
   - constraints: 1 <= heights.length <= 100; 1 <= heights[i] <= 100
-  - `CountMismatchesByMergeSort` [no role] — judged 108, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
+  - `CountMismatchesByMergeSort` [with the library] — judged 108, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
 
 ### Sorted slope-run count
 
 - **[Minimum Lines to Represent a Line Chart](../Problems/minimum-lines-to-represent-a-line-chart.md)** (`minimum-lines-to-represent-a-line-chart`)
   - constraints: 1 <= stockPrices.length <= 10^5; stockPrices[i].length == 2; 1 <= dayi, pricei <= 10^9; All dayi are distinct.
-  - `MinimumLinesByMergeSortIntegerSlope` [no role] — judged 106, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MinimumLinesByMergeSortIntegerSlope` [with the library] — judged 106, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Sorted stride selection
 
 - **[Array Partition](../Problems/array-partition.md)** (`array-partition`)
   - constraints: 1 <= n <= 10^4; nums.length == 2 * n; -10^4 <= nums[i] <= 10^4
-  - `MaxSumByMergeSort` [no role] — judged 102, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
+  - `MaxSumByMergeSort` [with the library] — judged 102, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
 
 ### Sorted swap selection
 
 - **[Maximum Elegance of a K-Length Subsequence](../Problems/maximum-elegance-of-a-k-length-subsequence.md)** (`maximum-elegance-of-a-k-length-subsequence`)
   - constraints: 1 <= items.length == n <= 10^5; items[i].length == 2; items[i][0] == profiti; items[i][1] == categoryi; 1 <= profiti <= 10^9; 1 <= categoryi <= n; 1 <= k <= n
-  - `MaximumEleganceByRepoPrimitives` [no role] — judged 111, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MaximumEleganceByRepoPrimitives` [with the library] — judged 111, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Sorted threshold boundary
 
 - **[H-Index](../Problems/h-index.md)** (`h-index`)
   - constraints: n == citations.length; 1 <= n <= 5000; 0 <= citations[i] <= 1000
-  - `HIndexByMergeSortScan` [no role] — judged 75, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+  - `HIndexByMergeSortScan` [with the library] — judged 75, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 ### Sweep extreme bound
 
 - **[Count the Number of Good Partitions](../Problems/count-the-number-of-good-partitions.md)** (`count-the-number-of-good-partitions`)
   - constraints: 1 <= nums.length <= 10^5; 1 <= nums[i] <= 10^9
-  - `CountGoodPartitionsByLastOccurrenceMerge` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CountGoodPartitionsByLastOccurrenceMerge` [with the library] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Find the Number of Ways to Place People I](../Problems/find-the-number-of-ways-to-place-people-i.md)** (`find-the-number-of-ways-to-place-people-i`)
   - constraints: 2 <= n <= 50; points[i].length == 2; 0 <= points[i][0], points[i][1] <= 50; All points[i] are distinct.
-  - `CountPairsBySortedSweep` [no role] — judged 105, differential 0, execution only 0, not applicable 0, skipped 6, failed 0
+  - `CountPairsBySortedSweep` [from a general computation] — judged 105, differential 0, execution only 0, not applicable 0, skipped 6, failed 0
 
 - **[Find the Number of Ways to Place People II](../Problems/find-the-number-of-ways-to-place-people-ii.md)** (`find-the-number-of-ways-to-place-people-ii`)
   - constraints: 2 <= n <= 1000; points[i].length == 2; -10^9 <= points[i][0], points[i][1] <= 10^9; All points[i] are distinct.
-  - `CountPairsBySortedSweep` [no role] — judged 114, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
+  - `CountPairsBySortedSweep` [from a general computation] — judged 114, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
 
 - **[Split the Array to Make Coprime Products](../Problems/split-the-array-to-make-coprime-products.md)** (`split-the-array-to-make-coprime-products`)
   - constraints: n == nums.length; 1 <= n <= 10^4; 1 <= nums[i] <= 10^6
-  - `FindValidSplitByPrimeLastOccurrence` [no role] — judged 101, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
+  - `FindValidSplitByPrimeLastOccurrence` [with the library] — judged 101, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
 
 - **[The Number of Weak Characters in the Game](../Problems/the-number-of-weak-characters-in-the-game.md)** (`the-number-of-weak-characters-in-the-game`)
   - constraints: 2 <= properties.length <= 10^5; properties[i].length == 2; 1 <= attacki, defensei <= 10^5
-  - `NumberOfWeakCharactersBySortThenScan` [no role] — judged 98, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `NumberOfWeakCharactersBySortThenScan` [with the library] — judged 98, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Trimmed suffix ranking
 
 - **[Query Kth Smallest Trimmed Number](../Problems/query-kth-smallest-trimmed-number.md)** (`query-kth-smallest-trimmed-number`)
   - constraints: 1 <= nums.length <= 100; 1 <= nums[i].length <= 100; nums[i] consists of only digits.; All nums[i].length are equal.; 1 <= queries.length <= 100; queries[i].length == 2; 1 <= ki <= nums.length; 1 <= trimi <= nums[i].length
-  - `AnswerQueriesByMergeSort` [no role] — judged 86, differential 0, execution only 0, not applicable 0, skipped 8, failed 0
+  - `AnswerQueriesByMergeSort` [with the library] — judged 86, differential 0, execution only 0, not applicable 0, skipped 8, failed 0
 
 ## Specialized problems
 

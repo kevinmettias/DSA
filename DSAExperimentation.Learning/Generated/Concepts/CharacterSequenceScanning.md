@@ -80,111 +80,111 @@ strategies whose code reaches it, or both.
 
 - **[Backspace String Compare](../Problems/backspace-string-compare.md)** (`backspace-string-compare`)
   - constraints: 1 <= s.length, t.length <= 200; s and t only contain lowercase letters and '#' characters.
-  - `IsTypedTextEqualByStackReplay` [no role] — judged 92, differential 0, execution only 0, not applicable 0, skipped 17, failed 0
+  - `IsTypedTextEqualByStackReplay` [with the library] — judged 92, differential 0, execution only 0, not applicable 0, skipped 17, failed 0
 
 ### Bijective character mapping
 
 - **[Isomorphic Strings](../Problems/isomorphic-strings.md)** (`isomorphic-strings`)
   - constraints: 1 <= s.length <= 5 * 10^4; t.length == s.length; s and t consist of any valid ascii character.
-  - `IsIsomorphicByHashMap` [no role] — judged 91, differential 3, execution only 0, not applicable 0, skipped 37, failed 0
+  - `IsIsomorphicByHashMap` [with the library] — judged 91, differential 3, execution only 0, not applicable 0, skipped 37, failed 0
 
 ### Camel-case subsequence match
 
 - **[Camelcase Matching](../Problems/camelcase-matching.md)** (`camelcase-matching`)
   - constraints: 1 <= pattern.length, queries.length <= 100; 1 <= queries[i].length <= 100; queries[i] and pattern consist of English letters.
-  - `CamelMatchByTwoPointerScan` [no role] — judged 103, differential 0, execution only 0, not applicable 0, skipped 11, failed 0
+  - `CamelMatchByTwoPointerScan` [by hand] — judged 103, differential 0, execution only 0, not applicable 0, skipped 11, failed 0
 
 ### Character-split divide and conquer
 
 - **[Longest Nice Substring](../Problems/longest-nice-substring.md)** (`longest-nice-substring`)
   - constraints: 1 <= s.length <= 100; s consists of uppercase and lowercase English letters.
-  - `FindLongestNiceSubstringByDivideAndConquer` [no role] — judged 122, differential 0, execution only 0, not applicable 0, skipped 30, failed 0
+  - `FindLongestNiceSubstringByDivideAndConquer` [with the library] — judged 122, differential 0, execution only 0, not applicable 0, skipped 30, failed 0
 
 - **[Longest Substring with At Least K Repeating Characters](../Problems/longest-substring-with-at-least-k-repeating-characters.md)** (`longest-substring-with-at-least-k-repeating-characters`)
   - constraints: 1 <= s.length <= 10^4; s consists of only lowercase English letters.; 1 <= k <= 10^5
-  - `LongestByDivideAndConquer` [no role] — judged 108, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+  - `LongestByDivideAndConquer` [with the library] — judged 108, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 ### Complex-pair product parse
 
 - **[Complex Number Multiplication](../Problems/complex-number-multiplication.md)** (`complex-number-multiplication`)
   - constraints: num1 and num2 are valid complex numbers.
-  - `MultiplyBySpanParse` [no role] — judged 62, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MultiplyBySpanParse` [by hand] — judged 62, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Incremental target-prefix sequence
 
 - **[Find the Sequence of Strings Appeared on the Screen](../Problems/find-the-sequence-of-strings-appeared-on-the-screen.md)** (`find-the-sequence-of-strings-appeared-on-the-screen`)
   - constraints: 1 <= target.length <= 400; target consists only of lowercase English letters.
-  - `StringSequenceByGrowableBuffer` [no role] — judged 41, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `StringSequenceByGrowableBuffer` [with the library] — judged 41, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Linear expression parse
 
 - **[Solve the Equation](../Problems/solve-the-equation.md)** (`solve-the-equation`)
   - constraints: 3 <= equation.length <= 1000; equation has exactly one '='.; equation consists of integers with an absolute value in the range [0, 100] without any leading zeros, and the variable 'x'.; The input is generated that if there is a single solution, it will be an integer.
-  - `SolveBySpanParse` [no role] — judged 197, differential 0, execution only 0, not applicable 0, skipped 56, failed 0
+  - `SolveBySpanParse` [by hand] — judged 197, differential 0, execution only 0, not applicable 0, skipped 56, failed 0
 
 ### Mirror-pointer scan
 
 - **[Valid Palindrome](../Problems/valid-palindrome.md)** (`valid-palindrome`)
   - constraints: 1 <= s.length <= 2 * 10^5; s consists only of printable ASCII characters.
-  - `IsPalindromeByTwoPointerScan` [no role] — judged 21, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `IsPalindromeByTwoPointerScan` [by hand] — judged 21, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Valid Palindrome II](../Problems/valid-palindrome-ii.md)** (`valid-palindrome-ii`)
   - constraints: 1 <= s.length <= 10^5; s consists of lowercase English letters.
-  - `IsValidPalindromeByMismatchSkip` [no role] — judged 108, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `IsValidPalindromeByMismatchSkip` [by hand] — judged 108, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Palindrome greedy swaps
 
 - **[Minimum Number of Moves to Make Palindrome](../Problems/minimum-number-of-moves-to-make-palindrome.md)** (`minimum-number-of-moves-to-make-palindrome`)
   - constraints: 1 <= s.length <= 2000; s consists only of lowercase English letters.; s can be converted to a palindrome using a finite number of moves.
-  - `MinMovesByIndexedSequenceSwap` [no role] — judged 67, differential 0, execution only 0, not applicable 0, skipped 38, failed 0
+  - `MinMovesByIndexedSequenceSwap` [with the library] — judged 67, differential 0, execution only 0, not applicable 0, skipped 38, failed 0
 
 ### Parenthesis-insertion enumeration
 
 - **[Ambiguous Coordinates](../Problems/ambiguous-coordinates.md)** (`ambiguous-coordinates`)
   - constraints: 4 <= s.length <= 12; s[0] == '(' and s[s.length - 1] == ')'.; The rest of s are digits.
-  - `FindCoordinatesBySliceAndCheck` [no role] — judged 78, differential 0, execution only 0, not applicable 0, skipped 15, failed 0
+  - `FindCoordinatesBySliceAndCheck` [by hand] — judged 78, differential 0, execution only 0, not applicable 0, skipped 15, failed 0
 
 ### Position-suffix ordering
 
 - **[Sorting the Sentence](../Problems/sorting-the-sentence.md)** (`sorting-the-sentence`)
   - constraints: 2 <= s.length <= 200; s consists of lowercase and uppercase English letters, spaces, and digits from 1 to 9.; The number of words in s is between 1 and 9.; The words in s are separated by a single space.; s contains no leading or trailing spaces.
-  - `SortSentenceByPositionScan` [no role] — judged 65, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
+  - `SortSentenceByPositionScan` [by hand] — judged 65, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
 
 ### Prefix totals
 
 - **[Vowels of All Substrings](../Problems/vowels-of-all-substrings.md)** (`vowels-of-all-substrings`)
   - constraints: 1 <= word.length <= 10^5; word consists of lowercase English letters.
-  - `CountVowelsByContributionFormula` [no role] — judged 79, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+  - `CountVowelsByContributionFormula` [with the library] — judged 79, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 ### Replacement pair matching
 
 - **[Match Substring After Replacement](../Problems/match-substring-after-replacement.md)** (`match-substring-after-replacement`)
   - constraints: 1 <= sub.length <= s.length <= 5000; 0 <= mappings.length <= 1000; mappings[i].length == 2; oldi != newi; s and sub consist of uppercase and lowercase English letters and digits.; oldi and newi are either uppercase or lowercase English letters or digits.
-  - `IsMatchByHashMapLookup` [no role] — judged 79, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `IsMatchByHashMapLookup` [with the library] — judged 79, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Reverse stamp elimination
 
 - **[Stamping The Sequence](../Problems/stamping-the-sequence.md)** (`stamping-the-sequence`)
   - constraints: 1 <= stamp.length <= target.length <= 1000; stamp and target consist of lowercase English letters.
-  - `MovesToStampByStackReverse` [no role] — judged 88, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MovesToStampByStackReverse` [with the library] — judged 88, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Reversed-prefix replay
 
 - **[Faulty Keyboard](../Problems/faulty-keyboard.md)** (`faulty-keyboard`)
   - constraints: 1 <= s.length <= 100; s consists of lowercase English letters.; s[0] != 'i'
-  - `FinalStringByDeque` [no role] — judged 171, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `FinalStringByDeque` [from a general computation] — judged 171, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Subsequence waiting buckets
 
 - **[Number of Matching Subsequences](../Problems/number-of-matching-subsequences.md)** (`number-of-matching-subsequences`)
   - constraints: 1 <= s.length <= 5 * 10^4; 1 <= words.length <= 5000; 1 <= words[i].length <= 50; s and words[i] consist of only lowercase English letters.
-  - `CountMatchingSubseqByWaitingBuckets` [no role] — judged 55, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+  - `CountMatchingSubseqByWaitingBuckets` [with the library] — judged 55, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 ### Vertical column read
 
 - **[Print Words Vertically](../Problems/print-words-vertically.md)** (`print-words-vertically`)
   - constraints: 1 <= s.length <= 200; s contains only upper case English letters.; It's guaranteed that there is only one space between 2 words.
-  - `PrintVerticallyByDynamicArrayColumns` [no role] — judged 140, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `PrintVerticallyByDynamicArrayColumns` [with the library] — judged 140, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Proposed applications
 

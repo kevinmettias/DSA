@@ -39,11 +39,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### MaxDetonationsByBlastGraphReduce
 
 - applies [Frontier exploration](../Concepts/FrontierExploration.md) / Depth order
+- made: from a general computation
+  - [`Reduce.Graph`](../Library/ProblemsByComputation.md#reducegraph) with `AdjacencyTopology` as `TTopology`, `ListChildren<·>` as `TChildren`, `DepthFirstReduceOrder<·>` as `TOrderStrategy`, `NodeCountReduceAlgebra<·>` as `TAlgebra`, `NaturalChildOrder<·, ·>` as `TOrder`, `HashVertexSet<·>` as `TVisited`, `StaticGraphSuccessors<·, ·, ·>` as `TSuccessors`
 - verdicts: judged 113, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### MaxDetonationsByManualRecursion
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 113, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

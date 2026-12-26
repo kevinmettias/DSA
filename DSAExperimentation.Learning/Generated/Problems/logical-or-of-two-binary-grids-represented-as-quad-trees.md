@@ -38,16 +38,27 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### OrByBruteForceGridMaterialize
 
 - applies no curated concept
+- made: from a general computation
+  - [`FenwickTree<·, ·>`](../Library/ProblemsByComputation.md#fenwicktree-) with `Addition<·>` as `TOperation`
+- also uses: `QuadTreeGrid`
+- one part away, in `FenwickTree<·, ·>`:
+  - `BitwiseXor<·>` as `TOperation` makes [Palindromic Path Queries in a Tree](../Problems/palindromic-path-queries-in-a-tree.md)
 - verdicts: judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### OrByDirectRecursiveMerge
 
 - applies [Tree fold](../Concepts/TreeFold.md) / Quadrant recursion
+- made: by hand
 - verdicts: judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### OrByFenwickGridMaterialize
 
 - applies no curated concept
+- made: from a general computation
+  - [`FenwickTree<·, ·>`](../Library/ProblemsByComputation.md#fenwicktree-) with `Addition<·>` as `TOperation`
+- also uses: `QuadTreeGrid`
+- one part away, in `FenwickTree<·, ·>`:
+  - `BitwiseXor<·>` as `TOperation` makes [Palindromic Path Queries in a Tree](../Problems/palindromic-path-queries-in-a-tree.md)
 - verdicts: judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

@@ -42,11 +42,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### LongestCommonSubpathByNaiveWindowKeys
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 55, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### LongestCommonSubpathByRollingHash
 
 - applies [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Computed feasibility
+- made: with the library
+- uses: `RollingHash`, `HashMap<·, ·>`, `Set<·>`
 - roles: Reference
 - verdicts: judged 55, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 

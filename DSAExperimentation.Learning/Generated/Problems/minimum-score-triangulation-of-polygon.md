@@ -39,11 +39,16 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### MinScoreTriangulationByMemoizedRecursion
 
 - applies [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
+- made: with the library
+  - [`Memoizer.Memoize`](../Library/ProblemsByComputation.md#memoizermemoize) with `HashVertexMap<·, ·>` as `TMemo`
+- one part away, in `Memoizer.Memoize`:
+  - `DenseVertexMap<·, ·, DenseRangeVertices>` as `TMemo` makes [Maximum Profit from Valid Topological Order in DAG](../Problems/maximum-profit-from-valid-topological-order-in-dag.md)
 - verdicts: judged 93, differential 0, execution only 0, not applicable 0, skipped 14, failed 0
 
 ### MinScoreTriangulationByUnmemoizedRecursion
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 74, differential 0, execution only 0, not applicable 0, skipped 33, failed 0
 
 ## Required concepts

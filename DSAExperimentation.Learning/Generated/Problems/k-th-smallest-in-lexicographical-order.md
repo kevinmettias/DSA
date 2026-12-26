@@ -37,11 +37,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### FindKthNumberByDepthFirstTraversal
 
 - applies [Frontier exploration](../Concepts/FrontierExploration.md) / Depth order
+- made: with the library
+- uses: `DepthFirstSearch`
 - verdicts: judged 20, differential 0, execution only 0, not applicable 0, skipped 74, failed 0
 
 ### FindKthNumberByGenerateAndSort
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 20, differential 0, execution only 0, not applicable 0, skipped 74, failed 0
 
 ## Required concepts

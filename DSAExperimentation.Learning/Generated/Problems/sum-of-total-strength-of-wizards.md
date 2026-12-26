@@ -38,11 +38,17 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### TotalStrengthByBruteForce
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 90, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 ### TotalStrengthByMonotonicStack
 
 - applies [Candidate dominance](../Concepts/CandidateDominance.md) / Histogram span
+- made: from a general computation
+  - [`PrefixSums<·, ·>`](../Library/ProblemsByComputation.md#prefixsums-) with `Addition<·>` as `TOperation`
+- also uses: `NearestBoundary`
+- one part away, in `PrefixSums<·, ·>`:
+  - `BitwiseXor<·>` as `TOperation` makes [Maximum Subarray XOR with Bounded Range](../Problems/maximum-subarray-xor-with-bounded-range.md)
 - verdicts: judged 90, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 ## Required concepts

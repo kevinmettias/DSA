@@ -39,11 +39,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### RemoveStonesByPairwiseScan
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 100, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### RemoveStonesByRowColumnKeyedUnion
 
 - applies [Equivalence partition](../Concepts/PartitionMaintenance.md) / Keyed identities
+- made: with the library
+- uses: `DisjointSet`
 - verdicts: judged 100, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

@@ -53,12 +53,12 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 
 | Level | Coverage |
 | --- | --- |
-| Family | 6 configurations: HandWrittenRecursion, MaterializedProjections, ProjectedChildViews, IncrementalCombination, BinaryFoldOverSlots, HandFusedProduct |
+| Family | 8 configurations: HandWrittenRecursion, MaterializedProjections, ProjectedChildViews, IncrementalCombination, BinaryFoldOverSlots, HandFusedProduct, WrittenOutForTwoSlots, WrittenOutInFull |
 | Contract | `DSAExperimentation.Experiments.Families.Folding.BinaryTreeFoldFormConfigurations.IBinaryTreeFoldFormStrategy<TSelf>` - law suite none |
-| Dimension | templates 6: Identity (Open 1, NotApplicable 5); Topology (Bound 6); Arity (Open 3, Bound 3); ChildOrder (Open 3, Bound 3); Storage (Open 1, Bound 5); Balance (NotApplicable 6); Access (Bound 5, Eliminated 1); Algebra (Open 1, Bound 5); Workspace (Bound 2, Eliminated 4); Execution (Bound 6); selections 44 |
-| Frontier | configuration rungs: 4 Closed (5), 6 FullySpecialized (1); template rungs: 4 Closed (4), 5 PartiallySpecialized (1), 6 FullySpecialized (1) |
-| Composition | composed templates: 4 (MaterializedProjections, ProjectedChildViews, IncrementalCombination, BinarySlotFold); configurations with selected realizations: 6 |
-| Experimental | Admitted (6); benchmarked 6 of 6; baseline `HandWrittenRecursion`; incomparable 0; measured none |
+| Dimension | templates 8: Identity (Open 2, NotApplicable 6); Topology (Open 1, Bound 7); Arity (Open 3, Bound 5); ChildOrder (Open 3, Bound 5); Storage (Open 2, Bound 6); Balance (NotApplicable 8); Access (Bound 6, Eliminated 2); Algebra (Open 2, Bound 6); Workspace (Bound 3, Eliminated 5); Execution (Open 1, Bound 7); selections 59 |
+| Frontier | configuration rungs: 4 Closed (6), 6 FullySpecialized (2); template rungs: 4 Closed (4), 5 PartiallySpecialized (2), 6 FullySpecialized (2) |
+| Composition | composed templates: 5 (MaterializedProjections, ProjectedChildViews, IncrementalCombination, BinarySlotFold, TwoSlotFoldRecurrence); configurations with selected realizations: 8 |
+| Experimental | Admitted (8); benchmarked 8 of 8; baseline `HandWrittenRecursion`; incomparable 0; measured none |
 | Discovery | declared by `DSAExperimentation.Experiments.Families.Folding.BinaryTreeFoldFormConfigurations`; benchmark `BinaryTreeFoldFormBenchmarks` |
 
 ### Configurations
@@ -71,6 +71,8 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | IncrementalCombination | `DSAExperimentation.Experiments.Families.Folding.BinaryTreeFoldFormConfigurations.IncrementalCombinationStrategy` | General | Closed | Admitted | - | - | IncrementalCombination | Closed | Topology=tree, Arity=two slots, ChildOrder=left then right, Storage=linked nodes, Access=incremental child accumulation, Algebra=height-and-size product, Execution=incremental combination |
 | BinaryFoldOverSlots | `DSAExperimentation.Experiments.Families.Folding.BinaryTreeFoldFormConfigurations.BinaryFoldOverSlotsStrategy` | General | Closed | Admitted | - | - | BinarySlotFold | PartiallySpecialized | Topology=tree, Arity=two named slots, ChildOrder=left then right, Storage=linked nodes, Identity=node references, Algebra=height-and-size product, Execution=recursive slot fold |
 | HandFusedProduct | `DSAExperimentation.Experiments.Families.Folding.BinaryTreeFoldFormConfigurations.HandFusedProductStrategy` | General | Closed | Admitted | - | - | HandFusedProduct | Closed | Topology=tree, Arity=two named slots, ChildOrder=left then right, Storage=linked nodes, Access=node fields, Algebra=hand-fused height-and-size, Execution=hand-fused recursion |
+| WrittenOutForTwoSlots | `DSAExperimentation.Experiments.Families.Folding.BinaryTreeFoldFormConfigurations.WrittenOutForTwoSlotsStrategy` | General | Closed | Admitted | - | - | TwoSlotFoldRecurrence | PartiallySpecialized | Topology=tree, Arity=two slots, ChildOrder=left then right, Storage=linked nodes, Identity=node references, Algebra=height-and-size product, Workspace=one stack span per node, Execution=recursion on itself |
+| WrittenOutInFull | `DSAExperimentation.Experiments.Families.Folding.BinaryTreeFoldFormConfigurations.WrittenOutInFullStrategy` | Dedicated | FullySpecialized | Admitted | - | - | WrittenOutPathSums | FullySpecialized | Topology=tree, Arity=two named slots, ChildOrder=left then right, Storage=linked nodes, Access=node fields, Algebra=height-and-size product, Execution=written-out recursion |
 
 ## BinaryTreeOrderContractsConfigurations
 

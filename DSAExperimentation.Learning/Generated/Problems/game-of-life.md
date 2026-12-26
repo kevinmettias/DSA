@@ -40,11 +40,16 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### AdvanceByFullBoardCopy
 
 - applies [Grid traversal](../Concepts/GridTraversal.md) / Neighbourhood state update
+- made: from a general computation
+  - [`LifeLike<·>`](../Library/ProblemsByComputation.md#lifelike) with `ConwayLife` as `TRule`
 - verdicts: judged 2, differential 74, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### AdvanceBySetSnapshot
 
 - applies no curated concept
+- made: from a general computation
+  - [`LifeLike<·>`](../Library/ProblemsByComputation.md#lifelike) with `ConwayLife` as `TRule`
+- also uses: `Set<·>`
 - verdicts: judged 2, differential 74, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

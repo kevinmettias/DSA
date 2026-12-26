@@ -39,11 +39,16 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### HasPathSumByPathEnumeration
 
 - applies no curated concept
+- made: from a general computation
+  - [`AllRootToLeafPaths.Find`](../Library/ProblemsByComputation.md#allroottoleafpathsfind) with `BinaryTreeTopology<·>` as `TTopology`, `BinaryTreeChildren<·>` as `TChildren`, `NaturalChildOrder<·, ·>` as `TOrder`, `StaticTreeSuccessors<·, ·, ·>` as `TSuccessors`
+    - which is [`TopDownTraversal.Walk`](../Library/ProblemsByComputation.md#topdowntraversalwalk) with `AllRootToLeafPaths.CollectPathsHooks<·>` as `THooks`
+      - which is [`TopDownWalk.Walk`](../Library/ProblemsByComputation.md#topdownwalkwalk) with `UnguardedVisit<·>` as `TGuard`
 - verdicts: judged 75, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### HasPathSumByRecursion
 
 - applies [Tree path traversal](../Concepts/TreePathTraversal.md) / Root-path sum search
+- made: by hand
 - verdicts: judged 75, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

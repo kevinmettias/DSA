@@ -39,11 +39,16 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### IsValidByBooleanGrid
 
 - applies no curated concept
+- made: from a general computation
+  - [`Sudoku<·>`](../Library/ProblemsByComputation.md#sudoku) with `ClassicSudoku` as `TGrid`
 - verdicts: judged 19, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### IsValidBySetKeys
 
 - applies [Hash-backed lookup](../Concepts/HashBackedLookup.md) / Composite key-set validation
+- made: from a general computation
+  - [`Sudoku<·>`](../Library/ProblemsByComputation.md#sudoku) with `ClassicSudoku` as `TGrid`
+- also uses: `Set<·>`
 - verdicts: judged 19, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

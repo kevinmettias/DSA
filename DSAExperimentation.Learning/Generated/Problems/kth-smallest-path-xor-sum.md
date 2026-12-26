@@ -46,11 +46,16 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### KthSmallestXorSumByEulerTourCache
 
 - applies [Tree fold](../Concepts/TreeFold.md) / Root-path XOR projection
+- made: with the library
+  - [`MergeSort.Sort`](../Library/ProblemsByComputation.md#mergesortsort) with `ArrayIndexedSequence<·>` as `TSequence`
+- also uses: `ParentArrayTree`, `PreOrderTour`, `HashMap<·, ·>`
 - verdicts: judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### KthSmallestXorSumByPerQueryWalk
 
 - applies no curated concept
+- made: with the library
+- uses: `ParentArrayTree`, `RootedTreeNode`
 - verdicts: judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

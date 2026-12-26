@@ -38,12 +38,19 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### NthMagicalNumberByBinarySearch
 
 - applies [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Computed feasibility
+- made: from a general computation
+  - [`MonotonePredicateSearch.FirstTrue`](../Library/ProblemsByComputation.md#monotonepredicatesearchfirsttrue) with its own `MagicalCountReachesRank` as `TPredicate`
+- also uses: `LeastCommonMultiple`
+- one part away, in `MonotonePredicateSearch.FirstTrue`:
+  - `SquareExceeds` as `TPredicate` makes [Closest Divisors](../Problems/closest-divisors.md), [Four Divisors](../Problems/four-divisors.md), [Sqrt(x)](../Problems/sqrtx.md), [The kth Factor of n](../Problems/the-kth-factor-of-n.md), [Three Divisors](../Problems/three-divisors.md)
+  - a part of its own as `TPredicate` makes [Booking Concert Tickets in Groups](../Problems/booking-concert-tickets-in-groups.md) and 17 more
 - roles: Reference
 - verdicts: judged 81, differential 0, execution only 0, not applicable 0, skipped 23, failed 0
 
 ### NthMagicalNumberByCountScan
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 14, differential 0, execution only 0, not applicable 0, skipped 90, failed 0
 
 ## Required concepts

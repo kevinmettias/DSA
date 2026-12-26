@@ -39,11 +39,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CanPartitionKSubsetsByGenericBacktrack
 
 - applies [Backtracking search](../Concepts/BacktrackingSearch.md) / First solution
+- made: with the library
+  - [`Backtrack.TrySearch`](../Library/ProblemsByComputation.md#backtracktrysearch) with `BacktrackingSteps<·, ·>` as `TRules`
 - verdicts: judged 8, differential 0, execution only 0, not applicable 0, skipped 78, failed 0
 
 ### CanPartitionKSubsetsByNaiveBacktracking
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 8, differential 0, execution only 0, not applicable 0, skipped 78, failed 0
 
 ## Required concepts

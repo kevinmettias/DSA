@@ -40,11 +40,15 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### GroupSizesByHashMapNeighbors
 
 - applies [Equivalence partition](../Concepts/PartitionMaintenance.md) / Keyed identities
+- made: with the library
+- uses: `ArraySequence<·>`, `DisjointSet`, `HashMap<·, ·>`
 - verdicts: judged 66, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
 
 ### GroupSizesByPairwisePopCount
 
 - applies no curated concept
+- made: with the library
+- uses: `ArraySequence<·>`
 - verdicts: judged 66, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
 
 ## Required concepts

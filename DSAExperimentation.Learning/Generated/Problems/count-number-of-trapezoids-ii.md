@@ -39,11 +39,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CountTrapezoidsByBruteForce
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### CountTrapezoidsByParallelSegmentCounting
 
 - applies [Range aggregation](../Concepts/RangeAggregation.md) / Group pair-product identity
+- made: with the library
+- uses: `HashMap<·, ·>`, `GreatestCommonDivisor`
 - verdicts: judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

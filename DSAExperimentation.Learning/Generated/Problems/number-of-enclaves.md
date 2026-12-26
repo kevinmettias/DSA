@@ -40,11 +40,17 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CountEnclavesByDepthFirstSearch
 
 - applies [Frontier exploration](../Concepts/FrontierExploration.md) / Depth order
+- made: from a general computation
+  - [`GridNeighbors.Of`](../Library/ProblemsByComputation.md#gridneighborsof) with its own `LandCell` as `TFilter`
+- also uses: `GridSize`, `DepthFirstSearch`, `GridDirections`
+- one part away, in `GridNeighbors.Of`:
+  - a part of its own as `TFilter` makes [Contain Virus](../Problems/contain-virus.md), [Count Sub Islands](../Problems/count-sub-islands.md), [Making A Large Island](../Problems/making-a-large-island.md), [Max Area of Island](../Problems/max-area-of-island.md), [Maximum Number of Fish in a Grid](../Problems/maximum-number-of-fish-in-a-grid.md), [Minimum Number of Days to Disconnect Island](../Problems/minimum-number-of-days-to-disconnect-island.md) and 2 more
 - verdicts: judged 67, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### CountEnclavesByNaiveFloodFill
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 67, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

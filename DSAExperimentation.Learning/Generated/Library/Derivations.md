@@ -6,47 +6,129 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 How many versions of a family are tested against one another is in the [coverage pages](../Coverage/README.md). That says that
 they agree, and not that they share anything: five versions may be five copies of one loop. This page is read from the
 compiled code and says what each is built from. It shows that a part is named, not that the part decides the answer.
-Only a test that puts another part in its place shows that.
+Only a test that puts another part in its place shows that. [What is made by giving a general computation its parts](GivenParts.md)
+has every special case that the library makes, and not only those that a record explains.
+
+## What is known of the special cases
+
+What the code, the tests and the kept times say about the 22 [specialization records](../Specializations/README.md). Each line is
+evidence of its own: that two versions use one part does not make one a case of the other, and that they agree does not
+either.
+
+| What is known | Records |
+| --- | ---: |
+| Somebody wrote down how the two ideas are related | 22 |
+| The two sides use one part | 22 |
+| One side is built from the other | 14 |
+| On the way it chooses a part that the other leaves open | 6 |
+| One test runs two of the versions | 22 |
+| Times were taken and kept | 5 |
 
 ## The special case and the general one
 
-Each [specialization record](../Specializations/README.md), with the shortest way from one side's code to the other's.
+Each record, with the shortest way from one side's code to the other's, the parts that are chosen on that way, a test that
+runs two of its versions, and the benchmark that compares them.
 
-- The special one is built from the general one: 11
+- The special one is built from the general one: 12
 - The general one is built from the special one: 2
-- Both are built from one part: 9
+- Both are built from one part: 8
 - Written apart: 0
 
 ### The special one is built from the general one
 
 - [Adversarial search](../Concepts/AdversarialSearch.md) to [Retrograde analysis](../Concepts/RetrogradeAnalysis.md) (refinement): `IterativeDeepening` → `Negamax`
+  - Chosen in `Negamax.Value`: `ClockedGame<·, ·>` as `TGame`, `HashVertexMap<(int, int), int>` as `TMemo`
+  - Run together by `IterativeDeepeningTests.Solve_EveryFixture_AgreesWithRetrogradeAnalysis`, `RetrogradeAnalysisDifferentialTests.BothSolvers_MatchTheFixedPointModelOnRandomGraphs`
+  - No times kept yet from [RetrogradeAnalysisBenchmarks](../Evidence/README.md#retrogradeanalysisbenchmarks)
 - [Backtracking search](../Concepts/BacktrackingSearch.md) to [Exact cover search](../Concepts/ExactCoverSearch.md) (refinement): `CoverBacktracking` → `Backtrack`
+  - Chosen in `Backtrack.TrySearch`: `CoverBacktracking.Rules<·>` as `TRules`
+  - Run together by `CoverBacktrackingTests.TrySearch_RandomProblems_ReportsAlgorithmXsCoversInItsOrder`
+  - No times kept yet from [SudokuSolverBenchmarks](../Evidence/README.md#sudokusolverbenchmarks)
 - [Equivalence partition](../Concepts/PartitionMaintenance.md) to [Connected components](../Concepts/ReachabilityComponents.md) (refinement): `EdgeUnions` → `DisjointSet`
+  - Run together by `EdgeUnionsTests.Of_EdgesFromOneEnd_CountsTheComponentsAWalkFinds`, `EdgeUnionsTests.Of_ItsOwnSets_ConnectsWhatAPathJoinsAndNothingElse`
+  - Timed by [ConnectedComponentsOrderBenchmarks](../Evidence/README.md#connectedcomponentsorderbenchmarks)
 - [Equivalence partition](../Concepts/PartitionMaintenance.md) to [Strongly connected components](../Concepts/MutualReachabilityComponents.md) (refinement): `CycleContraction` → `DisjointSet`
+  - Run together by `CycleContractionTests.Of_RandomGraphs_GivesTheComponentsTarjansPassGives`, `CycleContractionTests.Of_APathTooLongForTheCallStack_IsOneComponentOnlyWhenItCloses` and 1 more
+  - No times kept yet from [LongestCycleInAGraphBenchmarks](../Evidence/README.md#longestcycleinagraphbenchmarks)
+- [Frontier exploration](../Concepts/FrontierExploration.md) to [Shortest-path relaxation](../Concepts/ShortestPathRelaxation.md) (refinement): `ShortestPath` → `GraphSearch`
+  - Chosen in `GraphSearch.Run`: `WeightSum<·>` as `TExtension`, `HeapedVertices<·, ·, ·, ·, LesserNumber<·>, ·, ·, ·>` as `TOpen`
+  - Chosen in `GraphSearch.Run`: `WeightSum<·>` as `TExtension`, `IndexedVertices<·, ·, int, DenseKeying<·, ·>, MinHeapOrder<·>, ·, DenseVertexMap<·, ·, ·>>` as `TOpen`, `EveryVertex<·, ·>` as `TVisitor`, `DiscardingVertexSink<·, ·>` as `TPredecessors`
+  - Run together by `GraphSearchTests.Run_EveryEdgeWeighsOne_AQueueGivesTheShortestPathsThatAHeapGives`
+  - Timed by [ShortestPathHeuristicBenchmarks](../Evidence/README.md#shortestpathheuristicbenchmarks)
 - [Memoized recurrence](../Concepts/MemoizedRecurrence.md) to [Adversarial search](../Concepts/AdversarialSearch.md) (composition): `Negamax` → `Memoizer`
+  - Run together by `NegamaxTests.Value_EndPick_IsTheRecurrenceOverTheSpansOfTheRow`
+  - No times kept yet from [StoneGameIIIBenchmarks](../Evidence/README.md#stonegameiiibenchmarks)
 - [Memoized recurrence](../Concepts/MemoizedRecurrence.md) to [Bounded optimization](../Concepts/BoundedOptimization.md) (alternative implementation): `ExhaustiveSearch` → `Memoizer`
+  - Run together by `BranchAndBoundDifferentialTests.Search_RandomKnapsacks_AgreeWithEverySubset`, `ExhaustiveSearchTests.Search_ABoundThatOverestimates_StillFindsTheBest` and 1 more
+  - No times kept yet from [EditDistanceBenchmarks](../Evidence/README.md#editdistancebenchmarks)
 - [Memoized recurrence](../Concepts/MemoizedRecurrence.md) to [Shortest-path relaxation](../Concepts/ShortestPathRelaxation.md) (alternative implementation): `ShortestWalk` → `Memoizer`
+  - Run together by `ShortestWalkTests.TryFindWeight_AsManyEdgesAsAPathCanHave_IsTheShortestPath`
+  - Timed by [ShortestPathHeuristicBenchmarks](../Evidence/README.md#shortestpathheuristicbenchmarks)
 - [Prefix key index](../Concepts/PrefixKeyIndex.md) to [Suffix text index](../Concepts/SuffixTextIndex.md) (refinement): `SuffixTrie` → `Relations/Graphs/Acyclic/Forests/Trees/Tries/Trie<TStore, TValue>`
+  - Run together by `CountingSubstringIndexTests.CountOccurrences_EveryPattern_CountsWhatAScanFinds`, `LocatingSubstringIndexTests.FindOccurrences_EveryPattern_ListsWhatAScanFinds` and 1 more
+  - No times kept yet from [SubstringIndexBenchmarks](../Evidence/README.md#substringindexbenchmarks)
 - [Range aggregation](../Concepts/RangeAggregation.md) to [Maintained fold](../Concepts/MaintainedFold.md) (composition): `KeepChildTree` → `BottomUpSegmentTree`
+  - Run together by `MaintainedFoldTests.KeepChildTree_AVertexOverItsLeaves_IsTheSegmentTreeOverThem`
+  - No times kept yet from [FoldMaintenanceBenchmarks](../Evidence/README.md#foldmaintenancebenchmarks)
 - [Tree fold](../Concepts/TreeFold.md) to [Binary-tree fold](../Concepts/BinaryTreeFold.md) (refinement): `SlotTreeFold` → `TreeFold`
+  - Chosen in `TreeFold.Fold`: `SlotTreeFold.SlotsBelow<·, ·, ·>` as `TSuccessors`, `SlotTreeFold.TwoSlots<·, ·>` as `TChildren`, `SlotTreeFold.SlotAlgebra<·, ·, ·>` as `TAlgebra`
+  - Run together by `BinarySlotFoldTests.APositionSensitiveAlgebra_TellsALoneLeftChildFromALoneRightOne`, `BinarySlotFoldTests.RandomTrees_HeightAndSize_AgreeWithTheTreeFold`
+  - No times kept yet from [BinaryTreeFoldFormBenchmarks](../Evidence/README.md#binarytreefoldformbenchmarks)
 - [Tree fold](../Concepts/TreeFold.md) to [Range aggregation](../Concepts/RangeAggregation.md) (composition): `Relations/Graphs/Acyclic/Forests/Trees/Binary/Segment/SegmentTree<Element, TOperation>` → `Relations/Graphs/Acyclic/Forests/Trees/Binary/Segment/SegmentTree<Element, TUpdate, TOperation, TAction>` → `BinaryCutFold`
+  - Chosen in `SegmentTree<·, ·, ·, ·>`: `NoAction<·>` as `TAction`
+  - Chosen in `BinaryCutFold.Fold`: `SegmentRangeSplit` as `TSplit`, `SegmentTree.PointAssignment<·, ·, ·, ·>` as `TAlgebra`
+  - Chosen in `BinaryCutFold.Fold`: `SegmentRangeSplit` as `TSplit`, `SegmentTree.RangeApplication<·, ·, ·, ·>` as `TAlgebra`
+  - Chosen in `BinaryCutFold.Fold`: `SegmentRangeSplit` as `TSplit`, `SegmentTree.RangeCombination<·, ·, ·, ·>` as `TAlgebra`
+  - Run together by `BinaryCutFoldTests.Fold_SettlingWhatLiesOutsideARange_IsTheSegmentTreesQuery`
+  - No times kept yet from [RangeSumQueryMutableBenchmarks](../Evidence/README.md#rangesumquerymutablebenchmarks)
 
 ### The general one is built from the special one
 
 - [DAG fold](../Concepts/DagFold.md) to [Memoized recurrence](../Concepts/MemoizedRecurrence.md) (representation): `RecurrenceFold` → `Memoizer`
+  - Run together by `RecurrenceFoldTests.Fold_RandomGraphs_GivesWhatDagFoldGives`, `RecurrenceFoldTests.Replay_UnderEveryEvaluator_GivesWhatDagFoldGives`
+  - No times kept yet from [ClimbingStairsBenchmarks](../Evidence/README.md#climbingstairsbenchmarks)
 - [Ordered set](../Concepts/OrderedSet.md) to [Lower bound over a sorted array](../Concepts/LowerBoundSearch.md) (reduction): `SortedArraySet` → `BinarySearch`
+  - Chosen in `BinarySearch.LowerBound`: `ListIndexedSequence<·>` as `TSequence`
+  - Run together by `OrderedSetContractTests.InsertsAndLookups_AnswerAsASortedSet`, `RemovableOrderedSetContractTests.InsertsLookupsAndDeletions_AnswerAsASortedSet` and 5 more
+  - No times kept yet from [ClosestNodesQueriesInABinarySearchTreeBenchmarks](../Evidence/README.md#closestnodesqueriesinabinarysearchtreebenchmarks)
 
 ### Both are built from one part
 
 - [Adversarial search](../Concepts/AdversarialSearch.md) to [Impartial game value](../Concepts/ImpartialGameValue.md) (refinement): `Memoizer`
+  - Run together by `SpragueGrundyDifferentialTests.Number_IsZeroExactlyWhereNegamaxSaysThatThePlayerToMoveLoses`
+  - No times kept yet from [NimGameBenchmarks](../Evidence/README.md#nimgamebenchmarks)
 - [DAG fold](../Concepts/DagFold.md) to [Maintained fold](../Concepts/MaintainedFold.md) (alternative implementation): `EditableDag`
+  - Run together by `MaintainedFoldContractTests.ResultAt_AChildInSeveralSlots_CountsForEach`, `MaintainedFoldContractTests.ResultAt_AfterAChildIsReplacedByAnEqualOne_FollowsTheNewChild` and 7 more
+  - No times kept yet from [FoldMaintenanceBenchmarks](../Evidence/README.md#foldmaintenancebenchmarks)
 - [DAG fold](../Concepts/DagFold.md) to [Tree fold](../Concepts/TreeFold.md) (refinement): `FoldIteration`, `FoldStack`, `FoldWorkspace`, `NaturalChildOrder`
-- [Frontier exploration](../Concepts/FrontierExploration.md) to [Shortest-path relaxation](../Concepts/ShortestPathRelaxation.md) (refinement): `Relations/Graphs/Properties/HashVertexSet<TVertex>`
+  - Run together by `FoldWorkspaceTests.ANullWorkspace_IsRefused`, `FoldWorkspaceTests.OnAWarmWorkspace_FoldsAllocateNothing_WhereTheAllocatingOverloadsAllocate` and 3 more
+  - No times kept yet from [SkewedFoldTierBenchmarks](../Evidence/README.md#skewedfoldtierbenchmarks)
 - [Graph fold](../Concepts/GraphFold.md) to [DAG fold](../Concepts/DagFold.md) (refinement): `DenseVertexMap`, `FoldIteration`, `FoldRecursion`, `FoldStack`, `NaturalChildOrder`, `Relations/Graphs/Properties/HashVertexMap<TVertex, TValue>`
+  - Run together by `IterativeMemoizedFoldTests.AChainDeeperThanTheCallStack_IsFolded_AndFoundCyclicWhenClosed`, `LayeredRecurrenceTests.AFold_WorkedOutInAnyWay_GivesTheSame`
+  - Timed by [FoldTierBenchmarks](../Evidence/README.md#foldtierbenchmarks)
 - [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) to [Answer search over an integer range](../Concepts/AnswerSearch.md) (refinement): `SearchRange`
+  - Run together by `LowerBoundEquivalenceTests.EmptyArray_BothAnswerZero`, `LowerBoundEquivalenceTests.LowerBound_EqualsFirstTrueOfTheNotLessThanRule`
+  - No times kept yet from [KokoEatingBananasBenchmarks](../Evidence/README.md#kokoeatingbananasbenchmarks)
 - [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) to [Lower bound over a sorted array](../Concepts/LowerBoundSearch.md) (refinement): `SearchRange`
+  - Run together by `LowerBoundEquivalenceTests.EmptyArray_BothAnswerZero`, `LowerBoundEquivalenceTests.LowerBound_EqualsFirstTrueOfTheNotLessThanRule`
+  - No times kept yet from [SearchInsertPositionBenchmarks](../Evidence/README.md#searchinsertpositionbenchmarks)
 - [Priority queue](../Concepts/PriorityQueue.md) to [Binary heap](../Concepts/BinaryHeap.md) (representation): `EmptyStart`, `QueueWorkspace`
+  - Run together by `CompleteTreeHeapContractTests.Best_ForEveryK_ReadsTheBestInOrder_AndLeavesEveryPositionUnchanged`, `CompleteTreeHeapContractTests.ElementAt_AfterEveryOperation_IsTheModelsMultisetInHeapOrder` and 17 more
+  - Timed by [HeapSiftBenchmarks](../Evidence/README.md#heapsiftbenchmarks)
 - [Range aggregation](../Concepts/RangeAggregation.md) to [Prefix difference](../Concepts/PrefixDifference.md) (refinement): `RangeBounds`
+  - Run together by `RangeFrontierContractTests.EveryRangeOfAFixedSequence_AnswersAsAnArray`, `RangeQueryTests.Query_OutOfRange_ThrowsOnEveryStructure` and 12 more
+  - No times kept yet from [RangeSumQueryImmutableBenchmarks](../Evidence/README.md#rangesumqueryimmutablebenchmarks)
+
+## What a program wrote
+
+These call nothing of the general computation and are worked out from it all the same: a program ran the general one on
+formulas and wrote down what it did.
+
+- `EightPointTransform` from `SplitTransform`
+- `SixteenPointTransform` from `SplitTransform`
+- `TwoSlotFoldRecurrence` from `FoldRecurrence`
+- `BinaryPathSum` from `FoldRecurrence`
+- `ShortStepWalks` from `WalkSumRecurrence`
 
 ## The answers to one contract
 
@@ -55,14 +137,14 @@ in their own code. One of these is *together* with the others when it is built f
 another is built from too, and *apart* when it shares nothing. Apart is right where the ways are different ones. It is
 also what a copied loop looks like, so this is where to look for one.
 
-67 families: 99 types together, 111 apart.
+70 families: 99 types together, 109 apart.
 
-- `IWindowAggregate` (`IWindowAggregate<·>`): 0 together, 5 apart; apart `BoundedMonotonicWindow`, `HeapWindow`, `MonotonicDeque`, `ScanWindow`, `TwoStackWindow`
-- `ISuccessors` (`ISuccessors<int, OffsetChildren>`): 0 together, 5 apart; shared `FenwickForestLayout`; apart `AdjacencyArraySuccessors`, `CompressedSuccessors`, `HeapArraySuccessors`, `ParentArraySuccessors`, `SortedEdgeSuccessors`
 - `IMultiPatternMatcher` (`IMultiPatternMatcher`): 0 together, 4 apart; apart `AhoCorasick`, `LengthBucketMatcher`, `NaivePatternMatcher`, `PerPatternMatcher`
 - `IDisjointSets` (`IDisjointSets`): 0 together, 4 apart; apart `DisjointSet`, `QuickFind`, `SignedSizeForest`, `UnionFindForest`
 - `IKeyedDisjointSets` (`IKeyedDisjointSets<·>`): 0 together, 4 apart; apart `IndexedDisjointSets`, `KeyedDisjointSet`, `MemberListPartition`, `ParentMapForest`
+- `ISuccessors` (`ISuccessors<int, OffsetChildren>`): 0 together, 4 apart; shared `FenwickForestLayout`; apart `CompressedSuccessors`, `HeapArraySuccessors`, `ParentArraySuccessors`, `SortedEdgeSuccessors`
 - `IPartitionObjective` (`IPartitionObjective`): 0 together, 4 apart; apart `ExpectedClassSize`, `LargestClass`, `MostClasses`, `RemainingEntropy`
+- `IWindowAggregate` (`IWindowAggregate<·>`): 0 together, 3 apart; shared `MonotonicEntries`; apart `HeapWindow`, `ScanWindow`, `TwoStackWindow`
 - `IAllDifferent` (`IAllDifferent<·>`): 0 together, 3 apart; apart `HashedAllDifferent`, `PairwiseAllDifferent`, `SortedAllDifferent`
 - `IMaximumMultiplicity` (`IMaximumMultiplicity<·>`): 0 together, 3 apart; apart `HashedMaximumMultiplicity`, `PairwiseMaximumMultiplicity`, `SortedMaximumMultiplicity`
 - `IVertexRepair` (`IVertexRepair<·>`): 0 together, 3 apart; apart `AddDifferences`, `KeepChildTree`, `RecombineChildren`
@@ -71,13 +153,13 @@ also what a copied loop looks like, so this is where to look for one.
 - `IPrefixMap` (`IPrefixMap<·>`): 0 together, 3 apart; apart `EdgeMapTrie`, `PrefixClosureMap`, `RadixTrie`
 - `ILpNorm` (`ILpNorm`): 0 together, 3 apart; apart `L1Norm`, `L2Norm`, `LInfinityNorm`
 - `IFormula` (`IFormula`): 0 together, 3 apart; apart `ExistsFormula`, `ForAllFormula`, `RelationFormula`
-- `IChainComplex` (`IChainComplex<·>`): 0 together, 3 apart; apart `ExteriorDgAlgebra2`, `SimplicialChainComplex`, `SimplicialSetChainComplex`
 - `IPivotRule` (`IPivotRule<·>`): 0 together, 3 apart; apart `FirstPivot`, `LargestPivot`, `LargestRemainingPivot`
 - `IFourierTransform` (`IFourierTransform<·>`): 0 together, 3 apart; apart `FourierByDefinition`, `HalvingInPlace`, `SplitTransform`
 - `IDeque` (`IDeque<·>`): 0 together, 2 apart; apart `StackTripleDeque`, `TwoStackDeque`
 - `IRandomAccessSequence` (`IRandomAccessSequence<·>`): 0 together, 2 apart; shared `DynamicArray`; apart `RrbVector`, `SegmentedIndexedSequence`
 - `IRotationCanonicalForm` (`IRotationCanonicalForm<·>`): 0 together, 2 apart; apart `BoothRotationCanonicalForm`, `NaiveRotationCanonicalForm`
 - `ILongestRepeatIndex` (`ILongestRepeatIndex`): 2 together, 2 apart; apart `HashedTextIndex`, `SuffixAutomaton`
+- `IRecurrence` (`IRecurrence<·, ·>`): 0 together, 2 apart; apart `FoldRecurrence`, `WalkSumRecurrence`
 - `IExactCoverProblem` (`IExactCoverProblem`): 0 together, 2 apart; apart `PolyformTiling`, `SudokuCover`
 - `IRepairSchedule` (`IRepairSchedule`): 0 together, 2 apart; apart `PullOnDemand`, `PushInOrder`
 - `ITreeSuccessors` (`ITreeSuccessors<int, OffsetChildren>`): 0 together, 2 apart; shared `FenwickForestLayout`; apart `HeapArraySuccessors`, `ParentArraySuccessors`
@@ -85,18 +167,18 @@ also what a copied loop looks like, so this is where to look for one.
 - `IFiniteAutomaton` (`IFiniteAutomaton`): 0 together, 2 apart; apart `Dfa`, `Nfa`
 - `IRegularLanguage` (`IRegularLanguage`): 2 together, 2 apart; shared `RegexNode`; apart `Dfa`, `Nfa`
 - `IFoldAlgebra` (`IFoldAlgebra<·, int>`): 0 together, 2 apart; apart `HeightAlgebra`, `SizeAlgebra`
+- `IFoldAlgebra` (`IFoldAlgebra<·, ·>`): 0 together, 2 apart; apart `DownwardPathSumAlgebra`, `LeafPathSumAlgebra`
 - `IChildren` (`IChildren<int>`): 0 together, 2 apart; apart `BitRowChildren`, `BoundedTreeChildren`
 - `IStepDirection` (`IStepDirection`): 0 together, 2 apart; apart `AgainstEdges`, `AlongEdges`
 - `ILattice` (`ILattice<int>`): 0 together, 2 apart; apart `CylindricAlgebra2`, `PowerSetFrame`
 - `IMatroid` (`IMatroid<int>`): 0 together, 2 apart; apart `GraphicMatroid`, `VectorMatroid`
 - `ISimplicialSet` (`ISimplicialSet`): 0 together, 2 apart; apart `NerveSimplicialSet`, `OrderedComplexSimplicialSet`
+- `IChainComplex` (`IChainComplex<·>`): 0 together, 2 apart; apart `SimplicialChainComplex`, `SimplicialSetChainComplex`
 - `IPointSequence` (`IPointSequence`): 0 together, 2 apart; apart `HaltonPoints`, `PseudorandomPoints`
 - `IHeapMoves` (`IHeapMoves`): 0 together, 2 apart; apart `OctalHeapMoves`, `TakeAndBreakHeapMoves`
 - `IMoveOrdering` (`IMoveOrdering<·>`): 0 together, 2 apart; apart `CandidateOrdering`, `MoveNumberOrder`
 - `IForcedWin` (`IForcedWin<·>`): 0 together, 2 apart; apart `ContinuousThreats`, `WinAtOnce`
 - `ITimeVaryingField` (`ITimeVaryingField`): 0 together, 2 apart; apart `MapField`, `MassActionField`
-- `IPointAssignRangeQuery` (`IPointAssignRangeQuery<·>`): 2 together, 1 apart; shared `RangeBounds`, `Relations/Graphs/Acyclic/Forests/Trees/Binary/Segment/SegmentTree<Element, TUpdate, TOperation, TAction>`; apart `FoldedRange`
-- `IRangeQuery` (`IRangeQuery<·>`): 9 together, 1 apart; shared `RangeBounds`, `Relations/Graphs/Acyclic/Forests/Trees/Binary/Segment/SegmentTree<Element, TUpdate, TOperation, TAction>`; apart `FoldedRange`
 - `ICountingSubstringIndex` (`ICountingSubstringIndex`): 4 together, 1 apart; shared `SearchRange`, `SuffixArray`, `TrieWalk`; apart `SuffixAutomaton`
 - `IHeapMaintenance` (`IHeapMaintenance`): 3 together, 1 apart; shared `HeapChildren`; apart `WalkSift`
 - `IMembershipFilter` (`IMembershipFilter<·>`): 2 together, 1 apart; shared `ProbeSequence`; apart `CuckooFilter`
@@ -106,16 +188,19 @@ also what a copied loop looks like, so this is where to look for one.
 - `ILinearMap` (`ILinearMap`): 2 together, 1 apart; shared `AgainstEdges`, `FloatingPlusTimes`, `MapShape`, `WeightedStep`; apart `ShiftedMap`
 - `IVictimSequence` (`IVictimSequence<·>`): 7 together, 1 apart; shared `DoublyLinkedList`, `HashMap`, `KeyedSegments`, `Set`; apart `FifoEvictionPolicy`
 - `IFeedbackRule` (`IFeedbackRule`): 2 together, 0 apart; shared `CodeSpace`
-- `IPointAddRangeQuery` (`IPointAddRangeQuery<·>`): 3 together, 0 apart; shared `RangeBounds`
+- `IPointAddRangeQuery` (`IPointAddRangeQuery<·>`): 2 together, 0 apart; shared `RangeBounds`, `Scan`
 - `IPointAddRectangleQuery` (`IPointAddRectangleQuery<·>`): 3 together, 0 apart; shared `MatrixShape`
+- `IPointAssignRangeQuery` (`IPointAssignRangeQuery<·>`): 2 together, 0 apart; shared `RangeBounds`, `Relations/Graphs/Acyclic/Forests/Trees/Binary/Segment/SegmentTree<Element, TUpdate, TOperation, TAction>`
 - `IRangeAddRangeQuery` (`IRangeAddRangeQuery<·>`): 3 together, 0 apart; shared `RangeBounds`
+- `IRangeQuery` (`IRangeQuery<·>`): 8 together, 0 apart; shared `RangeBounds`, `Relations/Graphs/Acyclic/Forests/Trees/Binary/Segment/SegmentTree<Element, TUpdate, TOperation, TAction>`, `Scan`
 - `IRectangleQuery` (`IRectangleQuery<·>`): 6 together, 0 apart; shared `MatrixShape`
 - `ICommonPrefixQueries` (`ICommonPrefixQueries`): 2 together, 0 apart; shared `RangeBounds`
 - `ILocatingSubstringIndex` (`ILocatingSubstringIndex`): 4 together, 0 apart; shared `SearchRange`, `SuffixArray`, `TrieWalk`
+- `ISynchronousStep` (`ISynchronousStep<bool>`): 2 together, 0 apart; shared `SynchronousSteps`
 - `ILowestCommonAncestors` (`ILowestCommonAncestors`): 3 together, 0 apart; shared `PreOrderTour`, `TourDepths`
 - `ICompleteTreeHeap` (`ICompleteTreeHeap<·, ·, BinaryHeapIndex>`): 2 together, 0 apart; shared `QueueWorkspace`
 - `IRegex` (`IRegex`): 2 together, 0 apart; shared `RegexNode`
-- `IMatching` (`IMatching`): 2 together, 0 apart; shared `AlternatingPaths`
+- `IMatching` (`IMatching`): 2 together, 0 apart; shared `AlternatingPaths`, `NeighborLists`
 - `IOpenVertices` (`IOpenVertices<·, ·>`): 2 together, 0 apart; shared `ByPriorityOrder`
 - `IPointRectangleCounts` (`IPointRectangleCounts`): 2 together, 0 apart; shared `AxisBox`
 - `ILinearSolver` (`ILinearSolver`): 4 together, 0 apart; shared `RoundedArithmetic`, `TransposedWeights`, `TriangularSystem`, `Vectors`

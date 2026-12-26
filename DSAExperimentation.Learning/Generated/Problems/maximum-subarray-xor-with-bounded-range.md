@@ -39,11 +39,17 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### MaxSubarrayXorByBruteForce
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### MaxSubarrayXorBySlidingWindowBitTrie
 
 - applies [Sliding-window maintenance](../Concepts/SlidingWindowMaintenance.md) / Longest window
+- made: from a general computation
+  - [`PrefixSums<·, ·>`](../Library/ProblemsByComputation.md#prefixsums-) with `BitwiseXor<·>` as `TOperation`
+- also uses: `MinMaxWindow<·>`, `PooledCountedBitTrie`
+- one part away, in `PrefixSums<·, ·>`:
+  - `Addition<·>` as `TOperation` makes [Count Prime-Gap Balanced Subarrays](../Problems/count-prime-gap-balanced-subarrays.md), [Maximum Subarray Min-Product](../Problems/maximum-subarray-min-product.md), [Maximum Subarray Sum After at Most K Swaps](../Problems/maximum-subarray-sum-after-at-most-k-swaps.md), [Minimum Size Subarray Sum](../Problems/minimum-size-subarray-sum.md), [Range Sum Query - Immutable](../Problems/range-sum-query-immutable.md), [Sorted GCD Pair Queries](../Problems/sorted-gcd-pair-queries.md) and 2 more
 - verdicts: judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

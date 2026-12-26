@@ -38,11 +38,13 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### KthGrammarByRecursiveHalving
 
 - applies [Tree fold](../Concepts/TreeFold.md) / Implicit doubling trace
+- made: by hand
 - verdicts: judged 50, differential 0, execution only 0, not applicable 0, skipped 36, failed 0
 
 ### KthGrammarByRowExpansion
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 45, differential 0, execution only 0, not applicable 0, skipped 41, failed 0
 
 ## Required concepts

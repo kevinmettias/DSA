@@ -38,11 +38,15 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### OddEvenJumpsByBruteForceScan
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 199, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
 
 ### OddEvenJumpsByMergeSortStackSweep
 
 - applies [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dense states
+- made: with the library
+  - [`MergeSort.Sort`](../Library/ProblemsByComputation.md#mergesortsort) with `ArrayIndexedSequence<·>` as `TSequence`
+- also uses: `NearestBoundary`
 - verdicts: judged 199, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
 
 ## Required concepts

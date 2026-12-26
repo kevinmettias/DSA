@@ -40,11 +40,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### MinTimeByInlineChebyshev
 
 - applies [Geometric computation](../Concepts/GeometricComputation.md) / Consecutive-distance accumulation
+- made: by hand
 - verdicts: judged 119, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### MinTimeByPathHeuristic
 
 - applies no curated concept
+- made: with the library
+- uses: `WeightedGridNode`, `ChebyshevHeuristic`
 - verdicts: judged 119, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

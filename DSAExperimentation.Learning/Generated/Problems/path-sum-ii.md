@@ -39,11 +39,16 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### FindPathsByAllRootToLeafPaths
 
 - applies no curated concept
+- made: from a general computation
+  - [`AllRootToLeafPaths.Find`](../Library/ProblemsByComputation.md#allroottoleafpathsfind) with `BinaryTreeTopology<·>` as `TTopology`, `BinaryTreeChildren<·>` as `TChildren`, `NaturalChildOrder<·, ·>` as `TOrder`, `StaticTreeSuccessors<·, ·, ·>` as `TSuccessors`
+    - which is [`TopDownTraversal.Walk`](../Library/ProblemsByComputation.md#topdowntraversalwalk) with `AllRootToLeafPaths.CollectPathsHooks<·>` as `THooks`
+      - which is [`TopDownWalk.Walk`](../Library/ProblemsByComputation.md#topdownwalkwalk) with `UnguardedVisit<·>` as `TGuard`
 - verdicts: judged 39, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### FindPathsByRecursiveBacktrack
 
 - applies [Backtracking search](../Concepts/BacktrackingSearch.md) / Every solution
+- made: by hand
 - verdicts: judged 39, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

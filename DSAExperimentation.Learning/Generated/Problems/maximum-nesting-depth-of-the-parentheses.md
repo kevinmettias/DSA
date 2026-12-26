@@ -39,11 +39,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### MaxDepthByOpenerStack
 
 - applies no curated concept
+- made: with the library
+- uses: `Stack<·>`
 - verdicts: judged 90, differential 0, execution only 0, not applicable 0, skipped 11, failed 0
 
 ### MaxDepthByRunningCounter
 
 - applies [Running prefix accumulation](../Concepts/PrefixAccumulation.md) / Balance-depth scan
+- made: by hand
 - verdicts: judged 90, differential 0, execution only 0, not applicable 0, skipped 11, failed 0
 
 ## Required concepts

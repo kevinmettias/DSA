@@ -38,11 +38,15 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CountBeautifulSubsetsByBitmask
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 53, differential 0, execution only 0, not applicable 0, skipped 7, failed 0
 
 ### CountBeautifulSubsetsByPrunedBacktracking
 
 - applies [Backtracking search](../Concepts/BacktrackingSearch.md) / Every solution
+- made: with the library
+  - [`Backtrack.TrySearch`](../Library/ProblemsByComputation.md#backtracktrysearch) with `BacktrackingSteps<·, ·>` as `TRules`
+- also uses: `HashMap<·, ·>`
 - verdicts: judged 53, differential 0, execution only 0, not applicable 0, skipped 7, failed 0
 
 ## Required concepts

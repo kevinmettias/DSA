@@ -39,11 +39,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### HasLoopByHashSetWalk
 
 - applies [Frontier exploration](../Concepts/FrontierExploration.md) / Depth order
+- made: by hand
 - verdicts: judged 110, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### HasLoopByLinkedListFloyd
 
 - applies no curated concept
+- made: from a general computation
+  - [`CycleDetection.HasCycle`](../Library/ProblemsByComputation.md#cycledetectionhascycle) with `LinkedSuccessors<SinglyLinkedListNode<·>, ·>` as `TStep`
 - verdicts: judged 110, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

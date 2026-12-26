@@ -43,11 +43,19 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### GetAncestorsByPerNodeForwardWalk
 
 - applies no curated concept
+- made: with the library
+- uses: `AdjacencyNode`
 - verdicts: judged 62, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 ### GetAncestorsByTopologicalDpPass
 
 - applies [Frontier exploration](../Concepts/FrontierExploration.md) / Level order
+- made: from a general computation
+  - [`TopologicalSort.TrySort`](../Library/ProblemsByComputation.md#topologicalsorttrysort) with `AdjacencyTopology` as `TTopology`, `ListChildren<·>` as `TChildren`, `NaturalChildOrder<·, ·>` as `TOrder`
+    - which is [`TopologicalSort.Sort`](../Library/ProblemsByComputation.md#topologicalsortsort) with `StaticGraphSuccessors<·, ·, ·>` as `TSuccessors`, `QueueReadyFrontier<·, Queue<·>>` as `TFrontier`, `HashVertexMap<·, ·>` as `TInDegree`
+- also uses: `HashMap<·, ·>`
+- one part away, in `TopologicalSort.TrySort`:
+  - a part of its own as `TTopology` makes [Frequencies of Shortest Supersequences](../Problems/frequencies-of-shortest-supersequences.md), [Largest Color Value in a Directed Graph](../Problems/largest-color-value-in-a-directed-graph.md), [Loud and Rich](../Problems/loud-and-rich.md), [Parallel Courses III](../Problems/parallel-courses-iii.md), [Sort Items by Groups Respecting Dependencies](../Problems/sort-items-by-groups-respecting-dependencies.md), [Strange Printer II](../Problems/strange-printer-ii.md)
 - verdicts: judged 62, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 ## Required concepts

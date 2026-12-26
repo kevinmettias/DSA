@@ -39,12 +39,16 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### FewestCoinsByMemoization
 
 - applies [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
-- roles: Composed
+- made: with the library
+  - [`Memoizer.Memoize`](../Library/ProblemsByComputation.md#memoizermemoize) with `HashVertexMap<·, ·>` as `TMemo`
+- one part away, in `Memoizer.Memoize`:
+  - `DenseVertexMap<·, ·, DenseRangeVertices>` as `TMemo` makes [Maximum Profit from Valid Topological Order in DAG](../Problems/maximum-profit-from-valid-topological-order-in-dag.md)
 - verdicts: judged 5, differential 0, execution only 0, not applicable 0, skipped 120, failed 0
 
 ### FewestCoinsByTabulation
 
 - applies [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Ascending tabulation
+- made: by hand
 - roles: Reference
 - verdicts: judged 116, differential 0, execution only 0, not applicable 0, skipped 9, failed 0
 

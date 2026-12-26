@@ -41,11 +41,15 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### FindLcaByAncestryWalk
 
 - applies no curated concept
+- made: from a general computation
+  - [`LowestCommonAncestor.Find`](../Library/ProblemsByComputation.md#lowestcommonancestorfind) with `BinaryTreeTopology<·>` as `TTopology`, `BinaryTreeChildren<·>` as `TChildren`, `NaturalChildOrder<·, ·>` as `TOrder`
+    - which is [`LowestCommonAncestor.Visit`](../Library/ProblemsByComputation.md#lowestcommonancestorvisit) with `StaticTreeSuccessors<·, ·, ·>` as `TSuccessors`
 - verdicts: judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### FindLcaByBstValueComparison
 
 - applies [Binary-tree fold](../Concepts/BinaryTreeFold.md) / BST order bounds
+- made: by hand
 - verdicts: judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

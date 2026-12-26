@@ -40,11 +40,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### HasValidPathByDepthFirstTraverse
 
 - applies [Frontier exploration](../Concepts/FrontierExploration.md) / Depth order
+- made: with the library
+- uses: `DepthFirstSearch`
 - verdicts: judged 77, differential 3, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### HasValidPathByRecursiveDfs
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 77, differential 3, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

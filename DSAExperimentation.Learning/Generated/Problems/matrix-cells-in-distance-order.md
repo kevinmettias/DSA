@@ -39,16 +39,32 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### AllCellsDistOrderByCellVertices
 
 - applies no curated concept
+- made: from a general computation
+  - [`BreadthFirstDistances.From`](../Library/ProblemsByComputation.md#breadthfirstdistancesfrom) with `GridSuccessors` as `TSuccessors`, `GridVertices` as `TVertices`, `CellChildren` as `TChildren`
+    - which is [`Reduce.Graph`](../Library/ProblemsByComputation.md#reducegraph) with `BreadthFirstReduceOrder<·>` as `TOrderStrategy`, `DistanceMapReduceAlgebra<·>` as `TAlgebra`, `NaturalChildOrder<·, ·>` as `TOrder`
+      - which is [`SetVisitGuard<·, ·>`](../Library/ProblemsByComputation.md#setvisitguard-) with `DenseVertexSet<·, ·>` as `TSet`
+  - [`MergeSort.Sort`](../Library/ProblemsByComputation.md#mergesortsort) with `ArrayIndexedSequence<·>` as `TSequence`
+- also uses: `Grid`
+- one part away, in `Reduce.Graph`:
+  - `BreadthFirstDistances.DistanceToTarget<·>` as `TAlgebra` makes [Find the Safest Path in a Grid](../Problems/find-the-safest-path-in-a-grid.md)
 - verdicts: judged 73, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### AllCellsDistOrderByGridBfs
 
 - applies [Frontier exploration](../Concepts/FrontierExploration.md) / Level order
+- made: from a general computation
+  - [`BreadthFirstDistances.From`](../Library/ProblemsByComputation.md#breadthfirstdistancesfrom) with `GridTopology<NodePerCell>` as `TTopology`, `GridChildren<NodePerCell>` as `TChildren`
+    - which is [`Reduce.Graph`](../Library/ProblemsByComputation.md#reducegraph) with `BreadthFirstReduceOrder<·>` as `TOrderStrategy`, `DistanceMapReduceAlgebra<·>` as `TAlgebra`, `NaturalChildOrder<·, ·>` as `TOrder`, `HashVertexSet<·>` as `TVisited`, `StaticGraphSuccessors<·, ·, ·>` as `TSuccessors`
+  - [`MergeSort.Sort`](../Library/ProblemsByComputation.md#mergesortsort) with `ArrayIndexedSequence<·>` as `TSequence`
+- also uses: `Grid`
+- one part away, in `Reduce.Graph`:
+  - `BreadthFirstDistances.DistanceToTarget<·>` as `TAlgebra` makes [Jump Game IV](../Problems/jump-game-iv.md), [Minimum Genetic Mutation](../Problems/minimum-genetic-mutation.md), [Open the Lock](../Problems/open-the-lock.md), [Shortest Path in Binary Matrix](../Problems/shortest-path-in-binary-matrix.md), [Sliding Puzzle](../Problems/sliding-puzzle.md), [Smallest Integer Divisible by K](../Problems/smallest-integer-divisible-by-k.md) and 1 more
 - verdicts: judged 73, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### AllCellsDistOrderByManhattanFormula
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 73, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

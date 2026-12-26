@@ -40,11 +40,18 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### MinDaysByDepthFirstSearch
 
 - applies [Frontier exploration](../Concepts/FrontierExploration.md) / Depth order
+- made: from a general computation
+  - [`GridNeighbors.Of`](../Library/ProblemsByComputation.md#gridneighborsof) with its own `LandExceptSkipped` as `TFilter`
+- also uses: `GridSize`, `DepthFirstSearch`, `GridDirections`
+- one part away, in `GridNeighbors.Of`:
+  - a part of its own as `TFilter` makes [Contain Virus](../Problems/contain-virus.md), [Count Sub Islands](../Problems/count-sub-islands.md), [Making A Large Island](../Problems/making-a-large-island.md), [Max Area of Island](../Problems/max-area-of-island.md), [Maximum Number of Fish in a Grid](../Problems/maximum-number-of-fish-in-a-grid.md), [Number of Closed Islands](../Problems/number-of-closed-islands.md) and 2 more
 - verdicts: judged 73, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### MinDaysByNaiveFloodFill
 
 - applies no curated concept
+- made: with the library
+- uses: `GridDirections`
 - verdicts: judged 73, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

@@ -39,21 +39,38 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CreateByArrayNodes
 
 - applies [Prefix key index](../Concepts/PrefixKeyIndex.md) / Dense slots
+- made: by hand
 - verdicts: judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### CreateByDenseSlots
 
 - applies [Prefix key index](../Concepts/PrefixKeyIndex.md) / Dense slots
+- made: from a general computation
+  - [`PrefixMapAsPrefixSet<·>`](../Library/ProblemsByComputation.md#prefixmapasprefixset) with `Trie<AlphabetSlots<EnglishLowercase, DenseTrieLayout, ·>, ·>` as `TMap`
+- one part away, in `Trie<·, ·>`:
+  - `AlphabetSlots<DecimalDigits, PackedTrieLayout, ·>` as `TStore` makes [Find the Length of the Longest Common Prefix](../Problems/find-the-length-of-the-longest-common-prefix.md)
+  - `AlphabetSlots<EnglishLowercase, PackedTrieLayout, ·>` as `TStore` makes [Check If a Word Occurs As a Prefix of Any Word in a Sentence](../Problems/check-if-a-word-occurs-as-a-prefix-of-any-word-in-a-sentence.md), [Count Prefix and Suffix Pairs I](../Problems/count-prefix-and-suffix-pairs-i.md), [Count Prefix and Suffix Pairs II](../Problems/count-prefix-and-suffix-pairs-ii.md), [Counting Words With a Given Prefix](../Problems/counting-words-with-a-given-prefix.md), [Design Add and Search Words Data Structure](../Problems/design-add-and-search-words-data-structure.md) and 13 more
 - verdicts: judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### CreateByHashedChildren
 
 - applies [Prefix key index](../Concepts/PrefixKeyIndex.md) / Hashed children
+- made: from a general computation
+  - [`PrefixMapAsPrefixSet<·>`](../Library/ProblemsByComputation.md#prefixmapasprefixset) with `Trie<HashedChildren<·>, ·>` as `TMap`
+- one part away, in `Trie<·, ·>`:
+  - `AlphabetSlots<DecimalDigits, PackedTrieLayout, ·>` as `TStore` makes [Find the Length of the Longest Common Prefix](../Problems/find-the-length-of-the-longest-common-prefix.md)
+  - `AlphabetSlots<EnglishLowercase, DenseTrieLayout, ·>` as `TStore` makes [Concatenated Words](../Problems/concatenated-words.md), [Longest Common Suffix Queries](../Problems/longest-common-suffix-queries.md), [Stream of Characters](../Problems/stream-of-characters.md)
+  - `AlphabetSlots<EnglishLowercase, PackedTrieLayout, ·>` as `TStore` makes [Check If a Word Occurs As a Prefix of Any Word in a Sentence](../Problems/check-if-a-word-occurs-as-a-prefix-of-any-word-in-a-sentence.md), [Count Prefix and Suffix Pairs I](../Problems/count-prefix-and-suffix-pairs-i.md) and 16 more
 - verdicts: judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### CreateByPackedSlots
 
 - applies [Prefix key index](../Concepts/PrefixKeyIndex.md) / Packed slots
+- made: from a general computation
+  - [`PrefixMapAsPrefixSet<·>`](../Library/ProblemsByComputation.md#prefixmapasprefixset) with `Trie<AlphabetSlots<EnglishLowercase, PackedTrieLayout, ·>, ·>` as `TMap`
+- one part away, in `Trie<·, ·>`:
+  - `AlphabetSlots<DecimalDigits, PackedTrieLayout, ·>` as `TStore` makes [Find the Length of the Longest Common Prefix](../Problems/find-the-length-of-the-longest-common-prefix.md)
+  - `AlphabetSlots<EnglishLowercase, DenseTrieLayout, ·>` as `TStore` makes [Concatenated Words](../Problems/concatenated-words.md), [Longest Common Suffix Queries](../Problems/longest-common-suffix-queries.md), [Stream of Characters](../Problems/stream-of-characters.md)
 - verdicts: judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

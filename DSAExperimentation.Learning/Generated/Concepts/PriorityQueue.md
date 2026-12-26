@@ -230,167 +230,167 @@ strategies whose code reaches it, or both.
 
 - **[Find Kth Largest XOR Coordinate Value](../Problems/find-kth-largest-xor-coordinate-value.md)** (`find-kth-largest-xor-coordinate-value`)
   - constraints: m == matrix.length; n == matrix[i].length; 1 <= m, n <= 1000; 0 <= matrix[i][j] <= 10^6; 1 <= k <= m * n
-  - `KthLargestValueBySizeKHeap` [no role] — judged 85, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+  - `KthLargestValueBySizeKHeap` [from a general computation] — judged 85, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 - **[Find the Kth Largest Integer in the Array](../Problems/find-the-kth-largest-integer-in-the-array.md)** (`find-the-kth-largest-integer-in-the-array`)
   - constraints: 1 <= k <= nums.length <= 10^4; 1 <= nums[i].length <= 100; nums[i] consists of only digits.; nums[i] will not have any leading zeros.
-  - `KthLargestNumberBySizeKMinHeap` [no role] — judged 113, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `KthLargestNumberBySizeKMinHeap` [from a general computation] — judged 113, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[K Closest Points to Origin](../Problems/k-closest-points-to-origin.md)** (`k-closest-points-to-origin`)
   - constraints: 1 <= k <= points.length <= 10^4; -10^4 <= xi, yi <= 10^4
-  - `KClosestBySizeKMaxHeap` [no role] — judged 67, differential 0, execution only 0, not applicable 0, skipped 28, failed 0
+  - `KClosestBySizeKMaxHeap` [from a general computation] — judged 67, differential 0, execution only 0, not applicable 0, skipped 28, failed 0
 
 - **[Kth Largest Element in a Stream](../Problems/kth-largest-element-in-a-stream.md)** (`kth-largest-element-in-a-stream`)
   - constraints: 0 <= nums.length <= 10^4; 1 <= k <= nums.length + 1; -10^4 <= nums[i] <= 10^4; -10^4 <= val <= 10^4; At most 10^4 calls will be made to add.
-  - `CreateBySizeKMinHeap` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CreateBySizeKMinHeap` [from a general computation] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Kth Largest Element in an Array](../Problems/kth-largest-element-in-an-array.md)** (`kth-largest-element-in-an-array`)
   - constraints: 1 <= k <= nums.length <= 10^5; -10^4 <= nums[i] <= 10^4
-  - `FindKthLargestBySizeKMinHeap` [no role] — judged 78, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `FindKthLargestBySizeKMinHeap` [from a general computation] — judged 78, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Top K Frequent Elements](../Problems/top-k-frequent-elements.md)** (`top-k-frequent-elements`)
   - constraints: 1 <= nums.length <= 10^5; -10^4 <= nums[i] <= 10^4; k is in the range [1, the number of unique elements in the array].; It is guaranteed that the answer is unique.
-  - `FindTopKFrequentBySizeKMinHeap` [no role] — judged 20, differential 0, execution only 0, not applicable 0, skipped 15, failed 0
+  - `FindTopKFrequentBySizeKMinHeap` [from a general computation] — judged 20, differential 0, execution only 0, not applicable 0, skipped 15, failed 0
 
 - **[Top K Frequent Words](../Problems/top-k-frequent-words.md)** (`top-k-frequent-words`)
   - constraints: 1 <= words.length <= 500; 1 <= words[i].length <= 10; words[i] consists of lowercase English letters.; k is in the range [1, The number of unique words[i]]
-  - `TopKFrequentByMinHeap` [no role] — judged 90, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
+  - `TopKFrequentByMinHeap` [from a general computation] — judged 90, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
 
 ### Bucketed priorities
 
 - **[Maximum Frequency Stack](../Problems/maximum-frequency-stack.md)** (`maximum-frequency-stack`)
   - constraints: 0 <= val <= 10^9; At most 2 * 10^4 calls will be made to push and pop.; It is guaranteed that there will be at least one element in the stack before calling pop.
-  - `CreateByHashMapAndStack` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CreateByHashMapAndStack` [with the library] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Delayed re-entry
 
 - **[Task Scheduler](../Problems/task-scheduler.md)** (`task-scheduler`)
   - constraints: 1 <= tasks.length <= 10^4; tasks[i] is an uppercase English letter.; 0 <= n <= 100
-  - `LeastIntervalByCooldownHeap` [no role] — judged 86, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `LeastIntervalByCooldownHeap` [from a general computation] — judged 86, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Greedy extraction
 
 - **[Find Building Where Alice and Bob Can Meet](../Problems/find-building-where-alice-and-bob-can-meet.md)** (`find-building-where-alice-and-bob-can-meet`)
   - constraints: 1 <= heights.length <= 5 * 10^4; 1 <= heights[i] <= 10^9; 1 <= queries.length <= 5 * 10^4; queries[i] = [ai, bi]; 0 <= ai, bi <= heights.length - 1
-  - `FindMeetingBuildingsByOfflineHeapSweep` [no role] — judged 110, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `FindMeetingBuildingsByOfflineHeapSweep` [from a general computation] — judged 110, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[IPO](../Problems/ipo.md)** (`ipo`)
   - constraints: 1 <= k <= 10^5; 0 <= w <= 10^9; n == profits.length; n == capital.length; 1 <= n <= 10^5; 0 <= profits[i] <= 10^4; 0 <= capital[i] <= 10^9
-  - `FindMaximizedCapitalByTwoHeapGreedy` [no role] — judged 129, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
+  - `FindMaximizedCapitalByTwoHeapGreedy` [from a general computation] — judged 129, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
 
 - **[Incremental Memory Leak](../Problems/incremental-memory-leak.md)** (`incremental-memory-leak`)
   - constraints: 0 <= memory1, memory2 <= 2^31 - 1
-  - `MemoryLeakByMaxHeap` [no role] — judged 78, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MemoryLeakByMaxHeap` [from a general computation] — judged 78, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Last Stone Weight](../Problems/last-stone-weight.md)** (`last-stone-weight`)
   - constraints: 1 <= stones.length <= 30; 1 <= stones[i] <= 1000
-  - `LastStoneWeightByMaxHeap` [no role] — judged 91, differential 0, execution only 0, not applicable 0, skipped 18, failed 0
+  - `LastStoneWeightByMaxHeap` [from a general computation] — judged 91, differential 0, execution only 0, not applicable 0, skipped 18, failed 0
 
 - **[Maximum Total Subarray Value II](../Problems/maximum-total-subarray-value-ii.md)** (`maximum-total-subarray-value-ii`)
   - constraints: 1 <= n == nums.length <= 5 * 10^​​​​​​​4; 0 <= nums[i] <= 10^9; 1 <= k <= min(10^5, n * (n + 1) / 2)
-  - `MaxTotalValueBySegmentTreeHeap` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MaxTotalValueBySegmentTreeHeap` [from a general computation] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Meeting Rooms III](../Problems/meeting-rooms-iii.md)** (`meeting-rooms-iii`)
   - constraints: 1 <= n <= 100; 1 <= meetings.length <= 10^5; meetings[i].length == 2; 0 <= starti < endi <= 5 * 10^5; All the values of starti are unique.
-  - `MostBookedByTwoHeapPool` [no role] — judged 72, differential 0, execution only 0, not applicable 0, skipped 19, failed 0
+  - `MostBookedByTwoHeapPool` [from a general computation] — judged 72, differential 0, execution only 0, not applicable 0, skipped 19, failed 0
 
 - **[Minimize Deviation in Array](../Problems/minimize-deviation-in-array.md)** (`minimize-deviation-in-array`)
   - constraints: n == nums.length; 2 <= n <= 5 * 10^4; 1 <= nums[i] <= 10^9
-  - `MinimumDeviationByMaxHeap` [no role] — judged 93, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
+  - `MinimumDeviationByMaxHeap` [from a general computation] — judged 93, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
 
 - **[Seat Reservation Manager](../Problems/seat-reservation-manager.md)** (`seat-reservation-manager`)
   - constraints: 1 <= n <= 10^5; 1 <= seatNumber <= n; For each call to reserve, it is guaranteed that there will be at least one unreserved seat.; For each call to unreserve, it is guaranteed that seatNumber will be reserved.; At most 10^5 calls in total will be made to reserve and unreserve.
-  - `CreateBySmallestFreeAllocator` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CreateBySmallestFreeAllocator` [with the library] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Smallest Number in Infinite Set](../Problems/smallest-number-in-infinite-set.md)** (`smallest-number-in-infinite-set`)
   - constraints: 1 <= num <= 1000; At most 1000 calls will be made in total to popSmallest and addBack.
-  - `CreateBySmallestFreeAllocator` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CreateBySmallestFreeAllocator` [with the library] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Sort Characters By Frequency](../Problems/sort-characters-by-frequency.md)** (`sort-characters-by-frequency`)
   - constraints: 1 <= s.length <= 5 * 10^5; s consists of uppercase and lowercase English letters and digits.
-  - `FrequencySortByHashMapHeap` [no role] — judged 53, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+  - `FrequencySortByHashMapHeap` [from a general computation] — judged 53, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 ### Lazy removal
 
 - **[Design Auction System](../Problems/design-auction-system.md)** (`design-auction-system`)
   - constraints: 1 <= userId, itemId <= 5 * 10^4; 1 <= bidAmount, newAmount <= 10^9; At most 5 * 10^4 total calls to addBid, updateBid, removeBid, and getHighestBidder.; The input is generated such that for updateBid and removeBid, the bid from the given userId for the given itemId will be valid.
-  - `CreateByLazyDeletionHeap` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CreateByLazyDeletionHeap` [from a general computation] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Design Authentication Manager](../Problems/design-authentication-manager.md)** (`design-authentication-manager`)
   - constraints: 1 <= timeToLive <= 10^8; 1 <= currentTime <= 10^8; 1 <= tokenId.length <= 5; tokenId consists only of lowercase letters.; All calls to generate will contain unique values of tokenId.; The values of currentTime across all the function calls will be strictly increasing.; At most 2000 calls will be made to all functions combined.
-  - `CreateByExpiringSet` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CreateByExpiringSet` [with the library] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Design Event Manager](../Problems/design-event-manager.md)** (`design-event-manager`)
   - constraints: 1 <= events.length <= 10^5; events[i] = [eventId, priority]; 1 <= eventId <= 10^9; 1 <= priority <= 10^9; All the values of eventId in events are unique.; 1 <= newPriority <= 10^9; For every call to updatePriority, eventId refers to an active event.; At most 10^5 calls in total will be made to updatePriority and pollHighest.
-  - `CreateByLazyDeletionHeap` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CreateByLazyDeletionHeap` [from a general computation] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Design Ride Sharing System](../Problems/design-ride-sharing-system.md)** (`design-ride-sharing-system`)
   - constraints: 1 <= riderId, driverId <= 1000; Each riderId is unique among riders and is added at most once.; Each driverId is unique among drivers and is added at most once.; At most 1000 calls will be made in total to addRider​​​​​​​, addDriver, matchDriverWithRider, and cancelRider.
-  - `CreateByLazyDeletionQueue` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CreateByLazyDeletionQueue` [with the library] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Design Task Manager](../Problems/design-task-manager.md)** (`design-task-manager`)
   - constraints: 1 <= tasks.length <= 10^5; 0 <= userId <= 10^5; 0 <= taskId <= 10^5; 0 <= priority <= 10^9; 0 <= newPriority <= 10^9; At most 2 * 10^5 calls will be made in total to add, edit, rmv, and execTop methods.; The input is generated such that taskId will be valid.
-  - `CreateByLazyDeletionHeap` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CreateByLazyDeletionHeap` [from a general computation] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Design a Food Rating System](../Problems/design-a-food-rating-system.md)** (`design-a-food-rating-system`)
   - constraints: 1 <= n <= 2 * 10^4; n == foods.length == cuisines.length == ratings.length; 1 <= foods[i].length, cuisines[i].length <= 10; foods[i], cuisines[i] consist of lowercase English letters.; 1 <= ratings[i] <= 10^8; All the strings in foods are distinct.; food will be the name of a food item in the system across all calls to changeRating.; cuisine will be a type of cuisine of at least one food item in the system across all calls to highestRated.; At most 2 * 10^4 calls in total will be made to changeRating and highestRated.
-  - `CreateByLazyDeletionHeap` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CreateByLazyDeletionHeap` [from a general computation] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Design a Number Container System](../Problems/design-a-number-container-system.md)** (`design-a-number-container-system`)
   - constraints: 1 <= index, number <= 10^9; At most 10^5 calls will be made in total to change and find.
-  - `CreateByLazyDeletionHeap` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CreateByLazyDeletionHeap` [from a general computation] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Minimum Interval to Include Each Query](../Problems/minimum-interval-to-include-each-query.md)** (`minimum-interval-to-include-each-query`)
   - constraints: 1 <= intervals.length <= 10^5; 1 <= queries.length <= 10^5; intervals[i].length == 2; 1 <= lefti <= righti <= 10^7; 1 <= queries[j] <= 10^7
-  - `MinIntervalsByHeapSweep` [no role] — judged 102, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+  - `MinIntervalsByHeapSweep` [from a general computation] — judged 102, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 - **[Minimum Pair Removal to Sort Array I](../Problems/minimum-pair-removal-to-sort-array-i.md)** (`minimum-pair-removal-to-sort-array-i`)
   - constraints: 1 <= nums.length <= 50; -1000 <= nums[i] <= 1000
-  - `MinOperationsByLazyPairHeap` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MinOperationsByLazyPairHeap` [from a general computation] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Minimum Pair Removal to Sort Array II](../Problems/minimum-pair-removal-to-sort-array-ii.md)** (`minimum-pair-removal-to-sort-array-ii`)
   - constraints: 1 <= nums.length <= 10^5; -10^9 <= nums[i] <= 10^9
-  - `MinOperationsByLazyHeap` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MinOperationsByLazyHeap` [from a general computation] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Most Frequent IDs](../Problems/most-frequent-ids.md)** (`most-frequent-ids`)
   - constraints: 1 <= nums.length == freq.length <= 10^5; 1 <= nums[i] <= 10^5; -10^5 <= freq[i] <= 10^5; freq[i] != 0; The input is generated such that the occurrences of an ID will not be negative in any step.
-  - `MostFrequentCountsByLazyHeap` [no role] — judged 44, differential 0, execution only 0, not applicable 0, skipped 57, failed 0
+  - `MostFrequentCountsByLazyHeap` [from a general computation] — judged 44, differential 0, execution only 0, not applicable 0, skipped 57, failed 0
 
 - **[Power Grid Maintenance](../Problems/power-grid-maintenance.md)** (`power-grid-maintenance`)
   - constraints: none stated
-  - `MaintenanceResultsByUnionFindHeap` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MaintenanceResultsByUnionFindHeap` [from a general computation] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Sliding Window Median](../Problems/sliding-window-median.md)** (`sliding-window-median`)
   - constraints: 1 <= k <= nums.length <= 10^5; -2^31 <= nums[i] <= 2^31 - 1
-  - `MedianSlidingWindowByTwoHeapsLazyDeletion` [no role] — judged 112, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MedianSlidingWindowByTwoHeapsLazyDeletion` [from a general computation] — judged 112, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Stock Price Fluctuation ](../Problems/stock-price-fluctuation.md)** (`stock-price-fluctuation`)
   - constraints: 1 <= timestamp, price <= 10^9; At most 10^5 calls will be made in total to update, current, maximum, and minimum.; current, maximum, and minimum will be called only after update has been called at least once.
-  - `CreateByLazyDeletionTwoHeaps` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CreateByLazyDeletionTwoHeaps` [from a general computation] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[The Skyline Problem](../Problems/the-skyline-problem.md)** (`the-skyline-problem`)
   - constraints: 1 <= buildings.length <= 10^4; 0 <= lefti < righti <= 2^31 - 1; 1 <= heighti <= 2^31 - 1; buildings is sorted by lefti in non-decreasing order.
-  - `GetSkylineBySweepLineHeap` [no role] — judged 84, differential 0, execution only 0, not applicable 0, skipped 16, failed 0
+  - `GetSkylineBySweepLineHeap` [from a general computation] — judged 84, differential 0, execution only 0, not applicable 0, skipped 16, failed 0
 
 ### Merged streams
 
 - **[Design Twitter](../Problems/design-twitter.md)** (`design-twitter`)
   - constraints: 1 <= userId, followerId, followeeId <= 500; 0 <= tweetId <= 10^4; All the tweets have unique IDs.; At most 3 * 10^4 calls will be made to postTweet, getNewsFeed, follow, and unfollow.; A user cannot follow himself.
-  - `CreateByHeapKWayMerge` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CreateByHeapKWayMerge` [from a general computation] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Merge k Sorted Lists](../Problems/merge-k-sorted-lists.md)** (`merge-k-sorted-lists`)
   - constraints: k == lists.length; 0 <= k <= 10^4; 0 <= lists[i].length <= 500; -10^4 <= lists[i][j] <= 10^4; lists[i] is sorted in ascending order.; The sum of lists[i].length will not exceed 10^4.
-  - `MergeListsByHeap` [no role] — judged 4, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MergeListsByHeap` [from a general computation] — judged 4, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Two-sided balance
 
 - **[Find Median from Data Stream](../Problems/find-median-from-data-stream.md)** (`find-median-from-data-stream`)
   - constraints: -10^5 <= num <= 10^5; There will be at least one element in the data structure before calling findMedian.; At most 5 * 10^4 calls will be made to addNum and findMedian.
-  - `CreateByTwoHeaps` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CreateByTwoHeaps` [from a general computation] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Sequentially Ordinal Rank Tracker](../Problems/sequentially-ordinal-rank-tracker.md)** (`sequentially-ordinal-rank-tracker`)
   - constraints: name consists of lowercase English letters, and is unique among all locations.; 1 <= name.length <= 10; 1 <= score <= 10^5; At any time, the number of calls to get does not exceed the number of calls to add.; At most 4 * 10^4 calls in total will be made to add and get.
-  - `CreateByTwoHeaps` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CreateByTwoHeaps` [from a general computation] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Proposed applications
 

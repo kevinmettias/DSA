@@ -10,13 +10,13 @@ Repository-wide documentation map: [DOCUMENTS.md](DOCUMENTS.md).
 
 ## Documents
 
-- [ARCHITECTURE.md](ARCHITECTURE.md) — Active rules: the rules in force, with every stable section number (3214 lines).
+- [ARCHITECTURE.md](ARCHITECTURE.md) — Active rules: the rules in force, with every stable section number (3219 lines).
 - [ARCHITECTURE-RATIONALE.md](ARCHITECTURE-RATIONALE.md) — Rationale: detailed operational notes, migration status and case studies (582 lines).
 - [ARCHITECTURE-HISTORY.md](ARCHITECTURE-HISTORY.md) — History: how the rules changed and the migration decision log (4437 lines).
 - [ARCHITECTURE-EVIDENCE.md](ARCHITECTURE-EVIDENCE.md) — Evidence: measurements, run logs and generated-code inspections (596 lines).
 - [ARCHITECTURE-REPRESENTATIONS.md](ARCHITECTURE-REPRESENTATIONS.md) — Decisions: the detailed representation-decision rationale (1206 lines).
 - [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md) — Worked examples: the worked examples linked from the active rules (948 lines).
-- [ARCHITECTURE-INVENTORY.md](ARCHITECTURE-INVENTORY.md) — Inventory: the folder and type inventories (395 lines).
+- [ARCHITECTURE-INVENTORY.md](ARCHITECTURE-INVENTORY.md) — Inventory: the folder and type inventories (399 lines).
 
 ## Stable section map
 
@@ -62,7 +62,7 @@ carrying the number is listed under it.
 - `13` — [13. Physical layout](ARCHITECTURE.md#13-physical-layout) (Active rules, line 604); [§13 Physical layout: seven reorgs](ARCHITECTURE-HISTORY.md#13-physical-layout-seven-reorgs) (History, line 152)
 - `13.1` — [13.1 Namespace mapping rule](ARCHITECTURE.md#131-namespace-mapping-rule) (Active rules, line 681)
 - `13.2` — [13.2 Two axis-classification judgment calls](ARCHITECTURE.md#132-two-axis-classification-judgment-calls) (Active rules, line 693)
-- `13.3` — [13.3 Where everything lives now](ARCHITECTURE.md#133-where-everything-lives-now) (Active rules, line 710); [13.3 Products, Operations, Transformations, Transitions, Recursion and Values](ARCHITECTURE-INVENTORY.md#133-products-operations-transformations-transitions-recursion-and-values) (Inventory, line 8); [13.3 Relations folders and types](ARCHITECTURE-INVENTORY.md#133-relations-folders-and-types) (Inventory, line 151); [13.3 Domain folders and types](ARCHITECTURE-INVENTORY.md#133-domain-folders-and-types) (Inventory, line 289)
+- `13.3` — [13.3 Where everything lives now](ARCHITECTURE.md#133-where-everything-lives-now) (Active rules, line 710); [13.3 Products, Operations, Transformations, Transitions, Recursion and Values](ARCHITECTURE-INVENTORY.md#133-products-operations-transformations-transitions-recursion-and-values) (Inventory, line 8); [13.3 Relations folders and types](ARCHITECTURE-INVENTORY.md#133-relations-folders-and-types) (Inventory, line 152); [13.3 Domain folders and types](ARCHITECTURE-INVENTORY.md#133-domain-folders-and-types) (Inventory, line 293)
 - `13.4` — [13.4 `suppressions.json`](ARCHITECTURE.md#134-suppressionsjson) (Active rules, line 786); [§13.4 `suppressions.json`](ARCHITECTURE-HISTORY.md#134-suppressionsjson) (History, line 203)
 - `13.5` — [13.5 Operations rejoins Representation when it is hardwired to one](ARCHITECTURE.md#135-operations-rejoins-representation-when-it-is-hardwired-to-one) (Active rules, line 806)
 - `13.6` — [13.6 A folder is named for what its types are: `Sequences/`](ARCHITECTURE.md#136-a-folder-is-named-for-what-its-types-are-sequences) (Active rules, line 849)
@@ -98,7 +98,7 @@ carrying the number is listed under it.
 - `17.3` — [17.3 Tier 4: a solution class holds *every* strategy, not just the good one](ARCHITECTURE.md#173-tier-4-a-solution-class-holds-every-strategy-not-just-the-good-one) (Active rules, line 1049)
 - `17.4` — [17.4 The hoisted-overload rule](ARCHITECTURE.md#174-the-hoisted-overload-rule) (Active rules, line 1101)
 - `17.5` — [17.5 What a baseline arm may use](ARCHITECTURE.md#175-what-a-baseline-arm-may-use) (Active rules, line 1127); [§17.5 The numbers and their algebra leave `Domain/Mathematics` (2026-12-25)](ARCHITECTURE-HISTORY.md#175-the-numbers-and-their-algebra-leave-domainmathematics-2026-12-25) (History, line 305)
-- `17.6` — [17.6 Tier 3: what a problem says about its world](ARCHITECTURE.md#176-tier-3-what-a-problem-says-about-its-world) (Active rules, line 1243); [§17.6 The criterion that first got `Domain/` wrong](ARCHITECTURE-HISTORY.md#176-the-criterion-that-first-got-domain-wrong) (History, line 319); [17.6 Domain models](ARCHITECTURE-INVENTORY.md#176-domain-models) (Inventory, line 344)
+- `17.6` — [17.6 Tier 3: what a problem says about its world](ARCHITECTURE.md#176-tier-3-what-a-problem-says-about-its-world) (Active rules, line 1243); [§17.6 The criterion that first got `Domain/` wrong](ARCHITECTURE-HISTORY.md#176-the-criterion-that-first-got-domain-wrong) (History, line 319); [17.6 Domain models](ARCHITECTURE-INVENTORY.md#176-domain-models) (Inventory, line 348)
 - `17.6a` — [17.6a How the boundaries are enforced](ARCHITECTURE.md#176a-how-the-boundaries-are-enforced) (Active rules, line 1323); [§17.6a How the tier order came to be enforced](ARCHITECTURE-HISTORY.md#176a-how-the-tier-order-came-to-be-enforced) (History, line 361)
 - `17.6b` — [17.6b Mechanisms: a rule of their own that the caller observes](ARCHITECTURE.md#176b-mechanisms-a-rule-of-their-own-that-the-caller-observes) (Active rules, line 1396)
 - `17.6c` — [17.6c Nothing below the harness touches the machine](ARCHITECTURE.md#176c-nothing-below-the-harness-touches-the-machine) (Active rules, line 1454)
@@ -132,27 +132,27 @@ carrying the number is listed under it.
 - `21.1` — [21.1 The layout keeps each family together](ARCHITECTURE.md#211-the-layout-keeps-each-family-together) (Active rules, line 2264)
 - `21.2` — [21.2 Implementation families, configurations, strategies and experiments](ARCHITECTURE.md#212-implementation-families-configurations-strategies-and-experiments) (Active rules, line 2290)
 - `21.3` — [21.3 Roles are labels, not a kind](ARCHITECTURE.md#213-roles-are-labels-not-a-kind) (Active rules, line 2339)
-- `21.4` — [21.4 The concept index](ARCHITECTURE.md#214-the-concept-index) (Active rules, line 2356)
-- `21.5` — [21.5 Correctness and measurement integrity](ARCHITECTURE.md#215-correctness-and-measurement-integrity) (Active rules, line 2499)
-- `21.6` — [21.6 The order of work](ARCHITECTURE.md#216-the-order-of-work) (Active rules, line 2591)
-- `21.7` — [21.7 Studying with the repository](ARCHITECTURE.md#217-studying-with-the-repository) (Active rules, line 2629)
-- `21.8` — [21.8 Purpose beyond LeetCode: languages and replacement](ARCHITECTURE.md#218-purpose-beyond-leetcode-languages-and-replacement) (Active rules, line 2762)
-- `21.9` — [21.9 Standing rules revised for the redesign](ARCHITECTURE.md#219-standing-rules-revised-for-the-redesign) (Active rules, line 2875)
-- `21.10` — [21.10 Strategy surfaces and the specialization frontier (owner, 2026-12-08)](ARCHITECTURE.md#2110-strategy-surfaces-and-the-specialization-frontier-owner-2026-12-08) (Active rules, line 2918)
-- `21.11` — [21.11 What the repository knows, and in what form (owner, 2026-12-08)](ARCHITECTURE.md#2111-what-the-repository-knows-and-in-what-form-owner-2026-12-08) (Active rules, line 3049)
-- `21.12` — [21.12 What the frontier measurements say (2026-12-08)](ARCHITECTURE.md#2112-what-the-frontier-measurements-say-2026-12-08) (Active rules, line 3074); [21.12 What the frontier measurements say (2026-12-08)](ARCHITECTURE-EVIDENCE.md#2112-what-the-frontier-measurements-say-2026-12-08) (Evidence, line 11)
-- `21.13` — [21.13 What the later measurements add (runs 9 to 18, 2026-12-09)](ARCHITECTURE.md#2113-what-the-later-measurements-add-runs-9-to-18-2026-12-09) (Active rules, line 3078); [21.13 What the later measurements add (runs 9 to 18, 2026-12-09)](ARCHITECTURE-EVIDENCE.md#2113-what-the-later-measurements-add-runs-9-to-18-2026-12-09) (Evidence, line 55)
-- `21.14` — [21.14 Exact contracts, valid compositions and the standing of the measurements (the review of 2026-12-09)](ARCHITECTURE.md#2114-exact-contracts-valid-compositions-and-the-standing-of-the-measurements-the-review-of-2026-12-09) (Active rules, line 3082); [21.14 Measurement standing](ARCHITECTURE-EVIDENCE.md#2114-measurement-standing) (Evidence, line 100)
-- `21.15` — [21.15 Coverage, lifecycle stages and the intermediate rungs (the review of 2026-12-09)](ARCHITECTURE.md#2115-coverage-lifecycle-stages-and-the-intermediate-rungs-the-review-of-2026-12-09) (Active rules, line 3110)
-- `21.16` — [21.16 What reproduction says (run 30, 2026-12-10)](ARCHITECTURE.md#2116-what-reproduction-says-run-30-2026-12-10) (Active rules, line 3179); [21.16 What reproduction says (run 30, 2026-12-10)](ARCHITECTURE-EVIDENCE.md#2116-what-reproduction-says-run-30-2026-12-10) (Evidence, line 125)
-- `21.17` — [21.17 What the rungs and the use-only twins say (run 31, 2026-12-10)](ARCHITECTURE.md#2117-what-the-rungs-and-the-use-only-twins-say-run-31-2026-12-10) (Active rules, line 3183); [21.17 What the rungs and the use-only twins say (run 31, 2026-12-10)](ARCHITECTURE-EVIDENCE.md#2117-what-the-rungs-and-the-use-only-twins-say-run-31-2026-12-10) (Evidence, line 180)
-- `21.18` — [21.18 What the border twins say (run 32, 2026-12-10)](ARCHITECTURE.md#2118-what-the-border-twins-say-run-32-2026-12-10) (Active rules, line 3187); [21.18 What the border twins say (run 32, 2026-12-10)](ARCHITECTURE-EVIDENCE.md#2118-what-the-border-twins-say-run-32-2026-12-10) (Evidence, line 231)
-- `21.19` — [21.19 What the structures hold (retained size, 2026-12-10)](ARCHITECTURE.md#2119-what-the-structures-hold-retained-size-2026-12-10) (Active rules, line 3191); [21.19 What the structures hold (retained size, 2026-12-10)](ARCHITECTURE-EVIDENCE.md#2119-what-the-structures-hold-retained-size-2026-12-10) (Evidence, line 276)
-- `21.20` — [21.20 Where a bound lives, and the open rows read again (runs 33 and 34, 2026-12-10)](ARCHITECTURE.md#2120-where-a-bound-lives-and-the-open-rows-read-again-runs-33-and-34-2026-12-10) (Active rules, line 3195); [21.20 Where a bound lives, and the open rows read again (runs 33 and 34, 2026-12-10)](ARCHITECTURE-EVIDENCE.md#2120-where-a-bound-lives-and-the-open-rows-read-again-runs-33-and-34-2026-12-10) (Evidence, line 314)
-- `21.21` — [21.21 The window over stacks, and what one call reaches (run 35 and the first peak readings, 2026-12-14)](ARCHITECTURE.md#2121-the-window-over-stacks-and-what-one-call-reaches-run-35-and-the-first-peak-readings-2026-12-14) (Active rules, line 3199); [21.21 The window over stacks, and what one call reaches (run 35 and the first peak readings, 2026-12-14)](ARCHITECTURE-EVIDENCE.md#2121-the-window-over-stacks-and-what-one-call-reaches-run-35-and-the-first-peak-readings-2026-12-14) (Evidence, line 379)
-- `21.22` — [21.22 The open rows in a third session (run 36, 2026-12-15)](ARCHITECTURE.md#2122-the-open-rows-in-a-third-session-run-36-2026-12-15) (Active rules, line 3203); [21.22 The open rows in a third session (run 36, 2026-12-15)](ARCHITECTURE-EVIDENCE.md#2122-the-open-rows-in-a-third-session-run-36-2026-12-15) (Evidence, line 449)
-- `21.23` — [21.23 Generated-code inspection of the right-to-left readings and the representation matrix (2026-12-19)](ARCHITECTURE.md#2123-generated-code-inspection-of-the-right-to-left-readings-and-the-representation-matrix-2026-12-19) (Active rules, line 3207); [21.23 Generated-code inspection of the right-to-left readings and the representation matrix (2026-12-19)](ARCHITECTURE-EVIDENCE.md#2123-generated-code-inspection-of-the-right-to-left-readings-and-the-representation-matrix-2026-12-19) (Evidence, line 481)
-- `21.24` — [21.24 Generated-code inspection of the right-to-left construction arms, the window storages and the composed caches (2026-12-19)](ARCHITECTURE.md#2124-generated-code-inspection-of-the-right-to-left-construction-arms-the-window-storages-and-the-composed-caches-2026-12-19) (Active rules, line 3211); [21.24 Generated-code inspection of the right-to-left construction arms, the window storages and the composed caches (2026-12-19)](ARCHITECTURE-EVIDENCE.md#2124-generated-code-inspection-of-the-right-to-left-construction-arms-the-window-storages-and-the-composed-caches-2026-12-19) (Evidence, line 555)
+- `21.4` — [21.4 The concept index](ARCHITECTURE.md#214-the-concept-index) (Active rules, line 2361)
+- `21.5` — [21.5 Correctness and measurement integrity](ARCHITECTURE.md#215-correctness-and-measurement-integrity) (Active rules, line 2504)
+- `21.6` — [21.6 The order of work](ARCHITECTURE.md#216-the-order-of-work) (Active rules, line 2596)
+- `21.7` — [21.7 Studying with the repository](ARCHITECTURE.md#217-studying-with-the-repository) (Active rules, line 2634)
+- `21.8` — [21.8 Purpose beyond LeetCode: languages and replacement](ARCHITECTURE.md#218-purpose-beyond-leetcode-languages-and-replacement) (Active rules, line 2767)
+- `21.9` — [21.9 Standing rules revised for the redesign](ARCHITECTURE.md#219-standing-rules-revised-for-the-redesign) (Active rules, line 2880)
+- `21.10` — [21.10 Strategy surfaces and the specialization frontier (owner, 2026-12-08)](ARCHITECTURE.md#2110-strategy-surfaces-and-the-specialization-frontier-owner-2026-12-08) (Active rules, line 2923)
+- `21.11` — [21.11 What the repository knows, and in what form (owner, 2026-12-08)](ARCHITECTURE.md#2111-what-the-repository-knows-and-in-what-form-owner-2026-12-08) (Active rules, line 3054)
+- `21.12` — [21.12 What the frontier measurements say (2026-12-08)](ARCHITECTURE.md#2112-what-the-frontier-measurements-say-2026-12-08) (Active rules, line 3079); [21.12 What the frontier measurements say (2026-12-08)](ARCHITECTURE-EVIDENCE.md#2112-what-the-frontier-measurements-say-2026-12-08) (Evidence, line 11)
+- `21.13` — [21.13 What the later measurements add (runs 9 to 18, 2026-12-09)](ARCHITECTURE.md#2113-what-the-later-measurements-add-runs-9-to-18-2026-12-09) (Active rules, line 3083); [21.13 What the later measurements add (runs 9 to 18, 2026-12-09)](ARCHITECTURE-EVIDENCE.md#2113-what-the-later-measurements-add-runs-9-to-18-2026-12-09) (Evidence, line 55)
+- `21.14` — [21.14 Exact contracts, valid compositions and the standing of the measurements (the review of 2026-12-09)](ARCHITECTURE.md#2114-exact-contracts-valid-compositions-and-the-standing-of-the-measurements-the-review-of-2026-12-09) (Active rules, line 3087); [21.14 Measurement standing](ARCHITECTURE-EVIDENCE.md#2114-measurement-standing) (Evidence, line 100)
+- `21.15` — [21.15 Coverage, lifecycle stages and the intermediate rungs (the review of 2026-12-09)](ARCHITECTURE.md#2115-coverage-lifecycle-stages-and-the-intermediate-rungs-the-review-of-2026-12-09) (Active rules, line 3115)
+- `21.16` — [21.16 What reproduction says (run 30, 2026-12-10)](ARCHITECTURE.md#2116-what-reproduction-says-run-30-2026-12-10) (Active rules, line 3184); [21.16 What reproduction says (run 30, 2026-12-10)](ARCHITECTURE-EVIDENCE.md#2116-what-reproduction-says-run-30-2026-12-10) (Evidence, line 125)
+- `21.17` — [21.17 What the rungs and the use-only twins say (run 31, 2026-12-10)](ARCHITECTURE.md#2117-what-the-rungs-and-the-use-only-twins-say-run-31-2026-12-10) (Active rules, line 3188); [21.17 What the rungs and the use-only twins say (run 31, 2026-12-10)](ARCHITECTURE-EVIDENCE.md#2117-what-the-rungs-and-the-use-only-twins-say-run-31-2026-12-10) (Evidence, line 180)
+- `21.18` — [21.18 What the border twins say (run 32, 2026-12-10)](ARCHITECTURE.md#2118-what-the-border-twins-say-run-32-2026-12-10) (Active rules, line 3192); [21.18 What the border twins say (run 32, 2026-12-10)](ARCHITECTURE-EVIDENCE.md#2118-what-the-border-twins-say-run-32-2026-12-10) (Evidence, line 231)
+- `21.19` — [21.19 What the structures hold (retained size, 2026-12-10)](ARCHITECTURE.md#2119-what-the-structures-hold-retained-size-2026-12-10) (Active rules, line 3196); [21.19 What the structures hold (retained size, 2026-12-10)](ARCHITECTURE-EVIDENCE.md#2119-what-the-structures-hold-retained-size-2026-12-10) (Evidence, line 276)
+- `21.20` — [21.20 Where a bound lives, and the open rows read again (runs 33 and 34, 2026-12-10)](ARCHITECTURE.md#2120-where-a-bound-lives-and-the-open-rows-read-again-runs-33-and-34-2026-12-10) (Active rules, line 3200); [21.20 Where a bound lives, and the open rows read again (runs 33 and 34, 2026-12-10)](ARCHITECTURE-EVIDENCE.md#2120-where-a-bound-lives-and-the-open-rows-read-again-runs-33-and-34-2026-12-10) (Evidence, line 314)
+- `21.21` — [21.21 The window over stacks, and what one call reaches (run 35 and the first peak readings, 2026-12-14)](ARCHITECTURE.md#2121-the-window-over-stacks-and-what-one-call-reaches-run-35-and-the-first-peak-readings-2026-12-14) (Active rules, line 3204); [21.21 The window over stacks, and what one call reaches (run 35 and the first peak readings, 2026-12-14)](ARCHITECTURE-EVIDENCE.md#2121-the-window-over-stacks-and-what-one-call-reaches-run-35-and-the-first-peak-readings-2026-12-14) (Evidence, line 379)
+- `21.22` — [21.22 The open rows in a third session (run 36, 2026-12-15)](ARCHITECTURE.md#2122-the-open-rows-in-a-third-session-run-36-2026-12-15) (Active rules, line 3208); [21.22 The open rows in a third session (run 36, 2026-12-15)](ARCHITECTURE-EVIDENCE.md#2122-the-open-rows-in-a-third-session-run-36-2026-12-15) (Evidence, line 449)
+- `21.23` — [21.23 Generated-code inspection of the right-to-left readings and the representation matrix (2026-12-19)](ARCHITECTURE.md#2123-generated-code-inspection-of-the-right-to-left-readings-and-the-representation-matrix-2026-12-19) (Active rules, line 3212); [21.23 Generated-code inspection of the right-to-left readings and the representation matrix (2026-12-19)](ARCHITECTURE-EVIDENCE.md#2123-generated-code-inspection-of-the-right-to-left-readings-and-the-representation-matrix-2026-12-19) (Evidence, line 481)
+- `21.24` — [21.24 Generated-code inspection of the right-to-left construction arms, the window storages and the composed caches (2026-12-19)](ARCHITECTURE.md#2124-generated-code-inspection-of-the-right-to-left-construction-arms-the-window-storages-and-the-composed-caches-2026-12-19) (Active rules, line 3216); [21.24 Generated-code inspection of the right-to-left construction arms, the window storages and the composed caches (2026-12-19)](ARCHITECTURE-EVIDENCE.md#2124-generated-code-inspection-of-the-right-to-left-construction-arms-the-window-storages-and-the-composed-caches-2026-12-19) (Evidence, line 555)
 
 ## Active rules
 
@@ -265,27 +265,27 @@ carrying the number is listed under it.
 - [21.1 The layout keeps each family together](ARCHITECTURE.md#211-the-layout-keeps-each-family-together) (line 2264)
 - [21.2 Implementation families, configurations, strategies and experiments](ARCHITECTURE.md#212-implementation-families-configurations-strategies-and-experiments) (line 2290)
 - [21.3 Roles are labels, not a kind](ARCHITECTURE.md#213-roles-are-labels-not-a-kind) (line 2339)
-- [21.4 The concept index](ARCHITECTURE.md#214-the-concept-index) (line 2356)
-- [21.5 Correctness and measurement integrity](ARCHITECTURE.md#215-correctness-and-measurement-integrity) (line 2499)
-- [21.6 The order of work](ARCHITECTURE.md#216-the-order-of-work) (line 2591)
-- [21.7 Studying with the repository](ARCHITECTURE.md#217-studying-with-the-repository) (line 2629)
-- [21.8 Purpose beyond LeetCode: languages and replacement](ARCHITECTURE.md#218-purpose-beyond-leetcode-languages-and-replacement) (line 2762)
-- [21.9 Standing rules revised for the redesign](ARCHITECTURE.md#219-standing-rules-revised-for-the-redesign) (line 2875)
-- [21.10 Strategy surfaces and the specialization frontier (owner, 2026-12-08)](ARCHITECTURE.md#2110-strategy-surfaces-and-the-specialization-frontier-owner-2026-12-08) (line 2918)
-- [21.11 What the repository knows, and in what form (owner, 2026-12-08)](ARCHITECTURE.md#2111-what-the-repository-knows-and-in-what-form-owner-2026-12-08) (line 3049)
-- [21.12 What the frontier measurements say (2026-12-08)](ARCHITECTURE.md#2112-what-the-frontier-measurements-say-2026-12-08) (line 3074)
-- [21.13 What the later measurements add (runs 9 to 18, 2026-12-09)](ARCHITECTURE.md#2113-what-the-later-measurements-add-runs-9-to-18-2026-12-09) (line 3078)
-- [21.14 Exact contracts, valid compositions and the standing of the measurements (the review of 2026-12-09)](ARCHITECTURE.md#2114-exact-contracts-valid-compositions-and-the-standing-of-the-measurements-the-review-of-2026-12-09) (line 3082)
-- [21.15 Coverage, lifecycle stages and the intermediate rungs (the review of 2026-12-09)](ARCHITECTURE.md#2115-coverage-lifecycle-stages-and-the-intermediate-rungs-the-review-of-2026-12-09) (line 3110)
-- [21.16 What reproduction says (run 30, 2026-12-10)](ARCHITECTURE.md#2116-what-reproduction-says-run-30-2026-12-10) (line 3179)
-- [21.17 What the rungs and the use-only twins say (run 31, 2026-12-10)](ARCHITECTURE.md#2117-what-the-rungs-and-the-use-only-twins-say-run-31-2026-12-10) (line 3183)
-- [21.18 What the border twins say (run 32, 2026-12-10)](ARCHITECTURE.md#2118-what-the-border-twins-say-run-32-2026-12-10) (line 3187)
-- [21.19 What the structures hold (retained size, 2026-12-10)](ARCHITECTURE.md#2119-what-the-structures-hold-retained-size-2026-12-10) (line 3191)
-- [21.20 Where a bound lives, and the open rows read again (runs 33 and 34, 2026-12-10)](ARCHITECTURE.md#2120-where-a-bound-lives-and-the-open-rows-read-again-runs-33-and-34-2026-12-10) (line 3195)
-- [21.21 The window over stacks, and what one call reaches (run 35 and the first peak readings, 2026-12-14)](ARCHITECTURE.md#2121-the-window-over-stacks-and-what-one-call-reaches-run-35-and-the-first-peak-readings-2026-12-14) (line 3199)
-- [21.22 The open rows in a third session (run 36, 2026-12-15)](ARCHITECTURE.md#2122-the-open-rows-in-a-third-session-run-36-2026-12-15) (line 3203)
-- [21.23 Generated-code inspection of the right-to-left readings and the representation matrix (2026-12-19)](ARCHITECTURE.md#2123-generated-code-inspection-of-the-right-to-left-readings-and-the-representation-matrix-2026-12-19) (line 3207)
-- [21.24 Generated-code inspection of the right-to-left construction arms, the window storages and the composed caches (2026-12-19)](ARCHITECTURE.md#2124-generated-code-inspection-of-the-right-to-left-construction-arms-the-window-storages-and-the-composed-caches-2026-12-19) (line 3211)
+- [21.4 The concept index](ARCHITECTURE.md#214-the-concept-index) (line 2361)
+- [21.5 Correctness and measurement integrity](ARCHITECTURE.md#215-correctness-and-measurement-integrity) (line 2504)
+- [21.6 The order of work](ARCHITECTURE.md#216-the-order-of-work) (line 2596)
+- [21.7 Studying with the repository](ARCHITECTURE.md#217-studying-with-the-repository) (line 2634)
+- [21.8 Purpose beyond LeetCode: languages and replacement](ARCHITECTURE.md#218-purpose-beyond-leetcode-languages-and-replacement) (line 2767)
+- [21.9 Standing rules revised for the redesign](ARCHITECTURE.md#219-standing-rules-revised-for-the-redesign) (line 2880)
+- [21.10 Strategy surfaces and the specialization frontier (owner, 2026-12-08)](ARCHITECTURE.md#2110-strategy-surfaces-and-the-specialization-frontier-owner-2026-12-08) (line 2923)
+- [21.11 What the repository knows, and in what form (owner, 2026-12-08)](ARCHITECTURE.md#2111-what-the-repository-knows-and-in-what-form-owner-2026-12-08) (line 3054)
+- [21.12 What the frontier measurements say (2026-12-08)](ARCHITECTURE.md#2112-what-the-frontier-measurements-say-2026-12-08) (line 3079)
+- [21.13 What the later measurements add (runs 9 to 18, 2026-12-09)](ARCHITECTURE.md#2113-what-the-later-measurements-add-runs-9-to-18-2026-12-09) (line 3083)
+- [21.14 Exact contracts, valid compositions and the standing of the measurements (the review of 2026-12-09)](ARCHITECTURE.md#2114-exact-contracts-valid-compositions-and-the-standing-of-the-measurements-the-review-of-2026-12-09) (line 3087)
+- [21.15 Coverage, lifecycle stages and the intermediate rungs (the review of 2026-12-09)](ARCHITECTURE.md#2115-coverage-lifecycle-stages-and-the-intermediate-rungs-the-review-of-2026-12-09) (line 3115)
+- [21.16 What reproduction says (run 30, 2026-12-10)](ARCHITECTURE.md#2116-what-reproduction-says-run-30-2026-12-10) (line 3184)
+- [21.17 What the rungs and the use-only twins say (run 31, 2026-12-10)](ARCHITECTURE.md#2117-what-the-rungs-and-the-use-only-twins-say-run-31-2026-12-10) (line 3188)
+- [21.18 What the border twins say (run 32, 2026-12-10)](ARCHITECTURE.md#2118-what-the-border-twins-say-run-32-2026-12-10) (line 3192)
+- [21.19 What the structures hold (retained size, 2026-12-10)](ARCHITECTURE.md#2119-what-the-structures-hold-retained-size-2026-12-10) (line 3196)
+- [21.20 Where a bound lives, and the open rows read again (runs 33 and 34, 2026-12-10)](ARCHITECTURE.md#2120-where-a-bound-lives-and-the-open-rows-read-again-runs-33-and-34-2026-12-10) (line 3200)
+- [21.21 The window over stacks, and what one call reaches (run 35 and the first peak readings, 2026-12-14)](ARCHITECTURE.md#2121-the-window-over-stacks-and-what-one-call-reaches-run-35-and-the-first-peak-readings-2026-12-14) (line 3204)
+- [21.22 The open rows in a third session (run 36, 2026-12-15)](ARCHITECTURE.md#2122-the-open-rows-in-a-third-session-run-36-2026-12-15) (line 3208)
+- [21.23 Generated-code inspection of the right-to-left readings and the representation matrix (2026-12-19)](ARCHITECTURE.md#2123-generated-code-inspection-of-the-right-to-left-readings-and-the-representation-matrix-2026-12-19) (line 3212)
+- [21.24 Generated-code inspection of the right-to-left construction arms, the window storages and the composed caches (2026-12-19)](ARCHITECTURE.md#2124-generated-code-inspection-of-the-right-to-left-construction-arms-the-window-storages-and-the-composed-caches-2026-12-19) (line 3216)
 
 ## Detailed companions
 
@@ -408,8 +408,8 @@ carrying the number is listed under it.
 ### ARCHITECTURE-INVENTORY.md — Inventory
 
 - [13.3 Products, Operations, Transformations, Transitions, Recursion and Values](ARCHITECTURE-INVENTORY.md#133-products-operations-transformations-transitions-recursion-and-values) (line 8)
-- [13.3 Relations folders and types](ARCHITECTURE-INVENTORY.md#133-relations-folders-and-types) (line 151)
-- [13.3 Domain folders and types](ARCHITECTURE-INVENTORY.md#133-domain-folders-and-types) (line 289)
-- [17.6 Domain models](ARCHITECTURE-INVENTORY.md#176-domain-models) (line 344)
+- [13.3 Relations folders and types](ARCHITECTURE-INVENTORY.md#133-relations-folders-and-types) (line 152)
+- [13.3 Domain folders and types](ARCHITECTURE-INVENTORY.md#133-domain-folders-and-types) (line 293)
+- [17.6 Domain models](ARCHITECTURE-INVENTORY.md#176-domain-models) (line 348)
 
 The active rules: [ARCHITECTURE.md](ARCHITECTURE.md).

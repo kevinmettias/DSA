@@ -809,127 +809,127 @@
         },
         {
           "text": "21.4 The concept index",
-          "line": 2356,
+          "line": 2361,
           "anchor": "214-the-concept-index",
           "section": "21.4"
         },
         {
           "text": "21.5 Correctness and measurement integrity",
-          "line": 2499,
+          "line": 2504,
           "anchor": "215-correctness-and-measurement-integrity",
           "section": "21.5"
         },
         {
           "text": "21.6 The order of work",
-          "line": 2591,
+          "line": 2596,
           "anchor": "216-the-order-of-work",
           "section": "21.6"
         },
         {
           "text": "21.7 Studying with the repository",
-          "line": 2629,
+          "line": 2634,
           "anchor": "217-studying-with-the-repository",
           "section": "21.7"
         },
         {
           "text": "21.8 Purpose beyond LeetCode: languages and replacement",
-          "line": 2762,
+          "line": 2767,
           "anchor": "218-purpose-beyond-leetcode-languages-and-replacement",
           "section": "21.8"
         },
         {
           "text": "21.9 Standing rules revised for the redesign",
-          "line": 2875,
+          "line": 2880,
           "anchor": "219-standing-rules-revised-for-the-redesign",
           "section": "21.9"
         },
         {
           "text": "21.10 Strategy surfaces and the specialization frontier (owner, 2026-12-08)",
-          "line": 2918,
+          "line": 2923,
           "anchor": "2110-strategy-surfaces-and-the-specialization-frontier-owner-2026-12-08",
           "section": "21.10"
         },
         {
           "text": "21.11 What the repository knows, and in what form (owner, 2026-12-08)",
-          "line": 3049,
+          "line": 3054,
           "anchor": "2111-what-the-repository-knows-and-in-what-form-owner-2026-12-08",
           "section": "21.11"
         },
         {
           "text": "21.12 What the frontier measurements say (2026-12-08)",
-          "line": 3074,
+          "line": 3079,
           "anchor": "2112-what-the-frontier-measurements-say-2026-12-08",
           "section": "21.12"
         },
         {
           "text": "21.13 What the later measurements add (runs 9 to 18, 2026-12-09)",
-          "line": 3078,
+          "line": 3083,
           "anchor": "2113-what-the-later-measurements-add-runs-9-to-18-2026-12-09",
           "section": "21.13"
         },
         {
           "text": "21.14 Exact contracts, valid compositions and the standing of the measurements (the review of 2026-12-09)",
-          "line": 3082,
+          "line": 3087,
           "anchor": "2114-exact-contracts-valid-compositions-and-the-standing-of-the-measurements-the-review-of-2026-12-09",
           "section": "21.14"
         },
         {
           "text": "21.15 Coverage, lifecycle stages and the intermediate rungs (the review of 2026-12-09)",
-          "line": 3110,
+          "line": 3115,
           "anchor": "2115-coverage-lifecycle-stages-and-the-intermediate-rungs-the-review-of-2026-12-09",
           "section": "21.15"
         },
         {
           "text": "21.16 What reproduction says (run 30, 2026-12-10)",
-          "line": 3179,
+          "line": 3184,
           "anchor": "2116-what-reproduction-says-run-30-2026-12-10",
           "section": "21.16"
         },
         {
           "text": "21.17 What the rungs and the use-only twins say (run 31, 2026-12-10)",
-          "line": 3183,
+          "line": 3188,
           "anchor": "2117-what-the-rungs-and-the-use-only-twins-say-run-31-2026-12-10",
           "section": "21.17"
         },
         {
           "text": "21.18 What the border twins say (run 32, 2026-12-10)",
-          "line": 3187,
+          "line": 3192,
           "anchor": "2118-what-the-border-twins-say-run-32-2026-12-10",
           "section": "21.18"
         },
         {
           "text": "21.19 What the structures hold (retained size, 2026-12-10)",
-          "line": 3191,
+          "line": 3196,
           "anchor": "2119-what-the-structures-hold-retained-size-2026-12-10",
           "section": "21.19"
         },
         {
           "text": "21.20 Where a bound lives, and the open rows read again (runs 33 and 34, 2026-12-10)",
-          "line": 3195,
+          "line": 3200,
           "anchor": "2120-where-a-bound-lives-and-the-open-rows-read-again-runs-33-and-34-2026-12-10",
           "section": "21.20"
         },
         {
           "text": "21.21 The window over stacks, and what one call reaches (run 35 and the first peak readings, 2026-12-14)",
-          "line": 3199,
+          "line": 3204,
           "anchor": "2121-the-window-over-stacks-and-what-one-call-reaches-run-35-and-the-first-peak-readings-2026-12-14",
           "section": "21.21"
         },
         {
           "text": "21.22 The open rows in a third session (run 36, 2026-12-15)",
-          "line": 3203,
+          "line": 3208,
           "anchor": "2122-the-open-rows-in-a-third-session-run-36-2026-12-15",
           "section": "21.22"
         },
         {
           "text": "21.23 Generated-code inspection of the right-to-left readings and the representation matrix (2026-12-19)",
-          "line": 3207,
+          "line": 3212,
           "anchor": "2123-generated-code-inspection-of-the-right-to-left-readings-and-the-representation-matrix-2026-12-19",
           "section": "21.23"
         },
         {
           "text": "21.24 Generated-code inspection of the right-to-left construction arms, the window storages and the composed caches (2026-12-19)",
-          "line": 3211,
+          "line": 3216,
           "anchor": "2124-generated-code-inspection-of-the-right-to-left-construction-arms-the-window-storages-and-the-composed-caches-2026-12-19",
           "section": "21.24"
         }
@@ -1589,19 +1589,19 @@
         },
         {
           "text": "13.3 Relations folders and types",
-          "line": 151,
+          "line": 152,
           "anchor": "133-relations-folders-and-types",
           "section": "13.3"
         },
         {
           "text": "13.3 Domain folders and types",
-          "line": 289,
+          "line": 293,
           "anchor": "133-domain-folders-and-types",
           "section": "13.3"
         },
         {
           "text": "17.6 Domain models",
-          "line": 344,
+          "line": 348,
           "anchor": "176-domain-models",
           "section": "17.6"
         }
@@ -2048,37 +2048,37 @@
         },
         {
           "text": "Batch 5: domains, views and measurement",
-          "line": 5477,
+          "line": 5533,
           "anchor": "batch-5-domains-views-and-measurement",
           "section": null
         },
         {
           "text": "Batch 6: derivations that run, and results that follow a change",
-          "line": 5523,
+          "line": 5579,
           "anchor": "batch-6-derivations-that-run-and-results-that-follow-a-change",
           "section": null
         },
         {
           "text": "How progress is counted",
-          "line": 5587,
+          "line": 5681,
           "anchor": "how-progress-is-counted",
           "section": null
         },
         {
           "text": "Where AI fits",
-          "line": 5592,
+          "line": 5686,
           "anchor": "where-ai-fits",
           "section": null
         },
         {
           "text": "Where each proposed rule went",
-          "line": 5614,
+          "line": 5708,
           "anchor": "where-each-proposed-rule-went",
           "section": null
         },
         {
           "text": "What the owner decided about the large changes",
-          "line": 5733,
+          "line": 5827,
           "anchor": "what-the-owner-decided-about-the-large-changes",
           "section": null
         }
@@ -2170,97 +2170,97 @@
       "headings": [
         {
           "text": "[Frontier exploration](Study/path-frontier-exploration.md)",
-          "line": 16,
+          "line": 17,
           "anchor": "frontier-explorationstudypath-frontier-explorationmd",
           "section": null
         },
         {
           "text": "[Dependency evaluation](Study/path-dependency-evaluation.md)",
-          "line": 23,
+          "line": 24,
           "anchor": "dependency-evaluationstudypath-dependency-evaluationmd",
           "section": null
         },
         {
           "text": "[Boundary maintenance](Study/path-boundary-maintenance.md)",
-          "line": 29,
+          "line": 30,
           "anchor": "boundary-maintenancestudypath-boundary-maintenancemd",
           "section": null
         },
         {
           "text": "[Incremental aggregation](Study/path-incremental-aggregation.md)",
-          "line": 37,
+          "line": 38,
           "anchor": "incremental-aggregationstudypath-incremental-aggregationmd",
           "section": null
         },
         {
           "text": "[Candidate dominance](Study/path-candidate-dominance.md)",
-          "line": 44,
+          "line": 45,
           "anchor": "candidate-dominancestudypath-candidate-dominancemd",
           "section": null
         },
         {
           "text": "[Equivalence relations](Study/path-equivalence-relations.md)",
-          "line": 48,
+          "line": 49,
           "anchor": "equivalence-relationsstudypath-equivalence-relationsmd",
           "section": null
         },
         {
           "text": "[Constraint satisfaction](Study/path-constraint-satisfaction.md)",
-          "line": 54,
+          "line": 55,
           "anchor": "constraint-satisfactionstudypath-constraint-satisfactionmd",
           "section": null
         },
         {
           "text": "[Prefix and suffix indexing](Study/path-prefix-and-suffix-indexing.md)",
-          "line": 60,
+          "line": 61,
           "anchor": "prefix-and-suffix-indexingstudypath-prefix-and-suffix-indexingmd",
           "section": null
         },
         {
           "text": "[Recursive decomposition](Study/path-recursive-decomposition.md)",
-          "line": 65,
+          "line": 66,
           "anchor": "recursive-decompositionstudypath-recursive-decompositionmd",
           "section": null
         },
         {
           "text": "[State-space optimization](Study/path-state-space-optimization.md)",
-          "line": 72,
+          "line": 73,
           "anchor": "state-space-optimizationstudypath-state-space-optimizationmd",
           "section": null
         },
         {
           "text": "[Adversarial search](Study/path-adversarial-search.md)",
-          "line": 78,
+          "line": 79,
           "anchor": "adversarial-searchstudypath-adversarial-searchmd",
           "section": null
         },
         {
           "text": "[Sequence scanning](Study/path-sequence-scanning.md)",
-          "line": 84,
+          "line": 85,
           "anchor": "sequence-scanningstudypath-sequence-scanningmd",
           "section": null
         },
         {
           "text": "[Ordering and selection](Study/path-ordering-and-selection.md)",
-          "line": 94,
+          "line": 95,
           "anchor": "ordering-and-selectionstudypath-ordering-and-selectionmd",
           "section": null
         },
         {
           "text": "[Structured data manipulation](Study/path-structured-data-manipulation.md)",
-          "line": 100,
+          "line": 101,
           "anchor": "structured-data-manipulationstudypath-structured-data-manipulationmd",
           "section": null
         },
         {
           "text": "[Numeric and randomized computation](Study/path-numeric-and-randomized-computation.md)",
-          "line": 109,
+          "line": 110,
           "anchor": "numeric-and-randomized-computationstudypath-numeric-and-randomized-computationmd",
           "section": null
         },
         {
           "text": "[Simulation and text](Study/path-simulation-and-text.md)",
-          "line": 114,
+          "line": 115,
           "anchor": "simulation-and-textstudypath-simulation-and-textmd",
           "section": null
         }
@@ -2814,481 +2814,481 @@
         },
         {
           "text": "ConnectedComponentsOrderBenchmarks",
-          "line": 201,
+          "line": 203,
           "anchor": "connectedcomponentsorderbenchmarks",
           "section": null
         },
         {
           "text": "FoldMaintenanceBenchmarks",
-          "line": 222,
+          "line": 224,
           "anchor": "foldmaintenancebenchmarks",
           "section": null
         },
         {
           "text": "FoldTierBenchmarks",
-          "line": 245,
+          "line": 247,
           "anchor": "foldtierbenchmarks",
           "section": null
         },
         {
           "text": "HeapSiftBenchmarks",
-          "line": 270,
+          "line": 272,
           "anchor": "heapsiftbenchmarks",
           "section": null
         },
         {
           "text": "RetrogradeAnalysisBenchmarks",
-          "line": 292,
+          "line": 294,
           "anchor": "retrogradeanalysisbenchmarks",
           "section": null
         },
         {
           "text": "ShortestPathHeuristicBenchmarks",
-          "line": 309,
+          "line": 311,
           "anchor": "shortestpathheuristicbenchmarks",
           "section": null
         },
         {
           "text": "SkewedFoldTierBenchmarks",
-          "line": 331,
+          "line": 333,
           "anchor": "skewedfoldtierbenchmarks",
           "section": null
         },
         {
           "text": "SubstringIndexBenchmarks",
-          "line": 349,
+          "line": 351,
           "anchor": "substringindexbenchmarks",
           "section": null
         },
         {
           "text": "Unmeasured specialization evidence",
-          "line": 368,
+          "line": 370,
           "anchor": "unmeasured-specialization-evidence",
           "section": null
         },
         {
           "text": "Experiment evidence without specialization records",
-          "line": 372,
+          "line": 374,
           "anchor": "experiment-evidence-without-specialization-records",
           "section": null
         },
         {
           "text": "ArrayTreeWalkBenchmarks",
-          "line": 378,
+          "line": 380,
           "anchor": "arraytreewalkbenchmarks",
           "section": null
         },
         {
           "text": "BalancedTreeFoldBenchmarks",
-          "line": 393,
+          "line": 395,
           "anchor": "balancedtreefoldbenchmarks",
           "section": null
         },
         {
           "text": "BinaryTreeRepresentationBenchmarks",
-          "line": 412,
+          "line": 414,
           "anchor": "binarytreerepresentationbenchmarks",
           "section": null
         },
         {
           "text": "BitboardGameBenchmarks",
-          "line": 437,
+          "line": 439,
           "anchor": "bitboardgamebenchmarks",
           "section": null
         },
         {
           "text": "BoundedDequeImplementationBenchmarks",
-          "line": 451,
+          "line": 453,
           "anchor": "boundeddequeimplementationbenchmarks",
           "section": null
         },
         {
           "text": "BoundedQueueImplementationBenchmarks",
-          "line": 469,
+          "line": 471,
           "anchor": "boundedqueueimplementationbenchmarks",
           "section": null
         },
         {
           "text": "BufferCapacityBenchmarks",
-          "line": 486,
+          "line": 488,
           "anchor": "buffercapacitybenchmarks",
           "section": null
         },
         {
           "text": "CommonPrefixImplementationBenchmarks",
-          "line": 500,
+          "line": 502,
           "anchor": "commonprefiximplementationbenchmarks",
           "section": null
         },
         {
           "text": "CommonPrefixUseBenchmarks",
-          "line": 517,
+          "line": 519,
           "anchor": "commonprefixusebenchmarks",
           "section": null
         },
         {
           "text": "ConnectFourSearchBenchmarks",
-          "line": 534,
+          "line": 536,
           "anchor": "connectfoursearchbenchmarks",
           "section": null
         },
         {
           "text": "ContiguousAllocatorBenchmarks",
-          "line": 550,
+          "line": 552,
           "anchor": "contiguousallocatorbenchmarks",
           "section": null
         },
         {
           "text": "CursorSequenceImplementationBenchmarks",
-          "line": 567,
+          "line": 569,
           "anchor": "cursorsequenceimplementationbenchmarks",
           "section": null
         },
         {
           "text": "DeadlineQueueImplementationBenchmarks",
-          "line": 582,
+          "line": 584,
           "anchor": "deadlinequeueimplementationbenchmarks",
           "section": null
         },
         {
           "text": "DecreaseKeyFrontierBenchmarks",
-          "line": 601,
+          "line": 603,
           "anchor": "decreasekeyfrontierbenchmarks",
           "section": null
         },
         {
           "text": "DequeImplementationBenchmarks",
-          "line": 618,
+          "line": 620,
           "anchor": "dequeimplementationbenchmarks",
           "section": null
         },
         {
           "text": "DisjointSetsBenchmarks",
-          "line": 638,
+          "line": 640,
           "anchor": "disjointsetsbenchmarks",
           "section": null
         },
         {
           "text": "ExpiringSetImplementationBenchmarks",
-          "line": 660,
+          "line": 662,
           "anchor": "expiringsetimplementationbenchmarks",
           "section": null
         },
         {
           "text": "GenerationalArenaBenchmarks",
-          "line": 682,
+          "line": 684,
           "anchor": "generationalarenabenchmarks",
           "section": null
         },
         {
           "text": "GomokuSearchBenchmarks",
-          "line": 702,
+          "line": 704,
           "anchor": "gomokusearchbenchmarks",
           "section": null
         },
         {
           "text": "GraphRepresentationBenchmarks",
-          "line": 716,
+          "line": 718,
           "anchor": "graphrepresentationbenchmarks",
           "section": null
         },
         {
           "text": "GraphWalkBenchmarks",
-          "line": 733,
+          "line": 735,
           "anchor": "graphwalkbenchmarks",
           "section": null
         },
         {
           "text": "GridShortestPathBenchmarks",
-          "line": 752,
+          "line": 754,
           "anchor": "gridshortestpathbenchmarks",
           "section": null
         },
         {
           "text": "HammingMutationSearchBenchmarks",
-          "line": 766,
+          "line": 768,
           "anchor": "hammingmutationsearchbenchmarks",
           "section": null
         },
         {
           "text": "HammingValueDistanceBenchmarks",
-          "line": 780,
+          "line": 782,
           "anchor": "hammingvaluedistancebenchmarks",
           "section": null
         },
         {
           "text": "IntervalOverlapImplementationBenchmarks",
-          "line": 794,
+          "line": 796,
           "anchor": "intervaloverlapimplementationbenchmarks",
           "section": null
         },
         {
           "text": "IntervalOverlapUseBenchmarks",
-          "line": 816,
+          "line": 818,
           "anchor": "intervaloverlapusebenchmarks",
           "section": null
         },
         {
           "text": "KeyedDisjointSetsBenchmarks",
-          "line": 839,
+          "line": 841,
           "anchor": "keyeddisjointsetsbenchmarks",
           "section": null
         },
         {
           "text": "KruskalPartitionBenchmarks",
-          "line": 861,
+          "line": 863,
           "anchor": "kruskalpartitionbenchmarks",
           "section": null
         },
         {
           "text": "LabeledTransitionTreeBenchmarks",
-          "line": 879,
+          "line": 881,
           "anchor": "labeledtransitiontreebenchmarks",
           "section": null
         },
         {
           "text": "LfuCacheImplementationBenchmarks",
-          "line": 893,
+          "line": 895,
           "anchor": "lfucacheimplementationbenchmarks",
           "section": null
         },
         {
           "text": "LowestCommonAncestorBenchmarks",
-          "line": 911,
+          "line": 913,
           "anchor": "lowestcommonancestorbenchmarks",
           "section": null
         },
         {
           "text": "LowestCommonAncestorUseBenchmarks",
-          "line": 929,
+          "line": 931,
           "anchor": "lowestcommonancestorusebenchmarks",
           "section": null
         },
         {
           "text": "LruCacheImplementationBenchmarks",
-          "line": 947,
+          "line": 949,
           "anchor": "lrucacheimplementationbenchmarks",
           "section": null
         },
         {
           "text": "MaxXorSetInsertBenchmarks",
-          "line": 966,
+          "line": 968,
           "anchor": "maxxorsetinsertbenchmarks",
           "section": null
         },
         {
           "text": "MaxXorSetQueryBenchmarks",
-          "line": 982,
+          "line": 984,
           "anchor": "maxxorsetquerybenchmarks",
           "section": null
         },
         {
           "text": "MeldImplementationBenchmarks",
-          "line": 998,
+          "line": 1000,
           "anchor": "meldimplementationbenchmarks",
           "section": null
         },
         {
           "text": "MergeSortSequenceBenchmarks",
-          "line": 1018,
+          "line": 1020,
           "anchor": "mergesortsequencebenchmarks",
           "section": null
         },
         {
           "text": "MultiPatternImplementationBenchmarks",
-          "line": 1035,
+          "line": 1037,
           "anchor": "multipatternimplementationbenchmarks",
           "section": null
         },
         {
           "text": "MultiPatternUseBenchmarks",
-          "line": 1053,
+          "line": 1055,
           "anchor": "multipatternusebenchmarks",
           "section": null
         },
         {
           "text": "OrderStatisticImplementationBenchmarks",
-          "line": 1071,
+          "line": 1073,
           "anchor": "orderstatisticimplementationbenchmarks",
           "section": null
         },
         {
           "text": "OrderedSetImplementationBenchmarks",
-          "line": 1090,
+          "line": 1092,
           "anchor": "orderedsetimplementationbenchmarks",
           "section": null
         },
         {
           "text": "ParetoFrontierImplementationBenchmarks",
-          "line": 1117,
+          "line": 1119,
           "anchor": "paretofrontierimplementationbenchmarks",
           "section": null
         },
         {
           "text": "PointAddImplementationBenchmarks",
-          "line": 1131,
+          "line": 1133,
           "anchor": "pointaddimplementationbenchmarks",
           "section": null
         },
         {
           "text": "PointAddRectangleQueryBenchmarks",
-          "line": 1150,
+          "line": 1152,
           "anchor": "pointaddrectanglequerybenchmarks",
           "section": null
         },
         {
           "text": "PredecessorImplementationBenchmarks",
-          "line": 1169,
+          "line": 1171,
           "anchor": "predecessorimplementationbenchmarks",
           "section": null
         },
         {
           "text": "PredecessorUseBenchmarks",
-          "line": 1185,
+          "line": 1187,
           "anchor": "predecessorusebenchmarks",
           "section": null
         },
         {
           "text": "PrefixAccumulationBenchmarks",
-          "line": 1201,
+          "line": 1203,
           "anchor": "prefixaccumulationbenchmarks",
           "section": null
         },
         {
           "text": "PrefixMapImplementationBenchmarks",
-          "line": 1217,
+          "line": 1219,
           "anchor": "prefixmapimplementationbenchmarks",
           "section": null
         },
         {
           "text": "PropertyMapImplementationBenchmarks",
-          "line": 1236,
+          "line": 1238,
           "anchor": "propertymapimplementationbenchmarks",
           "section": null
         },
         {
           "text": "QueueImplementationBenchmarks",
-          "line": 1254,
+          "line": 1256,
           "anchor": "queueimplementationbenchmarks",
           "section": null
         },
         {
           "text": "RangeAddImplementationBenchmarks",
-          "line": 1277,
+          "line": 1279,
           "anchor": "rangeaddimplementationbenchmarks",
           "section": null
         },
         {
           "text": "RateLimitPolicyBenchmarks",
-          "line": 1296,
+          "line": 1298,
           "anchor": "ratelimitpolicybenchmarks",
           "section": null
         },
         {
           "text": "RectangleQueryImplementationBenchmarks",
-          "line": 1311,
+          "line": 1313,
           "anchor": "rectanglequeryimplementationbenchmarks",
           "section": null
         },
         {
           "text": "RectangleQueryUseBenchmarks",
-          "line": 1333,
+          "line": 1335,
           "anchor": "rectanglequeryusebenchmarks",
           "section": null
         },
         {
           "text": "ReduceOrderBenchmarks",
-          "line": 1355,
+          "line": 1357,
           "anchor": "reduceorderbenchmarks",
           "section": null
         },
         {
           "text": "RightToLeftBinaryTreeConstructionBenchmarks",
-          "line": 1373,
+          "line": 1375,
           "anchor": "righttoleftbinarytreeconstructionbenchmarks",
           "section": null
         },
         {
           "text": "RightToLeftBinaryTreeReverseInOrderBenchmarks",
-          "line": 1392,
+          "line": 1394,
           "anchor": "righttoleftbinarytreereverseinorderbenchmarks",
           "section": null
         },
         {
           "text": "RightToLeftBinaryTreeRightSideBenchmarks",
-          "line": 1411,
+          "line": 1413,
           "anchor": "righttoleftbinarytreerightsidebenchmarks",
           "section": null
         },
         {
           "text": "SkewedTreeFoldBenchmarks",
-          "line": 1431,
+          "line": 1433,
           "anchor": "skewedtreefoldbenchmarks",
           "section": null
         },
         {
           "text": "SlidingWindowLimiterBenchmarks",
-          "line": 1449,
+          "line": 1451,
           "anchor": "slidingwindowlimiterbenchmarks",
           "section": null
         },
         {
           "text": "SmallestFreeAllocatorBenchmarks",
-          "line": 1466,
+          "line": 1468,
           "anchor": "smallestfreeallocatorbenchmarks",
           "section": null
         },
         {
           "text": "SpatialCountImplementationBenchmarks",
-          "line": 1493,
+          "line": 1495,
           "anchor": "spatialcountimplementationbenchmarks",
           "section": null
         },
         {
           "text": "SpatialCountUseBenchmarks",
-          "line": 1513,
+          "line": 1515,
           "anchor": "spatialcountusebenchmarks",
           "section": null
         },
         {
           "text": "StackImplementationBenchmarks",
-          "line": 1533,
+          "line": 1535,
           "anchor": "stackimplementationbenchmarks",
           "section": null
         },
         {
           "text": "StateSpaceWalkBenchmarks",
-          "line": 1555,
+          "line": 1557,
           "anchor": "statespacewalkbenchmarks",
           "section": null
         },
         {
           "text": "VisitGuardBenchmarks",
-          "line": 1570,
+          "line": 1572,
           "anchor": "visitguardbenchmarks",
           "section": null
         },
         {
           "text": "WeightedRepresentationBenchmarks",
-          "line": 1588,
+          "line": 1590,
           "anchor": "weightedrepresentationbenchmarks",
           "section": null
         },
         {
           "text": "WindowAggregateImplementationBenchmarks",
-          "line": 1604,
+          "line": 1606,
           "anchor": "windowaggregateimplementationbenchmarks",
           "section": null
         },
         {
           "text": "XorMultisetBenchmarks",
-          "line": 1627,
+          "line": 1629,
           "anchor": "xormultisetbenchmarks",
           "section": null
         },
         {
           "text": "Declared measured configurations",
-          "line": 1643,
+          "line": 1645,
           "anchor": "declared-measured-configurations",
           "section": null
         }
@@ -3337,949 +3337,949 @@
         },
         {
           "text": "BinaryTreeOrderContractsConfigurations",
-          "line": 75,
+          "line": 77,
           "anchor": "binarytreeordercontractsconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 87,
+          "line": 89,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "BinaryTreeRepresentationConfigurations",
-          "line": 94,
+          "line": 96,
           "anchor": "binarytreerepresentationconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 106,
+          "line": 108,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "BitboardGameConfigurations",
-          "line": 123,
+          "line": 125,
           "anchor": "bitboardgameconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 135,
+          "line": 137,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "BitboardGameContractsConfigurations",
-          "line": 142,
+          "line": 144,
           "anchor": "bitboardgamecontractsconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 154,
+          "line": 156,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "BoundedDequeConfigurations",
-          "line": 161,
+          "line": 163,
           "anchor": "boundeddequeconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 173,
+          "line": 175,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "BoundedQueueConfigurations",
-          "line": 184,
+          "line": 186,
           "anchor": "boundedqueueconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 196,
+          "line": 198,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "BufferCapacityConfigurations",
-          "line": 206,
+          "line": 208,
           "anchor": "buffercapacityconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 218,
+          "line": 220,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "CommonPrefixConfigurations",
-          "line": 225,
+          "line": 227,
           "anchor": "commonprefixconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 237,
+          "line": 239,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "CompleteTreeHeapConfigurations",
-          "line": 247,
+          "line": 249,
           "anchor": "completetreeheapconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 259,
+          "line": 261,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "ConnectFourSearchConfigurations",
-          "line": 278,
+          "line": 280,
           "anchor": "connectfoursearchconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 290,
+          "line": 292,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "ConnectedComponentsOrderConfigurations",
-          "line": 299,
+          "line": 301,
           "anchor": "connectedcomponentsorderconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 311,
+          "line": 313,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "ContiguousAllocatorConfigurations",
-          "line": 318,
+          "line": 320,
           "anchor": "contiguousallocatorconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 330,
+          "line": 332,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "CursorSequenceConfigurations",
-          "line": 340,
+          "line": 342,
           "anchor": "cursorsequenceconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 352,
+          "line": 354,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "Not built",
-          "line": 360,
+          "line": 362,
           "anchor": "not-built",
           "section": null
         },
         {
           "text": "DagSuccessorContractsConfigurations",
-          "line": 366,
+          "line": 368,
           "anchor": "dagsuccessorcontractsconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 378,
+          "line": 380,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "DeadlineQueueConfigurations",
-          "line": 388,
+          "line": 390,
           "anchor": "deadlinequeueconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 400,
+          "line": 402,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "DecreaseKeyFrontierConfigurations",
-          "line": 412,
+          "line": 414,
           "anchor": "decreasekeyfrontierconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 424,
+          "line": 426,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "DequeConfigurations",
-          "line": 434,
+          "line": 436,
           "anchor": "dequeconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 446,
+          "line": 448,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "DisjointSetsConfigurations",
-          "line": 459,
+          "line": 461,
           "anchor": "disjointsetsconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 471,
+          "line": 473,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "ExpiringSetConfigurations",
-          "line": 486,
+          "line": 488,
           "anchor": "expiringsetconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 498,
+          "line": 500,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "FoldMaintenanceConfigurations",
-          "line": 513,
+          "line": 515,
           "anchor": "foldmaintenanceconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 525,
+          "line": 527,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "FoldTierConfigurations",
-          "line": 537,
+          "line": 539,
           "anchor": "foldtierconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 549,
+          "line": 551,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "GenerationalArenaConfigurations",
-          "line": 557,
+          "line": 559,
           "anchor": "generationalarenaconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 569,
+          "line": 571,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "Not built",
-          "line": 582,
+          "line": 584,
           "anchor": "not-built",
           "section": null
         },
         {
           "text": "GomokuSearchConfigurations",
-          "line": 588,
+          "line": 590,
           "anchor": "gomokusearchconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 600,
+          "line": 602,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "GridShortestPathConfigurations",
-          "line": 607,
+          "line": 609,
           "anchor": "gridshortestpathconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 619,
+          "line": 621,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "HammingMutationSearchConfigurations",
-          "line": 626,
+          "line": 628,
           "anchor": "hammingmutationsearchconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 638,
+          "line": 640,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "HammingValueDistanceConfigurations",
-          "line": 645,
+          "line": 647,
           "anchor": "hammingvaluedistanceconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 657,
+          "line": 659,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "HeapSiftConfigurations",
-          "line": 664,
+          "line": 666,
           "anchor": "heapsiftconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 676,
+          "line": 678,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "IndexedPriorityQueueConfigurations",
-          "line": 687,
+          "line": 689,
           "anchor": "indexedpriorityqueueconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 699,
+          "line": 701,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "IntervalOverlapConfigurations",
-          "line": 714,
+          "line": 716,
           "anchor": "intervaloverlapconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 726,
+          "line": 728,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "KeyedDisjointSetsConfigurations",
-          "line": 741,
+          "line": 743,
           "anchor": "keyeddisjointsetsconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 753,
+          "line": 755,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "KruskalPartitionConfigurations",
-          "line": 768,
+          "line": 770,
           "anchor": "kruskalpartitionconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 780,
+          "line": 782,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "LabeledTransitionTreeConfigurations",
-          "line": 791,
+          "line": 793,
           "anchor": "labeledtransitiontreeconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 803,
+          "line": 805,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "LfuCacheConfigurations",
-          "line": 810,
+          "line": 812,
           "anchor": "lfucacheconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 822,
+          "line": 824,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "LowestCommonAncestorConfigurations",
-          "line": 832,
+          "line": 834,
           "anchor": "lowestcommonancestorconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 844,
+          "line": 846,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "LruCacheConfigurations",
-          "line": 855,
+          "line": 857,
           "anchor": "lrucacheconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 867,
+          "line": 869,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "MaxXorSetConfigurations",
-          "line": 878,
+          "line": 880,
           "anchor": "maxxorsetconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 890,
+          "line": 892,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "MeldImplementationConfigurations",
-          "line": 899,
+          "line": 901,
           "anchor": "meldimplementationconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 911,
+          "line": 913,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "MeldablePriorityQueueConfigurations",
-          "line": 924,
+          "line": 926,
           "anchor": "meldablepriorityqueueconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 936,
+          "line": 938,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "MergeSortSequenceConfigurations",
-          "line": 957,
+          "line": 959,
           "anchor": "mergesortsequenceconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 969,
+          "line": 971,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "MultiPatternMatcherConfigurations",
-          "line": 979,
+          "line": 981,
           "anchor": "multipatternmatcherconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 991,
+          "line": 993,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "MutableSequenceConfigurations",
-          "line": 1002,
+          "line": 1004,
           "anchor": "mutablesequenceconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1014,
+          "line": 1016,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "OrderStatisticSetConfigurations",
-          "line": 1023,
+          "line": 1025,
           "anchor": "orderstatisticsetconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1035,
+          "line": 1037,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "Not built",
-          "line": 1047,
+          "line": 1049,
           "anchor": "not-built",
           "section": null
         },
         {
           "text": "OrderedSetConfigurations",
-          "line": 1053,
+          "line": 1055,
           "anchor": "orderedsetconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1065,
+          "line": 1067,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "Not built",
-          "line": 1084,
+          "line": 1086,
           "anchor": "not-built",
           "section": null
         },
         {
           "text": "ParetoFrontierConfigurations",
-          "line": 1092,
+          "line": 1094,
           "anchor": "paretofrontierconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1104,
+          "line": 1106,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "PointAddRangeQueryConfigurations",
-          "line": 1111,
+          "line": 1113,
           "anchor": "pointaddrangequeryconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1123,
+          "line": 1125,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "PointAddRectangleQueryConfigurations",
-          "line": 1135,
+          "line": 1137,
           "anchor": "pointaddrectanglequeryconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1147,
+          "line": 1149,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "PointRectangleCountsConfigurations",
-          "line": 1159,
+          "line": 1161,
           "anchor": "pointrectanglecountsconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1171,
+          "line": 1173,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "PredecessorsConfigurations",
-          "line": 1184,
+          "line": 1186,
           "anchor": "predecessorsconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1196,
+          "line": 1198,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "PrefixAccumulationConfigurations",
-          "line": 1205,
+          "line": 1207,
           "anchor": "prefixaccumulationconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1217,
+          "line": 1219,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "PrefixMapConfigurations",
-          "line": 1226,
+          "line": 1228,
           "anchor": "prefixmapconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1238,
+          "line": 1240,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "PriorityQueueConfigurations",
-          "line": 1250,
+          "line": 1252,
           "anchor": "priorityqueueconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1262,
+          "line": 1264,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "PropertyMapConfigurations",
-          "line": 1292,
+          "line": 1294,
           "anchor": "propertymapconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1304,
+          "line": 1306,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "QueueConfigurations",
-          "line": 1315,
+          "line": 1317,
           "anchor": "queueconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1327,
+          "line": 1329,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "RangeAddRangeQueryConfigurations",
-          "line": 1343,
+          "line": 1345,
           "anchor": "rangeaddrangequeryconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1355,
+          "line": 1357,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "RateLimitPolicyConfigurations",
-          "line": 1367,
+          "line": 1369,
           "anchor": "ratelimitpolicyconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1379,
+          "line": 1381,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "RectangleQueryConfigurations",
-          "line": 1387,
+          "line": 1389,
           "anchor": "rectanglequeryconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1399,
+          "line": 1401,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "ReduceOrderConfigurations",
-          "line": 1414,
+          "line": 1416,
           "anchor": "reduceorderconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1426,
+          "line": 1428,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "RetrogradeAnalysisConfigurations",
-          "line": 1433,
+          "line": 1435,
           "anchor": "retrogradeanalysisconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1445,
+          "line": 1447,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "RightToLeftBinaryTreeConstructionConfigurations",
-          "line": 1452,
+          "line": 1454,
           "anchor": "righttoleftbinarytreeconstructionconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1464,
+          "line": 1466,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "RightToLeftBinaryTreeContractsConfigurations",
-          "line": 1475,
+          "line": 1477,
           "anchor": "righttoleftbinarytreecontractsconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1487,
+          "line": 1489,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "RightToLeftBinaryTreeReadingsConfigurations",
-          "line": 1498,
+          "line": 1500,
           "anchor": "righttoleftbinarytreereadingsconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1510,
+          "line": 1512,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "ShortestPathHeuristicConfigurations",
-          "line": 1522,
+          "line": 1524,
           "anchor": "shortestpathheuristicconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1534,
+          "line": 1536,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "SlidingWindowLimiterConfigurations",
-          "line": 1541,
+          "line": 1543,
           "anchor": "slidingwindowlimiterconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1553,
+          "line": 1555,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "SmallestFreeAllocatorConfigurations",
-          "line": 1563,
+          "line": 1565,
           "anchor": "smallestfreeallocatorconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1575,
+          "line": 1577,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "StackConfigurations",
-          "line": 1594,
+          "line": 1596,
           "anchor": "stackconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1606,
+          "line": 1608,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "StateSpaceWalkConfigurations",
-          "line": 1621,
+          "line": 1623,
           "anchor": "statespacewalkconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1633,
+          "line": 1635,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "SubstringIndexBenchmarkConfigurations",
-          "line": 1642,
+          "line": 1644,
           "anchor": "substringindexbenchmarkconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1654,
+          "line": 1656,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "SubstringIndexConfigurations",
-          "line": 1663,
+          "line": 1665,
           "anchor": "substringindexconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1675,
+          "line": 1677,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "TreeFoldEvaluationConfigurations",
-          "line": 1684,
+          "line": 1686,
           "anchor": "treefoldevaluationconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1696,
+          "line": 1698,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "TreeSuccessorContractsConfigurations",
-          "line": 1703,
+          "line": 1705,
           "anchor": "treesuccessorcontractsconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1715,
+          "line": 1717,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "TrieKeyConfigurations",
-          "line": 1731,
+          "line": 1733,
           "anchor": "triekeyconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1743,
+          "line": 1745,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "UnweightedRepresentationConfigurations",
-          "line": 1754,
+          "line": 1756,
           "anchor": "unweightedrepresentationconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1766,
+          "line": 1768,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "VisitGuardConfigurations",
-          "line": 1776,
+          "line": 1778,
           "anchor": "visitguardconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1788,
+          "line": 1790,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "WeightedRepresentationConfigurations",
-          "line": 1795,
+          "line": 1797,
           "anchor": "weightedrepresentationconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1807,
+          "line": 1809,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "WeightedSuccessorsConfigurations",
-          "line": 1816,
+          "line": 1818,
           "anchor": "weightedsuccessorsconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1828,
+          "line": 1830,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "WindowAggregateConfigurations",
-          "line": 1835,
+          "line": 1837,
           "anchor": "windowaggregateconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1847,
+          "line": 1849,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "XorMultisetConfigurations",
-          "line": 1860,
+          "line": 1862,
           "anchor": "xormultisetconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1872,
+          "line": 1874,
           "anchor": "configurations",
           "section": null
         }
@@ -4378,6 +4378,86 @@
       "headings": []
     },
     {
+      "path": "DSAExperimentation.Learning/Generated/Derivations/BinaryTreeFolds.md",
+      "role": "From a fold over any graph to the program one writes by hand",
+      "purpose": "each written-out fold of a binary tree, step by step from the general fold",
+      "headings": [
+        {
+          "text": "Size",
+          "line": 27,
+          "anchor": "size",
+          "section": null
+        },
+        {
+          "text": "Height",
+          "line": 57,
+          "anchor": "height",
+          "section": null
+        },
+        {
+          "text": "HeightAndSize",
+          "line": 87,
+          "anchor": "heightandsize",
+          "section": null
+        },
+        {
+          "text": "NearestLeaf",
+          "line": 120,
+          "anchor": "nearestleaf",
+          "section": null
+        },
+        {
+          "text": "LongestPath",
+          "line": 160,
+          "anchor": "longestpath",
+          "section": null
+        },
+        {
+          "text": "GreatestSum",
+          "line": 193,
+          "anchor": "greatestsum",
+          "section": null
+        }
+      ]
+    },
+    {
+      "path": "DSAExperimentation.Learning/Generated/Derivations/WalksAlongALine.md",
+      "role": "From the walks of any graph to a loop with two variables",
+      "purpose": "each written-out sum over the walks along a line, step by step from the general recurrence",
+      "headings": [
+        {
+          "text": "\u0060ShortStepWalks.ReachingTwo\u0060",
+          "line": 33,
+          "anchor": "shortstepwalksreachingtwo",
+          "section": null
+        },
+        {
+          "text": "\u0060ShortStepWalks.ReachingThree\u0060",
+          "line": 45,
+          "anchor": "shortstepwalksreachingthree",
+          "section": null
+        },
+        {
+          "text": "\u0060WrittenOutWalks.WaysInStepsOfUpToTwo\u0060",
+          "line": 58,
+          "anchor": "writtenoutwalkswaysinstepsofuptotwo",
+          "section": null
+        },
+        {
+          "text": "\u0060WrittenOutWalks.WaysInStepsOfUpToThree\u0060",
+          "line": 85,
+          "anchor": "writtenoutwalkswaysinstepsofuptothree",
+          "section": null
+        },
+        {
+          "text": "\u0060WrittenOutWalks.GreatestSumWithoutNeighbors\u0060",
+          "line": 113,
+          "anchor": "writtenoutwalksgreatestsumwithoutneighbors",
+          "section": null
+        }
+      ]
+    },
+    {
       "path": "DSAExperimentation.Learning/Generated/knowledge-model.json",
       "role": "Machine-readable knowledge model",
       "purpose": "concepts, relationships, specializations and invariant assurances for external tools",
@@ -4396,31 +4476,31 @@
         },
         {
           "text": "Quick routes",
-          "line": 35,
+          "line": 37,
           "anchor": "quick-routes",
           "section": null
         },
         {
           "text": "Regeneration commands",
-          "line": 49,
+          "line": 52,
           "anchor": "regeneration-commands",
           "section": null
         },
         {
           "text": "Code and test entry points",
-          "line": 60,
+          "line": 63,
           "anchor": "code-and-test-entry-points",
           "section": null
         },
         {
           "text": "Authority",
-          "line": 75,
+          "line": 78,
           "anchor": "authority",
           "section": null
         },
         {
           "text": "Citation and navigation rules",
-          "line": 84,
+          "line": 87,
           "anchor": "citation-and-navigation-rules",
           "section": null
         }
@@ -5025,7 +5105,7 @@
       "path": "ARCHITECTURE-INVENTORY.md",
       "role": "Inventory",
       "text": "13.3 Relations folders and types",
-      "line": 151,
+      "line": 152,
       "anchor": "133-relations-folders-and-types"
     },
     {
@@ -5033,7 +5113,7 @@
       "path": "ARCHITECTURE-INVENTORY.md",
       "role": "Inventory",
       "text": "13.3 Domain folders and types",
-      "line": 289,
+      "line": 293,
       "anchor": "133-domain-folders-and-types"
     },
     {
@@ -5601,7 +5681,7 @@
       "path": "ARCHITECTURE-INVENTORY.md",
       "role": "Inventory",
       "text": "17.6 Domain models",
-      "line": 344,
+      "line": 348,
       "anchor": "176-domain-models"
     },
     {
@@ -6049,7 +6129,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "21.4 The concept index",
-      "line": 2356,
+      "line": 2361,
       "anchor": "214-the-concept-index"
     },
     {
@@ -6057,7 +6137,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "21.5 Correctness and measurement integrity",
-      "line": 2499,
+      "line": 2504,
       "anchor": "215-correctness-and-measurement-integrity"
     },
     {
@@ -6065,7 +6145,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "21.6 The order of work",
-      "line": 2591,
+      "line": 2596,
       "anchor": "216-the-order-of-work"
     },
     {
@@ -6073,7 +6153,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "21.7 Studying with the repository",
-      "line": 2629,
+      "line": 2634,
       "anchor": "217-studying-with-the-repository"
     },
     {
@@ -6081,7 +6161,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "21.8 Purpose beyond LeetCode: languages and replacement",
-      "line": 2762,
+      "line": 2767,
       "anchor": "218-purpose-beyond-leetcode-languages-and-replacement"
     },
     {
@@ -6089,7 +6169,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "21.9 Standing rules revised for the redesign",
-      "line": 2875,
+      "line": 2880,
       "anchor": "219-standing-rules-revised-for-the-redesign"
     },
     {
@@ -6097,7 +6177,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "21.10 Strategy surfaces and the specialization frontier (owner, 2026-12-08)",
-      "line": 2918,
+      "line": 2923,
       "anchor": "2110-strategy-surfaces-and-the-specialization-frontier-owner-2026-12-08"
     },
     {
@@ -6105,7 +6185,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "21.11 What the repository knows, and in what form (owner, 2026-12-08)",
-      "line": 3049,
+      "line": 3054,
       "anchor": "2111-what-the-repository-knows-and-in-what-form-owner-2026-12-08"
     },
     {
@@ -6121,7 +6201,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "21.12 What the frontier measurements say (2026-12-08)",
-      "line": 3074,
+      "line": 3079,
       "anchor": "2112-what-the-frontier-measurements-say-2026-12-08"
     },
     {
@@ -6137,7 +6217,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "21.13 What the later measurements add (runs 9 to 18, 2026-12-09)",
-      "line": 3078,
+      "line": 3083,
       "anchor": "2113-what-the-later-measurements-add-runs-9-to-18-2026-12-09"
     },
     {
@@ -6153,7 +6233,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "21.14 Exact contracts, valid compositions and the standing of the measurements (the review of 2026-12-09)",
-      "line": 3082,
+      "line": 3087,
       "anchor": "2114-exact-contracts-valid-compositions-and-the-standing-of-the-measurements-the-review-of-2026-12-09"
     },
     {
@@ -6161,7 +6241,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "21.15 Coverage, lifecycle stages and the intermediate rungs (the review of 2026-12-09)",
-      "line": 3110,
+      "line": 3115,
       "anchor": "2115-coverage-lifecycle-stages-and-the-intermediate-rungs-the-review-of-2026-12-09"
     },
     {
@@ -6177,7 +6257,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "21.16 What reproduction says (run 30, 2026-12-10)",
-      "line": 3179,
+      "line": 3184,
       "anchor": "2116-what-reproduction-says-run-30-2026-12-10"
     },
     {
@@ -6193,7 +6273,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "21.17 What the rungs and the use-only twins say (run 31, 2026-12-10)",
-      "line": 3183,
+      "line": 3188,
       "anchor": "2117-what-the-rungs-and-the-use-only-twins-say-run-31-2026-12-10"
     },
     {
@@ -6209,7 +6289,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "21.18 What the border twins say (run 32, 2026-12-10)",
-      "line": 3187,
+      "line": 3192,
       "anchor": "2118-what-the-border-twins-say-run-32-2026-12-10"
     },
     {
@@ -6225,7 +6305,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "21.19 What the structures hold (retained size, 2026-12-10)",
-      "line": 3191,
+      "line": 3196,
       "anchor": "2119-what-the-structures-hold-retained-size-2026-12-10"
     },
     {
@@ -6241,7 +6321,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "21.20 Where a bound lives, and the open rows read again (runs 33 and 34, 2026-12-10)",
-      "line": 3195,
+      "line": 3200,
       "anchor": "2120-where-a-bound-lives-and-the-open-rows-read-again-runs-33-and-34-2026-12-10"
     },
     {
@@ -6257,7 +6337,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "21.21 The window over stacks, and what one call reaches (run 35 and the first peak readings, 2026-12-14)",
-      "line": 3199,
+      "line": 3204,
       "anchor": "2121-the-window-over-stacks-and-what-one-call-reaches-run-35-and-the-first-peak-readings-2026-12-14"
     },
     {
@@ -6273,7 +6353,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "21.22 The open rows in a third session (run 36, 2026-12-15)",
-      "line": 3203,
+      "line": 3208,
       "anchor": "2122-the-open-rows-in-a-third-session-run-36-2026-12-15"
     },
     {
@@ -6289,7 +6369,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "21.23 Generated-code inspection of the right-to-left readings and the representation matrix (2026-12-19)",
-      "line": 3207,
+      "line": 3212,
       "anchor": "2123-generated-code-inspection-of-the-right-to-left-readings-and-the-representation-matrix-2026-12-19"
     },
     {
@@ -6305,7 +6385,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "21.24 Generated-code inspection of the right-to-left construction arms, the window storages and the composed caches (2026-12-19)",
-      "line": 3211,
+      "line": 3216,
       "anchor": "2124-generated-code-inspection-of-the-right-to-left-construction-arms-the-window-storages-and-the-composed-caches-2026-12-19"
     }
   ],
@@ -9901,6 +9981,10 @@
     {
       "topic": "what a library type is built from, or what can take its place",
       "route": "[the library](DSAExperimentation.Learning/Generated/Library/README.md)"
+    },
+    {
+      "topic": "how a program one writes by hand follows from the general one",
+      "route": "[folds of a binary tree](DSAExperimentation.Learning/Generated/Derivations/BinaryTreeFolds.md) and [walks along a line](DSAExperimentation.Learning/Generated/Derivations/WalksAlongALine.md)"
     },
     {
       "topic": "machine-readable graph and concepts",

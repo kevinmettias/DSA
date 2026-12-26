@@ -40,11 +40,13 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### IsOverlappingByClosedFormAxisIntervals
 
 - applies [Geometric computation](../Concepts/GeometricComputation.md) / Axis-interval overlap check
+- made: by hand
 - verdicts: judged 97, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
 
 ### IsOverlappingByUnitGridIntersectionScan
 
 - applies no curated concept
+- made: by hand
 - roles: Restricted
 - verdicts: judged 91, differential 0, execution only 0, not applicable 6, skipped 3, failed 0
 - domain: DSAExperimentation.LeetCode.Solutions.RectangleOverlap.RectangleOverlapDomain

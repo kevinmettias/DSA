@@ -38,11 +38,16 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### LetterCombinationsByBacktracking
 
 - applies [Backtracking search](../Concepts/BacktrackingSearch.md) / Every solution
+- made: from a general computation
+  - [`Backtrack.TrySearch`](../Library/ProblemsByComputation.md#backtracktrysearch) with `BacktrackingSteps<·, ·>` as `TRules`
+  - [`Keypad<·>`](../Library/ProblemsByComputation.md#keypad) with `E161Keypad` as `TLayout`
 - verdicts: judged 75, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
 
 ### LetterCombinationsByIterativeExpansion
 
 - applies no curated concept
+- made: from a general computation
+  - [`Keypad<·>`](../Library/ProblemsByComputation.md#keypad) with `E161Keypad` as `TLayout`
 - verdicts: judged 75, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
 
 ## Required concepts

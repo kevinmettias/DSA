@@ -39,11 +39,16 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### ShortestSubarrayByBruteForcePrefixScan
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 112, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
 
 ### ShortestSubarrayByMonotonicDeque
 
 - applies [Candidate dominance](../Concepts/CandidateDominance.md) / Window minimum
+- made: from a general computation
+  - [`MonotonicDeque<·, ·>`](../Library/ProblemsByComputation.md#monotonicdeque-) with `MinWindowOrder<·>` as `TOrder`
+- one part away, in `MonotonicDeque<·, ·>`:
+  - `MaxWindowOrder<·>` as `TOrder` makes [Constrained Subsequence Sum](../Problems/constrained-subsequence-sum.md), [Jump Game VI](../Problems/jump-game-vi.md), [Max Value of Equation](../Problems/max-value-of-equation.md), [Maximum Number of Robots Within Budget](../Problems/maximum-number-of-robots-within-budget.md), [Maximum Sum of M Non-Overlapping Subarrays I](../Problems/maximum-sum-of-m-non-overlapping-subarrays-i.md), [Maximum Sum of M Non-Overlapping Subarrays II](../Problems/maximum-sum-of-m-non-overlapping-subarrays-ii.md) and 1 more
 - verdicts: judged 112, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
 
 ## Required concepts

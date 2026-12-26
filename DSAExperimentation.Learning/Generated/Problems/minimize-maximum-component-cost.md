@@ -43,11 +43,15 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### MinCostByKruskalMst
 
 - applies no curated concept
+- made: from a general computation
+  - [`MinimumSpanningTree.Kruskal`](../Library/ProblemsByComputation.md#minimumspanningtreekruskal) with `WeightedAdjacencyTopology<·>` as `TTopology`, `ListEdges<·, ·>` as `TEdges`
+    - which is [`MinimumSpanningTree.KruskalCore`](../Library/ProblemsByComputation.md#minimumspanningtreekruskalcore) with `StaticWeightedSuccessors<·, ·, ·, ·>` as `TWeighted`
 - verdicts: judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### MinCostByUnionFind
 
 - applies [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
+- made: by hand
 - verdicts: judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

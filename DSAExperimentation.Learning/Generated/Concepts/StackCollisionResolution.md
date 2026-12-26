@@ -80,11 +80,11 @@ strategies whose code reaches it, or both.
 
 - **[Asteroid Collision](../Problems/asteroid-collision.md)** (`asteroid-collision`)
   - constraints: 2 <= asteroids.length <= 10^4; -1000 <= asteroids[i] <= 1000; asteroids[i] != 0
-  - `SimulateByStackPass` [no role] — judged 115, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+  - `SimulateByStackPass` [with the library] — judged 115, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 - **[Robot Collisions](../Problems/robot-collisions.md)** (`robot-collisions`)
   - constraints: 1 <= positions.length == healths.length == directions.length == n <= 10^5; 1 <= positions[i], healths[i] <= 10^9; directions[i] == 'L' or directions[i] == 'R'; All values in positions are distinct
-  - `SurvivorHealthsByStackSimulation` [no role] — judged 132, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `SurvivorHealthsByStackSimulation` [with the library] — judged 132, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Proposed applications
 

@@ -37,11 +37,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### LexicalOrderByDepthFirstDigitTree
 
 - applies [Frontier exploration](../Concepts/FrontierExploration.md) / Depth order
+- made: with the library
+- uses: `DepthFirstSearch`
 - verdicts: judged 37, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### LexicalOrderByStringSort
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 37, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

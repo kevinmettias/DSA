@@ -39,11 +39,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### MaxSumByMergeSort
 
 - applies [Comparison sorting](../Concepts/ComparisonSorting.md) / Sorted stride selection
+- made: with the library
+  - [`MergeSort.Sort`](../Library/ProblemsByComputation.md#mergesortsort) with `ArrayIndexedSequence<·>` as `TSequence`
 - verdicts: judged 102, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
 
 ### MaxSumByRepeatedSmallestPairScan
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 102, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
 
 ## Required concepts

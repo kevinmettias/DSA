@@ -39,11 +39,15 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### MinCostConnectPointsByDensePrim
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 103, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### MinCostConnectPointsByKruskalMst
 
 - applies [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
+- made: from a general computation
+  - [`MinimumSpanningTree.Kruskal`](../Library/ProblemsByComputation.md#minimumspanningtreekruskal) with `WeightedAdjacencyTopology<·>` as `TTopology`, `ListEdges<·, ·>` as `TEdges`
+    - which is [`MinimumSpanningTree.KruskalCore`](../Library/ProblemsByComputation.md#minimumspanningtreekruskalcore) with `StaticWeightedSuccessors<·, ·, ·, ·>` as `TWeighted`
 - verdicts: judged 103, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

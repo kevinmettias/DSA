@@ -41,11 +41,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### SortSentenceByMergeSort
 
 - applies no curated concept
+- made: with the library
+  - [`MergeSort.Sort`](../Library/ProblemsByComputation.md#mergesortsort) with `ArrayIndexedSequence<·>` as `TSequence`
 - verdicts: judged 65, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
 
 ### SortSentenceByPositionScan
 
 - applies [Character-sequence scanning](../Concepts/CharacterSequenceScanning.md) / Position-suffix ordering
+- made: by hand
 - verdicts: judged 65, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
 
 ## Required concepts

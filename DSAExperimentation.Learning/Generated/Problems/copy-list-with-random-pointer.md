@@ -39,6 +39,8 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CopyByHashMapMemo
 
 - applies [Linked-list traversal](../Concepts/LinkedListTraversal.md) / Interleaved random-pointer clone
+- made: with the library
+- uses: `HashMap<·, ·>`
 - verdicts: judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

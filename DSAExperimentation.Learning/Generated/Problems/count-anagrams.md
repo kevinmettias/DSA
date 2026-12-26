@@ -39,11 +39,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CountAnagramsByBruteForce
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### CountAnagramsByModularFactorial
 
 - applies [Bounded integer arithmetic](../Concepts/BoundedIntegerArithmetic.md) / Multinomial frequency signature
+- made: from a general computation
+  - [`FactorialTable<·>`](../Library/ProblemsByComputation.md#factorialtable) with `LeetCodeModulus` as `TModulus`
 - verdicts: judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

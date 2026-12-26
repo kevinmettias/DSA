@@ -40,11 +40,15 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### RelativeSortByHashMapMergeSort
 
 - applies [Comparison sorting](../Concepts/ComparisonSorting.md) / Custom-order ranking
+- made: with the library
+  - [`MergeSort.Sort`](../Library/ProblemsByComputation.md#mergesortsort) with `ArrayIndexedSequence<·>` as `TSequence`
+- also uses: `HashMap<·, ·>`
 - verdicts: judged 127, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
 
 ### RelativeSortByLinearScanComparer
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 127, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
 
 ## Required concepts

@@ -239,143 +239,143 @@ strategies whose code reaches it, or both.
 
 - **[Design an Ordered Stream](../Problems/design-an-ordered-stream.md)** (`design-an-ordered-stream`)
   - constraints: 1 <= n <= 1000; 1 <= id <= n; value.length == 5; value consists only of lowercase letters.; Each call to insert will have a unique id.; Exactly n calls will be made to insert.
-  - `CreateByDynamicArrayBacked` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CreateByDynamicArrayBacked` [with the library] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Longest Uploaded Prefix](../Problems/longest-uploaded-prefix.md)** (`longest-uploaded-prefix`)
   - constraints: 1 <= n <= 10^5; 1 <= video <= n; All values of video are distinct.; At most 2 * 10^5 calls in total will be made to upload and longest.; At least one call will be made to longest.
-  - `CreateBySetFrontier` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CreateBySetFrontier` [with the library] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Consecutive runs
 
 - **[Longest Consecutive Sequence](../Problems/longest-consecutive-sequence.md)** (`longest-consecutive-sequence`)
   - constraints: 0 <= nums.length <= 10^5; -10^9 <= nums[i] <= 10^9
-  - `LongestConsecutiveBySortedScan` [no role] — judged 121, differential 0, execution only 0, not applicable 0, skipped 12, failed 0
+  - `LongestConsecutiveBySortedScan` [by hand] — judged 121, differential 0, execution only 0, not applicable 0, skipped 12, failed 0
 
 ### Eviction order
 
 - **[LFU Cache](../Problems/lfu-cache.md)** (`lfu-cache`)
   - constraints: 1 <= capacity <= 10^4; 0 <= key <= 10^5; 0 <= value <= 10^9; At most 2 * 10^5 calls will be made to get and put.
-  - `CreateByLfuCachePrimitive` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CreateByLfuCachePrimitive` [with the library] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[LRU Cache](../Problems/lru-cache.md)** (`lru-cache`)
   - constraints: 1 <= capacity <= 3000; 0 <= key <= 10^4; 0 <= value <= 10^5; At most 2 * 10^5 calls will be made to get and put.
-  - `CreateByLruCachePrimitive` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CreateByLruCachePrimitive` [with the library] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Indexed capacity scan
 
 - **[Fruits Into Baskets II](../Problems/fruits-into-baskets-ii.md)** (`fruits-into-baskets-ii`)
   - constraints: n == fruits.length == baskets.length; 1 <= n <= 100; 1 <= fruits[i], baskets[i] <= 1000
-  - `CountUnplacedByBruteForce` [no role] — judged 98, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CountUnplacedByBruteForce` [by hand] — judged 98, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Nearest value
 
 - **[Closest Nodes Queries in a Binary Search Tree](../Problems/closest-nodes-queries-in-a-binary-search-tree.md)** (`closest-nodes-queries-in-a-binary-search-tree`)
   - constraints: The number of nodes in the tree is in the range [2, 10^5].; 1 <= Node.val <= 10^6; n == queries.length; 1 <= n <= 10^5; 1 <= queries[i] <= 10^6
-  - `ClosestNodesByInOrderBinarySearch` [no role] — judged 28, differential 0, execution only 0, not applicable 0, skipped 36, failed 0
+  - `ClosestNodesByInOrderBinarySearch` [from a general computation] — judged 28, differential 0, execution only 0, not applicable 0, skipped 36, failed 0
 
 - **[Closest Room](../Problems/closest-room.md)** (`closest-room`)
   - constraints: n == rooms.length; 1 <= n <= 10^5; k == queries.length; 1 <= k <= 10^4; 1 <= roomIdi, preferredj <= 10^7; 1 <= sizei, minSizej <= 10^7
-  - `FindClosestRoomsBySortedSweep` [no role] — judged 211, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `FindClosestRoomsBySortedSweep` [from a general computation] — judged 211, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Count Integers in Intervals](../Problems/count-integers-in-intervals.md)** (`count-integers-in-intervals`)
   - constraints: 1 <= left <= right <= 10^9; At most 10^5 calls in total will be made to add and count.; At least one call will be made to count.
-  - `CreateByIntervalSetMerge` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CreateByIntervalSetMerge` [with the library] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Data Stream as Disjoint Intervals](../Problems/data-stream-as-disjoint-intervals.md)** (`data-stream-as-disjoint-intervals`)
   - constraints: 0 <= value <= 10^4; At most 3 * 10^4 calls will be made to addNum and getIntervals.; At most 10^2 calls will be made to getIntervals.
-  - `CreateByIntervalSetMerge` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CreateByIntervalSetMerge` [with the library] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Exam Room](../Problems/exam-room.md)** (`exam-room`)
   - constraints: 1 <= n <= 10^9; It is guaranteed that there is a student sitting at seat p.; At most 10^4 calls will be made to seat and leave.
-  - `CreateByBinarySearchDynamicArray` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CreateByBinarySearchDynamicArray` [from a general computation] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Find Servers That Handled Most Number of Requests](../Problems/find-servers-that-handled-most-number-of-requests.md)** (`find-servers-that-handled-most-number-of-requests`)
   - constraints: 1 <= k <= 10^5; 1 <= arrival.length, load.length <= 10^5; arrival.length == load.length; 1 <= arrival[i], load[i] <= 10^9; arrival is strictly increasing.
-  - `BusiestServersByFenwickCeilingAndHeap` [no role] — judged 170, differential 0, execution only 0, not applicable 0, skipped 7, failed 0
+  - `BusiestServersByFenwickCeilingAndHeap` [from a general computation] — judged 170, differential 0, execution only 0, not applicable 0, skipped 7, failed 0
 
 - **[Implement Router](../Problems/implement-router.md)** (`implement-router`)
   - constraints: 2 <= memoryLimit <= 10^5; 1 <= source, destination <= 2 * 10^5; 1 <= timestamp <= 10^9; 1 <= startTime <= endTime <= 10^9; At most 10^5 calls will be made to addPacket, forwardPacket, and getCount methods altogether.; queries for addPacket will be made in non-decreasing order of timestamp.
-  - `CreateByBinarySearchIndex` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CreateByBinarySearchIndex` [from a general computation] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Insert Interval](../Problems/insert-interval.md)** (`insert-interval`)
   - constraints: 0 <= intervals.length <= 10^4; intervals[i].length == 2; 0 <= starti <= endi <= 10^5; intervals is sorted by starti in ascending order.; newInterval.length == 2; 0 <= start <= end <= 10^5
-  - `InsertByIntervalSet` [no role] — judged 166, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `InsertByIntervalSet` [with the library] — judged 166, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Max Sum of Rectangle No Larger Than K](../Problems/max-sum-of-rectangle-no-larger-than-k.md)** (`max-sum-of-rectangle-no-larger-than-k`)
   - constraints: m == matrix.length; n == matrix[i].length; 1 <= m, n <= 100; -100 <= matrix[i][j] <= 100; -10^5 <= k <= 10^5
-  - `MaxSumSubmatrixByBstCeilingScan` [no role] — judged 198, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
+  - `MaxSumSubmatrixByBstCeilingScan` [with the library] — judged 198, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
 
 - **[Merge Intervals](../Problems/merge-intervals.md)** (`merge-intervals`)
   - constraints: 1 <= intervals.length <= 10^4; intervals[i].length == 2; 0 <= starti <= endi <= 10^4
-  - `MergeByIntervalSet` [no role] — judged 92, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MergeByIntervalSet` [with the library] — judged 92, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Minimum Absolute Difference Between Elements With Constraint](../Problems/minimum-absolute-difference-between-elements-with-constraint.md)** (`minimum-absolute-difference-between-elements-with-constraint`)
   - constraints: 1 <= nums.length <= 10^5; 1 <= nums[i] <= 10^9; 0 <= x < nums.length
-  - `MinAbsoluteDifferenceByBstSlidingWindow` [no role] — judged 191, differential 0, execution only 0, not applicable 0, skipped 7, failed 0
+  - `MinAbsoluteDifferenceByBstSlidingWindow` [with the library] — judged 191, differential 0, execution only 0, not applicable 0, skipped 7, failed 0
 
 - **[My Calendar I](../Problems/my-calendar-i.md)** (`my-calendar-i`)
   - constraints: 0 <= start < end <= 10^9; At most 1000 calls will be made to book.
-  - `CreateByIntervalSet` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CreateByIntervalSet` [with the library] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[My Calendar II](../Problems/my-calendar-ii.md)** (`my-calendar-ii`)
   - constraints: 0 <= start < end <= 10^9; At most 1000 calls will be made to book.
-  - `CreateByTwoIntervalSetScan` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CreateByTwoIntervalSetScan` [with the library] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Range Module](../Problems/range-module.md)** (`range-module`)
   - constraints: 1 <= left < right <= 10^9; At most 10^4 calls will be made to addRange, queryRange, and removeRange.
-  - `CreateByIntervalSetBinarySearch` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CreateByIntervalSetBinarySearch` [from a general computation] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Shortest Distance After Road Addition Queries II](../Problems/shortest-distance-after-road-addition-queries-ii.md)** (`shortest-distance-after-road-addition-queries-ii`)
   - constraints: 3 <= n <= 10^5; 1 <= queries.length <= 10^5; queries[i].length == 2; 0 <= queries[i][0] < queries[i][1] < n; 1 < queries[i][1] - queries[i][0]; There are no repeated roads among the queries.; There are no two queries such that i != j and queries[i][0] < queries[j][0] < queries[i][1] < queries[j][1].
-  - `ShortestDistancesByIntervalSet` [no role] — judged 13, differential 0, execution only 0, not applicable 0, skipped 24, failed 0
+  - `ShortestDistancesByIntervalSet` [with the library] — judged 13, differential 0, execution only 0, not applicable 0, skipped 24, failed 0
 
 ### Order statistics
 
 - **[Count Subarrays With Even Odd Ratio I](../Problems/count-subarrays-with-even-odd-ratio-i.md)** (`count-subarrays-with-even-odd-ratio-i`)
   - constraints: 1 <= nums.length <= 1000; 1 <= nums[i] <= 1000; 1 <= a, b <= 1000
-  - `CountByFenwickPrefixSweep` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CountByFenwickPrefixSweep` [from a general computation] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Count Subarrays With Majority Element I](../Problems/count-subarrays-with-majority-element-i.md)** (`count-subarrays-with-majority-element-i`)
   - constraints: 1 <= nums.length <= 1000; 1 <= nums[i] <= 10^​​​​​​​9; 1 <= target <= 10^9
-  - `CountByFenwickPrefixSum` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CountByFenwickPrefixSum` [from a general computation] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Design Skiplist](../Problems/design-skiplist.md)** (`design-skiplist`)
   - constraints: 0 <= num, target <= 2 * 10^4; At most 5 * 10^4 calls will be made to search, add, and erase.
-  - `CreateByFenwickFrequencies` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CreateByFenwickFrequencies` [from a general computation] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Finding MK Average](../Problems/finding-mk-average.md)** (`finding-mk-average`)
   - constraints: 3 <= m <= 10^5; 1 < k*2 < m; 1 <= num <= 10^5; At most 10^5 calls will be made to addElement and calculateMKAverage.
-  - `CreateByFenwickOrderStatistics` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CreateByFenwickOrderStatistics` [from a general computation] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Minimum Operations to Equalize Subarrays](../Problems/minimum-operations-to-equalize-subarrays.md)** (`minimum-operations-to-equalize-subarrays`)
   - constraints: 1 <= n == nums.length <= 4 × 10^4; 1 <= nums[i] <= 10^9​​​​​​​; 1 <= k <= 10^9; 1 <= queries.length <= 4 × 10^4; ^​​​​​​​queries[i] = [li, ri]; 0 <= li <= ri <= n - 1
-  - `MinOperationsByMergeSortTree` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MinOperationsByMergeSortTree` [from a general computation] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Permutations IV](../Problems/permutations-iv.md)** (`permutations-iv`)
   - constraints: 1 <= n <= 100; 1 <= k <= 10^15
-  - `KthPermutationByFenwickOrderStatistics` [no role] — judged 95, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
+  - `KthPermutationByFenwickOrderStatistics` [from a general computation] — judged 95, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
 
 ### Ordered run consumption
 
 - **[Hand of Straights](../Problems/hand-of-straights.md)** (`hand-of-straights`)
   - constraints: 1 <= hand.length <= 10^4; 0 <= hand[i] <= 10^9; 1 <= groupSize <= hand.length
-  - `IsNStraightHandByHashMapMergeSort` [no role] — judged 81, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `IsNStraightHandByHashMapMergeSort` [with the library] — judged 81, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Rank insertion
 
 - **[Queue Reconstruction by Height](../Problems/queue-reconstruction-by-height.md)** (`queue-reconstruction-by-height`)
   - constraints: 1 <= people.length <= 2000; 0 <= hi <= 10^6; 0 <= ki < people.length; It is guaranteed that the queue can be reconstructed.
-  - `ReconstructQueueByMergeSortDynamicArrayInsert` [no role] — judged 64, differential 0, execution only 0, not applicable 0, skipped 37, failed 0
+  - `ReconstructQueueByMergeSortDynamicArrayInsert` [with the library] — judged 64, differential 0, execution only 0, not applicable 0, skipped 37, failed 0
 
 ### Rolling extremes
 
 - **[All O`one Data Structure](../Problems/all-oone-data-structure.md)** (`all-oone-data-structure`)
   - constraints: 1 <= key.length <= 10; key consists of lowercase English letters.; It is guaranteed that for each call to dec, key is existing in the data structure.; At most 5 * 10^4 calls will be made to inc, dec, getMaxKey, and getMinKey.
-  - `CreateByBucketedLinkedList` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CreateByBucketedLinkedList` [with the library] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Design Movie Rental System](../Problems/design-movie-rental-system.md)** (`design-movie-rental-system`)
   - constraints: 1 <= n <= 3 * 10^5; 1 <= entries.length <= 10^5; 0 <= shopi < n; 1 <= moviei, pricei <= 10^4; Each shop carries at most one copy of a movie moviei.; At most 10^5 calls in total will be made to search, rent, drop and report.
-  - `CreateByBinarySearchTree` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CreateByBinarySearchTree` [from a general computation] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Proposed applications
 

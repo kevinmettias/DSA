@@ -43,16 +43,24 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### HasTargetByFullScan
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 84, differential 0, execution only 0, not applicable 0, skipped 9, failed 0
 
 ### HasTargetByPerRowBinarySearch
 
 - applies no curated concept
+- made: with the library
+  - [`BinarySearch.Find`](../Library/ProblemsByComputation.md#binarysearchfind) with `ArraySequence<·>` as `TSequence`
+- one part away, in `BinarySearch.Find`:
+  - `MatrixSequence<·>` as `TSequence` makes [Search a 2D Matrix](../Problems/search-a-2d-matrix.md)
+  - a part of its own as `TSequence` makes [Find Positive Integer Solution for a Given Equation](../Problems/find-positive-integer-solution-for-a-given-equation.md), [Guess Number Higher or Lower](../Problems/guess-number-higher-or-lower.md), [Power of Four](../Problems/power-of-four.md)
+  - `OffsetSequence<·>` as `TSequence` makes [Find in Mountain Array](../Problems/find-in-mountain-array.md), [Search in Rotated Sorted Array](../Problems/search-in-rotated-sorted-array.md) and 2 more
 - verdicts: judged 84, differential 0, execution only 0, not applicable 0, skipped 9, failed 0
 
 ### HasTargetByStaircaseSearch
 
 - applies [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Monotone matrix staircase
+- made: by hand
 - roles: Interview
 - verdicts: judged 84, differential 0, execution only 0, not applicable 0, skipped 9, failed 0
 

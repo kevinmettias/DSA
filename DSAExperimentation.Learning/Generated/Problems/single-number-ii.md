@@ -39,11 +39,13 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### FindSingleByBitCountModThree
 
 - applies [Bounded integer arithmetic](../Concepts/BoundedIntegerArithmetic.md) / Bit modulo counter
+- made: by hand
 - verdicts: judged 83, differential 0, execution only 0, not applicable 0, skipped 14, failed 0
 
 ### FindSingleByTwoBitCounters
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 83, differential 0, execution only 0, not applicable 0, skipped 14, failed 0
 
 ## Required concepts

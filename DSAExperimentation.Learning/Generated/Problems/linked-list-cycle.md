@@ -39,11 +39,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### HasCycleByFloydCycleDetection
 
 - applies [Frontier exploration](../Concepts/FrontierExploration.md) / Pointer cycle detection
+- made: from a general computation
+  - [`CycleDetection.HasCycle`](../Library/ProblemsByComputation.md#cycledetectionhascycle) with `LinkedSuccessors<SinglyLinkedListNode<·>, ·>` as `TStep`
 - verdicts: judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### HasCycleByVisitedSet
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

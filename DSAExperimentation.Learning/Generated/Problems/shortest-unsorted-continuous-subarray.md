@@ -38,11 +38,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### FindUnsortedSubarrayByMergeSortScan
 
 - applies [Linear sequence scan](../Concepts/LinearSequenceScan.md) / Prefix-suffix extremum scan
+- made: with the library
+  - [`MergeSort.Sort`](../Library/ProblemsByComputation.md#mergesortsort) with `ArrayIndexedSequence<·>` as `TSequence`
 - verdicts: judged 154, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### FindUnsortedSubarrayBySelectionSortScan
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 154, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

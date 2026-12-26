@@ -40,11 +40,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### MaxIceCreamByMergeSortGreedy
 
 - applies [Sorted greedy selection](../Concepts/SortedGreedySelection.md) / Budgeted greedy selection
+- made: with the library
+  - [`MergeSort.Sort`](../Library/ProblemsByComputation.md#mergesortsort) with `ArrayIndexedSequence<·>` as `TSequence`
 - verdicts: judged 70, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
 
 ### MaxIceCreamBySelectionScan
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 70, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
 
 ## Required concepts

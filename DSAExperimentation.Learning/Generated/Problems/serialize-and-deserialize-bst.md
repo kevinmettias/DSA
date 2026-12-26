@@ -39,11 +39,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### RoundTripByNullMarkerQueue
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### RoundTripByPreOrderValues
 
 - applies [Binary-tree fold](../Concepts/BinaryTreeFold.md) / Serialization round trip
+- made: with the library
+- uses: `BinarySearchTree<·>`
 - verdicts: judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

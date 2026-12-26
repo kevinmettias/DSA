@@ -39,6 +39,7 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### ProductExceptSelfByPrefixSuffixPass
 
 - applies [Running prefix accumulation](../Concepts/PrefixAccumulation.md) / Prefix totals
+- made: by hand
 - verdicts: judged 55, differential 0, execution only 0, not applicable 0, skipped 36, failed 0
 
 ## Required concepts

@@ -40,11 +40,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### MajorityByBoyerMooreVoting
 
 - applies [Pair cancellation](../Concepts/PairCancellation.md) / Pair cancellation
+- made: by hand
 - verdicts: judged 38, differential 0, execution only 0, not applicable 0, skipped 7, failed 0
 
 ### MajorityByHashMap
 
 - applies no curated concept
+- made: with the library
+- uses: `HashMap<·, ·>`
 - verdicts: judged 38, differential 0, execution only 0, not applicable 0, skipped 7, failed 0
 
 ## Required concepts

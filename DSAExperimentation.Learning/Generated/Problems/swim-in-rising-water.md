@@ -41,11 +41,19 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### MinTimeByBinarySearchFloodFill
 
 - applies no curated concept
+- made: with the library
+- uses: `GridDirections`
 - verdicts: judged 22, differential 0, execution only 0, not applicable 0, skipped 11, failed 0
 
 ### MinTimeByHeapDijkstra
 
 - applies [Shortest-path relaxation](../Concepts/ShortestPathRelaxation.md) / Priority relaxation
+- made: from a general computation
+  - [`Heap<·, ·>`](../Library/ProblemsByComputation.md#heap-) with `ByPriorityOrder<·, ·>` as `TOrder`
+- also uses: `GridDirections`
+- one part away, in `Heap<·, ·>`:
+  - a part of its own as `TOrder` makes [Merge k Sorted Lists](../Problems/merge-k-sorted-lists.md)
+  - `MinHeapOrder<·>` as `TOrder` makes [Design a Number Container System](../Problems/design-a-number-container-system.md), [Find Building Where Alice and Bob Can Meet](../Problems/find-building-where-alice-and-bob-can-meet.md), [Find Kth Largest XOR Coordinate Value](../Problems/find-kth-largest-xor-coordinate-value.md), [Find Servers That Handled Most Number of Requests](../Problems/find-servers-that-handled-most-number-of-requests.md), [Find the Kth Largest Integer in the Array](../Problems/find-the-kth-largest-integer-in-the-array.md) and 9 more
 - verdicts: judged 22, differential 0, execution only 0, not applicable 0, skipped 11, failed 0
 
 ## Required concepts

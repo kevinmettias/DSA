@@ -43,16 +43,36 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### MinimumWeightByPerNodeSearch
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 58, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### MinimumWeightByReverseGraphDijkstra
 
 - applies [Shortest-path relaxation](../Concepts/ShortestPathRelaxation.md) / Priority relaxation
+- made: from a general computation
+  - [`ShortestPath.Dijkstra`](../Library/ProblemsByComputation.md#shortestpathdijkstra) with `WeightedAdjacencyTopology<·>` as `TTopology`, `ListEdges<·, ·>` as `TEdges`, `StaticWeightedSuccessors<·, ·, ·, ·>` as `TWeighted`
+    - which is [`ShortestPath.Explore`](../Library/ProblemsByComputation.md#shortestpathexplore) with `EveryVertex<·, ·>` as `TGoal`, `Heap<·, ByPriorityOrder<·, ·>>` as `TFrontier`, `HashVertexMap<·, ·>` as `TDistances`, `HashVertexSet<·>` as `TSettled`, `DiscardingVertexSink<·, ·>` as `TPredecessors`
+      - which is [`GraphSearch.Run`](../Library/ProblemsByComputation.md#graphsearchrun) with `WeightSum<·>` as `TExtension`, `HeapedVertices<·, ·, ·, ·, LesserNumber<·>, ·, ·, ·>` as `TOpen`
+- one part away, in `ShortestPath.Dijkstra`:
+  - `WeightedGridTopology` as `TTopology` makes [Find a Safe Walk Through a Grid](../Problems/find-a-safe-walk-through-a-grid.md), [Minimum Obstacle Removal to Reach Corner](../Problems/minimum-obstacle-removal-to-reach-corner.md)
+  - a part of its own as `TTopology` makes [Cheapest Flights Within K Stops](../Problems/cheapest-flights-within-k-stops.md), [Minimum Cost Path with Alternating Directions III](../Problems/minimum-cost-path-with-alternating-directions-iii.md), [Minimum Cost to Buy Apples II](../Problems/minimum-cost-to-buy-apples-ii.md), [Minimum Cost to Reach Destination in Time](../Problems/minimum-cost-to-reach-destination-in-time.md) and 5 more
 - verdicts: judged 58, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### MinimumWeightByReversedSuccessors
 
 - applies no curated concept
+- made: from a general computation
+  - [`ShortestPath.Dijkstra`](../Library/ProblemsByComputation.md#shortestpathdijkstra) with `StaticWeightedSuccessors<WeightedAdjacencyTopology<·>, ·, ListEdges<·, ·>, ·>` as `TWeighted`, `ListEdges<·, ·>` as `TEdges`
+    - which is [`ShortestPath.Explore`](../Library/ProblemsByComputation.md#shortestpathexplore) with `EveryVertex<·, ·>` as `TGoal`, `Heap<·, ByPriorityOrder<·, ·>>` as `TFrontier`, `HashVertexMap<·, ·>` as `TDistances`, `HashVertexSet<·>` as `TSettled`, `DiscardingVertexSink<·, ·>` as `TPredecessors`
+      - which is [`GraphSearch.Run`](../Library/ProblemsByComputation.md#graphsearchrun) with `WeightSum<·>` as `TExtension`, `HeapedVertices<·, ·, ·, ·, LesserNumber<·>, ·, ·, ·>` as `TOpen`
+  - [`ShortestPath.Dijkstra`](../Library/ProblemsByComputation.md#shortestpathdijkstra) with its own `ReverseWeightedSuccessors` as `TWeighted`, its own `Edges` as `TEdges`
+    - which is [`ShortestPath.Explore`](../Library/ProblemsByComputation.md#shortestpathexplore) with `EveryVertex<·, ·>` as `TGoal`, `Heap<·, ByPriorityOrder<·, ·>>` as `TFrontier`, `HashVertexMap<·, ·>` as `TDistances`, `HashVertexSet<·>` as `TSettled`, `DiscardingVertexSink<·, ·>` as `TPredecessors`
+      - which is [`GraphSearch.Run`](../Library/ProblemsByComputation.md#graphsearchrun) with `WeightSum<·>` as `TExtension`, `HeapedVertices<·, ·, ·, ·, LesserNumber<·>, ·, ·, ·>` as `TOpen`
+  - [`ReversedSuccessors<·, ·, ·, ·>`](../Library/ProblemsByComputation.md#reversedsuccessors---) with `WeightedSuccessorsAsSuccessors<·, StaticWeightedSuccessors<WeightedAdjacencyTopology<·>, ·, ListEdges<·, ·>, ·>, ListEdges<·, ·>, ·>` as `TSuccessors`, `EdgeTargets<·, ·, ListEdges<·, ·>>` as `TChildren`, its own `ForwardVertices` as `TVertices`
+- also uses: `ListChildren<·>`
+- one part away, in `Heap<·, ·>`:
+  - a part of its own as `TOrder` makes [Merge k Sorted Lists](../Problems/merge-k-sorted-lists.md)
+  - `MinHeapOrder<·>` as `TOrder` makes [Design a Number Container System](../Problems/design-a-number-container-system.md), [Find Building Where Alice and Bob Can Meet](../Problems/find-building-where-alice-and-bob-can-meet.md), [Find Kth Largest XOR Coordinate Value](../Problems/find-kth-largest-xor-coordinate-value.md), [Find Servers That Handled Most Number of Requests](../Problems/find-servers-that-handled-most-number-of-requests.md), [Find the Kth Largest Integer in the Array](../Problems/find-the-kth-largest-integer-in-the-array.md) and 9 more
 - verdicts: judged 58, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

@@ -42,12 +42,17 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### FindMedianByBinarySearchPartition
 
 - applies [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Explicit sorted sequence
+- made: from a general computation
+  - [`MonotonePredicateSearch.LastTrue`](../Library/ProblemsByComputation.md#monotonepredicatesearchlasttrue) with its own `PartitionLeftFits` as `TPredicate`
+- one part away, in `MonotonePredicateSearch.LastTrue`:
+  - a part of its own as `TPredicate` makes [Divide Two Integers](../Problems/divide-two-integers.md), [Last Day Where You Can Still Cross](../Problems/last-day-where-you-can-still-cross.md), [Longest Common Prefix](../Problems/longest-common-prefix.md), [Maximize the Minimum Powered City](../Problems/maximize-the-minimum-powered-city.md), [Maximum Number of Tasks You Can Assign](../Problems/maximum-number-of-tasks-you-can-assign.md), [Maximum Partition Factor](../Problems/maximum-partition-factor.md) and 1 more
 - roles: Reference
 - verdicts: judged 97, differential 0, execution only 0, not applicable 0, skipped 7, failed 0
 
 ### FindMedianByMergeAndSort
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 97, differential 0, execution only 0, not applicable 0, skipped 7, failed 0
 
 ## Required concepts

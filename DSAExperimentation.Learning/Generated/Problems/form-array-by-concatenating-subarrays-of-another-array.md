@@ -41,11 +41,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CanChooseByCharCompressedKmpSearch
 
 - applies [Suffix text index](../Concepts/SuffixTextIndex.md) / Prefix-function borders
+- made: with the library
+- uses: `PrefixFunctionSearch`, `HashMap<·, ·>`
 - verdicts: judged 140, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### CanChooseByNaiveSubarrayScan
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 140, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

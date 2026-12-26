@@ -42,16 +42,28 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CanMouseWinByExhaustiveRecursion
 
 - applies no curated concept
+- made: with the library
+  - [`RoundRobin<·>`](../Library/ProblemsByComputation.md#roundrobin) with `TwoPlayers` as `TPlayers`
+- also uses: `TwoPlayersAlternating`, `GridDirections`
 - verdicts: judged 2, differential 0, execution only 0, not applicable 0, skipped 55, failed 0
 
 ### CanMouseWinByMemoizedRecursion
 
 - applies [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
+- made: with the library
+  - [`Memoizer.Memoize`](../Library/ProblemsByComputation.md#memoizermemoize) with `HashVertexMap<·, ·>` as `TMemo`
+  - [`RoundRobin<·>`](../Library/ProblemsByComputation.md#roundrobin) with `TwoPlayers` as `TPlayers`
+- also uses: `TwoPlayersAlternating`, `Grid`, `GridDirections`
+- one part away, in `Memoizer.Memoize`:
+  - `DenseVertexMap<·, ·, DenseRangeVertices>` as `TMemo` makes [Maximum Profit from Valid Topological Order in DAG](../Problems/maximum-profit-from-valid-topological-order-in-dag.md)
 - verdicts: judged 2, differential 0, execution only 0, not applicable 0, skipped 55, failed 0
 
 ### CanMouseWinByRetrogradeAnalysis
 
 - applies [Retrograde analysis](../Concepts/RetrogradeAnalysis.md) / Solved game outcome
+- made: from a general computation
+  - [`RetrogradeAnalysis.Solve`](../Library/ProblemsByComputation.md#retrogradeanalysissolve) with its own `CatAndMouseGame` as `TGame`, `CompressedPredecessors` as `TPredecessors`, `OffsetChildren` as `TParents`
+- also uses: `TwoPlayersAlternating`, `Grid`, `GridDirections`, `SolvedGame`
 - verdicts: judged 2, differential 0, execution only 0, not applicable 0, skipped 55, failed 0
 
 ## Required concepts

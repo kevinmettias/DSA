@@ -39,11 +39,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### SumByBruteForceArrangements
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 3, differential 0, execution only 0, not applicable 0, skipped 86, failed 0
 
 ### SumByPairwiseDistanceFormula
 
 - applies [Geometric computation](../Concepts/GeometricComputation.md) / Pairwise Manhattan sum
+- made: from a general computation
+  - [`ModularInverse.ByFermat`](../Library/ProblemsByComputation.md#modularinversebyfermat) with `LeetCodeModulus` as `TModulus`
 - verdicts: judged 89, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

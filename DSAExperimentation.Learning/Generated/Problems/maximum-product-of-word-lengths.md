@@ -39,11 +39,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### MaxProductByBitmaskHashMap
 
 - applies [Bounded integer arithmetic](../Concepts/BoundedIntegerArithmetic.md) / Letter-set mask index
+- made: with the library
+- uses: `HashMap<·, ·>`
 - verdicts: judged 67, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### MaxProductByCharacterScan
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 67, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

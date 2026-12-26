@@ -44,6 +44,7 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### GetIntersectionNodeByTwoPointerWalk
 
 - applies [Linked-list traversal](../Concepts/LinkedListTraversal.md) / Length-aligned walk
+- made: by hand
 - verdicts: judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

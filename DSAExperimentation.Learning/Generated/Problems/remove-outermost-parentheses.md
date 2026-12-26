@@ -39,11 +39,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### RemoveOuterParenthesesByDepthCounter
 
 - applies [Running prefix accumulation](../Concepts/PrefixAccumulation.md) / Depth-layer projection
+- made: by hand
 - verdicts: judged 102, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 ### RemoveOuterParenthesesByOpenerStack
 
 - applies no curated concept
+- made: with the library
+- uses: `Stack<·>`
 - verdicts: judged 102, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 ## Required concepts

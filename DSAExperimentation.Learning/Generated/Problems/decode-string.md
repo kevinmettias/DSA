@@ -40,11 +40,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### DecodeByRecursiveDescent
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 127, differential 0, execution only 0, not applicable 0, skipped 6, failed 0
 
 ### DecodeByStackScan
 
 - applies [Tree fold](../Concepts/TreeFold.md) / Nested-scope expansion
+- made: with the library
+- uses: `Stack<·>`
 - verdicts: judged 127, differential 0, execution only 0, not applicable 0, skipped 6, failed 0
 
 ## Required concepts

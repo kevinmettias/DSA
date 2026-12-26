@@ -38,11 +38,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### SumSubarrayMinsByBruteForce
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 83, differential 2, execution only 0, not applicable 0, skipped 7, failed 0
 
 ### SumSubarrayMinsByMonotonicStack
 
 - applies [Candidate dominance](../Concepts/CandidateDominance.md) / Histogram span
+- made: with the library
+- uses: `NearestBoundary`
 - verdicts: judged 83, differential 2, execution only 0, not applicable 0, skipped 7, failed 0
 
 ## Required concepts

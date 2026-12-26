@@ -37,11 +37,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### MinimumOneBitOperationsByBreadthFirstSearch
 
 - applies [Frontier exploration](../Concepts/FrontierExploration.md) / Level order
+- made: with the library
+- uses: `Queue<·>`, `HashMap<·, ·>`
 - verdicts: judged 45, differential 0, execution only 0, not applicable 0, skipped 26, failed 0
 
 ### MinimumOneBitOperationsByInverseGrayCode
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 68, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
 
 ## Required concepts

@@ -40,11 +40,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### TimeRequiredToBuyByClosedFormSum
 
 - applies [State-machine simulation](../Concepts/StateMachineSimulation.md) / Capped service sum
+- made: by hand
 - verdicts: judged 95, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### TimeRequiredToBuyByQueueSimulation
 
 - applies no curated concept
+- made: with the library
+- uses: `Queue<·>`
 - verdicts: judged 95, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

@@ -40,11 +40,15 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### ReconstructQueueByArraySortListInsert
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 64, differential 0, execution only 0, not applicable 0, skipped 37, failed 0
 
 ### ReconstructQueueByMergeSortDynamicArrayInsert
 
 - applies [Ordered set](../Concepts/OrderedSet.md) / Rank insertion
+- made: with the library
+  - [`MergeSort.Sort`](../Library/ProblemsByComputation.md#mergesortsort) with `ArrayIndexedSequence<·>` as `TSequence`
+- also uses: `DynamicArray<·>`
 - verdicts: judged 64, differential 0, execution only 0, not applicable 0, skipped 37, failed 0
 
 ## Required concepts

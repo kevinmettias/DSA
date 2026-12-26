@@ -38,6 +38,8 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### LargestPerimeterByBruteForceSubsets
 
 - applies no curated concept
+- made: with the library
+- uses: `EuclideanPolygons`
 - roles: Restricted
 - verdicts: judged 18, differential 0, execution only 0, not applicable 0, skipped 68, failed 0
 - domain: DSAExperimentation.LeetCode.Solutions.FindPolygonWithTheLargestPerimeter.FindPolygonWithTheLargestPerimeterDomain
@@ -45,6 +47,9 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### LargestPerimeterBySortedRunningSum
 
 - applies [Geometric computation](../Concepts/GeometricComputation.md) / Sorted polygon perimeter scan
+- made: with the library
+  - [`MergeSort.Sort`](../Library/ProblemsByComputation.md#mergesortsort) with `ArrayIndexedSequence<·>` as `TSequence`
+- also uses: `EuclideanPolygons`
 - verdicts: judged 86, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

@@ -40,11 +40,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### FindDuplicateByBruteForce
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 77, differential 0, execution only 0, not applicable 0, skipped 10, failed 0
 
 ### FindDuplicateByCycleDetection
 
 - applies [Frontier exploration](../Concepts/FrontierExploration.md) / Pointer cycle detection
+- made: from a general computation
+  - [`CycleDetection.FindCycleStart`](../Library/ProblemsByComputation.md#cycledetectionfindcyclestart) with `LinkedSuccessors<SinglyLinkedListNode<·>, ·>` as `TStep`
 - verdicts: judged 77, differential 0, execution only 0, not applicable 0, skipped 10, failed 0
 
 ## Required concepts

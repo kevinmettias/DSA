@@ -46,11 +46,17 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### GetPalindromePathFlagsByAncestorWalk
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### GetPalindromePathFlagsByEulerFenwick
 
 - applies [Range aggregation](../Concepts/RangeAggregation.md) / Low-bit blocks
+- made: from a general computation
+  - [`FenwickTree<·, ·>`](../Library/ProblemsByComputation.md#fenwicktree-) with `BitwiseXor<·>` as `TOperation`
+- also uses: `PreOrderLowestCommonAncestor`, `ParentArrayTree`, `PreOrderTour`
+- one part away, in `FenwickTree<·, ·>`:
+  - `Addition<·>` as `TOperation` makes [Alternating Groups III](../Problems/alternating-groups-iii.md), [Construct Quad Tree](../Problems/construct-quad-tree.md), [Count Good Triplets in an Array](../Problems/count-good-triplets-in-an-array.md), [Count Increasing Quadruplets](../Problems/count-increasing-quadruplets.md), [Count Number of Teams](../Problems/count-number-of-teams.md), [Count of Range Sum](../Problems/count-of-range-sum.md) and 27 more
 - verdicts: judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

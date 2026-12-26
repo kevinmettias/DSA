@@ -40,11 +40,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### IsSubtreeByRecursiveCompareAtEveryNode
 
 - applies [Binary-tree fold](../Concepts/BinaryTreeFold.md) / Structural equality
+- made: by hand
 - verdicts: judged 127, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### IsSubtreeBySerializeThenKmpSearch
 
 - applies no curated concept
+- made: with the library
+- uses: `PrefixFunctionSearch`
 - verdicts: judged 127, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

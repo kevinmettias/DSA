@@ -39,16 +39,25 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### LeastIntervalByArrayScan
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 86, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### LeastIntervalByCooldownHeap
 
 - applies [Priority queue](../Concepts/PriorityQueue.md) / Delayed re-entry
+- made: from a general computation
+  - [`Heap<·, ·>`](../Library/ProblemsByComputation.md#heap-) with `MaxHeapOrder<·>` as `TOrder`
+- also uses: `Queue<·>`, `HashMap<·, ·>`
+- one part away, in `Heap<·, ·>`:
+  - a part of its own as `TOrder` makes [Merge k Sorted Lists](../Problems/merge-k-sorted-lists.md)
+  - `MinHeapOrder<·>` as `TOrder` makes [Design a Number Container System](../Problems/design-a-number-container-system.md), [Find Building Where Alice and Bob Can Meet](../Problems/find-building-where-alice-and-bob-can-meet.md), [Find Kth Largest XOR Coordinate Value](../Problems/find-kth-largest-xor-coordinate-value.md), [Find Servers That Handled Most Number of Requests](../Problems/find-servers-that-handled-most-number-of-requests.md), [Find the Kth Largest Integer in the Array](../Problems/find-the-kth-largest-integer-in-the-array.md) and 9 more
 - verdicts: judged 86, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### LeastIntervalByIdleSlotFormula
 
 - applies no curated concept
+- made: with the library
+- uses: `EnglishUppercase`
 - verdicts: judged 86, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

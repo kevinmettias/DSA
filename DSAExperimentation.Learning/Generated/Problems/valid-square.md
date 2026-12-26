@@ -38,11 +38,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### IsValidSquareByMergeSort
 
 - applies [Geometric computation](../Concepts/GeometricComputation.md) / Distance-signature check
+- made: with the library
+  - [`MergeSort.Sort`](../Library/ProblemsByComputation.md#mergesortsort) with `ArrayIndexedSequence<·>` as `TSequence`
 - verdicts: judged 80, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### IsValidSquareByMinMaxScan
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 80, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

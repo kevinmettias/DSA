@@ -39,11 +39,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### RemoveDuplicatesByArrayIndexedSequenceCompact
 
 - applies [Linear sequence scan](../Concepts/LinearSequenceScan.md) / Stable write compaction
+- made: with the library
+- uses: `ArrayIndexedSequence<·>`
 - verdicts: judged 119, differential 2, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### RemoveDuplicatesByLinqDistinct
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 119, differential 2, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

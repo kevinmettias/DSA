@@ -40,11 +40,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### HasNearbyAlmostDuplicateByBucketedHashMap
 
 - applies no curated concept
+- made: with the library
+- uses: `HashMap<·, ·>`
 - verdicts: judged 205, differential 0, execution only 0, not applicable 0, skipped 18, failed 0
 
 ### HasNearbyAlmostDuplicateBySlidingWindowBruteForce
 
 - applies [Sliding-window maintenance](../Concepts/SlidingWindowMaintenance.md) / Fixed-size window
+- made: by hand
 - verdicts: judged 205, differential 0, execution only 0, not applicable 0, skipped 18, failed 0
 
 ## Required concepts

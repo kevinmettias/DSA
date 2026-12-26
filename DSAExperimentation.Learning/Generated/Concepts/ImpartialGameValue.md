@@ -235,15 +235,15 @@ strategies whose code reaches it, or both.
 
 - **[Divisor Game](../Problems/divisor-game.md)** (`divisor-game`)
   - constraints: 1 <= n <= 1000
-  - `CanAliceWinBySpragueGrundy` [no role] — judged 50, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+  - `CanAliceWinBySpragueGrundy` [from a general computation] — judged 50, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 - **[Nim Game](../Problems/nim-game.md)** (`nim-game`)
   - constraints: 1 <= n <= 2^31 - 1
-  - `CanWinBySpragueGrundy` [no role] — judged 61, differential 0, execution only 0, not applicable 0, skipped 53, failed 0
+  - `CanWinBySpragueGrundy` [from a general computation] — judged 61, differential 0, execution only 0, not applicable 0, skipped 53, failed 0
 
 - **[Stone Game IV](../Problems/stone-game-iv.md)** (`stone-game-iv`)
   - constraints: 1 <= n <= 10^5
-  - `CanAliceWinBySpragueGrundy` [no role] — judged 24, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CanAliceWinBySpragueGrundy` [from a general computation] — judged 24, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Proposed applications
 

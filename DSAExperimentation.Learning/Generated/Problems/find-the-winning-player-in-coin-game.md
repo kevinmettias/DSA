@@ -37,11 +37,13 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### WinningPlayerBySimulation
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 102, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
 
 ### WinningPlayerByTurnParity
 
 - applies [Adversarial search](../Concepts/AdversarialSearch.md) / Deterministic turn parity
+- made: by hand
 - verdicts: judged 102, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
 
 ## Required concepts

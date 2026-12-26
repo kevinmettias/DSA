@@ -41,11 +41,16 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CountWaysByMemoizedRecursion
 
 - applies [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
+- made: with the library
+  - [`Memoizer.Memoize`](../Library/ProblemsByComputation.md#memoizermemoize) with `HashVertexMap<·, ·>` as `TMemo`
+- one part away, in `Memoizer.Memoize`:
+  - `DenseVertexMap<·, ·, DenseRangeVertices>` as `TMemo` makes [Maximum Profit from Valid Topological Order in DAG](../Problems/maximum-profit-from-valid-topological-order-in-dag.md)
 - verdicts: judged 70, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
 
 ### CountWaysByUnmemoizedRecursion
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 70, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
 
 ## Required concepts

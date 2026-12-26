@@ -39,11 +39,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### IsValidByDisjointSet
 
 - applies [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
+- made: with the library
+- uses: `DisjointSet`
 - verdicts: judged 128, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### IsValidByRootScan
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 128, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

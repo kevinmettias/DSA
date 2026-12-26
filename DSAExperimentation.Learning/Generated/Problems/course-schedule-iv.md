@@ -46,11 +46,17 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CheckIfPrerequisiteByBreadthFirstSearchPerQuery
 
 - applies [Frontier exploration](../Concepts/FrontierExploration.md) / Level order
+- made: with the library
+- uses: `WeightedAdjacencyNode<·>`
 - verdicts: judged 181, differential 3, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### CheckIfPrerequisiteByFloydWarshall
 
 - applies no curated concept
+- made: from a general computation
+  - [`AllPairsShortestPaths.TryComputeDistances`](../Library/ProblemsByComputation.md#allpairsshortestpathstrycomputedistances) with `WeightedAdjacencyTopology<·>` as `TTopology`, `ListEdges<·, ·>` as `TEdges`
+- one part away, in `AllPairsShortestPaths.TryComputeDistances`:
+  - a part of its own as `TTopology` makes [Minimum Cost to Convert String I](../Problems/minimum-cost-to-convert-string-i.md), [Minimum Cost to Convert String II](../Problems/minimum-cost-to-convert-string-ii.md)
 - verdicts: judged 181, differential 3, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

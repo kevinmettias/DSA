@@ -81,41 +81,41 @@ strategies whose code reaches it, or both.
 
 - **[Random Pick with Blacklist](../Problems/random-pick-with-blacklist.md)** (`random-pick-with-blacklist`)
   - constraints: 1 <= n <= 10^9; 0 <= blacklist.length <= min(10^5, n - 1); 0 <= blacklist[i] < n; All the values of blacklist are unique.; At most 2 * 10^4 calls will be made to pick.
-  - `CreateBySetHashMapRemap` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CreateBySetHashMapRemap` [with the library] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Circle rejection sampling
 
 - **[Generate Random Point in a Circle](../Problems/generate-random-point-in-a-circle.md)** (`generate-random-point-in-a-circle`)
   - constraints: 0 < radius <= 10^8; -10^7 <= x_center, y_center <= 10^7; At most 3 * 10^4 calls will be made to randPoint.
-  - `CreateByRejectionSampling` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CreateByRejectionSampling` [by hand] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Fisher-Yates shuffle
 
 - **[Shuffle an Array](../Problems/shuffle-an-array.md)** (`shuffle-an-array`)
   - constraints: 1 <= nums.length <= 50; -10^6 <= nums[i] <= 10^6; All the elements of nums are unique.; At most 10^4 calls in total will be made to reset and shuffle.
-  - `CreateByFisherYatesDynamicArray` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CreateByFisherYatesDynamicArray` [with the library] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Rejection-sampling uniform range
 
 - **[Implement Rand10() Using Rand7()](../Problems/implement-rand10-using-rand7.md)** (`implement-rand10-using-rand7`)
   - constraints: 1 <= n <= 10^5
-  - `Rand10ByRejectionSampling` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `Rand10ByRejectionSampling` [by hand] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Reservoir sampling pick
 
 - **[Linked List Random Node](../Problems/linked-list-random-node.md)** (`linked-list-random-node`)
   - constraints: The number of nodes in the linked list will be in the range [1, 10^4].; -10^4 <= Node.val <= 10^4; At most 10^4 calls will be made to getRandom.
-  - `CreateByReservoirSampling` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CreateByReservoirSampling` [by hand] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Random Pick Index](../Problems/random-pick-index.md)** (`random-pick-index`)
   - constraints: 1 <= nums.length <= 2 * 10^4; -2^31 <= nums[i] <= 2^31 - 1; target is an integer from nums.; At most 10^4 calls will be made to pick.
-  - `CreateByReservoirSampling` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CreateByReservoirSampling` [by hand] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Swap-remove grid flip
 
 - **[Random Flip Matrix](../Problems/random-flip-matrix.md)** (`random-flip-matrix`)
   - constraints: 1 <= m, n <= 10^4; There will be at least one free cell for each call to flip.; At most 1000 calls will be made to flip and reset.
-  - `CreateByHashMapSwapRemove` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CreateByHashMapSwapRemove` [with the library] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Proposed applications
 

@@ -41,12 +41,18 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### MaxDistanceByLinearScan
 
 - applies no curated concept
+- made: with the library
+- uses: `ArraySequence<·>`
 - verdicts: judged 36, differential 0, execution only 0, not applicable 0, skipped 30, failed 0
 
 ### MaxDistanceBySortedGreedy
 
 - applies [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Computed feasibility
-- roles: Composed
+- made: from a general computation
+  - [`BinarySearch.LowerBound`](../Library/ProblemsByComputation.md#binarysearchlowerbound) with `ArraySequence<·>` as `TSequence`
+- one part away, in `BinarySearch.LowerBound`:
+  - `OffsetSequence<·>` as `TSequence` makes [Shortest Subarray to be Removed to Make Array Sorted](../Problems/shortest-subarray-to-be-removed-to-make-array-sorted.md)
+  - a part of its own as `TSequence` makes [Alternating Groups III](../Problems/alternating-groups-iii.md), [Find Servers That Handled Most Number of Requests](../Problems/find-servers-that-handled-most-number-of-requests.md), [Finding MK Average](../Problems/finding-mk-average.md), [Maximum Subarray Sum After at Most K Swaps](../Problems/maximum-subarray-sum-after-at-most-k-swaps.md), [Permutations IV](../Problems/permutations-iv.md)
 - verdicts: judged 36, differential 0, execution only 0, not applicable 0, skipped 30, failed 0
 
 ## Required concepts

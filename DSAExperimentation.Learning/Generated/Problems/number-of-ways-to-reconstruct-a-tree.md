@@ -39,11 +39,15 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CheckWaysByDictionaryAndLinqSort
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 80, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### CheckWaysByHashMapAndMergeSort
 
 - applies [Tree fold](../Concepts/TreeFold.md) / Ancestor relation validation
+- made: with the library
+  - [`MergeSort.Sort`](../Library/ProblemsByComputation.md#mergesortsort) with `ArrayIndexedSequence<·>` as `TSequence`
+- also uses: `HashMap<·, ·>`
 - verdicts: judged 80, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

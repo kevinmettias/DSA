@@ -40,11 +40,13 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### RemoveByArrayRebuild
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 79, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### RemoveByTwoRunner
 
 - applies [Linked-list traversal](../Concepts/LinkedListTraversal.md) / Gap-window pointers
+- made: by hand
 - verdicts: judged 79, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

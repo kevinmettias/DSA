@@ -38,11 +38,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### IsValidStringByReachableOpenCountDp
 
 - applies [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Rolling window
+- made: by hand
 - verdicts: judged 182, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### IsValidStringByTwoIndexStackSweep
 
 - applies no curated concept
+- made: with the library
+- uses: `Stack<·>`
 - verdicts: judged 182, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

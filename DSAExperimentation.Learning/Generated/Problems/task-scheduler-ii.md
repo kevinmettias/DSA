@@ -39,11 +39,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CountDaysByBackwardScan
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 99, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### CountDaysByHashMapOnePass
 
 - applies [State-machine simulation](../Concepts/StateMachineSimulation.md) / Cooldown map scan
+- made: with the library
+- uses: `HashMap<·, ·>`
 - verdicts: judged 99, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

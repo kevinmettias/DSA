@@ -37,13 +37,37 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CountWaysByIterativeRollingTotals
 
 - applies [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Rolling window
+- made: by hand
 - roles: Reference
+- verdicts: judged 16, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### CountWaysByLineWalk
+
+- applies no curated concept
+- made: from a general computation
+  - [`LineWalks.To`](../Library/ProblemsByComputation.md#linewalksto) with `PlusTimes<·>` as `TSemiring`, `FreeSteps<·, PlusTimes<·>>` as `TSteps`
+    - which is [`WalkSumRecurrence<·, ·, ·, ·, ·, ·>`](../Library/ProblemsByComputation.md#walksumrecurrence-----) with `LineOfSteps<·, ·>` as `TWeighted`, `StepsBack<·, ·>` as `TEdges`, `OnlyEnd<·, ·, ·>` as `TEnds`
+- one part away, in `LineWalks.To`:
+  - a part of its own as `TSteps` makes [Decode Ways](../Problems/decode-ways.md)
 - verdicts: judged 16, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### CountWaysByMemoizedRecurrence
 
 - applies [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
-- roles: Composed
+- made: with the library
+  - [`Memoizer.Memoize`](../Library/ProblemsByComputation.md#memoizermemoize) with `HashVertexMap<·, ·>` as `TMemo`
+- one part away, in `Memoizer.Memoize`:
+  - `DenseVertexMap<·, ·, DenseRangeVertices>` as `TMemo` makes [Maximum Profit from Valid Topological Order in DAG](../Problems/maximum-profit-from-valid-topological-order-in-dag.md)
+- verdicts: judged 16, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### CountWaysByWrittenOutWalk
+
+- applies no curated concept
+- made: from what a program wrote out of `WalkSumRecurrence<·, ·, ·, ·, ·, ·>`
+  - [`ShortStepWalks.ReachingTwo`](../Library/ProblemsByComputation.md#shortstepwalksreachingtwo) with `PlusTimes<·>` as `TSemiring`, `FreeSteps<·, PlusTimes<·>>` as `TSteps`
+- one part away, in `ShortStepWalks.ReachingTwo`:
+  - a part of its own as `TSteps` makes [Decode Ways](../Problems/decode-ways.md)
+- roles: Specialized
 - verdicts: judged 16, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts
@@ -55,6 +79,6 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 - correctness tests: per-strategy verdict counts under Strategies.
 - operation counts: per-strategy complexity bounds, assumptions and composed costs under Strategies.
 - benchmark class: `DSAExperimentation.Benchmarks.ProblemSolutions.ClimbingStairsBenchmarks`
-- benchmark arms: `IterativeRollingTotals` (baseline), `MemoizedRecurrence`.
+- benchmark arms: `IterativeRollingTotals` (baseline), `MemoizedRecurrence`, `LineWalk`, `WrittenOutWalk`.
 - workload dimensions: `StepCount` (Int32): 10, 25, 40.
 

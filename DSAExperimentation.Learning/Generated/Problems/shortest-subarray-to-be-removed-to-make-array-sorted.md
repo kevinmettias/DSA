@@ -38,12 +38,18 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### FindLengthOfShortestSubarrayByBinarySearchStitch
 
 - applies [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Explicit sorted sequence
+- made: from a general computation
+  - [`BinarySearch.LowerBound`](../Library/ProblemsByComputation.md#binarysearchlowerbound) with `OffsetSequence<·>` as `TSequence`
+- one part away, in `BinarySearch.LowerBound`:
+  - a part of its own as `TSequence` makes [Alternating Groups III](../Problems/alternating-groups-iii.md), [Find Servers That Handled Most Number of Requests](../Problems/find-servers-that-handled-most-number-of-requests.md), [Finding MK Average](../Problems/finding-mk-average.md), [Maximum Subarray Sum After at Most K Swaps](../Problems/maximum-subarray-sum-after-at-most-k-swaps.md), [Permutations IV](../Problems/permutations-iv.md)
+  - `DynamicArraySequence<·>` as `TSequence` makes [Closest Nodes Queries in a Binary Search Tree](../Problems/closest-nodes-queries-in-a-binary-search-tree.md) and 8 more
 - roles: Reference
 - verdicts: judged 187, differential 3, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### FindLengthOfShortestSubarrayByBruteForce
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 187, differential 3, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

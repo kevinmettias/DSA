@@ -38,11 +38,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CountBalancedPermutationsByBruteForce
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 24, differential 0, execution only 0, not applicable 0, skipped 89, failed 0
 
 ### CountBalancedPermutationsByDigitCountDp
 
 - applies [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dense states
+- made: from a general computation
+  - [`FactorialTable<·>`](../Library/ProblemsByComputation.md#factorialtable) with `LeetCodeModulus` as `TModulus`
 - verdicts: judged 111, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
 
 ## Required concepts

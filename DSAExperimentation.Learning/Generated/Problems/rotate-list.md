@@ -39,11 +39,13 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### RotateRightByArrayRebuild
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 99, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 ### RotateRightByPointerRewire
 
 - applies [Linked-list traversal](../Concepts/LinkedListTraversal.md) / Pointer ring rotation
+- made: by hand
 - verdicts: judged 99, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 ## Required concepts

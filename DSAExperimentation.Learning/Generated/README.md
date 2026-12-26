@@ -11,6 +11,7 @@ matrices: [the specialization matrices](Specializations/Matrices.md). Declared e
 the experiment declarations: [the coverage table](Coverage/README.md). The study modes, paths, practice
 lists, keys and progress: [the study views](Study/README.md).
 What each type of the library is built from and what can take its place: [the library](Library/README.md).
+How a program that one writes by hand follows from the general one: [folds of a binary tree](Derivations/BinaryTreeFolds.md) and [walks along a line](Derivations/WalksAlongALine.md).
 Repository-wide documentation navigation: [DOCUMENTS.md](../../DOCUMENTS.md).
 
 ## [Frontier exploration](Study/path-frontier-exploration.md)

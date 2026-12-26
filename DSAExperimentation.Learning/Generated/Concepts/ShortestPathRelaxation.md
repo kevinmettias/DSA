@@ -163,7 +163,7 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 - from: Frontier exploration
 - to: Shortest-path relaxation
 - kind: refinement
-- implementations realizing Frontier exploration: `DSAExperimentation.Relations.Graphs.Traversal.BreadthFirst.BreadthFirstTraversal`, `DSAExperimentation.Relations.Graphs.Traversal.DepthFirst.DepthFirstTraversal`, `DSAExperimentation.Relations.Graphs.Traversal.DepthFirst.DepthFirstSearch`
+- implementations realizing Frontier exploration: `DSAExperimentation.Relations.Graphs.Traversal.BreadthFirst.BreadthFirstTraversal`, `DSAExperimentation.Relations.Graphs.Traversal.DepthFirst.DepthFirstTraversal`, `DSAExperimentation.Relations.Graphs.Traversal.DepthFirst.DepthFirstSearch`, `DSAExperimentation.Relations.Graphs.Searching.GraphSearch`
 - implementations realizing Shortest-path relaxation: `DSAExperimentation.Relations.Graphs.ShortestPaths.ShortestPath`
 - evidence: DSAExperimentation.Benchmarks.StrategySwaps.ShortestPathHeuristicBenchmarks
 
@@ -357,147 +357,147 @@ strategies whose code reaches it, or both.
 
 - **[Minimum Cost to Convert String I](../Problems/minimum-cost-to-convert-string-i.md)** (`minimum-cost-to-convert-string-i`)
   - constraints: 1 <= source.length == target.length <= 10^5; source, target consist of lowercase English letters.; 1 <= cost.length == original.length == changed.length <= 2000; original[i], changed[i] are lowercase English letters.; 1 <= cost[i] <= 10^6; original[i] != changed[i]
-  - `MinimumCostByAllPairsShortestPaths` [no role] — judged 61, differential 0, execution only 0, not applicable 0, skipped 33, failed 0
+  - `MinimumCostByAllPairsShortestPaths` [from a general computation] — judged 61, differential 0, execution only 0, not applicable 0, skipped 33, failed 0
 
 - **[Minimum Cost to Convert String II](../Problems/minimum-cost-to-convert-string-ii.md)** (`minimum-cost-to-convert-string-ii`)
   - constraints: 1 <= source.length == target.length <= 1000; source, target consist only of lowercase English characters.; 1 <= cost.length == original.length == changed.length <= 100; 1 <= original[i].length == changed[i].length <= source.length; original[i], changed[i] consist only of lowercase English characters.; original[i] != changed[i]; 1 <= cost[i] <= 10^6
-  - `MinimumCostByAllPairsShortestPaths` [no role] — judged 55, differential 0, execution only 0, not applicable 0, skipped 36, failed 0
+  - `MinimumCostByAllPairsShortestPaths` [from a general computation] — judged 55, differential 0, execution only 0, not applicable 0, skipped 36, failed 0
 
 - **[Number of Possible Sets of Closing Branches](../Problems/number-of-possible-sets-of-closing-branches.md)** (`number-of-possible-sets-of-closing-branches`)
   - constraints: 1 <= n <= 10; 1 <= maxDistance <= 10^5; 0 <= roads.length <= 1000; roads[i].length == 3; 0 <= ui, vi <= n - 1; ui != vi; 1 <= wi <= 1000; All branches are reachable from each other by traveling some roads.
-  - `CountClosingSetsByAllPairsShortestPaths` [no role] — judged 86, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CountClosingSetsByAllPairsShortestPaths` [from a general computation] — judged 86, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Jump-table hops
 
 - **[Path Existence Queries in a Graph II](../Problems/path-existence-queries-in-a-graph-ii.md)** (`path-existence-queries-in-a-graph-ii`)
   - constraints: 1 <= n == nums.length <= 10^5; 0 <= nums[i] <= 10^5; 0 <= maxDiff <= 10^5; 1 <= queries.length <= 10^5; queries[i] == [ui, vi]; 0 <= ui, vi < n
-  - `MinDistancesByBinaryLifting` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MinDistancesByBinaryLifting` [with the library] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Priority relaxation
 
 - **[Design Graph With Shortest Path Calculator](../Problems/design-graph-with-shortest-path-calculator.md)** (`design-graph-with-shortest-path-calculator`)
   - constraints: 1 <= n <= 100; 0 <= edges.length <= n * (n - 1); edges[i].length == edge.length == 3; 0 <= fromi, toi, from, to, node1, node2 <= n - 1; 1 <= edgeCosti, edgeCost <= 10^6; There are no repeated edges and no self-loops in the graph at any point.; At most 100 calls will be made for addEdge.; At most 100 calls will be made for shortestPath.
-  - `CreateByHeapDijkstra` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CreateByHeapDijkstra` [from a general computation] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Digit Operations to Make Two Integers Equal](../Problems/digit-operations-to-make-two-integers-equal.md)** (`digit-operations-to-make-two-integers-equal`)
   - constraints: 1 <= n, m < 10^4; n and m consist of the same number of digits.
-  - `MinOperationsByDijkstraOverDigitGraph` [no role] — judged 111, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MinOperationsByDijkstraOverDigitGraph` [from a general computation] — judged 111, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Find Edges in Shortest Paths](../Problems/find-edges-in-shortest-paths.md)** (`find-edges-in-shortest-paths`)
   - constraints: 2 <= n <= 5 * 10^4; m == edges.length; 1 <= m <= min(5 * 10^4, n * (n - 1) / 2); 0 <= ai, bi < n; ai != bi; 1 <= wi <= 10^5; There are no repeated edges.
-  - `AnswerByShortestPathDijkstra` [no role] — judged 67, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `AnswerByShortestPathDijkstra` [from a general computation] — judged 67, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Find Minimum Time to Reach Last Room I](../Problems/find-minimum-time-to-reach-last-room-i.md)** (`find-minimum-time-to-reach-last-room-i`)
   - constraints: 2 <= n == moveTime.length <= 50; 2 <= m == moveTime[i].length <= 50; 0 <= moveTime[i][j] <= 10^9
-  - `MinimumTimeByHeap` [no role] — judged 86, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+  - `MinimumTimeByHeap` [from a general computation] — judged 86, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 - **[Find Minimum Time to Reach Last Room II](../Problems/find-minimum-time-to-reach-last-room-ii.md)** (`find-minimum-time-to-reach-last-room-ii`)
   - constraints: 2 <= n == moveTime.length <= 750; 2 <= m == moveTime[i].length <= 750; 0 <= moveTime[i][j] <= 10^9
-  - `MinTimeByHeap` [no role] — judged 78, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MinTimeByHeap` [from a general computation] — judged 78, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Find a Safe Walk Through a Grid](../Problems/find-a-safe-walk-through-a-grid.md)** (`find-a-safe-walk-through-a-grid`)
   - constraints: m == grid.length; n == grid[i].length; 1 <= m, n <= 50; 2 <= m * n; 1 <= health <= m + n; grid[i][j] is either 0 or 1.
-  - `IsSafeByWeightedGridDijkstra` [no role] — judged 81, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `IsSafeByWeightedGridDijkstra` [from a general computation] — judged 81, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Find the City With the Smallest Number of Neighbors at a Threshold Distance](../Problems/find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance.md)** (`find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance`)
   - constraints: 2 <= n <= 100; 1 <= edges.length <= n * (n - 1) / 2; edges[i].length == 3; 0 <= fromi < toi < n; 1 <= weighti, distanceThreshold <= 10^4; All pairs (fromi, toi) are distinct.
-  - `FindCityByDijkstraPerSource` [no role] — judged 61, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `FindCityByDijkstraPerSource` [from a general computation] — judged 61, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Find the Safest Path in a Grid](../Problems/find-the-safest-path-in-a-grid.md)** (`find-the-safest-path-in-a-grid`)
   - constraints: 1 <= grid.length == n <= 400; grid[i].length == n; grid[i][j] is either 0 or 1.; There is at least one thief in the grid.
-  - `MaximumSafenessFactorByHeap` [no role] — judged 66, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MaximumSafenessFactorByHeap` [from a general computation] — judged 66, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Minimum Cost Path with Alternating Directions III](../Problems/minimum-cost-path-with-alternating-directions-iii.md)** (`minimum-cost-path-with-alternating-directions-iii`)
   - constraints: 1 <= m, n <= 10^5; 2 <= m * n <= 10^5; penalty.length == m; penalty[i].length == n; 0 <= penalty[i][j] <= 10^5
-  - `MinCostByStateDijkstra` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MinCostByStateDijkstra` [from a general computation] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Minimum Cost Path with Edge Reversals](../Problems/minimum-cost-path-with-edge-reversals.md)** (`minimum-cost-path-with-edge-reversals`)
   - constraints: 2 <= n <= 5 * 10^4; 1 <= edges.length <= 10^5; edges[i] = [ui, vi, wi]; 0 <= ui, vi <= n - 1; 1 <= wi <= 1000
-  - `MinCostByShortestPathDijkstra` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MinCostByShortestPathDijkstra` [from a general computation] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Minimum Cost of a Path With Special Roads](../Problems/minimum-cost-of-a-path-with-special-roads.md)** (`minimum-cost-of-a-path-with-special-roads`)
   - constraints: start.length == target.length == 2; 1 <= startX <= targetX <= 10^5; 1 <= startY <= targetY <= 10^5; 1 <= specialRoads.length <= 200; specialRoads[i].length == 5; startX <= x1i, x2i <= targetX; startY <= y1i, y2i <= targetY; 1 <= costi <= 10^5
-  - `MinimumCostByHeapDijkstra` [no role] — judged 54, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MinimumCostByHeapDijkstra` [from a general computation] — judged 54, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Minimum Cost to Buy Apples II](../Problems/minimum-cost-to-buy-apples-ii.md)** (`minimum-cost-to-buy-apples-ii`)
   - constraints: 1 <= n <= 1000; prices.length == n; 1 <= prices[i] <= 10^9; 0 <= roads.length <= min(n × (n - 1) / 2, 2000); roads[i] = [ui, vi, costi, taxi]; 0 <= ui, vi <= n - 1; ui != vi; 1 <= costi <= 10^9; ​​​​​​​1 <= tax​​​​​​​i <= 100​​​​​​​; There are no repeated edges.
-  - `MinCostsByReduceGraph` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MinCostsByReduceGraph` [from a general computation] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Minimum Cost to Make at Least One Valid Path in a Grid](../Problems/minimum-cost-to-make-at-least-one-valid-path-in-a-grid.md)** (`minimum-cost-to-make-at-least-one-valid-path-in-a-grid`)
   - constraints: m == grid.length; n == grid[i].length; 1 <= m, n <= 100; 1 <= grid[i][j] <= 4
-  - `MinCostByHeapDijkstra` [no role] — judged 87, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MinCostByHeapDijkstra` [from a general computation] — judged 87, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Minimum Cost to Reach Destination in Time](../Problems/minimum-cost-to-reach-destination-in-time.md)** (`minimum-cost-to-reach-destination-in-time`)
   - constraints: 1 <= maxTime <= 1000; n == passingFees.length; 2 <= n <= 1000; n - 1 <= edges.length <= 1000; 0 <= xi, yi <= n - 1; 1 <= timei <= 1000; 1 <= passingFees[j] <= 1000; The graph may contain multiple edges between two nodes.; The graph does not contain self loops.
-  - `MinCostByStateExpandedDijkstra` [no role] — judged 98, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MinCostByStateExpandedDijkstra` [from a general computation] — judged 98, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Minimum Number of Visited Cells in a Grid](../Problems/minimum-number-of-visited-cells-in-a-grid.md)** (`minimum-number-of-visited-cells-in-a-grid`)
   - constraints: m == grid.length; n == grid[i].length; 1 <= m, n <= 10^5; 1 <= m * n <= 10^5; 0 <= grid[i][j] < m * n; grid[m - 1][n - 1] == 0
-  - `MinVisitedCellsByReduceGraph` [no role] — judged 101, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MinVisitedCellsByReduceGraph` [from a general computation] — judged 101, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Minimum Obstacle Removal to Reach Corner](../Problems/minimum-obstacle-removal-to-reach-corner.md)** (`minimum-obstacle-removal-to-reach-corner`)
   - constraints: m == grid.length; n == grid[i].length; 1 <= m, n <= 10^5; 2 <= m * n <= 10^5; grid[i][j] is either 0 or 1.; grid[0][0] == grid[m - 1][n - 1] == 0
-  - `MinimumObstaclesByWeightedGridDijkstra` [no role] — judged 59, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MinimumObstaclesByWeightedGridDijkstra` [from a general computation] — judged 59, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Minimum Time to Reach Destination in Directed Graph](../Problems/minimum-time-to-reach-destination-in-directed-graph.md)** (`minimum-time-to-reach-destination-in-directed-graph`)
   - constraints: 1 <= n <= 10^5; 0 <= edges.length <= 10^5; edges[i] == [ui, vi, starti, endi]; 0 <= ui, vi <= n - 1; ui != vi; 0 <= starti <= endi <= 10^9
-  - `MinimumTimeByHeap` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MinimumTimeByHeap` [from a general computation] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Minimum Time to Reach Target With Limited Power](../Problems/minimum-time-to-reach-target-with-limited-power.md)** (`minimum-time-to-reach-target-with-limited-power`)
   - constraints: 1 <= n <= 1000; 0 <= edges.length <= 1000; edges[i] = [ui, vi, ti]; 0 <= ui, vi <= n - 1; 1 <= ti <= 10^9; 1 <= power <= 1000; cost.length == n; 1 <= cost[i] <= 2000; 0 <= source, target <= n - 1
-  - `MinTimeMaxPowerByReduceGraph` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MinTimeMaxPowerByReduceGraph` [from a general computation] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Minimum Time to Transport All Individuals](../Problems/minimum-time-to-transport-all-individuals.md)** (`minimum-time-to-transport-all-individuals`)
   - constraints: 1 <= n == time.length <= 12; 1 <= k <= 5; 1 <= m <= 5; 1 <= time[i] <= 100; m == mul.length; 0.5 <= mul[i] <= 2.0
-  - `MinTimeByDijkstraOverTransportGraph` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MinTimeByDijkstraOverTransportGraph` [from a general computation] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Minimum Time to Visit Disappearing Nodes](../Problems/minimum-time-to-visit-disappearing-nodes.md)** (`minimum-time-to-visit-disappearing-nodes`)
   - constraints: 1 <= n <= 5 * 10^4; 0 <= edges.length <= 10^5; edges[i] == [ui, vi, lengthi]; 0 <= ui, vi <= n - 1; 1 <= lengthi <= 10^5; disappear.length == n; 1 <= disappear[i] <= 10^5
-  - `MinimumTimesByPriorityHeap` [no role] — judged 103, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MinimumTimesByPriorityHeap` [from a general computation] — judged 103, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Minimum Time to Visit a Cell In a Grid](../Problems/minimum-time-to-visit-a-cell-in-a-grid.md)** (`minimum-time-to-visit-a-cell-in-a-grid`)
   - constraints: m == grid.length; n == grid[i].length; 2 <= m, n <= 1000; 4 <= m * n <= 10^5; 0 <= grid[i][j] <= 10^5; grid[0][0] == 0
-  - `MinimumTimeByHeap` [no role] — judged 111, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+  - `MinimumTimeByHeap` [from a general computation] — judged 111, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 - **[Minimum Weighted Subgraph With the Required Paths](../Problems/minimum-weighted-subgraph-with-the-required-paths.md)** (`minimum-weighted-subgraph-with-the-required-paths`)
   - constraints: 3 <= n <= 10^5; 0 <= edges.length <= 10^5; edges[i].length == 3; 0 <= fromi, toi, src1, src2, dest <= n - 1; fromi != toi; src1, src2, and dest are pairwise distinct.; 1 <= weight[i] <= 10^5
-  - `MinimumWeightByReverseGraphDijkstra` [no role] — judged 58, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MinimumWeightByReverseGraphDijkstra` [from a general computation] — judged 58, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Modify Graph Edge Weights](../Problems/modify-graph-edge-weights.md)** (`modify-graph-edge-weights`)
   - constraints: 1 <= n <= 100; 1 <= edges.length <= n * (n - 1) / 2; edges[i].length == 3; 0 <= ai, bi < n; wi = -1 or 1 <= wi <= 10^7; ai != bi; 0 <= source, destination < n; source != destination; 1 <= target <= 10^9; The graph is connected, and there are no self-loops or repeated edges
-  - `ModifyEdgeWeightsByHalfDistanceFormula` [no role] — judged 77, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `ModifyEdgeWeightsByHalfDistanceFormula` [from a general computation] — judged 77, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Network Recovery Pathways](../Problems/network-recovery-pathways.md)** (`network-recovery-pathways`)
   - constraints: none stated
-  - `FindMaxPathScoreByReduceGraph` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `FindMaxPathScoreByReduceGraph` [from a general computation] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Number of Restricted Paths From First to Last Node](../Problems/number-of-restricted-paths-from-first-to-last-node.md)** (`number-of-restricted-paths-from-first-to-last-node`)
   - constraints: 1 <= n <= 2 * 10^4; n - 1 <= edges.length <= 4 * 10^4; edges[i].length == 3; 1 <= ui, vi <= n; ui != vi; 1 <= weighti <= 10^5; There is at most one edge between any two nodes.; There is at least one path between any two nodes.
-  - `CountRestrictedPathsByDagFold` [no role] — judged 45, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CountRestrictedPathsByDagFold` [from a general computation] — judged 45, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Number of Ways to Arrive at Destination](../Problems/number-of-ways-to-arrive-at-destination.md)** (`number-of-ways-to-arrive-at-destination`)
   - constraints: 1 <= n <= 200; n - 1 <= roads.length <= n * (n - 1) / 2; roads[i].length == 3; 0 <= ui, vi <= n - 1; 1 <= timei <= 10^9; ui != vi; There is at most one road connecting any two intersections.; You can reach any intersection from any other intersection.
-  - `CountWaysByDagFold` [no role] — judged 58, differential 0, execution only 0, not applicable 0, skipped 6, failed 0
+  - `CountWaysByDagFold` [from a general computation] — judged 58, differential 0, execution only 0, not applicable 0, skipped 6, failed 0
 
 - **[Path With Minimum Effort](../Problems/path-with-minimum-effort.md)** (`path-with-minimum-effort`)
   - constraints: rows == heights.length; columns == heights[i].length; 1 <= rows, columns <= 100; 1 <= heights[i][j] <= 10^6
-  - `MinimumEffortPathByHeapDijkstra` [no role] — judged 68, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+  - `MinimumEffortPathByHeapDijkstra` [from a general computation] — judged 68, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 - **[Path with Maximum Probability](../Problems/path-with-maximum-probability.md)** (`path-with-maximum-probability`)
   - constraints: 2 <= n <= 10^4; 0 <= start, end < n; start != end; 0 <= a, b < n; a != b; 0 <= succProb.length == edges.length <= 2*10^4; 0 <= succProb[i] <= 1; There is at most one edge between every two nodes.
-  - `MaxProbabilityByDijkstra` [no role] — judged 61, differential 0, execution only 0, not applicable 0, skipped 8, failed 0
+  - `MaxProbabilityByDijkstra` [from a general computation] — judged 61, differential 0, execution only 0, not applicable 0, skipped 8, failed 0
 
 - **[Reachable Nodes In Subdivided Graph](../Problems/reachable-nodes-in-subdivided-graph.md)** (`reachable-nodes-in-subdivided-graph`)
   - constraints: 0 <= edges.length <= min(n * (n - 1) / 2, 10^4); edges[i].length == 3; 0 <= ui < vi < n; There are no multiple edges in the graph.; 0 <= cnti <= 10^4; 0 <= maxMoves <= 10^9; 1 <= n <= 3000
-  - `CountReachableNodesByDijkstra` [no role] — judged 103, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CountReachableNodesByDijkstra` [from a general computation] — judged 103, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Shortest Path With At Most K Consecutive Identical Characters](../Problems/shortest-path-with-at-most-k-consecutive-identical-characters.md)** (`shortest-path-with-at-most-k-consecutive-identical-characters`)
   - constraints: 1 <= n == labels.length <= 5 * 10^4; 0 <= edges.length <= 5 * 10^4; edges[i] == [ui, vi, wi]; 0 <= ui, vi <= n - 1; ui != vi; 1 <= wi <= 10^4; labels consists of lowercase English letters; 1 <= k <= 50
-  - `MinimumPathWeightByReduceGraph` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MinimumPathWeightByReduceGraph` [from a general computation] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Swim in Rising Water](../Problems/swim-in-rising-water.md)** (`swim-in-rising-water`)
   - constraints: n == grid.length; n == grid[i].length; 1 <= n <= 50; 0 <= grid[i][j] < n^2; Each value grid[i][j] is unique.
-  - `MinTimeByHeapDijkstra` [no role] — judged 22, differential 0, execution only 0, not applicable 0, skipped 11, failed 0
+  - `MinTimeByHeapDijkstra` [from a general computation] — judged 22, differential 0, execution only 0, not applicable 0, skipped 11, failed 0
 
 ## Proposed applications
 

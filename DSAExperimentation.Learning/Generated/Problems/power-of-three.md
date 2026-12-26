@@ -37,11 +37,18 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### IsPowerOfThreeByBinarySearch
 
 - applies no curated concept
+- made: from a general computation
+  - [`BinarySearch.Find`](../Library/ProblemsByComputation.md#binarysearchfind) with `ArraySequence<·>` as `TSequence`
+- one part away, in `BinarySearch.Find`:
+  - `MatrixSequence<·>` as `TSequence` makes [Search a 2D Matrix](../Problems/search-a-2d-matrix.md)
+  - a part of its own as `TSequence` makes [Find Positive Integer Solution for a Given Equation](../Problems/find-positive-integer-solution-for-a-given-equation.md), [Guess Number Higher or Lower](../Problems/guess-number-higher-or-lower.md), [Power of Four](../Problems/power-of-four.md)
+  - `OffsetSequence<·>` as `TSequence` makes [Find in Mountain Array](../Problems/find-in-mountain-array.md), [Search in Rotated Sorted Array](../Problems/search-in-rotated-sorted-array.md) and 2 more
 - verdicts: judged 69, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### IsPowerOfThreeByDivisionLoop
 
 - applies [Bounded integer arithmetic](../Concepts/BoundedIntegerArithmetic.md) / Base-division predicate
+- made: by hand
 - verdicts: judged 69, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

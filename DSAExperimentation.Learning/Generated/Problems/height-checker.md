@@ -38,11 +38,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CountMismatchesByInsertionSort
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 108, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
 
 ### CountMismatchesByMergeSort
 
 - applies [Comparison sorting](../Concepts/ComparisonSorting.md) / Sorted rank comparison
+- made: with the library
+  - [`MergeSort.Sort`](../Library/ProblemsByComputation.md#mergesortsort) with `ArrayIndexedSequence<·>` as `TSequence`
 - verdicts: judged 108, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
 
 ## Required concepts

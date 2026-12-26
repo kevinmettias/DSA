@@ -39,11 +39,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CreateByHashMapGroupedByX
 
 - applies [Stateful data-structure operations](../Concepts/StatefulDataStructure.md) / Point-frequency lookup
+- made: with the library
+- uses: `HashMap<·, ·>`
 - verdicts: judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### CreateByPointListScan
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

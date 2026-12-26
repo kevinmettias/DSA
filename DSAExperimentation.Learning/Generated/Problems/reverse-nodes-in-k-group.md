@@ -39,11 +39,13 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### ReverseKGroupByArrayReverse
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 108, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### ReverseKGroupByPointerReversal
 
 - applies [Linked-list traversal](../Concepts/LinkedListTraversal.md) / Pointer reversal
+- made: by hand
 - verdicts: judged 108, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

@@ -84,7 +84,6 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 - `AInfinityLaws`: takes `IAInfinityAlgebra`, `IField`; built from `BoundedTuples`, `GradedOperations`
 - `DerivedFunctors`: takes `IChainComplex`, `IField`, `IModulus`; built from `FiniteChainHomology`, `FreeResolution`, `MatrixProduct`, `ResidueRingLinearSystem`, `RingSemiring`
 - `EulerCharacteristic`: takes `IChainComplex`; part of `KTheory`
-- `ExteriorDgAlgebra2`: answers `IDifferentialGradedAlgebra`; takes `IField`
 - `FiniteChainHomology`: takes `IChainComplex`, `IPrimeModulus`; built from `ResidueRingLinearSystem`; part of `DerivedFunctors`, `SimplicialHomology`, `SimplicialSetHomology`
 - `FiniteCochainAlgebra`: built from `FieldElimination`, `Rational`; part of `SullivanMinimalModels`
 - `FreeResolution`: takes `IModulus`; built from `JaggedWeights`, `TransposedWeights`, `WrittenWeights`; part of `DerivedFunctors`
@@ -95,6 +94,7 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 - `IGradedOperations`: takes `IField`
 - `ILInfinityAlgebra`: refines `IGradedOperations`; takes `IField`
 - `KTheory`: built from `EulerCharacteristic`
+- `KoszulComplex`: answers `IDifferentialGradedAlgebra`; takes `IField`; built from `CliffordAlgebra`, `FormalSum`, `FreeModule`
 - `LInfinityLaws`: takes `IField`, `ILInfinityAlgebra`; built from `BoundedTuples`, `GradedOperations`
 - `MasseyAInfinityAlgebra`: answers `IAInfinityAlgebra`; takes `IPrimeModulus`; built from `PrimeField`
 - `MinimalSullivanModel`: part of `SullivanMinimalModels`
@@ -122,6 +122,7 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 
 [Transformations/LinearMaps/Elimination](../../../DSAExperimentation/Transformations/LinearMaps/Elimination)
 
+- `Columns`: part of `LargestRemainingPivot`, `ResidueRingLinearSystem`
 - `ComplexElimination`: answers `IElimination`; built from `ArrayWeights`, `Complex`, `LinearSystem`, `RealForm`, `WrittenWeights`
 - `ExactElimination`: answers `IElimination`; takes `IField`; built from `FieldElimination`
 - `ExactLinearSystem`: takes `IEliminationArithmetic`; built from `FirstPivot`, `GaussianElimination`, `RowEchelon`; part of `FieldElimination`, `ModularLinearSystem`
@@ -135,13 +136,13 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 - `IElimination`
 - `IPivotRule`
 - `LargestPivot`: answers `IPivotRule`; part of `LinearSystem`, `LuFactorization`
-- `LargestRemainingPivot`: answers `IPivotRule`; part of `MatrixRank`
+- `LargestRemainingPivot`: answers `IPivotRule`; built from `Columns`; part of `MatrixRank`
 - `LinearSystem`: built from `GaussianElimination`, `JaggedWeights`, `LargestPivot`, `RoundedArithmetic`, `RowEchelon`, `TriangularSystem`; part of `ComplexElimination`, `ExponentialFamily`, `MetricAtPoint`, `RealElimination`, `ScrewChain`
 - `MatrixRank`: built from `Complex`, `GaussianElimination`, `JaggedWeights`, `LargestRemainingPivot`, `RealForm`, `RoundedArithmetic`, `RowEchelon`, `WrittenWeights`; part of `DiracIndexSpine`, `ReactionNetworkCrownLaws`, `StoneVonNeumann`, `ThermodynamicCrownLaws`
 - `ModularLinearSystem`: takes `IPrimeModulus`; built from `ExactLinearSystem`, `LeastResidue`, `ResidueArithmetic`; part of `MoritaEquivalence`
 - `RealElimination`: answers `IElimination`; built from `LinearSystem`; part of `QuadraticPlacement`
 - `ResidueArithmetic`: answers `IEliminationArithmetic`; takes `IPrimeModulus`; built from `ModularInverse`; part of `ModularLinearSystem`
-- `ResidueRingLinearSystem`: takes `IModulus`; built from `ExtendedEuclid`, `LeastResidue`, `ModularInverse`; part of `DerivedFunctors`, `FiniteChainHomology`
+- `ResidueRingLinearSystem`: takes `IModulus`; built from `Columns`, `ExtendedEuclid`, `LeastResidue`, `ModularInverse`; part of `DerivedFunctors`, `FiniteChainHomology`
 - `RingDeterminant`: takes `ICommutativeRing`; part of `GeneralLinearGroup`, `SpecialLinearGroup`, `SpecialOrthogonalGroup`, `SpecialUnitaryGroup`
 - `RoundedArithmetic`: answers `IEliminationArithmetic`; part of `CholeskyFactorization`, `LinearSystem`, `LuFactorization`, `MatrixRank`, `MinimalResidual`, `QrFactorization`, `SchurDecomposition`
 - `RowEchelon`: part of `ExactLinearSystem`, `GaussianElimination`, `LinearSystem`, `LuFactorization`, `MatrixRank`

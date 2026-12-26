@@ -38,11 +38,25 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### RobByIterativeTwoPass
 
 - applies no curated concept
+- made: from what a program wrote out of `WalkSumRecurrence<·, ·, ·, ·, ·, ·>`
+  - [`Memoizer.Memoize`](../Library/ProblemsByComputation.md#memoizermemoize) with `HashVertexMap<·, ·>` as `TMemo`
+  - [`LineWalks.To`](../Library/ProblemsByComputation.md#linewalksto) with `MaxPlus<·>` as `TSemiring`, its own `PassedOrRobbed` as `TSteps`
+    - which is [`WalkSumRecurrence<·, ·, ·, ·, ·, ·>`](../Library/ProblemsByComputation.md#walksumrecurrence-----) with `LineOfSteps<·, ·>` as `TWeighted`, `StepsBack<·, ·>` as `TEdges`, `OnlyEnd<·, ·, ·>` as `TEnds`
+  - [`ShortStepWalks.ReachingTwo`](../Library/ProblemsByComputation.md#shortstepwalksreachingtwo) with `MaxPlus<·>` as `TSemiring`, its own `PassedOrRobbed` as `TSteps`
+- one part away, in `Memoizer.Memoize`:
+  - `DenseVertexMap<·, ·, DenseRangeVertices>` as `TMemo` makes [Maximum Profit from Valid Topological Order in DAG](../Problems/maximum-profit-from-valid-topological-order-in-dag.md)
 - verdicts: judged 121, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### RobByMemoizedRecursion
 
 - applies [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
+- made: from what a program wrote out of `WalkSumRecurrence<·, ·, ·, ·, ·, ·>`
+  - [`Memoizer.Memoize`](../Library/ProblemsByComputation.md#memoizermemoize) with `HashVertexMap<·, ·>` as `TMemo`
+  - [`LineWalks.To`](../Library/ProblemsByComputation.md#linewalksto) with `MaxPlus<·>` as `TSemiring`, its own `PassedOrRobbed` as `TSteps`
+    - which is [`WalkSumRecurrence<·, ·, ·, ·, ·, ·>`](../Library/ProblemsByComputation.md#walksumrecurrence-----) with `LineOfSteps<·, ·>` as `TWeighted`, `StepsBack<·, ·>` as `TEdges`, `OnlyEnd<·, ·, ·>` as `TEnds`
+  - [`ShortStepWalks.ReachingTwo`](../Library/ProblemsByComputation.md#shortstepwalksreachingtwo) with `MaxPlus<·>` as `TSemiring`, its own `PassedOrRobbed` as `TSteps`
+- one part away, in `Memoizer.Memoize`:
+  - `DenseVertexMap<·, ·, DenseRangeVertices>` as `TMemo` makes [Maximum Profit from Valid Topological Order in DAG](../Problems/maximum-profit-from-valid-topological-order-in-dag.md)
 - verdicts: judged 121, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

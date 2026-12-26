@@ -81,175 +81,175 @@ strategies whose code reaches it, or both.
 
 - **[Design an ATM Machine](../Problems/design-an-atm-machine.md)** (`design-an-atm-machine`)
   - constraints: banknotesCount.length == 5; 0 <= banknotesCount[i] <= 10^9; 1 <= amount <= 10^9; At most 5000 calls in total will be made to withdraw and deposit.; At least one call will be made to each function withdraw and deposit.; Sum of banknotesCount[i] in all deposits doesn't exceed 10^9
-  - `CreateByFiveSlotArray` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CreateByFiveSlotArray` [by hand] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Contiguous-block allocation
 
 - **[Design Memory Allocator](../Problems/design-memory-allocator.md)** (`design-memory-allocator`)
   - constraints: 1 <= n, size, mID <= 1000; At most 1000 calls will be made to allocate and freeMemory.
-  - `CreateByArrayScan` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CreateByArrayScan` [by hand] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Dynamic sequence backing store
 
 - **[Design Linked List](../Problems/design-linked-list.md)** (`design-linked-list`)
   - constraints: 0 <= index, val <= 1000; Please do not use the built-in LinkedList library.; At most 2000 calls will be made to get, addAtHead, addAtTail, addAtIndex and deleteAtIndex.
-  - `CreateBySinglyLinkedListChain` [no role] — judged 0, differential 1, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CreateBySinglyLinkedListChain` [by hand] — judged 0, differential 1, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Event-sweep delta totals
 
 - **[My Calendar III](../Problems/my-calendar-iii.md)** (`my-calendar-iii`)
   - constraints: 0 <= startTime < endTime <= 10^9; At most 400 calls will be made to book.
-  - `CreateByHashMapMergeSortSweep` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CreateByHashMapMergeSortSweep` [with the library] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Frequency-count tracking
 
 - **[Frequency Tracker](../Problems/frequency-tracker.md)** (`frequency-tracker`)
   - constraints: 1 <= number <= 10^5; 1 <= frequency <= 10^5; At most, 2 * 10^5 calls will be made to add, deleteOne, and hasFrequency in total.
-  - `CreateByPairedHashMaps` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CreateByPairedHashMaps` [with the library] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Grid-cell value operations
 
 - **[Design Spreadsheet](../Problems/design-spreadsheet.md)** (`design-spreadsheet`)
   - constraints: 1 <= rows <= 10^3; 0 <= value <= 10^5; The formula is always in the format "=X+Y", where X and Y are either valid cell references or non-negative integers with values less than or equal to 10^5.; Each cell reference consists of a capital letter from 'A' to 'Z' followed by a row number between 1 and rows.; At most 10^4 calls will be made in total to setCell, resetCell, and getValue.
-  - `CreateByDictionary` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CreateByDictionary` [by hand] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### History stack navigation
 
 - **[Design Browser History](../Problems/design-browser-history.md)** (`design-browser-history`)
   - constraints: 1 <= homepage.length <= 20; 1 <= url.length <= 20; 1 <= steps <= 100; homepage and url consist of '.' or lower case English letters.; At most 5000 calls will be made to visit, back, and forward.
-  - `CreateByDynamicArrayBacked` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CreateByDynamicArrayBacked` [with the library] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Key-set backing store
 
 - **[Design HashSet](../Problems/design-hashset.md)** (`design-hashset`)
   - constraints: 0 <= key <= 10^6; At most 10^4 calls will be made to add, remove, and contains.
-  - `CreateBySetBacked` [no role] — judged 0, differential 1, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CreateBySetBacked` [with the library] — judged 0, differential 1, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Key-value backing store
 
 - **[Design HashMap](../Problems/design-hashmap.md)** (`design-hashmap`)
   - constraints: 0 <= key, value <= 10^6; At most 10^4 calls will be made to put, get, and remove.
-  - `CreateByHashMapBacked` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CreateByHashMapBacked` [with the library] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Lazy-flip bitset operations
 
 - **[Design Bitset](../Problems/design-bitset.md)** (`design-bitset`)
   - constraints: 1 <= size <= 10^5; 0 <= idx <= size - 1; At most 10^5 calls will be made in total to fix, unfix, flip, all, one, count, and toString.; At least one call will be made to all, one, count, or toString.; At most 5 calls will be made to toString.
-  - `CreateByLazyFlag` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CreateByLazyFlag` [with the library] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Linked-index randomized collection
 
 - **[Insert Delete GetRandom O(1) - Duplicates allowed](../Problems/insert-delete-getrandom-o1-duplicates-allowed.md)** (`insert-delete-getrandom-o1-duplicates-allowed`)
   - constraints: -2^31 <= val <= 2^31 - 1; At most 2 * 10^5 calls in total will be made to insert, remove, and getRandom.; There will be at least one element in the data structure when getRandom is called.
-  - `CreateByLinkedOccurrences` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CreateByLinkedOccurrences` [with the library] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Mapped word frequency index
 
 - **[Encrypt and Decrypt Strings](../Problems/encrypt-and-decrypt-strings.md)** (`encrypt-and-decrypt-strings`)
   - constraints: 1 <= keys.length == values.length <= 26; values[i].length == 2; 1 <= dictionary.length <= 100; 1 <= dictionary[i].length <= 100; All keys[i] and dictionary[i] are unique.; 1 <= word1.length <= 2000; 2 <= word2.length <= 200; All word1[i] appear in keys.; word2.length is even.; keys, values[i], dictionary[i], word1, and word2 only contain lowercase English letters.; At most 200 calls will be made to encrypt and decrypt in total.
-  - `CreateByPrecomputedFrequency` [no role] — judged 0, differential 1, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CreateByPrecomputedFrequency` [with the library] — judged 0, differential 1, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Move-to-front list
 
 - **[Queries on a Permutation With Key](../Problems/queries-on-a-permutation-with-key.md)** (`queries-on-a-permutation-with-key`)
   - constraints: 1 <= m <= 10^3; 1 <= queries.length <= m; 1 <= queries[i] <= m
-  - `AnswerQueriesByDynamicArrayMoveToFront` [no role] — judged 90, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `AnswerQueriesByDynamicArrayMoveToFront` [with the library] — judged 90, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Named-table row operations
 
 - **[Design SQL](../Problems/design-sql.md)** (`design-sql`)
   - constraints: n == names.length == columns.length; 1 <= n <= 10^4; 1 <= names[i].length, row[i].length, name.length <= 10; names[i], row[i], and name consist only of lowercase English letters.; 1 <= columns[i] <= 10; 1 <= row.length <= 10; All names[i] are distinct.; At most 2000 calls will be made to ins and rmv.; At most 10^4 calls will be made to sel.; At most 500 calls will be made to exp.
-  - `CreateByHashMapTables` [no role] — judged 0, differential 2, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CreateByHashMapTables` [with the library] — judged 0, differential 2, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Parking-slot count tracking
 
 - **[Design Parking System](../Problems/design-parking-system.md)** (`design-parking-system`)
   - constraints: 0 <= big, medium, small <= 1000; carType is 1, 2, or 3; At most 1000 calls will be made to addCar
-  - `CreateByThreeFields` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CreateByThreeFields` [by hand] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Peeking-iterator buffer
 
 - **[Peeking Iterator](../Problems/peeking-iterator.md)** (`peeking-iterator`)
   - constraints: 1 <= nums.length <= 1000; 1 <= nums[i] <= 1000; All the calls to next and peek are valid.; At most 1000 calls will be made to next, hasNext, and peek.
-  - `CreateByIndexTracked` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CreateByIndexTracked` [by hand] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Periodic-discount billing
 
 - **[Apply Discount Every n Orders](../Problems/apply-discount-every-n-orders.md)** (`apply-discount-every-n-orders`)
   - constraints: 1 <= n <= 10^4; 0 <= discount <= 100; 1 <= products.length <= 200; prices.length == products.length; 1 <= products[i] <= 200; 1 <= prices[i] <= 1000; The elements in products are unique.; 1 <= product.length <= products.length; amount.length == product.length; product[j] exists in products.; 1 <= amount[j] <= 1000; The elements of product are unique.; At most 1000 calls will be made to getBill.; Answers within 10^-5 of the actual value will be accepted.
-  - `CreateByHashMapLookup` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CreateByHashMapLookup` [with the library] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Point-frequency lookup
 
 - **[Detect Squares](../Problems/detect-squares.md)** (`detect-squares`)
   - constraints: point.length == 2; 0 <= x, y <= 1000; At most 3000 calls in total will be made to add and count.
-  - `CreateByHashMapGroupedByX` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CreateByHashMapGroupedByX` [with the library] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Ring-buffer deque operations
 
 - **[Design Circular Deque](../Problems/design-circular-deque.md)** (`design-circular-deque`)
   - constraints: 1 <= k <= 1000; 0 <= value <= 1000; At most 2000 calls will be made to insertFront, insertLast, deleteFront, deleteLast, getFront, getRear, isEmpty, isFull.
-  - `CreateByArrayBacked` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CreateByArrayBacked` [by hand] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Ring-buffer queue operations
 
 - **[Design Circular Queue](../Problems/design-circular-queue.md)** (`design-circular-queue`)
   - constraints: 1 <= k <= 1000; 0 <= value <= 1000; At most 3000 calls will be made to enQueue, deQueue, Front, Rear, isEmpty, and isFull.
-  - `CreateByArrayBacked` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CreateByArrayBacked` [by hand] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Run-length-encoded iterator
 
 - **[RLE Iterator](../Problems/rle-iterator.md)** (`rle-iterator`)
   - constraints: 2 <= encoding.length <= 1000; encoding.length is even.; 0 <= encoding[i] <= 10^9; 1 <= n <= 10^9; At most 1000 calls will be made to next.
-  - `CreateByRunLengthQueue` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CreateByRunLengthQueue` [with the library] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Short-URL registry lookup
 
 - **[Encode and Decode TinyURL](../Problems/encode-and-decode-tinyurl.md)** (`encode-and-decode-tinyurl`)
   - constraints: 1 <= url.length <= 10^4; url is guranteed to be a valid URL.
-  - `RoundTripByHashMap` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `RoundTripByHashMap` [with the library] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Stack prefix-increment operations
 
 - **[Design a Stack With Increment Operation](../Problems/design-a-stack-with-increment-operation.md)** (`design-a-stack-with-increment-operation`)
   - constraints: 1 <= maxSize, x, k <= 1000; 0 <= val <= 100; At most 1000 calls will be made to each method of increment, push and pop each separately.
-  - `CreateByIndexedList` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CreateByIndexedList` [by hand] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Swap-remove randomized set
 
 - **[Insert Delete GetRandom O(1)](../Problems/insert-delete-getrandom-o1.md)** (`insert-delete-getrandom-o1`)
   - constraints: -2^31 <= val <= 2^31 - 1; At most 2 * 10^5 calls will be made to insert, remove, and getRandom.; There will be at least one element in the data structure when getRandom is called.
-  - `CreateByHashMapSwapRemove` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CreateByHashMapSwapRemove` [with the library] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Text-cursor edit operations
 
 - **[Design a Text Editor](../Problems/design-a-text-editor.md)** (`design-a-text-editor`)
   - constraints: 1 <= text.length, k <= 40; text consists of lowercase English letters.; At most 2 * 10^4 calls in total will be made to addText, deleteText, cursorLeft and cursorRight.
-  - `CreateByListBacked` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CreateByListBacked` [by hand] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Time-window frequency query
 
 - **[Tweet Counts Per Frequency](../Problems/tweet-counts-per-frequency.md)** (`tweet-counts-per-frequency`)
   - constraints: 0 <= time, startTime, endTime <= 10^9; 0 <= endTime - startTime <= 10^4; There will be at most 10^4 calls in total to recordTweet and getTweetCountsPerFrequency.
-  - `CreateByHashMapGroupedByName` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CreateByHashMapGroupedByName` [with the library] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Two-deque middle operations
 
 - **[Design Front Middle Back Queue](../Problems/design-front-middle-back-queue.md)** (`design-front-middle-back-queue`)
   - constraints: 1 <= val <= 10^9; At most 1000 calls will be made to pushFront, pushMiddle, pushBack, popFront, popMiddle, and popBack.
-  - `CreateByTwoDeques` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CreateByTwoDeques` [from a general computation] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Two-queue stack operations
 
 - **[Implement Stack using Queues](../Problems/implement-stack-using-queues.md)** (`implement-stack-using-queues`)
   - constraints: 1 <= x <= 9; At most 100 calls will be made to push, pop, top, and empty.; All the calls to pop and top are valid.
-  - `CreateByQueuePrimitive` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CreateByQueuePrimitive` [with the library] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Two-stack queue operations
 
 - **[Implement Queue using Stacks](../Problems/implement-queue-using-stacks.md)** (`implement-queue-using-stacks`)
   - constraints: 1 <= x <= 9; At most 100 calls will be made to push, pop, peek, and empty.; All the calls to pop and peek are valid.
-  - `CreateByTwoStacks` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CreateByTwoStacks` [with the library] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Proposed applications
 

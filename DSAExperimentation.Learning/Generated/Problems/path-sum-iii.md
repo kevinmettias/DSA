@@ -39,11 +39,28 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### PathSumByDoubleDfs
 
 - applies no curated concept
+- made: by hand
+- roles: Reference
 - verdicts: judged 68, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### PathSumByPrefixSumHashMap
 
 - applies [Binary-tree fold](../Concepts/BinaryTreeFold.md) / Root-path summary
+- made: with the library
+- uses: `HashMap<·, ·>`
+- roles: Interview
+- verdicts: judged 68, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### PathSumByStretchSum
+
+- applies [Binary-tree fold](../Concepts/BinaryTreeFold.md) / Root-path summary
+- made: from a general computation
+  - [`StretchSum<·, ·, ·, ·, ·, ·, ·>`](../Library/ProblemsByComputation.md#stretchsum------) with `PlusTimes<·>` as `TSemiring`, `TotalInGroup<·, ·, Addition<·>, WideValue>` as `TKeys`, `OneEach<·, PlusTimes<·>>` as `TWorth`, `SummedPositions<·, ·, PlusTimes<·>, HashVertexMap<·, ·>>` as `TEarlier`
+  - [`StretchesInTrees.Below`](../Library/ProblemsByComputation.md#stretchesintreesbelow) with `BinaryTreeTopology<·>` as `TTopology`, `BinaryTreeChildren<·>` as `TChildren`, `PlusTimes<·>` as `TSemiring`, `TotalInGroup<·, ·, Addition<·>, WideValue>` as `TKeys`, `OneEach<·, PlusTimes<·>>` as `TWorth`, `SummedPositions<·, ·, PlusTimes<·>, HashVertexMap<·, ·>>` as `TEarlier`
+    - which is [`DepthFirstTraversal.Walk`](../Library/ProblemsByComputation.md#depthfirsttraversalwalk) with `StretchesInTrees.ThereAndBack<·, ·, ·, ·, ·, ·, ·>` as `THooks`, `NaturalChildOrder<·, ·>` as `TOrder`
+      - which is [`Reduce.Tree`](../Library/ProblemsByComputation.md#reducetree) with `DepthFirstReduceOrder<·>` as `TOrderStrategy`, `DepthFirstTraversal.HooksStep<·, ·>` as `TAlgebra`, `StaticTreeSuccessors<·, ·, ·>` as `TSuccessors`
+- one part away, in `StretchSum<·, ·, ·, ·, ·, ·, ·>`:
+  - `TotalInGroup<·, ·, Addition<·>, OwnValue<·>>` as `TKeys` makes [Subarray Sum Equals K](../Problems/subarray-sum-equals-k.md)
 - verdicts: judged 68, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts
@@ -55,6 +72,6 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 - correctness tests: per-strategy verdict counts under Strategies.
 - operation counts: per-strategy complexity bounds, assumptions and composed costs under Strategies.
 - benchmark class: `DSAExperimentation.Benchmarks.ProblemSolutions.PathSumIIIBenchmarks`
-- benchmark arms: `DoubleDfs` (baseline), `PrefixSumHashMap`.
+- benchmark arms: `DoubleDfs` (baseline), `PrefixSumHashMap`, `StretchSum`.
 - workload dimensions: `NodeCount` (Int32): 200, 1000.
 

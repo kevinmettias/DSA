@@ -39,11 +39,15 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CountGoodArraysByBruteForce
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 4, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### CountGoodArraysByModularCombinatorics
 
 - applies [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Ascending tabulation
+- made: from a general computation
+  - [`FactorialTable<·>`](../Library/ProblemsByComputation.md#factorialtable) with `LeetCodeModulus` as `TModulus`
+  - [`RepeatedCombination.Of`](../Library/ProblemsByComputation.md#repeatedcombinationof) with `ModularPower.Product` as `TOperation`
 - verdicts: judged 4, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

@@ -38,11 +38,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### IsAtOriginByHashMapLookup
 
 - applies no curated concept
+- made: with the library
+- uses: `HashMap<·, ·>`
 - verdicts: judged 112, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### IsAtOriginBySwitch
 
 - applies [State-machine simulation](../Concepts/StateMachineSimulation.md) / Direction-vector simulation
+- made: by hand
 - verdicts: judged 112, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

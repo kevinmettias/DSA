@@ -39,11 +39,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### AnswerQueriesByDynamicArrayMoveToFront
 
 - applies [Stateful data-structure operations](../Concepts/StatefulDataStructure.md) / Move-to-front list
+- made: with the library
+- uses: `DynamicArray<·>`
 - verdicts: judged 90, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### AnswerQueriesByListMoveToFront
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 90, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

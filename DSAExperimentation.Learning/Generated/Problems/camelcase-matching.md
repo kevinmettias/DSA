@@ -39,11 +39,13 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CamelMatchByRegex
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 103, differential 0, execution only 0, not applicable 0, skipped 11, failed 0
 
 ### CamelMatchByTwoPointerScan
 
 - applies [Character-sequence scanning](../Concepts/CharacterSequenceScanning.md) / Camel-case subsequence match
+- made: by hand
 - verdicts: judged 103, differential 0, execution only 0, not applicable 0, skipped 11, failed 0
 
 ## Required concepts

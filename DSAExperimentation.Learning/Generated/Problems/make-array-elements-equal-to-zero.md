@@ -39,11 +39,13 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CountValidSelectionsByBruteForceSimulation
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 115, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 ### CountValidSelectionsByPrefixSumBalance
 
 - applies [Running prefix accumulation](../Concepts/PrefixAccumulation.md) / Balance-split scan
+- made: by hand
 - verdicts: judged 115, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 ## Required concepts

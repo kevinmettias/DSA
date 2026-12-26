@@ -38,11 +38,15 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### ValidSubarraySizeByUnionFindOrder
 
 - applies no curated concept
+- made: with the library
+  - [`MergeSort.Sort`](../Library/ProblemsByComputation.md#mergesortsort) with `ArrayIndexedSequence<·>` as `TSequence`
+- also uses: `DisjointSet`
 - verdicts: judged 104, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 ### ValidSubarraySizeByWindowMinimumScan
 
 - applies [Candidate dominance](../Concepts/CandidateDominance.md) / Histogram span
+- made: by hand
 - verdicts: judged 104, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 ## Required concepts

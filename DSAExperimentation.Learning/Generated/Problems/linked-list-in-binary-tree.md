@@ -39,11 +39,13 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### IsSubPathByArraySliceWalk
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 85, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### IsSubPathByLinkedNodeWalk
 
 - applies [Binary-tree fold](../Concepts/BinaryTreeFold.md) / Root-path summary
+- made: by hand
 - verdicts: judged 85, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

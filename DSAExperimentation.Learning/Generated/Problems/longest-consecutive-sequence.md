@@ -38,11 +38,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### LongestConsecutiveBySetRunExpansion
 
 - applies no curated concept
+- made: with the library
+- uses: `Set<·>`
 - verdicts: judged 121, differential 0, execution only 0, not applicable 0, skipped 12, failed 0
 
 ### LongestConsecutiveBySortedScan
 
 - applies [Ordered set](../Concepts/OrderedSet.md) / Consecutive runs
+- made: by hand
 - verdicts: judged 121, differential 0, execution only 0, not applicable 0, skipped 12, failed 0
 
 ## Required concepts

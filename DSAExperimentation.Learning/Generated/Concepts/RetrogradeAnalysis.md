@@ -238,7 +238,7 @@ strategies whose code reaches it, or both.
 
 - **[Cat and Mouse II](../Problems/cat-and-mouse-ii.md)** (`cat-and-mouse-ii`)
   - constraints: rows == grid.length; cols = grid[i].length; 1 <= rows, cols <= 8; grid[i][j] consist only of characters 'C', 'M', 'F', '.', and '#'.; There is only one of each character 'C', 'M', and 'F' in grid.; 1 <= catJump, mouseJump <= 8
-  - `CanMouseWinByRetrogradeAnalysis` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 55, failed 0
+  - `CanMouseWinByRetrogradeAnalysis` [from a general computation] — judged 2, differential 0, execution only 0, not applicable 0, skipped 55, failed 0
 
 ## Proposed applications
 

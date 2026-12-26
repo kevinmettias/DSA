@@ -39,11 +39,13 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### FindMinArrowShotsByBruteForceRescan
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 61, differential 0, execution only 0, not applicable 0, skipped 45, failed 0
 
 ### FindMinArrowShotsBySortEndsThenGreedyScan
 
 - applies [Sorted greedy selection](../Concepts/SortedGreedySelection.md) / Interval-end greedy
+- made: by hand
 - verdicts: judged 106, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

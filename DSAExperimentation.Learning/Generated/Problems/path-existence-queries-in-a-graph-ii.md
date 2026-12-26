@@ -42,11 +42,17 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### MinDistancesByBinaryLifting
 
 - applies [Shortest-path relaxation](../Concepts/ShortestPathRelaxation.md) / Jump-table hops
+- made: with the library
+  - [`BinarySearch.UpperBound`](../Library/ProblemsByComputation.md#binarysearchupperbound) with `ArraySequence<·>` as `TSequence`
+- one part away, in `BinarySearch.UpperBound`:
+  - a part of its own as `TSequence` makes [Range Module](../Problems/range-module.md)
+  - `DynamicArraySequence<·>` as `TSequence` makes [Find Maximum Non-decreasing Array Length](../Problems/find-maximum-non-decreasing-array-length.md), [Find the Longest Valid Obstacle Course at Each Position](../Problems/find-the-longest-valid-obstacle-course-at-each-position.md), [Implement Router](../Problems/implement-router.md), [Online Majority Element In Subarray](../Problems/online-majority-element-in-subarray.md), [Range Frequency Queries](../Problems/range-frequency-queries.md) and 3 more
 - verdicts: judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### MinDistancesByRangeBfs
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

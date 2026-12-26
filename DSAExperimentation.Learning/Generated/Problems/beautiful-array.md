@@ -37,11 +37,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### ConstructByMemoizedDivideAndConquer
 
 - applies no curated concept
+- made: with the library
+- uses: `HashMap<·, ·>`
 - verdicts: judged 58, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### ConstructByPrunedBacktracking
 
 - applies [Backtracking search](../Concepts/BacktrackingSearch.md) / First solution
+- made: by hand
 - verdicts: judged 8, differential 0, execution only 0, not applicable 0, skipped 50, failed 0
 
 ## Required concepts

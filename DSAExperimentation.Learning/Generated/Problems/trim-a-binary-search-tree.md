@@ -41,11 +41,13 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### TrimByInPlaceMutation
 
 - applies [Binary-tree fold](../Concepts/BinaryTreeFold.md) / BST ordered rewrite
+- made: by hand
 - verdicts: judged 27, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### TrimByIterativeBoundaryWalk
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 27, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

@@ -80,7 +80,7 @@ strategies whose code reaches it, or both.
 
 - **[Maximize Subarrays After Removing One Conflicting Pair](../Problems/maximize-subarrays-after-removing-one-conflicting-pair.md)** (`maximize-subarrays-after-removing-one-conflicting-pair`)
   - constraints: 2 <= n <= 10^5; 1 <= conflictingPairs.length <= 2 * n; conflictingPairs[i].length == 2; 1 <= conflictingPairs[i][j] <= n; conflictingPairs[i][0] != conflictingPairs[i][1]
-  - `MaxSubarraysByGroupedBoundSweep` [no role] — judged 70, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MaxSubarraysByGroupedBoundSweep` [with the library] — judged 70, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Proposed applications
 

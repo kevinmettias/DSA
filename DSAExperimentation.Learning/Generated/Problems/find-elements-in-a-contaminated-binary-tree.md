@@ -41,11 +41,18 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CreateByListScan
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### CreateByTopDownSet
 
 - applies [Binary-tree fold](../Concepts/BinaryTreeFold.md) / Top-down derivation
+- made: from a general computation
+  - [`TopDownTraversal.Walk`](../Library/ProblemsByComputation.md#topdowntraversalwalk) with `BinaryTreeTopology<·>` as `TTopology`, `BinaryTreeChildren<·>` as `TChildren`, its own `RecoverHooks` as `THooks`, `NaturalChildOrder<·, ·>` as `TOrder`, `StaticTreeSuccessors<·, ·, ·>` as `TSuccessors`
+    - which is [`TopDownWalk.Walk`](../Library/ProblemsByComputation.md#topdownwalkwalk) with `UnguardedVisit<·>` as `TGuard`
+- also uses: `Set<·>`
+- one part away, in `TopDownTraversal.Walk`:
+  - a part of its own as `THooks` makes [Count Good Nodes in Binary Tree](../Problems/count-good-nodes-in-binary-tree.md), [Flatten Binary Tree to Linked List](../Problems/flatten-binary-tree-to-linked-list.md)
 - verdicts: judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

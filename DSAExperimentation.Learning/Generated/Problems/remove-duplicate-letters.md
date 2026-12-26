@@ -38,11 +38,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### SmallestSubsequenceByRecursiveSplit
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 99, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### SmallestSubsequenceByStackAndSet
 
 - applies [Candidate dominance](../Concepts/CandidateDominance.md) / Monotone selection
+- made: with the library
+- uses: `Stack<·>`, `Set<·>`
 - verdicts: judged 99, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

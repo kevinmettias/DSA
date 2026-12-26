@@ -43,11 +43,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### ShortestDistancesByAdjacencyBfs
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 13, differential 0, execution only 0, not applicable 0, skipped 24, failed 0
 
 ### ShortestDistancesByIntervalSet
 
 - applies [Ordered set](../Concepts/OrderedSet.md) / Nearest value
+- made: with the library
+- uses: `IntervalSet<·>`
 - verdicts: judged 13, differential 0, execution only 0, not applicable 0, skipped 24, failed 0
 
 ## Required concepts

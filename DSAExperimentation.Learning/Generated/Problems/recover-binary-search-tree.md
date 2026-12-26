@@ -38,11 +38,18 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### RecoverByInOrderHooks
 
 - applies [Binary-tree fold](../Concepts/BinaryTreeFold.md) / In-order projection
+- made: from a general computation
+  - [`InOrderTraversal.Walk`](../Library/ProblemsByComputation.md#inordertraversalwalk) with its own `ScanHooks` as `THooks`
+    - which is [`InOrderTraversal.WalkBySlot`](../Library/ProblemsByComputation.md#inordertraversalwalkbyslot) with `BinaryTreeSlotsSource<·>` as `TSource`, `BinaryTreeSlots<·>` as `TSlots`
+      - which is [`Reduce.Binary`](../Library/ProblemsByComputation.md#reducebinary) with `InOrderSlotReduceOrder<·, ·>` as `TOrderStrategy`, `InOrderTraversal.CallHooks<·, ·>` as `TAlgebra`
+- one part away, in `InOrderTraversal.Walk`:
+  - a part of its own as `THooks` makes [All Elements in Two Binary Search Trees](../Problems/all-elements-in-two-binary-search-trees.md), [Balance a Binary Search Tree](../Problems/balance-a-binary-search-tree.md), [Closest Nodes Queries in a Binary Search Tree](../Problems/closest-nodes-queries-in-a-binary-search-tree.md), [Find Mode in Binary Search Tree](../Problems/find-mode-in-binary-search-tree.md), [Increasing Order Search Tree](../Problems/increasing-order-search-tree.md), [Kth Smallest Element in a BST](../Problems/kth-smallest-element-in-a-bst.md) and 2 more
 - verdicts: judged 2, differential 63, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### RecoverByManualRecursiveScan
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 2, differential 63, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

@@ -38,11 +38,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CombinationsByBacktrackEngine
 
 - applies [Backtracking search](../Concepts/BacktrackingSearch.md) / Every solution
+- made: with the library
+  - [`Backtrack.TrySearch`](../Library/ProblemsByComputation.md#backtracktrysearch) with `BacktrackingSteps<·, ·>` as `TRules`
 - verdicts: judged 57, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
 
 ### CombinationsByBruteForce
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 57, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
 
 ## Required concepts

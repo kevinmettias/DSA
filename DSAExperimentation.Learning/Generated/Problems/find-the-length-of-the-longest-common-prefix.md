@@ -38,11 +38,19 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### LongestPrefixLengthByBruteForce
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 65, differential 0, execution only 0, not applicable 0, skipped 28, failed 0
 
 ### LongestPrefixLengthByTrie
 
 - applies [Prefix key index](../Concepts/PrefixKeyIndex.md) / Packed slots
+- made: from a general computation
+  - [`Trie<·, ·>`](../Library/ProblemsByComputation.md#trie-) with `AlphabetSlots<DecimalDigits, PackedTrieLayout, ·>` as `TStore`
+  - [`Trie<·, ·, ·, ·>`](../Library/ProblemsByComputation.md#trie---) with `TextKey` as `TKey`, `AlphabetSlots<DecimalDigits, PackedTrieLayout, ·>` as `TStore`
+- one part away, in `Trie<·, ·>`:
+  - `HashedChildren<·>` as `TStore` makes [Implement Trie (Prefix Tree)](../Problems/implement-trie-prefix-tree.md)
+  - `AlphabetSlots<EnglishLowercase, DenseTrieLayout, ·>` as `TStore` makes [Concatenated Words](../Problems/concatenated-words.md), [Implement Trie (Prefix Tree)](../Problems/implement-trie-prefix-tree.md), [Longest Common Suffix Queries](../Problems/longest-common-suffix-queries.md), [Stream of Characters](../Problems/stream-of-characters.md)
+  - `AlphabetSlots<EnglishLowercase, PackedTrieLayout, ·>` as `TStore` makes [Check If a Word Occurs As a Prefix of Any Word in a Sentence](../Problems/check-if-a-word-occurs-as-a-prefix-of-any-word-in-a-sentence.md) and 18 more
 - verdicts: judged 65, differential 0, execution only 0, not applicable 0, skipped 28, failed 0
 
 ## Required concepts

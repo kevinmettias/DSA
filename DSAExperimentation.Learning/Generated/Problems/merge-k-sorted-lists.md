@@ -42,11 +42,16 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### MergeListsByFlattenSort
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 4, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### MergeListsByHeap
 
 - applies [Priority queue](../Concepts/PriorityQueue.md) / Merged streams
+- made: from a general computation
+  - [`Heap<·, ·>`](../Library/ProblemsByComputation.md#heap-) with its own `NodeOrder` as `TOrder`
+- one part away, in `Heap<·, ·>`:
+  - `MinHeapOrder<·>` as `TOrder` makes [Design a Number Container System](../Problems/design-a-number-container-system.md), [Find Building Where Alice and Bob Can Meet](../Problems/find-building-where-alice-and-bob-can-meet.md), [Find Kth Largest XOR Coordinate Value](../Problems/find-kth-largest-xor-coordinate-value.md), [Find Servers That Handled Most Number of Requests](../Problems/find-servers-that-handled-most-number-of-requests.md), [Find the Kth Largest Integer in the Array](../Problems/find-the-kth-largest-integer-in-the-array.md), [Kth Largest Element in a Stream](../Problems/kth-largest-element-in-a-stream.md) and 8 more
 - verdicts: judged 4, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

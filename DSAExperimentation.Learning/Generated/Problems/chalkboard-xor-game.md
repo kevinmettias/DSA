@@ -38,6 +38,7 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CanAliceWinByBruteForceRecursion
 
 - applies no curated concept
+- made: by hand
 - roles: Restricted
 - verdicts: judged 46, differential 0, execution only 0, not applicable 1, skipped 60, failed 0
 - domain: DSAExperimentation.LeetCode.Solutions.ChalkboardXorGame.ChalkboardXorGameDomain
@@ -45,6 +46,10 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CanAliceWinByMemoizedRecursion
 
 - applies [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
+- made: with the library
+  - [`Memoizer.Memoize`](../Library/ProblemsByComputation.md#memoizermemoize) with `HashVertexMap<·, ·>` as `TMemo`
+- one part away, in `Memoizer.Memoize`:
+  - `DenseVertexMap<·, ·, DenseRangeVertices>` as `TMemo` makes [Maximum Profit from Valid Topological Order in DAG](../Problems/maximum-profit-from-valid-topological-order-in-dag.md)
 - roles: Restricted
 - verdicts: judged 46, differential 0, execution only 0, not applicable 1, skipped 60, failed 0
 - domain: DSAExperimentation.LeetCode.Solutions.ChalkboardXorGame.ChalkboardXorGameDomain
@@ -52,6 +57,7 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CanAliceWinByXorParityFormula
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 102, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
 
 ## Required concepts

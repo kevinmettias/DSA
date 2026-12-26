@@ -42,16 +42,34 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### MaxMovesByBruteForceMinimax
 
 - applies no curated concept
+- made: with the library
+- uses: `GridDirections`
 - verdicts: judged 96, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 ### MaxMovesByCellVertices
 
 - applies no curated concept
+- made: from a general computation
+  - [`Memoizer.Memoize`](../Library/ProblemsByComputation.md#memoizermemoize) with `HashVertexMap<·, ·>` as `TMemo`
+  - [`Grid.Where`](../Library/ProblemsByComputation.md#gridwhere) with its own `EveryCell` as `TFilter`
+  - [`BreadthFirstDistances.From`](../Library/ProblemsByComputation.md#breadthfirstdistancesfrom) with `GridSuccessors` as `TSuccessors`, `GridVertices` as `TVertices`, `CellChildren` as `TChildren`
+    - which is [`Reduce.Graph`](../Library/ProblemsByComputation.md#reducegraph) with `BreadthFirstReduceOrder<·>` as `TOrderStrategy`, `DistanceMapReduceAlgebra<·>` as `TAlgebra`, `NaturalChildOrder<·, ·>` as `TOrder`
+      - which is [`SetVisitGuard<·, ·>`](../Library/ProblemsByComputation.md#setvisitguard-) with `DenseVertexSet<·, ·>` as `TSet`
+- also uses: `GridSize`, `GridDirections`
+- one part away, in `Memoizer.Memoize`:
+  - `DenseVertexMap<·, ·, DenseRangeVertices>` as `TMemo` makes [Maximum Profit from Valid Topological Order in DAG](../Problems/maximum-profit-from-valid-topological-order-in-dag.md)
 - verdicts: judged 96, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 ### MaxMovesByReduceGraphMinimax
 
 - applies [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
+- made: from a general computation
+  - [`Memoizer.Memoize`](../Library/ProblemsByComputation.md#memoizermemoize) with `HashVertexMap<·, ·>` as `TMemo`
+  - [`BreadthFirstDistances.From`](../Library/ProblemsByComputation.md#breadthfirstdistancesfrom) with its own `KnightTopology` as `TTopology`, its own `KnightChildren` as `TChildren`
+    - which is [`Reduce.Graph`](../Library/ProblemsByComputation.md#reducegraph) with `BreadthFirstReduceOrder<·>` as `TOrderStrategy`, `DistanceMapReduceAlgebra<·>` as `TAlgebra`, `NaturalChildOrder<·, ·>` as `TOrder`, `HashVertexSet<·>` as `TVisited`, `StaticGraphSuccessors<·, ·, ·>` as `TSuccessors`
+- also uses: `Grid`, `GridDirections`
+- one part away, in `Memoizer.Memoize`:
+  - `DenseVertexMap<·, ·, DenseRangeVertices>` as `TMemo` makes [Maximum Profit from Valid Topological Order in DAG](../Problems/maximum-profit-from-valid-topological-order-in-dag.md)
 - verdicts: judged 4, differential 0, execution only 0, not applicable 0, skipped 93, failed 0
 
 ## Required concepts

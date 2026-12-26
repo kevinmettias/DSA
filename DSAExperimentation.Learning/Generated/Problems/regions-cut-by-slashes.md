@@ -39,11 +39,15 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CountRegionsByDisjointSetTriangles
 
 - applies [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
+- made: with the library
+- uses: `DisjointSet`, `Set<·>`
 - verdicts: judged 17, differential 0, execution only 0, not applicable 0, skipped 62, failed 0
 
 ### CountRegionsByExpandedFloodFill
 
 - applies no curated concept
+- made: with the library
+- uses: `GridDirections`
 - verdicts: judged 17, differential 0, execution only 0, not applicable 0, skipped 62, failed 0
 
 ## Required concepts

@@ -39,11 +39,20 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### SubtreeWithAllDeepestByRecursion
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 113, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### SubtreeWithAllDeepestByTreeFold
 
 - applies [Binary-tree fold](../Concepts/BinaryTreeFold.md) / Deepest leaves subtree
+- made: from a general computation
+  - [`TreeFold.Fold`](../Library/ProblemsByComputation.md#treefoldfold) with `BinaryTreeTopology<·>` as `TTopology`, `BinaryTreeChildren<·>` as `TChildren`, its own `DeepestSubtreeAlgebra` as `TAlgebra`, `NaturalChildOrder<·, ·>` as `TOrder`, `RecursiveFoldEvaluation<·>` as `TStrategy`, `StaticTreeSuccessors<·, ·, ·>` as `TSuccessors`
+- one part away, in `TreeFold.Fold`:
+  - `DownwardPathSumAlgebra<·, MaxPlus<·>, ·, EqualWeight<·, ·>>` as `TAlgebra` makes [Maximum Depth of Binary Tree](../Problems/maximum-depth-of-binary-tree.md)
+  - `LeafPathSumAlgebra<·, MinPlus<·>, ·, EqualWeight<·, ·>>` as `TAlgebra` makes [Minimum Depth of Binary Tree](../Problems/minimum-depth-of-binary-tree.md)
+  - `PathSumAlgebra<·, MaxPlus<·>, ·, EqualWeight<·, ·>>` as `TAlgebra` makes [Diameter of Binary Tree](../Problems/diameter-of-binary-tree.md)
+  - `PathSumAlgebra<·, MaxPlus<·>, ·, NodeValue>` as `TAlgebra` makes [Binary Tree Maximum Path Sum](../Problems/binary-tree-maximum-path-sum.md)
+  - a part of its own as `TAlgebra` makes [House Robber III](../Problems/house-robber-iii.md), [Number of Ways to Reorder Array to Get Same BST](../Problems/number-of-ways-to-reorder-array-to-get-same-bst.md)
 - verdicts: judged 113, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

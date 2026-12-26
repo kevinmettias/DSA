@@ -41,11 +41,15 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### MostCommonByDictionaryScan
 
 - applies no curated concept
+- made: with the library
+- uses: `DynamicArray<·>`
 - verdicts: judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### MostCommonByHashMapTally
 
 - applies [Hash-backed lookup](../Concepts/HashBackedLookup.md) / Token frequency scan
+- made: with the library
+- uses: `DynamicArray<·>`, `HashMap<·, ·>`, `Set<·>`
 - verdicts: judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

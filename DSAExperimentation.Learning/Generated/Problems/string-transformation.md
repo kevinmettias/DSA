@@ -40,11 +40,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### NumberOfWaysByBruteForceRotationCompare
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 59, differential 0, execution only 0, not applicable 0, skipped 26, failed 0
 
 ### NumberOfWaysByZFunction
 
 - applies [Suffix text index](../Concepts/SuffixTextIndex.md) / Z-function prefix match
+- made: with the library
+- uses: `ZFunction`
 - verdicts: judged 59, differential 0, execution only 0, not applicable 0, skipped 26, failed 0
 
 ## Required concepts

@@ -42,11 +42,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### ValidArrangementByDictionaryWithList
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 66, differential 0, execution only 0, not applicable 0, skipped 11, failed 0
 
 ### ValidArrangementByRepoHashMapWithStack
 
 - applies [Frontier exploration](../Concepts/FrontierExploration.md) / Depth order
+- made: with the library
+- uses: `Stack<·>`, `HashMap<·, ·>`
 - verdicts: judged 66, differential 0, execution only 0, not applicable 0, skipped 11, failed 0
 
 ## Required concepts

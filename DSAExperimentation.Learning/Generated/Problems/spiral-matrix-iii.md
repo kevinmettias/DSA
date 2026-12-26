@@ -39,11 +39,15 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### SpiralWalkByGrowingStride
 
 - applies [Grid traversal](../Concepts/GridTraversal.md) / Growing-stride spiral walk
+- made: with the library
+- uses: `GridDirections`
 - verdicts: judged 74, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### SpiralWalkByVisitedSet
 
 - applies no curated concept
+- made: with the library
+- uses: `GridDirections`
 - verdicts: judged 74, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

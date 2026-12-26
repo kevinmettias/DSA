@@ -40,11 +40,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### FlipAndInvertImageByStackReverse
 
 - applies no curated concept
+- made: with the library
+- uses: `Stack<·>`
 - verdicts: judged 53, differential 0, execution only 0, not applicable 0, skipped 8, failed 0
 
 ### FlipAndInvertImageByTwoPointerReverse
 
 - applies [Grid traversal](../Concepts/GridTraversal.md) / Row-mirror inversion
+- made: by hand
 - verdicts: judged 53, differential 0, execution only 0, not applicable 0, skipped 8, failed 0
 
 ## Required concepts

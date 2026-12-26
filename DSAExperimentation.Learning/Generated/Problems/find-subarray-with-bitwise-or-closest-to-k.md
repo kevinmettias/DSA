@@ -39,11 +39,13 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### MinimumDifferenceByBruteForce
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 112, differential 0, execution only 0, not applicable 0, skipped 9, failed 0
 
 ### MinimumDifferenceByOrCompression
 
 - applies [Range aggregation](../Concepts/RangeAggregation.md) / Compressed aggregate runs
+- made: by hand
 - verdicts: judged 112, differential 0, execution only 0, not applicable 0, skipped 9, failed 0
 
 ## Required concepts

@@ -38,11 +38,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### StringSequenceByGrowableBuffer
 
 - applies [Character-sequence scanning](../Concepts/CharacterSequenceScanning.md) / Incremental target-prefix sequence
+- made: with the library
+- uses: `DynamicArray<·>`
 - verdicts: judged 41, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### StringSequenceByStringBuilder
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 41, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

@@ -38,11 +38,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CountDifferentSubsequenceGcdsBySetMultiples
 
 - applies [Range aggregation](../Concepts/RangeAggregation.md) / Divisor-multiple fold
+- made: with the library
+- uses: `Set<·>`
 - verdicts: judged 97, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
 
 ### CountDifferentSubsequenceGcdsByWholeArrayScan
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 97, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
 
 ## Required concepts

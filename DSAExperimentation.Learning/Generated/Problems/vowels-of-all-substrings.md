@@ -38,11 +38,15 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CountVowelsByContributionFormula
 
 - applies [Character-sequence scanning](../Concepts/CharacterSequenceScanning.md) / Prefix totals
+- made: with the library
+  - [`LetterSet<·, ·>`](../Library/ProblemsByComputation.md#letterset-) with `EnglishVowels` as `TSet`, `EnglishLetters` as `TAlphabet`
 - verdicts: judged 79, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 ### CountVowelsBySubstringScan
 
 - applies no curated concept
+- made: with the library
+  - [`LetterSet<·, ·>`](../Library/ProblemsByComputation.md#letterset-) with `EnglishVowels` as `TSet`, `EnglishLetters` as `TAlphabet`
 - verdicts: judged 79, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 ## Required concepts

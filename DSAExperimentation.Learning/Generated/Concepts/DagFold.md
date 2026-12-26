@@ -471,7 +471,9 @@ strategies whose code reaches it, or both.
 
 ## Experiments
 
+- `DSAExperimentation.Benchmarks.ProblemSolutions.ClimbingStairsBenchmarks.LineWalk` benchmarked against `DSAExperimentation.Benchmarks.ProblemSolutions.ClimbingStairsBenchmarks.IterativeRollingTotals`: no measured row
 - `DSAExperimentation.Benchmarks.ProblemSolutions.ClimbingStairsBenchmarks.MemoizedRecurrence` benchmarked against `DSAExperimentation.Benchmarks.ProblemSolutions.ClimbingStairsBenchmarks.IterativeRollingTotals`: no measured row
+- `DSAExperimentation.Benchmarks.ProblemSolutions.ClimbingStairsBenchmarks.WrittenOutWalk` benchmarked against `DSAExperimentation.Benchmarks.ProblemSolutions.ClimbingStairsBenchmarks.IterativeRollingTotals`: no measured row
 - `DSAExperimentation.Benchmarks.StrategySwaps.FoldMaintenanceBenchmarks.PulledAndRecombined` benchmarked against `DSAExperimentation.Benchmarks.StrategySwaps.FoldMaintenanceBenchmarks.Recomputed`: no measured row
 - `DSAExperimentation.Benchmarks.StrategySwaps.FoldMaintenanceBenchmarks.PulledAsDifferences` benchmarked against `DSAExperimentation.Benchmarks.StrategySwaps.FoldMaintenanceBenchmarks.Recomputed`: no measured row
 - `DSAExperimentation.Benchmarks.StrategySwaps.FoldMaintenanceBenchmarks.PulledThroughChildTrees` benchmarked against `DSAExperimentation.Benchmarks.StrategySwaps.FoldMaintenanceBenchmarks.Recomputed`: no measured row
@@ -485,7 +487,7 @@ strategies whose code reaches it, or both.
 
 ## Evidence
 
-- [ClimbingStairsBenchmarks](../Evidence/README.md#climbingstairsbenchmarks) — no declared experiment family; benchmark arms: `IterativeRollingTotals`, `MemoizedRecurrence`; workload dimensions: `StepCount`: 10, 25, 40; measured rows: none in baseline.tsv; architecture evidence: none.
+- [ClimbingStairsBenchmarks](../Evidence/README.md#climbingstairsbenchmarks) — no declared experiment family; benchmark arms: `IterativeRollingTotals`, `MemoizedRecurrence`, `LineWalk`, `WrittenOutWalk`; workload dimensions: `StepCount`: 10, 25, 40; measured rows: none in baseline.tsv; architecture evidence: none.
 - [FoldMaintenanceBenchmarks](../Evidence/README.md#foldmaintenancebenchmarks) — declared by `DSAExperimentation.Experiments.Families.Folding.FoldMaintenanceConfigurations`; benchmarked configurations: `Recomputed`, `PushedAndRecombined`, `PushedAsDifferences`, `PushedThroughChildTrees`, `PulledAndRecombined`, `PulledAsDifferences`, `PulledThroughChildTrees`; benchmark arms: `Recomputed`, `PushedAndRecombined`, `PushedAsDifferences`, `PushedThroughChildTrees`, `PulledAndRecombined`, `PulledAsDifferences`, `PulledThroughChildTrees`; workload dimensions: `Shape`: Tree, Hub, Forest; measured rows: none in baseline.tsv; architecture evidence: none.
 - [FoldTierBenchmarks](../Evidence/README.md#foldtierbenchmarks) — declared by `DSAExperimentation.Experiments.Families.Folding.FoldTierConfigurations`; benchmarked configurations: `TreeTier`, `DagTier`, `GraphTier`; benchmark arms: `TreeTier`, `DagTier`, `GraphTier`; workload dimensions: `NodeCount`: 10000, 200000; measured rows: 6 in baseline.tsv; architecture evidence: 1 section(s).
 - [SkewedFoldTierBenchmarks](../Evidence/README.md#skewedfoldtierbenchmarks) — declared by `DSAExperimentation.Experiments.Families.Folding.FoldTierConfigurations`; benchmarked configurations: `TreeTier`, `DagTier`, `GraphTier`; benchmark arms: `TreeTier`, `DagTier`, `GraphTier`; workload dimensions: `NodeCount`: 1000, 3000; measured rows: none in baseline.tsv; architecture evidence: none.

@@ -42,11 +42,18 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### MinimumCostByAllPairsShortestPaths
 
 - applies [Shortest-path relaxation](../Concepts/ShortestPathRelaxation.md) / All-pairs relaxation
+- made: from a general computation
+  - [`AllPairsShortestPaths.TryComputeDistances`](../Library/ProblemsByComputation.md#allpairsshortestpathstrycomputedistances) with its own `LetterTopology` as `TTopology`, `ListEdges<·, ·>` as `TEdges`
+- also uses: `EnglishLowercase`
+- one part away, in `AllPairsShortestPaths.TryComputeDistances`:
+  - a part of its own as `TTopology` makes [Minimum Cost to Convert String II](../Problems/minimum-cost-to-convert-string-ii.md)
+  - `WeightedAdjacencyTopology<·>` as `TTopology` makes [Course Schedule IV](../Problems/course-schedule-iv.md), [Find the City With the Smallest Number of Neighbors at a Threshold Distance](../Problems/find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance.md), [Network Delay Time](../Problems/network-delay-time.md), [Number of Possible Sets of Closing Branches](../Problems/number-of-possible-sets-of-closing-branches.md)
 - verdicts: judged 61, differential 0, execution only 0, not applicable 0, skipped 33, failed 0
 
 ### MinimumCostByBruteForceFloydWarshall
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 61, differential 0, execution only 0, not applicable 0, skipped 33, failed 0
 
 ## Required concepts

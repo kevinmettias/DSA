@@ -40,11 +40,15 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### SurvivorHealthsByRepeatedScan
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 132, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### SurvivorHealthsByStackSimulation
 
 - applies [Stack collision resolution](../Concepts/StackCollisionResolution.md) / Stack collision resolution
+- made: with the library
+  - [`MergeSort.Sort`](../Library/ProblemsByComputation.md#mergesortsort) with `ArrayIndexedSequence<·>` as `TSequence`
+- also uses: `Stack<·>`
 - verdicts: judged 132, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

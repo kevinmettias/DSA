@@ -42,11 +42,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CountValidWordsByMaskComparison
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 38, differential 0, execution only 0, not applicable 0, skipped 30, failed 0
 
 ### CountValidWordsByMaskSubsetEnumeration
 
 - applies [Backtracking search](../Concepts/BacktrackingSearch.md) / Submask enumeration
+- made: with the library
+- uses: `HashMap<·, ·>`
 - verdicts: judged 38, differential 0, execution only 0, not applicable 0, skipped 30, failed 0
 
 ## Required concepts

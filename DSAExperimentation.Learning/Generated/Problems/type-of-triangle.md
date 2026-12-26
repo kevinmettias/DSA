@@ -38,11 +38,15 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### ClassifyByDirectComparison
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 73, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 ### ClassifyByMergeSort
 
 - applies [Geometric computation](../Concepts/GeometricComputation.md) / Side-length classification
+- made: with the library
+  - [`MergeSort.Sort`](../Library/ProblemsByComputation.md#mergesortsort) with `ArrayIndexedSequence<·>` as `TSequence`
+- also uses: `EuclideanPolygons`
 - verdicts: judged 73, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 ## Required concepts

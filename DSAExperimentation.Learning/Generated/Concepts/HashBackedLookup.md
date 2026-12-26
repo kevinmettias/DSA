@@ -81,103 +81,103 @@ strategies whose code reaches it, or both.
 
 - **[First Unique Character in a String](../Problems/first-unique-character-in-a-string.md)** (`first-unique-character-in-a-string`)
   - constraints: 1 <= s.length <= 10^5; s consists of only lowercase English letters.
-  - `FirstUniqCharByHashMapTwoPass` [no role] — judged 90, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+  - `FirstUniqCharByHashMapTwoPass` [with the library] — judged 90, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 - **[Group Anagrams](../Problems/group-anagrams.md)** (`group-anagrams`)
   - constraints: 1 <= strs.length <= 10^4; 0 <= strs[i].length <= 100; strs[i] consists of lowercase English letters.
-  - `GroupByHashMap` [no role] — judged 69, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `GroupByHashMap` [with the library] — judged 69, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Valid Anagram](../Problems/valid-anagram.md)** (`valid-anagram`)
   - constraints: 1 <= s.length, t.length <= 5 * 10^4; s and t consist of lowercase English letters.
-  - `IsAnagramByHashMapFrequencyCount` [no role] — judged 104, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
+  - `IsAnagramByHashMapFrequencyCount` [with the library] — judged 104, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
 
 ### Composite key-set validation
 
 - **[Valid Sudoku](../Problems/valid-sudoku.md)** (`valid-sudoku`)
   - constraints: board.length == 9; board[i].length == 9; board[i][j] is a digit 1-9 or '.'.
-  - `IsValidBySetKeys` [no role] — judged 19, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `IsValidBySetKeys` [from a general computation] — judged 19, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Frequency GCD check
 
 - **[X of a Kind in a Deck of Cards](../Problems/x-of-a-kind-in-a-deck-of-cards.md)** (`x-of-a-kind-in-a-deck-of-cards`)
   - constraints: 1 <= deck.length <= 10^4; 0 <= deck[i] < 10^4
-  - `HasGroupsSizeXByHashMapCount` [no role] — judged 113, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `HasGroupsSizeXByHashMapCount` [with the library] — judged 113, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Hash membership probe
 
 - **[Contains Duplicate](../Problems/contains-duplicate.md)** (`contains-duplicate`)
   - constraints: 1 <= nums.length <= 10^5; -10^9 <= nums[i] <= 10^9
-  - `HasDuplicateBySetProbe` [no role] — judged 81, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
+  - `HasDuplicateBySetProbe` [with the library] — judged 81, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
 
 - **[Distinct Prime Factors of Product of Array](../Problems/distinct-prime-factors-of-product-of-array.md)** (`distinct-prime-factors-of-product-of-array`)
   - constraints: 1 <= nums.length <= 10^4; 2 <= nums[i] <= 1000
-  - `DistinctPrimeFactorsByElementFactorSet` [no role] — judged 81, differential 0, execution only 0, not applicable 0, skipped 32, failed 0
+  - `DistinctPrimeFactorsByElementFactorSet` [with the library] — judged 81, differential 0, execution only 0, not applicable 0, skipped 32, failed 0
 
 - **[Linked List Components](../Problems/linked-list-components.md)** (`linked-list-components`)
   - constraints: The number of nodes in the linked list is n.; 1 <= n <= 10^4; 0 <= Node.val < n; All the values Node.val are unique.; 1 <= nums.length <= n; 0 <= nums[i] < n; All the values of nums are unique.
-  - `CountComponentsBySetMembership` [no role] — judged 106, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CountComponentsBySetMembership` [with the library] — judged 106, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Missing Number](../Problems/missing-number.md)** (`missing-number`)
   - constraints: n == nums.length; 1 <= n <= 10^4; 0 <= nums[i] <= n; All the numbers of nums are unique.
-  - `FindMissingNumberBySetMembership` [no role] — judged 40, differential 0, execution only 0, not applicable 0, skipped 7, failed 0
+  - `FindMissingNumberBySetMembership` [with the library] — judged 40, differential 0, execution only 0, not applicable 0, skipped 7, failed 0
 
 - **[N-Repeated Element in Size 2N Array](../Problems/n-repeated-element-in-size-2n-array.md)** (`n-repeated-element-in-size-2n-array`)
   - constraints: 2 <= n <= 5000; nums.length == 2 * n; 0 <= nums[i] <= 10^4; nums contains n + 1 unique elements and one of them is repeated exactly n times.
-  - `FindRepeatedByTrackingSet` [no role] — judged 4, differential 0, execution only 0, not applicable 0, skipped 88, failed 0
+  - `FindRepeatedByTrackingSet` [with the library] — judged 4, differential 0, execution only 0, not applicable 0, skipped 88, failed 0
 
 - **[Single Number](../Problems/single-number.md)** (`single-number`)
   - constraints: 1 <= nums.length <= 3 * 10^4; -3 * 10^4 <= nums[i] <= 3 * 10^4; Each element in the array appears twice except for one element which appears only once.
-  - `FindUniqueBySetToggling` [no role] — judged 69, differential 0, execution only 0, not applicable 0, skipped 39, failed 0
+  - `FindUniqueBySetToggling` [by hand] — judged 69, differential 0, execution only 0, not applicable 0, skipped 39, failed 0
 
 - **[Single Number III](../Problems/single-number-iii.md)** (`single-number-iii`)
   - constraints: 2 <= nums.length <= 3 * 10^4; -2^31 <= nums[i] <= 2^31 - 1; Each integer in nums will appear twice, only two integers will appear once.
-  - `FindSingleNumbersByHashMapFrequencyCount` [no role] — judged 60, differential 0, execution only 0, not applicable 0, skipped 37, failed 0
+  - `FindSingleNumbersByHashMapFrequencyCount` [with the library] — judged 60, differential 0, execution only 0, not applicable 0, skipped 37, failed 0
 
 - **[Two Sum](../Problems/two-sum.md)** (`two-sum`)
   - constraints: 2 <= nums.length <= 10^4; -10^9 <= nums[i] <= 10^9; -10^9 <= target <= 10^9; Only one valid answer exists.
-  - `TryFindIndicesByHashMap` [no role] — judged 31, differential 0, execution only 0, not applicable 0, skipped 45, failed 0
+  - `TryFindIndicesByHashMap` [with the library] — judged 31, differential 0, execution only 0, not applicable 0, skipped 45, failed 0
 
 ### Keyed sum merge
 
 - **[Merge Similar Items](../Problems/merge-similar-items.md)** (`merge-similar-items`)
   - constraints: 1 <= items1.length, items2.length <= 1000; items1[i].length == items2[i].length == 2; 1 <= valuei, weighti <= 1000; Each valuei in items1 is unique.; Each valuei in items2 is unique.
-  - `MergeByHashMapAndMergeSort` [no role] — judged 96, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MergeByHashMapAndMergeSort` [with the library] — judged 96, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Keyed table aggregation
 
 - **[Display Table of Food Orders in a Restaurant](../Problems/display-table-of-food-orders-in-a-restaurant.md)** (`display-table-of-food-orders-in-a-restaurant`)
   - constraints: 1 <= orders.length <= 5 * 10^4; orders[i].length == 3; 1 <= customerNamei.length, foodItemi.length <= 20; customerNamei and foodItemi consist of lowercase and uppercase English letters and the space character.; tableNumberi is a valid integer between 1 and 500.
-  - `DisplayTableByGroupedHashMap` [no role] — judged 53, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `DisplayTableByGroupedHashMap` [with the library] — judged 53, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Palindrome half mirror
 
 - **[Smallest Palindromic Rearrangement I](../Problems/smallest-palindromic-rearrangement-i.md)** (`smallest-palindromic-rearrangement-i`)
   - constraints: 1 <= s.length <= 10^5; s consists of lowercase English letters.; s is guaranteed to be palindromic.
-  - `RearrangeByCharArrayReverse` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `RearrangeByCharArrayReverse` [by hand] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Pointer relink compaction
 
 - **[Delete Nodes From Linked List Present in Array](../Problems/delete-nodes-from-linked-list-present-in-array.md)** (`delete-nodes-from-linked-list-present-in-array`)
   - constraints: 1 <= nums.length <= 10^5; 1 <= nums[i] <= 10^5; All elements in nums are unique.; The number of nodes in the given list is in the range [1, 10^5].; 1 <= Node.val <= 10^5; The input is generated such that there is at least one node in the linked list that has a value not present in nums.
-  - `ModifiedListBySetFilter` [no role] — judged 87, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `ModifiedListBySetFilter` [with the library] — judged 87, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Prefix-suffix pair index
 
 - **[Prefix and Suffix Search](../Problems/prefix-and-suffix-search.md)** (`prefix-and-suffix-search`)
   - constraints: 1 <= words.length <= 10^4; 1 <= words[i].length <= 7; 1 <= pref.length, suff.length <= 7; words[i], pref and suff consist of lowercase English letters only.; At most 10^4 calls will be made to the function f.
-  - `CreateByPrecomputedHashMap` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CreateByPrecomputedHashMap` [with the library] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Subarray signature set
 
 - **[K Divisible Elements Subarrays](../Problems/k-divisible-elements-subarrays.md)** (`k-divisible-elements-subarrays`)
   - constraints: 1 <= nums.length <= 200; 1 <= nums[i], p <= 200; 1 <= k <= nums.length
-  - `CountDistinctBySetDedupe` [no role] — judged 118, differential 0, execution only 0, not applicable 0, skipped 13, failed 0
+  - `CountDistinctBySetDedupe` [with the library] — judged 118, differential 0, execution only 0, not applicable 0, skipped 13, failed 0
 
 ### Token frequency scan
 
 - **[Most Common Word](../Problems/most-common-word.md)** (`most-common-word`)
   - constraints: 1 <= paragraph.length <= 1000; paragraph consists of English letters, space ' ', or one of the symbols: "!?',;.".; 0 <= banned.length <= 100; 1 <= banned[i].length <= 10; banned[i] consists of only lowercase English letters.
-  - `MostCommonByHashMapTally` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MostCommonByHashMapTally` [with the library] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Proposed applications
 

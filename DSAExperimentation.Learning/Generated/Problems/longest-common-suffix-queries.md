@@ -43,11 +43,19 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### FindIndicesByBruteForce
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 78, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
 
 ### FindIndicesByTrie
 
 - applies [Suffix text index](../Concepts/SuffixTextIndex.md) / Reversed word trie
+- made: from a general computation
+  - [`Trie<·, ·>`](../Library/ProblemsByComputation.md#trie-) with `AlphabetSlots<EnglishLowercase, DenseTrieLayout, ·>` as `TStore`
+- also uses: `TextKey`, `Trie<·, ·, ·, ·>`
+- one part away, in `Trie<·, ·>`:
+  - `AlphabetSlots<DecimalDigits, PackedTrieLayout, ·>` as `TStore` makes [Find the Length of the Longest Common Prefix](../Problems/find-the-length-of-the-longest-common-prefix.md)
+  - `HashedChildren<·>` as `TStore` makes [Implement Trie (Prefix Tree)](../Problems/implement-trie-prefix-tree.md)
+  - `AlphabetSlots<EnglishLowercase, PackedTrieLayout, ·>` as `TStore` makes [Check If a Word Occurs As a Prefix of Any Word in a Sentence](../Problems/check-if-a-word-occurs-as-a-prefix-of-any-word-in-a-sentence.md), [Count Prefix and Suffix Pairs I](../Problems/count-prefix-and-suffix-pairs-i.md), [Count Prefix and Suffix Pairs II](../Problems/count-prefix-and-suffix-pairs-ii.md), [Counting Words With a Given Prefix](../Problems/counting-words-with-a-given-prefix.md) and 15 more
 - verdicts: judged 78, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
 
 ## Required concepts

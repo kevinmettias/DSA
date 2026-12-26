@@ -40,11 +40,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### FindMissingNumberByBruteForce
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 40, differential 0, execution only 0, not applicable 0, skipped 7, failed 0
 
 ### FindMissingNumberBySetMembership
 
 - applies [Hash-backed lookup](../Concepts/HashBackedLookup.md) / Hash membership probe
+- made: with the library
+- uses: `Set<·>`
 - verdicts: judged 40, differential 0, execution only 0, not applicable 0, skipped 7, failed 0
 
 ## Required concepts

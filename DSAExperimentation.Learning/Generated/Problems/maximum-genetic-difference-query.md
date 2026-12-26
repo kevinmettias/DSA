@@ -42,11 +42,18 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### MaxGeneticDifferenceByAncestorWalk
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 8, differential 0, execution only 0, not applicable 0, skipped 50, failed 0
 
 ### MaxGeneticDifferenceByBitTrieDfs
 
 - applies [Prefix key index](../Concepts/PrefixKeyIndex.md) / Fixed depth bit key
+- made: from a general computation
+  - [`DepthFirstTraversal.Walk`](../Library/ProblemsByComputation.md#depthfirsttraversalwalk) with `RootedTreeTopology` as `TTopology`, `ListChildren<·>` as `TChildren`, its own `AncestorWalk` as `THooks`, `NaturalChildOrder<·, ·>` as `TOrder`
+    - which is [`Reduce.Tree`](../Library/ProblemsByComputation.md#reducetree) with `DepthFirstReduceOrder<·>` as `TOrderStrategy`, `DepthFirstTraversal.HooksStep<·, ·>` as `TAlgebra`, `StaticTreeSuccessors<·, ·, ·>` as `TSuccessors`
+- also uses: `ParentArrayTree`, `PooledCountedBitTrie`
+- one part away, in `DepthFirstTraversal.Walk`:
+  - a part of its own as `THooks` makes [Operations on Tree](../Problems/operations-on-tree.md)
 - verdicts: judged 8, differential 0, execution only 0, not applicable 0, skipped 50, failed 0
 
 ## Required concepts

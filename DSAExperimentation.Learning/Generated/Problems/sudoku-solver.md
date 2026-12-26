@@ -40,16 +40,28 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### TrySolveByBacktrackEngine
 
 - applies no curated concept
+- made: from a general computation
+  - [`Backtrack.TrySearch`](../Library/ProblemsByComputation.md#backtracktrysearch) with `BacktrackingSteps<·, ·>` as `TRules`
+  - [`Sudoku<·>`](../Library/ProblemsByComputation.md#sudoku) with `ClassicSudoku` as `TGrid`
+- also uses: `SudokuDigits`
 - verdicts: judged 5, differential 0, execution only 0, not applicable 0, skipped 15, failed 0
 
 ### TrySolveByExactCover
 
 - applies [Exact cover search](../Concepts/ExactCoverSearch.md) / First cover
+- made: from a general computation
+  - [`AlgorithmX.TryFindCover`](../Library/ProblemsByComputation.md#algorithmxtryfindcover) with `SudokuCover<ClassicSudoku>` as `TProblem`
+    - which is [`AlgorithmX.TrySearch`](../Library/ProblemsByComputation.md#algorithmxtrysearch) with `FirstCover` as `TVisitor`
+- also uses: `SudokuDigits`
+- one part away, in `AlgorithmX.TrySearch`:
+  - `CoverCount` as `TVisitor` makes [N-Queens II](../Problems/n-queens-ii.md)
 - verdicts: judged 5, differential 0, execution only 0, not applicable 0, skipped 15, failed 0
 
 ### TrySolveBySpecializedRecursion
 
 - applies no curated concept
+- made: from a general computation
+  - [`Sudoku<·>`](../Library/ProblemsByComputation.md#sudoku) with `ClassicSudoku` as `TGrid`
 - verdicts: judged 5, differential 0, execution only 0, not applicable 0, skipped 15, failed 0
 
 ## Required concepts

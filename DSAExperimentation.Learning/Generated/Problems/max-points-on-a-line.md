@@ -40,11 +40,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### MaxPointsByCrossProduct
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 97, differential 0, execution only 0, not applicable 0, skipped 9, failed 0
 
 ### MaxPointsBySlopeGrouping
 
 - applies [Geometric computation](../Concepts/GeometricComputation.md) / Slope-frequency scan
+- made: with the library
+- uses: `HashMap<·, ·>`, `GreatestCommonDivisor`
 - verdicts: judged 97, differential 0, execution only 0, not applicable 0, skipped 9, failed 0
 
 ## Required concepts

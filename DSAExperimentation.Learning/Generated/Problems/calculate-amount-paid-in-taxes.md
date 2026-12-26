@@ -43,11 +43,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CalculateTaxByBracketArrayWalk
 
 - applies [Bounded integer arithmetic](../Concepts/BoundedIntegerArithmetic.md) / Bracket progressive tax sum
+- made: by hand
 - verdicts: judged 119, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
 
 ### CalculateTaxByRandomAccessSequence
 
 - applies no curated concept
+- made: with the library
+- uses: `ArraySequence<·>`
 - verdicts: judged 119, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
 
 ## Required concepts

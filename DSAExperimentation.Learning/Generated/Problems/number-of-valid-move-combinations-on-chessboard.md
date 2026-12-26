@@ -43,11 +43,16 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CountCombinationsByCartesianProduct
 
 - applies no curated concept
+- made: with the library
+- uses: `ChessPiece`, `PieceMove`
 - verdicts: judged 99, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 ### CountCombinationsByPrunedBacktracking
 
 - applies [Backtracking search](../Concepts/BacktrackingSearch.md) / Every solution
+- made: with the library
+  - [`Backtrack.TrySearch`](../Library/ProblemsByComputation.md#backtracktrysearch) with `BacktrackingSteps<·, ·>` as `TRules`
+- also uses: `ChessPiece`, `PieceMove`
 - verdicts: judged 99, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 ## Required concepts

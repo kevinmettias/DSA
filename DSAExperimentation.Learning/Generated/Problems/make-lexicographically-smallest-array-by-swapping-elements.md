@@ -39,11 +39,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### LexicographicallySmallestArrayByContiguousGroups
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 121, differential 0, execution only 0, not applicable 0, skipped 6, failed 0
 
 ### LexicographicallySmallestArrayByDisjointSet
 
 - applies [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
+- made: with the library
+- uses: `DisjointSet`
 - verdicts: judged 121, differential 0, execution only 0, not applicable 0, skipped 6, failed 0
 
 ## Required concepts

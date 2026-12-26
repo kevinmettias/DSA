@@ -39,11 +39,16 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CreateByArrayBacked
 
 - applies [Stateful data-structure operations](../Concepts/StatefulDataStructure.md) / Ring-buffer deque operations
+- made: by hand
 - verdicts: judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### CreateByBoundedDeque
 
 - applies no curated concept
+- made: from a general computation
+  - [`CircularBuffer<·, ·>`](../Library/ProblemsByComputation.md#circularbuffer-) with `BoundedCapacity` as `TCapacity`
+- one part away, in `CircularBuffer<·, ·>`:
+  - `UnboundedCapacity` as `TCapacity` makes [Count Non-Decreasing Subarrays After K Operations](../Problems/count-non-decreasing-subarrays-after-k-operations.md), [Cyclically Rotating a Grid](../Problems/cyclically-rotating-a-grid.md), [Design Front Middle Back Queue](../Problems/design-front-middle-back-queue.md), [Faulty Keyboard](../Problems/faulty-keyboard.md), [Find Consecutive Integers from a Data Stream](../Problems/find-consecutive-integers-from-a-data-stream.md), [Maximum Number of Tasks You Can Assign](../Problems/maximum-number-of-tasks-you-can-assign.md) and 3 more
 - verdicts: judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

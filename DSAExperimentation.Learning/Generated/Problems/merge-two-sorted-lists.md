@@ -39,11 +39,13 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### MergeByDummyHeadSplice
 
 - applies [Linked-list traversal](../Concepts/LinkedListTraversal.md) / Sorted merge selection
+- made: by hand
 - verdicts: judged 104, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### MergeByRecursiveSelection
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 104, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

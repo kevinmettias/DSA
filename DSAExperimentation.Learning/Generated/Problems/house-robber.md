@@ -38,11 +38,32 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### RobByIterativeRollingTotals
 
 - applies no curated concept
+- made: by hand
+- verdicts: judged 107, differential 0, execution only 0, not applicable 0, skipped 6, failed 0
+
+### RobByLineWalk
+
+- applies no curated concept
+- made: from a general computation
+  - [`LineWalks.To`](../Library/ProblemsByComputation.md#linewalksto) with `MaxPlus<·>` as `TSemiring`, its own `PassedOrRobbed` as `TSteps`
+    - which is [`WalkSumRecurrence<·, ·, ·, ·, ·, ·>`](../Library/ProblemsByComputation.md#walksumrecurrence-----) with `LineOfSteps<·, ·>` as `TWeighted`, `StepsBack<·, ·>` as `TEdges`, `OnlyEnd<·, ·, ·>` as `TEnds`
 - verdicts: judged 107, differential 0, execution only 0, not applicable 0, skipped 6, failed 0
 
 ### RobByMemoizedRecursion
 
 - applies [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
+- made: with the library
+  - [`Memoizer.Memoize`](../Library/ProblemsByComputation.md#memoizermemoize) with `HashVertexMap<·, ·>` as `TMemo`
+- one part away, in `Memoizer.Memoize`:
+  - `DenseVertexMap<·, ·, DenseRangeVertices>` as `TMemo` makes [Maximum Profit from Valid Topological Order in DAG](../Problems/maximum-profit-from-valid-topological-order-in-dag.md)
+- verdicts: judged 107, differential 0, execution only 0, not applicable 0, skipped 6, failed 0
+
+### RobByWrittenOutWalk
+
+- applies no curated concept
+- made: from what a program wrote out of `WalkSumRecurrence<·, ·, ·, ·, ·, ·>`
+  - [`ShortStepWalks.ReachingTwo`](../Library/ProblemsByComputation.md#shortstepwalksreachingtwo) with `MaxPlus<·>` as `TSemiring`, its own `PassedOrRobbed` as `TSteps`
+- roles: Specialized
 - verdicts: judged 107, differential 0, execution only 0, not applicable 0, skipped 6, failed 0
 
 ## Required concepts
@@ -54,6 +75,6 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 - correctness tests: per-strategy verdict counts under Strategies.
 - operation counts: per-strategy complexity bounds, assumptions and composed costs under Strategies.
 - benchmark class: `DSAExperimentation.Benchmarks.ProblemSolutions.HouseRobberBenchmarks`
-- benchmark arms: `MemoizedRecursion`, `IterativeRollingTotals` (baseline).
+- benchmark arms: `MemoizedRecursion`, `IterativeRollingTotals` (baseline), `LineWalk`, `WrittenOutWalk`.
 - workload dimensions: `Length` (Int32): 10, 100.
 

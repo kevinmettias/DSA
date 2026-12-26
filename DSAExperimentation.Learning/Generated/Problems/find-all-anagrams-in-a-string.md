@@ -38,11 +38,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### FindAnagramIndicesByBruteForceRebuild
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 102, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### FindAnagramIndicesBySlidingWindow
 
 - applies [Sliding-window maintenance](../Concepts/SlidingWindowMaintenance.md) / Fixed-size window
+- made: with the library
+- uses: `HashMap<·, ·>`
 - verdicts: judged 102, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

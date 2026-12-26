@@ -80,13 +80,13 @@ strategies whose code reaches it, or both.
 
 - **[Step-By-Step Directions From a Binary Tree Node to Another](../Problems/step-by-step-directions-from-a-binary-tree-node-to-another.md)** (`step-by-step-directions-from-a-binary-tree-node-to-another`)
   - constraints: The number of nodes in the tree is n.; 2 <= n <= 10^5; 1 <= Node.val <= n; All the values in the tree are unique.; 1 <= startValue, destValue <= n; startValue != destValue
-  - `GetDirectionsByLowestCommonAncestorPaths` [no role] — judged 73, differential 0, execution only 0, not applicable 0, skipped 11, failed 0
+  - `GetDirectionsByLowestCommonAncestorPaths` [from a general computation] — judged 73, differential 0, execution only 0, not applicable 0, skipped 11, failed 0
 
 ### Root-path sum search
 
 - **[Path Sum](../Problems/path-sum.md)** (`path-sum`)
   - constraints: The number of nodes in the tree is in the range [0, 5000].; -1000 <= Node.val <= 1000; -1000 <= targetSum <= 1000
-  - `HasPathSumByRecursion` [no role] — judged 75, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `HasPathSumByRecursion` [by hand] — judged 75, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Proposed applications
 

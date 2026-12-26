@@ -39,11 +39,18 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### MinimumTimeByBclPriorityQueue
 
 - applies no curated concept
+- made: with the library
+- uses: `GridDirections`
 - verdicts: judged 86, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 ### MinimumTimeByHeap
 
 - applies [Shortest-path relaxation](../Concepts/ShortestPathRelaxation.md) / Priority relaxation
+- made: from a general computation
+  - [`GridEarliestArrival.Time`](../Library/ProblemsByComputation.md#gridearliestarrivaltime) with `WaitInPlaceArrival` as `TRule`
+    - which is [`GraphSearch.Run`](../Library/ProblemsByComputation.md#graphsearchrun) with `GridEarliestArrival.EnteredCells` as `TEdges`, `GridEarliestArrival.CellTimes` as `TRelation`, `GridEarliestArrival.ArrivalBy<·>` as `TExtension`, `HeapedVertices<·, ·, ·, UntilVertex<·, ·>, LesserNumber<·>, Heap<·, ByPriorityOrder<·, ·>>, DenseVertexMap<·, ·, GridVertices>, DenseVertexSet<·, GridVertices>>` as `TOpen`, `UntilVertex<·, ·>` as `TVisitor`, `DiscardingVertexSink<·, ·>` as `TPredecessors`
+- one part away, in `GridEarliestArrival.Time`:
+  - `ParityBounceArrival` as `TRule` makes [Minimum Time to Visit a Cell In a Grid](../Problems/minimum-time-to-visit-a-cell-in-a-grid.md)
 - verdicts: judged 86, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 ## Required concepts

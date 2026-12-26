@@ -39,11 +39,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### FindValidSplitByPrimeLastOccurrence
 
 - applies [Comparison sorting](../Concepts/ComparisonSorting.md) / Sweep extreme bound
+- made: with the library
+- uses: `HashMap<·, ·>`, `PrimeFactorization`
 - verdicts: judged 101, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
 
 ### FindValidSplitByProductGcd
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 101, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
 
 ## Required concepts

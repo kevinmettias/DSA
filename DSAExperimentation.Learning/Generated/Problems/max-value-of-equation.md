@@ -42,11 +42,16 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### FindMaxValueOfEquationByAllPairsScan
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 105, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 ### FindMaxValueOfEquationByMonotonicDeque
 
 - applies [Candidate dominance](../Concepts/CandidateDominance.md) / Window maximum
+- made: from a general computation
+  - [`MonotonicDeque<·, ·>`](../Library/ProblemsByComputation.md#monotonicdeque-) with `MaxWindowOrder<·>` as `TOrder`
+- one part away, in `MonotonicDeque<·, ·>`:
+  - `MinWindowOrder<·>` as `TOrder` makes [Delivering Boxes from Storage to Ports](../Problems/delivering-boxes-from-storage-to-ports.md), [Shortest Subarray with Sum at Least K](../Problems/shortest-subarray-with-sum-at-least-k.md)
 - verdicts: judged 105, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 ## Required concepts

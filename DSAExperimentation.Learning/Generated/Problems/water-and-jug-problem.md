@@ -37,16 +37,21 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CanMeasureWaterByDepthFirstSearch
 
 - applies [Frontier exploration](../Concepts/FrontierExploration.md) / Depth order
+- made: with the library
+- uses: `DepthFirstSearch`
 - verdicts: judged 184, differential 1, execution only 0, not applicable 0, skipped 7, failed 0
 
 ### CanMeasureWaterByGcdFormula
 
 - applies no curated concept
+- made: with the library
+- uses: `GreatestCommonDivisor`
 - verdicts: judged 184, differential 1, execution only 0, not applicable 0, skipped 7, failed 0
 
 ### CanMeasureWaterByStackSearch
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 184, differential 1, execution only 0, not applicable 0, skipped 7, failed 0
 
 ## Required concepts

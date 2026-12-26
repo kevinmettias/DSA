@@ -65,7 +65,7 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 - `CommonDivisors`
 - `GreatestCommonDivisor`: part of `GcdOperation`, `LeastCommonMultiple`, `OrderFindingCircuit`, `PermutationCycles`, `ShorReduction`, `ShorsAlgorithm`
 - `LeastCommonMultiple`: built from `GreatestCommonDivisor`
-- `LeastResidue`: part of `CompassRose`, `EllipticCurve`, `GridRegion`, `LatticeBox`, `ModularInverse`, `ModularLinearSystem`, `PersistenceEngine`, `PrimeField`, `QuadraticIntegerRing`, `RollingHash`, `StreamWindowing`, `TriangularGrid` and 4 more
+- `LeastResidue`: part of `CompassRose`, `EllipticCurve`, `GridRegion`, `LatticeBox`, `ModularInverse`, `PersistenceEngine`, `PrimeField`, `QuadraticIntegerRing`, `RemainderOfTotal`, `RollingHash`, `StreamWindowing`, `TriangularGrid` and 5 more
 
 ## Values/Numbers/Integers/ArithmeticFunctions
 

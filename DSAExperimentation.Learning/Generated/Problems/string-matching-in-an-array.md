@@ -40,11 +40,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### FindContainedWordsByNaiveScan
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 93, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
 
 ### FindContainedWordsByPrefixFunctionSearch
 
 - applies [Suffix text index](../Concepts/SuffixTextIndex.md) / Prefix-function borders
+- made: with the library
+- uses: `PrefixFunctionSearch`
 - verdicts: judged 93, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
 
 ## Required concepts

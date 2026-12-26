@@ -39,11 +39,13 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CountStepsByCarryPropagationScan
 
 - applies [Bounded integer arithmetic](../Concepts/BoundedIntegerArithmetic.md) / Binary carry scan
+- made: by hand
 - verdicts: judged 101, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### CountStepsByStackAddSimulation
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 101, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

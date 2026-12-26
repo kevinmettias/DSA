@@ -40,11 +40,15 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CountMatchesByBruteForce
 
 - applies no curated concept
+- made: with the library
+- uses: `ZFunction`
 - verdicts: judged 106, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
 
 ### CountMatchesByPrefixFunctionSearch
 
 - applies [Suffix text index](../Concepts/SuffixTextIndex.md) / Prefix-function borders
+- made: with the library
+- uses: `PrefixFunctionSearch`, `ZFunction`
 - verdicts: judged 106, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
 
 ## Required concepts

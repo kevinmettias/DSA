@@ -44,11 +44,18 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CreateBySubtreeDepthFirstSearch
 
 - applies [Frontier exploration](../Concepts/FrontierExploration.md) / Depth order
+- made: from a general computation
+  - [`DepthFirstTraversal.Walk`](../Library/ProblemsByComputation.md#depthfirsttraversalwalk) with `RootedTreeTopology` as `TTopology`, `ListChildren<·>` as `TChildren`, its own `LockedDescendantCollector` as `THooks`, `NaturalChildOrder<·, ·>` as `TOrder`
+    - which is [`Reduce.Tree`](../Library/ProblemsByComputation.md#reducetree) with `DepthFirstReduceOrder<·>` as `TOrderStrategy`, `DepthFirstTraversal.HooksStep<·, ·>` as `TAlgebra`, `StaticTreeSuccessors<·, ·, ·>` as `TSuccessors`
+- also uses: `ParentArrayTree`
+- one part away, in `DepthFirstTraversal.Walk`:
+  - a part of its own as `THooks` makes [Maximum Genetic Difference Query](../Problems/maximum-genetic-difference-query.md)
 - verdicts: judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### CreateByWholeTreeScan
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

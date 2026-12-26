@@ -41,11 +41,15 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### MergeByHashMapAndMergeSort
 
 - applies [Hash-backed lookup](../Concepts/HashBackedLookup.md) / Keyed sum merge
+- made: with the library
+  - [`MergeSort.Sort`](../Library/ProblemsByComputation.md#mergesortsort) with `ArrayIndexedSequence<·>` as `TSequence`
+- also uses: `HashMap<·, ·>`
 - verdicts: judged 96, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### MergeByLinearScan
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 96, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

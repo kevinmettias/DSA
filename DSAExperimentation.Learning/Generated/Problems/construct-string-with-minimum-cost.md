@@ -42,11 +42,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### MinCostByAhoCorasickDp
 
 - applies [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
+- made: with the library
+- uses: `PatternMatch`, `AhoCorasick`, `HashMap<·, ·>`
 - verdicts: judged 122, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 ### MinCostByBruteForceDp
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 122, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 ## Required concepts

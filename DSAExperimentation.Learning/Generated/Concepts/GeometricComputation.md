@@ -80,167 +80,167 @@ strategies whose code reaches it, or both.
 
 - **[Rectangle Overlap](../Problems/rectangle-overlap.md)** (`rectangle-overlap`)
   - constraints: rec1.length == 4; rec2.length == 4; -10^9 <= rec1[i], rec2[i] <= 10^9; rec1 and rec2 represent a valid rectangle with a non-zero area.
-  - `IsOverlappingByClosedFormAxisIntervals` [no role] — judged 97, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
+  - `IsOverlappingByClosedFormAxisIntervals` [by hand] — judged 97, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
 
 ### Candidate-circle dart sweep
 
 - **[Maximum Number of Darts Inside of a Circular Dartboard](../Problems/maximum-number-of-darts-inside-of-a-circular-dartboard.md)** (`maximum-number-of-darts-inside-of-a-circular-dartboard`)
   - constraints: 1 <= darts.length <= 100; darts[i].length == 2; -10^4 <= xi, yi <= 10^4; All the darts are unique; 1 <= r <= 5000
-  - `MaxDartsByDynamicArrayCandidates` [no role] — judged 119, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
+  - `MaxDartsByDynamicArrayCandidates` [with the library] — judged 119, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
 
 ### Circle-rectangle distance check
 
 - **[Circle and Rectangle Overlapping](../Problems/circle-and-rectangle-overlapping.md)** (`circle-and-rectangle-overlapping`)
   - constraints: 1 <= radius <= 2000; -10^4 <= xCenter, yCenter <= 10^4; -10^4 <= x1 < x2 <= 10^4; -10^4 <= y1 < y2 <= 10^4
-  - `HasOverlapByClampedDistance` [no role] — judged 114, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `HasOverlapByClampedDistance` [by hand] — judged 114, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Consecutive-distance accumulation
 
 - **[Minimum Time Visiting All Points](../Problems/minimum-time-visiting-all-points.md)** (`minimum-time-visiting-all-points`)
   - constraints: points.length == n; 1 <= n <= 100; points[i].length == 2; -1000 <= points[i][0], points[i][1] <= 1000
-  - `MinTimeByInlineChebyshev` [no role] — judged 119, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MinTimeByInlineChebyshev` [by hand] — judged 119, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Convex-hull monotone chain
 
 - **[Erect the Fence](../Problems/erect-the-fence.md)** (`erect-the-fence`)
   - constraints: 1 <= trees.length <= 3000; trees[i].length == 2; 0 <= xi, yi <= 100; All the given positions are unique.
-  - `OuterTreesByMonotoneChain` [no role] — judged 108, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
+  - `OuterTreesByMonotoneChain` [with the library] — judged 108, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
 
 ### Cross-product collinearity check
 
 - **[Check If It Is a Straight Line](../Problems/check-if-it-is-a-straight-line.md)** (`check-if-it-is-a-straight-line`)
   - constraints: 2 <= coordinates.length <= 1000; coordinates[i].length == 2; -10^4 <= coordinates[i][0], coordinates[i][1] <= 10^4; coordinates contains no duplicate point.
-  - `IsStraightLineByAnchoredCrossProductScan` [no role] — judged 120, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+  - `IsStraightLineByAnchoredCrossProductScan` [by hand] — judged 120, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 - **[Valid Boomerang](../Problems/valid-boomerang.md)** (`valid-boomerang`)
   - constraints: points.length == 3; points[i].length == 2; 0 <= xi, yi <= 100
-  - `IsBoomerangByCrossProduct` [no role] — judged 112, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `IsBoomerangByCrossProduct` [by hand] — judged 112, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Diagonal-group area scan
 
 - **[Minimum Area Rectangle II](../Problems/minimum-area-rectangle-ii.md)** (`minimum-area-rectangle-ii`)
   - constraints: 1 <= points.length <= 50; points[i].length == 2; 0 <= xi, yi <= 4 * 10^4; All the given points are unique.
-  - `MinAreaFreeRectByDiagonalGrouping` [no role] — judged 100, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MinAreaFreeRectByDiagonalGrouping` [with the library] — judged 100, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Diagonal-pair area scan
 
 - **[Minimum Area Rectangle](../Problems/minimum-area-rectangle.md)** (`minimum-area-rectangle`)
   - constraints: 1 <= points.length <= 500; points[i].length == 2; 0 <= xi, yi <= 4 * 10^4; All the given points are unique.
-  - `MinAreaRectBySetLookup` [no role] — judged 80, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+  - `MinAreaRectBySetLookup` [with the library] — judged 80, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 ### Directional queen reach
 
 - **[Queens That Can Attack the King](../Problems/queens-that-can-attack-the-king.md)** (`queens-that-can-attack-the-king`)
   - constraints: 1 <= queens.length < 64; queens[i].length == king.length == 2; 0 <= xQueeni, yQueeni, xKing, yKing < 8; All the given positions are unique.
-  - `QueensAttackTheKingBySetLookup` [no role] — judged 102, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `QueensAttackTheKingBySetLookup` [with the library] — judged 102, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Distance-signature check
 
 - **[Valid Square](../Problems/valid-square.md)** (`valid-square`)
   - constraints: p1.length == p2.length == p3.length == p4.length == 2; -10^4 <= xi, yi <= 10^4
-  - `IsValidSquareByMergeSort` [no role] — judged 80, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `IsValidSquareByMergeSort` [with the library] — judged 80, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Inclusion-exclusion area
 
 - **[Rectangle Area](../Problems/rectangle-area.md)** (`rectangle-area`)
   - constraints: -10^4 <= ax1 <= ax2 <= 10^4; -10^4 <= ay1 <= ay2 <= 10^4; -10^4 <= bx1 <= bx2 <= 10^4; -10^4 <= by1 <= by2 <= 10^4
-  - `TotalAreaByClosedFormOverlap` [no role] — judged 76, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `TotalAreaByClosedFormOverlap` [by hand] — judged 76, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Lattice-circle enumeration
 
 - **[Count Lattice Points Inside a Circle](../Problems/count-lattice-points-inside-a-circle.md)** (`count-lattice-points-inside-a-circle`)
   - constraints: 1 <= circles.length <= 200; circles[i].length == 3; 1 <= xi, yi <= 100; 1 <= ri <= min(xi, yi)
-  - `CountLatticePointsByPerCircleSetUnion` [no role] — judged 82, differential 0, execution only 0, not applicable 0, skipped 32, failed 0
+  - `CountLatticePointsByPerCircleSetUnion` [with the library] — judged 82, differential 0, execution only 0, not applicable 0, skipped 32, failed 0
 
 ### Line-of-sight move check
 
 - **[Minimum Moves to Capture The Queen](../Problems/minimum-moves-to-capture-the-queen.md)** (`minimum-moves-to-capture-the-queen`)
   - constraints: 1 <= a, b, c, d, e, f <= 8; No two pieces are on the same square.
-  - `MinMovesByLineOfSight` [no role] — judged 88, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+  - `MinMovesByLineOfSight` [by hand] — judged 88, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 ### Manhattan-transform pairing
 
 - **[Minimize Manhattan Distances](../Problems/minimize-manhattan-distances.md)** (`minimize-manhattan-distances`)
   - constraints: 3 <= points.length <= 10^5; points[i].length == 2; 1 <= points[i][0], points[i][1] <= 10^8
-  - `MinDistanceByManhattanTransform` [no role] — judged 149, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
+  - `MinDistanceByManhattanTransform` [with the library] — judged 149, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
 
 ### Pairwise Manhattan sum
 
 - **[Manhattan Distances of All Arrangements of Pieces](../Problems/manhattan-distances-of-all-arrangements-of-pieces.md)** (`manhattan-distances-of-all-arrangements-of-pieces`)
   - constraints: 1 <= m, n <= 10^5; 2 <= m * n <= 10^5; 2 <= k <= m * n
-  - `SumByPairwiseDistanceFormula` [no role] — judged 89, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `SumByPairwiseDistanceFormula` [from a general computation] — judged 89, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Point-diagonal rectangle scan
 
 - **[Maximum Area Rectangle With Point Constraints I](../Problems/maximum-area-rectangle-with-point-constraints-i.md)** (`maximum-area-rectangle-with-point-constraints-i`)
   - constraints: 1 <= points.length <= 10; points[i].length == 2; 0 <= xi, yi <= 100; All the given points are unique.
-  - `MaxAreaByCornerLookup` [no role] — judged 49, differential 0, execution only 0, not applicable 0, skipped 44, failed 0
+  - `MaxAreaByCornerLookup` [with the library] — judged 49, differential 0, execution only 0, not applicable 0, skipped 44, failed 0
 
 ### Rectangle-coverage validation
 
 - **[Perfect Rectangle](../Problems/perfect-rectangle.md)** (`perfect-rectangle`)
   - constraints: 1 <= rectangles.length <= 2 * 10^4; rectangles[i].length == 4; -10^5 <= xi < ai <= 10^5; -10^5 <= yi < bi <= 10^5
-  - `IsRectangleCoverByCornerToggle` [no role] — judged 88, differential 0, execution only 0, not applicable 0, skipped 9, failed 0
+  - `IsRectangleCoverByCornerToggle` [with the library] — judged 88, differential 0, execution only 0, not applicable 0, skipped 9, failed 0
 
 ### Side-length classification
 
 - **[Type of Triangle](../Problems/type-of-triangle.md)** (`type-of-triangle`)
   - constraints: nums.length == 3; 1 <= nums[i] <= 100
-  - `ClassifyByMergeSort` [no role] — judged 73, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+  - `ClassifyByMergeSort` [with the library] — judged 73, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 ### Slope-frequency scan
 
 - **[Max Points on a Line](../Problems/max-points-on-a-line.md)** (`max-points-on-a-line`)
   - constraints: 1 <= points.length <= 300; points[i].length == 2; -10^4 <= xi, yi <= 10^4; All the points are unique.
-  - `MaxPointsBySlopeGrouping` [no role] — judged 97, differential 0, execution only 0, not applicable 0, skipped 9, failed 0
+  - `MaxPointsBySlopeGrouping` [with the library] — judged 97, differential 0, execution only 0, not applicable 0, skipped 9, failed 0
 
 ### Sorted pair-square scan
 
 - **[Find the Largest Area of Square Inside Two Rectangles](../Problems/find-the-largest-area-of-square-inside-two-rectangles.md)** (`find-the-largest-area-of-square-inside-two-rectangles`)
   - constraints: n == bottomLeft.length == topRight.length; 2 <= n <= 10^3; bottomLeft[i].length == topRight[i].length == 2; 1 <= bottomLeft[i][0], bottomLeft[i][1] <= 10^7; 1 <= topRight[i][0], topRight[i][1] <= 10^7; bottomLeft[i][0] < topRight[i][0]; bottomLeft[i][1] < topRight[i][1]
-  - `LargestSquareAreaBySortedPrunedPairs` [no role] — judged 102, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `LargestSquareAreaBySortedPrunedPairs` [with the library] — judged 102, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Sorted polygon perimeter scan
 
 - **[Find Polygon With the Largest Perimeter](../Problems/find-polygon-with-the-largest-perimeter.md)** (`find-polygon-with-the-largest-perimeter`)
   - constraints: 3 <= n <= 10^5; 1 <= nums[i] <= 10^9
-  - `LargestPerimeterBySortedRunningSum` [no role] — judged 86, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `LargestPerimeterBySortedRunningSum` [with the library] — judged 86, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Sorted triangle triple scan
 
 - **[Largest Perimeter Triangle](../Problems/largest-perimeter-triangle.md)** (`largest-perimeter-triangle`)
   - constraints: 3 <= nums.length <= 10^4; 1 <= nums[i] <= 10^6
-  - `LargestPerimeterBySortedScan` [no role] — judged 107, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
+  - `LargestPerimeterBySortedScan` [with the library] — judged 107, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
 
 ### Sweep-line area bisection
 
 - **[Separate Squares II](../Problems/separate-squares-ii.md)** (`separate-squares-ii`)
   - constraints: 1 <= squares.length <= 5 * 10^4; squares[i] = [xi, yi, li]; squares[i].length == 3; 0 <= xi, yi <= 10^9; 1 <= li <= 10^9; The total area of all the squares will not exceed 10^15.
-  - `MinYByEventSweep` [no role] — judged 92, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MinYByEventSweep` [by hand] — judged 92, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Sweep-line union area
 
 - **[Rectangle Area II](../Problems/rectangle-area-ii.md)** (`rectangle-area-ii`)
   - constraints: 1 <= rectangles.length <= 200; rectanges[i].length == 4; 0 <= xi1, yi1, xi2, yi2 <= 10^9; xi1 <= xi2; yi1 <= yi2; All rectangles have non zero area.
-  - `TotalAreaBySweepLine` [no role] — judged 104, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `TotalAreaBySweepLine` [with the library] — judged 104, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Triangle angle computation
 
 - **[Angles of a Triangle](../Problems/angles-of-a-triangle.md)** (`angles-of-a-triangle`)
   - constraints: sides.length == 3; 1 <= sides[i] <= 1000
-  - `InternalAnglesByLawOfCosines` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `InternalAnglesByLawOfCosines` [with the library] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Triangle spread extremum
 
 - **[Find Maximum Area of a Triangle](../Problems/find-maximum-area-of-a-triangle.md)** (`find-maximum-area-of-a-triangle`)
   - constraints: 1 <= n == coords.length <= 10^5; 1 <= coords[i][0], coords[i][1] <= 10^6; All coords[i] are unique.
-  - `MaxAreaBySpreadHashMap` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MaxAreaBySpreadHashMap` [with the library] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Triple coordinate area enumeration
 
 - **[Largest Triangle Area](../Problems/largest-triangle-area.md)** (`largest-triangle-area`)
   - constraints: 3 <= points.length <= 50; -50 <= xi, yi <= 50; All the given points are unique.
-  - `LargestAreaByAllTriples` [no role] — judged 108, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `LargestAreaByAllTriples` [by hand] — judged 108, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Proposed applications
 

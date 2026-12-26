@@ -39,11 +39,21 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### MinMutationByMutationQueue
 
 - applies no curated concept
+- made: with the library
+- uses: `DnaBases`, `Set<·>`
 - verdicts: judged 58, differential 0, execution only 0, not applicable 0, skipped 23, failed 0
 
 ### MinMutationByReduceGraph
 
 - applies [Frontier exploration](../Concepts/FrontierExploration.md) / Level order
+- made: with the library
+  - [`BreadthFirstDistances.To`](../Library/ProblemsByComputation.md#breadthfirstdistancesto) with `HammingTopology` as `TTopology`, `ListChildren<·>` as `TChildren`
+    - which is [`Reduce.Graph`](../Library/ProblemsByComputation.md#reducegraph) with `BreadthFirstReduceOrder<·>` as `TOrderStrategy`, `BreadthFirstDistances.DistanceToTarget<·>` as `TAlgebra`, `HashVertexSet<·>` as `TVisited`, `NaturalChildOrder<·, ·>` as `TOrder`, `StaticGraphSuccessors<·, ·, ·>` as `TSuccessors`
+- also uses: `HammingGraph`, `HammingDistances`
+- one part away, in `BreadthFirstDistances.To`:
+  - `AdjacencyTopology` as `TTopology` makes [Jump Game IV](../Problems/jump-game-iv.md)
+  - a part of its own as `TTopology` makes [Smallest Integer Divisible by K](../Problems/smallest-integer-divisible-by-k.md)
+  - `StateTopology<·>` as `TTopology` makes [Open the Lock](../Problems/open-the-lock.md), [Sliding Puzzle](../Problems/sliding-puzzle.md)
 - verdicts: judged 58, differential 0, execution only 0, not applicable 0, skipped 23, failed 0
 
 ## Required concepts

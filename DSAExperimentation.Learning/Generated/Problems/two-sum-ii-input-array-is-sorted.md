@@ -41,12 +41,19 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### TryFindIndicesByBinarySearch
 
 - applies [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Explicit sorted sequence
+- made: from a general computation
+  - [`BinarySearch.Find`](../Library/ProblemsByComputation.md#binarysearchfind) with `OffsetSequence<·>` as `TSequence`
+- one part away, in `BinarySearch.Find`:
+  - `MatrixSequence<·>` as `TSequence` makes [Search a 2D Matrix](../Problems/search-a-2d-matrix.md)
+  - `ArraySequence<·>` as `TSequence` makes [Binary Search](../Problems/binary-search.md), [Power of Three](../Problems/power-of-three.md), [Search a 2D Matrix II](../Problems/search-a-2d-matrix-ii.md)
+  - a part of its own as `TSequence` makes [Find Positive Integer Solution for a Given Equation](../Problems/find-positive-integer-solution-for-a-given-equation.md), [Guess Number Higher or Lower](../Problems/guess-number-higher-or-lower.md) and 1 more
 - roles: Reference
 - verdicts: judged 22, differential 0, execution only 0, not applicable 0, skipped 66, failed 0
 
 ### TryFindIndicesByTwoPointerSqueeze
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 22, differential 0, execution only 0, not applicable 0, skipped 66, failed 0
 
 ## Required concepts

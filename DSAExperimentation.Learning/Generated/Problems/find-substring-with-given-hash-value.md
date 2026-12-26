@@ -41,11 +41,17 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### TryFindSubstringByRollingHash
 
 - applies no curated concept
+- made: with the library
+  - [`CaseFolded<·, ·>`](../Library/ProblemsByComputation.md#casefolded-) with `EnglishLowercase` as `TLower`, `EnglishUppercase` as `TUpper`
+- also uses: `EnglishLetters`, `RollingHash`
 - verdicts: judged 14, differential 0, execution only 0, not applicable 0, skipped 82, failed 0
 
 ### TryFindSubstringByWindowRehash
 
 - applies [Sliding-window maintenance](../Concepts/SlidingWindowMaintenance.md) / Fixed-size window
+- made: with the library
+  - [`CaseFolded<·, ·>`](../Library/ProblemsByComputation.md#casefolded-) with `EnglishLowercase` as `TLower`, `EnglishUppercase` as `TUpper`
+- also uses: `EnglishLetters`
 - verdicts: judged 14, differential 0, execution only 0, not applicable 0, skipped 82, failed 0
 
 ## Required concepts

@@ -80,7 +80,7 @@ strategies whose code reaches it, or both.
 
 - **[Lexicographically Maximum MEX Array](../Problems/lexicographically-maximum-mex-array.md)** (`lexicographically-maximum-mex-array`)
   - constraints: 1 <= nums.length <= 10^5; 0 <= nums[i] <= 10^5
-  - `MexArrayByFrequencyPointer` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MexArrayByFrequencyPointer` [by hand] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Proposed applications
 

@@ -38,11 +38,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### MinDeletionsByCandidateScan
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 153, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### MinDeletionsByMergeSort
 
 - applies [Comparison sorting](../Concepts/ComparisonSorting.md) / Divisibility rank selection
+- made: with the library
+  - [`MergeSort.Sort`](../Library/ProblemsByComputation.md#mergesortsort) with `ArrayIndexedSequence<·>` as `TSequence`
 - verdicts: judged 153, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

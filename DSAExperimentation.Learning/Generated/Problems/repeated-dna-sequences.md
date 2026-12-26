@@ -38,11 +38,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### FindByFixedWindowSet
 
 - applies [Sliding-window maintenance](../Concepts/SlidingWindowMaintenance.md) / Fixed-size window
+- made: by hand
 - verdicts: judged 137, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### FindByRollingTwoBitMask
 
 - applies no curated concept
+- made: with the library
+- uses: `Set<·>`
 - verdicts: judged 137, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

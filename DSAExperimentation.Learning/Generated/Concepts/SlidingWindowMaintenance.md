@@ -159,124 +159,124 @@ strategies whose code reaches it, or both.
 
 - **[Count Non-Decreasing Subarrays After K Operations](../Problems/count-non-decreasing-subarrays-after-k-operations.md)** (`count-non-decreasing-subarrays-after-k-operations`)
   - constraints: 1 <= nums.length <= 10^5; 1 <= nums[i] <= 10^9; 1 <= k <= 10^9
-  - `CountByMonotonicDequeWindow` [no role] — judged 118, differential 0, execution only 0, not applicable 0, skipped 11, failed 0
+  - `CountByMonotonicDequeWindow` [from a general computation] — judged 118, differential 0, execution only 0, not applicable 0, skipped 11, failed 0
 
 - **[Count Subarrays With Cost Less Than or Equal to K](../Problems/count-subarrays-with-cost-less-than-or-equal-to-k.md)** (`count-subarrays-with-cost-less-than-or-equal-to-k`)
   - constraints: 1 <= nums.length <= 10^5; 1 <= nums[i] <= 10^9; 0 <= k <= 10^15
-  - `CountByMonotonicDeques` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CountByMonotonicDeques` [with the library] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Subarray Product Less Than K](../Problems/subarray-product-less-than-k.md)** (`subarray-product-less-than-k`)
   - constraints: 1 <= nums.length <= 3 * 10^4; 1 <= nums[i] <= 1000; 0 <= k <= 10^6
-  - `CountSubarraysWithProductLessThanKBySlidingWindow` [no role] — judged 112, differential 0, execution only 0, not applicable 0, skipped 7, failed 0
+  - `CountSubarraysWithProductLessThanKBySlidingWindow` [by hand] — judged 112, differential 0, execution only 0, not applicable 0, skipped 7, failed 0
 
 ### Fixed-size window
 
 - **[Best Time to Buy and Sell Stock using Strategy](../Problems/best-time-to-buy-and-sell-stock-using-strategy.md)** (`best-time-to-buy-and-sell-stock-using-strategy`)
   - constraints: 2 <= prices.length == strategy.length <= 10^5; 1 <= prices[i] <= 10^5; -1 <= strategy[i] <= 1; 2 <= k <= prices.length; k is even
-  - `MaxProfitBySlidingWindowSum` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MaxProfitBySlidingWindowSum` [by hand] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Check If a String Contains All Binary Codes of Size K](../Problems/check-if-a-string-contains-all-binary-codes-of-size-k.md)** (`check-if-a-string-contains-all-binary-codes-of-size-k`)
   - constraints: 1 <= s.length <= 5 * 10^5; s[i] is either '0' or '1'.; 1 <= k <= 20
-  - `HasAllCodesBySlidingBitmask` [no role] — judged 102, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `HasAllCodesBySlidingBitmask` [with the library] — judged 102, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Contains Duplicate III](../Problems/contains-duplicate-iii.md)** (`contains-duplicate-iii`)
   - constraints: 2 <= nums.length <= 10^5; -10^9 <= nums[i] <= 10^9; 1 <= indexDiff <= nums.length; 0 <= valueDiff <= 10^9
-  - `HasNearbyAlmostDuplicateBySlidingWindowBruteForce` [no role] — judged 205, differential 0, execution only 0, not applicable 0, skipped 18, failed 0
+  - `HasNearbyAlmostDuplicateBySlidingWindowBruteForce` [by hand] — judged 205, differential 0, execution only 0, not applicable 0, skipped 18, failed 0
 
 - **[Find All Anagrams in a String](../Problems/find-all-anagrams-in-a-string.md)** (`find-all-anagrams-in-a-string`)
   - constraints: 1 <= s.length, p.length <= 3 * 10^4; s and p consist of lowercase English letters.
-  - `FindAnagramIndicesBySlidingWindow` [no role] — judged 102, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `FindAnagramIndicesBySlidingWindow` [with the library] — judged 102, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Find Consecutive Integers from a Data Stream](../Problems/find-consecutive-integers-from-a-data-stream.md)** (`find-consecutive-integers-from-a-data-stream`)
   - constraints: 1 <= value, num <= 10^9; 1 <= k <= 10^5; At most 10^5 calls will be made to consec.
-  - `CreateByFixedWindow` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CreateByFixedWindow` [from a general computation] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Find Substring With Given Hash Value](../Problems/find-substring-with-given-hash-value.md)** (`find-substring-with-given-hash-value`)
   - constraints: 1 <= k <= s.length <= 2 * 10^4; 1 <= power, modulo <= 10^9; 0 <= hashValue < modulo; s consists of lowercase English letters only.; The test cases are generated such that an answer always exists.
-  - `TryFindSubstringByWindowRehash` [no role] — judged 14, differential 0, execution only 0, not applicable 0, skipped 82, failed 0
+  - `TryFindSubstringByWindowRehash` [with the library] — judged 14, differential 0, execution only 0, not applicable 0, skipped 82, failed 0
 
 - **[Minimum Number of K Consecutive Bit Flips](../Problems/minimum-number-of-k-consecutive-bit-flips.md)** (`minimum-number-of-k-consecutive-bit-flips`)
   - constraints: 1 <= nums.length <= 10^5; 1 <= k <= nums.length
-  - `MinKBitFlipsByQueueTrackedParity` [no role] — judged 100, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MinKBitFlipsByQueueTrackedParity` [with the library] — judged 100, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Minimum Operations to Make Binary Array Elements Equal to One I](../Problems/minimum-operations-to-make-binary-array-elements-equal-to-one-i.md)** (`minimum-operations-to-make-binary-array-elements-equal-to-one-i`)
   - constraints: 3 <= nums.length <= 10^5; 0 <= nums[i] <= 1
-  - `MinOperationsByFlipParityWindow` [no role] — judged 109, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MinOperationsByFlipParityWindow` [with the library] — judged 109, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Number of People Aware of a Secret](../Problems/number-of-people-aware-of-a-secret.md)** (`number-of-people-aware-of-a-secret`)
   - constraints: 2 <= n <= 1000; 1 <= delay < forget <= n
-  - `PeopleWithSecretBySlidingWindowSum` [no role] — judged 96, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `PeopleWithSecretBySlidingWindowSum` [by hand] — judged 96, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Permutation in String](../Problems/permutation-in-string.md)** (`permutation-in-string`)
   - constraints: 1 <= s1.length, s2.length <= 10^4; s1 and s2 consist of lowercase English letters.
-  - `HasPermutationBySlidingWindow` [no role] — judged 95, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `HasPermutationBySlidingWindow` [with the library] — judged 95, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Repeated DNA Sequences](../Problems/repeated-dna-sequences.md)** (`repeated-dna-sequences`)
   - constraints: 1 <= s.length <= 10^5; s[i] is either 'A', 'C', 'G', or 'T'.
-  - `FindByFixedWindowSet` [no role] — judged 137, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `FindByFixedWindowSet` [by hand] — judged 137, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Last-occurrence distance
 
 - **[Contains Duplicate II](../Problems/contains-duplicate-ii.md)** (`contains-duplicate-ii`)
   - constraints: 1 <= nums.length <= 10^5; -10^9 <= nums[i] <= 10^9; 0 <= k <= 10^5
-  - `HasNearbyDuplicateByHashMap` [no role] — judged 94, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
+  - `HasNearbyDuplicateByHashMap` [with the library] — judged 94, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
 
 ### Longest window
 
 - **[Fruit Into Baskets](../Problems/fruit-into-baskets.md)** (`fruit-into-baskets`)
   - constraints: 1 <= fruits.length <= 10^5; 0 <= fruits[i] < fruits.length
-  - `TotalFruitBySlidingWindow` [no role] — judged 97, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `TotalFruitBySlidingWindow` [with the library] — judged 97, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Longest Repeating Character Replacement](../Problems/longest-repeating-character-replacement.md)** (`longest-repeating-character-replacement`)
   - constraints: 1 <= s.length <= 10^5; s consists of only uppercase English letters.; 0 <= k <= s.length
-  - `LongestRunBySlidingWindowHashMap` [no role] — judged 104, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
-  - `LongestRunBySlidingWindowLetterCounts` [no role] — judged 104, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+  - `LongestRunBySlidingWindowHashMap` [with the library] — judged 104, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+  - `LongestRunBySlidingWindowLetterCounts` [with the library] — judged 104, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 - **[Longest Substring Without Repeating Characters](../Problems/longest-substring-without-repeating-characters.md)** (`longest-substring-without-repeating-characters`)
   - constraints: 0 <= s.length <= 10^5; s consists of English letters, digits, symbols and spaces.
-  - `FindLengthBySlidingWindowHashMap` [no role] — judged 36, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `FindLengthBySlidingWindowHashMap` [with the library] — judged 36, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Maximum Number of Visible Points](../Problems/maximum-number-of-visible-points.md)** (`maximum-number-of-visible-points`)
   - constraints: 1 <= points.length <= 10^5; points[i].length == 2; location.length == 2; 0 <= angle < 360; 0 <= posx, posy, xi, yi <= 100
-  - `VisiblePointsBySortAndSlideWindow` [no role] — judged 136, differential 0, execution only 0, not applicable 0, skipped 6, failed 0
+  - `VisiblePointsBySortAndSlideWindow` [with the library] — judged 136, differential 0, execution only 0, not applicable 0, skipped 6, failed 0
 
 - **[Maximum Subarray XOR with Bounded Range](../Problems/maximum-subarray-xor-with-bounded-range.md)** (`maximum-subarray-xor-with-bounded-range`)
   - constraints: 1 <= nums.length <= 4 * 10^4; 0 <= nums[i] < 2^15; 0 <= k < 2^15
-  - `MaxSubarrayXorBySlidingWindowBitTrie` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MaxSubarrayXorBySlidingWindowBitTrie` [from a general computation] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Number of Recent Calls](../Problems/number-of-recent-calls.md)** (`number-of-recent-calls`)
   - constraints: 1 <= t <= 10^9; Each test case will call ping with strictly increasing values of t.; At most 10^4 calls will be made to ping.
-  - `CreateBySlidingWindowQueue` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CreateBySlidingWindowQueue` [with the library] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Repeated start expansion
 
 - **[Longest Balanced Subarray I](../Problems/longest-balanced-subarray-i.md)** (`longest-balanced-subarray-i`)
   - constraints: 1 <= nums.length <= 1500; 1 <= nums[i] <= 10^5
-  - `FindLongestBalancedLengthByDistinctSetScan` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `FindLongestBalancedLengthByDistinctSetScan` [with the library] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Maximize Subarray GCD Score](../Problems/maximize-subarray-gcd-score.md)** (`maximize-subarray-gcd-score`)
   - constraints: 1 <= n == nums.length <= 1500; 1 <= nums[i] <= 10^9; 1 <= k <= n
-  - `MaxScoreByBottleneckGcdScan` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MaxScoreByBottleneckGcdScan` [by hand] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Subarrays Distinct Element Sum of Squares I](../Problems/subarrays-distinct-element-sum-of-squares-i.md)** (`subarrays-distinct-element-sum-of-squares-i`)
   - constraints: 1 <= nums.length <= 100; 1 <= nums[i] <= 100
-  - `SumOfSquaresByGrowingSet` [no role] — judged 86, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+  - `SumOfSquaresByGrowingSet` [with the library] — judged 86, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 ### Seen-segment reset
 
 - **[Partition String ](../Problems/partition-string.md)** (`partition-string`)
   - constraints: 1 <= s.length <= 10^5; s contains only lowercase English letters.
-  - `PartitionBySetScan` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `PartitionBySetScan` [with the library] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Shortest window
 
 - **[Minimum Number of Operations to Make All Array Elements Equal to 1](../Problems/minimum-number-of-operations-to-make-all-array-elements-equal-to-1.md)** (`minimum-number-of-operations-to-make-all-array-elements-equal-to-1`)
   - constraints: 2 <= nums.length <= 50; 1 <= nums[i] <= 10^6
-  - `MinOperationsByEuclideanGcd` [no role] — judged 149, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MinOperationsByEuclideanGcd` [with the library] — judged 149, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Minimum Window Substring](../Problems/minimum-window-substring.md)** (`minimum-window-substring`)
   - constraints: m == s.length; n == t.length; 1 <= m, n <= 10^5; s and t consist of uppercase and lowercase English letters.
-  - `MinWindowBySlidingWindowHashMap` [no role] — judged 80, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MinWindowBySlidingWindowHashMap` [with the library] — judged 80, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Proposed applications
 

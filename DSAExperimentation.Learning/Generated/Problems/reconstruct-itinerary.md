@@ -42,11 +42,18 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### FindItineraryByHeapSelection
 
 - applies [Frontier exploration](../Concepts/FrontierExploration.md) / Depth order
+- made: from a general computation
+  - [`Heap<·, ·>`](../Library/ProblemsByComputation.md#heap-) with `MinHeapOrder<·>` as `TOrder`
+- also uses: `HashMap<·, ·>`
+- one part away, in `Heap<·, ·>`:
+  - a part of its own as `TOrder` makes [Merge k Sorted Lists](../Problems/merge-k-sorted-lists.md)
+  - `MaxHeapOrder<·>` as `TOrder` makes [Design a Food Rating System](../Problems/design-a-food-rating-system.md), [Design Auction System](../Problems/design-auction-system.md), [Design Event Manager](../Problems/design-event-manager.md), [Design Task Manager](../Problems/design-task-manager.md), [Design Twitter](../Problems/design-twitter.md) and 13 more
 - verdicts: judged 67, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### FindItineraryByLinearScan
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 67, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

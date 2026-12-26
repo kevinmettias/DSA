@@ -37,11 +37,13 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### NumberOfCutsByClosedFormParity
 
 - applies [Bounded integer arithmetic](../Concepts/BoundedIntegerArithmetic.md) / Cyclic-cut symmetry count
+- made: by hand
 - verdicts: judged 44, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### NumberOfCutsBySimulation
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 44, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

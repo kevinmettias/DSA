@@ -38,11 +38,17 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### FlattenByRecursiveSplice
 
 - applies [Binary-tree fold](../Concepts/BinaryTreeFold.md) / Shape rewrite
+- made: by hand
 - verdicts: judged 3, differential 81, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### FlattenByTopDownPreorderRelink
 
 - applies no curated concept
+- made: from a general computation
+  - [`TopDownTraversal.Walk`](../Library/ProblemsByComputation.md#topdowntraversalwalk) with `BinaryTreeTopology<·>` as `TTopology`, `BinaryTreeChildren<·>` as `TChildren`, its own `CollectPreorderHooks` as `THooks`, `NaturalChildOrder<·, ·>` as `TOrder`, `StaticTreeSuccessors<·, ·, ·>` as `TSuccessors`
+    - which is [`TopDownWalk.Walk`](../Library/ProblemsByComputation.md#topdownwalkwalk) with `UnguardedVisit<·>` as `TGuard`
+- one part away, in `TopDownTraversal.Walk`:
+  - a part of its own as `THooks` makes [Count Good Nodes in Binary Tree](../Problems/count-good-nodes-in-binary-tree.md), [Find Elements in a Contaminated Binary Tree](../Problems/find-elements-in-a-contaminated-binary-tree.md)
 - verdicts: judged 3, differential 81, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

@@ -44,11 +44,18 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### HandleQueryByArrayRescan
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 70, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### HandleQueryByLazySegmentTree
 
 - applies [Range aggregation](../Concepts/RangeAggregation.md) / Hierarchical halving
+- made: from a general computation
+  - [`SegmentTree<·, ·, ·>`](../Library/ProblemsByComputation.md#segmenttree--) with its own `FlipCountOperation` as `TOperation`
+  - [`SegmentTree<·, ·, ·, ·>`](../Library/ProblemsByComputation.md#segmenttree---) with its own `FlipCountOperation` as `TOperation`, its own `FlipCountOperation` as `TAction`
+- one part away, in `SegmentTree<·, ·, ·>`:
+  - `RangeAssignMaxOperation<·>` as `TOperation` makes [Falling Squares](../Problems/falling-squares.md)
+  - a part of its own as `TOperation` makes [Fancy Sequence](../Problems/fancy-sequence.md), [Longest Balanced Subarray II](../Problems/longest-balanced-subarray-ii.md)
 - verdicts: judged 70, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

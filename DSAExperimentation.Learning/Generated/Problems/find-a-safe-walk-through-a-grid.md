@@ -42,16 +42,28 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### IsSafeByBruteForceArrayDijkstra
 
 - applies no curated concept
+- made: with the library
+- uses: `GridDirections`
 - verdicts: judged 81, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### IsSafeByValueGridBellmanFord
 
 - applies no curated concept
+- made: from a general computation
+  - [`BellmanFord.TryComputeDistances`](../Library/ProblemsByComputation.md#bellmanfordtrycomputedistances) with its own `CellCostSuccessors` as `TWeighted`, `GridVertices` as `TVertices`, its own `Edges` as `TEdges`
+- also uses: `CellChildren`, `Grid`, `GridSuccessors`
 - verdicts: judged 81, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### IsSafeByWeightedGridDijkstra
 
 - applies [Shortest-path relaxation](../Concepts/ShortestPathRelaxation.md) / Priority relaxation
+- made: from a general computation
+  - [`ShortestPath.Dijkstra`](../Library/ProblemsByComputation.md#shortestpathdijkstra) with `WeightedGridTopology` as `TTopology`, `ListEdges<·, ·>` as `TEdges`, `StaticWeightedSuccessors<·, ·, ·, ·>` as `TWeighted`
+    - which is [`ShortestPath.Explore`](../Library/ProblemsByComputation.md#shortestpathexplore) with `EveryVertex<·, ·>` as `TGoal`, `Heap<·, ByPriorityOrder<·, ·>>` as `TFrontier`, `HashVertexMap<·, ·>` as `TDistances`, `HashVertexSet<·>` as `TSettled`, `DiscardingVertexSink<·, ·>` as `TPredecessors`
+      - which is [`GraphSearch.Run`](../Library/ProblemsByComputation.md#graphsearchrun) with `WeightSum<·>` as `TExtension`, `HeapedVertices<·, ·, ·, ·, LesserNumber<·>, ·, ·, ·>` as `TOpen`
+- also uses: `GridDirections`
+- one part away, in `ShortestPath.Dijkstra`:
+  - a part of its own as `TTopology` makes [Cheapest Flights Within K Stops](../Problems/cheapest-flights-within-k-stops.md), [Minimum Cost Path with Alternating Directions III](../Problems/minimum-cost-path-with-alternating-directions-iii.md), [Minimum Cost to Buy Apples II](../Problems/minimum-cost-to-buy-apples-ii.md), [Minimum Cost to Reach Destination in Time](../Problems/minimum-cost-to-reach-destination-in-time.md), [Minimum Time to Reach Target With Limited Power](../Problems/minimum-time-to-reach-target-with-limited-power.md), [Minimum Time to Transport All Individuals](../Problems/minimum-time-to-transport-all-individuals.md) and 3 more
 - verdicts: judged 81, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

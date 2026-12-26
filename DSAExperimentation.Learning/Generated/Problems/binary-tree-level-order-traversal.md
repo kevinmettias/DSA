@@ -38,11 +38,17 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### LevelOrderByLevelGroupedTraversal
 
 - applies no curated concept
+- made: from a general computation
+  - [`LevelGroupedBreadthFirstTraversal.Walk`](../Library/ProblemsByComputation.md#levelgroupedbreadthfirsttraversalwalk) with `BinaryTreeTopology<·>` as `TTopology`, `BinaryTreeChildren<·>` as `TChildren`, its own `LevelHooks` as `THooks`, `NaturalChildOrder<·, ·>` as `TOrder`, `StaticTreeSuccessors<·, ·, ·>` as `TSuccessors`
+    - which is [`BreadthFirstWalk.NextLevel`](../Library/ProblemsByComputation.md#breadthfirstwalknextlevel) with `UnguardedVisit<·>` as `TGuard`
+- one part away, in `LevelGroupedBreadthFirstTraversal.Walk`:
+  - a part of its own as `THooks` makes [Binary Tree Level Order Traversal II](../Problems/binary-tree-level-order-traversal-ii.md), [Binary Tree Right Side View](../Problems/binary-tree-right-side-view.md), [Complete Binary Tree Inserter](../Problems/complete-binary-tree-inserter.md), [Populating Next Right Pointers in Each Node](../Problems/populating-next-right-pointers-in-each-node.md), [Populating Next Right Pointers in Each Node II](../Problems/populating-next-right-pointers-in-each-node-ii.md)
 - verdicts: judged 67, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### LevelOrderByQueueLevels
 
 - applies [Binary-tree fold](../Concepts/BinaryTreeFold.md) / Level projection
+- made: by hand
 - verdicts: judged 67, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

@@ -37,11 +37,18 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### DistinctSequencesByBruteForceRecursion
 
 - applies no curated concept
+- made: from a general computation
+- uses: `Die<·>`
 - verdicts: judged 9, differential 0, execution only 0, not applicable 0, skipped 12, failed 0
 
 ### DistinctSequencesByMemoizedRecursion
 
 - applies [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
+- made: from a general computation
+  - [`Memoizer.Memoize`](../Library/ProblemsByComputation.md#memoizermemoize) with `HashVertexMap<·, ·>` as `TMemo`
+- also uses: `Die<·>`
+- one part away, in `Memoizer.Memoize`:
+  - `DenseVertexMap<·, ·, DenseRangeVertices>` as `TMemo` makes [Maximum Profit from Valid Topological Order in DAG](../Problems/maximum-profit-from-valid-topological-order-in-dag.md)
 - verdicts: judged 9, differential 0, execution only 0, not applicable 0, skipped 12, failed 0
 
 ## Required concepts

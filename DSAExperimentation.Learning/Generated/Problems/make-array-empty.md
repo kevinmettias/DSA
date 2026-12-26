@@ -39,11 +39,16 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CountOperationsByFenwickTree
 
 - applies [Range aggregation](../Concepts/RangeAggregation.md) / Low-bit blocks
+- made: from a general computation
+  - [`FenwickTree<·, ·>`](../Library/ProblemsByComputation.md#fenwicktree-) with `Addition<·>` as `TOperation`
+- one part away, in `FenwickTree<·, ·>`:
+  - `BitwiseXor<·>` as `TOperation` makes [Palindromic Path Queries in a Tree](../Problems/palindromic-path-queries-in-a-tree.md)
 - verdicts: judged 185, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
 
 ### CountOperationsByLinearScan
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 185, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
 
 ## Required concepts

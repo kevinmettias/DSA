@@ -42,11 +42,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### GardenNoAdjByAdjacencyList
 
 - applies [State-machine simulation](../Concepts/StateMachineSimulation.md) / Path-neighbour colour choice
+- made: with the library
+- uses: `AdjacencyNode`, `AdjacencyTopology`, `ListChildren<·>`, `Set<·>`
 - verdicts: judged 59, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### GardenNoAdjByRawPathRescan
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 59, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

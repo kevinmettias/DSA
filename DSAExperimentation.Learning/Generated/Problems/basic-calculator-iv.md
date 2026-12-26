@@ -45,11 +45,16 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### EvaluateByDictionaryPolynomial
 
 - applies no curated concept
+- made: with the library
+- uses: `HashMap<·, ·>`
 - verdicts: judged 122, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
 
 ### EvaluateByHashMapMergeSort
 
 - applies [Tree fold](../Concepts/TreeFold.md) / Expression-scope fold
+- made: with the library
+  - [`MergeSort.Sort`](../Library/ProblemsByComputation.md#mergesortsort) with `ArrayIndexedSequence<·>` as `TSequence`
+- also uses: `HashMap<·, ·>`
 - verdicts: judged 122, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
 
 ## Required concepts

@@ -41,11 +41,16 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CriticalConnectionsByEdgeRemovalScan
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 65, differential 0, execution only 0, not applicable 0, skipped 6, failed 0
 
 ### CriticalConnectionsByLowLinkSearch
 
 - applies [Frontier exploration](../Concepts/FrontierExploration.md) / Depth order
+- made: from a general computation
+  - [`BridgesAndArticulationPoints.Find`](../Library/ProblemsByComputation.md#bridgesandarticulationpointsfind) with `AdjacencyTopology` as `TTopology`, `ListChildren<·>` as `TChildren`, `NaturalChildOrder<·, ·>` as `TOrder`
+    - which is [`BridgesAndArticulationPoints.LowLinkState<·, ·, ·>`](../Library/ProblemsByComputation.md#bridgesandarticulationpointslowlinkstate--) with `HashVertexMap<·, ·>` as `TIndex`, `HashVertexMap<·, ·>` as `TLow`
+    - which is [`BridgesAndArticulationPoints.FindCore`](../Library/ProblemsByComputation.md#bridgesandarticulationpointsfindcore) with `StaticGraphSuccessors<·, ·, ·>` as `TSuccessors`, `HashVertexMap<·, ·>` as `TIndex`, `HashVertexMap<·, ·>` as `TLow`
 - verdicts: judged 65, differential 0, execution only 0, not applicable 0, skipped 6, failed 0
 
 ## Required concepts

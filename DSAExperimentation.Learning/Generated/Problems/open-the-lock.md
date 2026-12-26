@@ -41,11 +41,22 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### MinTurnsByMutationQueue
 
 - applies [Frontier exploration](../Concepts/FrontierExploration.md) / Level order
+- made: with the library
+- uses: `Set<·>`
 - verdicts: judged 100, differential 0, execution only 0, not applicable 0, skipped 9, failed 0
 
 ### MinTurnsByReduceGraph
 
 - applies no curated concept
+- made: from a general computation
+  - [`BreadthFirstDistances.To`](../Library/ProblemsByComputation.md#breadthfirstdistancesto) with `StateTopology<·>` as `TTopology`, `ListChildren<·>` as `TChildren`
+    - which is [`Reduce.Graph`](../Library/ProblemsByComputation.md#reducegraph) with `BreadthFirstReduceOrder<·>` as `TOrderStrategy`, `BreadthFirstDistances.DistanceToTarget<·>` as `TAlgebra`, `HashVertexSet<·>` as `TVisited`, `NaturalChildOrder<·, ·>` as `TOrder`, `StaticGraphSuccessors<·, ·, ·>` as `TSuccessors`
+  - [`StateGraph<·>.Build`](../Library/ProblemsByComputation.md#stategraphbuild) with `LockTurns<FourDigitLock, DecimalDigits>` as `TSpace`, its own `DeadendFilter` as `TFilter`
+- also uses: `Set<·>`
+- one part away, in `BreadthFirstDistances.To`:
+  - `AdjacencyTopology` as `TTopology` makes [Jump Game IV](../Problems/jump-game-iv.md)
+  - a part of its own as `TTopology` makes [Smallest Integer Divisible by K](../Problems/smallest-integer-divisible-by-k.md)
+  - `HammingTopology` as `TTopology` makes [Minimum Genetic Mutation](../Problems/minimum-genetic-mutation.md), [Word Ladder](../Problems/word-ladder.md)
 - verdicts: judged 100, differential 0, execution only 0, not applicable 0, skipped 9, failed 0
 
 ## Required concepts

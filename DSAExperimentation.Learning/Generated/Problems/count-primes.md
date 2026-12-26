@@ -37,11 +37,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CountPrimesBySieveOfEratosthenes
 
 - applies [Bounded integer arithmetic](../Concepts/BoundedIntegerArithmetic.md) / Sieve marking scan
+- made: with the library
+- uses: `DynamicArray<·>`
 - verdicts: judged 17, differential 3, execution only 0, not applicable 0, skipped 13, failed 0
 
 ### CountPrimesByTrialDivision
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 17, differential 3, execution only 0, not applicable 0, skipped 13, failed 0
 
 ## Required concepts

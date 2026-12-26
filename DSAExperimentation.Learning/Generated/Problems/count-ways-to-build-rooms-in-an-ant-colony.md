@@ -41,16 +41,30 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### WaysToBuildOrderByPerNodeFactorial
 
 - applies no curated concept
+- made: from a general computation
+  - [`TreeFold.Fold`](../Library/ProblemsByComputation.md#treefoldfold) with `RootedTreeTopology` as `TTopology`, `ListChildren<·>` as `TChildren`, its own `RoomWaysAlgebra` as `TAlgebra`, `NaturalChildOrder<·, ·>` as `TOrder`, `RecursiveFoldEvaluation<·>` as `TStrategy`, `StaticTreeSuccessors<·, ·, ·>` as `TSuccessors`
+  - [`ModularInverse.ByFermat`](../Library/ProblemsByComputation.md#modularinversebyfermat) with `LeetCodeModulus` as `TModulus`
+- also uses: `ParentArrayTree`
+- one part away, in `TreeFold.Fold`:
+  - a part of its own as `TAlgebra` makes [Longest Path With Different Adjacent Characters](../Problems/longest-path-with-different-adjacent-characters.md), [Maximum Good Subtree Score](../Problems/maximum-good-subtree-score.md), [Maximum Points After Collecting Coins From All Nodes](../Problems/maximum-points-after-collecting-coins-from-all-nodes.md), [Minimum Edge Toggles on a Tree](../Problems/minimum-edge-toggles-on-a-tree.md)
 - verdicts: judged 88, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 ### WaysToBuildOrderByPostOrderRecursion
 
 - applies no curated concept
+- made: with the library
+- uses: `ParentArrayTree`, `RootedTreeNode`
 - verdicts: judged 88, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 ### WaysToBuildOrderByPrecomputedFactorials
 
 - applies [Tree fold](../Concepts/TreeFold.md) / Subtree ordering count
+- made: from a general computation
+  - [`FactorialTable<·>`](../Library/ProblemsByComputation.md#factorialtable) with `LeetCodeModulus` as `TModulus`
+  - [`TreeFold.Fold`](../Library/ProblemsByComputation.md#treefoldfold) with `RootedTreeTopology` as `TTopology`, `ListChildren<·>` as `TChildren`, its own `RoomWaysPrecomputedFactorialAlgebra` as `TAlgebra`, `NaturalChildOrder<·, ·>` as `TOrder`, `RecursiveFoldEvaluation<·>` as `TStrategy`, `StaticTreeSuccessors<·, ·, ·>` as `TSuccessors`
+- also uses: `ParentArrayTree`
+- one part away, in `TreeFold.Fold`:
+  - a part of its own as `TAlgebra` makes [Longest Path With Different Adjacent Characters](../Problems/longest-path-with-different-adjacent-characters.md), [Maximum Good Subtree Score](../Problems/maximum-good-subtree-score.md), [Maximum Points After Collecting Coins From All Nodes](../Problems/maximum-points-after-collecting-coins-from-all-nodes.md), [Minimum Edge Toggles on a Tree](../Problems/minimum-edge-toggles-on-a-tree.md)
 - verdicts: judged 88, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 ## Required concepts

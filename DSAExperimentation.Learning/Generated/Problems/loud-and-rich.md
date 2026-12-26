@@ -45,11 +45,18 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### QuietestByPerPersonWalk
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 93, differential 0, execution only 0, not applicable 0, skipped 7, failed 0
 
 ### QuietestByTopologicalDpPass
 
 - applies [Frontier exploration](../Concepts/FrontierExploration.md) / Level order
+- made: from a general computation
+  - [`TopologicalSort.TrySort`](../Library/ProblemsByComputation.md#topologicalsorttrysort) with its own `PersonTopology` as `TTopology`, `ListChildren<·>` as `TChildren`, `NaturalChildOrder<·, ·>` as `TOrder`
+    - which is [`TopologicalSort.Sort`](../Library/ProblemsByComputation.md#topologicalsortsort) with `StaticGraphSuccessors<·, ·, ·>` as `TSuccessors`, `QueueReadyFrontier<·, Queue<·>>` as `TFrontier`, `HashVertexMap<·, ·>` as `TInDegree`
+- one part away, in `TopologicalSort.TrySort`:
+  - a part of its own as `TTopology` makes [Frequencies of Shortest Supersequences](../Problems/frequencies-of-shortest-supersequences.md), [Largest Color Value in a Directed Graph](../Problems/largest-color-value-in-a-directed-graph.md), [Parallel Courses III](../Problems/parallel-courses-iii.md), [Sort Items by Groups Respecting Dependencies](../Problems/sort-items-by-groups-respecting-dependencies.md), [Strange Printer II](../Problems/strange-printer-ii.md)
+  - `AdjacencyTopology` as `TTopology` makes [All Ancestors of a Node in a Directed Acyclic Graph](../Problems/all-ancestors-of-a-node-in-a-directed-acyclic-graph.md) and 6 more
 - verdicts: judged 93, differential 0, execution only 0, not applicable 0, skipped 7, failed 0
 
 ## Required concepts

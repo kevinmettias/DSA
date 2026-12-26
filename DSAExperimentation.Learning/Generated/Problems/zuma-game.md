@@ -40,11 +40,16 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### FindMinStepByBruteForceDfs
 
 - applies no curated concept
+- made: from a general computation
+  - [`ZumaRow<·>`](../Library/ProblemsByComputation.md#zumarow) with `ClassicZuma` as `TRule`
 - verdicts: judged 3, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 ### FindMinStepByQueueBfsDedup
 
 - applies [Frontier exploration](../Concepts/FrontierExploration.md) / Level order
+- made: from a general computation
+  - [`ZumaRow<·>`](../Library/ProblemsByComputation.md#zumarow) with `ClassicZuma` as `TRule`
+- also uses: `Queue<·>`, `Set<·>`
 - verdicts: judged 3, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 ## Required concepts

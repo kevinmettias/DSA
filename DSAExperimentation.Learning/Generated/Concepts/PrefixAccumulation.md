@@ -29,6 +29,25 @@ The running state equals the accumulated prefix effect and every recorded prefix
 
 The direct formulation repeatedly rescans or recomputes the needed quantity; each variation below records a concrete representation or evaluation order that avoids that repeated work.
 
+The search for stretches with a given total shows the steps, each with the property that allows it:
+
+1. Look at every stretch and add it up: O(n^3).
+2. Lengthen a stretch by one step instead of adding it up again, because addition is associative: O(n^2).
+3. Write the total of a stretch as the later running total with the earlier one taken off, because steps have inverses. The stretches that end here are then the earlier places under one key.
+4. Keep only what the places under one key are worth together, because that is all that is asked of them: one look per place instead of a search, O(n).
+5. Multiply once by what the end of the stretch adds, because multiplication distributes over addition. With plus and times and one for each stretch this counts them; with maximum and plus and the place as a number it finds the longest.
+
+`StretchSum` is the result, and its parts are what tells the problems apart:
+
+| LeetCode | how steps add up | what a stretch is worth | the way |
+|---|---|---|---|
+| 560 | sum of integers | one, added | a line |
+| 437 | sum of integers | one, added | down a tree |
+| 523 | remainder of the sum | its length, the greatest | a line |
+| 1124 | sum of ones and minus ones | its length, the greatest | a line |
+
+On a line nothing is taken back. Down a tree a vertex is taken back when the walk leaves it, so that the ways of two children do not mix; `StretchesInTrees` adds that and nothing else.
+
 ## General implementation
 
 The repository realizes the concept through the strategies reduced to it, with the concrete representation and evaluation policy recorded by each strategy's variation.
@@ -80,107 +99,110 @@ strategies whose code reaches it, or both.
 
 - **[Minimum Number of Increments on Subarrays to Form a Target Array](../Problems/minimum-number-of-increments-on-subarrays-to-form-a-target-array.md)** (`minimum-number-of-increments-on-subarrays-to-form-a-target-array`)
   - constraints: 1 <= target.length <= 10^5; 1 <= target[i] <= 10^5; ​​​​​​​The input is generated such that the answer fits inside a 32 bit integer.
-  - `MinNumberOperationsByRisingDiffScan` [no role] — judged 98, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
+  - `MinNumberOperationsByRisingDiffScan` [by hand] — judged 98, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
 
 ### Balance-deficit scan
 
 - **[Minimum Add to Make Parentheses Valid](../Problems/minimum-add-to-make-parentheses-valid.md)** (`minimum-add-to-make-parentheses-valid`)
   - constraints: 1 <= s.length <= 1000; s[i] is either '(' or ')'.
-  - `MinAddToMakeValidByRunningCounter` [no role] — judged 115, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+  - `MinAddToMakeValidByRunningCounter` [by hand] — judged 115, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 - **[Minimum Insertions to Balance a Parentheses String](../Problems/minimum-insertions-to-balance-a-parentheses-string.md)** (`minimum-insertions-to-balance-a-parentheses-string`)
   - constraints: 1 <= s.length <= 10^5; s consists of '(' and ')' only.
-  - `MinInsertionsByRunningCounter` [no role] — judged 115, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MinInsertionsByRunningCounter` [by hand] — judged 115, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Minimum Number of Swaps to Make the String Balanced](../Problems/minimum-number-of-swaps-to-make-the-string-balanced.md)** (`minimum-number-of-swaps-to-make-the-string-balanced`)
   - constraints: n == s.length; 2 <= n <= 10^6; n is even.; s[i] is either '[' or ']'.; The number of opening brackets '[' equals n / 2, and the number of closing brackets ']' equals n / 2.
-  - `MinSwapsByBackwardScan` [no role] — judged 31, differential 0, execution only 0, not applicable 0, skipped 60, failed 0
+  - `MinSwapsByBackwardScan` [by hand] — judged 31, differential 0, execution only 0, not applicable 0, skipped 60, failed 0
 
 ### Balance-depth scan
 
 - **[Maximum Nesting Depth of the Parentheses](../Problems/maximum-nesting-depth-of-the-parentheses.md)** (`maximum-nesting-depth-of-the-parentheses`)
   - constraints: 1 <= s.length <= 100; s consists of digits 0-9 and characters '+', '-', '*', '/', '(', and ')'.; It is guaranteed that parentheses expression s is a VPS.
-  - `MaxDepthByRunningCounter` [no role] — judged 90, differential 0, execution only 0, not applicable 0, skipped 11, failed 0
+  - `MaxDepthByRunningCounter` [by hand] — judged 90, differential 0, execution only 0, not applicable 0, skipped 11, failed 0
 
 ### Balance-split scan
 
 - **[Make Array Elements Equal to Zero](../Problems/make-array-elements-equal-to-zero.md)** (`make-array-elements-equal-to-zero`)
   - constraints: 1 <= nums.length <= 100; 0 <= nums[i] <= 100; There is at least one element i where nums[i] == 0.
-  - `CountValidSelectionsByPrefixSumBalance` [no role] — judged 115, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+  - `CountValidSelectionsByPrefixSumBalance` [by hand] — judged 115, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 ### Depth-layer projection
 
 - **[Remove Outermost Parentheses](../Problems/remove-outermost-parentheses.md)** (`remove-outermost-parentheses`)
   - constraints: 1 <= s.length <= 10^5; s[i] is either '(' or ')'.; s is a valid parentheses string.
-  - `RemoveOuterParenthesesByDepthCounter` [no role] — judged 102, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+  - `RemoveOuterParenthesesByDepthCounter` [by hand] — judged 102, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 ### Depth-parity projection
 
 - **[Maximum Nesting Depth of Two Valid Parentheses Strings](../Problems/maximum-nesting-depth-of-two-valid-parentheses-strings.md)** (`maximum-nesting-depth-of-two-valid-parentheses-strings`)
   - constraints: 1 <= seq.size <= 10000
-  - `MaxDepthAfterSplitByOpenerStack` [no role] — judged 144, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
+  - `MaxDepthAfterSplitByOpenerStack` [with the library] — judged 144, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
 
 ### Parity-toggle accumulation
 
 - **[Find the Score Difference in a Game](../Problems/find-the-score-difference-in-a-game.md)** (`find-the-score-difference-in-a-game`)
   - constraints: 1 <= nums.length <= 1000; 1 <= nums[i] <= 1000
-  - `ScoreDifferenceBySwapParity` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `ScoreDifferenceBySwapParity` [by hand] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Prefix totals
 
 - **[Continuous Subarray Sum](../Problems/continuous-subarray-sum.md)** (`continuous-subarray-sum`)
   - constraints: 1 <= nums.length <= 10^5; 0 <= nums[i] <= 10^9; 0 <= sum(nums[i]) <= 2^31 - 1; 1 <= k <= 2^31 - 1
-  - `HasSubarraySumMultipleOfKByHashMapPrefixRemainder` [no role] — judged 120, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `HasSubarraySumMultipleOfKByHashMapPrefixRemainder` [Interview, with the library] — judged 120, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `HasSubarraySumMultipleOfKByStretchSum` [from a general computation] — judged 120, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Longest Well-Performing Interval](../Problems/longest-well-performing-interval.md)** (`longest-well-performing-interval`)
   - constraints: 1 <= hours.length <= 10^4; 0 <= hours[i] <= 16
-  - `LongestWpiByPrefixScoreMap` [no role] — judged 97, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `LongestWpiByPrefixScoreMap` [Interview, with the library] — judged 97, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `LongestWpiByStretchSum` [from a general computation] — judged 97, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Minimum Operations to Make Array Equal to Target](../Problems/minimum-operations-to-make-array-equal-to-target.md)** (`minimum-operations-to-make-array-equal-to-target`)
   - constraints: 1 <= nums.length == target.length <= 10^5; 1 <= nums[i], target[i] <= 10^8
-  - `MinOperationsByDifferenceScan` [no role] — judged 105, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MinOperationsByDifferenceScan` [by hand] — judged 105, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Product of Array Except Self](../Problems/product-of-array-except-self.md)** (`product-of-array-except-self`)
   - constraints: 2 <= nums.length <= 10^5; -30 <= nums[i] <= 30; The input is generated such that answer[i] is guaranteed to fit in a 32-bit integer.
-  - `ProductExceptSelfByPrefixSuffixPass` [no role] — judged 55, differential 0, execution only 0, not applicable 0, skipped 36, failed 0
+  - `ProductExceptSelfByPrefixSuffixPass` [by hand] — judged 55, differential 0, execution only 0, not applicable 0, skipped 36, failed 0
 
 - **[Product of the Last K Numbers](../Problems/product-of-the-last-k-numbers.md)** (`product-of-the-last-k-numbers`)
   - constraints: 0 <= num <= 100; 1 <= k <= 4 * 10^4; At most 4 * 10^4 calls will be made to add and getProduct.; The product of the stream at any point in time will fit in a 32-bit integer.
-  - `CreateByPrefixProductDivision` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CreateByPrefixProductDivision` [with the library] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Remove Zero Sum Consecutive Nodes from Linked List](../Problems/remove-zero-sum-consecutive-nodes-from-linked-list.md)** (`remove-zero-sum-consecutive-nodes-from-linked-list`)
   - constraints: The given linked list will contain between 1 and 1000 nodes.; Each node in the linked list has -1000 <= node.val <= 1000.
-  - `RemoveZeroSumSublistsByPrefixSumMap` [no role] — judged 115, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `RemoveZeroSumSublistsByPrefixSumMap` [with the library] — judged 115, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Sorted GCD Pair Queries](../Problems/sorted-gcd-pair-queries.md)** (`sorted-gcd-pair-queries`)
   - constraints: 2 <= n == nums.length <= 10^5; 1 <= nums[i] <= 5 * 10^4; 1 <= queries.length <= 10^5; 0 <= queries[i] < n * (n - 1) / 2
-  - `AnswerQueriesByGcdCountingSieve` [no role] — judged 40, differential 0, execution only 0, not applicable 0, skipped 42, failed 0
+  - `AnswerQueriesByGcdCountingSieve` [from a general computation] — judged 40, differential 0, execution only 0, not applicable 0, skipped 42, failed 0
 
 - **[Statistics from a Large Sample](../Problems/statistics-from-a-large-sample.md)** (`statistics-from-a-large-sample`)
   - constraints: count.length == 256; 0 <= count[i] <= 10^9; 1 <= sum(count) <= 10^9; The mode of the sample that count represents is unique.
-  - `ComputeStatisticsByCumulativeBinarySearch` [no role] — judged 9, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `ComputeStatisticsByCumulativeBinarySearch` [from a general computation] — judged 9, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Subarray Sum Equals K](../Problems/subarray-sum-equals-k.md)** (`subarray-sum-equals-k`)
   - constraints: 1 <= nums.length <= 2 * 10^4; -1000 <= nums[i] <= 1000; -10^7 <= k <= 10^7
-  - `CountByPrefixSumHashMap` [no role] — judged 90, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
+  - `CountByPrefixSumHashMap` [Interview, with the library] — judged 90, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
+  - `CountByStretchSum` [from a general computation] — judged 90, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
 
 ### Prefix-suffix distinct fold
 
 - **[Maximize Count of Distinct Primes After Split](../Problems/maximize-count-of-distinct-primes-after-split.md)** (`maximize-count-of-distinct-primes-after-split`)
   - constraints: 2 <= n == nums.length <= 5 * 10^4; 1 <= queries.length <= 5 * 10^4; 1 <= nums[i] <= 10^5; 0 <= queries[i][0] < nums.length; 1 <= queries[i][1] <= 10^5
-  - `MaxDistinctPrimeCountsByPrefixSuffixScan` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MaxDistinctPrimeCountsByPrefixSuffixScan` [with the library] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Surplus-reset scan
 
 - **[Gas Station](../Problems/gas-station.md)** (`gas-station`)
   - constraints: n == gas.length == cost.length; 1 <= n <= 10^5; 0 <= gas[i], cost[i] <= 10^4; The input is generated such that the answer is unique.
-  - `CanCompleteCircuitByGreedyDebtReset` [no role] — judged 42, differential 0, execution only 0, not applicable 0, skipped 52, failed 0
+  - `CanCompleteCircuitByGreedyDebtReset` [by hand] — judged 42, differential 0, execution only 0, not applicable 0, skipped 52, failed 0
 
 ### Two-pass slope constraints
 
 - **[Candy](../Problems/candy.md)** (`candy`)
   - constraints: 1 <= n == ratings.length <= 5 * 10^4; 0 <= ratings[i] <= 5 * 10^4
-  - `MinCandiesByTwoPassSlopeConstraints` [no role] — judged 107, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MinCandiesByTwoPassSlopeConstraints` [by hand] — judged 107, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Proposed applications
 

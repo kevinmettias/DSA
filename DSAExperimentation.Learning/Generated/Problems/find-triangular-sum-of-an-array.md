@@ -38,11 +38,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### TriangularSumByDynamicArray
 
 - applies no curated concept
+- made: with the library
+- uses: `DynamicArray<·>`
 - verdicts: judged 82, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
 
 ### TriangularSumByInPlaceArray
 
 - applies [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Rolling window
+- made: by hand
 - verdicts: judged 82, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
 
 ## Required concepts

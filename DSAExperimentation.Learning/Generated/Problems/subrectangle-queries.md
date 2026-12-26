@@ -45,11 +45,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CreateByArrayBacked
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### CreateByDynamicArrayBacked
 
 - applies [Range aggregation](../Concepts/RangeAggregation.md) / Subrectangle overwrite
+- made: with the library
+- uses: `DynamicArray<·>`
 - verdicts: judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

@@ -39,11 +39,19 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### MinOperationsByMutationQueue
 
 - applies [Frontier exploration](../Concepts/FrontierExploration.md) / Level order
+- made: by hand
 - verdicts: judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### MinOperationsByReduceGraph
 
 - applies no curated concept
+- made: from a general computation
+  - [`BreadthFirstDistances.From`](../Library/ProblemsByComputation.md#breadthfirstdistancesfrom) with its own `EqualizeStateTopology` as `TTopology`, `ListChildren<·>` as `TChildren`
+    - which is [`Reduce.Graph`](../Library/ProblemsByComputation.md#reducegraph) with `BreadthFirstReduceOrder<·>` as `TOrderStrategy`, `DistanceMapReduceAlgebra<·>` as `TAlgebra`, `NaturalChildOrder<·, ·>` as `TOrder`, `HashVertexSet<·>` as `TVisited`, `StaticGraphSuccessors<·, ·, ·>` as `TSuccessors`
+- one part away, in `BreadthFirstDistances.From`:
+  - `HammingTopology` as `TTopology` makes [Word Ladder II](../Problems/word-ladder-ii.md)
+  - `StateTopology<·>` as `TTopology` makes [Race Car](../Problems/race-car.md)
+  - a part of its own as `TTopology` makes [Jump Game II](../Problems/jump-game-ii.md), [Shortest Distance to Target String in a Circular Array](../Problems/shortest-distance-to-target-string-in-a-circular-array.md), [Shortest Path Visiting All Nodes](../Problems/shortest-path-visiting-all-nodes.md)
 - verdicts: judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

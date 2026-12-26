@@ -40,11 +40,17 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### KthLargestNumberByFullSort
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 113, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### KthLargestNumberBySizeKMinHeap
 
 - applies [Priority queue](../Concepts/PriorityQueue.md) / Bounded selection
+- made: from a general computation
+  - [`Heap<·, ·>`](../Library/ProblemsByComputation.md#heap-) with `MinHeapOrder<·>` as `TOrder`
+- one part away, in `Heap<·, ·>`:
+  - a part of its own as `TOrder` makes [Merge k Sorted Lists](../Problems/merge-k-sorted-lists.md)
+  - `MaxHeapOrder<·>` as `TOrder` makes [Design a Food Rating System](../Problems/design-a-food-rating-system.md), [Design Auction System](../Problems/design-auction-system.md), [Design Event Manager](../Problems/design-event-manager.md), [Design Task Manager](../Problems/design-task-manager.md), [Design Twitter](../Problems/design-twitter.md) and 13 more
 - verdicts: judged 113, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

@@ -39,12 +39,18 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CountQualifiedByBruteForce
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### CountQualifiedBySortedUpperBound
 
 - applies [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Explicit sorted sequence
-- roles: Composed
+- made: from a general computation
+  - [`MergeSort.Sort`](../Library/ProblemsByComputation.md#mergesortsort) with `ArrayIndexedSequence<·>` as `TSequence`
+  - [`BinarySearch.UpperBound`](../Library/ProblemsByComputation.md#binarysearchupperbound) with `ArraySequence<·>` as `TSequence`
+- one part away, in `BinarySearch.UpperBound`:
+  - a part of its own as `TSequence` makes [Range Module](../Problems/range-module.md)
+  - `DynamicArraySequence<·>` as `TSequence` makes [Find Maximum Non-decreasing Array Length](../Problems/find-maximum-non-decreasing-array-length.md), [Find the Longest Valid Obstacle Course at Each Position](../Problems/find-the-longest-valid-obstacle-course-at-each-position.md), [Implement Router](../Problems/implement-router.md), [Online Majority Element In Subarray](../Problems/online-majority-element-in-subarray.md), [Range Frequency Queries](../Problems/range-frequency-queries.md) and 3 more
 - verdicts: judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

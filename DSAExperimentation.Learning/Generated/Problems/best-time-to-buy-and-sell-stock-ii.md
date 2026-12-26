@@ -38,11 +38,13 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### MaxProfitByBruteForce
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 94, differential 0, execution only 0, not applicable 0, skipped 26, failed 0
 
 ### MaxProfitByGreedyAscent
 
 - applies [Linear sequence scan](../Concepts/LinearSequenceScan.md) / Positive-rise accumulation
+- made: by hand
 - verdicts: judged 120, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

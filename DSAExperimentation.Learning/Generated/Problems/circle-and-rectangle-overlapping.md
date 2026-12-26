@@ -40,11 +40,13 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### HasOverlapByClampedDistance
 
 - applies [Geometric computation](../Concepts/GeometricComputation.md) / Circle-rectangle distance check
+- made: by hand
 - verdicts: judged 114, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### HasOverlapByLatticePointScan
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 111, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
 
 ## Required concepts

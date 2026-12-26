@@ -39,11 +39,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### SortByArraySort
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 2, differential 126, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### SortByDutchFlagPartition
 
 - applies [Linear sequence scan](../Concepts/LinearSequenceScan.md) / Three-way partition
+- made: with the library
+- uses: `ArrayIndexedSequence<·>`
 - verdicts: judged 2, differential 126, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

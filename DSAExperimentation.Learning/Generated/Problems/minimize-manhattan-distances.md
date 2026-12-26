@@ -39,11 +39,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### MinDistanceByBruteForce
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 149, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
 
 ### MinDistanceByManhattanTransform
 
 - applies [Geometric computation](../Concepts/GeometricComputation.md) / Manhattan-transform pairing
+- made: with the library
+  - [`MergeSort.Sort`](../Library/ProblemsByComputation.md#mergesortsort) with `ArrayIndexedSequence<·>` as `TSequence`
 - verdicts: judged 149, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
 
 ## Required concepts

@@ -38,11 +38,13 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### MaxPartitionValueByBruteForce
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### MaxPartitionValueBySubsetXorBasis
 
 - applies [Bounded integer arithmetic](../Concepts/BoundedIntegerArithmetic.md) / XOR-basis partition maximum
+- made: by hand
 - verdicts: judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

@@ -38,11 +38,17 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### RightSideViewByDepthFirstRightFirst
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 93, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### RightSideViewByLevelGroupedTraversal
 
 - applies [Binary-tree fold](../Concepts/BinaryTreeFold.md) / Level projection
+- made: from a general computation
+  - [`LevelGroupedBreadthFirstTraversal.Walk`](../Library/ProblemsByComputation.md#levelgroupedbreadthfirsttraversalwalk) with `BinaryTreeTopology<·>` as `TTopology`, `BinaryTreeChildren<·>` as `TChildren`, its own `Hooks` as `THooks`, `NaturalChildOrder<·, ·>` as `TOrder`, `StaticTreeSuccessors<·, ·, ·>` as `TSuccessors`
+    - which is [`BreadthFirstWalk.NextLevel`](../Library/ProblemsByComputation.md#breadthfirstwalknextlevel) with `UnguardedVisit<·>` as `TGuard`
+- one part away, in `LevelGroupedBreadthFirstTraversal.Walk`:
+  - a part of its own as `THooks` makes [Binary Tree Level Order Traversal](../Problems/binary-tree-level-order-traversal.md), [Binary Tree Level Order Traversal II](../Problems/binary-tree-level-order-traversal-ii.md), [Complete Binary Tree Inserter](../Problems/complete-binary-tree-inserter.md), [Populating Next Right Pointers in Each Node](../Problems/populating-next-right-pointers-in-each-node.md), [Populating Next Right Pointers in Each Node II](../Problems/populating-next-right-pointers-in-each-node-ii.md)
 - verdicts: judged 93, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

@@ -44,11 +44,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### MinEdgesByLeafQueue
 
 - applies [Frontier exploration](../Concepts/FrontierExploration.md) / Level order
+- made: with the library
+- uses: `Queue<·>`
 - verdicts: judged 56, differential 0, execution only 0, not applicable 0, skipped 9, failed 0
 
 ### MinEdgesByRescan
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 56, differential 0, execution only 0, not applicable 0, skipped 9, failed 0
 
 ## Required concepts

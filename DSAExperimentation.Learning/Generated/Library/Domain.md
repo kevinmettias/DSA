@@ -21,7 +21,7 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 
 [Domain/Computing/CellularAutomata](../../../DSAExperimentation/Domain/Computing/CellularAutomata)
 
-- `ElementaryAutomaton`: built from `WolframClass`; part of `ReversibleAutomaton`
+- `ElementaryAutomaton`: answers `ISynchronousStep`; built from `SynchronousSteps`, `WolframClass`; part of `ReversibleAutomaton`
 - `ReversibleAutomaton`: built from `ElementaryAutomaton`, `ReachableVertices`
 - `SubshiftOfFiniteType`: built from `AdjacencyArraySuccessors`, `AgainstEdges`, `OffsetChildren`, `PlusTimes`, `ReachableVertices`, `SchurDecomposition`, `UnitEdges`, `UnitWeights`, `WeightedStep`
 - `WolframClass`: part of `ElementaryAutomaton`
@@ -261,9 +261,9 @@ library's own types it is *built from*, and the types it is a *part of*. A type 
 - `CountInterval`: part of `LargerThanLifeRule`
 - `HighLife`: answers `ILifeLikeRule`
 - `ILifeLikeRule`
-- `LargerThanLifeBoard`: built from `GridRegion`, `LargerThanLifeRule`, `LatticeBox`, `LatticeVector`, `TriangularGrid`
+- `LargerThanLifeBoard`: answers `ISynchronousStep`; built from `GridRegion`, `LargerThanLifeRule`, `LatticeBox`, `LatticeVector`, `SynchronousSteps`, `TriangularGrid`
 - `LargerThanLifeRule`: built from `CountInterval`, `LatticeNeighborhoods`, `NeighborhoodShape`; part of `LargerThanLifeBoard`
-- `LifeBoard`: takes `ILifeLikeRule`; built from `GridRegion`, `GridStep`, `LifeLike`
+- `LifeBoard`: answers `ISynchronousStep`; takes `ILifeLikeRule`; built from `GridRegion`, `GridStep`, `LifeLike`, `SynchronousSteps`
 - `LifeLike`: takes `ILifeLikeRule`; built from `DecimalDigits`; part of `LifeBoard`
 - `NeighborhoodShape`: part of `LargerThanLifeRule`
 

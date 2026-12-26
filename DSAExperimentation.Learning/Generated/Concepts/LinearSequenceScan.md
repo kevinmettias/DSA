@@ -80,69 +80,69 @@ strategies whose code reaches it, or both.
 
 - **[Elevator Requests I](../Problems/elevator-requests-i.md)** (`elevator-requests-i`)
   - constraints: 1 <= n <= 100; 1 <= requests.length <= 100; 0 <= requests[i] <= n - 1
-  - `TotalTimeByInlineAbsoluteDifference` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `TotalTimeByInlineAbsoluteDifference` [by hand] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Index transform mapping
 
 - **[Transformed Array](../Problems/transformed-array.md)** (`transformed-array`)
   - constraints: 1 <= nums.length <= 100; -100 <= nums[i] <= 100
-  - `TransformByModuloWalk` [no role] — judged 115, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `TransformByModuloWalk` [by hand] — judged 115, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Interval boundary sweep
 
 - **[Partition Labels](../Problems/partition-labels.md)** (`partition-labels`)
   - constraints: 1 <= s.length <= 500; s consists of lowercase English letters.
-  - `PartitionLabelSizesByHashMapOnePass` [no role] — judged 64, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `PartitionLabelSizesByHashMapOnePass` [with the library] — judged 64, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Positive-rise accumulation
 
 - **[Best Time to Buy and Sell Stock II](../Problems/best-time-to-buy-and-sell-stock-ii.md)** (`best-time-to-buy-and-sell-stock-ii`)
   - constraints: 1 <= prices.length <= 3 * 10^4; 0 <= prices[i] <= 10^4
-  - `MaxProfitByGreedyAscent` [no role] — judged 120, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MaxProfitByGreedyAscent` [by hand] — judged 120, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Prefix-suffix extremum scan
 
 - **[Shortest Unsorted Continuous Subarray](../Problems/shortest-unsorted-continuous-subarray.md)** (`shortest-unsorted-continuous-subarray`)
   - constraints: 1 <= nums.length <= 10^4; -10^5 <= nums[i] <= 10^5
-  - `FindUnsortedSubarrayByMergeSortScan` [no role] — judged 154, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `FindUnsortedSubarrayByMergeSortScan` [with the library] — judged 154, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Running minimum gain
 
 - **[Best Time to Buy and Sell Stock](../Problems/best-time-to-buy-and-sell-stock.md)** (`best-time-to-buy-and-sell-stock`)
   - constraints: 1 <= prices.length <= 10^5; 0 <= prices[i] <= 10^4
-  - `MaxProfitByOnePassMinTracking` [no role] — judged 95, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MaxProfitByOnePassMinTracking` [by hand] — judged 95, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Stable write compaction
 
 - **[Move Zeroes](../Problems/move-zeroes.md)** (`move-zeroes`)
   - constraints: 1 <= nums.length <= 10^4; -2^31 <= nums[i] <= 2^31 - 1
-  - `MoveZeroesToEndByArrayIndexedTwoPointer` [no role] — judged 2, differential 119, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MoveZeroesToEndByArrayIndexedTwoPointer` [with the library] — judged 2, differential 119, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Remove Duplicates from Sorted Array](../Problems/remove-duplicates-from-sorted-array.md)** (`remove-duplicates-from-sorted-array`)
   - constraints: 1 <= nums.length <= 3 * 10^4; -100 <= nums[i] <= 100; nums is sorted in non-decreasing order.
-  - `RemoveDuplicatesByArrayIndexedSequenceCompact` [no role] — judged 119, differential 2, execution only 0, not applicable 0, skipped 0, failed 0
+  - `RemoveDuplicatesByArrayIndexedSequenceCompact` [with the library] — judged 119, differential 2, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Remove Duplicates from Sorted Array II](../Problems/remove-duplicates-from-sorted-array-ii.md)** (`remove-duplicates-from-sorted-array-ii`)
   - constraints: 1 <= nums.length <= 3 * 10^4; -10^4 <= nums[i] <= 10^4; nums is sorted in non-decreasing order.
-  - `RemoveDuplicatesByArrayIndexedSequenceCompact` [no role] — judged 126, differential 2, execution only 0, not applicable 0, skipped 0, failed 0
+  - `RemoveDuplicatesByArrayIndexedSequenceCompact` [with the library] — judged 126, differential 2, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Sweep extreme bound
 
 - **[Max Chunks To Make Sorted](../Problems/max-chunks-to-make-sorted.md)** (`max-chunks-to-make-sorted`)
   - constraints: n == arr.length; 1 <= n <= 10; 0 <= arr[i] < n; All the elements of arr are unique.
-  - `MaxChunksByRunningMaxScan` [no role] — judged 127, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MaxChunksByRunningMaxScan` [by hand] — judged 127, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Three-way partition
 
 - **[Sort Colors](../Problems/sort-colors.md)** (`sort-colors`)
   - constraints: n == nums.length; 1 <= n <= 300; nums[i] is either 0, 1, or 2.
-  - `SortByDutchFlagPartition` [no role] — judged 2, differential 126, execution only 0, not applicable 0, skipped 0, failed 0
+  - `SortByDutchFlagPartition` [with the library] — judged 2, differential 126, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Triplet coordinate cap
 
 - **[Merge Triplets to Form Target Triplet](../Problems/merge-triplets-to-form-target-triplet.md)** (`merge-triplets-to-form-target-triplet`)
   - constraints: 1 <= triplets.length <= 10^5; triplets[i].length == target.length == 3; 1 <= ai, bi, ci, x, y, z <= 1000
-  - `CanFormTargetBySetTrackedLinearScan` [no role] — judged 119, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CanFormTargetBySetTrackedLinearScan` [with the library] — judged 119, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Specialized problems
 

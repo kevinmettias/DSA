@@ -41,12 +41,20 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### FindAllByHashSetScan
 
 - applies no curated concept
+- made: with the library
+- uses: `Set<·>`
 - verdicts: judged 94, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
 
 ### FindAllByTriePrunedMemo
 
 - applies [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - applies [Prefix key index](../Concepts/PrefixKeyIndex.md) / Dense slots
+- made: from a general computation
+  - [`Trie<·, ·>`](../Library/ProblemsByComputation.md#trie-) with `AlphabetSlots<EnglishLowercase, DenseTrieLayout, ·>` as `TStore`
+  - [`Trie<·, ·, ·, ·>`](../Library/ProblemsByComputation.md#trie---) with `TextKey` as `TKey`, `AlphabetSlots<EnglishLowercase, DenseTrieLayout, ·>` as `TStore`
+  - [`Memoizer.Memoize`](../Library/ProblemsByComputation.md#memoizermemoize) with `HashVertexMap<·, ·>` as `TMemo`
+- one part away, in `Memoizer.Memoize`:
+  - `DenseVertexMap<·, ·, DenseRangeVertices>` as `TMemo` makes [Maximum Profit from Valid Topological Order in DAG](../Problems/maximum-profit-from-valid-topological-order-in-dag.md)
 - verdicts: judged 94, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
 
 ## Required concepts

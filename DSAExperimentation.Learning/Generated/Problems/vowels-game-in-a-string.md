@@ -38,11 +38,15 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CanAliceWinByGameSearch
 
 - applies [Adversarial search](../Concepts/AdversarialSearch.md) / Exhaustive value
+- made: with the library
+  - [`LetterSet<·, ·>`](../Library/ProblemsByComputation.md#letterset-) with `EnglishVowels` as `TSet`, `EnglishLetters` as `TAlphabet`
 - verdicts: judged 82, differential 0, execution only 0, not applicable 0, skipped 39, failed 0
 
 ### CanAliceWinByVowelExistence
 
 - applies no curated concept
+- made: with the library
+- uses: `EnglishVowels`, `Set<·>`
 - verdicts: judged 120, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 ## Required concepts

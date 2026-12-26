@@ -39,11 +39,13 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### MaxSubarraySumCircularByBruteForce
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 116, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### MaxSubarraySumCircularByTwoPassKadane
 
 - applies [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Rolling window
+- made: by hand
 - verdicts: judged 116, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

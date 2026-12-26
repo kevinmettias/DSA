@@ -40,11 +40,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CountStudentsByListSimulation
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 86, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
 
 ### CountStudentsByQueueStackSimulation
 
 - applies [State-machine simulation](../Concepts/StateMachineSimulation.md) / Circular queue simulation
+- made: with the library
+- uses: `Queue<·>`, `Stack<·>`
 - verdicts: judged 86, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
 
 ## Required concepts

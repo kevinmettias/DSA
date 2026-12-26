@@ -38,11 +38,13 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### InsertGreatestCommonDivisorsByNodeSplice
 
 - applies [Linked-list traversal](../Concepts/LinkedListTraversal.md) / Adjacent node splice
+- made: by hand
 - verdicts: judged 114, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### InsertGreatestCommonDivisorsByValueRebuild
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 114, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

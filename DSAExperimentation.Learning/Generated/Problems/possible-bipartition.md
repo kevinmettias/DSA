@@ -41,11 +41,17 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CanBipartitionByBipartiteCheck
 
 - applies no curated concept
+- made: from a general computation
+  - [`BipartiteCheck.IsBipartite`](../Library/ProblemsByComputation.md#bipartitecheckisbipartite) with `AdjacencyTopology` as `TTopology`, `ListChildren<·>` as `TChildren`, `NaturalChildOrder<·, ·>` as `TOrder`
+    - which is [`BipartiteCheck.IsBipartiteCore`](../Library/ProblemsByComputation.md#bipartitecheckisbipartitecore) with `StaticGraphSuccessors<·, ·, ·>` as `TSuccessors`
+- one part away, in `BipartiteCheck.IsBipartite`:
+  - a part of its own as `TTopology` makes [Maximum Partition Factor](../Problems/maximum-partition-factor.md)
 - verdicts: judged 76, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### CanBipartitionByColorArrayDfs
 
 - applies [Frontier exploration](../Concepts/FrontierExploration.md) / Depth order
+- made: by hand
 - verdicts: judged 76, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

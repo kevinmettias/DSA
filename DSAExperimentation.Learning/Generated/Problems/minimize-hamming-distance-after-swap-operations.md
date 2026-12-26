@@ -43,11 +43,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### MinimumHammingDistanceByAdjacencyListBfs
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 79, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### MinimumHammingDistanceByDisjointSet
 
 - applies [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
+- made: with the library
+- uses: `DisjointSet`, `HashMap<·, ·>`
 - verdicts: judged 79, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

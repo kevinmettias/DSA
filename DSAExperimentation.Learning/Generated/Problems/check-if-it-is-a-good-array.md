@@ -38,11 +38,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### IsGoodArrayByEuclideanGcd
 
 - applies [Bounded integer arithmetic](../Concepts/BoundedIntegerArithmetic.md) / Running GCD accumulation
+- made: with the library
+- uses: `GreatestCommonDivisor`
 - verdicts: judged 122, differential 0, execution only 0, not applicable 0, skipped 9, failed 0
 
 ### IsGoodArrayBySubtractionGcd
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 113, differential 0, execution only 0, not applicable 0, skipped 18, failed 0
 
 ## Required concepts

@@ -42,11 +42,16 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CreateByBinarySearchTree
 
 - applies [Ordered set](../Concepts/OrderedSet.md) / Rolling extremes
+- made: from a general computation
+  - [`Reduce.Tree`](../Library/ProblemsByComputation.md#reducetree) with `BinaryTreeTopology<·>` as `TTopology`, `BinaryTreeChildren<·>` as `TChildren`, `InOrderReduceOrder<·>` as `TOrderStrategy`, its own `FirstValues<·>` as `TAlgebra`, `NaturalChildOrder<·, ·>` as `TOrder`, `StaticTreeSuccessors<·, ·, ·>` as `TSuccessors`
+  - [`Reduce.Tree`](../Library/ProblemsByComputation.md#reducetree) with `BinaryTreeTopology<·>` as `TTopology`, `BinaryTreeChildren<·>` as `TChildren`, `InOrderReduceOrder<·>` as `TOrderStrategy`, its own `FirstValues<·>` as `TAlgebra`, `NaturalChildOrder<·, ·>` as `TOrder`, `StaticTreeSuccessors<·, ·, ·>` as `TSuccessors`
+- also uses: `BinarySearchTree<·>`, `HashMap<·, ·>`
 - verdicts: judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### CreateBySortOnQuery
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

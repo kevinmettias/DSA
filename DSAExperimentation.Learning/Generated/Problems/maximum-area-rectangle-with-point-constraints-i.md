@@ -40,11 +40,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### MaxAreaByCornerLookup
 
 - applies [Geometric computation](../Concepts/GeometricComputation.md) / Point-diagonal rectangle scan
+- made: with the library
+- uses: `Set<·>`
 - verdicts: judged 49, differential 0, execution only 0, not applicable 0, skipped 44, failed 0
 
 ### MaxAreaByQuadrupleScan
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 49, differential 0, execution only 0, not applicable 0, skipped 44, failed 0
 
 ## Required concepts

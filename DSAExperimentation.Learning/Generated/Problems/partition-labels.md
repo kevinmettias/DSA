@@ -38,11 +38,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### PartitionLabelSizesByBruteForceRescan
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 64, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### PartitionLabelSizesByHashMapOnePass
 
 - applies [Linear sequence scan](../Concepts/LinearSequenceScan.md) / Interval boundary sweep
+- made: with the library
+- uses: `HashMap<·, ·>`
 - verdicts: judged 64, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

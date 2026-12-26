@@ -38,11 +38,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### NumberOfRescueBoatsByRepeatedScan
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 82, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### NumberOfRescueBoatsBySortThenTwoPointer
 
 - applies [Sorted greedy selection](../Concepts/SortedGreedySelection.md) / Sorted pairing greedy
+- made: with the library
+  - [`MergeSort.Sort`](../Library/ProblemsByComputation.md#mergesortsort) with `ArrayIndexedSequence<·>` as `TSequence`
 - verdicts: judged 82, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

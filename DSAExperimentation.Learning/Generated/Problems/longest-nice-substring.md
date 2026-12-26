@@ -38,11 +38,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### FindLongestNiceSubstringByBruteForceSubstrings
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 122, differential 0, execution only 0, not applicable 0, skipped 30, failed 0
 
 ### FindLongestNiceSubstringByDivideAndConquer
 
 - applies [Character-sequence scanning](../Concepts/CharacterSequenceScanning.md) / Character-split divide and conquer
+- made: with the library
+- uses: `Set<·>`
 - verdicts: judged 122, differential 0, execution only 0, not applicable 0, skipped 30, failed 0
 
 ## Required concepts

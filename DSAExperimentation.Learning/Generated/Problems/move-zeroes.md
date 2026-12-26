@@ -38,11 +38,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### MoveZeroesToEndByArrayIndexedTwoPointer
 
 - applies [Linear sequence scan](../Concepts/LinearSequenceScan.md) / Stable write compaction
+- made: with the library
+- uses: `ArrayIndexedSequence<·>`
 - verdicts: judged 2, differential 119, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### MoveZeroesToEndByLinearScan
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 2, differential 119, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

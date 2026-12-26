@@ -37,11 +37,13 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### IsHappyByFloydCycleDetection
 
 - applies [Frontier exploration](../Concepts/FrontierExploration.md) / Pointer cycle detection
+- made: by hand
 - verdicts: judged 53, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### IsHappyByVisitedSet
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 53, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

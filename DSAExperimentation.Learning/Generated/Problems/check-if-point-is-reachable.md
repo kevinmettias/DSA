@@ -37,11 +37,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### IsReachableByBruteForceBfs
 
 - applies [Frontier exploration](../Concepts/FrontierExploration.md) / Level order
+- made: by hand
 - verdicts: judged 58, differential 0, execution only 0, not applicable 0, skipped 28, failed 0
 
 ### IsReachableByGcd
 
 - applies no curated concept
+- made: with the library
+- uses: `GreatestCommonDivisor`
 - verdicts: judged 85, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 ## Required concepts

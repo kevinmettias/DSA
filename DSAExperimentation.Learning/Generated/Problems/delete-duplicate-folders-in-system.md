@@ -43,11 +43,15 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### DeleteDuplicateFoldersByPairwiseComparison
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 68, differential 0, execution only 0, not applicable 0, skipped 8, failed 0
 
 ### DeleteDuplicateFoldersBySignatureGrouping
 
 - applies [Prefix key index](../Concepts/PrefixKeyIndex.md) / Packed slots
+- made: with the library
+  - [`MergeSort.Sort`](../Library/ProblemsByComputation.md#mergesortsort) with `ArrayIndexedSequence<·>` as `TSequence`
+- also uses: `HashMap<·, ·>`
 - verdicts: judged 68, differential 0, execution only 0, not applicable 0, skipped 8, failed 0
 
 ## Required concepts

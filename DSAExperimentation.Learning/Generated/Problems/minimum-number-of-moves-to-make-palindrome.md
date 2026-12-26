@@ -39,11 +39,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### MinMovesByIndexedSequenceSwap
 
 - applies [Character-sequence scanning](../Concepts/CharacterSequenceScanning.md) / Palindrome greedy swaps
+- made: with the library
+- uses: `ArrayIndexedSequence<·>`
 - verdicts: judged 67, differential 0, execution only 0, not applicable 0, skipped 38, failed 0
 
 ### MinMovesByListRemoveInsert
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 67, differential 0, execution only 0, not applicable 0, skipped 38, failed 0
 
 ## Required concepts

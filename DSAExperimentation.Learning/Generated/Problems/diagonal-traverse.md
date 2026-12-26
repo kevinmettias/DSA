@@ -41,11 +41,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### FindDiagonalOrderByDirectionToggle
 
 - applies [Grid traversal](../Concepts/GridTraversal.md) / Diagonal zigzag traversal
+- made: by hand
 - verdicts: judged 62, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### FindDiagonalOrderByStackReversal
 
 - applies no curated concept
+- made: with the library
+- uses: `Stack<·>`
 - verdicts: judged 62, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

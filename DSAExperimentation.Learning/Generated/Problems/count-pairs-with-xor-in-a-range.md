@@ -39,11 +39,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CountPairsByBitTrieRangeCount
 
 - applies [Prefix key index](../Concepts/PrefixKeyIndex.md) / Fixed depth bit key
+- made: with the library
+- uses: `PooledCountedBitTrie`
 - verdicts: judged 75, differential 0, execution only 0, not applicable 0, skipped 25, failed 0
 
 ### CountPairsByPairwiseScan
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 75, differential 0, execution only 0, not applicable 0, skipped 25, failed 0
 
 ## Required concepts

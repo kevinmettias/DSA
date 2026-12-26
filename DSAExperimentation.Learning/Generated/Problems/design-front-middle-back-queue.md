@@ -38,11 +38,17 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CreateByListInsert
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### CreateByTwoDeques
 
 - applies [Stateful data-structure operations](../Concepts/StatefulDataStructure.md) / Two-deque middle operations
+- made: from a general computation
+  - [`CircularBuffer<·, ·>`](../Library/ProblemsByComputation.md#circularbuffer-) with `UnboundedCapacity` as `TCapacity`
+- also uses: `Deque<·>`
+- one part away, in `CircularBuffer<·, ·>`:
+  - `BoundedCapacity` as `TCapacity` makes [Design Circular Deque](../Problems/design-circular-deque.md)
 - verdicts: judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

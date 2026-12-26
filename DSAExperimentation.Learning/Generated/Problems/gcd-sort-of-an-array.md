@@ -38,11 +38,15 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CanBeSortedByPairwiseGcdUnionFind
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 162, differential 1, execution only 0, not applicable 0, skipped 4, failed 0
 
 ### CanBeSortedByPrimeFactorDisjointSet
 
 - applies [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
+- made: with the library
+  - [`MergeSort.Sort`](../Library/ProblemsByComputation.md#mergesortsort) with `ArrayIndexedSequence<·>` as `TSequence`
+- also uses: `DisjointSet`, `PrimeFactorization`
 - verdicts: judged 162, differential 1, execution only 0, not applicable 0, skipped 4, failed 0
 
 ## Required concepts

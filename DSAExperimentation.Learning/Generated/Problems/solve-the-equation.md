@@ -40,11 +40,13 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### SolveBySpanParse
 
 - applies [Character-sequence scanning](../Concepts/CharacterSequenceScanning.md) / Linear expression parse
+- made: by hand
 - verdicts: judged 197, differential 0, execution only 0, not applicable 0, skipped 56, failed 0
 
 ### SolveBySubstringParse
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 197, differential 0, execution only 0, not applicable 0, skipped 56, failed 0
 
 ## Required concepts

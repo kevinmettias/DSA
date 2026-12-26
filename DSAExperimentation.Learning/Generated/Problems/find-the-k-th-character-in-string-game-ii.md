@@ -40,11 +40,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### KthCharacterByBackwardTrace
 
 - applies [Tree fold](../Concepts/TreeFold.md) / Implicit doubling trace
+- made: with the library
+- uses: `EnglishLowercase`
 - verdicts: judged 45, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
 
 ### KthCharacterByBruteForceSimulation
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 21, differential 0, execution only 0, not applicable 0, skipped 26, failed 0
 
 ## Required concepts

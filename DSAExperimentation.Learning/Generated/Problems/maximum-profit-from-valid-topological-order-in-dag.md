@@ -44,16 +44,24 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### MaxProfitByBacktracking
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### MaxProfitByBitmaskMemoization
 
 - applies [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
+- made: with the library
+  - [`Memoizer.Memoize`](../Library/ProblemsByComputation.md#memoizermemoize) with `HashVertexMap<·, ·>` as `TMemo`
 - verdicts: judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### MaxProfitByDenseBitmaskMemoization
 
 - applies no curated concept
+- made: with the library
+  - [`Memoizer.Memoize`](../Library/ProblemsByComputation.md#memoizermemoize) with `DenseVertexMap<·, ·, DenseRangeVertices>` as `TMemo`
+- also uses: `DenseMemoizer`
+- one part away, in `Memoizer.Memoize`:
+  - `HashVertexMap<·, ·>` as `TMemo` makes [Airplane Seat Assignment Probability](../Problems/airplane-seat-assignment-probability.md), [All Possible Full Binary Trees](../Problems/all-possible-full-binary-trees.md), [Best Time to Buy and Sell Stock III](../Problems/best-time-to-buy-and-sell-stock-iii.md), [Best Time to Buy and Sell Stock IV](../Problems/best-time-to-buy-and-sell-stock-iv.md), [Best Time to Buy and Sell Stock V](../Problems/best-time-to-buy-and-sell-stock-v.md), [Best Time to Buy and Sell Stock with Cooldown](../Problems/best-time-to-buy-and-sell-stock-with-cooldown.md) and 129 more
 - verdicts: judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

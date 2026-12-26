@@ -41,11 +41,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### InsertByBstInsert
 
 - applies [Binary-tree fold](../Concepts/BinaryTreeFold.md) / BST ordered rewrite
+- made: with the library
+- uses: `BinarySearchTree<·>`
 - verdicts: judged 58, differential 0, execution only 0, not applicable 0, skipped 32, failed 0
 
 ### InsertByCollectSortRebuild
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 58, differential 0, execution only 0, not applicable 0, skipped 32, failed 0
 
 ## Required concepts

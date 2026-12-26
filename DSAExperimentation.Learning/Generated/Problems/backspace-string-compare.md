@@ -38,11 +38,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### IsTypedTextEqualByBclStack
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 92, differential 0, execution only 0, not applicable 0, skipped 17, failed 0
 
 ### IsTypedTextEqualByStackReplay
 
 - applies [Character-sequence scanning](../Concepts/CharacterSequenceScanning.md) / Backspace replay comparison
+- made: with the library
+- uses: `Stack<·>`
 - verdicts: judged 92, differential 0, execution only 0, not applicable 0, skipped 17, failed 0
 
 ## Required concepts

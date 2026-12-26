@@ -38,11 +38,13 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### IsSameByIterativeStackCompare
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 132, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### IsSameByRecursiveCompare
 
 - applies [Binary-tree fold](../Concepts/BinaryTreeFold.md) / Structural equality
+- made: by hand
 - verdicts: judged 132, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

@@ -339,209 +339,209 @@ strategies whose code reaches it, or both.
 
 - **[Bricks Falling When Hit](../Problems/bricks-falling-when-hit.md)** (`bricks-falling-when-hit`)
   - constraints: m == grid.length; n == grid[i].length; 1 <= m, n <= 200; grid[i][j] is 0 or 1.; 1 <= hits.length <= 4 * 10^4; hits[i].length == 2; 0 <= xi <= m - 1; 0 <= yi <= n - 1; All (xi, yi) are unique.
-  - `HitBricksByReverseTimeDisjointSet` [no role] — judged 155, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `HitBricksByReverseTimeDisjointSet` [with the library] — judged 155, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Check if the Rectangle Corner Is Reachable](../Problems/check-if-the-rectangle-corner-is-reachable.md)** (`check-if-the-rectangle-corner-is-reachable`)
   - constraints: 3 <= xCorner, yCorner <= 10^9; 1 <= circles.length <= 1000; circles[i].length == 3; 1 <= xi, yi, ri <= 10^9
-  - `IsReachableByDisjointSet` [no role] — judged 103, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `IsReachableByDisjointSet` [with the library] — judged 103, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Checking Existence of Edge Length Limited Paths](../Problems/checking-existence-of-edge-length-limited-paths.md)** (`checking-existence-of-edge-length-limited-paths`)
   - constraints: 2 <= n <= 10^5; 1 <= edgeList.length, queries.length <= 10^5; edgeList[i].length == 3; queries[j].length == 3; 0 <= ui, vi, pj, qj <= n - 1; ui != vi; pj != qj; 1 <= disi, limitj <= 10^9; There may be multiple edges between two nodes.
-  - `DistanceLimitedPathsExistByOfflineDisjointSet` [no role] — judged 62, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `DistanceLimitedPathsExistByOfflineDisjointSet` [with the library] — judged 62, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Count Connected Components in LCM Graph](../Problems/count-connected-components-in-lcm-graph.md)** (`count-connected-components-in-lcm-graph`)
   - constraints: 1 <= nums.length <= 10^5; 1 <= nums[i] <= 10^9; All elements of nums are unique.; 1 <= threshold <= 2 * 10^5
-  - `CountComponentsByMultipleUnion` [no role] — judged 83, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
+  - `CountComponentsByMultipleUnion` [with the library] — judged 83, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
 
 - **[Count Connected Subgraphs with Even Node Sum](../Problems/count-connected-subgraphs-with-even-node-sum.md)** (`count-connected-subgraphs-with-even-node-sum`)
   - constraints: 1 <= n == nums.length <= 13; nums[i] is 0 or 1.; 0 <= edges.length <= n * (n - 1) / 2; edges[i] = [ui, vi]; 0 <= ui < vi < n; All edges are distinct.
-  - `CountEvenSumSubgraphsByDisjointSet` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CountEvenSumSubgraphsByDisjointSet` [with the library] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Count Unreachable Pairs of Nodes in an Undirected Graph](../Problems/count-unreachable-pairs-of-nodes-in-an-undirected-graph.md)** (`count-unreachable-pairs-of-nodes-in-an-undirected-graph`)
   - constraints: 1 <= n <= 10^5; 0 <= edges.length <= 2 * 10^5; edges[i].length == 2; 0 <= ai, bi < n; ai != bi; There are no repeated edges.
-  - `CountPairsByDisjointSet` [no role] — judged 55, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CountPairsByDisjointSet` [with the library] — judged 55, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Count Valid Paths in a Tree](../Problems/count-valid-paths-in-a-tree.md)** (`count-valid-paths-in-a-tree`)
   - constraints: 1 <= n <= 10^5; edges.length == n - 1; edges[i].length == 2; 1 <= ui, vi <= n; The input is generated such that edges represent a valid tree.
-  - `CountValidPathsByDisjointSetBlobs` [no role] — judged 33, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+  - `CountValidPathsByDisjointSetBlobs` [with the library] — judged 33, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 - **[Count the Number of Complete Components](../Problems/count-the-number-of-complete-components.md)** (`count-the-number-of-complete-components`)
   - constraints: 1 <= n <= 50; 0 <= edges.length <= n * (n - 1) / 2; edges[i].length == 2; 0 <= ai, bi <= n - 1; ai != bi; There are no repeated edges.
-  - `CountCompleteComponentsByDisjointSetTally` [no role] — judged 57, differential 0, execution only 0, not applicable 0, skipped 12, failed 0
+  - `CountCompleteComponentsByDisjointSetTally` [with the library] — judged 57, differential 0, execution only 0, not applicable 0, skipped 12, failed 0
 
 - **[Couples Holding Hands](../Problems/couples-holding-hands.md)** (`couples-holding-hands`)
   - constraints: 2n == row.length; 2 <= n <= 30​​​​​​​; 0 <= row[i] < 2n; All the elements of row are unique.
-  - `MinSwapsByDisjointSet` [no role] — judged 77, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
+  - `MinSwapsByDisjointSet` [with the library] — judged 77, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
 
 - **[Find Critical and Pseudo-Critical Edges in Minimum Spanning Tree](../Problems/find-critical-and-pseudo-critical-edges-in-minimum-spanning-tree.md)** (`find-critical-and-pseudo-critical-edges-in-minimum-spanning-tree`)
   - constraints: 2 <= n <= 100; 1 <= edges.length <= min(200, n * (n - 1) / 2); edges[i].length == 3; 0 <= ai < bi < n; 1 <= weighti <= 1000; All pairs (ai, bi) are distinct.
-  - `ClassifyEdgesByDisjointSet` [no role] — judged 22, differential 0, execution only 0, not applicable 0, skipped 33, failed 0
+  - `ClassifyEdgesByDisjointSet` [with the library] — judged 22, differential 0, execution only 0, not applicable 0, skipped 33, failed 0
 
 - **[Find if Path Exists in Graph](../Problems/find-if-path-exists-in-graph.md)** (`find-if-path-exists-in-graph`)
   - constraints: 1 <= n <= 2 * 10^5; 0 <= edges.length <= 2 * 10^5; edges[i].length == 2; 0 <= ui, vi <= n - 1; ui != vi; 0 <= source, destination <= n - 1; There are no duplicate edges.; There are no self edges.
-  - `HasPathByDisjointSet` [no role] — judged 6, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `HasPathByDisjointSet` [with the library] — judged 6, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Find the String with LCP](../Problems/find-the-string-with-lcp.md)** (`find-the-string-with-lcp`)
   - constraints: 1 <= n == lcp.length == lcp[i].length <= 1000; 0 <= lcp[i][j] <= n
-  - `ConstructByDisjointSet` [no role] — judged 75, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `ConstructByDisjointSet` [with the library] — judged 75, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[GCD Sort of an Array](../Problems/gcd-sort-of-an-array.md)** (`gcd-sort-of-an-array`)
   - constraints: 1 <= nums.length <= 3 * 10^4; 2 <= nums[i] <= 10^5
-  - `CanBeSortedByPrimeFactorDisjointSet` [no role] — judged 162, differential 1, execution only 0, not applicable 0, skipped 4, failed 0
+  - `CanBeSortedByPrimeFactorDisjointSet` [with the library] — judged 162, differential 1, execution only 0, not applicable 0, skipped 4, failed 0
 
 - **[Graph Connectivity With Threshold](../Problems/graph-connectivity-with-threshold.md)** (`graph-connectivity-with-threshold`)
   - constraints: 2 <= n <= 10^4; 0 <= threshold <= n; 1 <= queries.length <= 10^5; queries[i].length == 2; 1 <= ai, bi <= cities; ai != bi
-  - `AreConnectedByDisjointSet` [no role] — judged 63, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `AreConnectedByDisjointSet` [with the library] — judged 63, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Greatest Common Divisor Traversal](../Problems/greatest-common-divisor-traversal.md)** (`greatest-common-divisor-traversal`)
   - constraints: 1 <= nums.length <= 10^5; 1 <= nums[i] <= 10^5
-  - `CanTraverseAllPairsByPrimeFactorUnion` [no role] — judged 126, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
+  - `CanTraverseAllPairsByPrimeFactorUnion` [with the library] — judged 126, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
 
 - **[Incremental Even-Weighted Cycle Queries](../Problems/incremental-even-weighted-cycle-queries.md)** (`incremental-even-weighted-cycle-queries`)
   - constraints: 3 <= n <= 5 * 10^4; 1 <= edges.length <= 5 * 10^4; edges[i] = [ui, vi, wi]; 0 <= ui < vi < n; All edges are distinct.; wi = 0 or wi = 1
-  - `CountAddedEdgesByDisjointSetPrunedBfs` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CountAddedEdgesByDisjointSetPrunedBfs` [with the library] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Jump Game IX](../Problems/jump-game-ix.md)** (`jump-game-ix`)
   - constraints: 1 <= nums.length <= 10^5; 1 <= nums[i] <= 10^9​​​​​​​
-  - `MaxValuesByAdjacentUnionFind` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MaxValuesByAdjacentUnionFind` [with the library] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Largest Component Size by Common Factor](../Problems/largest-component-size-by-common-factor.md)** (`largest-component-size-by-common-factor`)
   - constraints: 1 <= nums.length <= 2 * 10^4; 1 <= nums[i] <= 10^5; All the values of nums are unique.
-  - `LargestComponentSizeByPrimeFactorUnion` [no role] — judged 92, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
+  - `LargestComponentSizeByPrimeFactorUnion` [with the library] — judged 92, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
 
 - **[Lexicographically Smallest Equivalent String](../Problems/lexicographically-smallest-equivalent-string.md)** (`lexicographically-smallest-equivalent-string`)
   - constraints: 1 <= s1.length, s2.length, baseStr <= 1000; s1.length == s2.length; s1, s2, and baseStr consist of lowercase English letters.
-  - `SmallestEquivalentStringByDisjointSet` [no role] — judged 98, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `SmallestEquivalentStringByDisjointSet` [with the library] — judged 98, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Make Lexicographically Smallest Array by Swapping Elements](../Problems/make-lexicographically-smallest-array-by-swapping-elements.md)** (`make-lexicographically-smallest-array-by-swapping-elements`)
   - constraints: 1 <= nums.length <= 10^5; 1 <= nums[i] <= 10^9; 1 <= limit <= 10^9
-  - `LexicographicallySmallestArrayByDisjointSet` [no role] — judged 121, differential 0, execution only 0, not applicable 0, skipped 6, failed 0
+  - `LexicographicallySmallestArrayByDisjointSet` [with the library] — judged 121, differential 0, execution only 0, not applicable 0, skipped 6, failed 0
 
 - **[Maximize Alternating Sum Using Swaps](../Problems/maximize-alternating-sum-using-swaps.md)** (`maximize-alternating-sum-using-swaps`)
   - constraints: 2 <= nums.length <= 10^5; 1 <= nums[i] <= 10^9; 0 <= swaps.length <= 10^5; swaps[i] = [pi, qi]; 0 <= pi < qi <= nums.length - 1; [pi, qi] != [pj, qj]
-  - `MaximumAlternatingSumByDisjointSet` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MaximumAlternatingSumByDisjointSet` [with the library] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Maximum Segment Sum After Removals](../Problems/maximum-segment-sum-after-removals.md)** (`maximum-segment-sum-after-removals`)
   - constraints: n == nums.length == removeQueries.length; 1 <= n <= 10^5; 1 <= nums[i] <= 10^9; 0 <= removeQueries[i] < n; All the values of removeQueries are unique.
-  - `MaximumSegmentSumsByReverseTimeDisjointSet` [no role] — judged 80, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
+  - `MaximumSegmentSumsByReverseTimeDisjointSet` [with the library] — judged 80, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
 
 - **[Min Cost to Connect All Points](../Problems/min-cost-to-connect-all-points.md)** (`min-cost-to-connect-all-points`)
   - constraints: 1 <= points.length <= 1000; -10^6 <= xi, yi <= 10^6; All pairs (xi, yi) are distinct.
-  - `MinCostConnectPointsByKruskalMst` [no role] — judged 103, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MinCostConnectPointsByKruskalMst` [from a general computation] — judged 103, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Minimize Hamming Distance After Swap Operations](../Problems/minimize-hamming-distance-after-swap-operations.md)** (`minimize-hamming-distance-after-swap-operations`)
   - constraints: n == source.length == target.length; 1 <= n <= 10^5; 1 <= source[i], target[i] <= 10^5; 0 <= allowedSwaps.length <= 10^5; allowedSwaps[i].length == 2; 0 <= ai, bi <= n - 1; ai != bi
-  - `MinimumHammingDistanceByDisjointSet` [no role] — judged 79, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MinimumHammingDistanceByDisjointSet` [with the library] — judged 79, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Minimize Malware Spread](../Problems/minimize-malware-spread.md)** (`minimize-malware-spread`)
   - constraints: n == graph.length; n == graph[i].length; 2 <= n <= 300; graph[i][j] is 0 or 1.; graph[i][j] == graph[j][i]; graph[i][i] == 1; 1 <= initial.length <= n; 0 <= initial[i] <= n - 1; All the integers in initial are unique.
-  - `MinMalwareSpreadByDisjointSetComponents` [no role] — judged 69, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MinMalwareSpreadByDisjointSetComponents` [with the library] — judged 69, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Minimize Malware Spread II](../Problems/minimize-malware-spread-ii.md)** (`minimize-malware-spread-ii`)
   - constraints: n == graph.length; n == graph[i].length; 2 <= n <= 300; graph[i][j] is 0 or 1.; graph[i][j] == graph[j][i]; graph[i][i] == 1; 1 <= initial.length < n; 0 <= initial[i] <= n - 1; All the integers in initial are unique.
-  - `MinMalwareSpreadByCleanComponentDisjointSet` [no role] — judged 75, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MinMalwareSpreadByCleanComponentDisjointSet` [with the library] — judged 75, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Minimize Maximum Component Cost](../Problems/minimize-maximum-component-cost.md)** (`minimize-maximum-component-cost`)
   - constraints: 1 <= n <= 5 * 10^4; 0 <= edges.length <= 10^5; edges[i].length == 3; 0 <= ui, vi < n; 1 <= wi <= 10^6; 1 <= k <= n; The input graph is connected.
-  - `MinCostByUnionFind` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MinCostByUnionFind` [by hand] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Minimum Cost Walk in Weighted Graph](../Problems/minimum-cost-walk-in-weighted-graph.md)** (`minimum-cost-walk-in-weighted-graph`)
   - constraints: 2 <= n <= 10^5; 0 <= edges.length <= 10^5; edges[i].length == 3; 0 <= ui, vi <= n - 1; ui != vi; 0 <= wi <= 10^5; 1 <= query.length <= 10^5; query[i].length == 2; 0 <= si, ti <= n - 1; si != ti
-  - `MinimumCostByUnionFind` [no role] — judged 95, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MinimumCostByUnionFind` [with the library] — judged 95, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Minimum Score of a Path Between Two Cities](../Problems/minimum-score-of-a-path-between-two-cities.md)** (`minimum-score-of-a-path-between-two-cities`)
   - constraints: 2 <= n <= 10^5; 1 <= roads.length <= 10^5; roads[i].length == 3; 1 <= ai, bi <= n; ai != bi; 1 <= distancei <= 10^4; There are no repeated edges.; There is at least one path between 1 and n.
-  - `MinScoreByDisjointSet` [no role] — judged 65, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MinScoreByDisjointSet` [with the library] — judged 65, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Minimum Time for K Connected Components](../Problems/minimum-time-for-k-connected-components.md)** (`minimum-time-for-k-connected-components`)
   - constraints: 1 <= n <= 10^5; 0 <= edges.length <= 10^5; edges[i] = [ui, vi, timei]; 0 <= ui, vi < n; ui != vi; 1 <= timei <= 10^9; 1 <= k <= n; There are no duplicate edges.
-  - `MinTimeByDescendingUnionFind` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MinTimeByDescendingUnionFind` [with the library] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Number of Good Paths](../Problems/number-of-good-paths.md)** (`number-of-good-paths`)
   - constraints: n == vals.length; 1 <= n <= 3 * 10^4; 0 <= vals[i] <= 10^5; edges.length == n - 1; edges[i].length == 2; 0 <= ai, bi < n; ai != bi; edges represents a valid tree.
-  - `CountGoodPathsByDisjointSetSweep` [no role] — judged 81, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CountGoodPathsByDisjointSetSweep` [with the library] — judged 81, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Number of Operations to Make Network Connected](../Problems/number-of-operations-to-make-network-connected.md)** (`number-of-operations-to-make-network-connected`)
   - constraints: 1 <= n <= 10^5; 1 <= connections.length <= min(n * (n - 1) / 2, 10^5); connections[i].length == 2; 0 <= ai, bi < n; ai != bi; There are no repeated connections.; No two computers are connected by more than one cable.
-  - `MakeConnectedByDisjointSet` [no role] — judged 89, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MakeConnectedByDisjointSet` [with the library] — judged 89, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Number of Provinces](../Problems/number-of-provinces.md)** (`number-of-provinces`)
   - constraints: 1 <= n <= 200; n == isConnected.length; n == isConnected[i].length; isConnected[i][j] is 1 or 0.; isConnected[i][i] == 1; isConnected[i][j] == isConnected[j][i]
-  - `CountProvincesByDisjointSetUnionFind` [no role] — judged 57, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CountProvincesByDisjointSetUnionFind` [with the library] — judged 57, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Path Existence Queries in a Graph I](../Problems/path-existence-queries-in-a-graph-i.md)** (`path-existence-queries-in-a-graph-i`)
   - constraints: 1 <= n == nums.length <= 10^5; 0 <= nums[i] <= 10^5; nums is sorted in non-decreasing order.; 0 <= maxDiff <= 10^5; 1 <= queries.length <= 10^5; queries[i] == [ui, vi]; 0 <= ui, vi < n
-  - `PathExistenceQueriesByDisjointSet` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `PathExistenceQueriesByDisjointSet` [with the library] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Power Grid Maintenance](../Problems/power-grid-maintenance.md)** (`power-grid-maintenance`)
   - constraints: none stated
-  - `MaintenanceResultsByUnionFindHeap` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MaintenanceResultsByUnionFindHeap` [from a general computation] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Process Restricted Friend Requests](../Problems/process-restricted-friend-requests.md)** (`process-restricted-friend-requests`)
   - constraints: 2 <= n <= 1000; 0 <= restrictions.length <= 1000; restrictions[i].length == 2; 0 <= xi, yi <= n - 1; xi != yi; 1 <= requests.length <= 1000; requests[j].length == 2; 0 <= uj, vj <= n - 1; uj != vj
-  - `FriendRequestsByDisjointSet` [no role] — judged 72, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `FriendRequestsByDisjointSet` [with the library] — judged 72, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Properties Graph](../Problems/properties-graph.md)** (`properties-graph`)
   - constraints: 1 <= n == properties.length <= 100; 1 <= m == properties[i].length <= 100; 1 <= properties[i][j] <= 100; 1 <= k <= m
-  - `NumberOfComponentsByDisjointSet` [no role] — judged 91, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+  - `NumberOfComponentsByDisjointSet` [with the library] — judged 91, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 - **[Rank Transform of a Matrix](../Problems/rank-transform-of-a-matrix.md)** (`rank-transform-of-a-matrix`)
   - constraints: m == matrix.length; n == matrix[i].length; 1 <= m, n <= 500; -10^9 <= matrix[row][col] <= 10^9
-  - `MatrixRankTransformByDisjointSetRanking` [no role] — judged 95, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MatrixRankTransformByDisjointSetRanking` [with the library] — judged 95, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Redundant Connection](../Problems/redundant-connection.md)** (`redundant-connection`)
   - constraints: n == edges.length; 3 <= n <= 1000; edges[i].length == 2; 1 <= ai < bi <= edges.length; ai != bi; There are no repeated edges.; The given graph is connected.
-  - `FindRedundantEdgeByDisjointSet` [no role] — judged 76, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `FindRedundantEdgeByDisjointSet` [with the library] — judged 76, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Redundant Connection II](../Problems/redundant-connection-ii.md)** (`redundant-connection-ii`)
   - constraints: n == edges.length; 3 <= n <= 1000; edges[i].length == 2; 1 <= ui, vi <= n; ui != vi
-  - `FindRedundantEdgeByDisjointSet` [no role] — judged 52, differential 0, execution only 0, not applicable 0, skipped 42, failed 0
+  - `FindRedundantEdgeByDisjointSet` [with the library] — judged 52, differential 0, execution only 0, not applicable 0, skipped 42, failed 0
 
 - **[Regions Cut By Slashes](../Problems/regions-cut-by-slashes.md)** (`regions-cut-by-slashes`)
   - constraints: n == grid.length == grid[i].length; 1 <= n <= 30; grid[i][j] is either '/', '\', or ' '.
-  - `CountRegionsByDisjointSetTriangles` [no role] — judged 17, differential 0, execution only 0, not applicable 0, skipped 62, failed 0
+  - `CountRegionsByDisjointSetTriangles` [with the library] — judged 17, differential 0, execution only 0, not applicable 0, skipped 62, failed 0
 
 - **[Remove Max Number of Edges to Keep Graph Fully Traversable](../Problems/remove-max-number-of-edges-to-keep-graph-fully-traversable.md)** (`remove-max-number-of-edges-to-keep-graph-fully-traversable`)
   - constraints: 1 <= n <= 10^5; 1 <= edges.length <= min(10^5, 3 * n * (n - 1) / 2); edges[i].length == 3; 1 <= typei <= 3; 1 <= ui < vi <= n; All tuples (typei, ui, vi) are distinct.
-  - `MaxNumberOfEdgesToRemoveByDisjointSet` [no role] — judged 65, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MaxNumberOfEdgesToRemoveByDisjointSet` [with the library] — judged 65, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Satisfiability of Equality Equations](../Problems/satisfiability-of-equality-equations.md)** (`satisfiability-of-equality-equations`)
   - constraints: 1 <= equations.length <= 500; equations[i].length == 4; equations[i][0] is a lowercase letter.; equations[i][1] is either '=' or '!'.; equations[i][2] is '='.; equations[i][3] is a lowercase letter.
-  - `IsSatisfiableByDisjointSet` [no role] — judged 78, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `IsSatisfiableByDisjointSet` [with the library] — judged 78, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Similar String Groups](../Problems/similar-string-groups.md)** (`similar-string-groups`)
   - constraints: 1 <= strs.length <= 300; 1 <= strs[i].length <= 300; strs[i] consists of lowercase letters only.; All words in strs have the same length and are anagrams of each other.
-  - `CountGroupsByDisjointSet` [no role] — judged 27, differential 0, execution only 0, not applicable 0, skipped 30, failed 0
+  - `CountGroupsByDisjointSet` [with the library] — judged 27, differential 0, execution only 0, not applicable 0, skipped 30, failed 0
 
 - **[Smallest String With Swaps](../Problems/smallest-string-with-swaps.md)** (`smallest-string-with-swaps`)
   - constraints: 1 <= s.length <= 10^5; 0 <= pairs.length <= 10^5; 0 <= pairs[i][0], pairs[i][1] < s.length; s only contains lower case English letters.
-  - `SmallestStringByDisjointSet` [no role] — judged 74, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `SmallestStringByDisjointSet` [with the library] — judged 74, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Validate Binary Tree Nodes](../Problems/validate-binary-tree-nodes.md)** (`validate-binary-tree-nodes`)
   - constraints: n == leftChild.length == rightChild.length; 1 <= n <= 10^4; -1 <= leftChild[i], rightChild[i] <= n - 1
-  - `IsValidByDisjointSet` [no role] — judged 128, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `IsValidByDisjointSet` [with the library] — judged 128, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Keyed identities
 
 - **[Accounts Merge](../Problems/accounts-merge.md)** (`accounts-merge`)
   - constraints: 1 <= accounts.length <= 1000; 2 <= accounts[i].length <= 10; 1 <= accounts[i][j].length <= 30; accounts[i][0] consists of English letters.; accounts[i][j] (for j > 0) is a valid email.
-  - `MergeByUnionFindByEmail` [no role] — judged 55, differential 0, execution only 0, not applicable 0, skipped 30, failed 0
+  - `MergeByUnionFindByEmail` [with the library] — judged 55, differential 0, execution only 0, not applicable 0, skipped 30, failed 0
 
 - **[Find All People With Secret](../Problems/find-all-people-with-secret.md)** (`find-all-people-with-secret`)
   - constraints: 2 <= n <= 10^5; 1 <= meetings.length <= 10^5; meetings[i].length == 3; 0 <= xi, yi <= n - 1; xi != yi; 1 <= timei <= 10^5; 1 <= firstPerson <= n - 1
-  - `FindAllPeopleByKeyedDisjointSet` [no role] — judged 84, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `FindAllPeopleByKeyedDisjointSet` [with the library] — judged 84, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Groups of Strings](../Problems/groups-of-strings.md)** (`groups-of-strings`)
   - constraints: 1 <= words.length <= 2 * 10^4; 1 <= words[i].length <= 26; words[i] consists of lowercase English letters only.; No letter occurs more than once in words[i].
-  - `GroupSizesByHashMapNeighbors` [no role] — judged 66, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
+  - `GroupSizesByHashMapNeighbors` [with the library] — judged 66, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
 
 - **[Maximum Points Activated with One Addition](../Problems/maximum-points-activated-with-one-addition.md)** (`maximum-points-activated-with-one-addition`)
   - constraints: 1 <= points.length <= 10^5; points[i] = [xi, yi]; -10^9 <= xi, yi <= 10^9; points contains all distinct coordinates.
-  - `MaxActivatedByKeyedDisjointSet` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MaxActivatedByKeyedDisjointSet` [with the library] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Most Stones Removed with Same Row or Column](../Problems/most-stones-removed-with-same-row-or-column.md)** (`most-stones-removed-with-same-row-or-column`)
   - constraints: 1 <= stones.length <= 1000; 0 <= xi, yi <= 10^4; No two stones are at the same coordinate point.
-  - `RemoveStonesByRowColumnKeyedUnion` [no role] — judged 100, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `RemoveStonesByRowColumnKeyedUnion` [with the library] — judged 100, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Proposed applications
 

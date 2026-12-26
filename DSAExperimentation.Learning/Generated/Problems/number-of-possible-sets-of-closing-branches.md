@@ -44,11 +44,16 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CountClosingSetsByAllPairsShortestPaths
 
 - applies [Shortest-path relaxation](../Concepts/ShortestPathRelaxation.md) / All-pairs relaxation
+- made: from a general computation
+  - [`AllPairsShortestPaths.TryComputeDistances`](../Library/ProblemsByComputation.md#allpairsshortestpathstrycomputedistances) with `WeightedAdjacencyTopology<·>` as `TTopology`, `ListEdges<·, ·>` as `TEdges`
+- one part away, in `AllPairsShortestPaths.TryComputeDistances`:
+  - a part of its own as `TTopology` makes [Minimum Cost to Convert String I](../Problems/minimum-cost-to-convert-string-i.md), [Minimum Cost to Convert String II](../Problems/minimum-cost-to-convert-string-ii.md)
 - verdicts: judged 86, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### CountClosingSetsByBruteForceFloydWarshall
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 86, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

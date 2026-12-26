@@ -8,21 +8,23 @@ A type lives in one folder, by the structure it is built from. These pages answe
 - What is it built from, and what is built from it? One page for each folder at the top, in the table.
 - What can take its place? [What can replace what](Replacements.md).
 - Is a special case built from the general one? [What is built from what it is a case of](Derivations.md).
+- Which special cases does a general computation have? [What is made by giving it its parts](GivenParts.md).
 - Where did a field's ideas go? [Where each field's ideas are](Fields.md).
+- Which problems does a general computation solve? [Problems by the computation they are made from](ProblemsByComputation.md).
 - Which problem uses it? [The problem index](../Problems/README.md).
 - Which idea is it? [The concept index](../README.md).
 
 | Folder | Types | Contracts | Answer a contract | Take a part | Built from others | Stand alone |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| [Domain](Domain.md) | 475 | 41 | 172 | 70 | 301 | 33 |
-| [Operations](Operations.md) | 169 | 51 | 60 | 46 | 91 | 22 |
-| [Products](Products.md) | 172 | 24 | 82 | 48 | 84 | 17 |
-| [Recursion](Recursion.md) | 16 | 3 | 3 | 12 | 9 | 0 |
-| [Relations](Relations.md) | 1199 | 209 | 562 | 346 | 739 | 80 |
-| [Transformations](Transformations.md) | 235 | 27 | 68 | 65 | 147 | 23 |
-| [Transitions](Transitions.md) | 319 | 62 | 132 | 94 | 175 | 39 |
+| [Domain](Domain.md) | 475 | 41 | 175 | 70 | 301 | 33 |
+| [Operations](Operations.md) | 172 | 51 | 62 | 48 | 92 | 22 |
+| [Products](Products.md) | 175 | 25 | 83 | 50 | 86 | 17 |
+| [Recursion](Recursion.md) | 22 | 3 | 7 | 17 | 10 | 0 |
+| [Relations](Relations.md) | 1221 | 214 | 577 | 361 | 756 | 75 |
+| [Transformations](Transformations.md) | 236 | 27 | 68 | 65 | 149 | 23 |
+| [Transitions](Transitions.md) | 317 | 62 | 132 | 94 | 172 | 40 |
 | [Values](Values.md) | 59 | 8 | 19 | 11 | 20 | 9 |
-| All | 2644 | 425 | 1098 | 692 | 1566 | 223 |
+| All | 2677 | 431 | 1123 | 716 | 1586 | 219 |
 
 A type stands alone when it answers no contract, takes no part and neither uses another type of the library nor is used
 by one.

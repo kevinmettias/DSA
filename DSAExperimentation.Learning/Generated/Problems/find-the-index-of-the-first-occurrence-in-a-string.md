@@ -38,11 +38,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### IndexOfByRollingHash
 
 - applies [Suffix text index](../Concepts/SuffixTextIndex.md) / Rolling-hash equality
+- made: with the library
+- uses: `RollingHashSearch`
 - verdicts: judged 139, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
 
 ### IndexOfByStringIndexOf
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 139, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
 
 ## Required concepts

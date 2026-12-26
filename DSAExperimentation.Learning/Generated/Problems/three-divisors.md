@@ -37,11 +37,17 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### IsThreeByBinarySearchAnchor
 
 - applies no curated concept
+- made: with the library
+  - [`MonotonePredicateSearch.FirstTrue`](../Library/ProblemsByComputation.md#monotonepredicatesearchfirsttrue) with `SquareExceeds` as `TPredicate`
+- also uses: `IntegerSquareRoot`
+- one part away, in `MonotonePredicateSearch.FirstTrue`:
+  - a part of its own as `TPredicate` makes [Booking Concert Tickets in Groups](../Problems/booking-concert-tickets-in-groups.md), [Capacity To Ship Packages Within D Days](../Problems/capacity-to-ship-packages-within-d-days.md), [Find Minimum in Rotated Sorted Array](../Problems/find-minimum-in-rotated-sorted-array.md), [Find Minimum Time to Finish All Jobs](../Problems/find-minimum-time-to-finish-all-jobs.md), [First Bad Version](../Problems/first-bad-version.md), [Fruits Into Baskets III](../Problems/fruits-into-baskets-iii.md) and 13 more
 - verdicts: judged 78, differential 0, execution only 0, not applicable 0, skipped 66, failed 0
 
 ### IsThreeByFullRangeScan
 
 - applies [Bounded integer arithmetic](../Concepts/BoundedIntegerArithmetic.md) / Divisor pair enumeration
+- made: by hand
 - verdicts: judged 78, differential 0, execution only 0, not applicable 0, skipped 66, failed 0
 
 ## Required concepts

@@ -41,11 +41,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### MinSwapsByBackwardScan
 
 - applies [Running prefix accumulation](../Concepts/PrefixAccumulation.md) / Balance-deficit scan
+- made: by hand
 - verdicts: judged 31, differential 0, execution only 0, not applicable 0, skipped 60, failed 0
 
 ### MinSwapsByStack
 
 - applies no curated concept
+- made: with the library
+- uses: `Stack<·>`
 - verdicts: judged 31, differential 0, execution only 0, not applicable 0, skipped 60, failed 0
 
 ## Required concepts

@@ -170,241 +170,241 @@ strategies whose code reaches it, or both.
 
 - **[Max Chunks To Make Sorted II](../Problems/max-chunks-to-make-sorted-ii.md)** (`max-chunks-to-make-sorted-ii`)
   - constraints: 1 <= arr.length <= 2000; 0 <= arr[i] <= 10^8
-  - `MaxChunksByMonotonicStackMerge` [no role] — judged 148, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+  - `MaxChunksByMonotonicStackMerge` [with the library] — judged 148, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 ### Histogram span
 
 - **[Beautiful Towers I](../Problems/beautiful-towers-i.md)** (`beautiful-towers-i`)
   - constraints: 1 <= n == heights.length <= 10^3; 1 <= heights[i] <= 10^9
-  - `MaximumSumOfHeightsByMonotonicStack` [no role] — judged 164, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
+  - `MaximumSumOfHeightsByMonotonicStack` [with the library] — judged 164, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
 
 - **[Beautiful Towers II](../Problems/beautiful-towers-ii.md)** (`beautiful-towers-ii`)
   - constraints: 1 <= n == maxHeights.length <= 10^5; 1 <= maxHeights[i] <= 10^9
-  - `MaximumSumOfHeightsByMonotonicStack` [no role] — judged 106, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+  - `MaximumSumOfHeightsByMonotonicStack` [with the library] — judged 106, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 - **[Count Submatrices With All Ones](../Problems/count-submatrices-with-all-ones.md)** (`count-submatrices-with-all-ones`)
   - constraints: 1 <= m, n <= 150; mat[i][j] is either 0 or 1.
-  - `CountByMonotonicStackDp` [no role] — judged 90, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CountByMonotonicStackDp` [with the library] — judged 90, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Largest Rectangle in Histogram](../Problems/largest-rectangle-in-histogram.md)** (`largest-rectangle-in-histogram`)
   - constraints: 1 <= heights.length <= 10^5; 0 <= heights[i] <= 10^4
-  - `LargestRectangleAreaByMonotonicStack` [no role] — judged 96, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `LargestRectangleAreaByMonotonicStack` [with the library] — judged 96, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Maximal Rectangle](../Problems/maximal-rectangle.md)** (`maximal-rectangle`)
   - constraints: rows == matrix.length; cols == matrix[i].length; 1 <= rows, cols <= 200; matrix[i][j] is '0' or '1'.
-  - `MaximalRectangleAreaByRowHistogramStack` [no role] — judged 65, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MaximalRectangleAreaByRowHistogramStack` [with the library] — judged 65, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Maximum Binary Tree](../Problems/maximum-binary-tree.md)** (`maximum-binary-tree`)
   - constraints: 1 <= nums.length <= 1000; 0 <= nums[i] <= 1000; All integers in nums are unique.
-  - `ConstructByMonotonicStack` [no role] — judged 113, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
+  - `ConstructByMonotonicStack` [with the library] — judged 113, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
 
 - **[Maximum Score of a Good Subarray](../Problems/maximum-score-of-a-good-subarray.md)** (`maximum-score-of-a-good-subarray`)
   - constraints: 1 <= nums.length <= 10^5; 1 <= nums[i] <= 2 * 10^4; 0 <= k < nums.length
-  - `MaximumScoreByMonotonicStackBoundaries` [no role] — judged 95, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MaximumScoreByMonotonicStackBoundaries` [with the library] — judged 95, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Maximum and Minimum Sums of at Most Size K Subarrays](../Problems/maximum-and-minimum-sums-of-at-most-size-k-subarrays.md)** (`maximum-and-minimum-sums-of-at-most-size-k-subarrays`)
   - constraints: 1 <= nums.length <= 80000; 1 <= k <= nums.length; -10^6 <= nums[i] <= 10^6
-  - `SumByMonotonicStackContribution` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `SumByMonotonicStackContribution` [with the library] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Minimum Cost Tree From Leaf Values](../Problems/minimum-cost-tree-from-leaf-values.md)** (`minimum-cost-tree-from-leaf-values`)
   - constraints: 2 <= arr.length <= 40; 1 <= arr[i] <= 15; It is guaranteed that the answer fits into a 32-bit signed integer (i.e., it is less than 2^31).
-  - `MinimumCostTreeFromLeafValuesByMonotonicStack` [no role] — judged 90, differential 0, execution only 0, not applicable 0, skipped 16, failed 0
+  - `MinimumCostTreeFromLeafValuesByMonotonicStack` [with the library] — judged 90, differential 0, execution only 0, not applicable 0, skipped 16, failed 0
 
 - **[Minimum Operations to Convert All Elements to Zero](../Problems/minimum-operations-to-convert-all-elements-to-zero.md)** (`minimum-operations-to-convert-all-elements-to-zero`)
   - constraints: 1 <= n == nums.length <= 10^5; 0 <= nums[i] <= 10^5
-  - `MinOperationsByMonotonicStack` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MinOperationsByMonotonicStack` [with the library] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Subarray With Elements Greater Than Varying Threshold](../Problems/subarray-with-elements-greater-than-varying-threshold.md)** (`subarray-with-elements-greater-than-varying-threshold`)
   - constraints: 1 <= nums.length <= 10^5; 1 <= nums[i], threshold <= 10^9
-  - `ValidSubarraySizeByWindowMinimumScan` [no role] — judged 104, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+  - `ValidSubarraySizeByWindowMinimumScan` [by hand] — judged 104, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 - **[Sum of Subarray Minimums](../Problems/sum-of-subarray-minimums.md)** (`sum-of-subarray-minimums`)
   - constraints: 1 <= arr.length <= 3 * 10^4; 1 <= arr[i] <= 3 * 10^4
-  - `SumSubarrayMinsByMonotonicStack` [no role] — judged 83, differential 2, execution only 0, not applicable 0, skipped 7, failed 0
+  - `SumSubarrayMinsByMonotonicStack` [with the library] — judged 83, differential 2, execution only 0, not applicable 0, skipped 7, failed 0
 
 - **[Sum of Subarray Ranges](../Problems/sum-of-subarray-ranges.md)** (`sum-of-subarray-ranges`)
   - constraints: 1 <= nums.length <= 1000; -10^9 <= nums[i] <= 10^9
-  - `SubarrayRangesByMonotonicStack` [no role] — judged 113, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `SubarrayRangesByMonotonicStack` [with the library] — judged 113, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Sum of Total Strength of Wizards](../Problems/sum-of-total-strength-of-wizards.md)** (`sum-of-total-strength-of-wizards`)
   - constraints: 1 <= strength.length <= 10^5; 1 <= strength[i] <= 10^9
-  - `TotalStrengthByMonotonicStack` [no role] — judged 90, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+  - `TotalStrengthByMonotonicStack` [from a general computation] — judged 90, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 - **[Trapping Rain Water](../Problems/trapping-rain-water.md)** (`trapping-rain-water`)
   - constraints: n == height.length; 1 <= n <= 2 * 10^4; 0 <= height[i] <= 10^5
-  - `TrapByMonotonicStack` [no role] — judged 128, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `TrapByMonotonicStack` [with the library] — judged 128, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Monotone selection
 
 - **[Create Maximum Number](../Problems/create-maximum-number.md)** (`create-maximum-number`)
   - constraints: m == nums1.length; n == nums2.length; 1 <= m, n <= 500; 0 <= nums1[i], nums2[i] <= 9; 1 <= k <= m + n; nums1 and nums2 do not have leading zeros.
-  - `MaxNumberByMonotonicStack` [no role] — judged 115, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
+  - `MaxNumberByMonotonicStack` [with the library] — judged 115, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
 
 - **[Find the Most Competitive Subsequence](../Problems/find-the-most-competitive-subsequence.md)** (`find-the-most-competitive-subsequence`)
   - constraints: 1 <= nums.length <= 10^5; 0 <= nums[i] <= 10^9; 1 <= k <= nums.length
-  - `MostCompetitiveByMonotonicStack` [no role] — judged 106, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MostCompetitiveByMonotonicStack` [with the library] — judged 106, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Lexicographically Smallest String After Deleting Duplicate Characters](../Problems/lexicographically-smallest-string-after-deleting-duplicate-characters.md)** (`lexicographically-smallest-string-after-deleting-duplicate-characters`)
   - constraints: 1 <= s.length <= 10^5; s contains lowercase English letters only.
-  - `SmallestStringByMonotonicStack` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `SmallestStringByMonotonicStack` [with the library] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Remove Duplicate Letters](../Problems/remove-duplicate-letters.md)** (`remove-duplicate-letters`)
   - constraints: 1 <= s.length <= 10^4; s consists of lowercase English letters.
-  - `SmallestSubsequenceByStackAndSet` [no role] — judged 99, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `SmallestSubsequenceByStackAndSet` [with the library] — judged 99, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Remove K Digits](../Problems/remove-k-digits.md)** (`remove-k-digits`)
   - constraints: 1 <= k <= num.length <= 10^5; num consists of only digits.; num does not have any leading zeros except for the zero itself.
-  - `RemoveByMonotonicStackSweep` [no role] — judged 107, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
+  - `RemoveByMonotonicStackSweep` [with the library] — judged 107, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
 
 - **[Replace Non-Coprime Numbers in Array](../Problems/replace-non-coprime-numbers-in-array.md)** (`replace-non-coprime-numbers-in-array`)
   - constraints: 1 <= nums.length <= 10^5; 1 <= nums[i] <= 10^5; The test cases are generated such that the values in the final array are less than or equal to 10^8.
-  - `ReplaceByStackCascade` [no role] — judged 112, differential 0, execution only 0, not applicable 0, skipped 16, failed 0
+  - `ReplaceByStackCascade` [with the library] — judged 112, differential 0, execution only 0, not applicable 0, skipped 16, failed 0
 
 - **[Smallest K-Length Subsequence With Occurrences of a Letter](../Problems/smallest-k-length-subsequence-with-occurrences-of-a-letter.md)** (`smallest-k-length-subsequence-with-occurrences-of-a-letter`)
   - constraints: 1 <= repetition <= k <= s.length <= 5 * 10^4; s consists of lowercase English letters.; letter is a lowercase English letter, and appears in s at least repetition times.
-  - `SmallestSubsequenceByMonotonicStack` [no role] — judged 43, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
+  - `SmallestSubsequenceByMonotonicStack` [with the library] — judged 43, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
 
 ### Next-greater resolution
 
 - **[132 Pattern](../Problems/132-pattern.md)** (`132-pattern`)
   - constraints: n == nums.length; 1 <= n <= 2 * 10^5; -10^9 <= nums[i] <= 10^9
-  - `HasPatternByMonotonicStack` [no role] — judged 139, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `HasPatternByMonotonicStack` [with the library] — judged 139, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Car Fleet](../Problems/car-fleet.md)** (`car-fleet`)
   - constraints: n == position.length == speed.length; 1 <= n <= 10^5; 0 < target <= 10^6; 0 <= position[i] < target; All the values of position are unique.; 0 < speed[i] <= 10^6
-  - `CountFleetsByMonotonicStackSweep` [no role] — judged 121, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+  - `CountFleetsByMonotonicStackSweep` [with the library] — judged 121, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 - **[Car Fleet II](../Problems/car-fleet-ii.md)** (`car-fleet-ii`)
   - constraints: 1 <= cars.length <= 10^5; 1 <= positioni, speedi <= 10^6; positioni < positioni+1
-  - `GetCollisionTimesByMonotonicStack` [no role] — judged 90, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+  - `GetCollisionTimesByMonotonicStack` [with the library] — judged 90, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 - **[Count Bowl Subarrays](../Problems/count-bowl-subarrays.md)** (`count-bowl-subarrays`)
   - constraints: 3 <= nums.length <= 10^5; 1 <= nums[i] <= 10^9; nums consists of distinct elements.
-  - `CountBowlsByMonotonicStack` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CountBowlsByMonotonicStack` [with the library] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Daily Temperatures](../Problems/daily-temperatures.md)** (`daily-temperatures`)
   - constraints: 1 <= temperatures.length <= 10^5; 30 <= temperatures[i] <= 100
-  - `WaitDaysByMonotonicStackSweep` [no role] — judged 75, differential 0, execution only 0, not applicable 0, skipped 32, failed 0
+  - `WaitDaysByMonotonicStackSweep` [with the library] — judged 75, differential 0, execution only 0, not applicable 0, skipped 32, failed 0
 
 - **[Final Prices With a Special Discount in a Shop](../Problems/final-prices-with-a-special-discount-in-a-shop.md)** (`final-prices-with-a-special-discount-in-a-shop`)
   - constraints: 1 <= prices.length <= 500; 1 <= prices[i] <= 1000
-  - `FinalPricesByMonotonicStack` [no role] — judged 107, differential 0, execution only 0, not applicable 0, skipped 7, failed 0
+  - `FinalPricesByMonotonicStack` [with the library] — judged 107, differential 0, execution only 0, not applicable 0, skipped 7, failed 0
 
 - **[Find Maximum Non-decreasing Array Length](../Problems/find-maximum-non-decreasing-array-length.md)** (`find-maximum-non-decreasing-array-length`)
   - constraints: 1 <= nums.length <= 10^5; 1 <= nums[i] <= 10^5
-  - `FindMaxLengthByMonotonicStackBinarySearch` [no role] — judged 107, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `FindMaxLengthByMonotonicStackBinarySearch` [from a general computation] — judged 107, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Find the Number of Subarrays Where Boundary Elements Are Maximum](../Problems/find-the-number-of-subarrays-where-boundary-elements-are-maximum.md)** (`find-the-number-of-subarrays-where-boundary-elements-are-maximum`)
   - constraints: 1 <= nums.length <= 10^5; 1 <= nums[i] <= 10^9
-  - `CountByMonotonicStack` [no role] — judged 107, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CountByMonotonicStack` [with the library] — judged 107, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Maximum Balanced Shipments](../Problems/maximum-balanced-shipments.md)** (`maximum-balanced-shipments`)
   - constraints: none stated
-  - `MaxBalancedShipmentsByPreviousGreaterStack` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MaxBalancedShipmentsByPreviousGreaterStack` [with the library] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Maximum Width Ramp](../Problems/maximum-width-ramp.md)** (`maximum-width-ramp`)
   - constraints: 2 <= nums.length <= 5 * 10^4; 0 <= nums[i] <= 5 * 10^4
-  - `MaxWidthRampByCandidateStack` [no role] — judged 67, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+  - `MaxWidthRampByCandidateStack` [with the library] — judged 67, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 - **[Next Greater Element I](../Problems/next-greater-element-i.md)** (`next-greater-element-i`)
   - constraints: 1 <= nums1.length <= nums2.length <= 1000; 0 <= nums1[i], nums2[i] <= 10^4; All integers in nums1 and nums2 are unique.; All the integers of nums1 also appear in nums2.
-  - `NextGreaterElementByMonotonicStackSweep` [no role] — judged 118, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `NextGreaterElementByMonotonicStackSweep` [with the library] — judged 118, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Next Greater Element II](../Problems/next-greater-element-ii.md)** (`next-greater-element-ii`)
   - constraints: 1 <= nums.length <= 10^4; -10^9 <= nums[i] <= 10^9
-  - `NextGreaterElementsByMonotonicStack` [no role] — judged 122, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `NextGreaterElementsByMonotonicStack` [with the library] — judged 122, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Next Greater Element IV](../Problems/next-greater-element-iv.md)** (`next-greater-element-iv`)
   - constraints: 1 <= nums.length <= 10^5; 0 <= nums[i] <= 10^9
-  - `SecondGreaterElementByTwoMonotonicStacks` [no role] — judged 206, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `SecondGreaterElementByTwoMonotonicStacks` [with the library] — judged 206, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Next Greater Node In Linked List](../Problems/next-greater-node-in-linked-list.md)** (`next-greater-node-in-linked-list`)
   - constraints: The number of nodes in the list is n.; 1 <= n <= 10^4; 1 <= Node.val <= 10^9
-  - `NextLargerNodesByMonotonicStackSweep` [no role] — judged 114, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `NextLargerNodesByMonotonicStackSweep` [with the library] — judged 114, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Number of Visible People in a Queue](../Problems/number-of-visible-people-in-a-queue.md)** (`number-of-visible-people-in-a-queue`)
   - constraints: n == heights.length; 1 <= n <= 10^5; 1 <= heights[i] <= 10^5; All the values of heights are unique.
-  - `CountVisibleByMonotonicStackSweep` [no role] — judged 89, differential 0, execution only 0, not applicable 0, skipped 26, failed 0
+  - `CountVisibleByMonotonicStackSweep` [with the library] — judged 89, differential 0, execution only 0, not applicable 0, skipped 26, failed 0
 
 - **[Online Stock Span](../Problems/online-stock-span.md)** (`online-stock-span`)
   - constraints: 1 <= price <= 10^5; At most 10^4 calls will be made to next.
-  - `CreateByMonotonicStack` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CreateByMonotonicStack` [with the library] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Remove Nodes From Linked List](../Problems/remove-nodes-from-linked-list.md)** (`remove-nodes-from-linked-list`)
   - constraints: The number of the nodes in the given list is in the range [1, 10^5].; 1 <= Node.val <= 10^5
-  - `RemoveNodesByMonotonicStack` [no role] — judged 108, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `RemoveNodesByMonotonicStack` [with the library] — judged 108, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Steps to Make Array Non-decreasing](../Problems/steps-to-make-array-non-decreasing.md)** (`steps-to-make-array-non-decreasing`)
   - constraints: 1 <= nums.length <= 10^5; 1 <= nums[i] <= 10^9
-  - `TotalStepsByMonotonicStackSweep` [no role] — judged 114, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
+  - `TotalStepsByMonotonicStackSweep` [with the library] — judged 114, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
 
 ### Paired extrema
 
 - **[Continuous Subarrays](../Problems/continuous-subarrays.md)** (`continuous-subarrays`)
   - constraints: 1 <= nums.length <= 10^5; 1 <= nums[i] <= 10^9
-  - `CountContinuousSubarraysByMonotonicDeques` [no role] — judged 191, differential 0, execution only 0, not applicable 0, skipped 12, failed 0
+  - `CountContinuousSubarraysByMonotonicDeques` [with the library] — judged 191, differential 0, execution only 0, not applicable 0, skipped 12, failed 0
 
 - **[Count Partitions With Max-Min Difference at Most K](../Problems/count-partitions-with-max-min-difference-at-most-k.md)** (`count-partitions-with-max-min-difference-at-most-k`)
   - constraints: 2 <= nums.length <= 5 * 10^4; 1 <= nums[i] <= 10^9; 0 <= k <= 10^9
-  - `CountPartitionsBySlidingWindowDeque` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CountPartitionsBySlidingWindowDeque` [with the library] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Count Prime-Gap Balanced Subarrays](../Problems/count-prime-gap-balanced-subarrays.md)** (`count-prime-gap-balanced-subarrays`)
   - constraints: 1 <= nums.length <= 5 * 10^4; 1 <= nums[i] <= 5 * 10^4; 0 <= k <= 5 * 10^4
-  - `CountByPrimeWindowDeque` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CountByPrimeWindowDeque` [from a general computation] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit](../Problems/longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit.md)** (`longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit`)
   - constraints: 1 <= nums.length <= 10^5; 1 <= nums[i] <= 10^9; 0 <= limit <= 10^9
-  - `LongestSubarrayByMonotonicDeques` [no role] — judged 174, differential 0, execution only 0, not applicable 0, skipped 6, failed 0
+  - `LongestSubarrayByMonotonicDeques` [with the library] — judged 174, differential 0, execution only 0, not applicable 0, skipped 6, failed 0
 
 ### Symmetric boundary spans
 
 - **[Apply Operations to Maximize Score](../Problems/apply-operations-to-maximize-score.md)** (`apply-operations-to-maximize-score`)
   - constraints: 1 <= nums.length == n <= 10^5; 1 <= nums[i] <= 10^5; 1 <= k <= min(n * (n + 1) / 2, 10^9)
-  - `MaximumScoreByStackBoundaryScan` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MaximumScoreByStackBoundaryScan` [with the library] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Window maximum
 
 - **[Constrained Subsequence Sum](../Problems/constrained-subsequence-sum.md)** (`constrained-subsequence-sum`)
   - constraints: 1 <= k <= nums.length <= 10^5; -10^4 <= nums[i] <= 10^4
-  - `MaxSumByMonotonicDeque` [no role] — judged 110, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+  - `MaxSumByMonotonicDeque` [from a general computation] — judged 110, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 - **[Jump Game VI](../Problems/jump-game-vi.md)** (`jump-game-vi`)
   - constraints: 1 <= nums.length, k <= 10^5; -10^4 <= nums[i] <= 10^4
-  - `MaxResultByMonotonicDeque` [no role] — judged 90, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MaxResultByMonotonicDeque` [from a general computation] — judged 90, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Max Value of Equation](../Problems/max-value-of-equation.md)** (`max-value-of-equation`)
   - constraints: 2 <= points.length <= 10^5; points[i].length == 2; -10^8 <= xi, yi <= 10^8; 0 <= k <= 2 * 10^8; xi < xj for all 1 <= i < j <= points.length; xi form a strictly increasing sequence.
-  - `FindMaxValueOfEquationByMonotonicDeque` [no role] — judged 105, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+  - `FindMaxValueOfEquationByMonotonicDeque` [from a general computation] — judged 105, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 - **[Maximum Number of Robots Within Budget](../Problems/maximum-number-of-robots-within-budget.md)** (`maximum-number-of-robots-within-budget`)
   - constraints: chargeTimes.length == runningCosts.length == n; 1 <= n <= 5 * 10^4; 1 <= chargeTimes[i], runningCosts[i] <= 10^5; 1 <= budget <= 10^15
-  - `MaximumRobotsByMonotonicDeque` [no role] — judged 104, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+  - `MaximumRobotsByMonotonicDeque` [from a general computation] — judged 104, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 - **[Maximum Sum of M Non-Overlapping Subarrays I](../Problems/maximum-sum-of-m-non-overlapping-subarrays-i.md)** (`maximum-sum-of-m-non-overlapping-subarrays-i`)
   - constraints: 1 <= n == nums.length <= 1000; -10^9 <= nums[i] <= 10^9​​​​​​​; 1 <= m <= n; 1 <= l <= r <= n
-  - `MaximumSumBySlidingWindowMaximum` [no role] — judged 4, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MaximumSumBySlidingWindowMaximum` [from a general computation] — judged 4, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Maximum Sum of M Non-Overlapping Subarrays II](../Problems/maximum-sum-of-m-non-overlapping-subarrays-ii.md)** (`maximum-sum-of-m-non-overlapping-subarrays-ii`)
   - constraints: 1 <= n == nums.length <= 10^5; -10^5 <= nums[i] <= 10^5​​​​​​​; 1 <= m <= n; 1 <= l <= r <= n
-  - `MaximumSumByLagrangianRelaxation` [no role] — judged 4, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MaximumSumByLagrangianRelaxation` [from a general computation] — judged 4, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Sliding Window Maximum](../Problems/sliding-window-maximum.md)** (`sliding-window-maximum`)
   - constraints: 1 <= nums.length <= 10^5; -10^4 <= nums[i] <= 10^4; 1 <= k <= nums.length
-  - `MaxSlidingWindowByMonotonicDeque` [no role] — judged 102, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MaxSlidingWindowByMonotonicDeque` [from a general computation] — judged 102, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Window minimum
 
 - **[Delivering Boxes from Storage to Ports](../Problems/delivering-boxes-from-storage-to-ports.md)** (`delivering-boxes-from-storage-to-ports`)
   - constraints: 1 <= boxes.length <= 10^5; 1 <= portsCount, maxBoxes, maxWeight <= 10^5; 1 <= ports​​i <= portsCount; 1 <= weightsi <= maxWeight
-  - `MinTripsByMonotonicDeque` [no role] — judged 75, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+  - `MinTripsByMonotonicDeque` [from a general computation] — judged 75, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 - **[Maximum Subarray Min-Product](../Problems/maximum-subarray-min-product.md)** (`maximum-subarray-min-product`)
   - constraints: 1 <= nums.length <= 10^5; 1 <= nums[i] <= 10^7
-  - `MaxSumMinProductByMonotonicStack` [no role] — judged 93, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MaxSumMinProductByMonotonicStack` [from a general computation] — judged 93, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Shortest Subarray with Sum at Least K](../Problems/shortest-subarray-with-sum-at-least-k.md)** (`shortest-subarray-with-sum-at-least-k`)
   - constraints: 1 <= nums.length <= 10^5; -10^5 <= nums[i] <= 10^5; 1 <= k <= 10^9
-  - `ShortestSubarrayByMonotonicDeque` [no role] — judged 112, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
+  - `ShortestSubarrayByMonotonicDeque` [from a general computation] — judged 112, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
 
 ## Specialized problems
 

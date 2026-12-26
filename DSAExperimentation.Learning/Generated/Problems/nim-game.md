@@ -37,16 +37,25 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CanWinByMemoizedRecursion
 
 - applies [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
+- made: with the library
+  - [`Memoizer.Memoize`](../Library/ProblemsByComputation.md#memoizermemoize) with `HashVertexMap<·, ·>` as `TMemo`
+- one part away, in `Memoizer.Memoize`:
+  - `DenseVertexMap<·, ·, DenseRangeVertices>` as `TMemo` makes [Maximum Profit from Valid Topological Order in DAG](../Problems/maximum-profit-from-valid-topological-order-in-dag.md)
 - verdicts: judged 61, differential 0, execution only 0, not applicable 0, skipped 53, failed 0
 
 ### CanWinByModuloFormula
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 114, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### CanWinBySpragueGrundy
 
 - applies [Impartial game value](../Concepts/ImpartialGameValue.md) / Grundy zero test
+- made: from a general computation
+  - [`SpragueGrundy.Number`](../Library/ProblemsByComputation.md#spraguegrundynumber) with its own `StoneRemovalGame` as `TGame`
+- one part away, in `SpragueGrundy.Number`:
+  - a part of its own as `TGame` makes [Can I Win](../Problems/can-i-win.md), [Divisor Game](../Problems/divisor-game.md), [Stone Game IV](../Problems/stone-game-iv.md)
 - verdicts: judged 61, differential 0, execution only 0, not applicable 0, skipped 53, failed 0
 
 ## Required concepts

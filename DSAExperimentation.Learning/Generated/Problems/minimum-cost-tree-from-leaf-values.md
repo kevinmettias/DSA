@@ -39,11 +39,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### MinimumCostTreeFromLeafValuesByMonotonicStack
 
 - applies [Candidate dominance](../Concepts/CandidateDominance.md) / Histogram span
+- made: with the library
+- uses: `Stack<·>`
 - verdicts: judged 90, differential 0, execution only 0, not applicable 0, skipped 16, failed 0
 
 ### MinimumCostTreeFromLeafValuesByUnmemoizedRecursion
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 72, differential 0, execution only 0, not applicable 0, skipped 34, failed 0
 
 ## Required concepts

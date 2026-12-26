@@ -39,11 +39,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### IncrementByArrayWalk
 
 - applies [Bounded integer arithmetic](../Concepts/BoundedIntegerArithmetic.md) / Digit carry addition
+- made: by hand
 - verdicts: judged 77, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### IncrementByDigitStack
 
 - applies no curated concept
+- made: with the library
+- uses: `Stack<·>`
 - verdicts: judged 77, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

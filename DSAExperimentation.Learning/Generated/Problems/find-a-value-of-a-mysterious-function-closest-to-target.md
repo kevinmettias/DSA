@@ -39,11 +39,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### ClosestToTargetByBruteForce
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 102, differential 0, execution only 0, not applicable 0, skipped 13, failed 0
 
 ### ClosestToTargetByDistinctAndValues
 
 - applies [Range aggregation](../Concepts/RangeAggregation.md) / Compressed aggregate runs
+- made: with the library
+- uses: `HashMap<·, ·>`
 - verdicts: judged 102, differential 0, execution only 0, not applicable 0, skipped 13, failed 0
 
 ## Required concepts

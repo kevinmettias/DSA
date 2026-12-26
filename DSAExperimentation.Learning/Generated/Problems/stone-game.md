@@ -40,16 +40,25 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CanAliceWinByMemoizedRecursion
 
 - applies [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
+- made: with the library
+  - [`Memoizer.Memoize`](../Library/ProblemsByComputation.md#memoizermemoize) with `HashVertexMap<·, ·>` as `TMemo`
+- one part away, in `Memoizer.Memoize`:
+  - `DenseVertexMap<·, ·, DenseRangeVertices>` as `TMemo` makes [Maximum Profit from Valid Topological Order in DAG](../Problems/maximum-profit-from-valid-topological-order-in-dag.md)
 - verdicts: judged 106, differential 0, execution only 0, not applicable 0, skipped 12, failed 0
 
 ### CanAliceWinByNegamax
 
 - applies [Adversarial search](../Concepts/AdversarialSearch.md) / Exhaustive value
+- made: from a general computation
+  - [`Negamax.Value`](../Library/ProblemsByComputation.md#negamaxvalue) with its own `EndPickGame` as `TGame`
+- one part away, in `Negamax.Value`:
+  - a part of its own as `TGame` makes [Predict the Winner](../Problems/predict-the-winner.md), [Stone Game II](../Problems/stone-game-ii.md), [Stone Game III](../Problems/stone-game-iii.md), [Stone Game VII](../Problems/stone-game-vii.md), [Stone Game VIII](../Problems/stone-game-viii.md)
 - verdicts: judged 106, differential 0, execution only 0, not applicable 0, skipped 12, failed 0
 
 ### CanAliceWinByUnmemoizedRecursion
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 104, differential 0, execution only 0, not applicable 0, skipped 14, failed 0
 
 ## Required concepts

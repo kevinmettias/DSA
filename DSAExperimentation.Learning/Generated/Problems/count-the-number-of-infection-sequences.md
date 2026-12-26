@@ -40,11 +40,15 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CountSequencesByBruteForceSimulation
 
 - applies [Backtracking search](../Concepts/BacktrackingSearch.md) / Every solution
+- made: by hand
 - verdicts: judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### CountSequencesByGapCombinatorics
 
 - applies no curated concept
+- made: from a general computation
+  - [`FactorialTable<·>`](../Library/ProblemsByComputation.md#factorialtable) with `LeetCodeModulus` as `TModulus`
+  - [`RepeatedCombination.Of`](../Library/ProblemsByComputation.md#repeatedcombinationof) with `ModularPower.Product` as `TOperation`
 - verdicts: judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

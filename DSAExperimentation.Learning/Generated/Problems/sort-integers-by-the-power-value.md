@@ -38,11 +38,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### GetKthByInsertionSort
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 93, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### GetKthByMergeSort
 
 - applies [Comparison sorting](../Concepts/ComparisonSorting.md) / Computed-key ranking
+- made: with the library
+  - [`MergeSort.Sort`](../Library/ProblemsByComputation.md#mergesortsort) with `ArrayIndexedSequence<·>` as `TSequence`
 - verdicts: judged 93, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

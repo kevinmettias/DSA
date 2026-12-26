@@ -37,11 +37,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CountRearrangeableStringsByInclusionExclusion
 
 - applies no curated concept
+- made: with the library
+  - [`RepeatedCombination.Of`](../Library/ProblemsByComputation.md#repeatedcombinationof) with `ModularPower.Product` as `TOperation`
 - verdicts: judged 21, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### CountRearrangeableStringsByStateDp
 
 - applies [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Ascending tabulation
+- made: by hand
 - verdicts: judged 21, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

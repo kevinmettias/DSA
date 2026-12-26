@@ -39,11 +39,13 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CreateByArrayList
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 0, differential 1, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### CreateBySinglyLinkedListChain
 
 - applies [Stateful data-structure operations](../Concepts/StatefulDataStructure.md) / Dynamic sequence backing store
+- made: by hand
 - verdicts: judged 0, differential 1, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

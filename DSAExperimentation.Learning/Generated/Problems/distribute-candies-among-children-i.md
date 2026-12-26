@@ -38,11 +38,13 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CountWaysByBruteForce
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 71, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### CountWaysByInclusionExclusion
 
 - applies [Bounded integer arithmetic](../Concepts/BoundedIntegerArithmetic.md) / Bounded split counting
+- made: by hand
 - verdicts: judged 71, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

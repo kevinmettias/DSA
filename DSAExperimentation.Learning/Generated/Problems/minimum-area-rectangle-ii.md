@@ -40,11 +40,14 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### MinAreaFreeRectByDiagonalGrouping
 
 - applies [Geometric computation](../Concepts/GeometricComputation.md) / Diagonal-group area scan
+- made: with the library
+- uses: `HashMap<·, ·>`
 - verdicts: judged 100, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### MinAreaFreeRectByQuadrupleScan
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 100, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

@@ -39,11 +39,18 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### CountUnplacedByBruteForce
 
 - applies no curated concept
+- made: by hand
 - verdicts: judged 99, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### CountUnplacedBySegmentTreeSearch
 
 - applies [Range aggregation](../Concepts/RangeAggregation.md) / Hierarchical halving
+- made: from a general computation
+  - [`SegmentTree<·, ·, ·, ·>`](../Library/ProblemsByComputation.md#segmenttree---) with `Maximum<·>` as `TOperation`, `NoAction<·>` as `TAction`
+  - [`MonotonePredicateSearch.FirstTrue`](../Library/ProblemsByComputation.md#monotonepredicatesearchfirsttrue) with its own `ReachesCapacity` as `TPredicate`
+- one part away, in `MonotonePredicateSearch.FirstTrue`:
+  - `SquareExceeds` as `TPredicate` makes [Closest Divisors](../Problems/closest-divisors.md), [Four Divisors](../Problems/four-divisors.md), [Sqrt(x)](../Problems/sqrtx.md), [The kth Factor of n](../Problems/the-kth-factor-of-n.md), [Three Divisors](../Problems/three-divisors.md)
+  - a part of its own as `TPredicate` makes [Booking Concert Tickets in Groups](../Problems/booking-concert-tickets-in-groups.md) and 17 more
 - verdicts: judged 99, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

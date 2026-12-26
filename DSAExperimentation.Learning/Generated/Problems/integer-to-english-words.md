@@ -37,16 +37,23 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### NumberToWordsByShortScaleComposer
 
 - applies [Bounded integer arithmetic](../Concepts/BoundedIntegerArithmetic.md) / Short-scale word composition
+- made: from a general computation
+  - [`EnglishNumberNames<·>.Compose`](../Library/ProblemsByComputation.md#englishnumbernamescompose) with `ShortScale` as `TScale`, its own `LeetCodeNumberWordSink` as `TSink`
+- also uses: `EnglishNumberWords`
 - verdicts: judged 70, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### NumberToWordsByStringPrepend
 
 - applies no curated concept
+- made: with the library
+- uses: `EnglishNumberWords`
 - verdicts: judged 70, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### NumberToWordsByWordStack
 
 - applies no curated concept
+- made: with the library
+- uses: `EnglishNumberWords`, `Stack<·>`
 - verdicts: judged 70, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Required concepts

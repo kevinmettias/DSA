@@ -37,6 +37,7 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### FirstBadVersionByLinearScan
 
 - applies [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Implicit numeric range
+- made: by hand
 - roles: Reference
 - verdicts: judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 - time: O(b), worst case
@@ -48,7 +49,11 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### FirstBadVersionByPredicateSearch
 
 - applies [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Implicit numeric range
-- roles: Composed
+- made: from a general computation
+  - [`MonotonePredicateSearch.FirstTrue`](../Library/ProblemsByComputation.md#monotonepredicatesearchfirsttrue) with its own `VersionIsBad` as `TPredicate`
+- one part away, in `MonotonePredicateSearch.FirstTrue`:
+  - `SquareExceeds` as `TPredicate` makes [Closest Divisors](../Problems/closest-divisors.md), [Four Divisors](../Problems/four-divisors.md), [Sqrt(x)](../Problems/sqrtx.md), [The kth Factor of n](../Problems/the-kth-factor-of-n.md), [Three Divisors](../Problems/three-divisors.md)
+  - a part of its own as `TPredicate` makes [Booking Concert Tickets in Groups](../Problems/booking-concert-tickets-in-groups.md) and 17 more
 - verdicts: judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 - time: O(log n), worst case
 - auxiliary space: O(1)

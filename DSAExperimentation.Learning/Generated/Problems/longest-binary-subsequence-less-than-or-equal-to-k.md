@@ -39,11 +39,13 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 ### LongestSubsequenceByGreedyScan
 
 - applies [Sorted greedy selection](../Concepts/SortedGreedySelection.md) / Budgeted greedy selection
+- made: by hand
 - verdicts: judged 92, differential 0, execution only 0, not applicable 0, skipped 9, failed 0
 
 ### LongestSubsequenceBySubsetEnumeration
 
 - applies no curated concept
+- made: by hand
 - roles: Restricted
 - verdicts: judged 32, differential 0, execution only 0, not applicable 22, skipped 47, failed 0
 - domain: DSAExperimentation.LeetCode.Solutions.LongestBinarySubsequenceLessThanOrEqualToK.LongestBinarySubsequenceLessThanOrEqualToKDomain
