@@ -31,14 +31,12 @@ internal static class MaximumDepthOfBinaryTreeSolution
         => 1 + Math.Max(MaxDepthByRecursion(node.Left), MaxDepthByRecursion(node.Right));
 
     // This repo's own height metric.
-    [StrategyRoles(StrategyRole.Composed)]
     public static int MaxDepthByTreeMetrics(BinaryTreeNode<int>? root) =>
         TreeMetrics.Height<
             BinaryTreeNode<int>, BinaryTreeTopology<int>, BinaryTreeChildren<int>>(root);
 
     // The general sum over the paths down, over any tree. Where there is no path there
     // is no longest one either, so the empty tree is asked about first.
-    [StrategyRoles(StrategyRole.Composed)]
     public static int MaxDepthByPathSum(BinaryTreeNode<int>? root) =>
         root is null
             ? 0

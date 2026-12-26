@@ -43,48 +43,82 @@ internal static class MethodReferences
     // step. So the read is strict instead - an undefined opcode, or a last instruction that does
     // not end exactly where the body does, throws rather than returning references read from the
     // wrong bytes.
-    public static MethodBodyReferences Of(MethodBase method)
+    public static MethodBodyReferences Of(MethodBase method) => Collected(Instructions(method));
+
+    // What is named to set a static field up, which its class does for all of them in one body. It is what stands between the
+    // store before and the store into this field, for a field whose value is written where it is declared.
+    public static MethodBodyReferences OfTheValueOf(FieldInfo field)
+    {
+        var value = new List<Instruction>();
+
+        foreach (var instruction in field.DeclaringType?.TypeInitializer is { } initializer ? Instructions(initializer) : [])
+        {
+            value.Add(instruction);
+
+            if (instruction.OpCode == OpCodes.Stsfld && instruction.Named?.DeclaringType == field.DeclaringType)
+            {
+                if (instruction.Named!.MetadataToken == field.MetadataToken)
+                {
+                    return Collected(value);
+                }
+
+                value.Clear();
+            }
+        }
+
+        return Collected([]);
+    }
+
+    private static MethodBodyReferences Collected(IEnumerable<Instruction> instructions)
+    {
+        var body = new MethodBodyReferences([], [], [], [], GoesBack: false);
+
+        foreach (var instruction in instructions)
+        {
+            body = body with { GoesBack = body.GoesBack || instruction.GoesBack };
+
+            switch (instruction.Named)
+            {
+                case MethodBase target:
+                    body.Methods.Add(target);
+                    break;
+                case Type type when instruction.OpCode == OpCodes.Ldtoken:
+                    body.AskedAbout.Add(type);
+                    break;
+                case Type type:
+                    body.Types.Add(type);
+                    break;
+                case FieldInfo { DeclaringType: { } owner } field:
+                    body.Types.Add(owner);
+                    body.Fields.Add(field);
+                    break;
+            }
+        }
+
+        return body;
+    }
+
+    private static List<Instruction> Instructions(MethodBase method)
     {
         var il = method.GetMethodBody()?.GetILAsByteArray() ?? [];
-        var methods = new List<MethodBase>();
-        var types = new List<Type>();
-        var asked = new List<Type>();
-        var fields = new List<FieldInfo>();
-        var goesBack = false;
+        var instructions = new List<Instruction>();
         var offset = 0;
 
         while (offset < il.Length)
         {
             var opCode = ReadOpCode(il, ref offset)
                 ?? throw new InvalidOperationException($"{method.DeclaringType?.Name}.{method.Name}: no opcode at IL offset {offset - 1}.");
-
-            if (opCode.OperandType is OperandType.InlineMethod or OperandType.InlineTok or OperandType.InlineType
-                or OperandType.InlineField)
-            {
-                switch (Resolve(method, BitConverter.ToInt32(il, offset)))
-                {
-                    case MethodBase target:
-                        methods.Add(target);
-                        break;
-                    case Type type when opCode == OpCodes.Ldtoken:
-                        asked.Add(type);
-                        break;
-                    case Type type:
-                        types.Add(type);
-                        break;
-                    case FieldInfo { DeclaringType: { } owner } field:
-                        types.Add(owner);
-                        fields.Add(field);
-                        break;
-                }
-            }
-
-            goesBack |= IsBranchBack(opCode.OperandType, il, offset);
+            var namesAMember = opCode.OperandType is OperandType.InlineMethod or OperandType.InlineTok or OperandType.InlineType
+                or OperandType.InlineField;
+            instructions.Add(new(
+                opCode,
+                namesAMember ? Resolve(method, BitConverter.ToInt32(il, offset)) : null,
+                IsBranchBack(opCode.OperandType, il, offset)));
             offset += OperandSize(opCode.OperandType, il, offset);
         }
 
         return offset == il.Length
-            ? new MethodBodyReferences(methods, types, asked, fields, goesBack)
+            ? instructions
             : throw new InvalidOperationException($"{method.DeclaringType?.Name}.{method.Name}: the last instruction overran the body.");
     }
 
@@ -136,6 +170,8 @@ internal static class MethodReferences
             return null;
         }
     }
+
+    private readonly record struct Instruction(OpCode OpCode, MemberInfo? Named, bool GoesBack);
 }
 
 // What one method body names: the methods it calls, constructs or takes a delegate to, the types it

@@ -34,7 +34,6 @@ internal static class FirstBadVersionSolution
     // and FirstTrue finds the flip point in O(log n) probes. The range is stated in
     // long because LeetCode allows versionCount = int.MaxValue, and an int range
     // ending there leaves no room for the "none is bad" answer one past it.
-    [StrategyRoles(StrategyRole.Composed)]
     public static int FirstBadVersionByPredicateSearch(int versionCount, int firstBad) =>
         (int)MonotonePredicateSearch.FirstTrue(1L, versionCount, new VersionIsBad(firstBad));
 

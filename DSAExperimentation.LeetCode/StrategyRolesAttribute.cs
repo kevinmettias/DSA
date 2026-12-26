@@ -1,7 +1,7 @@
 namespace DSAExperimentation.LeetCode;
 
 // Names the roles of one strategy of a solution class (ARCHITECTURE 21.3), such as a reference that
-// serves as an oracle, a composed strategy built from the library's primitives, or the interview answer.
+// serves as an oracle, or the interview answer.
 // It sits on a strategy's method, never on its class, because two strategies of one problem routinely
 // play different roles; a strategy may carry several roles at once. A restricted strategy (P1.8) is
 // correct only on a declared subdomain and never counts as a complete solution. This is data the
@@ -13,7 +13,7 @@ internal sealed class StrategyRolesAttribute(StrategyRole roles) : Attribute
 
     // Every bit this attribute may carry, so an undefined one is refused rather than read as no role.
     private const StrategyRole EveryRole =
-        StrategyRole.Reference | StrategyRole.Composed | StrategyRole.Specialized
+        StrategyRole.Reference | StrategyRole.Specialized
         | StrategyRole.Interview | StrategyRole.Optimized | StrategyRole.Experimental
         | StrategyRole.Restricted;
 

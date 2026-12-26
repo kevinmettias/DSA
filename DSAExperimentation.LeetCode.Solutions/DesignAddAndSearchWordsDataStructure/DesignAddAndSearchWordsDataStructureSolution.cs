@@ -27,7 +27,6 @@ internal static class DesignAddAndSearchWordsDataStructureSolution
     [StrategyRoles(StrategyRole.Reference)]
     public static IWordDictionaryStrategy CreateByLinearScan() => new WordDictionaryByLinearScan();
 
-    [StrategyRoles(StrategyRole.Composed)]
     public static IWordDictionaryStrategy CreateByTrie() => new WordDictionaryByTrie();
 
     // The shared surface both strategies implement, so the test and benchmark

@@ -22,7 +22,6 @@ internal static class BestTimeToBuyAndSellStockIIISolution
 
     // The same recurrence through Recursion.Recurrences.Memoizer, so each of
     // the at-most 2 * n * 3 distinct states is solved once.
-    [StrategyRoles(StrategyRole.Composed)]
     public static int MaxProfitByTransactionMemoization(int[] prices) =>
         BestTimeToBuyAndSellStockIVSolution.MaxProfitByTransactionMemoization(prices, TransactionCap);
 }

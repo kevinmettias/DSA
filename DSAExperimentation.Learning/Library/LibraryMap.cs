@@ -1,3 +1,4 @@
+using System.Collections.Concurrent;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using DSAExperimentation.Benchmarks;
@@ -10,6 +11,8 @@ internal sealed class LibraryMap
 {
     private const BindingFlags Declared = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance
         | BindingFlags.Static | BindingFlags.DeclaredOnly;
+
+    private static readonly ConcurrentDictionary<Type, bool> Computing = new();
 
     private readonly Dictionary<Type, LibraryType> _byType;
     private readonly ILookup<Type, Type> _usersOf;
@@ -48,9 +51,9 @@ internal sealed class LibraryMap
 
     // Whether it does something for whoever uses it. A type that only holds values does not, and neither does a number,
     // which is what a computation is about and not a part of how it is done.
-    public static bool Computes(Type type) =>
+    public static bool Computes(Type type) => Computing.GetOrAdd(type, static type =>
         !IsANumber(type) && WithEverythingInside(type).SelectMany(part => part.GetMethods(Declared))
-            .Any(method => !method.IsSpecialName && !method.IsDefined(typeof(CompilerGeneratedAttribute), inherit: false) && method.GetMethodBody() is not null);
+            .Any(method => !method.IsSpecialName && !method.IsDefined(typeof(CompilerGeneratedAttribute), inherit: false) && method.GetMethodBody() is not null));
 
     // The types that hold it or call it.
     public IEnumerable<Type> UsersOf(Type part) => _usersOf[part];
@@ -73,45 +76,16 @@ internal sealed class LibraryMap
             Answers = answers,
             Takes = MostSpecific(named.Where(part => part.IsInterface).Except(answers.Select(Definition))),
             BuiltFrom = [.. named.Where(part => !part.IsInterface).OrderBy(part => part.FullName, StringComparer.Ordinal)],
-            Given = [.. GivenBy(type, everything, bodies.Select(body => body.Names))],
+            Given =
+            [
+                .. Substitution.In(
+                    type,
+                    everything.SelectMany(NamedByDeclaration).Concat(bodies.SelectMany(body => NamedByBody(body.Names))),
+                    bodies.SelectMany(body => body.Names.Methods)),
+            ],
             Repeats = bodies.Exists(body => body.Names.GoesBack || body.Names.Methods.Exists(called => IsSameMethod(called, body.Method))),
         };
     }
-
-    // What the type gives to the general computations it names, wherever it names them: as a base, in a field, in a call, or
-    // inside another part.
-    private static IEnumerable<Substitution> GivenBy(Type type, List<Type> everything, IEnumerable<MethodBodyReferences> bodies)
-    {
-        var named = bodies.ToList();
-        var types = everything.SelectMany(NamedByDeclaration).Concat(named.SelectMany(NamedByBody)).SelectMany(ClosedParts);
-
-        return types.Concat<MemberInfo>(named.SelectMany(body => body.Methods).Where(method => method.IsGenericMethod))
-            .Where(member => IsAComputation(member, type))
-            .Select(Substitution.Of)
-            .OfType<Substitution>()
-            .Distinct()
-            .OrderBy(given => given.Name, StringComparer.Ordinal)
-            .ThenBy(given => string.Join('|', given.Parts), StringComparer.Ordinal);
-    }
-
-    // Something else of the library that works something out. An operator on two values is a step, and not a computation that
-    // leaves a part open.
-    private static bool IsAComputation(MemberInfo member, Type user)
-    {
-        var owner = member as Type ?? member.DeclaringType!;
-
-        return LibraryTiers.IsLibraryType(owner) && !owner.IsInterface && OutermostDefinition(owner) != user
-            && member is not MethodInfo { IsSpecialName: true } && Computes(OutermostDefinition(owner));
-    }
-
-    // Each generic type that has its arguments, with those inside its arguments.
-    private static IEnumerable<Type> ClosedParts(Type? type) => type switch
-    {
-        null or { IsGenericParameter: true } => [],
-        { HasElementType: true } => ClosedParts(type.GetElementType()),
-        { IsConstructedGenericType: true } => type.GetGenericArguments().SelectMany(ClosedParts).Prepend(type),
-        _ => [],
-    };
 
     private static IEnumerable<Type> WithEverythingInside(Type type) =>
         type.GetNestedTypes(Declared).SelectMany(WithEverythingInside).Prepend(type);
@@ -127,7 +101,7 @@ internal sealed class LibraryMap
     private static IEnumerable<Type?> NamedByDeclaration(Type type) =>
         [type.BaseType, .. type.GetFields(Declared).Select(field => field.FieldType)];
 
-    private static IEnumerable<Type?> NamedByBody(MethodBodyReferences names) =>
+    internal static IEnumerable<Type?> NamedByBody(MethodBodyReferences names) =>
         [.. names.Types, .. names.AskedAbout, .. names.Methods.SelectMany(OwnerAndArguments)];
 
     // A number answers a contract about itself: a rational is a field of rationals.

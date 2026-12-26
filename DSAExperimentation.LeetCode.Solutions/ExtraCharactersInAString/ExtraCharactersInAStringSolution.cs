@@ -61,7 +61,6 @@ internal static class ExtraCharactersInAStringSolution
 
     // This repo's own arm: a trie over the lowercase letters prunes the candidate scan the moment the prefix
     // leaves the dictionary, and Memoizer carries the recurrence over start indices.
-    [StrategyRoles(StrategyRole.Composed)]
     public static int MinExtraCharsByTriePrunedScan(string text, string[] dictionary)
     {
         var words = BuildTrie(dictionary);

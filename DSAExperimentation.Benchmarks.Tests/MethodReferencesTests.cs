@@ -52,6 +52,20 @@ public sealed partial class MethodReferencesTests
         Assert.Empty(MethodReferences.Of(MethodOf(nameof(Sample.ConstructsAndCalls))).AskedAbout);
     }
 
+    // One body sets up all static fields of a class, and each value names only its own.
+    [Fact]
+    public void OfTheValueOf_AStaticField_NamesWhatItsOwnValueNames()
+    {
+        Assert.Contains(typeof(Version), OwnersIn(MethodReferences.OfTheValueOf(FieldOf(nameof(Sample.First)))));
+        Assert.DoesNotContain(typeof(Uri), OwnersIn(MethodReferences.OfTheValueOf(FieldOf(nameof(Sample.First)))));
+        Assert.Contains(typeof(Uri), OwnersIn(MethodReferences.OfTheValueOf(FieldOf(nameof(Sample.Second)))));
+        Assert.DoesNotContain(typeof(Version), OwnersIn(MethodReferences.OfTheValueOf(FieldOf(nameof(Sample.Second)))));
+        Assert.Empty(MethodReferences.OfTheValueOf(FieldOf(nameof(Sample.Unset))).Methods);
+
+        static IEnumerable<Type?> OwnersIn(MethodBodyReferences value) => value.Methods.Select(method => method.DeclaringType);
+        static FieldInfo FieldOf(string name) => typeof(Sample).GetField(name, BindingFlags.NonPublic | BindingFlags.Static)!;
+    }
+
     // A loop jumps back. A choice between two answers only jumps forward, past the one not taken.
     [Fact]
     public void Of_AMethodWithALoop_GoesBack()
@@ -82,6 +96,10 @@ public sealed partial class MethodReferencesTests
 
     public sealed class Sample
     {
+        internal static readonly Version First = new(1, 2);
+        internal static readonly Uri Second = new("https://example.org");
+        internal static readonly Version? Unset = null;
+
         public static int ConstructsAndCalls() => Callee(new Sample());
 
         public static bool AsksAboutAType() => typeof(Version).IsClass;

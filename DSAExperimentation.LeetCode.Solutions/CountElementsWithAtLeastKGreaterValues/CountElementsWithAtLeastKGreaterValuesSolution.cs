@@ -47,7 +47,6 @@ internal static class CountElementsWithAtLeastKGreaterValuesSolution
     // locates the first index past each value's own run - everything from
     // there to the end is strictly greater, so its distance from the end is
     // exactly the "greater than me" count LC 3759 asks for.
-    [StrategyRoles(StrategyRole.Composed)]
     public static int CountQualifiedBySortedUpperBound(int[] nums, int requiredGreaterCount)
     {
         var sorted = MergeSort.SortedCopy(nums);
@@ -55,7 +54,6 @@ internal static class CountElementsWithAtLeastKGreaterValuesSolution
         return CountQualifiedBySortedUpperBound(new ArraySequence<int>(sorted), requiredGreaterCount);
     }
 
-    [StrategyRoles(StrategyRole.Composed)]
     public static int CountQualifiedBySortedUpperBound(
         ArraySequence<int> sortedNums, int requiredGreaterCount)
     {

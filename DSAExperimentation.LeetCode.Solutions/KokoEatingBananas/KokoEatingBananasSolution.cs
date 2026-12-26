@@ -63,7 +63,6 @@ internal static class KokoEatingBananasSolution
     // This repo's own MonotonePredicateSearch over the speed range: the speeds are
     // never materialized, each probe just recomputes the hour count, and the first
     // speed that clears every pile is the answer.
-    [StrategyRoles(StrategyRole.Composed)]
     public static int MinEatingSpeedByPredicateSearch(int[] piles, int hourBudget) =>
         MonotonePredicateSearch.FirstTrue(SlowestSpeed, piles.Max(), new ClearsEveryPile(piles, hourBudget));
 

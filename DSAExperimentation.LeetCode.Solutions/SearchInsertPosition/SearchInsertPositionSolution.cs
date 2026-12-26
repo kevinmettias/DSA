@@ -30,7 +30,6 @@ internal static class SearchInsertPositionSolution
 
     // LowerBound's own definition - "the leftmost index at which target could be
     // inserted without disturbing sort order" - is LeetCode's answer verbatim.
-    [StrategyRoles(StrategyRole.Composed)]
     public static int SearchInsertByBinarySearchLowerBound(int[] nums, int target) =>
         BinarySearch.LowerBound(nums, target);
 }

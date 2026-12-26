@@ -14,7 +14,7 @@ public sealed partial class StrategySetTests
 {
     private const string SolutionsAssemblyName = "DSAExperimentation.LeetCode.Solutions";
 
-    private const string ComposedRoleName = "Composed";
+    private const string ReferenceRoleName = "Reference";
 
     [Fact]
     public void NamesIn_ReadsASolutionsPublicStaticStrategies()
@@ -28,9 +28,9 @@ public sealed partial class StrategySetTests
     [Fact]
     public void RolesOf_ReadsTheRolesADeclaredStrategyCarries()
     {
-        var roles = StrategySet.RolesOf(SliceProblems.All[0], "SearchInsertByBinarySearchLowerBound");
+        var roles = StrategySet.RolesOf(SliceProblems.All[0], "SearchInsertByLinearScan");
 
-        Assert.Equal([ComposedRoleName], roles);
+        Assert.Equal([ReferenceRoleName], roles);
     }
 
     [Fact]

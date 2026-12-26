@@ -41,7 +41,6 @@ internal static class HowManyNumbersAreSmallerThanTheCurrentNumberSolution
     // with BinarySearch.LowerBound: the leftmost insertion index LowerBound already
     // computes is exactly the count of strictly smaller elements, so the whole
     // problem is one sort plus n bisections - O(n log n).
-    [StrategyRoles(StrategyRole.Composed)]
     public static int[] SmallerNumbersThanCurrentBySortAndLowerBound(int[] nums)
     {
         var sorted = MergeSort.SortedCopy(nums);

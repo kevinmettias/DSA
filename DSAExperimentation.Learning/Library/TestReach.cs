@@ -127,14 +127,25 @@ internal sealed class TestReach
         }
     }
 
-    // What sets up the static fields of a class is run for the tests that read one of them, and a table of versions to try
-    // is such a field. A test that only stands in the same class has nothing of the table.
+    // A table of versions to try is a static field. A test that reads it gets to what the table was made of, and one that only
+    // stands in the same class does not.
     private void ReadField(MethodBase method, FieldInfo field)
     {
-        if (field is { IsStatic: true, DeclaringType: { } owner } && _assemblies.Contains(owner.Assembly)
-            && DefinitionOf(owner).TypeInitializer is { } initializer)
+        if (!field.IsStatic || !_assemblies.Contains(field.Module.Assembly))
         {
-            Add(_callersOf, initializer, method);
+            return;
+        }
+
+        var names = MethodReferences.OfTheValueOf(field);
+
+        foreach (var called in names.Methods)
+        {
+            Call(method, called);
+        }
+
+        foreach (var named in names.Types.Concat(names.Methods.SelectMany(TypesOf)))
+        {
+            Name(method, named);
         }
     }
 

@@ -19,11 +19,9 @@ namespace DSAExperimentation.LeetCode.Solutions.RussianDollEnvelopes;
 [LeetCodeQuestion("russian-doll-envelopes", LeetCodeAnswerOrder.AsWritten)]
 internal static class RussianDollEnvelopesSolution
 {
-    [StrategyRoles(StrategyRole.Composed)]
     public static int MaxEnvelopesBySortThenPatience(int[][] envelopes) =>
         MaxEnvelopesBySortThenPatience(BuildItems(envelopes));
 
-    [StrategyRoles(StrategyRole.Composed)]
     public static int MaxEnvelopesBySortThenPatience((int Width, int Height)[] envelopes)
     {
         var items = ((int Width, int Height)[])envelopes.Clone();

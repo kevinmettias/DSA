@@ -27,7 +27,6 @@ internal static class HouseRobberIIISolution
 
     // This repo's own TreeFold engine closed over RobFoldAlgebra - the same
     // composition CountWaysToBuildRoomsInAnAntColony uses over its own algebra.
-    [StrategyRoles(StrategyRole.Composed)]
     public static int RobByTreeFoldAlgebra(BinaryTreeNode<int> root)
     {
         var (robbed, notRobbed) = TreeFold.Fold<

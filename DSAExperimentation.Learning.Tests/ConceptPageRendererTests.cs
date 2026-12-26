@@ -1,3 +1,4 @@
+using DSAExperimentation.Learning.Library;
 using DSAExperimentation.Learning.Model;
 using DSAExperimentation.Learning.Pages;
 using DSAExperimentation.Learning.Tests.Concepts;
@@ -70,7 +71,7 @@ public sealed partial class ConceptPageRendererTests
     {
         AssertRendered("**[Fixture problem](../Problems/fixture-problem.md)** (`fixture-problem`)");
         AssertRendered("constraints: 1 <= n <= 10");
-        AssertRendered("`FixtureStrategy` [Reference, Interview]");
+        AssertRendered("`FixtureStrategy` [Reference, Interview, with the library]");
         AssertRendered("judged 3");
         AssertRendered("execution only 2");
         AssertRendered("requires Some required concept");
@@ -219,12 +220,14 @@ public sealed partial class ConceptPageRendererTests
                             [
                                 new(
                                     "FixtureStrategy",
+                                    StrategyWay.UsesTheLibrary,
                                     ["Reference", "Interview"],
                                     [("judged", 3), ("differential", 1), ("execution only", 2), ("not applicable", 0), ("skipped", 0), ("failed", 0)],
                                     ["Some required concept"],
                                     null),
                                 new(
                                     "RestrictedFixtureStrategy",
+                                    StrategyWay.ByHand,
                                     ["Restricted"],
                                     [("judged", 1), ("differential", 0), ("execution only", 0), ("not applicable", 4), ("skipped", 0), ("failed", 0)],
                                     [],

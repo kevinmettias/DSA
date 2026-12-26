@@ -55,6 +55,22 @@ internal sealed class TypeText
         return type.IsGenericType ? $"{name}<{string.Join(", ", type.GetGenericArguments().Select(Written))}>" : name;
     }
 
+    // A part as a reader compares it with others: its own parts are written out, and what it is about is a dot, so the order of
+    // numbers is one part whether the numbers are long or short. A part that a problem brings itself has only its own name.
+    public static string AsAPart(Type part)
+    {
+        if (!part.IsGenericType)
+        {
+            return LibraryTiers.IsLibraryType(part) ? Written(part) : PlainName(part);
+        }
+
+        var given = part.GetGenericTypeDefinition().GetGenericArguments().Zip(part.GetGenericArguments(), (place, argument) =>
+            !argument.IsGenericParameter && place.GetGenericParameterConstraints().Any(LibraryTiers.IsLibraryType) ? AsAPart(argument) : "·");
+        var name = part.DeclaringType is { } container && LibraryTiers.IsLibraryType(part) ? $"{PlainName(container)}.{PlainName(part)}" : PlainName(part);
+
+        return $"{name}<{string.Join(", ", given)}>";
+    }
+
     private static string WithParameters(Type type) =>
         type.IsGenericTypeDefinition ? $"{PlainName(type)}<{string.Join(", ", type.GetGenericArguments().Select(argument => argument.Name))}>" : PlainName(type);
 

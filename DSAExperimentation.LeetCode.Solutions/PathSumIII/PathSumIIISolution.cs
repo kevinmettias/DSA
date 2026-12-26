@@ -44,7 +44,6 @@ internal static class PathSumIIISolution
         return CountPaths(root, 0, target, prefixSumCounts);
     }
 
-    [StrategyRoles(StrategyRole.Composed)]
     public static int PathSumByStretchSum(BinaryTreeNode<int>? root, int target) =>
         StretchesInTrees.Below<
             BinaryTreeNode<int>, BinaryTreeTopology<int>, BinaryTreeChildren<int>,

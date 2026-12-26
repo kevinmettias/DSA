@@ -1,6 +1,7 @@
 using DSAExperimentation.LeetCode.Catalog;
 using DSAExperimentation.LeetCode.Harness;
 using DSAExperimentation.Learning.Index;
+using DSAExperimentation.Learning.Library;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -93,6 +94,7 @@ internal static class ConceptApplications
             .OrderBy(method => method, StringComparer.Ordinal)
             .Select(method => new StrategyApplication(
                 method,
+                StrategyMaking.Of(solution, method).Way,
                 StrategySet.RolesOf(solution, method),
                 VerdictCountsOf(solution, method),
                 RequiredConceptsOf(solution, method),
@@ -108,6 +110,7 @@ internal static class ConceptApplications
     internal static StrategyApplication StrategyOf(Type solution, string method) =>
         new(
             method,
+            StrategyMaking.Of(solution, method).Way,
             StrategySet.RolesOf(solution, method),
             VerdictCountsOf(solution, method),
             RequiredConceptsOf(solution, method),

@@ -58,7 +58,6 @@ internal static class MinimizeTheMaximumEdgeWeightOfGraphSolution
     // BreadthFirstDistances over EdgeWeightTopology - the reversed, weight-filtered
     // adjacency this problem alone needs - the same way GridShortestPath answers
     // "how far" over GridTopology.
-    [StrategyRoles(StrategyRole.Composed)]
     public static int MinMaxWeightByReduceGraphBinarySearch(int nodeCount, int[][] edges, int threshold)
     {
         var graph = EdgeWeightGraph.Build(nodeCount, edges);
@@ -66,7 +65,6 @@ internal static class MinimizeTheMaximumEdgeWeightOfGraphSolution
         return MinMaxWeightByReduceGraphBinarySearch(graph, threshold);
     }
 
-    [StrategyRoles(StrategyRole.Composed)]
     public static int MinMaxWeightByReduceGraphBinarySearch(EdgeWeightGraph graph, int threshold) =>
         BinarySearchWeight(graph.MaxWeight, new ReduceGraphFeasibility(graph));
 

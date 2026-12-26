@@ -68,7 +68,6 @@ internal static class HouseRobberIVSolution
 
     // Bisect the same monotone predicate instead of scanning it. The search runs
     // over the caps themselves, so the first cap the rule holds for is the answer.
-    [StrategyRoles(StrategyRole.Composed)]
     public static int MinCapabilityByPredicateSearch(int[] nums, int requiredHouseCount) =>
         MonotonePredicateSearch.FirstTrue(nums.Min(), nums.Max(), new RobsEnoughWithinCap(nums, requiredHouseCount));
 

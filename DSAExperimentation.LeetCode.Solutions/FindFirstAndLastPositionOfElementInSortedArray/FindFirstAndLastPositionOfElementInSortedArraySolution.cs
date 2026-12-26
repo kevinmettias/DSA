@@ -35,7 +35,6 @@ internal static class FindFirstAndLastPositionOfElementInSortedArraySolution
     // This repo's own LowerBound/UpperBound already delimit exactly the run of indices
     // equal to target ([LowerBound, UpperBound)), so the puzzle reduces to one bisection
     // pair and a length check.
-    [StrategyRoles(StrategyRole.Composed)]
     public static int[] SearchRangeByBinarySearchBounds(int[] nums, int target)
     {
         var lower = BinarySearch.LowerBound(nums, target);

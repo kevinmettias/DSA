@@ -94,6 +94,7 @@ internal static class ProblemPages
                     .Append(LearningConstants.LineFeed);
             }
 
+            MakingText.Append(text, solutionType, reduction.Method);
             AppendStrategyLine(text, "roles", reduction.Strategy.Roles);
             AppendStrategyLine(
                 text,

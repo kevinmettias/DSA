@@ -59,7 +59,6 @@ internal static class ContinuousSubarraySumSolution
 
     // The longest stretch whose total leaves no remainder. It goes on to the end where the
     // two above stop at the first find.
-    [StrategyRoles(StrategyRole.Composed)]
     public static bool HasSubarraySumMultipleOfKByStretchSum(int[] nums, int divisor) =>
         new StretchSum<
             int, int, int, MaxPlus<int>,

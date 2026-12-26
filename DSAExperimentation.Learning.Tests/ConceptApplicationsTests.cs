@@ -19,12 +19,12 @@ public sealed partial class ConceptApplicationsTests
             Monotone.Value.Select(group => group.Variation.Title));
 
     [Fact]
-    public void Of_ListsEveryApplyingStrategyWithRolesAndOneCountPerVerdictClass()
+    public void Of_ListsEveryApplyingStrategyWithOneCountPerVerdictClass()
     {
         var strategies = Monotone.Value.SelectMany(group => group.Problems).SelectMany(problem => problem.Strategies).ToList();
 
         Assert.NotEmpty(strategies);
-        Assert.All(strategies, strategy => Assert.NotEmpty(strategy.Roles));
+        Assert.Contains(strategies, strategy => strategy.Roles.Count > 0);
         // One per verdict class: judged, differential, execution only, not applicable, skipped and failed.
         Assert.All(strategies, strategy => Assert.Equal(6, strategy.VerdictCounts.Count));
     }

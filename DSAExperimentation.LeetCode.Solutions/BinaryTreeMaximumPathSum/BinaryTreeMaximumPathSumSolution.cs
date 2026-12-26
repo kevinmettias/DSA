@@ -31,7 +31,6 @@ internal static class BinaryTreeMaximumPathSumSolution
         return best;
     }
 
-    [StrategyRoles(StrategyRole.Composed)]
     public static int MaxPathSumByProductFold(BinaryTreeNode<int>? root) =>
         TreeFold.Fold<
             BinaryTreeNode<int>, BinaryTreeTopology<int>, BinaryTreeChildren<int>,

@@ -32,6 +32,7 @@ internal static class LibraryPages
             Page(ReplacementPage.FileName, ReplacementPage.Render(map, text)),
             Page(DerivationPage.FileName, DerivationPage.Render(map, text, records)),
             Page(GivenPartsPage.FileName, GivenPartsPage.Render(map, text)),
+            Page(ProblemsByComputationPage.FileName, ProblemsByComputationPage.Render()),
             Page(FieldPage.FileName, FieldPage.Render(root)),
             .. tops.Select(top => Page($"{top}.md", StructurePage.Render(top, map, text))),
         ];
@@ -60,6 +61,7 @@ internal static class LibraryPages
             .Append($"- Is a special case built from the general one? [What is built from what it is a case of]({DerivationPage.FileName}).\n")
             .Append($"- Which special cases does a general computation have? [What is made by giving it its parts]({GivenPartsPage.FileName}).\n")
             .Append($"- Where did a field's ideas go? [Where each field's ideas are]({FieldPage.FileName}).\n")
+            .Append($"- Which problems does a general computation solve? [Problems by the computation they are made from]({ProblemsByComputationPage.FileName}).\n")
             .Append("- Which problem uses it? [The problem index](../Problems/README.md).\n")
             .Append("- Which idea is it? [The concept index](../README.md).\n\n")
             .Append("| Folder | Types | Contracts | Answer a contract | Take a part | Built from others | Stand alone |\n")

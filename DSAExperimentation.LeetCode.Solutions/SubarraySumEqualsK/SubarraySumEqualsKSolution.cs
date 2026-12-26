@@ -69,7 +69,6 @@ internal static class SubarraySumEqualsKSolution
         return count;
     }
 
-    [StrategyRoles(StrategyRole.Composed)]
     public static int CountByStretchSum(int[] nums, int targetSum) =>
         new StretchSum<
             int, int, int, PlusTimes<int>,

@@ -47,6 +47,5 @@ internal static class SqrtXSolution
         return guess;
     }
 
-    [StrategyRoles(StrategyRole.Composed)]
     public static int RootByBinarySearch(int value) => IntegerSquareRoot.Floor(value);
 }

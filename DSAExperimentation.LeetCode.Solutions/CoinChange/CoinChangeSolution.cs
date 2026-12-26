@@ -49,7 +49,6 @@ internal static class CoinChangeSolution
     // from.
     private static int FewestCoinsFor(int[] dp, int amount) => dp[amount];
 
-    [StrategyRoles(StrategyRole.Composed)]
     [LeetCodeReach(typeof(CoinChangeReach))]
     public static int FewestCoinsByMemoization(int[] coins, int amount)
     {

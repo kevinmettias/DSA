@@ -1,4 +1,5 @@
 using DSAExperimentation.Learning.Concepts;
+using DSAExperimentation.Learning.Library;
 using DSAExperimentation.Learning.Model;
 using DSAExperimentation.Learning.Pages;
 
@@ -138,8 +139,10 @@ public sealed partial class CuratedRelationshipsTests
                 && relationship.From.Type == typeof(DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick.FenwickTree<,>)
                 && relationship.To.Type == typeof(DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Segment.SegmentTree<,>));
 
+    // The code of a strategy that uses the library says how it is made. One written by hand says nothing, so it has to say
+    // what it is for.
     [Fact]
-    public void EverySliceStrategy_HasAReductionAndAtLeastOneRole()
+    public void EverySliceStrategy_HasAReductionAndARoleWhenItIsWrittenByHand()
     {
         var reductions = CuratedRelationships.All
             .Where(relationship => relationship.Kind == RelationshipKind.ReducesTo
@@ -157,9 +160,9 @@ public sealed partial class CuratedRelationshipsTests
                     findings.Add($"{problem.FullName}.{strategy} has no reduction to a concept.");
                 }
 
-                if (StrategySet.RolesOf(problem, strategy).Count == 0)
+                if (StrategyMaking.Of(problem, strategy).Way == StrategyWay.ByHand && StrategySet.RolesOf(problem, strategy).Count == 0)
                 {
-                    findings.Add($"{problem.FullName}.{strategy} carries no strategy role.");
+                    findings.Add($"{problem.FullName}.{strategy} is written by hand and carries no strategy role.");
                 }
             }
         }

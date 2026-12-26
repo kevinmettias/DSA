@@ -84,7 +84,6 @@ internal static class LongestWellPerformingIntervalSolution
         return tracker.Longest;
     }
 
-    [StrategyRoles(StrategyRole.Composed)]
     public static int LongestWpiByStretchSum(int[] hours)
     {
         var scores = Array.ConvertAll(hours, Tiring);

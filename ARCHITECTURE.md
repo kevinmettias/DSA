@@ -2339,12 +2339,17 @@ chosen workloads within a stated scope).
 ### 21.3 Roles are labels, not a kind
 
 A strategy may carry any of these roles at once: **reference** (simple enough to serve as an
-oracle), **composed** (built from library primitives), **specialized** (exploits stronger
-constraints), **interview** (what one would reconstruct in an interview), **optimized** (tuned for a
-stated workload), **experimental** (tests a design hypothesis) and **restricted** (correct only on a
-declared subdomain of the problem's inputs). A restricted strategy never counts as a complete
-solution. "Fastest" is not a role: it is a measured result for one workload, runtime, machine and
-scope. LeetCode's fastest submission (L9) is a provenance, and need not be the interview solution.
+oracle), **specialized** (exploits stronger constraints), **interview** (what one would reconstruct
+in an interview), **optimized** (tuned for a stated workload), **experimental** (tests a design
+hypothesis) and **restricted** (correct only on a declared subdomain of the problem's inputs). A
+restricted strategy never counts as a complete solution. "Fastest" is not a role: it is a measured
+result for one workload, runtime, machine and scope. LeetCode's fastest submission (L9) is a
+provenance, and need not be the interview solution.
+
+A role says what a strategy is for, and only a person knows that. **How it is made** is in its code,
+so nobody writes it down: from a general computation whose parts it chooses, with the library, from
+what a program wrote out, or by hand. The problem's page follows a strategy step by step to the most
+general computation it comes down to, and names the problems that are one part away.
 **Provenance** is recorded apart from roles: LeetCode's fastest submission, a prototype an AI wrote,
 a hand translation, an independent derivation, an AI port, a hand optimization. A study comparing a
 derivation with a port needs to know which is which.

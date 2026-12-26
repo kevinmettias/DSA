@@ -2,6 +2,7 @@ using System.Text;
 
 using DSAExperimentation.Learning.Evidence;
 using DSAExperimentation.Learning.Index;
+using DSAExperimentation.Learning.Library;
 using DSAExperimentation.Learning.Model;
 
 namespace DSAExperimentation.Learning.Pages;
@@ -353,7 +354,7 @@ internal static class ConceptPageRenderer
 
         foreach (var strategy in problem.Strategies)
         {
-            text.Append("  - `").Append(strategy.Name).Append("` [").Append(RolesText(strategy.Roles)).Append("] — ")
+            text.Append("  - `").Append(strategy.Name).Append("` [").Append(string.Join(", ", strategy.Roles.Append(ProblemsByComputationPage.Words(strategy.Way)))).Append("] — ")
                 .Append(VerdictCountsText(strategy.VerdictCounts));
 
             if (strategy.RequiredConcepts.Count > 0)
@@ -377,9 +378,6 @@ internal static class ConceptPageRenderer
 
     private static string ConstraintsText(IReadOnlyList<string> constraints) =>
         constraints.Count == 0 ? "none stated" : string.Join("; ", constraints);
-
-    private static string RolesText(IReadOnlyList<string> roles) =>
-        roles.Count == 0 ? "no role" : string.Join(", ", roles);
 
     private static string VerdictCountsText(IReadOnlyList<(string Kind, int Count)> counts) =>
         string.Join(", ", counts.Select(count => $"{count.Kind} {count.Count}"));

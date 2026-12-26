@@ -60,7 +60,6 @@ internal static class SplitArrayLargestSumSolution
         return subarrays <= subarrayCount;
     }
 
-    [StrategyRoles(StrategyRole.Composed)]
     public static int MinimizedLargestSumByPredicateSearch(int[] nums, int subarrayCount) =>
         MonotonePredicateSearch.FirstTrue(nums.Max(), nums.Sum(), new SplitsWithinLimit(nums, subarrayCount));
 

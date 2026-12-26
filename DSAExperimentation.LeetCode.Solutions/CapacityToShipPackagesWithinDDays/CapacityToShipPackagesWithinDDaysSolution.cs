@@ -68,7 +68,6 @@ internal static class CapacityToShipPackagesWithinDDaysSolution
     // This repo's own MonotonePredicateSearch over the capacity range: the capacities
     // are never materialized, each probe just replays the loading walk, and the first
     // capacity that clears every package is the answer.
-    [StrategyRoles(StrategyRole.Composed)]
     public static int ShipWithinDaysByPredicateSearch(int[] weights, int days) =>
         MonotonePredicateSearch.FirstTrue(weights.Max(), weights.Sum(), new ShipsWithinDays(weights, days));
 

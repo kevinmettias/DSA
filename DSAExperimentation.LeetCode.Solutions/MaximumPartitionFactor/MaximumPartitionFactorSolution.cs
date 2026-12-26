@@ -53,7 +53,6 @@ internal static class MaximumPartitionFactorSolution
     // over a PartitionNode/PartitionTopology graph rebuilt for each candidate -
     // the same "problem graph + repo traversal algorithm" composition
     // OpenTheLockSolution.MinTurnsByReduceGraph uses for LC 752.
-    [StrategyRoles(StrategyRole.Composed)]
     public static int MaxPartitionFactorByBinarySearchBipartiteCheck(int[][] points)
     {
         if (points.Length == 2)

@@ -59,7 +59,6 @@ internal static class CountNumberOfRectanglesContainingEachPointSolution
     // The grouping and sorting are charged to this method on purpose: they are a
     // fixed cost brute force never pays, and the crossover between the two arms is
     // exactly what the benchmark is there to show.
-    [StrategyRoles(StrategyRole.Composed)]
     public static int[] CountRectanglesByGroupedLowerBound(int[][] rectangles, int[][] points)
     {
         var (heights, lengthsByHeight) = GroupSortedLengthsByHeight(rectangles);
