@@ -110,9 +110,9 @@ public sealed class WeightedStepTests
         start[0] = 1L;
         var sparseReads = new int[1];
         var denseReads = new int[1];
-        var sparse = WeightedStep.Over<PlusTimes<long>, long, CountingEdges, CountingPath>(
+        var sparse = WeightedStep<AlongEdges>.Of<PlusTimes<long>, long, CountingEdges, CountingPath>(
             new(adjacency, sparseReads), start, PathStates);
-        var dense = WeightedStep.OverEveryPair<PlusTimes<long>, long, CountingTable>(new(PathStates, denseReads), start);
+        var dense = WeightedStep<AlongEdges>.OfEveryPair<PlusTimes<long>, long, CountingTable>(new(PathStates, denseReads), start);
 
         Assert.Equal(1L, sparse[1]);
         Assert.Equal(sparse, dense);
@@ -136,7 +136,7 @@ public sealed class WeightedStepTests
         for (var step = 0; step < ClosedFormSteps; step++)
         {
             current = Dense(table, current);
-            approximate = WeightedStep.OverEveryPair<FloatingPlusTimes<double>, double, ArrayWeights<double>>(
+            approximate = WeightedStep<AlongEdges>.OfEveryPair<FloatingPlusTimes<double>, double, ArrayWeights<double>>(
                 new(approximateTable), approximate);
         }
 
@@ -212,16 +212,16 @@ public sealed class WeightedStepTests
         Rational[] reached = [new(9, 7), new(9, 7)];
         var dense = new DenseWeights<ArrayWeights<Rational>, Rational>(new(table));
 
-        WeightedStep.Over<RingSemiring<Rational, Rational>, Rational, MatrixRow<ArrayWeights<Rational>, Rational>, DenseWeights<ArrayWeights<Rational>, Rational>>(
+        WeightedStep<AlongEdges>.Into<RingSemiring<Rational, Rational>, Rational, MatrixRow<ArrayWeights<Rational>, Rational>, DenseWeights<ArrayWeights<Rational>, Rational>>(
             dense, start, gathered);
-        WeightedStep.Back<RingSemiring<Rational, Rational>, Rational, MatrixRow<ArrayWeights<Rational>, Rational>, DenseWeights<ArrayWeights<Rational>, Rational>>(
+        WeightedStep<AgainstEdges>.Into<RingSemiring<Rational, Rational>, Rational, MatrixRow<ArrayWeights<Rational>, Rational>, DenseWeights<ArrayWeights<Rational>, Rational>>(
             dense, start, reached);
 
         Assert.Equal(Dense(table, start), gathered);
         Assert.Equal(DenseBack(table, start), reached);
-        Assert.Throws<ArgumentException>(() => WeightedStep.Over<RingSemiring<Rational, Rational>, Rational, MatrixRow<ArrayWeights<Rational>, Rational>, DenseWeights<ArrayWeights<Rational>, Rational>>(
+        Assert.Throws<ArgumentException>(() => WeightedStep<AlongEdges>.Into<RingSemiring<Rational, Rational>, Rational, MatrixRow<ArrayWeights<Rational>, Rational>, DenseWeights<ArrayWeights<Rational>, Rational>>(
             dense, start, start));
-        Assert.Throws<ArgumentException>(() => WeightedStep.Back<RingSemiring<Rational, Rational>, Rational, MatrixRow<ArrayWeights<Rational>, Rational>, DenseWeights<ArrayWeights<Rational>, Rational>>(
+        Assert.Throws<ArgumentException>(() => WeightedStep<AgainstEdges>.Into<RingSemiring<Rational, Rational>, Rational, MatrixRow<ArrayWeights<Rational>, Rational>, DenseWeights<ArrayWeights<Rational>, Rational>>(
             dense, start, start));
     }
 
@@ -315,7 +315,7 @@ public sealed class WeightedStepTests
     }
 
     private static Rational[] Sparse(IEnumerable<(int From, int To, Rational Weight)> edges, Rational[] vector) =>
-        WeightedStep.Over<RingSemiring<Rational, Rational>, Rational, ListEdges<int, Rational>, WeightedAdjacencyArray<Rational>>(
+        WeightedStep<AlongEdges>.Of<RingSemiring<Rational, Rational>, Rational, ListEdges<int, Rational>, WeightedAdjacencyArray<Rational>>(
             Relation(edges, vector.Length), vector, vector.Length);
 
     private static WeightedAdjacencyArray<Rational> Relation(IEnumerable<(int From, int To, Rational Weight)> edges, int vertexCount)
@@ -337,30 +337,30 @@ public sealed class WeightedStepTests
 
     private static Rational[] Push<TMatrix>(TMatrix matrix, Rational[] vector)
         where TMatrix : struct, IWeightMatrix<Rational> =>
-        WeightedStep.OverEveryPair<RingSemiring<Rational, Rational>, Rational, TMatrix>(matrix, vector);
+        WeightedStep<AlongEdges>.OfEveryPair<RingSemiring<Rational, Rational>, Rational, TMatrix>(matrix, vector);
 
     private static Rational[] Pull<TMatrix>(TMatrix matrix, Rational[] vector)
         where TMatrix : struct, IWeightMatrix<Rational> =>
-        WeightedStep.BackOverEveryPair<RingSemiring<Rational, Rational>, Rational, TMatrix>(matrix, vector);
+        WeightedStep<AgainstEdges>.OfEveryPair<RingSemiring<Rational, Rational>, Rational, TMatrix>(matrix, vector);
 
     private static void Pull<TMatrix>(TMatrix matrix, Rational[] vector, Rational[] into)
         where TMatrix : struct, IWeightMatrix<Rational> =>
-        WeightedStep.BackOverEveryPair<RingSemiring<Rational, Rational>, Rational, TMatrix>(matrix, vector, into);
+        WeightedStep<AgainstEdges>.IntoEveryPair<RingSemiring<Rational, Rational>, Rational, TMatrix>(matrix, vector, into);
 
     private static void ReadBack(WeightedAdjacencyArray<Rational> relation, Rational[] vector, Rational[] into) =>
-        WeightedStep.Back<RingSemiring<Rational, Rational>, Rational, ListEdges<int, Rational>, WeightedAdjacencyArray<Rational>>(
+        WeightedStep<AgainstEdges>.Into<RingSemiring<Rational, Rational>, Rational, ListEdges<int, Rational>, WeightedAdjacencyArray<Rational>>(
             relation, vector, into);
 
     private static void AddReadBack(WeightedAdjacencyArray<Rational> relation, Rational[] vector, Rational[] into) =>
-        WeightedStep.AddBack<RingSemiring<Rational, Rational>, Rational, ListEdges<int, Rational>, WeightedAdjacencyArray<Rational>>(
+        WeightedStep<AgainstEdges>.AddInto<RingSemiring<Rational, Rational>, Rational, ListEdges<int, Rational>, WeightedAdjacencyArray<Rational>>(
             relation, vector, into);
 
     private static void Push(WeightedAdjacencyArray<Rational> relation, Rational[] vector, Rational[] into) =>
-        WeightedStep.Over<RingSemiring<Rational, Rational>, Rational, ListEdges<int, Rational>, WeightedAdjacencyArray<Rational>>(
+        WeightedStep<AlongEdges>.Into<RingSemiring<Rational, Rational>, Rational, ListEdges<int, Rational>, WeightedAdjacencyArray<Rational>>(
             relation, vector, into);
 
     private static void AddPush(WeightedAdjacencyArray<Rational> relation, Rational[] vector, Rational[] into) =>
-        WeightedStep.AddOver<RingSemiring<Rational, Rational>, Rational, ListEdges<int, Rational>, WeightedAdjacencyArray<Rational>>(
+        WeightedStep<AlongEdges>.AddInto<RingSemiring<Rational, Rational>, Rational, ListEdges<int, Rational>, WeightedAdjacencyArray<Rational>>(
             relation, vector, into);
 
     private static Rational[] Reading(
@@ -375,13 +375,13 @@ public sealed class WeightedStepTests
     }
 
     private static Rational[] Dense(Rational[,] table, Rational[] vector) =>
-        WeightedStep.OverEveryPair<RingSemiring<Rational, Rational>, Rational, ArrayWeights<Rational>>(new(table), vector);
+        WeightedStep<AlongEdges>.OfEveryPair<RingSemiring<Rational, Rational>, Rational, ArrayWeights<Rational>>(new(table), vector);
 
     private static Rational[] DenseBack(Rational[,] table, Rational[] vector) =>
-        WeightedStep.BackOverEveryPair<RingSemiring<Rational, Rational>, Rational, ArrayWeights<Rational>>(new(table), vector);
+        WeightedStep<AgainstEdges>.OfEveryPair<RingSemiring<Rational, Rational>, Rational, ArrayWeights<Rational>>(new(table), vector);
 
     private static long[] WaysOnward(int[][] next, long[] counts) =>
-        WeightedStep.Back<
+        WeightedStep<AgainstEdges>.Of<
             PlusTimes<long>,
             long,
             UnitEdges<PlusTimes<long>, long, OffsetChildren>,

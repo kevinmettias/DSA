@@ -45,7 +45,7 @@ public static class MarkovChains
             throw new ArgumentException("The distribution has one entry per state.", nameof(distribution));
         }
 
-        return WeightedStep.OverEveryPair<TSemiring, TValue, ChainMatrix<TSemiring, TValue>>(new(chain), distribution);
+        return WeightedStep<AlongEdges>.OfEveryPair<TSemiring, TValue, ChainMatrix<TSemiring, TValue>>(new(chain), distribution);
     }
 
     /// <summary>Advances a distribution by one step over the transitions a chain can list.</summary>
@@ -63,7 +63,7 @@ public static class MarkovChains
     {
         ArgumentNullException.ThrowIfNull(distribution);
 
-        return WeightedStep.Over<TSemiring, TValue, TEdges, TTransitions>(transitions, distribution, distribution.Length);
+        return WeightedStep<AlongEdges>.Of<TSemiring, TValue, TEdges, TTransitions>(transitions, distribution, distribution.Length);
     }
 
     /// <summary>Iterates a starting distribution through the transition matrix.</summary>
@@ -130,7 +130,7 @@ public static class MarkovChains
 
         for (var step = 0; step < steps; step++)
         {
-            WeightedStep.Over<TSemiring, TValue, TEdges, TTransitions>(transitions, current, other);
+            WeightedStep<AlongEdges>.Into<TSemiring, TValue, TEdges, TTransitions>(transitions, current, other);
             (current, other) = (other, current);
         }
 

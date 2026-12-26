@@ -67,7 +67,7 @@ public sealed class SparseMatrix : ILinearMap
     public void Apply(ReadOnlySpan<double> vector, Span<double> image)
     {
         MapShape.Require(Rows, Columns, vector, image);
-        WeightedStep.Back<FloatingPlusTimes<double>, double, KeptEntries, KeptRows>(new(this), vector, image);
+        WeightedStep<AgainstEdges>.Into<FloatingPlusTimes<double>, double, KeptEntries, KeptRows>(new(this), vector, image);
     }
 
     // The rows are taken as relations and composed, so a product costs an operation for each entry of this matrix with each

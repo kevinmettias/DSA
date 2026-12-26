@@ -78,7 +78,7 @@ public static class GraphLaplacian
         // L T, one weighted step read backwards over the Laplacian as a relation from its rows to its
         // columns (WeightedStep, Program Y proof B). The flux is gathered in the answer's own array and
         // then turned into the next temperature in place, so the step costs no second vector.
-        WeightedStep.BackOverEveryPair<FloatingPlusTimes<double>, double, JaggedWeights<double>>(
+        WeightedStep<AgainstEdges>.IntoEveryPair<FloatingPlusTimes<double>, double, JaggedWeights<double>>(
             new(laplacian, temperatures.Length), temperatures, next);
 
         for (var row = 0; row < next.Length; row++)

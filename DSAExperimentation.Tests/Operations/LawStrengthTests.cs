@@ -17,6 +17,7 @@ using DSAExperimentation.Relations.Graphs;
 using DSAExperimentation.Relations.Spaces.Manifolds;
 using DSAExperimentation.Tests.Operations.Fixtures;
 using DSAExperimentation.Transformations.LinearMaps;
+using DSAExperimentation.Transformations.LinearMaps.Fourier;
 using DSAExperimentation.Transformations.RealFunctions.Smooth;
 using DSAExperimentation.Transitions.Chains;
 using DSAExperimentation.Values.Numbers.DualNumbers;
@@ -102,6 +103,15 @@ public sealed partial class LawStrengthTests
         [$"{nameof(ISmoothFunction)}.{nameof(ISmoothFunction.At)}"] = Strength.Rounded,
         [$"{nameof(IRiemannianMetric)}.{nameof(IRiemannianMetric.Component)}"] = Strength.Rounded,
 
+        // Every transform adds and multiplies its samples, and is as exact as they are.
+        [typeof(EightPointTransform<,>).Name] = Strength.Operations,
+        [typeof(FourierByDefinition<,>).Name] = Strength.Operations,
+        [typeof(FourierPair<,,>).Name] = Strength.Operations,
+        [typeof(HalvingInPlace<,>).Name] = Strength.Operations,
+        [typeof(SixteenPointTransform<,>).Name] = Strength.Operations,
+        [typeof(SplitTransform<,,,>).Name] = Strength.Operations,
+        [typeof(TwoPointTransform<,>).Name] = Strength.Operations,
+
         [typeof(SemiringProduct<,>).Name] = Strength.Operations,
         [typeof(TensorWeights<,,,>).Name] = Strength.Operations,
         [typeof(UnitEdges<,,>).Name] = Strength.Operations,
@@ -109,14 +119,14 @@ public sealed partial class LawStrengthTests
         [$"{nameof(WeightedComposition)}.{nameof(WeightedComposition.From)}"] = Strength.Rounded,
         [$"{nameof(WeightedComposition)}.{nameof(WeightedComposition.AddFrom)}"] = Strength.Rounded,
         [$"{nameof(WeightedComposition)}.{nameof(WeightedComposition.Ways)}"] = Strength.Operations,
-        [$"{nameof(WeightedStep)}.{nameof(WeightedStep.Over)}"] = Strength.Operations,
-        [$"{nameof(WeightedStep)}.{nameof(WeightedStep.AddOver)}"] = Strength.Operations,
-        [$"{nameof(WeightedStep)}.{nameof(WeightedStep.Back)}"] = Strength.Operations,
-        [$"{nameof(WeightedStep)}.{nameof(WeightedStep.AddBack)}"] = Strength.Operations,
-        [$"{nameof(WeightedStep)}.{nameof(WeightedStep.OverEveryPair)}"] = Strength.Operations,
-        [$"{nameof(WeightedStep)}.{nameof(WeightedStep.Spread)}"] = Strength.Operations,
-        [$"{nameof(WeightedStep)}.{nameof(WeightedStep.BackOverEveryPair)}"] = Strength.Operations,
-        [$"{nameof(WeightedStep)}.{nameof(WeightedStep.AddBackOverEveryPair)}"] = Strength.Operations,
+        [$"{nameof(IStepDirection)}.{nameof(IStepDirection.Gather)}"] = Strength.Operations,
+        [$"{nameof(AlongEdges)}.{nameof(AlongEdges.Spread)}"] = Strength.Operations,
+        [$"{typeof(WeightedStep<>).Name}.{nameof(WeightedStep<AlongEdges>.Into)}"] = Strength.Operations,
+        [$"{typeof(WeightedStep<>).Name}.{nameof(WeightedStep<AlongEdges>.AddInto)}"] = Strength.Operations,
+        [$"{typeof(WeightedStep<>).Name}.{nameof(WeightedStep<AlongEdges>.Of)}"] = Strength.Operations,
+        [$"{typeof(WeightedStep<>).Name}.{nameof(WeightedStep<AlongEdges>.IntoEveryPair)}"] = Strength.Operations,
+        [$"{typeof(WeightedStep<>).Name}.{nameof(WeightedStep<AlongEdges>.AddIntoEveryPair)}"] = Strength.Operations,
+        [$"{typeof(WeightedStep<>).Name}.{nameof(WeightedStep<AlongEdges>.OfEveryPair)}"] = Strength.Operations,
     };
 
     // Structures and witnesses with no operation to pass in: the constraint on the number type is all they can say.

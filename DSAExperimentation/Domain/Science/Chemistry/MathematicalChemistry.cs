@@ -539,7 +539,7 @@ public static class SymmetryAdaptedLinearCombination
     {
         // Carrying the atom by the operation is one weighted step read backwards over the operation's
         // matrix (WeightedStep, Program Y proof B), summed over the columns in order as before.
-        var moved = WeightedStep.BackOverEveryPair<FloatingPlusTimes<double>, double, ArrayWeights<double>>(new(operation), atom);
+        var moved = WeightedStep<AgainstEdges>.OfEveryPair<FloatingPlusTimes<double>, double, ArrayWeights<double>>(new(operation), atom);
         var image = atoms.Count == 0 ? -1 : Enumerable.Range(0, atoms.Count).FirstOrDefault(
             other => moved.Zip(atoms[other], (own, there) => Math.Abs(own - there)).Max() <= Tolerance, -1);
 

@@ -54,6 +54,6 @@ public static class StandardModel
 
         static Rational[] Carried<TMatrix>(TMatrix generator, Rational[] vector)
             where TMatrix : struct, IWeightMatrix<Rational> =>
-            WeightedStep.BackOverEveryPair<RingSemiring<Rational, Rational>, Rational, TMatrix>(generator, vector);
+            WeightedStep<AgainstEdges>.OfEveryPair<RingSemiring<Rational, Rational>, Rational, TMatrix>(generator, vector);
     }
 }

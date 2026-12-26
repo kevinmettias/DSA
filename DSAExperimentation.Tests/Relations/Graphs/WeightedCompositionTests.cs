@@ -25,7 +25,7 @@ public sealed class WeightedCompositionTests
 
         Assert.Equal(
             StepOver(second, StepOver(first, vector, 5), 3),
-            WeightedStep.OverEveryPair<RingSemiring<Rational, Rational>, Rational, JaggedWeights<Rational>>(new(composed, 3), vector));
+            WeightedStep<AlongEdges>.OfEveryPair<RingSemiring<Rational, Rational>, Rational, JaggedWeights<Rational>>(new(composed, 3), vector));
     }
 
     // From 0 the two ways to 0 cost 1 + 10 and 4 + 2, and nothing leads to 1.
@@ -189,7 +189,7 @@ public sealed class WeightedCompositionTests
         })];
 
     private static Rational[] StepOver(List<(Rational, int)>[] edges, Rational[] vector, int targetCount) =>
-        WeightedStep.Over<RingSemiring<Rational, Rational>, Rational, ListEdges<int, Rational>, WeightedAdjacencyArray<Rational>>(
+        WeightedStep<AlongEdges>.Of<RingSemiring<Rational, Rational>, Rational, ListEdges<int, Rational>, WeightedAdjacencyArray<Rational>>(
             new(edges), vector, targetCount);
 
     private static List<(Rational, int)>[] RandomEdges(int sources, int targets, int seed)

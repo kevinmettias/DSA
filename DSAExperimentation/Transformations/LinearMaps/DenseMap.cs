@@ -21,7 +21,7 @@ public readonly struct DenseMap(double[,] matrix) : ILinearMap
     public void Apply(ReadOnlySpan<double> vector, Span<double> image)
     {
         MapShape.Require(Rows, Columns, vector, image);
-        WeightedStep.Back<
+        WeightedStep<AgainstEdges>.Into<
             FloatingPlusTimes<double>,
             double,
             MatrixRow<ArrayWeights<double>, double>,

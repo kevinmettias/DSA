@@ -72,7 +72,7 @@ public sealed class WeightedTransducer<TWeight, TSemiring>
                 // Following the edges that neither read nor write is one weighted step over the table of
                 // all such ways (WeightedStep, Program Y proof B): every pair has an entry, so the step
                 // reads them all.
-                weights[past, done] = WeightedStep.OverEveryPair<TSemiring, TWeight, ArrayWeights<TWeight>>(new(_silent), here);
+                weights[past, done] = WeightedStep<AlongEdges>.OfEveryPair<TSemiring, TWeight, ArrayWeights<TWeight>>(new(_silent), here);
             }
         }
 

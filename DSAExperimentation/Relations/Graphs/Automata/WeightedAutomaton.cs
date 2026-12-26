@@ -71,7 +71,7 @@ public sealed class WeightedAutomaton<TWeight, TSemiring>
         foreach (var symbol in input)
         {
             var leaving = _bySymbol.TryGetValue(symbol, out var found) ? found : _noEdges;
-            current = WeightedStep.Over<TSemiring, TWeight, ListEdges<int, TWeight>, WeightedAdjacencyArray<TWeight>>(
+            current = WeightedStep<AlongEdges>.Of<TSemiring, TWeight, ListEdges<int, TWeight>, WeightedAdjacencyArray<TWeight>>(
                 new(leaving), current, _stateCount);
         }
 

@@ -166,7 +166,7 @@ public sealed class SubshiftOfFiniteType
     // weigh One (WeightedStep, Program Y proof B), so no table of ones is built and only the edges the
     // graph has are read.
     private BigInteger[] StepBack(BigInteger[] counts) =>
-        WeightedStep.Back<
+        WeightedStep<AgainstEdges>.Of<
             PlusTimes<BigInteger>,
             BigInteger,
             UnitEdges<PlusTimes<BigInteger>, BigInteger, OffsetChildren>,

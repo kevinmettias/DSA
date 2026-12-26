@@ -237,7 +237,7 @@ public static class ReplicatorDynamics
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(deltaTime);
         // Each strategy's fitness is its row of payoffs extended by how common each opponent is: one
         // weighted step read backwards over the payoff matrix (WeightedStep, Program Y proof B).
-        var fitness = WeightedStep.BackOverEveryPair<FloatingPlusTimes<double>, double, JaggedWeights<double>>(
+        var fitness = WeightedStep<AgainstEdges>.OfEveryPair<FloatingPlusTimes<double>, double, JaggedWeights<double>>(
             new(payoffs, population.Length), population);
         var average = 0.0;
 

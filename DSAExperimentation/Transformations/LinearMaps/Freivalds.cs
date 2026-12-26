@@ -50,7 +50,7 @@ public static class Freivalds
     // (WeightedStep, Program Y proof B). A jagged array with no rows cannot say how wide it is, so the
     // width comes from the vector, and the entries are read as the wider number the sums are taken in.
     private static Int128[] Apply(int[][] matrix, Int128[] vector) =>
-        WeightedStep.BackOverEveryPair<PlusTimes<Int128>, Int128, WideWeights>(new(matrix, vector.Length), vector);
+        WeightedStep<AgainstEdges>.OfEveryPair<PlusTimes<Int128>, Int128, WideWeights>(new(matrix, vector.Length), vector);
 
     // The rows of whole numbers as a table of weights in the wider type, read in place. JaggedWeights
     // reads rows of exactly the weights it answers with, which these are not: the whole point here is

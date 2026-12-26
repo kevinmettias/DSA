@@ -20,7 +20,7 @@ public readonly struct MatrixRingBimodule<TModulus> : IBimodule<long[], long[][]
             throw new ArgumentException("The matrix and vector dimensions must agree.");
         }
 
-        return WeightedStep.BackOverEveryPair<RingSemiring<PrimeField<TModulus>, long>, long, JaggedWeights<long>>(
+        return WeightedStep<AgainstEdges>.OfEveryPair<RingSemiring<PrimeField<TModulus>, long>, long, JaggedWeights<long>>(
             new(left, value.Length), value);
     }
 

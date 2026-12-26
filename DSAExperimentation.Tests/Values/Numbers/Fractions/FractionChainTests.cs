@@ -81,7 +81,7 @@ public sealed partial class FractionChainTests
         var leaving = edges.ToLookup(edge => edge.From, edge => (edge.Weight, edge.To));
         WeightedAdjacencyArray<TValue> adjacency = new([.. Enumerable.Range(0, start.Length).Select(from => leaving[from].ToList())]);
 
-        return WeightedStep.Over<TSemiring, TValue, ListEdges<int, TValue>, WeightedAdjacencyArray<TValue>>(adjacency, start, start.Length);
+        return WeightedStep<AlongEdges>.Of<TSemiring, TValue, ListEdges<int, TValue>, WeightedAdjacencyArray<TValue>>(adjacency, start, start.Length);
     }
 
     private static Exact Of(Rational value) =>

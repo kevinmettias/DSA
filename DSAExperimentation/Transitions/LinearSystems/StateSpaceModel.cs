@@ -123,7 +123,7 @@ public sealed class StateSpaceModel
         return (nextState, output);
 
         static void Add(double[][] matrix, ReadOnlySpan<double> vector, Span<double> into) =>
-            WeightedStep.AddBackOverEveryPair<FloatingPlusTimes<double>, double, JaggedWeights<double>>(
+            WeightedStep<AgainstEdges>.AddIntoEveryPair<FloatingPlusTimes<double>, double, JaggedWeights<double>>(
                 new(matrix, vector.Length), vector, into);
     }
 

@@ -6,7 +6,7 @@ namespace DSAExperimentation.Relations.Graphs;
 // relation's weight from u to v times the second's from v to w. Over numbers that is the product of two matrices, over
 // counts the number of walks made of an edge of each, and over min-plus the length of the shortest of those walks.
 //
-// The answer for one source is one weighted step (WeightedStep.Spread): it starts from the source's own edges in the
+// The answer for one source is one weighted step (AlongEdges.Spread): it starts from the source's own edges in the
 // first relation, where WeightedStep starts from a vector. So neither relation has to be a table. Each is asked only for
 // the edges that leave a vertex, and the work is one operation for every edge of the first followed by an edge of the
 // second. Two full tables of n by n are the case where that is n³.
@@ -73,7 +73,7 @@ public static class WeightedComposition
 
             if (!EqualityComparer<TValue>.Default.Equals(weight, TSemiring.Zero))
             {
-                WeightedStep.Spread<TSemiring, TValue, TSecondEdges>(weight, second.Successors(middle), gathered);
+                AlongEdges.Spread<TSemiring, TValue, TSecondEdges>(weight, second.Successors(middle), gathered);
             }
         }
     }

@@ -4808,11 +4808,12 @@ Done 2026-12-24. `Relations/Graphs/WeightedStep` is the step. A weighted relatio
 set of targets, which need not be the same set, so `IWeightMatrix` counts the two apart and a square relation is
 the special case: `ArrayWeights` over a rectangular array is a relation between two sets of different sizes. The
 step has two directions, because the edges can only be read forwards while the value may be read from either end
-of one: `Over` extends each source's value by the edge's weight and gathers what arrives at each target, and
-`Back` extends the edge's weight by the target's value and keeps the total at the source - in that order, which
-matters wherever `Multiply` does not commute. Where it commutes, `Back` is `Over` over the relation read
-backwards, which the agreement test checks by transposing each of its tables. `OverEveryPair` and
-`BackOverEveryPair` read a table through `DenseWeights` and `MatrixRow`, which present an `IWeightMatrix` as the
+of one, and the direction is a part of the step (`IStepDirection`, since 2026-12-25; until then every reading was
+written twice): `AlongEdges` extends each source's value by the edge's weight and gathers what arrives at each
+target, and `AgainstEdges` extends the edge's weight by the target's value and keeps the total at the source - in
+that order, which matters wherever `Multiply` does not commute. Where it commutes, the second is the first over the
+relation read backwards, which the agreement test checks by transposing each of its tables. `IntoEveryPair` and its
+two companions read a table through `DenseWeights` and `MatrixRow`, which present an `IWeightMatrix` as the
 edges of a graph; the sparse reading needs no new type, because `WeightedAdjacencyArray` already is one list of
 weighted out-edges per vertex. `UnitWeights` and `UnitEdges` present a graph with no weights as the weighted graph
 whose every edge weighs `One`, so counting ways is the same step.
