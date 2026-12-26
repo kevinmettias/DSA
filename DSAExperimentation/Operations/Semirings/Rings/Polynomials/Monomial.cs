@@ -1,98 +1,101 @@
-using DSAExperimentation.Operations.Semirings.Rings;
-using DSAExperimentation.Values.Numbers.Fractions;
+using DSAExperimentation.Operations.Monoids;
 
 namespace DSAExperimentation.Operations.Semirings.Rings.Polynomials;
 
-// A sum of monomials with rational coefficients. A monomial is written as the list of its variables, each as often as it
-// occurs and in order, so x₀²x₂ is "0 0 2" and the constant monomial is empty. No number of variables has to be fixed in
-// advance, and the polynomials in however many variables are one ring.
-/// <summary>A polynomial in any number of variables with rational coefficients.</summary>
-public sealed class RationalPolynomial : ICommutativeRing<RationalPolynomial>, IEquatable<RationalPolynomial>
+// The variables are numbered from 0, and nothing says how many there are: the exponents end with the last variable that
+// occurs. A monomial is therefore written in one way, and the monomials in however many variables are one monoid. It is the
+// free commutative one, so a value for each variable gives a value to every monomial, and products go to products.
+/// <summary>A product of variables, each as often as its exponent says.</summary>
+public readonly struct Monomial : ICommutativeMonoid<Monomial>, IEquatable<Monomial>
 {
-    private readonly SortedDictionary<string, Rational> _terms = new(StringComparer.Ordinal);
+    private readonly int[]? _exponents;
 
-    private RationalPolynomial(IEnumerable<KeyValuePair<string, Rational>> terms)
+    /// <summary>Takes the exponent of each variable, beginning with variable 0.</summary>
+    /// <param name="exponents">The exponents, none negative; variables that are not mentioned do not occur.</param>
+    public Monomial(params IEnumerable<int> exponents)
     {
-        foreach (var (monomial, coefficient) in terms)
-        {
-            var sum = _terms.GetValueOrDefault(monomial) + coefficient;
-            if (sum.Sign == 0)
-            {
-                _terms.Remove(monomial);
-            }
-            else
-            {
-                _terms[monomial] = sum;
-            }
-        }
+        ArgumentNullException.ThrowIfNull(exponents);
+        int[] all = [.. exponents];
+        ArgumentOutOfRangeException.ThrowIfNegative(all.Append(0).Min(), nameof(exponents));
+        _exponents = all[..(Array.FindLastIndex(all, exponent => exponent > 0) + 1)];
     }
 
-    /// <summary>The polynomial 0.</summary>
-    public static RationalPolynomial Identity { get; } = Constant(0);
+    /// <summary>The product of no variables, which is 1.</summary>
+    public static Monomial Identity => default;
 
-    /// <summary>The polynomial 1.</summary>
-    public static RationalPolynomial One { get; } = Constant(1);
+    /// <summary>The exponents up to that of the last variable that occurs.</summary>
+    public IReadOnlyList<int> Exponents => _exponents ?? [];
 
-    /// <summary>The value of a polynomial without variables, or null when a variable occurs.</summary>
-    public Rational? ConstantValue =>
-        _terms.Keys.All(monomial => monomial.Length == 0) ? _terms.GetValueOrDefault(string.Empty) : null;
+    /// <summary>The number of factors, each variable counted as often as it occurs.</summary>
+    public int Degree => Exponents.Sum();
 
-    /// <summary>A polynomial without variables.</summary>
-    /// <param name="value">Its value.</param>
-    /// <returns>The constant polynomial.</returns>
-    public static RationalPolynomial Constant(Rational value) => new([KeyValuePair.Create(string.Empty, value)]);
+    /// <summary>The exponent of a variable.</summary>
+    /// <param name="variable">The number of the variable.</param>
+    public int this[int variable] => variable < Exponents.Count ? Exponents[variable] : 0;
 
-    /// <summary>A variable.</summary>
+    /// <summary>One variable.</summary>
     /// <param name="index">Its number, from 0.</param>
-    /// <returns>The polynomial that is only this variable.</returns>
-    public static RationalPolynomial Variable(int index)
+    /// <returns>The variable as a monomial.</returns>
+    public static Monomial Variable(int index)
     {
         ArgumentOutOfRangeException.ThrowIfNegative(index);
-        ArgumentOutOfRangeException.ThrowIfGreaterThan(index, char.MaxValue);
-        return new RationalPolynomial([KeyValuePair.Create(((char)index).ToString(), Rational.One)]);
+        return new(Enumerable.Repeat(0, index).Append(1));
     }
 
-    /// <inheritdoc/>
-    public static RationalPolynomial Combine(RationalPolynomial left, RationalPolynomial right)
-    {
-        ArgumentNullException.ThrowIfNull(left);
-        ArgumentNullException.ThrowIfNull(right);
-        return new RationalPolynomial(left._terms.Concat(right._terms));
-    }
+    /// <summary>The product of two monomials.</summary>
+    /// <param name="left">One factor.</param>
+    /// <param name="right">The other factor.</param>
+    /// <returns>The product.</returns>
+    public static Monomial Combine(Monomial left, Monomial right) => ByVariable(left, right, (first, second) => checked(first + second));
 
-    /// <inheritdoc/>
-    public static RationalPolynomial Invert(RationalPolynomial value)
-    {
-        ArgumentNullException.ThrowIfNull(value);
-        return new RationalPolynomial(value._terms.Select(term => KeyValuePair.Create(term.Key, -term.Value)));
-    }
+    /// <summary>The smallest monomial that both divide.</summary>
+    /// <param name="left">One monomial.</param>
+    /// <param name="right">The other monomial.</param>
+    /// <returns>Their least common multiple.</returns>
+    public static Monomial LeastCommonMultiple(Monomial left, Monomial right) => ByVariable(left, right, Math.Max);
 
-    /// <inheritdoc/>
-    public static RationalPolynomial Multiply(RationalPolynomial left, RationalPolynomial right)
-    {
-        ArgumentNullException.ThrowIfNull(left);
-        ArgumentNullException.ThrowIfNull(right);
-        return new RationalPolynomial(left._terms.SelectMany(first => right._terms.Select(second =>
-            KeyValuePair.Create(string.Concat((first.Key + second.Key).Order()), first.Value * second.Value))));
-    }
+    /// <summary>Whether another monomial is this one times something.</summary>
+    /// <param name="other">The other monomial.</param>
+    /// <returns>Whether this divides it.</returns>
+    public bool Divides(Monomial other) => Exponents.Index().All(own => own.Item <= other[own.Index]);
 
-    /// <summary>The value at a point.</summary>
-    /// <param name="point">The value of each variable.</param>
-    /// <returns>The value of the polynomial.</returns>
-    public Rational Evaluate(IReadOnlyList<Rational> point)
+    /// <summary>What this is a multiple of the divisor by.</summary>
+    /// <param name="divisor">A monomial that divides this one.</param>
+    /// <returns>The quotient.</returns>
+    public Monomial Over(Monomial divisor) => ByVariable(this, divisor, (own, taken) => own - taken);
+
+    /// <summary>The product with a value put in for each variable.</summary>
+    /// <typeparam name="Element">The values.</typeparam>
+    /// <typeparam name="TMonoid">How they are multiplied.</typeparam>
+    /// <param name="point">The value of each variable that occurs.</param>
+    /// <returns>The value of the monomial.</returns>
+    public Element ValueAt<Element, TMonoid>(IReadOnlyList<Element> point)
+        where TMonoid : struct, ICommutativeMonoid<Element>
     {
         ArgumentNullException.ThrowIfNull(point);
-        return _terms.Aggregate(Rational.Identity, (sum, term) =>
-            sum + term.Key.Aggregate(term.Value, (product, variable) => product * point[variable]));
+        return Exponents.Index()
+            .Where(own => own.Item > 0)
+            .Select(own => RepeatedCombination.Of<TMonoid, Element>(point[own.Index], own.Item))
+            .Aggregate(TMonoid.Identity, TMonoid.Combine);
     }
 
-    /// <inheritdoc/>
-    public bool Equals(RationalPolynomial? other) => other is not null && _terms.SequenceEqual(other._terms);
+    /// <summary>Compares the exponents.</summary>
+    /// <param name="other">The other monomial.</param>
+    /// <returns>Whether both are the same product.</returns>
+    public bool Equals(Monomial other) => Exponents.SequenceEqual(other.Exponents);
 
     /// <inheritdoc/>
-    public override bool Equals(object? obj) => Equals(obj as RationalPolynomial);
+    public override bool Equals(object? obj) => obj is Monomial other && Equals(other);
 
     /// <inheritdoc/>
-    public override int GetHashCode() =>
-        _terms.Aggregate(0, (hash, term) => HashCode.Combine(hash, term.Key, term.Value));
+    public override int GetHashCode() => Exponents.Aggregate(0, HashCode.Combine);
+
+    /// <summary>The variables that occur, with their exponents.</summary>
+    /// <returns>For example x0^2·x2, or 1 when no variable occurs.</returns>
+    public override string ToString() => Exponents.Count == 0
+        ? "1"
+        : string.Join("·", Exponents.Index().Where(own => own.Item > 0).Select(own => own.Item == 1 ? $"x{own.Index}" : $"x{own.Index}^{own.Item}"));
+
+    private static Monomial ByVariable(Monomial left, Monomial right, Func<int, int, int> exponent) =>
+        new(Enumerable.Range(0, Math.Max(left.Exponents.Count, right.Exponents.Count)).Select(variable => exponent(left[variable], right[variable])));
 }
