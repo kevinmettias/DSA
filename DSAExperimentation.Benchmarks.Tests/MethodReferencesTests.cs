@@ -41,6 +41,17 @@ public sealed partial class MethodReferencesTests
         Assert.Empty(references.Types);
     }
 
+    // Asking about a type runs nothing of it.
+    [Fact]
+    public void Of_ATypeThatIsOnlyAskedAbout_IsKeptApart()
+    {
+        var asks = MethodReferences.Of(MethodOf(nameof(Sample.AsksAboutAType)));
+
+        Assert.Equal([typeof(Version)], asks.AskedAbout);
+        Assert.DoesNotContain(typeof(Version), asks.Types);
+        Assert.Empty(MethodReferences.Of(MethodOf(nameof(Sample.ConstructsAndCalls))).AskedAbout);
+    }
+
     // A loop jumps back. A choice between two answers only jumps forward, past the one not taken.
     [Fact]
     public void Of_AMethodWithALoop_GoesBack()
@@ -72,6 +83,8 @@ public sealed partial class MethodReferencesTests
     public sealed class Sample
     {
         public static int ConstructsAndCalls() => Callee(new Sample());
+
+        public static bool AsksAboutAType() => typeof(Version).IsClass;
 
         public static int Callee(Sample? sample) => sample is null ? 0 : 1;
 

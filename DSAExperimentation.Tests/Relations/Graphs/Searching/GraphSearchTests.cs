@@ -2,6 +2,7 @@ using DSAExperimentation.Relations.Graphs;
 using DSAExperimentation.Relations.Graphs.Adjacency;
 using DSAExperimentation.Relations.Graphs.Properties;
 using DSAExperimentation.Relations.Graphs.Searching;
+using DSAExperimentation.Relations.Graphs.ShortestPaths;
 using Queues = DSAExperimentation.Products.Sequences.Deques.Queues;
 
 namespace DSAExperimentation.Tests.Relations.Graphs.Searching;
@@ -71,6 +72,31 @@ public sealed class GraphSearchTests
             Graph, default, ref open, ref all, default);
 
         Assert.Equal([0, 1, 2], all.Vertices);
+    }
+
+    // Shortest paths are this search with a heap for the open vertices. Where every edge weighs one, a queue gives the same.
+    [Fact]
+    public void Run_EveryEdgeWeighsOne_AQueueGivesTheShortestPathsThatAHeapGives()
+    {
+        var random = new Random(20261225);
+
+        for (var trial = 0; trial < 100; trial++)
+        {
+            var vertices = random.Next(1, 30);
+            var edges = Enumerable.Range(0, random.Next(80)).Select(_ => (random.Next(vertices), random.Next(vertices), 1)).ToArray();
+            var graph = new CompressedWeightedSuccessors<int>(new(vertices, edges));
+            var steps = new HashVertexMap<int, int>();
+            var open = new QueuedVertices<int, int, Queues.Queue<int>, HashVertexMap<int, int>>(new(), steps);
+            var all = new Taken([], EndAt: null);
+            open.Offer(0, 0);
+
+            GraphSearch.Run<
+                int, CompressedWeightedEdges<int>, int, int, CompressedWeightedSuccessors<int>, WeightSum<int>,
+                QueuedVertices<int, int, Queues.Queue<int>, HashVertexMap<int, int>>, Taken, DiscardingVertexSink<int, int>>(
+                graph, default, ref open, ref all, default);
+
+            Assert.Equal(ShortestPath.Dijkstra<CompressedWeightedSuccessors<int>, int, CompressedWeightedEdges<int>, int>(graph, 0), steps.Values);
+        }
     }
 
     private static void Run<TPredecessors>(

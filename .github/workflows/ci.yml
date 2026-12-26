@@ -7,9 +7,8 @@
 # each pair of them says the opposite about one name. The last part runs every test
 # project that no other part names, so a new project is tested without a change here.
 #
-# Nomos is not run here yet. The BenchmarkDotNet entry-point exemption it needs is still
-# uncommitted in nomos (IMPROVEMENT-WORKLIST.md, P6), so committed nomos would judge this
-# tree differently from the binary the gates were last run with.
+# Nomos is not run here yet. It is built from repositories that this workflow cannot read,
+# so running it needs a key that their owner has to add.
 name: CI
 
 on:

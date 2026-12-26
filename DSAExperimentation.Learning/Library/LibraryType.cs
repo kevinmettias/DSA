@@ -13,6 +13,9 @@ internal sealed record LibraryType(Type Type)
     // The library's own types that its fields hold and its code calls.
     public required IReadOnlyList<Type> BuiltFrom { get; init; }
 
+    // The general computations it uses with parts of its own choosing.
+    public required IReadOnlyList<Substitution> Given { get; init; }
+
     // Whether its own code repeats something, by a loop or by a method that calls itself.
     public required bool Repeats { get; init; }
 

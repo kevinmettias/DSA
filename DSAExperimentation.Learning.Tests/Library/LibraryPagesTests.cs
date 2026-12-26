@@ -1,7 +1,6 @@
-using System.Text.RegularExpressions;
 using DSAExperimentation.Learning.Library;
-using DSAExperimentation.Learning.Model;
 using DSAExperimentation.Learning.Pages;
+using DSAExperimentation.Learning.Specializations;
 using DSAExperimentation.Operations.Monoids;
 using DSAExperimentation.Recursion.Recurrences;
 using DSAExperimentation.Relations.Equivalences;
@@ -12,7 +11,9 @@ using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Complete.Heaps;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Heaps;
 using DSAExperimentation.Relations.Graphs.Adjacency;
 using DSAExperimentation.Relations.Graphs.Connectivity;
+using DSAExperimentation.Relations.Graphs.MinimumSpanningTrees;
 using DSAExperimentation.Relations.Graphs.Reducing;
+using DSAExperimentation.Relations.Graphs.Searching;
 using DSAExperimentation.Relations.Graphs.ShortestPaths;
 using DSAExperimentation.Transitions.Games;
 
@@ -21,6 +22,8 @@ namespace DSAExperimentation.Learning.Tests.Library;
 public sealed class LibraryPagesTests
 {
     private static readonly Lazy<LibraryMap> Map = new(() => LibraryMap.Read(typeof(Reduce).Assembly));
+    private static readonly Lazy<TestReach> Tests = new(LibraryPages.TestsOfTheLibrary);
+    private static readonly Lazy<IReadOnlyList<RecordEvidence>> Records = new(() => LibraryPages.EvidenceOf(Map.Value, Tests.Value, TestRepository.Root()));
     private static readonly Lazy<IReadOnlyList<GeneratedPage>> Pages = new(() => LibraryPages.Render(TestRepository.Root()));
 
     [Fact]
@@ -80,24 +83,53 @@ public sealed class LibraryPagesTests
             .Where(record => DerivationPage.LinkOf(Map.Value, record).Kind == DerivationPage.LinkKind.Apart)
             .Select(record => $"{record.From.Type.Name} to {record.To.Type.Name}"));
 
-    // The version built from the other side is worth having only while a test holds the dedicated ones to it, so for each
-    // pair there is a test file that names both, or a family's list of configurations, which one law suite runs.
+    // The version built from the other side is worth having only while a test holds the dedicated ones to it. That a test
+    // file mentions both is not enough: one test has to run both.
     [Fact]
-    public void SpecialCases_BuiltFromTheGeneralCase_AreTestedBesideTheDedicatedVersions()
+    public void SpecialCases_BuiltFromTheGeneralCase_AreRunByOneTestBesideTheDedicatedVersions()
     {
-        string[] tests =
-        [
-            .. Directory.EnumerateFiles(TestRepository.FolderOf("DSAExperimentation.Tests"), "*.cs", SearchOption.AllDirectories)
-                .Concat(Directory.EnumerateFiles(
-                    TestRepository.FolderOf("DSAExperimentation.Experiments"), "*Configurations.cs", SearchOption.AllDirectories))
-                .Select(File.ReadAllText),
-        ];
-        var pairs = SpecializationIndex.Records().SelectMany(DerivedAndDedicated).Distinct().ToList();
+        var pairs = SpecializationIndex.Records().SelectMany(record => RecordEvidence.DerivedAndDedicated(Map.Value, record)).Distinct().ToList();
 
         Assert.Contains((typeof(EdgeUnions), typeof(ConnectedComponents)), pairs);
         Assert.Empty(pairs
-            .Where(pair => !tests.Any(test => Names(test, pair.Derived) && Names(test, pair.Dedicated)))
+            .Where(pair => Tests.Value.Together(pair.Derived, pair.Dedicated).Count == 0)
             .Select(pair => $"{pair.Derived.Name} and {pair.Dedicated.Name}"));
+    }
+
+    // A record says how two ideas are related, and some test has to show it on two versions at once.
+    [Fact]
+    public void SpecialCases_AllHaveATestThatRunsTwoOfTheirVersions() =>
+        Assert.Empty(Records.Value.Where(record => !record.IsRunBesideAnother).Select(record => $"{record.Record.From.Type.Name} to {record.Record.To.Type.Name}"));
+
+    // Dijkstra's algorithm is the one graph search with a heap for the open vertices and sums for the ways.
+    [Fact]
+    public void Read_NamesThePartsThatASpecialCaseChooses()
+    {
+        var given = Of(typeof(ShortestPath)).Given.Where(given => given.GeneralType == typeof(GraphSearch)).ToList();
+
+        Assert.NotEmpty(given);
+        Assert.All(given, one => Assert.Equal("GraphSearch.Run", one.Name));
+        Assert.Contains(given, one => one.Parts.Any(part => part.Place == "TOpen" && TypeText.Written(part.Part).StartsWith("HeapedVertices<", StringComparison.Ordinal)));
+        Assert.Contains(GivenPartsPage.Made(Map.Value), general => general.Name == "GraphSearch.Run" && general.Users.Any(user => user.Type == typeof(MinimumSpanningTree)));
+    }
+
+    // The search leaves its parts to whoever calls it, and passing a parameter on chooses nothing.
+    [Fact]
+    public void Read_APartThatIsPassedOn_IsNotChosen() =>
+        Assert.DoesNotContain(
+            Map.Value.Types.SelectMany(type => type.Given).SelectMany(given => given.Parts),
+            part => part.Part.IsGenericParameter || part.Part.IsInterface);
+
+    // A type that a program wrote says so in its source, and the list says what it was worked out from.
+    [Fact]
+    public void WrittenOut_NamesEveryTypeThatAProgramWrote()
+    {
+        var written = Directory.EnumerateFiles(TestRepository.FolderOf("DSAExperimentation"), "*.cs", SearchOption.AllDirectories)
+            .Where(file => File.ReadLines(file).Any(line => line.StartsWith(WrittenOut.Mark, StringComparison.Ordinal)))
+            .Select(file => Path.GetFileNameWithoutExtension(file)!)
+            .Order(StringComparer.Ordinal);
+
+        Assert.Equal(WrittenOut.Types.Select(pair => pair.Written.Name.Split('`')[0]).Order(StringComparer.Ordinal), written);
     }
 
     // A search of a game tree is a recurrence over its positions that remembers its answers, and not the other way round.
@@ -124,37 +156,6 @@ public sealed class LibraryPagesTests
         Assert.True(Of(typeof(QuickFind)).Repeats);
         Assert.True(Of(typeof(LeftistHeap<,>)).Repeats);
         Assert.False(Of(typeof(DaryHeap<,,,>)).Repeats);
-    }
-
-    // On the side that is built from the other: each version that is, beside each that is not.
-    private static IEnumerable<(Type Derived, Type Dedicated)> DerivedAndDedicated(SpecializationRecord record)
-    {
-        var (general, special) = (LibraryTypes(record.FromImplementations), LibraryTypes(record.ToImplementations));
-
-        return DerivationPage.LinkOf(Map.Value, record).Kind switch
-        {
-            DerivationPage.LinkKind.SpecialUsesGeneral => Pairs(special, general),
-            DerivationPage.LinkKind.GeneralUsesSpecial => Pairs(general, special),
-            _ => [],
-        };
-    }
-
-    private static IEnumerable<(Type Derived, Type Dedicated)> Pairs(List<Type> side, List<Type> other)
-    {
-        var derived = side.Where(type => other.Exists(part => Derivation.Way(Map.Value, type, part) is not null)).ToList();
-
-        return derived.SelectMany(_ => side.Except(derived), (built, dedicated) => (built, dedicated));
-    }
-
-    private static List<Type> LibraryTypes(IReadOnlyList<RelationshipEnd> ends) =>
-        [.. ends.Where(end => end.Kind == RelationshipEndKind.LibraryType).Select(end => end.Type)];
-
-    // Looking for the letters first leaves the slower question, whether they are a whole word, to the few files that have them.
-    private static bool Names(string source, Type type)
-    {
-        var name = type.Name.Split('`')[0];
-
-        return source.Contains(name, StringComparison.Ordinal) && Regex.IsMatch(source, $@"\b{name}\b");
     }
 
     private static LibraryType Of(Type type) => Map.Value.Types.Single(entry => entry.Type == type);

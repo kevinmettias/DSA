@@ -1,6 +1,7 @@
 using System.Text;
 using DSAExperimentation.Learning.Model;
 using DSAExperimentation.Learning.Pages;
+using DSAExperimentation.Learning.Specializations;
 
 namespace DSAExperimentation.Learning.Library;
 
@@ -14,42 +15,101 @@ internal static class DerivationPage
     private const string CoveragePage = "../Coverage/README.md";
     private const string RecordsPage = "../" + SpecializationIndex.LinkFromGeneratedRoot;
     private const int MostPartsNamed = 6;
+    private const int MostTestsNamed = 2;
 
-    public static string Render(LibraryMap map, TypeText text)
+    public static string Render(LibraryMap map, TypeText text, IReadOnlyList<RecordEvidence> records)
     {
         var page = new StringBuilder("# What is built from what it is a case of\n\n");
         LibraryPages.AppendNote(page);
         page.Append($"How many versions of a family are tested against one another is in the [coverage pages]({CoveragePage}). That says that\n")
             .Append("they agree, and not that they share anything: five versions may be five copies of one loop. This page is read from the\n")
             .Append("compiled code and says what each is built from. It shows that a part is named, not that the part decides the answer.\n")
-            .Append("Only a test that puts another part in its place shows that.\n\n");
-        AppendSpecializations(page, map, text);
+            .Append($"Only a test that puts another part in its place shows that. [What is made by giving a general computation its parts]({GivenPartsPage.FileName})\n")
+            .Append("has every special case that the library makes, and not only those that a record explains.\n\n");
+        AppendEvidence(page, records);
+        AppendSpecializations(page, text, records);
+        AppendWrittenOut(page, text);
         AppendFamilies(page, map, text);
 
         return page.ToString();
     }
 
-    private static void AppendSpecializations(StringBuilder page, LibraryMap map, TypeText text)
+    // Each kind of evidence is counted for itself, because none of them stands for another.
+    private static void AppendEvidence(StringBuilder page, IReadOnlyList<RecordEvidence> records)
     {
-        var found = SpecializationIndex.Records().Select(record => (Record: record, Link: LinkOf(map, record))).ToList();
+        (string Says, Func<RecordEvidence, bool> Holds)[] kinds =
+        [
+            ("Somebody wrote down how the two ideas are related", _ => true),
+            ("The two sides use one part", record => record.Link.Kind != LinkKind.Apart),
+            ("One side is built from the other", record => record.IsBuiltFromTheOther),
+            ("On the way it chooses a part that the other leaves open", record => record.ChoosesAPart),
+            ("One test runs two of the versions", record => record.IsRunBesideAnother),
+            ("Times were taken and kept", record => record.HasTimes),
+        ];
 
+        page.Append("## What is known of the special cases\n\n")
+            .Append($"What the code, the tests and the kept times say about the {records.Count} [specialization records]({RecordsPage}). Each line is\n")
+            .Append("evidence of its own: that two versions use one part does not make one a case of the other, and that they agree does not\n")
+            .Append("either.\n\n| What is known | Records |\n| --- | ---: |\n");
+
+        foreach (var (says, holds) in kinds)
+        {
+            page.Append($"| {says} | {records.Count(holds)} |\n");
+        }
+
+        page.Append('\n');
+    }
+
+    private static void AppendSpecializations(StringBuilder page, TypeText text, IReadOnlyList<RecordEvidence> records)
+    {
         page.Append("## The special case and the general one\n\n")
-            .Append($"Each [specialization record]({RecordsPage}), with the shortest way from one side's code to the other's.\n\n");
+            .Append("Each record, with the shortest way from one side's code to the other's, the parts that are chosen on that way, a test that\n")
+            .Append("runs two of its versions, and the benchmark that compares them.\n\n");
 
         foreach (var kind in Enum.GetValues<LinkKind>())
         {
-            page.Append($"- {Heading(kind)}: {found.Count(entry => entry.Link.Kind == kind)}\n");
+            page.Append($"- {Heading(kind)}: {records.Count(entry => entry.Link.Kind == kind)}\n");
         }
 
-        foreach (var kind in Enum.GetValues<LinkKind>().Where(kind => found.Exists(entry => entry.Link.Kind == kind)))
+        foreach (var kind in Enum.GetValues<LinkKind>().Where(kind => records.Any(entry => entry.Link.Kind == kind)))
         {
             page.Append($"\n### {Heading(kind)}\n\n");
 
-            foreach (var (record, link) in found.Where(entry => entry.Link.Kind == kind))
+            foreach (var entry in records.Where(entry => entry.Link.Kind == kind))
             {
-                page.Append($"- {TitleOf(record.From)} to {TitleOf(record.To)} ({SpecializationKindText.Of(record.Kind)})")
-                    .Append(link.Types.Count == 0 ? "\n" : $": {Shown(link, text)}\n");
+                AppendRecord(page, text, entry);
             }
+        }
+
+        page.Append('\n');
+    }
+
+    private static void AppendRecord(StringBuilder page, TypeText text, RecordEvidence entry)
+    {
+        var (record, link) = (entry.Record, entry.Link);
+
+        page.Append($"- {TitleOf(record.From)} to {TitleOf(record.To)} ({SpecializationKindText.Of(record.Kind)})")
+            .Append(link.Types.Count == 0 ? "\n" : $": {Shown(link, text)}\n");
+
+        foreach (var chosen in entry.Chosen.Select(given => $"  - Chosen in `{given.Name}`: {GivenPartsPage.Shown(given.Parts)}\n").Distinct())
+        {
+            page.Append(chosen);
+        }
+
+        var more = entry.Tests.Count > MostTestsNamed ? $" and {entry.Tests.Count - MostTestsNamed} more" : string.Empty;
+        page.Append(entry.Tests.Count == 0 ? "  - No test runs two of the versions.\n" : $"  - Run together by {string.Join(", ", entry.Tests.Take(MostTestsNamed).Select(test => $"`{test}`"))}{more}\n")
+            .Append($"  - {(entry.HasTimes ? "Timed by" : "No times kept yet from")} [{entry.Times.ShortName}]({EvidencePage.LinkFromConcepts(entry.Times)})\n");
+    }
+
+    private static void AppendWrittenOut(StringBuilder page, TypeText text)
+    {
+        page.Append("## What a program wrote\n\n")
+            .Append("These call nothing of the general computation and are worked out from it all the same: a program ran the general one on\n")
+            .Append("formulas and wrote down what it did.\n\n");
+
+        foreach (var (written, general) in WrittenOut.Types)
+        {
+            page.Append($"- {text.NameOf(written)} from {text.NameOf(general)}\n");
         }
 
         page.Append('\n');
@@ -101,7 +161,7 @@ internal static class DerivationPage
 
     internal static Link LinkOf(LibraryMap map, SpecializationRecord record)
     {
-        var (general, special) = (Types(record.FromImplementations), Types(record.ToImplementations));
+        var (general, special) = (RecordEvidence.LibraryTypes(record.FromImplementations), RecordEvidence.LibraryTypes(record.ToImplementations));
 
         if (Shortest(map, special, general) is { } down)
         {
@@ -127,10 +187,6 @@ internal static class DerivationPage
             .OrderBy(way => way!.Count)
             .ThenBy(way => string.Join('|', way!.Select(type => type.FullName)), StringComparer.Ordinal)
             .FirstOrDefault();
-
-    // A strategy is a method of a judged solution. No record names one so far, and the library's map does not hold them.
-    private static List<Type> Types(IReadOnlyList<RelationshipEnd> ends) =>
-        [.. ends.Where(end => end.Kind == RelationshipEndKind.LibraryType).Select(end => end.Type)];
 
     private static string Shown(Link link, TypeText text) =>
         link.Kind == LinkKind.BothUseOnePart ? Some(link.Types, text) : string.Join(" → ", link.Types.Select(text.NameOf));

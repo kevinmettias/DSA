@@ -1,4 +1,6 @@
+using DSAExperimentation.Operations.Monoids;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Segment;
 
 namespace DSAExperimentation.Tests.Relations.Graphs.Acyclic.Forests.Trees.Binary;
 
@@ -40,6 +42,24 @@ public sealed class BinaryCutFoldTests
         => Assert.Throws<InvalidOperationException>(
             () => BinaryCutFold.Fold<Span, Halving, NeverSettles, int>(Whole, default, default));
 
+    // A query of the segment tree is this fold with an algebra that settles whatever lies outside the range with nothing.
+    [Fact]
+    public void Fold_SettlingWhatLiesOutsideARange_IsTheSegmentTreesQuery()
+    {
+        string[] words = [.. Enumerable.Range(0, 13).Select(place => $"{(char)('a' + place)}")];
+        var tree = new SegmentTree<string, Concatenation>(words);
+
+        for (var from = 0; from < words.Length; from++)
+        {
+            for (var to = from; to < words.Length; to++)
+            {
+                Assert.Equal(
+                    BinaryCutFold.Fold<Span, Halving, WordsWithin, string>(new Span(0, words.Length - 1), default, new WordsWithin(words, new Span(from, to))),
+                    tree.Query(from, to));
+            }
+        }
+    }
+
     private static string Fold(Span root, Span? cut, List<string> events)
         => BinaryCutFold.Fold<Span, Halving, Recording, string>(root, default, new Recording(cut, events));
 
@@ -73,6 +93,23 @@ public sealed class BinaryCutFoldTests
         }
 
         public void Enter(Span vertex) => events.Add($"enter {vertex.Lo}-{vertex.Hi}");
+
+        public string Combine(Span vertex, string left, string right) => left + right;
+    }
+
+    private readonly struct WordsWithin(string[] words, Span range) : IBinaryCutAlgebra<Span, string>
+    {
+        public bool TryCut(Span vertex, out string result)
+        {
+            var isOutside = vertex.Hi < range.Lo || vertex.Lo > range.Hi;
+            result = isOutside ? string.Empty : words[vertex.Lo];
+
+            return isOutside || vertex.Lo == vertex.Hi;
+        }
+
+        public void Enter(Span vertex)
+        {
+        }
 
         public string Combine(Span vertex, string left, string right) => left + right;
     }

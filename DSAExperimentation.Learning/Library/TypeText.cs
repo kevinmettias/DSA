@@ -46,6 +46,11 @@ internal sealed class TypeText
             return $"{Written(type.GetElementType()!)}[{new string(',', type.GetArrayRank() - 1)}]";
         }
 
+        if (type.IsConstructedGenericType && type.Name.StartsWith("ValueTuple`", StringComparison.Ordinal))
+        {
+            return $"({string.Join(", ", type.GetGenericArguments().Select(Written))})";
+        }
+
         var name = Keywords.GetValueOrDefault(type) ?? (type.DeclaringType is { } container ? $"{PlainName(container)}.{PlainName(type)}" : PlainName(type));
         return type.IsGenericType ? $"{name}<{string.Join(", ", type.GetGenericArguments().Select(Written))}>" : name;
     }

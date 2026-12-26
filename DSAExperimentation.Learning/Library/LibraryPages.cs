@@ -1,6 +1,9 @@
 using System.Text;
+using DSAExperimentation.Experiments.Declarations;
+using DSAExperimentation.Learning.Index;
 using DSAExperimentation.Learning.Pages;
 using DSAExperimentation.Relations.Graphs.Reducing;
+using DSAExperimentation.Tests.Operations;
 
 namespace DSAExperimentation.Learning.Library;
 
@@ -20,17 +23,25 @@ internal static class LibraryPages
     {
         var map = LibraryMap.Read(typeof(Reduce).Assembly);
         var text = new TypeText(map);
+        var records = EvidenceOf(map, TestsOfTheLibrary(), root);
         var tops = map.Types.Select(type => TopOf(type.Folder)).Distinct().ToList();
 
         return
         [
             Page(ReadmeFile, Readme(map, tops)),
             Page(ReplacementPage.FileName, ReplacementPage.Render(map, text)),
-            Page(DerivationPage.FileName, DerivationPage.Render(map, text)),
+            Page(DerivationPage.FileName, DerivationPage.Render(map, text, records)),
+            Page(GivenPartsPage.FileName, GivenPartsPage.Render(map, text)),
             Page(FieldPage.FileName, FieldPage.Render(root)),
             .. tops.Select(top => Page($"{top}.md", StructurePage.Render(top, map, text))),
         ];
     }
+
+    // The library's tests, with the declared configurations that many of them take their subjects from.
+    public static TestReach TestsOfTheLibrary() => TestReach.Read(typeof(LawStrengthTests).Assembly, typeof(FamilyAttribute).Assembly);
+
+    public static IReadOnlyList<RecordEvidence> EvidenceOf(LibraryMap map, TestReach tests, string root) =>
+        RecordEvidence.Read(map, tests, SpecializationIndex.Records(), BaselineMeasurements.Read(GeneratedIndex.BaselinePathIn(root)));
 
     public static string TopOf(string folder) => folder.Split('/')[0];
 
@@ -47,6 +58,7 @@ internal static class LibraryPages
             .Append("- What is it built from, and what is built from it? One page for each folder at the top, in the table.\n")
             .Append($"- What can take its place? [What can replace what]({ReplacementPage.FileName}).\n")
             .Append($"- Is a special case built from the general one? [What is built from what it is a case of]({DerivationPage.FileName}).\n")
+            .Append($"- Which special cases does a general computation have? [What is made by giving it its parts]({GivenPartsPage.FileName}).\n")
             .Append($"- Where did a field's ideas go? [Where each field's ideas are]({FieldPage.FileName}).\n")
             .Append("- Which problem uses it? [The problem index](../Problems/README.md).\n")
             .Append("- Which idea is it? [The concept index](../README.md).\n\n")

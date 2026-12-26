@@ -73,9 +73,45 @@ internal sealed class LibraryMap
             Answers = answers,
             Takes = MostSpecific(named.Where(part => part.IsInterface).Except(answers.Select(Definition))),
             BuiltFrom = [.. named.Where(part => !part.IsInterface).OrderBy(part => part.FullName, StringComparer.Ordinal)],
+            Given = [.. GivenBy(type, everything, bodies.Select(body => body.Names))],
             Repeats = bodies.Exists(body => body.Names.GoesBack || body.Names.Methods.Exists(called => IsSameMethod(called, body.Method))),
         };
     }
+
+    // What the type gives to the general computations it names, wherever it names them: as a base, in a field, in a call, or
+    // inside another part.
+    private static IEnumerable<Substitution> GivenBy(Type type, List<Type> everything, IEnumerable<MethodBodyReferences> bodies)
+    {
+        var named = bodies.ToList();
+        var types = everything.SelectMany(NamedByDeclaration).Concat(named.SelectMany(NamedByBody)).SelectMany(ClosedParts);
+
+        return types.Concat<MemberInfo>(named.SelectMany(body => body.Methods).Where(method => method.IsGenericMethod))
+            .Where(member => IsAComputation(member, type))
+            .Select(Substitution.Of)
+            .OfType<Substitution>()
+            .Distinct()
+            .OrderBy(given => given.Name, StringComparer.Ordinal)
+            .ThenBy(given => string.Join('|', given.Parts), StringComparer.Ordinal);
+    }
+
+    // Something else of the library that works something out. An operator on two values is a step, and not a computation that
+    // leaves a part open.
+    private static bool IsAComputation(MemberInfo member, Type user)
+    {
+        var owner = member as Type ?? member.DeclaringType!;
+
+        return LibraryTiers.IsLibraryType(owner) && !owner.IsInterface && OutermostDefinition(owner) != user
+            && member is not MethodInfo { IsSpecialName: true } && Computes(OutermostDefinition(owner));
+    }
+
+    // Each generic type that has its arguments, with those inside its arguments.
+    private static IEnumerable<Type> ClosedParts(Type? type) => type switch
+    {
+        null or { IsGenericParameter: true } => [],
+        { HasElementType: true } => ClosedParts(type.GetElementType()),
+        { IsConstructedGenericType: true } => type.GetGenericArguments().SelectMany(ClosedParts).Prepend(type),
+        _ => [],
+    };
 
     private static IEnumerable<Type> WithEverythingInside(Type type) =>
         type.GetNestedTypes(Declared).SelectMany(WithEverythingInside).Prepend(type);
@@ -92,7 +128,7 @@ internal sealed class LibraryMap
         [type.BaseType, .. type.GetFields(Declared).Select(field => field.FieldType)];
 
     private static IEnumerable<Type?> NamedByBody(MethodBodyReferences names) =>
-        [.. names.Types, .. names.Methods.SelectMany(OwnerAndArguments)];
+        [.. names.Types, .. names.AskedAbout, .. names.Methods.SelectMany(OwnerAndArguments)];
 
     // A number answers a contract about itself: a rational is a field of rationals.
     private static bool IsANumber(Type type) =>
@@ -126,7 +162,8 @@ internal sealed class LibraryMap
             .ThenBy(contract => contract.ToString(), StringComparer.Ordinal)];
     }
 
-    private static Type OutermostDefinition(Type type)
+    // A nested type belongs to the type that a reader finds it in.
+    internal static Type OutermostDefinition(Type type)
     {
         var outermost = type;
 

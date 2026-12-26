@@ -1,3 +1,4 @@
+using DSAExperimentation.Recursion.Recurrences;
 using DSAExperimentation.Tests.Transitions.Games.Fixtures;
 using DSAExperimentation.Transitions.Games;
 
@@ -33,6 +34,22 @@ public sealed partial class NegamaxTests
     [MemberData(nameof(EndPickRows))]
     public void Value_EndPick_IsTheDifferenceTheFirstPlayerCanForce(int[] row, int expected) =>
         Assert.Equal(expected, Negamax.Value<EndPickGame, (int, int), int>(new EndPickGame(row), (0, row.Length - 1)));
+
+    // The value of a position is a recurrence like any other, and this one is written out for the row of numbers.
+    [Fact]
+    public void Value_EndPick_IsTheRecurrenceOverTheSpansOfTheRow()
+    {
+        var random = new Random(20261225);
+
+        for (var length = 0; length <= 12; length++)
+        {
+            int[] row = [.. Enumerable.Range(0, length).Select(_ => random.Next(-20, 100))];
+
+            Assert.Equal(
+                Memoizer.Memoize((0, length - 1), new BestEnd(row)),
+                Negamax.Value<EndPickGame, (int, int), int>(new EndPickGame(row), (0, length - 1)));
+        }
+    }
 
     [Fact]
     public void ValueToDepth_DepthZero_IsTheEstimate() =>
@@ -71,5 +88,16 @@ public sealed partial class NegamaxTests
         var losing = pile % (MostPerTurn + 1) == 0;
 
         return losing ? -1 : 1;
+    }
+
+    // What the player to move can win by from a span: the better of its two ends, less what the opponent wins by after it.
+    private sealed class BestEnd(int[] row) : IRecurrence<(int Left, int Right), int>
+    {
+        public int Replay((int Left, int Right) span, IRecurrence<(int Left, int Right), int> rest) =>
+            span.Left > span.Right
+                ? 0
+                : Math.Max(
+                    row[span.Left] - rest.Replay((span.Left + 1, span.Right), rest),
+                    row[span.Right] - rest.Replay((span.Left, span.Right - 1), rest));
     }
 }

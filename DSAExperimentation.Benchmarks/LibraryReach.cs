@@ -42,7 +42,7 @@ internal static class LibraryReach
 
             var references = ReferencesByMethod.GetOrAdd(current, MethodReferences.Of);
 
-            foreach (var type in references.Types.Concat(references.Methods.Select(target => target.DeclaringType)).OfType<Type>())
+            foreach (var type in references.Types.Concat(references.AskedAbout).Concat(references.Methods.Select(target => target.DeclaringType)).OfType<Type>())
             {
                 NoteLibraryTypes(type, reached);
             }

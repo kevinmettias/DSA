@@ -5452,6 +5452,21 @@ What is special is now what is general with one part swapped, wherever the parts
 - **Timing owed.** `BinarySearch` on `SearchRange`, the shared descents and links, `DaryHeap`, `ComposedIndexedHeap`, the melding
   heaps and the caches, each against the code before.
 
+**What makes a special case, read from the compiled code, 2026-12-25.** The 22 records of how two ideas are related were
+backed by one check, that the two sides use a common part. Two unrelated types can use a common part, so that says little.
+
+- **A type parameter with a contract is a place for a part.** Whoever puts a type of its own choice there makes a special case.
+  The Library pages list this for the whole library ("What is made by giving a general computation its parts"), and nobody has
+  to write it down.
+- **Each kind of evidence is counted apart:** somebody wrote the relation down, the sides share a part, one side is built from
+  the other, it chooses a part that the other leaves open, one test runs both, times were kept, a program wrote one side out
+  from the other. None of them stands for another. That two versions agree does not make one a case of the other.
+- **What a test runs is read from the compiled tests**, through its calls, its tables of versions and the classes that fill in
+  an abstract test. A comment that mentions a type does not count, and neither does asking for its name. Five records had no test
+  that ran two of their versions, and have one now.
+- **A type that a program wrote is listed with the type it was written from** (`WrittenOut`), because it calls nothing of it.
+- **Learning is built after the tests now**, because it reads them. A test that does not compile stops the generator.
+
 **The computations, the mechanisms and the mathematics, moved 2026-12-25.** `Algorithms/`, `Mechanisms/` and
 `Domain/Mathematics/` are gone, 1,765 files in one step, because the mathematics of space and the computations over it
 read each other. The library's families are now the seven roots of the tree and `Domain/`. The numbers and what combines

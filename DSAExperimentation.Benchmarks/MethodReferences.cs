@@ -48,6 +48,8 @@ internal static class MethodReferences
         var il = method.GetMethodBody()?.GetILAsByteArray() ?? [];
         var methods = new List<MethodBase>();
         var types = new List<Type>();
+        var asked = new List<Type>();
+        var fields = new List<FieldInfo>();
         var goesBack = false;
         var offset = 0;
 
@@ -59,7 +61,22 @@ internal static class MethodReferences
             if (opCode.OperandType is OperandType.InlineMethod or OperandType.InlineTok or OperandType.InlineType
                 or OperandType.InlineField)
             {
-                Resolve(method, BitConverter.ToInt32(il, offset), (methods, types));
+                switch (Resolve(method, BitConverter.ToInt32(il, offset)))
+                {
+                    case MethodBase target:
+                        methods.Add(target);
+                        break;
+                    case Type type when opCode == OpCodes.Ldtoken:
+                        asked.Add(type);
+                        break;
+                    case Type type:
+                        types.Add(type);
+                        break;
+                    case FieldInfo { DeclaringType: { } owner } field:
+                        types.Add(owner);
+                        fields.Add(field);
+                        break;
+                }
             }
 
             goesBack |= IsBranchBack(opCode.OperandType, il, offset);
@@ -67,7 +84,7 @@ internal static class MethodReferences
         }
 
         return offset == il.Length
-            ? new MethodBodyReferences(methods, types, goesBack)
+            ? new MethodBodyReferences(methods, types, asked, fields, goesBack)
             : throw new InvalidOperationException($"{method.DeclaringType?.Name}.{method.Name}: the last instruction overran the body.");
     }
 
@@ -103,34 +120,27 @@ internal static class MethodReferences
     // generic method whose constraints that context does not meet (StateGraph<string>.NodesOf, reached
     // from Sliding Puzzle's catalog arm) - contributes nothing rather than failing the whole
     // categorisation.
-    private static void Resolve(MethodBase method, int token, (List<MethodBase> Methods, List<Type> Types) into)
+    private static MemberInfo? Resolve(MethodBase method, int token)
     {
         var typeArguments = method.DeclaringType is { IsGenericType: true } owner ? owner.GetGenericArguments() : null;
         var methodArguments = method.IsGenericMethod ? method.GetGenericArguments() : null;
 
         try
         {
-            switch (method.Module.ResolveMember(token, typeArguments, methodArguments))
-            {
-                case MethodBase target:
-                    into.Methods.Add(target);
-                    break;
-                case Type type:
-                    into.Types.Add(type);
-                    break;
-                case FieldInfo { DeclaringType: { } fieldOwner }:
-                    into.Types.Add(fieldOwner);
-                    break;
-            }
+            return method.Module.ResolveMember(token, typeArguments, methodArguments);
         }
         catch (Exception exception) when (exception is ArgumentException or BadImageFormatException or TypeLoadException
             or MemberAccessException or IOException or System.Security.VerificationException)
         {
             // An unresolvable token names nothing this categorisation can use.
+            return null;
         }
     }
 }
 
-// What one method body names: the methods it calls, constructs or takes a delegate to, and the
-// types it mentions directly. It goes back when one of its branches does, which is what a loop compiles to.
-internal readonly record struct MethodBodyReferences(List<MethodBase> Methods, List<Type> Types, bool GoesBack);
+// What one method body names: the methods it calls, constructs or takes a delegate to, the types it
+// uses directly, apart from them the types it only asks about, as typeof does, and the fields it reads
+// or writes, whose owners are among the types. It goes back when one of its branches does, which is
+// what a loop compiles to.
+internal readonly record struct MethodBodyReferences(
+    List<MethodBase> Methods, List<Type> Types, List<Type> AskedAbout, List<FieldInfo> Fields, bool GoesBack);

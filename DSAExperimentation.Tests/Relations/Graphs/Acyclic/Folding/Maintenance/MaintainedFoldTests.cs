@@ -171,6 +171,29 @@ public sealed class MaintainedFoldTests
         }
     }
 
+    // One vertex over a row of leaves is a segment tree over the row, with the vertex's own word in front.
+    [Fact]
+    public void KeepChildTree_AVertexOverItsLeaves_IsTheSegmentTreeOverThem()
+    {
+        var random = new Random(20261225);
+        var graph = new EditableDag();
+        string[] words = [.. Enumerable.Range(0, 11).Select(vertex => $"{(char)('a' + vertex)}")];
+        int[] leaves = [.. words.Select(_ => graph.AddVertex())];
+        var root = graph.AddVertex(leaves);
+        var tree = new BottomUpSegmentTree<string, Concatenation>(words);
+        var fold = new MaintainedFold<string, KeepChildTree<string, Concatenation>, PushInOrder>(graph, new(vertex => vertex == root ? "root " : words[vertex]));
+
+        for (var round = 0; round < 100; round++)
+        {
+            Assert.Equal("root " + tree.Query(0, words.Length - 1), fold.ResultAt(root));
+
+            var renamed = random.Next(words.Length);
+            words[renamed] = $"{(char)('a' + renamed)}{round}";
+            tree.Update(renamed, words[renamed]);
+            fold.Refresh(renamed);
+        }
+    }
+
     // A largest value has no inverse. Taking the largest child away still leaves the right answer.
     [Fact]
     public void KeepChildTree_TheLargestChildGoes_FindsTheNextLargest()

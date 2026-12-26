@@ -1,5 +1,6 @@
 using DSAExperimentation.Benchmarks.StrategySwaps;
 using DSAExperimentation.Learning.Model;
+using DSAExperimentation.Relations.Graphs.Searching;
 using DSAExperimentation.Relations.Graphs.ShortestPaths;
 using DSAExperimentation.Relations.Graphs.Traversal.BreadthFirst;
 using DSAExperimentation.Relations.Graphs.Traversal.DepthFirst;
@@ -22,8 +23,8 @@ internal sealed record FrontierExploration : Concept
 
     // The frontier's shortest-path refinement (ARCHITECTURE 21.4): once edges carry costs, the frontier's
     // key becomes the least accumulated cost (plus a consistent estimate for A*), and a state's first
-    // settlement is final under non-negative weights. The walkers are the general side and the
-    // ShortestPath engine the refined side; ShortestPathHeuristicBenchmarks is the evidence for the
+    // settlement is final under non-negative weights. The walkers and GraphSearch, the loop under
+    // all of them, are the general side and the ShortestPath engine the refined side; ShortestPathHeuristicBenchmarks is the evidence for the
     // Dijkstra and A* configurations of the refined engine.
     public static SpecializationRecord ToShortestPathRelaxation { get; } = new(
         RelationshipEnd.Concept(typeof(FrontierExploration)),
@@ -33,6 +34,7 @@ internal sealed record FrontierExploration : Concept
                 RelationshipEnd.LibraryType(typeof(BreadthFirstTraversal)),
                 RelationshipEnd.LibraryType(typeof(DepthFirstTraversal)),
                 RelationshipEnd.LibraryType(typeof(DepthFirstSearch)),
+                RelationshipEnd.LibraryType(typeof(GraphSearch)),
             ],
             [RelationshipEnd.LibraryType(typeof(ShortestPath))]),
         typeof(ShortestPathHeuristicBenchmarks),

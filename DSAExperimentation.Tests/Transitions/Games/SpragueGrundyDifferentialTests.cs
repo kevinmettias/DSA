@@ -29,6 +29,26 @@ public sealed partial class SpragueGrundyDifferentialTests
         }
     }
 
+    // A game in which both players have the same moves is also a game that one of them wins. The number says which: the
+    // player to move wins exactly where it is not zero.
+    [Fact]
+    public void Number_IsZeroExactlyWhereNegamaxSaysThatThePlayerToMoveLoses()
+    {
+        var random = new Random(20261225);
+
+        for (var trial = 0; trial < TrialCount; trial++)
+        {
+            var edges = RandomDag(random);
+
+            for (var start = 0; start < edges.Length; start++)
+            {
+                var value = Negamax.Value<WinOrLose, int, int>(new WinOrLose(new DagGame(edges)), start);
+
+                Assert.Equal(value, SpragueGrundy.Number(new DagGame(edges), start) == 0 ? -1 : 1);
+            }
+        }
+    }
+
     private static int[][] RandomDag(Random random)
     {
         var edges = new int[random.Next(1, 9)][];
@@ -75,5 +95,17 @@ public sealed partial class SpragueGrundyDifferentialTests
         public int MoveCount(int state) => edges[state].Length;
 
         public int Next(int state, int move) => edges[state][move];
+    }
+
+    // The same game for its result alone: whoever cannot move has lost.
+    private readonly struct WinOrLose(DagGame game) : IAlternatingGame<int, int>
+    {
+        public int MoveCount(int state) => game.MoveCount(state);
+
+        public int Next(int state, int move) => game.Next(state, move);
+
+        public int Gain(int state, int move) => 0;
+
+        public int ValueWhenOver(int state) => -1;
     }
 }
