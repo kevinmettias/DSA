@@ -1,3 +1,5 @@
+using DSAExperimentation.Products.Sequences.Synchronous;
+
 namespace DSAExperimentation.Relations.Graphs.Layout;
 
 /// <summary>Laplacian smoothing of vertex positions over a neighbour graph.</summary>
@@ -24,39 +26,30 @@ public static class LaplacianSmoothing
             throw new ArgumentOutOfRangeException(nameof(lambda), lambda, "Lambda must be in (0, 1].");
         }
 
-        ArgumentOutOfRangeException.ThrowIfNegative(iterations);
-        var current = coordinates.Select(point => (double[])point.Clone()).ToArray();
+        return SynchronousSteps.After<double[], TowardTheNeighbors>(
+            new(neighbors, lambda), [.. coordinates.Select(point => (double[])point.Clone())], iterations);
+    }
 
-        for (var iteration = 0; iteration < iterations; iteration++)
+    private readonly struct TowardTheNeighbors(IReadOnlyList<int[]> neighbors, double lambda) : ISynchronousStep<double[]>
+    {
+        public void Step(ReadOnlySpan<double[]> current, Span<double[]> next)
         {
-            var next = new double[current.Length][];
-
             for (var vertex = 0; vertex < current.Length; vertex++)
             {
-                var adjacent = neighbors[vertex];
-                next[vertex] = (double[])current[vertex].Clone();
+                next[vertex] = [.. current[vertex]];
 
-                if (adjacent.Length == 0)
+                for (var dimension = 0; neighbors[vertex].Length > 0 && dimension < next[vertex].Length; dimension++)
                 {
-                    continue;
-                }
+                    var total = 0.0;
 
-                for (var dimension = 0; dimension < current[vertex].Length; dimension++)
-                {
-                    var average = 0.0;
-                    foreach (var neighbor in adjacent)
+                    foreach (var neighbor in neighbors[vertex])
                     {
-                        average += current[neighbor][dimension];
+                        total += current[neighbor][dimension];
                     }
 
-                    average /= adjacent.Length;
-                    next[vertex][dimension] += lambda * (average - current[vertex][dimension]);
+                    next[vertex][dimension] += lambda * ((total / neighbors[vertex].Length) - current[vertex][dimension]);
                 }
             }
-
-            current = next;
         }
-
-        return current;
     }
 }

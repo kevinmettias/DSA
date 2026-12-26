@@ -1,3 +1,5 @@
+using DSAExperimentation.Products.Sequences.Synchronous;
+
 namespace DSAExperimentation.Domain.Computing.CellularAutomata;
 
 /// <summary>The four Wolfram qualitative behavior classes.</summary>
@@ -18,7 +20,7 @@ public enum WolframClass
 
 /// <summary>An elementary cellular automaton under one of the 256 Wolfram rules.</summary>
 /// <param name="Rule">The rule number from 0 to 255.</param>
-public readonly record struct ElementaryAutomaton(int Rule)
+public readonly record struct ElementaryAutomaton(int Rule) : ISynchronousStep<bool>
 {
     /// <summary>The next cell from the three-cell neighbourhood left, centre, right.</summary>
     /// <param name="left">The left neighbour.</param>
@@ -36,23 +38,22 @@ public readonly record struct ElementaryAutomaton(int Rule)
         return ((Rule >> pattern) & 1) != 0;
     }
 
-    /// <summary>Applies the rule synchronously to a row with fixed false boundary cells.</summary>
-    /// <param name="row">The current row.</param>
-    /// <returns>The next row.</returns>
-    public bool[] Step(bool[] row)
+    /// <summary>Applies the rule to every cell of a row at once. Beyond the ends all cells are dead.</summary>
+    /// <param name="current">The row.</param>
+    /// <param name="next">Receives the next row.</param>
+    public void Step(ReadOnlySpan<bool> current, Span<bool> next)
     {
-        ArgumentNullException.ThrowIfNull(row);
-        var next = new bool[row.Length];
-
-        for (var index = 0; index < row.Length; index++)
+        for (var index = 0; index < current.Length; index++)
         {
-            var left = index > 0 && row[index - 1];
-            var right = index + 1 < row.Length && row[index + 1];
-            next[index] = Next(left, row[index], right);
+            next[index] = Next(index > 0 && current[index - 1], current[index], index + 1 < current.Length && current[index + 1]);
         }
-
-        return next;
     }
+
+    /// <summary>Applies the rule a number of times.</summary>
+    /// <param name="row">The first row. It is left as it is.</param>
+    /// <param name="generations">How many times, zero or more.</param>
+    /// <returns>The last row.</returns>
+    public bool[] After(ReadOnlySpan<bool> row, int generations) => SynchronousSteps.After(this, row, generations);
 
     // Reflecting the row or exchanging the two colours does not change how a rule behaves, so the table lists one rule,
     // the lowest, of each of the 88 families. It is table 2 of Martinez, "A Note on Elementary Cellular Automata

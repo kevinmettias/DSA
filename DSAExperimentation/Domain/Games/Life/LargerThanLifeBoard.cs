@@ -1,3 +1,4 @@
+using DSAExperimentation.Products.Sequences.Synchronous;
 using DSAExperimentation.Relations.Spaces.Lattices;
 
 namespace DSAExperimentation.Domain.Games.Life;
@@ -17,7 +18,7 @@ namespace DSAExperimentation.Domain.Games.Life;
 // automaton's meaning, one generation computed from the last by counting; a running box sum or a
 // bit-parallel count would be a faster strategy held to it.
 /// <summary>A Larger than Life automaton on a bounded or toroidal box of Z^n or grid of triangles, stepped a generation at a time.</summary>
-public sealed class LargerThanLifeBoard
+public sealed class LargerThanLifeBoard : ISynchronousStep<int>
 {
     private readonly LargerThanLifeRule _rule;
     private readonly int[][] _neighbors;
@@ -56,20 +57,20 @@ public sealed class LargerThanLifeBoard
     public int CellCount => _neighbors.Length;
 
     /// <summary>Computes the next generation.</summary>
-    /// <param name="cells">Every cell's state now, numbered as the board numbers them.</param>
+    /// <param name="current">Every cell's state now, numbered as the board numbers them.</param>
     /// <param name="next">Receives every cell's next state; must not overlap the cells.</param>
-    public void Step(ReadOnlySpan<int> cells, Span<int> next)
+    public void Step(ReadOnlySpan<int> current, Span<int> next)
     {
         for (var cell = 0; cell < _neighbors.Length; cell++)
         {
-            var live = _rule.CountsMiddle && LargerThanLifeRule.IsLive(cells[cell]) ? 1 : 0;
+            var live = _rule.CountsMiddle && LargerThanLifeRule.IsLive(current[cell]) ? 1 : 0;
 
             foreach (var neighbor in _neighbors[cell])
             {
-                live += LargerThanLifeRule.IsLive(cells[neighbor]) ? 1 : 0;
+                live += LargerThanLifeRule.IsLive(current[neighbor]) ? 1 : 0;
             }
 
-            next[cell] = _rule.Next(cells[cell], live);
+            next[cell] = _rule.Next(current[cell], live);
         }
     }
 
@@ -77,19 +78,7 @@ public sealed class LargerThanLifeBoard
     /// <param name="cells">Every cell's state now, numbered as the board numbers them.</param>
     /// <param name="generations">How many generations to step.</param>
     /// <returns>A new array of every cell's state then.</returns>
-    public int[] After(ReadOnlySpan<int> cells, int generations)
-    {
-        var current = cells.ToArray();
-        var next = new int[current.Length];
-
-        for (var generation = 0; generation < generations; generation++)
-        {
-            Step(current, next);
-            (current, next) = (next, current);
-        }
-
-        return current;
-    }
+    public int[] After(ReadOnlySpan<int> cells, int generations) => SynchronousSteps.After(this, cells, generations);
 
     // Each cell's neighbors on a box: the cell each of the rule's steps reaches, once per step.
     private static int[][] StepNeighbors(LatticeBox box, LargerThanLifeRule rule)

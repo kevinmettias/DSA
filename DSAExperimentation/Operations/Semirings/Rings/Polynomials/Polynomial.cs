@@ -76,26 +76,8 @@ public readonly struct Polynomial<TField> : IUnivariatePolynomial<TField>, IEqua
     /// <param name="left">One polynomial.</param>
     /// <param name="right">The other polynomial.</param>
     /// <returns>The product.</returns>
-    public static Polynomial<TField> Multiply(Polynomial<TField> left, Polynomial<TField> right)
-    {
-        if (left.Degree < 0 || right.Degree < 0)
-        {
-            return Zero;
-        }
-
-        var product = new long[left._coefficients.Length + right._coefficients.Length - 1];
-
-        for (var first = 0; first < left._coefficients.Length; first++)
-        {
-            for (var second = 0; second < right._coefficients.Length; second++)
-            {
-                var term = TField.Multiply(left._coefficients[first], right._coefficients[second]);
-                product[first + second] = TField.Combine(product[first + second], term);
-            }
-        }
-
-        return FromCoefficients(product);
-    }
+    public static Polynomial<TField> Multiply(Polynomial<TField> left, Polynomial<TField> right) =>
+        FromCoefficients(Convolution.Of<RingSemiring<TField, long>, long>(left._coefficients, right._coefficients));
 
     /// <summary>Negates a polynomial coefficientwise.</summary>
     /// <param name="value">The polynomial.</param>

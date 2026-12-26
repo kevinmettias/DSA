@@ -76,6 +76,7 @@ public sealed partial class LawStrengthTests
         [$"{nameof(SegmentTreeBuild)}.{nameof(SegmentTreeBuild.Fill)}"] = Strength.Rounded,
         [$"{nameof(RepeatedCombination)}.{nameof(RepeatedCombination.Of)}"] = Strength.Rounded,
         [$"{nameof(MatrixProduct)}.{nameof(MatrixProduct.Of)}"] = Strength.Rounded,
+        [$"{nameof(Convolution)}.{nameof(Convolution.Of)}"] = Strength.Rounded,
         [$"{nameof(MarkovChains)}.{nameof(MarkovChains.Step)}"] = Strength.Rounded,
         [$"{nameof(MarkovChains)}.{nameof(MarkovChains.After)}"] = Strength.Rounded,
         [$"{nameof(MarkovChains)}.{nameof(MarkovChains.Stationary)}"] = Strength.Rounded,

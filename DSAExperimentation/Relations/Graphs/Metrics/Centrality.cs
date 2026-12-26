@@ -1,3 +1,4 @@
+using DSAExperimentation.Products.Sequences.Synchronous;
 using DSAExperimentation.Relations.Graphs.Reachability;
 
 namespace DSAExperimentation.Relations.Graphs.Metrics;
@@ -106,45 +107,10 @@ public static class Centrality
         double damping = 0.85,
         int iterations = 50)
     {
-        var rank = Enumerable.Repeat(1.0 / vertexCount, vertexCount).ToArray();
-        var outgoing = new List<int>[vertexCount];
+        var successors = directedEdges.ToLookup(edge => edge.From, edge => edge.To);
+        var walk = new DampedWalk([.. Enumerable.Range(0, vertexCount).Select(vertex => successors[vertex].ToArray())], damping);
 
-        for (var vertex = 0; vertex < vertexCount; vertex++)
-        {
-            outgoing[vertex] = [];
-        }
-
-        foreach (var (from, to) in directedEdges)
-        {
-            outgoing[from].Add(to);
-        }
-
-        for (var iteration = 0; iteration < iterations; iteration++)
-        {
-            var next = Enumerable.Repeat((1.0 - damping) / vertexCount, vertexCount).ToArray();
-
-            for (var from = 0; from < vertexCount; from++)
-            {
-                if (outgoing[from].Count == 0)
-                {
-                    for (var to = 0; to < vertexCount; to++)
-                    {
-                        next[to] += damping * rank[from] / vertexCount;
-                    }
-
-                    continue;
-                }
-
-                foreach (var to in outgoing[from])
-                {
-                    next[to] += damping * rank[from] / outgoing[from].Count;
-                }
-            }
-
-            rank = next;
-        }
-
-        return rank;
+        return SynchronousSteps.After<double, DampedWalk>(walk, [.. Enumerable.Repeat(1.0 / vertexCount, vertexCount)], iterations);
     }
 
     private static int[] ShortestDistances(int vertexCount, IReadOnlyList<(int First, int Second)> edges, int source) =>
@@ -183,5 +149,31 @@ public static class Centrality
         }
 
         return predecessors;
+    }
+
+    // A visitor follows a random edge with the damping as the probability, and otherwise starts again anywhere. Where no edge
+    // leaves, starting again is all that can be done.
+    private readonly struct DampedWalk(int[][] successors, double damping) : ISynchronousStep<double>
+    {
+        public void Step(ReadOnlySpan<double> current, Span<double> next)
+        {
+            next.Clear();
+            var startingAgain = 1.0 - damping;
+
+            for (var from = 0; from < successors.Length; from++)
+            {
+                startingAgain += successors[from].Length == 0 ? damping * current[from] : 0.0;
+
+                foreach (var to in successors[from])
+                {
+                    next[to] += damping * current[from] / successors[from].Length;
+                }
+            }
+
+            foreach (ref var share in next)
+            {
+                share += startingAgain / successors.Length;
+            }
+        }
     }
 }

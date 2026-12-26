@@ -15,7 +15,28 @@ public sealed class ElementaryAutomataTests
         Assert.True(new ElementaryAutomaton(255).Next(false, false, false));
         Assert.True(identity.Next(false, true, false));
         Assert.False(identity.Next(true, false, true));
-        Assert.Equal([false, true, false], identity.Step([false, true, false]));
+        Assert.Equal([false, true, false], identity.After([false, true, false], 1));
+    }
+
+    // From one live cell, rule 90 leaves the odd binomial coefficients alive, which is Sierpinski's triangle.
+    [Fact]
+    public void After_RuleNinety_DrawsPascalsTriangleModuloTwo()
+    {
+        var row = new bool[33];
+        row[16] = true;
+
+        for (var generation = 0; generation <= 16; generation++)
+        {
+            var expected = new bool[33];
+
+            for (var chosen = 0; chosen <= generation; chosen++)
+            {
+                // Kummer: a binomial coefficient is odd when no digit is carried in adding its two parts in binary.
+                expected[16 - generation + (2 * chosen)] = (chosen & (generation - chosen)) == 0;
+            }
+
+            Assert.Equal(expected, new ElementaryAutomaton(90).After(row, generation));
+        }
     }
 
     // Wolfram's classes as Martinez tabulates them for the 88 rules that differ by more than a reflection or an

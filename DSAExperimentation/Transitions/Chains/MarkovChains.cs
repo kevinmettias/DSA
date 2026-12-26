@@ -1,4 +1,5 @@
 using DSAExperimentation.Operations.Semirings;
+using DSAExperimentation.Products.Sequences.Synchronous;
 using DSAExperimentation.Relations.Graphs;
 
 namespace DSAExperimentation.Transitions.Chains;
@@ -16,8 +17,8 @@ namespace DSAExperimentation.Transitions.Chains;
 // only Stationary needs and only Stationary checks.
 //
 // A distribution vector is a finite array of TValue with one entry per state. The caller's vector is
-// never written to: a single step answers in a fresh array, and many steps use two that take turns, so
-// the number of steps does not decide how much is allocated. Many steps need not come close to a
+// never written to: a single step answers in a fresh array, and many steps use two that take turns
+// (SynchronousSteps), so the number of steps does not decide how much is allocated. Many steps need not come close to a
 // distribution that a step leaves alone: a chain that alternates between two states never settles.
 // Stationary solves for that distribution instead, which takes division, so it is for probabilities.
 //
@@ -105,37 +106,13 @@ public static class MarkovChains
         return Iterated<TSemiring, TValue, TEdges, TTransitions>(transitions, initial, steps, initial.Length);
     }
 
-    // The steps themselves, over two arrays that take turns: each step writes into the one it is not
-    // reading, so a hundred steps allocate two vectors and not a hundred. The caller's own vector is
-    // never written to.
     private static TValue[] Iterated<TSemiring, TValue, TEdges, TTransitions>(
         TTransitions transitions, TValue[] initial, int steps, int stateCount)
         where TSemiring : struct, IRoundedSemiring<TValue>
         where TEdges : struct, IEdges<int, TValue>
-        where TTransitions : struct, IWeightedSuccessors<int, TEdges, TValue>
-    {
-        if (initial.Length != stateCount)
-        {
-            throw new ArgumentException("The distribution has one entry per state.", nameof(initial));
-        }
-
-        var current = (TValue[])initial.Clone();
-
-        if (steps == 0)
-        {
-            return current;
-        }
-
-        var other = new TValue[stateCount];
-
-        for (var step = 0; step < steps; step++)
-        {
-            WeightedStep<AlongEdges>.Into<TSemiring, TValue, TEdges, TTransitions>(transitions, current, other);
-            (current, other) = (other, current);
-        }
-
-        return current;
-    }
+        where TTransitions : struct, IWeightedSuccessors<int, TEdges, TValue> => initial.Length == stateCount
+            ? SynchronousSteps.After(new TransitionStep<TSemiring, TValue, TEdges, TTransitions>(transitions), initial, steps)
+            : throw new ArgumentException("The distribution has one entry per state.", nameof(initial));
 
     /// <summary>Finds the one distribution that a step of a chain of probabilities leaves as it is.</summary>
     /// <typeparam name="TSemiring">The semiring of the probabilities, with the usual sum and product.</typeparam>
@@ -290,5 +267,14 @@ public static class MarkovChains
         }
 
         return After<TSemiring, TValue, TEdges, TTransitions>(transitions, initial, steps)[state];
+    }
+
+    private readonly struct TransitionStep<TSemiring, TValue, TEdges, TTransitions>(TTransitions transitions) : ISynchronousStep<TValue>
+        where TSemiring : struct, IRoundedSemiring<TValue>
+        where TEdges : struct, IEdges<int, TValue>
+        where TTransitions : struct, IWeightedSuccessors<int, TEdges, TValue>
+    {
+        public void Step(ReadOnlySpan<TValue> current, Span<TValue> next) =>
+            WeightedStep<AlongEdges>.Into<TSemiring, TValue, TEdges, TTransitions>(transitions, current, next);
     }
 }

@@ -1,6 +1,6 @@
+using System.Numerics;
 using DSAExperimentation.Operations.Semirings;
 using DSAExperimentation.Operations.Semirings.Rings.Polynomials;
-using System.Numerics;
 
 namespace DSAExperimentation.Transitions.LinearSystems;
 
@@ -119,19 +119,8 @@ public sealed class TransferFunction
     private static Complex Polynomial(double[] coefficients, Complex value) =>
         PolynomialRoots.Evaluate(coefficients, coefficients.Length - 1, value);
 
-    private static double[] Multiply(double[] first, double[] second)
-    {
-        var result = new double[first.Length + second.Length - 1];
-        for (var i = 0; i < first.Length; i++)
-        {
-            for (var j = 0; j < second.Length; j++)
-            {
-                result[i + j] += first[i] * second[j];
-            }
-        }
-
-        return result;
-    }
+    private static double[] Multiply(double[] first, double[] second) =>
+        Convolution.Of<FloatingPlusTimes<double>, double>(first, second);
 
     private static double[] Add(double[] first, double[] second)
     {

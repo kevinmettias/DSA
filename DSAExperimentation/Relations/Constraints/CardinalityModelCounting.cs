@@ -1,5 +1,8 @@
 using System.Numerics;
+using DSAExperimentation.Products.Sequences.Scans;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.DisjointSets;
+using Counts = DSAExperimentation.Operations.Semirings.ConvolutionMonoid<
+    DSAExperimentation.Operations.Semirings.PlusTimes<System.Numerics.BigInteger>, System.Numerics.BigInteger>;
 
 namespace DSAExperimentation.Relations.Constraints;
 
@@ -203,46 +206,21 @@ public static class CardinalityModelCounting
         // and a variable's are its part's convolved with every other part's. A free variable has no row.
         private static (BigInteger[] Holding, BigInteger[]?[] HoldingWithTrue) Combine(List<PartCounts> parts, int variableCount)
         {
-            var before = new BigInteger[parts.Count + 1][];
-            var after = new BigInteger[parts.Count + 1][];
-            before[0] = [BigInteger.One];
-            after[parts.Count] = [BigInteger.One];
-
-            for (var part = 0; part < parts.Count; part++)
-            {
-                before[part + 1] = Convolve(before[part], parts[part].Holding);
-                after[parts.Count - part - 1] = Convolve(after[parts.Count - part], parts[parts.Count - part - 1].Holding);
-            }
+            BigInteger[][] holding = [.. parts.Select(part => part.Holding)];
+            var others = new BigInteger[parts.Count][];
+            ExceptSelf.Combine<Counts, BigInteger[]>(holding, others);
 
             var holdingWithTrue = new BigInteger[]?[variableCount];
 
-            for (var part = 0; part < parts.Count; part++)
+            foreach (var (index, part) in parts.Index())
             {
-                var others = Convolve(before[part], after[part + 1]);
-
-                for (var position = 0; position < parts[part].Variables.Length; position++)
+                for (var position = 0; position < part.Variables.Length; position++)
                 {
-                    holdingWithTrue[parts[part].Variables[position]] = Convolve(others, parts[part].HoldingWithTrue(position));
+                    holdingWithTrue[part.Variables[position]] = Counts.Combine(others[index], part.HoldingWithTrue(position));
                 }
             }
 
-            return (before[parts.Count], holdingWithTrue);
-        }
-
-        // The counts of a sum of two independent choices: entry k adds left[i] right[k - i] over i.
-        private static BigInteger[] Convolve(BigInteger[] left, BigInteger[] right)
-        {
-            var sum = new BigInteger[left.Length + right.Length - 1];
-
-            for (var i = 0; i < left.Length; i++)
-            {
-                for (var j = 0; j < right.Length; j++)
-                {
-                    sum[i + j] += left[i] * right[j];
-                }
-            }
-
-            return sum;
+            return (holding.Aggregate(Counts.Identity, Counts.Combine), holdingWithTrue);
         }
     }
 

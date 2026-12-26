@@ -44,21 +44,7 @@ public readonly struct HashedChildren<TValue>
     /// <param name="rank">The child's rank, from 0 below <see cref="Count"/>.</param>
     /// <returns>The child of that rank.</returns>
     /// <exception cref="ArgumentOutOfRangeException"><paramref name="rank"/> is not below the child count.</exception>
-    public TrieNode<HashedChildren<TValue>, TValue> ChildOfRank(int rank)
-    {
-        var index = 0;
-        foreach (var (_, child) in _children.LiveEntries)
-        {
-            if (index == rank)
-            {
-                return child;
-            }
-
-            index++;
-        }
-
-        throw new ArgumentOutOfRangeException(nameof(rank), rank, "The rank must be below the child count.");
-    }
+    public TrieNode<HashedChildren<TValue>, TValue> ChildOfRank(int rank) => _children.ChildOfRank(rank);
 
     /// <inheritdoc/>
     public static HashedChildren<TValue> Empty() => new(new HashMap<char, TrieNode<HashedChildren<TValue>, TValue>>());

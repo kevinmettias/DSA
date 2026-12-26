@@ -10,12 +10,14 @@ namespace DSAExperimentation.Tests.Transformations.LinearMaps.ChainComplexes;
 public sealed class AInfinityTests
 {
     private static readonly StrictAInfinityAlgebra<PrimeField<ModuloSeven>> Exterior =
-        new(default(ExteriorDgAlgebra2<PrimeField<ModuloSeven>>));
+        new(new KoszulComplex<PrimeField<ModuloSeven>>(1, 1));
 
     [Fact]
     public void SatisfiesRelations_ADifferentialGradedAlgebra_HoldsWithOddElementsAndANonzeroDifferential()
     {
         Assert.True(AInfinityLaws.SatisfiesRelations(Exterior, 4));
+        Assert.True(AInfinityLaws.SatisfiesRelations(
+            new StrictAInfinityAlgebra<PrimeField<ModuloSeven>>(new KoszulComplex<PrimeField<ModuloSeven>>(2, 0, 5)), 3));
         Assert.Contains(Enumerable.Range(0, Exterior.Dimension), basis => Exterior.BasisDegree(basis) % 2 != 0);
         Assert.Contains(Enumerable.Range(0, Exterior.Dimension), basis => Exterior.Coefficient(1, [basis], 0) != 0);
     }

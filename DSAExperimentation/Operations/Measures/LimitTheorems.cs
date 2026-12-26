@@ -1,4 +1,6 @@
 using DSAExperimentation.Domain.Computing.Pseudorandom;
+using DSAExperimentation.Operations.Monoids;
+using DSAExperimentation.Operations.Semirings;
 using DSAExperimentation.Values.Numbers;
 
 namespace DSAExperimentation.Operations.Measures;
@@ -190,34 +192,7 @@ public static class LimitTheorems
     private static double[] SumProbabilities(IReadOnlyList<double> law, int samples)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(samples);
-        double[] sum = [1.0];
-
-        for (var bit = int.Log2(samples); bit >= 0; bit--)
-        {
-            sum = Added(sum, sum);
-
-            if ((samples >> bit & 1) == 1)
-            {
-                sum = Added(sum, law);
-            }
-        }
-
-        return sum;
-
-        static double[] Added(double[] left, IReadOnlyList<double> right)
-        {
-            var added = new double[left.Length + right.Count - 1];
-
-            for (var value = 0; value < left.Length; value++)
-            {
-                for (var other = 0; other < right.Count; other++)
-                {
-                    added[value + other] += left[value] * right[other];
-                }
-            }
-
-            return added;
-        }
+        return RepeatedCombination.Of<double[], SumOfDraws>([.. law], samples, [1.0], default);
     }
 
     // Logarithms keep the first terms from underflowing when there are many trials.
@@ -237,5 +212,10 @@ public static class LimitTheorems
         }
 
         return masses;
+    }
+
+    private readonly struct SumOfDraws : IBinaryOperation<double[]>
+    {
+        public double[] Combine(double[] left, double[] right) => Convolution.Of<FloatingPlusTimes<double>, double>(left, right);
     }
 }

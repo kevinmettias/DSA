@@ -5437,6 +5437,14 @@ What is special is now what is general with one part swapped, wherever the parts
 - **Where the algebra stops.** A Clifford algebra multiplies blades with a sign and a square, so its product gives a factor
   beside the thing. `ExtendBilinearly` takes that factor, which is why it is the primitive and not the monoid. `Polynomial`
   stays apart with its coefficients in an array, and is compared with the sums over whole numbers.
+- **Convolution is one step** (`Convolution`), whether it multiplies polynomials, counts models by size, finds the law of a sum of
+  draws or joins two linear systems. As a monoid it can be folded, scanned and raised to a power, so counting models takes the
+  other parts' product from `ExceptSelf`, and the law of n draws is `RepeatedCombination`.
+- **Everything that changes at once is one loop** (`SynchronousSteps`): the Life boards, Markov chains, PageRank and mesh smoothing
+  give it a step. Elementary automata can now run for many generations as well, and a page without links costs PageRank one
+  addition and no longer a pass over all pages.
+- **The exterior algebra on two generators was a table.** `KoszulComplex` takes any list of numbers and uses `CliffordAlgebra`
+  with zero squares, so its homology is known in advance and tested.
 - **What sharing found.** A leaf of the leftist heap had rank 0 and not 1, so a single child could stay on the right. The
   left-leaning tree reddened its root before a removal for no effect.
 - **What stays apart.** `ExpiringSet` knows that every life is of one length, so a plain queue holds them in order. The

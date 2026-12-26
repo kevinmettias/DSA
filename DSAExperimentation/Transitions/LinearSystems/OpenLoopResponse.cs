@@ -1,5 +1,6 @@
 using System.Numerics;
 using DSAExperimentation.Domain.Computing.FloatingPoint;
+using DSAExperimentation.Operations.Semirings;
 using DSAExperimentation.Operations.Semirings.Rings.Polynomials;
 
 namespace DSAExperimentation.Transitions.LinearSystems;
@@ -94,23 +95,9 @@ public static class OpenLoopResponse
 
     // Along the indented contour s turns by half a circle, exactly as s + 1 does along the axis itself, so
     // each pole at the origin can be moved to -1 without changing the count.
-    private static BigInteger[] AwayFromTheOrigin(BigInteger[] denominator, int poles)
-    {
-        var moved = denominator;
-
-        for (var pole = 0; pole < poles; pole++)
-        {
-            BigInteger[] next = [.. moved, BigInteger.Zero];
-            for (var power = 0; power < moved.Length; power++)
-            {
-                next[power + 1] += moved[power];
-            }
-
-            moved = next;
-        }
-
-        return moved;
-    }
+    private static BigInteger[] AwayFromTheOrigin(BigInteger[] denominator, int poles) =>
+        Enumerable.Range(0, poles).Aggregate(
+            denominator, (moved, _) => Convolution.Of<PlusTimes<BigInteger>, BigInteger>(moved, [BigInteger.One, BigInteger.One]));
 
     // 1 + G = p/q turns as p(jw) times the conjugate of q(jw) does, and that is X(w) + jY(w) for two
     // integer polynomials. Y/X is the tangent of the angle: a counterclockwise half-turn takes it once from

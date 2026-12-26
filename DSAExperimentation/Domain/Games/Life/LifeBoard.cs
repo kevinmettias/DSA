@@ -1,4 +1,5 @@
 using System.Collections.Immutable;
+using DSAExperimentation.Products.Sequences.Synchronous;
 using DSAExperimentation.Relations.Spaces.Lattices;
 
 namespace DSAExperimentation.Domain.Games.Life;
@@ -16,7 +17,7 @@ namespace DSAExperimentation.Domain.Games.Life;
 // parallel or memoized, would be strategies held to it.
 /// <summary>A Life-like automaton on a finite board, bounded or toroidal, with any neighborhood of up to eight steps.</summary>
 /// <typeparam name="TRule">The rule, such as <see cref="ConwayLife"/>.</typeparam>
-public readonly struct LifeBoard<TRule>
+public readonly struct LifeBoard<TRule> : ISynchronousStep<bool>
     where TRule : struct, ILifeLikeRule
 {
     private const int MostNeighbors = 8;
@@ -43,9 +44,9 @@ public readonly struct LifeBoard<TRule>
     public GridRegion Region => _region;
 
     /// <summary>Computes the next generation.</summary>
-    /// <param name="cells">This generation, a cell per entry numbered row by row, true for live.</param>
-    /// <param name="next">Where the next generation is written; as long as <paramref name="cells"/>, and not overlapping it.</param>
-    public void Step(ReadOnlySpan<bool> cells, Span<bool> next)
+    /// <param name="current">This generation, a cell per entry numbered row by row, true for live.</param>
+    /// <param name="next">Where the next generation is written; as long as <paramref name="current"/>, and not overlapping it.</param>
+    public void Step(ReadOnlySpan<bool> current, Span<bool> next)
     {
         var neighbors = new List<int>(_neighborhood.Length);
 
@@ -57,10 +58,10 @@ public readonly struct LifeBoard<TRule>
 
             foreach (var neighbor in neighbors)
             {
-                live += cells[neighbor] ? 1 : 0;
+                live += current[neighbor] ? 1 : 0;
             }
 
-            next[cell] = cells[cell] ? LifeLike<TRule>.IsSurvivalCount(live) : LifeLike<TRule>.IsBirthCount(live);
+            next[cell] = current[cell] ? LifeLike<TRule>.IsSurvivalCount(live) : LifeLike<TRule>.IsBirthCount(live);
         }
     }
 
@@ -68,17 +69,5 @@ public readonly struct LifeBoard<TRule>
     /// <param name="cells">The starting generation, numbered row by row; left as it is.</param>
     /// <param name="generations">How many steps to take; zero or more.</param>
     /// <returns>A new array holding the generation reached.</returns>
-    public bool[] After(ReadOnlySpan<bool> cells, int generations)
-    {
-        var current = cells.ToArray();
-        var next = new bool[current.Length];
-
-        for (var generation = 0; generation < generations; generation++)
-        {
-            Step(current, next);
-            (current, next) = (next, current);
-        }
-
-        return current;
-    }
+    public bool[] After(ReadOnlySpan<bool> cells, int generations) => SynchronousSteps.After(this, cells, generations);
 }

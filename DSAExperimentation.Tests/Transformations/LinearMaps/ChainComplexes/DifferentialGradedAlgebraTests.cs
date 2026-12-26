@@ -2,29 +2,47 @@ using System.Numerics;
 using DSAExperimentation.Operations.Semirings.Rings.Residues;
 using DSAExperimentation.Tests.Transformations.LinearMaps.ChainComplexes.Fixtures;
 using DSAExperimentation.Transformations.LinearMaps.ChainComplexes;
+using DSAExperimentation.Transformations.LinearMaps.Elimination;
 using DSAExperimentation.Values.Numbers.Integers;
 
 namespace DSAExperimentation.Tests.Transformations.LinearMaps.ChainComplexes;
 
-// The exterior dg-algebra on two generators over F_7 has d(e1)=d(e2)=1 and d(e1∧e2)=e2-e1,
-// so d^2=0, e1*e2=f and e2*e1=-f. Tor_1(Z/8,Z/12) and Ext^1(Z/8,Z/12) are both Z/4.
 public sealed class DifferentialGradedAlgebraTests
 {
-    private static readonly ExteriorDgAlgebra2<PrimeField<ModuloSeven>> Algebra = new();
-
+    // Two generators with d(e1) = d(e2) = 1, so that d(e1e2) = e2 - e1, and e2e1 = -e1e2.
     [Fact]
-    public void ExteriorDgAlgebra_SatisfiesDifferentialLawAndProduct()
+    public void KoszulComplex_OfTwoOnes_HasTheKnownTables()
     {
-        IDifferentialGradedAlgebra<PrimeField<ModuloSeven>> contract = Algebra;
-        Assert.True(DerivedFunctors.SquaresToZero(contract));
+        IDifferentialGradedAlgebra<PrimeField<ModuloSeven>> complex = new KoszulComplex<PrimeField<ModuloSeven>>(1, 1);
 
-        var e1 = new long[] { 1, 0 };
-        var e2 = new long[] { 0, 1 };
-        var product = Algebra.Multiply(1, e1, 1, e2);
-        var reverse = Algebra.Multiply(1, e2, 1, e1);
+        Assert.True(DerivedFunctors.SquaresToZero(complex));
+        Assert.Equal((3, 1, 2, 1), (complex.DegreeCount, complex.RankAt(0), complex.RankAt(1), complex.RankAt(2)));
+        Assert.Empty(complex.BoundaryAt(0));
+        Assert.Equal([[1, 1]], complex.BoundaryAt(1));
+        Assert.Equal([[6], [1]], complex.BoundaryAt(2));
+        Assert.Equal([1L], complex.Multiply(1, [1, 0], 1, [0, 1]));
+        Assert.Equal([6L], complex.Multiply(1, [0, 1], 1, [1, 0]));
+        Assert.Empty(complex.Multiply(1, [1, 0], 2, [1]));
+        Assert.Throws<ArgumentOutOfRangeException>(() => complex.RankAt(3));
+        Assert.Throws<ArgumentOutOfRangeException>(() => complex.Multiply(1, [1], 1, [1, 0]));
+    }
 
-        Assert.Equal([1L], product);
-        Assert.Equal([6L], reverse);
+    // Over a field one number that is not 0 leaves no homology. When all are 0, every set of generators is a class.
+    [Theory]
+    [InlineData(new long[] { 0, 3, 0, 5 }, new[] { 0, 0, 0, 0, 0 })]
+    [InlineData(new long[] { 0, 0, 0, 6 }, new[] { 0, 0, 0, 0, 0 })]
+    [InlineData(new long[] { 0, 0, 0, 0 }, new[] { 1, 4, 6, 4, 1 })]
+    [InlineData(new long[] { }, new[] { 1 })]
+    public void KoszulComplex_HasNoHomologyUnlessAllNumbersAreZero(long[] values, int[] expected)
+    {
+        var complex = new KoszulComplex<PrimeField<ModuloSeven>>(values);
+
+        Assert.True(DerivedFunctors.SquaresToZero(complex));
+        Assert.Equal(expected, Enumerable.Range(0, complex.DegreeCount).Select(degree => complex.RankAt(degree) - Rank(degree) - Rank(degree + 1)));
+
+        int Rank(int degree) => degree < 1 || degree >= complex.DegreeCount
+            ? 0
+            : FieldElimination<long, PrimeField<ModuloSeven>>.Rank(complex.BoundaryAt(degree));
     }
 
     [Fact]

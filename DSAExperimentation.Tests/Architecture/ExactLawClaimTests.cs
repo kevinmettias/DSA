@@ -33,6 +33,7 @@ public sealed class ExactLawClaimTests
     private static readonly Type[] TakeTheirLaws =
     [
         typeof(CommutativeMonoidAlgebra<,,,>),
+        typeof(ConvolutionMonoid<,>),
         typeof(DirectProduct<,,,>),
         typeof(FieldArithmetic<,>),
         typeof(Fraction<,>),
@@ -78,8 +79,8 @@ public sealed class ExactLawClaimTests
     private static IEnumerable<Type> LibraryTypes() =>
         typeof(ISemigroup<>).Assembly.GetTypes().Where(type => type is { IsInterface: false, IsAbstract: false } && ClaimsOver(type).Any());
 
-    // The element types of the exact claims a type makes.
-    private static IEnumerable<Type> ClaimsOver(Type type) => type.GetInterfaces()
+    // The element types of the exact claims a type makes. A contract claims what it says itself.
+    private static IEnumerable<Type> ClaimsOver(Type type) => type.GetInterfaces().Append(type)
         .Where(contract => contract.IsGenericType && Heads.Contains(contract.GetGenericTypeDefinition()))
         .Select(contract => contract.GetGenericArguments()[0]);
 
