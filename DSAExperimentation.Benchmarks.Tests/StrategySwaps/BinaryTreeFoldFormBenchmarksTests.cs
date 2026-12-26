@@ -49,6 +49,8 @@ public sealed partial class BinaryTreeFoldFormBenchmarksTests
         harness.IncrementalCombination,
         harness.BinaryFoldOverSlots,
         harness.HandFusedProduct,
+        harness.WrittenOutForTwoSlots,
+        harness.WrittenOutInFull,
     ];
 
     private static BinaryTreeFoldFormBenchmarks BuildHarness(BinaryTreeShape shape, int nodeCount)

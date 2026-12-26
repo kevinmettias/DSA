@@ -90,7 +90,7 @@ if (args is [LibraryCommand])
 
 if (args is [SpecializeCommand])
 {
-    var sources = FixedTransformSources.Render();
+    var sources = SpecializedSources.Render();
 
     ConceptPages.Write(Repository.Root(), sources);
     Console.WriteLine($"Wrote {string.Join(", ", sources.Select(source => source.RelativePath))}.");

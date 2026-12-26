@@ -5558,6 +5558,32 @@ From the owner's discussion of 2026-12-25 about recursive strategies, refined wh
   is a tree fold over slots (`SlotTreeFold`), a suffix tree starts as a plain trie (`SuffixTrie`), and backward induction
   is a deeper and deeper search (`IterativeDeepening`). The dedicated versions stay, because they are faster, and tests
   hold them against the derivation. Two guards refuse a new pair that shares nothing or is not compared.
+- **A special program is worked out from the general one, and both stay.** From the discussion's part on deriving programs
+  (2026-12-25, evening): composing and generating are two ways to the same strategy, and either can stand in the other.
+
+  Done 2026-12-25 for folds. The library's own general fold is run at a vertex about which nothing is known. Whether a
+  place is taken is a question, and the fold is run once for each way the answers can fall (`OracleDecisionTree`). What it
+  gives is a formula, and a question goes when a law of the algebra makes both of its answers one formula. The generator
+  tries the laws from the weakest up and names the one it needed. So `FoldRecurrence` becomes `TwoSlotFoldRecurrence`
+  (two places, any algebra), `BinaryPathSum` (any semiring) and `WrittenOutPathSums`, which are the programs a person
+  writes for size, height, nearest leaf, diameter and greatest path sum. Those five are one sum over paths in different
+  semirings, and LeetCode 104, 111, 124 and 543 each hold it composed and written out beside the version by hand. The steps
+  are on a generated page, [folds of a binary tree](DSAExperimentation.Learning/Generated/Derivations/BinaryTreeFolds.md).
+
+  Where this differs from the discussion: its generator holds templates of the algorithm, and this one holds none. Its two
+  contracts, step and plan, are one here (`IRecurrence`), because an evaluator is itself a recurrence; `LayeredRecurrence`
+  puts any mix of general, written-out and remembering ones on top of each other, and tests try every mix three deep.
+
+  Next, in this order:
+  - *Stretches with a given sum.* LeetCode 325, 437, 523, 525, 560, 930, 974 and 1248 are one search: a running total in a
+    group, and a table of the totals met before. They differ in the group, in what the table keeps (how often, or where
+    first) and in whether the way runs along a line or down a tree, where the table takes back what a branch has added.
+  - *The same generator for programs of a fixed size:* comparison sorts of a given length, small matrices, heaps of a given
+    arity, and a table of a recurrence that keeps only the rows it still needs.
+  - *A theorem as a strategy.* The number of ways down from the root of a whole tree is its number of vertices. A tree that
+    knows its count answers without a walk, and it can only be asked where the type says that it is a whole tree.
+  - *One part of a result kept aside.* The interview form of 124 and 543 keeps the best path in a variable outside the
+    recursion. That is a step from the pair, and it is allowed because keeping the greatest does not depend on the order.
 - **A result follows a change of its input.** The original computation stays the definition. What keeps its result up to
   date is a strategy that can be exchanged, checked against the original and valued by measurement.
 

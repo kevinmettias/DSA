@@ -48,6 +48,27 @@ internal static class FoldComplexity
                 new("FoldStack, the open nodes' child results", "O(h)"),
             ]),
         new(
+            typeof(MaximumDepthOfBinaryTreeSolution),
+            nameof(MaximumDepthOfBinaryTreeSolution.MaxDepthByPathSum),
+            "O(n)",
+            ComplexityBound.WorstCase,
+            "O(h)",
+            [Nodes, Height],
+            [BinaryTree, ConstantCombine, RecursionDepth],
+            [
+                new("TreeFold over the sum of paths, one Combine per node", "O(n)"),
+                new("FoldStack, the open nodes' child results", "O(h)"),
+            ]),
+        new(
+            typeof(MaximumDepthOfBinaryTreeSolution),
+            nameof(MaximumDepthOfBinaryTreeSolution.MaxDepthByWrittenOutPathSum),
+            "O(n)",
+            ComplexityBound.WorstCase,
+            "O(h)",
+            [Nodes, Height],
+            [BinaryTree, ConstantCombine, RecursionDepth],
+            [new("the sum of paths written out for two places, one visit per node", "O(n)")]),
+        new(
             typeof(MinimumDepthOfBinaryTreeSolution),
             nameof(MinimumDepthOfBinaryTreeSolution.MinDepthByBreadthFirstReduce),
             "O(m)",
@@ -68,6 +89,27 @@ internal static class FoldComplexity
             [Nodes, Height],
             [BinaryTree, RecursionDepth],
             [new("one recursive visit per node, a one-child node descending into its child alone", "O(n)")]),
+        new(
+            typeof(MinimumDepthOfBinaryTreeSolution),
+            nameof(MinimumDepthOfBinaryTreeSolution.MinDepthByPathSum),
+            "O(n)",
+            ComplexityBound.WorstCase,
+            "O(h)",
+            [Nodes, Height],
+            [BinaryTree, ConstantCombine, RecursionDepth],
+            [
+                new("TreeFold over the sum of paths, one Combine per node", "O(n)"),
+                new("FoldStack, the open nodes' child results", "O(h)"),
+            ]),
+        new(
+            typeof(MinimumDepthOfBinaryTreeSolution),
+            nameof(MinimumDepthOfBinaryTreeSolution.MinDepthByWrittenOutPathSum),
+            "O(n)",
+            ComplexityBound.WorstCase,
+            "O(h)",
+            [Nodes, Height],
+            [BinaryTree, ConstantCombine, RecursionDepth],
+            [new("the sum of paths written out for two places, one visit per node", "O(n)")]),
         new(
             typeof(BalancedBinaryTreeSolution),
             nameof(BalancedBinaryTreeSolution.IsBalancedByTopDownHeightCheck),
@@ -125,6 +167,27 @@ internal static class FoldComplexity
                 new("FoldStack, the open nodes' child results", "O(h)"),
             ]),
         new(
+            typeof(DiameterOfBinaryTreeSolution),
+            nameof(DiameterOfBinaryTreeSolution.DiameterByPathSum),
+            "O(n)",
+            ComplexityBound.WorstCase,
+            "O(h)",
+            [Nodes, Height],
+            [BinaryTree, ConstantCombine, RecursionDepth],
+            [
+                new("TreeFold over the sum of paths, one Combine per node", "O(n)"),
+                new("FoldStack, the open nodes' child results", "O(h)"),
+            ]),
+        new(
+            typeof(DiameterOfBinaryTreeSolution),
+            nameof(DiameterOfBinaryTreeSolution.DiameterByWrittenOutPathSum),
+            "O(n)",
+            ComplexityBound.WorstCase,
+            "O(h)",
+            [Nodes, Height],
+            [BinaryTree, ConstantCombine, RecursionDepth],
+            [new("the sum of paths written out for two places, one visit per node", "O(n)")]),
+        new(
             typeof(BinaryTreeMaximumPathSumSolution),
             nameof(BinaryTreeMaximumPathSumSolution.MaxPathSumByGainRecursion),
             "O(n)",
@@ -145,5 +208,14 @@ internal static class FoldComplexity
                 new("TreeFold over the binary topology, one Combine per node producing the product report", "O(n)"),
                 new("FoldStack, the open nodes' child results", "O(h)"),
             ]),
+        new(
+            typeof(BinaryTreeMaximumPathSumSolution),
+            nameof(BinaryTreeMaximumPathSumSolution.MaxPathSumByWrittenOutPathSum),
+            "O(n)",
+            ComplexityBound.WorstCase,
+            "O(h)",
+            [Nodes, Height],
+            [BinaryTree, ConstantCombine, RecursionDepth, "node values fit an int, and so does every path sum, as the statement's bounds give"],
+            [new("the sum of paths written out for two places, one visit per node", "O(n)")]),
     ];
 }

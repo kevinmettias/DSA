@@ -41,4 +41,10 @@ public class DiameterOfBinaryTreeBenchmarks
 
     [Benchmark]
     public int TreeMetricsDiameter() => DiameterOfBinaryTreeSolution.DiameterByTreeMetricsFold(_root);
+
+    [Benchmark]
+    public int PathSum() => DiameterOfBinaryTreeSolution.DiameterByPathSum(_root);
+
+    [Benchmark]
+    public int WrittenOutPathSum() => DiameterOfBinaryTreeSolution.DiameterByWrittenOutPathSum(_root);
 }

@@ -1,3 +1,6 @@
+using DSAExperimentation.Recursion.Recurrences;
+using DSAExperimentation.Relations.Graphs.Acyclic.Folding;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Folding;
 using DSAExperimentation.Transformations.LinearMaps.Fourier;
 
 namespace DSAExperimentation.Learning.Specializations;
@@ -13,5 +16,7 @@ internal static class WrittenOut
     [
         (typeof(EightPointTransform<,>), typeof(SplitTransform<,,,>)),
         (typeof(SixteenPointTransform<,>), typeof(SplitTransform<,,,>)),
+        (typeof(TwoSlotFoldRecurrence<,,,,>), typeof(FoldRecurrence<,,,,>)),
+        (typeof(BinaryPathSum), typeof(FoldRecurrence<,,,,>)),
     ];
 }

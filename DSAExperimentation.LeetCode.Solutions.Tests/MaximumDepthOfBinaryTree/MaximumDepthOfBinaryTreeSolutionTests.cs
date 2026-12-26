@@ -25,4 +25,14 @@ public sealed partial class MaximumDepthOfBinaryTreeSolutionTests
     [MemberData(nameof(Examples))]
     public void MaxDepthByTreeMetrics_LeetCodeExamples_ReturnsHeight(int?[] values, int expected) =>
         Assert.Equal(expected, MaximumDepthOfBinaryTreeSolution.MaxDepthByTreeMetrics(LeetCodeWireFormat.ToBinaryTree(values)));
+
+    [Theory]
+    [MemberData(nameof(Examples))]
+    public void MaxDepthByPathSum_LeetCodeExamples_ReturnsHeight(int?[] values, int expected) =>
+        Assert.Equal(expected, MaximumDepthOfBinaryTreeSolution.MaxDepthByPathSum(LeetCodeWireFormat.ToBinaryTree(values)));
+
+    [Theory]
+    [MemberData(nameof(Examples))]
+    public void MaxDepthByWrittenOutPathSum_LeetCodeExamples_ReturnsHeight(int?[] values, int expected) =>
+        Assert.Equal(expected, MaximumDepthOfBinaryTreeSolution.MaxDepthByWrittenOutPathSum(LeetCodeWireFormat.ToBinaryTree(values)));
 }

@@ -1,4 +1,8 @@
+using DSAExperimentation.Operations.Semirings;
+using DSAExperimentation.Relations.Graphs.Acyclic.Folding.PathSums;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Folding;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Folding;
 using DSAExperimentation.Relations.Graphs.Reducing;
 
 namespace DSAExperimentation.LeetCode.Solutions.MinimumDepthOfBinaryTree;
@@ -8,11 +12,15 @@ namespace DSAExperimentation.LeetCode.Solutions.MinimumDepthOfBinaryTree;
 // as a leaf, so the walk cannot just take the min of both children's depths - a
 // missing side must defer to whichever side is actually present.
 //
-// Two strategies sit here. MinDepthByRecursion is the natural recursive walk, but
+// Four strategies sit here. MinDepthByRecursion is the natural recursive walk, but
 // its single-child rule means it may descend the long side of such a node before
 // finding the shallow leaf. MinDepthByBreadthFirstReduce is level-order - this repo's
 // Reduce in BreadthFirstReduceOrder - so it stops the moment a leaf first surfaces and
-// never visits a level below it.
+// never visits a level below it. MinDepthByPathSum is the sum over the paths that end at
+// a leaf, where adding two paths keeps the shorter: the sum that gives 104's depth and
+// 543's diameter, with minimum in the place of maximum. The single-child rule needs no
+// thought there, because a missing child is no path at all, and that is the zero of the
+// addition. MinDepthByWrittenOutPathSum is that sum written out for two places.
 // Pre-migration the test's private helper and both of the benchmark's [Benchmark]
 // arms (RecursiveMinDepth, BinaryTreeNodeMinDepth) all called the identical
 // recursive walk under different names; only the recursion predates this pair.
@@ -47,6 +55,24 @@ internal static class MinimumDepthOfBinaryTreeSolution
 
         public static bool IsDone(int state) => state > 0;
     }
+
+    // The general sum over the paths down to a leaf, over any tree.
+    [StrategyRoles(StrategyRole.Composed)]
+    public static int MinDepthByPathSum(BinaryTreeNode<int>? root) =>
+        root is null
+            ? 0
+            : TreeFold.Fold<
+                BinaryTreeNode<int>, BinaryTreeTopology<int>, BinaryTreeChildren<int>,
+                LeafPathSumAlgebra<BinaryTreeNode<int>, MinPlus<int>, int, EqualWeight<BinaryTreeNode<int>, int>>, int>(root, new(new(1)));
+
+    // The same sum, written out by a program for a vertex with two places.
+    [StrategyRoles(StrategyRole.Specialized)]
+    public static int MinDepthByWrittenOutPathSum(BinaryTreeNode<int>? root) =>
+        root is null
+            ? 0
+            : BinaryPathSum.ToLeaves<
+                BinaryTreeSlotsSource<int>, BinaryTreeNode<int>, BinaryTreeSlots<int>, MinPlus<int>, int, EqualWeight<BinaryTreeNode<int>, int>>(
+                default, root, new(1));
 
     [StrategyRoles(StrategyRole.Interview)]
     public static int MinDepthByRecursion(BinaryTreeNode<int>? node)

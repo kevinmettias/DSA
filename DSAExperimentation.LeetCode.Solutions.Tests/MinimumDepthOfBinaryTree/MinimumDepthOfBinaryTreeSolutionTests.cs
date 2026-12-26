@@ -43,4 +43,14 @@ public sealed partial class MinimumDepthOfBinaryTreeSolutionTests
 
         Assert.Equal(expectedDepth, depth);
     }
+
+    [Theory]
+    [MemberData(nameof(Examples))]
+    public void MinDepthByPathSum_Examples_ReturnsShortestLeafDepth(int?[] values, int expectedDepth) =>
+        Assert.Equal(expectedDepth, MinimumDepthOfBinaryTreeSolution.MinDepthByPathSum(LeetCodeWireFormat.ToBinaryTree(values)));
+
+    [Theory]
+    [MemberData(nameof(Examples))]
+    public void MinDepthByWrittenOutPathSum_Examples_ReturnsShortestLeafDepth(int?[] values, int expectedDepth) =>
+        Assert.Equal(expectedDepth, MinimumDepthOfBinaryTreeSolution.MinDepthByWrittenOutPathSum(LeetCodeWireFormat.ToBinaryTree(values)));
 }

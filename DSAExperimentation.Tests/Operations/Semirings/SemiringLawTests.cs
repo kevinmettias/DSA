@@ -124,6 +124,25 @@ public sealed class SemiringLawTests
         Assert.Equal(nearMaximum, CheckedMinPlus<int>.Multiply(nearMaximum, CheckedMinPlus<int>.Multiply(10, -10)));
     }
 
+    // The longest paths. A sum below the minimum is "no way", as one past the maximum is in MinPlus; a sum above the maximum
+    // is the best way there is, and cannot be called none.
+    [Fact]
+    public void MaxPlus_SatisfiesTheLaws_WhereEverySumFits()
+    {
+        AssertLaws<MaxPlus<int>, int>([int.MinValue, -1000, -7, 0, 3, 1000]);
+        AssertLaws<MaxPlus<long>, long>([long.MinValue, -1_000_000_000_000, 0, 1_000_000_000_000]);
+        AssertLaws<MaxPlus<int>, int>([int.MinValue, int.MinValue + 1, -1_500_000_000, -1, 0]);
+    }
+
+    [Fact]
+    public void MaxPlus_Multiply_TellsTheTwoEndsOfTheTypeApart()
+    {
+        Assert.Equal(MaxPlus<int>.Zero, MaxPlus<int>.Multiply(int.MinValue + 1, -10));
+        Assert.Equal(MaxPlus<int>.Zero, MaxPlus<int>.Multiply(MaxPlus<int>.Zero, 5));
+        Assert.Equal(MaxPlus<int>.Zero, MaxPlus<int>.Multiply(5, MaxPlus<int>.Zero));
+        Assert.Throws<OverflowException>(() => MaxPlus<int>.Multiply(int.MaxValue - 1, 10));
+    }
+
     // The floating realization over values whose every sum is exact (integers and dyadic fractions),
     // negative ones among them, with its infinite zero.
     [Fact]

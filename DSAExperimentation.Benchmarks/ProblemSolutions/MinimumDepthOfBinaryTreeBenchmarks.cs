@@ -4,7 +4,7 @@ using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary;
 
 namespace DSAExperimentation.Benchmarks.ProblemSolutions;
 
-// Harness only: both arms are MinimumDepthOfBinaryTreeSolution's, the same methods
+// Harness only: all arms are MinimumDepthOfBinaryTreeSolution's, the same methods
 // MinimumDepthOfBinaryTreeSolutionTests proves correct. The pre-migration version carried
 // two [Benchmark] methods (RecursiveMinDepth, BinaryTreeNodeMinDepth) that both
 // called the exact same private recursive walk - one strategy measured twice, not
@@ -38,4 +38,10 @@ public class MinimumDepthOfBinaryTreeBenchmarks
 
     [Benchmark]
     public int BreadthFirstReduce() => MinimumDepthOfBinaryTreeSolution.MinDepthByBreadthFirstReduce(_root);
+
+    [Benchmark]
+    public int PathSum() => MinimumDepthOfBinaryTreeSolution.MinDepthByPathSum(_root);
+
+    [Benchmark]
+    public int WrittenOutPathSum() => MinimumDepthOfBinaryTreeSolution.MinDepthByWrittenOutPathSum(_root);
 }

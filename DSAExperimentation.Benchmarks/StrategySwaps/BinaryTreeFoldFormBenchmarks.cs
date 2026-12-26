@@ -5,10 +5,11 @@ using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary;
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
 
 // D10's specialization-frontier experiment (§21.2, P3.3-W1b): the height-and-size product fold run
-// five ways over the same dedicated tree, the product algebra and its laws held constant and only the
+// eight ways over the same dedicated tree, the product algebra and its laws held constant and only the
 // form changing - today's materialized projections (TreeMetrics' ZipFoldAlgebra, two arrays per node),
 // projected child views read in place, incremental combination, a binary fold over P2.4's slots that
-// combines two child results directly, and a hand-fused product algebra. The four span-based forms run
+// combines two child results directly, a hand-fused product algebra, and the general fold written out by a
+// program, once for two places and once in full. The four span-based forms run
 // on the one engine, TreeFold over BinaryTreeTopology; the binary form needs no span, so it is its own
 // slot recursion. The hand-written recursion over the node's fields is the reference and the baseline.
 // The tree is built in the setup, outside the timed region; the shapes and sizes are

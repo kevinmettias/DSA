@@ -3,6 +3,7 @@ using System.Text;
 using DSAExperimentation.Learning.Index;
 using DSAExperimentation.Learning.Library;
 using DSAExperimentation.Learning.Model;
+using DSAExperimentation.Learning.Specializations;
 
 namespace DSAExperimentation.Learning.Pages;
 
@@ -95,6 +96,9 @@ internal static class ConceptPages
             .Append(LearningConstants.LineFeed);
         text.Append("What each type of the library is built from and what can take its place: [the library](")
             .Append(LibraryPages.LinkFromGeneratedRoot).Append(").")
+            .Append(LearningConstants.LineFeed);
+        text.Append("How a program that one writes by hand follows from the general one: [folds of a binary tree](")
+            .Append(BinaryFoldPage.LinkFromGeneratedRoot).Append(").")
             .Append(LearningConstants.LineFeed);
         text.Append("Repository-wide documentation navigation: [DOCUMENTS.md](../../DOCUMENTS.md).")
             .Append(LearningConstants.LineFeed).Append(LearningConstants.LineFeed);

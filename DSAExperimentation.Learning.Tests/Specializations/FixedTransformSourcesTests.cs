@@ -5,16 +5,6 @@ namespace DSAExperimentation.Learning.Tests.Specializations;
 
 public sealed class FixedTransformSourcesTests
 {
-    [Fact]
-    public void WrittenTransforms_AreWhatTheGeneralOneDoes()
-    {
-        var stale = FixedTransformSources.Render()
-            .Where(source => File.ReadAllText(Path.Combine(TestRepository.Root(), source.RelativePath)).ReplaceLineEndings("\n") != source.Content.ReplaceLineEndings("\n"))
-            .Select(source => source.RelativePath);
-
-        Assert.True(!stale.Any(), $"Stale: {string.Join(", ", stale)}. Refresh them with `{FixedTransformSources.RefreshCommand}`.");
-    }
-
     // n · log n sums and differences. Of the n/2 · log n products, those by 1 are gone: one for each line that is joined.
     [Theory]
     [InlineData(2, 2, 0)]

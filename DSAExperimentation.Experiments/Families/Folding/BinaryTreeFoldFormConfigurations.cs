@@ -1,14 +1,16 @@
 using DSAExperimentation.Experiments.Declarations;
+using DSAExperimentation.Recursion.Recurrences;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Folding;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Metrics;
 
 namespace DSAExperimentation.Experiments.Families.Folding;
 
-// The binary-tree fold-form strategies (program S; phase 5, P3.3-W1b): the height-and-size product fold run six
+// The binary-tree fold-form strategies (program S; phase 5, P3.3-W1b): the height-and-size product fold run eight
 // ways over the same dedicated tree, the product algebra and its laws held constant and only the form changing. The
 // hand-written recursion is the reference and the baseline; the five engine forms cover materialized projections,
-// projected child views, incremental combination, a binary fold over the slots and a hand-fused product. The
+// projected child views, incremental combination, a binary fold over the slots and a hand-fused product. Two more are
+// written by a program from the general fold: one with the shape fixed, and one with every choice made. The
 // experiment has no generic contract suite of its own; its harness tests hold the forms to the reference, so its
 // configurations are admitted to the benchmark alone.
 /// <summary>The binary-tree fold-form family's configurations and their static fold entry points.</summary>
@@ -58,6 +60,16 @@ public static class BinaryTreeFoldFormConfigurations
     /// <returns>The form value.</returns>
     [Configuration("HandFusedProduct", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Admitted, Benchmarked = true, Reason = NoLawSuite)]
     public static HandFusedProductStrategy HandFusedProduct() => default;
+
+    /// <summary>The general fold written out for two places, with the algebra still handed in.</summary>
+    /// <returns>The form value.</returns>
+    [Configuration("WrittenOutForTwoSlots", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Admitted, Benchmarked = true, Reason = NoLawSuite)]
+    public static WrittenOutForTwoSlotsStrategy WrittenOutForTwoSlots() => default;
+
+    /// <summary>The general fold written out with every choice made.</summary>
+    /// <returns>The form value.</returns>
+    [Configuration("WrittenOutInFull", Rung.FullySpecialized, ConfigurationRole.Dedicated, ConfigurationStatus.Admitted, Benchmarked = true, Reason = NoLawSuite)]
+    public static WrittenOutInFullStrategy WrittenOutInFull() => default;
 
     /// <summary>The hand-written recursion strategy.</summary>
     public readonly struct HandWrittenRecursionStrategy : IBinaryTreeFoldFormStrategy<HandWrittenRecursionStrategy>
@@ -115,5 +127,27 @@ public static class BinaryTreeFoldFormConfigurations
             TreeFold.Fold<
                 BinaryTreeNode<int>, BinaryTreeTopology<int>, BinaryTreeChildren<int>,
                 BinaryTreeFoldForms.FusedHeightAndSizeAlgebra<BinaryTreeNode<int>>, (int Height, int Size)>(root);
+    }
+
+    /// <summary>The strategy that is written out for two places.</summary>
+    public readonly struct WrittenOutForTwoSlotsStrategy : IBinaryTreeFoldFormStrategy<WrittenOutForTwoSlotsStrategy>
+    {
+        /// <inheritdoc/>
+        public static (int Height, int Size) Fold(WrittenOutForTwoSlotsStrategy strategy, BinaryTreeNode<int> root)
+        {
+            var recurrence = new TwoSlotFoldRecurrence<
+                BinaryTreeSlotsSource<int>, BinaryTreeNode<int>, BinaryTreeSlots<int>,
+                BinaryTreeFoldForms.FusedHeightAndSizeAlgebra<BinaryTreeNode<int>>, (int Height, int Size)>(default, default);
+
+            return recurrence.Replay(root, recurrence);
+        }
+    }
+
+    /// <summary>The strategy that is written out in full.</summary>
+    public readonly struct WrittenOutInFullStrategy : IBinaryTreeFoldFormStrategy<WrittenOutInFullStrategy>
+    {
+        /// <inheritdoc/>
+        public static (int Height, int Size) Fold(WrittenOutInFullStrategy strategy, BinaryTreeNode<int> root) =>
+            WrittenOutPathSums.HeightAndSize(root);
     }
 }

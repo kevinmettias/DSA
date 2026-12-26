@@ -1,6 +1,9 @@
+using DSAExperimentation.Operations.Semirings;
+using DSAExperimentation.Relations.Graphs.Acyclic.Folding.PathSums;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Folding;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Folding;
-using DSAExperimentation.Relations.Graphs.Folding;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Metrics;
 
 namespace DSAExperimentation.LeetCode.Solutions.BinaryTreeMaximumPathSum;
 
@@ -8,13 +11,14 @@ namespace DSAExperimentation.LeetCode.Solutions.BinaryTreeMaximumPathSum;
 // downward-then-upward path through the tree - not necessarily through the
 // root, and not necessarily ending at a leaf on either side.
 //
-// Two strategies show an implementation choice beside a mathematical
-// representation. The interview strategy carries a `ref best` accumulator
-// beside the recursion; that avoids widening the return type but is not
-// required. The product-fold strategy generalizes the algebra's report to
-// (BestDownwardGain, BestPathAnywhere), making maximum path sum a pure product
-// fold on TreeFold with no external mutable state - the same shape diameter
-// uses for (height, best path).
+// The interview strategy carries a `ref best` accumulator beside the recursion;
+// that avoids widening the return type but is not required. The product fold
+// reports two sums instead of one, over the paths down from a vertex and over the
+// paths anywhere below it, and needs no state outside. It is this repo's general
+// sum over paths: adding two paths keeps the greater, and a vertex counts with its
+// value. With every value one it counts the vertices on 543's diameter. The last one is that sum
+// written out for two places; the program that wrote it found `Math.Max(0, ...)` by
+// itself, as the law that a path may also end here.
 [LeetCodeQuestion("binary-tree-maximum-path-sum", LeetCodeAnswerOrder.AsWritten)]
 internal static class BinaryTreeMaximumPathSumSolution
 {
@@ -30,11 +34,16 @@ internal static class BinaryTreeMaximumPathSumSolution
     [StrategyRoles(StrategyRole.Composed)]
     public static int MaxPathSumByProductFold(BinaryTreeNode<int>? root) =>
         TreeFold.Fold<
-            BinaryTreeNode<int>,
-            BinaryTreeTopology<int>,
-            BinaryTreeChildren<int>,
-            ProductGainAlgebra,
-            (int DownwardGain, int BestPathAnywhere)>(root).BestPathAnywhere;
+            BinaryTreeNode<int>, BinaryTreeTopology<int>, BinaryTreeChildren<int>,
+            PathSumAlgebra<BinaryTreeNode<int>, MaxPlus<int>, int, NodeValue>, PathSums<int>>(root, default).Anywhere;
+
+    [StrategyRoles(StrategyRole.Specialized)]
+    public static int MaxPathSumByWrittenOutPathSum(BinaryTreeNode<int>? root) =>
+        root is null
+            ? int.MinValue
+            : BinaryPathSum.Anywhere<
+                BinaryTreeSlotsSource<int>, BinaryTreeNode<int>, BinaryTreeSlots<int>, MaxPlus<int>, int, NodeValue>(
+                default, root, default).Anywhere;
 
     private static int Gain(BinaryTreeNode<int>? node, ref int best)
     {
@@ -53,23 +62,8 @@ internal static class BinaryTreeMaximumPathSumSolution
         return node.Value + Math.Max(left, right);
     }
 
-    private readonly struct ProductGainAlgebra
-        : IFoldAlgebra<BinaryTreeNode<int>, (int DownwardGain, int BestPathAnywhere)>
+    private readonly struct NodeValue : IVertexWeight<BinaryTreeNode<int>, int>
     {
-        public (int DownwardGain, int BestPathAnywhere) Empty => (0, int.MinValue);
-
-        public (int DownwardGain, int BestPathAnywhere) Combine(
-            BinaryTreeNode<int> node,
-            ReadOnlySpan<(int DownwardGain, int BestPathAnywhere)> children)
-        {
-            var left = children.Length > 0 ? children[0] : Empty;
-            var right = children.Length > 1 ? children[1] : Empty;
-            var downward = node.Value + Math.Max(0, Math.Max(left.DownwardGain, right.DownwardGain));
-            var best = Math.Max(
-                Math.Max(left.BestPathAnywhere, right.BestPathAnywhere),
-                node.Value + Math.Max(0, left.DownwardGain) + Math.Max(0, right.DownwardGain));
-
-            return (downward, best);
-        }
+        public int Of(BinaryTreeNode<int> vertex) => vertex.Value;
     }
 }

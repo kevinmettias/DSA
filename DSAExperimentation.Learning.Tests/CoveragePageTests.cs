@@ -20,9 +20,9 @@ public sealed partial class CoveragePageTests
         var section = SectionOf(content, "BinaryTreeFoldFormConfigurations");
 
         Assert.NotNull(section);
-        Assert.Contains("template rungs: 4 Closed (4), 5 PartiallySpecialized (1), 6 FullySpecialized (1)", section, StringComparison.Ordinal);
-        Assert.Contains("| Dimension | templates 6:", section, StringComparison.Ordinal);
-        Assert.Contains("Balance (NotApplicable 6)", section, StringComparison.Ordinal);
+        Assert.Contains("template rungs: 4 Closed (4), 5 PartiallySpecialized (2), 6 FullySpecialized (2)", section, StringComparison.Ordinal);
+        Assert.Contains("| Dimension | templates 8:", section, StringComparison.Ordinal);
+        Assert.Contains("Balance (NotApplicable 8)", section, StringComparison.Ordinal);
         var row = section.Split('\n').Single(line => line.StartsWith("| BinaryFoldOverSlots |", StringComparison.Ordinal));
         Assert.Contains("| BinarySlotFold | PartiallySpecialized |", row, StringComparison.Ordinal);
         Assert.Contains("Arity=two named slots", row, StringComparison.Ordinal);

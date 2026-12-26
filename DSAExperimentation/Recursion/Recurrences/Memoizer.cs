@@ -26,7 +26,7 @@ namespace DSAExperimentation.Recursion.Recurrences;
 // That names the recursion at the point of use (`rest.Replay(next, rest)`), and it
 // names the decision itself: a caller's recurrence is a type named for what it says,
 // typically a private nested class with the branches it recurses through as its body.
-// The memo run below is the recursion a recurrence is handed back - an IRecurrence
+// MemoizedRecurrence is the recursion a recurrence is handed back - an IRecurrence
 // whose Replay reads and writes the cache, and which passes `this` rather than holding
 // a recursion in a field, so the recursion is the same object at every level and there
 // is no second place it could come from. A caller therefore never routes a branch
@@ -102,32 +102,7 @@ public static class Memoizer
         where TState : notnull
         where TMemo : struct, IPropertyMap<TState, TResult>
     {
-        var run = new MemoRun<TState, TResult, TMemo>(memo, recurrence);
+        var run = new MemoizedRecurrence<TState, TResult, TMemo>(memo, recurrence);
         return run.Replay(start, run);
-    }
-
-    // The recursion a recurrence is handed: it owns the cache, and its Replay passes
-    // `this` on to the next level, so the recursion is this object all the way down.
-    // That is also why `rest` goes unread here - a run is already the recursion, and
-    // taking it from the parameter instead would let a caller's wrapper redirect a
-    // branch past the memo.
-    private sealed class MemoRun<TState, TResult, TMemo>(
-        TMemo memo,
-        IRecurrence<TState, TResult> recurrence) : IRecurrence<TState, TResult>
-        where TState : notnull
-        where TMemo : struct, IPropertyMap<TState, TResult>
-    {
-        public TResult Replay(TState state, IRecurrence<TState, TResult> rest)
-        {
-            if (memo.TryGetValue(state, out var cached))
-            {
-                return cached;
-            }
-
-            var computed = recurrence.Replay(state, this);
-            memo.Set(state, computed);
-
-            return computed;
-        }
     }
 }

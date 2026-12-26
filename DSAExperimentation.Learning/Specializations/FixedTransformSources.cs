@@ -15,9 +15,6 @@ using Halves = SplitTransform<
 /// <summary>The transforms of the library that are written out for one length, worked out from the general transform.</summary>
 internal static class FixedTransformSources
 {
-    /// <summary>What writes the files again.</summary>
-    public const string RefreshCommand = "dotnet run --project DSAExperimentation.Learning -- specialize";
-
     private const string Folder = "DSAExperimentation/Transformations/LinearMaps/Fourier/";
 
     private static readonly (string Name, int Length)[] Written = [("EightPointTransform", 8), ("SixteenPointTransform", 16)];
@@ -51,7 +48,7 @@ internal static class FixedTransformSources
 
             namespace DSAExperimentation.Transformations.LinearMaps.Fourier;
 
-            // Not written by hand: {{RefreshCommand}}
+            // Not written by hand: {{SpecializedSources.RefreshCommand}}
             // It is what SplitTransform does with {{length}} values and TwoPointTransform for both of its parts. The transform was run on
             // formulas, what came out more than once is worked out once, and the products by 1 are left out.
             /// <summary>The transform of {{length}} values written out, with {{writing.Sums}} sums and differences and {{writing.Products}} products.</summary>

@@ -35,4 +35,7 @@ public class BinaryTreeMaximumPathSumBenchmarks
 
     [Benchmark]
     public int ProductFold() => BinaryTreeMaximumPathSumSolution.MaxPathSumByProductFold(_root);
+
+    [Benchmark]
+    public int WrittenOutPathSum() => BinaryTreeMaximumPathSumSolution.MaxPathSumByWrittenOutPathSum(_root);
 }

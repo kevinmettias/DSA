@@ -71,7 +71,7 @@ returns: the cache is scratch state, not a structure the caller owns. The recurr
 itself, which is how a sub-state's result is obtained - through the same memo - so a recurrence is
 written as a recurrence and not as a traversal. `DenseMemoizer.Memoize` runs the same interface over
 `int` states with two arrays, one of results and one of computed flags, and the run hands itself down
-exactly as `MemoRun` does, so a recurrence written for the dictionary cache runs on the dense cache
+exactly as `MemoizedRecurrence` does, so a recurrence written for the dictionary cache runs on the dense cache
 unchanged. `Tabulation.Fill` runs it over an integer range in ascending order, handing the recurrence a run
 that reads the filled table instead of recursing, so the same recurrence is evaluated with a constant
 stack.

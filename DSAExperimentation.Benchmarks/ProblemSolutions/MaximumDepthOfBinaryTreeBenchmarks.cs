@@ -4,7 +4,7 @@ using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary;
 
 namespace DSAExperimentation.Benchmarks.ProblemSolutions;
 
-// Harness only: both arms are MaximumDepthOfBinaryTreeSolution's, the same
+// Harness only: all arms are MaximumDepthOfBinaryTreeSolution's, the same
 // methods MaximumDepthOfBinaryTreeSolutionTests proves correct. The tree is complete -
 // LeetCode's level-order array with no gaps, its values drawn from a seeded Random
 // across LC 104's [-100, 100] - and NodeCount stops at LC 104's 10,000-node cap.
@@ -31,4 +31,10 @@ public class MaximumDepthOfBinaryTreeBenchmarks
 
     [Benchmark]
     public int TreeMetricsHeight() => MaximumDepthOfBinaryTreeSolution.MaxDepthByTreeMetrics(_root);
+
+    [Benchmark]
+    public int PathSum() => MaximumDepthOfBinaryTreeSolution.MaxDepthByPathSum(_root);
+
+    [Benchmark]
+    public int WrittenOutPathSum() => MaximumDepthOfBinaryTreeSolution.MaxDepthByWrittenOutPathSum(_root);
 }

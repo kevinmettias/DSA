@@ -1,4 +1,8 @@
+using DSAExperimentation.Operations.Semirings;
+using DSAExperimentation.Relations.Graphs.Acyclic.Folding.PathSums;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Folding;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Folding;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Metrics;
 
 namespace DSAExperimentation.LeetCode.Solutions.DiameterOfBinaryTree;
@@ -11,6 +15,10 @@ namespace DSAExperimentation.LeetCode.Solutions.DiameterOfBinaryTree;
 // this repo's own TreeMetrics.Diameter: DiameterAlgebra tracks, per node, the two
 // tallest child heights (the best path THROUGH that node) alongside the best
 // diameter seen in any subtree so far, via one bottom-up TreeFold pass - O(n).
+//
+// The last two take the sum over all paths of the tree, where adding two paths keeps the
+// longer and each vertex on a path counts one. It is 124's sum with every value one, and
+// a path has one edge less than it has vertices.
 [LeetCodeQuestion("diameter-of-binary-tree", LeetCodeAnswerOrder.AsWritten)]
 internal static class DiameterOfBinaryTreeSolution
 {
@@ -28,6 +36,20 @@ internal static class DiameterOfBinaryTreeSolution
     public static int DiameterByTreeMetricsFold(BinaryTreeNode<int> root)
         => TreeMetrics.Diameter<
             BinaryTreeNode<int>, BinaryTreeTopology<int>, BinaryTreeChildren<int>>(root);
+
+    // The general sum over the paths anywhere in a tree.
+    [StrategyRoles(StrategyRole.Composed)]
+    public static int DiameterByPathSum(BinaryTreeNode<int> root)
+        => TreeFold.Fold<
+            BinaryTreeNode<int>, BinaryTreeTopology<int>, BinaryTreeChildren<int>,
+            PathSumAlgebra<BinaryTreeNode<int>, MaxPlus<int>, int, EqualWeight<BinaryTreeNode<int>, int>>, PathSums<int>>(root, new(new(1))).Anywhere - 1;
+
+    // The same sum, written out by a program for a vertex with two places.
+    [StrategyRoles(StrategyRole.Specialized)]
+    public static int DiameterByWrittenOutPathSum(BinaryTreeNode<int> root)
+        => BinaryPathSum.Anywhere<
+            BinaryTreeSlotsSource<int>, BinaryTreeNode<int>, BinaryTreeSlots<int>, MaxPlus<int>, int, EqualWeight<BinaryTreeNode<int>, int>>(
+            default, root, new(1)).Anywhere - 1;
 
     private static (int Height, int Diameter) DiameterVia(BinaryTreeNode<int>? node)
     {
