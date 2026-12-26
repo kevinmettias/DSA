@@ -1,8 +1,15 @@
+using DSAExperimentation.Operations.Modules.Free;
 using DSAExperimentation.Operations.Semirings.Rings.Polynomials;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing;
 using DSAExperimentation.Transitions.Machines;
 using DSAExperimentation.Values.Numbers.Fractions;
 using static DSAExperimentation.Transitions.Machines.RingInstruction;
+using Polynomials = DSAExperimentation.Operations.Modules.Free.CommutativeMonoidAlgebra<
+    DSAExperimentation.Operations.Semirings.Rings.Polynomials.Monomial, DSAExperimentation.Values.Numbers.Fractions.Rational,
+    DSAExperimentation.Operations.Semirings.Rings.Polynomials.Monomial, DSAExperimentation.Values.Numbers.Fractions.Rational>;
+using PolynomialTerms = DSAExperimentation.Operations.Modules.Free.FreeModule<
+    DSAExperimentation.Operations.Semirings.Rings.Polynomials.Monomial, DSAExperimentation.Values.Numbers.Fractions.Rational,
+    DSAExperimentation.Values.Numbers.Fractions.Rational>;
 
 namespace DSAExperimentation.Tests.Transitions.Machines;
 
@@ -59,16 +66,18 @@ public sealed class OrderedRingMachineTests
     public void TheEscapingPoints_AreGivenByPolynomials()
     {
         var paths = Escape.HaltingPaths(2, 33);
-        var (a, b) = (RationalPolynomial.Variable(0), RationalPolynomial.Variable(1));
-        var first = Minus(RationalPolynomial.Constant(4), Plus(Times(a, a), Times(b, b)));
+        var (a, b) = (PolynomialTerms.Of(Monomial.Variable(0)), PolynomialTerms.Of(Monomial.Variable(1)));
+        var four = PolynomialTerms.Sum((4, Monomial.Identity));
+        var first = Minus(four, Plus(Times(a, a), Times(b, b)));
         var (real, imaginary) = (Plus(Minus(Times(a, a), Times(b, b)), a), Plus(Plus(Times(a, b), Times(a, b)), b));
-        var second = Minus(RationalPolynomial.Constant(4), Plus(Times(real, real), Times(imaginary, imaginary)));
+        var second = Minus(four, Plus(Times(real, real), Times(imaginary, imaginary)));
 
         Assert.Equal(2, paths.Count);
         var (late, early) = (paths.Single(path => path.Conditions.Count == 2), paths.Single(path => path.Conditions.Count == 1));
         Assert.Equal([(first, true)], early.Conditions);
         Assert.Equal([(first, false), (second, true)], late.Conditions);
-        Assert.Equal((1, 2), (early.Output.ConstantValue, late.Output.ConstantValue));
+        Assert.Equal(
+            (PolynomialTerms.Sum((1, Monomial.Identity)), PolynomialTerms.Sum((2, Monomial.Identity))), (early.Output, late.Output));
     }
 
     // Every input that halts in time takes exactly one way, and gets the value of its polynomial there.
@@ -89,7 +98,7 @@ public sealed class OrderedRingMachineTests
                 var taken = paths.Where(path => path.IsTakenBy(inputs)).ToArray();
 
                 Assert.Equal(result is null ? 0 : 1, taken.Length);
-                Assert.Equal(result, taken.FirstOrDefault()?.Output.Evaluate(inputs));
+                Assert.Equal(result, taken.Select(path => (Rational?)PolynomialValues<Rational, Rational>.At(path.Output, inputs)).FirstOrDefault());
                 halted += taken.Length;
             }
         }
@@ -110,9 +119,9 @@ public sealed class OrderedRingMachineTests
     public void MoreInputsThanRegisters_AreRefused() =>
         Assert.Throws<ArgumentException>(() => new OrderedRingMachine(1, [new Halt(0)]).Run([1, 2], 5));
 
-    private static RationalPolynomial Plus(RationalPolynomial left, RationalPolynomial right) => RationalPolynomial.Combine(left, right);
+    private static FormalSum<Monomial, Rational> Plus(FormalSum<Monomial, Rational> left, FormalSum<Monomial, Rational> right) => Polynomials.Combine(left, right);
 
-    private static RationalPolynomial Minus(RationalPolynomial left, RationalPolynomial right) => Plus(left, RationalPolynomial.Invert(right));
+    private static FormalSum<Monomial, Rational> Minus(FormalSum<Monomial, Rational> left, FormalSum<Monomial, Rational> right) => Plus(left, Polynomials.Invert(right));
 
-    private static RationalPolynomial Times(RationalPolynomial left, RationalPolynomial right) => RationalPolynomial.Multiply(left, right);
+    private static FormalSum<Monomial, Rational> Times(FormalSum<Monomial, Rational> left, FormalSum<Monomial, Rational> right) => Polynomials.Multiply(left, right);
 }

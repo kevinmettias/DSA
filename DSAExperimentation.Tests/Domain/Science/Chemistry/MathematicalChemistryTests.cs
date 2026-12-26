@@ -1,5 +1,6 @@
 using DSAExperimentation.Domain.Science.Chemistry;
 using DSAExperimentation.Domain.Science.Quantities;
+using DSAExperimentation.Operations.Modules.Free;
 using DSAExperimentation.Operations.Semirings.Rings.Polynomials;
 using DSAExperimentation.Operations.Semirings.Rings.Residues;
 using DSAExperimentation.Values.Quantities;
@@ -185,9 +186,10 @@ public sealed partial class MathematicalChemistryTests
         (long, long)[] linear = [.. equations.Select(equation => (Coefficient(equation, 1, 0), Coefficient(equation, 0, 1)))];
         Assert.Equal([(4L, 2L), (1L, 3L)], linear);
         Assert.NotEmpty(basis);
-        Assert.All(basis, element => Assert.True(GroebnerBasis<ModFive>.Reduce(element, [equations[0]]).IsZero));
+        Assert.All(basis, element =>
+            Assert.Empty(GroebnerBasis<long, PrimeField<ModFive>, LexicographicMonomials>.Reduce(element, [equations[0]]).Terms));
         Assert.All(equations, equation =>
-            Assert.True(GroebnerBasis<ModFive>.Reduce(equation, basis).IsZero));
+            Assert.Empty(GroebnerBasis<long, PrimeField<ModFive>, LexicographicMonomials>.Reduce(equation, basis).Terms));
     }
 
     [Fact]
@@ -253,8 +255,7 @@ public sealed partial class MathematicalChemistryTests
 
     private static double[] Round(IReadOnlyList<double> values) => [.. values.Select(value => Math.Round(value, 9) + 0.0)];
 
-    private static long Coefficient(MultivariatePolynomial<ModFive> polynomial, params int[] exponents) =>
-        polynomial.Terms.Single(term => term.Exponents.SequenceEqual(exponents)).Coefficient;
+    private static long Coefficient(FormalSum<Monomial, long> polynomial, params int[] exponents) => polynomial.Terms[new Monomial(exponents)];
 
     private readonly struct ModFive : IPrimeModulus
     {

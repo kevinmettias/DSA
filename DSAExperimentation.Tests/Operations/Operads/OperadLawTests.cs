@@ -6,6 +6,8 @@ using DSAExperimentation.Transformations.LinearMaps;
 using DSAExperimentation.Transformations.LinearMaps.Elimination;
 using DSAExperimentation.Transformations.Permutations;
 using DSAExperimentation.Values.Numbers.Fractions;
+using WordSums = DSAExperimentation.Operations.Operads.LinearOperad<DSAExperimentation.Transformations.Permutations.Permutation, long,
+    DSAExperimentation.Operations.Operads.AssociativeOperad, DSAExperimentation.Operations.Semirings.Rings.CheckedInteger<long>>;
 
 namespace DSAExperimentation.Tests.Operations.Operads;
 
@@ -21,8 +23,36 @@ public sealed class OperadLawTests
     public void CommutativeOperad_SatisfiesTheOperadLaws() => AssertLaws<int, CommutativeOperad>([1, 2, 3, 4]);
 
     [Fact]
-    public void LieOperad_SatisfiesTheOperadLaws() => AssertLaws<WordCombination, LieOperad>(
+    public void LieOperad_SatisfiesTheOperadLaws() => AssertLaws<OperationSum<Permutation, long>, LieOperad>(
         [LieOperad.Identity, LieOperad.Bracket, .. Permutations(3).Select(LieOperad.LeftNormed)]);
+
+    // The operations of any operad with coefficients form an operad, and composing is linear in both operations.
+    [Fact]
+    public void LinearOperad_SatisfiesTheOperadLawsAndIsLinear()
+    {
+        AssertLaws<OperationSum<OperadTree<char>, long>, LinearOperad<OperadTree<char>, long, FreeOperad<char>, PrimeField<ModuloSeven>>>(
+        [
+            LinearOperad<OperadTree<char>, long, FreeOperad<char>, PrimeField<ModuloSeven>>.Of(Product),
+            LinearOperad<OperadTree<char>, long, FreeOperad<char>, PrimeField<ModuloSeven>>.Sum(2, (3, Product), (6, Node(Input(1), Input(0)))),
+            LinearOperad<OperadTree<char>, long, FreeOperad<char>, PrimeField<ModuloSeven>>.Sum(3, (2, Node(Input(0), Node(Input(2), Input(1))))),
+            LinearOperad<OperadTree<char>, long, FreeOperad<char>, PrimeField<ModuloSeven>>.Sum(2),
+        ]);
+
+        Permutation[] words = [.. Permutations(3)];
+        var (first, second) = (WordSums.Sum(3, (2, words[0]), (-1, words[4])), WordSums.Sum(3, (1, words[3]), (1, words[4])));
+        var both = WordSums.Combine(3, (5, first), (-2, second));
+
+        Assert.Equal(
+            WordSums.Combine(4, (5, WordSums.Compose(first, 1, LieOperad.Bracket)), (-2, WordSums.Compose(second, 1, LieOperad.Bracket))),
+            WordSums.Compose(both, 1, LieOperad.Bracket));
+        Assert.Equal(
+            WordSums.Combine(4, (5, WordSums.Compose(LieOperad.Bracket, 0, first)), (-2, WordSums.Compose(LieOperad.Bracket, 0, second))),
+            WordSums.Compose(LieOperad.Bracket, 0, both));
+        Assert.Equal(7L, WordSums.Combine(3, (3, first), (-1, second), (0, first)).Sum.Terms[words[0]] + 1);
+        Assert.NotEqual(WordSums.Sum(2), WordSums.Sum(3));
+        Assert.Throws<ArgumentException>(() => WordSums.Sum(2, (1, words[0])));
+        Assert.Throws<ArgumentOutOfRangeException>(() => WordSums.Compose(first, 3, second));
+    }
 
     [Fact]
     public void FreeOperad_SatisfiesTheOperadLaws() =>
@@ -39,14 +69,14 @@ public sealed class OperadLawTests
     public void Trees_GiveAsManyOperationsAsEachKindOfAlgebraCanTell(int inputs, int trees, int words, int brackets)
     {
         OperadTree<char>[] all = [.. Trees(inputs)];
-        WordCombination[] lie = [.. all.Select(tree => FreeOperad<char>.Interpret<WordCombination, LieOperad>(tree, _ => LieOperad.Bracket))];
+        OperationSum<Permutation, long>[] lie = [.. all.Select(tree => FreeOperad<char>.Interpret<OperationSum<Permutation, long>, LieOperad>(tree, _ => LieOperad.Bracket))];
         Permutation[] order = [.. Permutations(inputs)];
 
         Assert.Equal(trees, all.Distinct().Count());
         Assert.Equal(words, all.Select(tree => FreeOperad<char>.Interpret<Permutation, AssociativeOperad>(tree, _ => Permutation.Identity(2))).Distinct().Count());
         Assert.Single(all.Select(tree => FreeOperad<char>.Interpret<int, CommutativeOperad>(tree, _ => 2)).Distinct());
         Assert.Equal(brackets, FieldElimination<Rational, Rational>.Rank(
-            [.. lie.Select(operation => order.Select(word => (Rational)operation.Terms.GetValueOrDefault(word)).ToArray())]));
+            [.. lie.Select(operation => order.Select(word => (Rational)operation.Sum.Terms.GetValueOrDefault(word)).ToArray())]));
         Assert.All(lie, operation => Assert.True(LieOperad.Contains(operation)));
     }
 
@@ -56,7 +86,7 @@ public sealed class OperadLawTests
     {
         AssertMorphism<Permutation, AssociativeOperad>(Permutation.FromImages([1, 0]));
         AssertMorphism<int, CommutativeOperad>(2);
-        AssertMorphism<WordCombination, LieOperad>(LieOperad.Bracket);
+        AssertMorphism<OperationSum<Permutation, long>, LieOperad>(LieOperad.Bracket);
         Assert.Throws<ArgumentException>(() => FreeOperad<char>.Interpret<int, CommutativeOperad>(Product, _ => 3));
     }
 
@@ -73,18 +103,17 @@ public sealed class OperadLawTests
             var arity = random.Next(2, 5);
             Permutation[] words = [.. Permutations(arity)];
             var operation = trial % 2 == 0
-                ? WordCombination.Sum(arity, words.Select(word => (word, (long)random.Next(-1, 2))))
-                : words.Aggregate(WordCombination.Sum(arity, []), (sum, word) => sum + (random.Next(-2, 3) * LieOperad.LeftNormed(word)));
-            var bracketed = operation.Terms.Aggregate(
-                WordCombination.Sum(arity, []), (sum, term) => sum + (term.Value * LieOperad.LeftNormed(term.Key)));
-            var isLie = bracketed.Equals(arity * operation);
+                ? WordSums.Sum(arity, words.Select(word => ((long)random.Next(-1, 2), word)))
+                : WordSums.Combine(arity, words.Select(word => ((long)random.Next(-2, 3), LieOperad.LeftNormed(word))));
+            var bracketed = WordSums.Combine(arity, operation.Sum.Terms.Select(term => (term.Value, LieOperad.LeftNormed(term.Key))));
+            var isLie = bracketed.Equals(WordSums.Combine(arity, (arity, operation)));
 
             Assert.Equal(isLie, LieOperad.Contains(operation));
             (inside, outside) = isLie ? (inside + 1, outside) : (inside, outside + 1);
         }
 
         Assert.True(inside > 100 && outside > 100);
-        Assert.False(LieOperad.Contains(LieOperad.Bracket + (2 * WordCombination.Word(Permutation.FromImages([1, 0])))));
+        Assert.False(LieOperad.Contains(WordSums.Combine(2, (1, LieOperad.Bracket), (2, WordSums.Of(Permutation.FromImages([1, 0]))))));
     }
 
     [Fact]
@@ -93,9 +122,11 @@ public sealed class OperadLawTests
         var nested = LieOperad.Compose(LieOperad.Bracket, 0, LieOperad.Bracket);
         var turn = Permutation.FromImages([1, 2, 0]);
 
-        Assert.Equal(4, nested.Terms.Count);
-        Assert.Empty((nested + LieOperad.Permute(nested, turn) + LieOperad.Permute(nested, turn.After(turn))).Terms);
-        Assert.Empty((LieOperad.Bracket + LieOperad.Permute(LieOperad.Bracket, Permutation.FromImages([1, 0]))).Terms);
+        Assert.Equal(4, nested.Sum.Terms.Count);
+        Assert.Empty(WordSums.Combine(
+            3, (1, nested), (1, LieOperad.Permute(nested, turn)), (1, LieOperad.Permute(nested, turn.After(turn)))).Sum.Terms);
+        Assert.Empty(WordSums.Combine(
+            2, (1, LieOperad.Bracket), (1, LieOperad.Permute(LieOperad.Bracket, Permutation.FromImages([1, 0])))).Sum.Terms);
     }
 
     // An algebra over an operad does with a composite operation what its parts do one after the other.
@@ -123,7 +154,7 @@ public sealed class OperadLawTests
         Assert.Equal(
             MatrixLieAlgebra<long, PrimeField<ModuloSeven>>.Bracket(matrices[0], matrices[1], 2),
             OperadAlgebras.EvaluateLie<long, PrimeField<ModuloSeven>>(LieOperad.Bracket, matrices[..2], 2));
-        AssertAlgebra<WordCombination, LieOperad, long[]>(
+        AssertAlgebra<OperationSum<Permutation, long>, LieOperad, long[]>(
             [LieOperad.Identity, LieOperad.Bracket, .. Permutations(3).Select(LieOperad.LeftNormed)], matrices,
             (operation, inputs) => OperadAlgebras.EvaluateLie<long, PrimeField<ModuloSeven>>(operation, inputs, 2),
             (left, right) => left.SequenceEqual(right));

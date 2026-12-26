@@ -1,6 +1,8 @@
 using System.Numerics;
 using System.Reflection;
+using DSAExperimentation.Operations.Modules;
 using DSAExperimentation.Operations.Modules.Algebras;
+using DSAExperimentation.Operations.Modules.Free;
 using DSAExperimentation.Operations.Monoids;
 using DSAExperimentation.Operations.Monoids.Groups;
 using DSAExperimentation.Operations.Semirings;
@@ -10,7 +12,6 @@ using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Segment;
 using DSAExperimentation.Transformations.LinearMaps;
 using DSAExperimentation.Transformations.LinearMaps.Unitary;
 using DSAExperimentation.Values.Numbers.Fractions;
-using DSAExperimentation.Values.Numbers.Integers.ArithmeticFunctions;
 
 namespace DSAExperimentation.Tests.Architecture;
 
@@ -31,17 +32,21 @@ public sealed class ExactLawClaimTests
     // Over more than one type: these take their laws from the exact algebra they are given, and round only if it does.
     private static readonly Type[] TakeTheirLaws =
     [
-        typeof(ArithmeticFunctionRing<,>),
+        typeof(CommutativeMonoidAlgebra<,,,>),
         typeof(DirectProduct<,,,>),
         typeof(FieldArithmetic<,>),
         typeof(Fraction<,>),
+        typeof(FreeModule<,,>),
         typeof(GaussianExtension<,>),
         typeof(GrothendieckGroup<,>),
+        typeof(GroupAlgebra<,,,>),
         typeof(IntegerArithmetic<,>),
         typeof(MatrixRing<,,>),
+        typeof(MonoidAlgebra<,,,>),
         typeof(MultiplicativeCommutativeMonoid<,>),
         typeof(MultiplicativeGroup<,>),
         typeof(MultiplicativeMonoid<,>),
+        typeof(RingModule<,>),
         typeof(RingSemiring<,>),
     ];
 

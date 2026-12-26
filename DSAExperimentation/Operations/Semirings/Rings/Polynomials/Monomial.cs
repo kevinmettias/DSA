@@ -73,6 +73,7 @@ public readonly struct Monomial : ICommutativeMonoid<Monomial>, IEquatable<Monom
         where TMonoid : struct, ICommutativeMonoid<Element>
     {
         ArgumentNullException.ThrowIfNull(point);
+        ArgumentOutOfRangeException.ThrowIfLessThan(point.Count, Exponents.Count, nameof(point));
         return Exponents.Index()
             .Where(own => own.Item > 0)
             .Select(own => RepeatedCombination.Of<TMonoid, Element>(point[own.Index], own.Item))

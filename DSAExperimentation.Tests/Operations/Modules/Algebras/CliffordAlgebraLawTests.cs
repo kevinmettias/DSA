@@ -1,4 +1,5 @@
 using DSAExperimentation.Operations.Modules.Algebras;
+using DSAExperimentation.Operations.Modules.Free;
 using DSAExperimentation.Operations.Modules.LieAlgebras;
 using DSAExperimentation.Operations.Semirings.Rings.Residues;
 using DSAExperimentation.Relations.Spaces.Forms;
@@ -6,51 +7,74 @@ using DSAExperimentation.Transformations.LinearMaps.Groups;
 
 namespace DSAExperimentation.Tests.Operations.Modules.Algebras;
 
-// The Clifford algebra laws over F_7: diagonal q(x,y)=x^2+y^2 makes v^2=q(v) for every vector,
-// the Cl(2) multiplication table has e1^2=e2^2=1, e1e2=-e2e1 and (e1e2)^2=-1; the exterior algebra
-// q=0 squares every generator to zero; Spin(2) is the one-dimensional zero-bracket witness.
+// A blade is written as the set of its generators: 1 is 0b00, e1 is 0b01, e2 is 0b10 and e1e2 is 0b11.
 public sealed class CliffordAlgebraLawTests
 {
-    [Fact]
-    public void Cl2_MatchesKnownMultiplicationTableAndQuadraticLaw()
-    {
-        var algebra = new FiniteCliffordAlgebra<PrimeField<ModulusSeven>>([1, 1]);
-        var one = Basis(4, 0);
-        var e1 = Basis(4, 1);
-        var e2 = Basis(4, 2);
-        var e12 = Basis(4, 3);
+    private static readonly FormalSum<uint, long> Zero = Sum();
 
-        Assert.Equal(one, algebra.Multiply(e1, e1));
-        Assert.Equal(one, algebra.Multiply(e2, e2));
-        Assert.Equal(e12, algebra.Multiply(e1, e2));
-        Assert.Equal(Scale(4, e12, 6), algebra.Multiply(e2, e1));
-        Assert.Equal(Scale(4, one, 6), algebra.Multiply(e12, e12));
+    [Fact]
+    public void Plane_HasTheKnownTableAndSquaresVectorsToTheirForm()
+    {
+        var plane = new CliffordAlgebra<long, PrimeField<ModulusSeven>>(1, 1);
+        var (one, e1, e2, e12) = (Sum((1, 0b00)), Sum((1, 0b01)), Sum((1, 0b10)), Sum((1, 0b11)));
+
+        Assert.Equal(one, plane.Multiply(e1, e1));
+        Assert.Equal(one, plane.Multiply(e2, e2));
+        Assert.Equal(e12, plane.Multiply(e1, e2));
+        Assert.Equal(Sum((-1, 0b11)), plane.Multiply(e2, e1));
+        Assert.Equal(Sum((-1, 0b00)), plane.Multiply(e12, e12));
 
         var form = new DiagonalQuadraticForm<PrimeField<ModulusSeven>>([1, 1]);
-        foreach (var vector in new long[][] { [1, 2], [3, 5], [0, 6] })
+        Assert.All(new long[][] { [1, 2], [3, 5], [0, 6] }, vector =>
         {
-            var algebraVector = new long[4];
-            algebraVector[1] = vector[0];
-            algebraVector[2] = vector[1];
-            var square = algebra.Multiply(algebraVector, algebraVector);
-            var expected = Basis(4, 0);
-            expected[0] = form.Evaluate(vector);
-            Assert.Equal(expected, square);
-        }
+            var element = Sum((vector[0], 0b01), (vector[1], 0b10));
+            Assert.Equal(Sum((form.Evaluate(vector), 0b00)), plane.Multiply(element, element));
+        });
     }
 
     [Fact]
-    public void ExteriorAlgebra_SquaresGeneratorsToZero()
+    public void SquaresOfZero_GiveTheExteriorAlgebra()
     {
-        var exterior = new FiniteCliffordAlgebra<PrimeField<ModulusSeven>>([0, 0]);
-        var e1 = Basis(4, 1);
-        var e2 = Basis(4, 2);
-        var e12 = Basis(4, 3);
+        var exterior = new CliffordAlgebra<long, PrimeField<ModulusSeven>>(0, 0);
 
-        Assert.Equal(new long[4], exterior.Multiply(e1, e1));
-        Assert.Equal(new long[4], exterior.Multiply(e2, e2));
-        Assert.Equal(e12, exterior.Multiply(e1, e2));
-        Assert.Equal(new long[4], exterior.Multiply(e12, e12));
+        Assert.Equal(Zero, exterior.Multiply(Sum((1, 0b01)), Sum((1, 0b01))));
+        Assert.Equal(Zero, exterior.Multiply(Sum((1, 0b10)), Sum((1, 0b10))));
+        Assert.Equal(Sum((1, 0b11)), exterior.Multiply(Sum((1, 0b01)), Sum((1, 0b10))));
+        Assert.Equal(Zero, exterior.Multiply(Sum((1, 0b11)), Sum((1, 0b11))));
+    }
+
+    // The signs come from counting exchanges, so what is worth checking is that they do not depend on the bracketing, and that
+    // the two rules that define the algebra hold for each pair of generators.
+    [Fact]
+    public void FourGenerators_AssociateAndKeepTheTwoRules()
+    {
+        long[] squares = [2, 0, 6, 1];
+        var algebra = new CliffordAlgebra<long, PrimeField<ModulusSeven>>(squares);
+        var blades = Enumerable.Range(0, 16).Select(blade => Sum((1, (uint)blade))).ToArray();
+
+        Assert.Equal(squares, algebra.Squares);
+        Assert.All(
+            from left in blades from middle in blades from right in blades select (left, middle, right),
+            blade => Assert.Equal(
+                algebra.Multiply(algebra.Multiply(blade.left, blade.middle), blade.right),
+                algebra.Multiply(blade.left, algebra.Multiply(blade.middle, blade.right))));
+        Assert.All(from first in Enumerable.Range(0, 4) from second in Enumerable.Range(0, 4) select (first, second), pair =>
+        {
+            var (first, second) = (Sum((1, 1u << pair.first)), Sum((1, 1u << pair.second)));
+            var bothWays = FreeModule<uint, long, PrimeField<ModulusSeven>>.Combine(algebra.Multiply(first, second), algebra.Multiply(second, first));
+            Assert.Equal(pair.first == pair.second ? Sum((2 * squares[pair.first], 0)) : Zero, bothWays);
+        });
+    }
+
+    [Fact]
+    public void TheLastOfThirtyTwoGenerators_IsUsedAndOneMoreIsRefused()
+    {
+        var algebra = new CliffordAlgebra<long, PrimeField<ModulusSeven>>(Enumerable.Repeat(3L, 32));
+
+        Assert.Equal(Sum((3, 0)), algebra.Multiply(Sum((1, 1u << 31)), Sum((1, 1u << 31))));
+        Assert.Equal(Sum((-1, 1u << 31 | 1)), algebra.Multiply(Sum((1, 1u << 31)), Sum((1, 1))));
+        Assert.Throws<ArgumentOutOfRangeException>(() => new CliffordAlgebra<long, PrimeField<ModulusSeven>>(Enumerable.Repeat(3L, 33)));
+        Assert.Throws<ArgumentException>(() => new CliffordAlgebra<long, PrimeField<ModulusSeven>>(1, 1).Multiply(Sum((1, 0b100)), Sum((1, 0))));
     }
 
     [Fact]
@@ -68,14 +92,14 @@ public sealed class CliffordAlgebraLawTests
     [Fact]
     public void Spin2_IsTheUnitEvenElements()
     {
-        var plane = new FiniteCliffordAlgebra<PrimeField<ModulusSeven>>([1, 1]);
+        var plane = new CliffordAlgebra<long, PrimeField<ModulusSeven>>(1, 1);
         var members = 0;
 
         for (var a = 0L; a < 7; a++)
         {
             for (var b = 0L; b < 7; b++)
             {
-                var isUnit = plane.Multiply([a, 0, 0, b], [a, 0, 0, (7 - b) % 7]).SequenceEqual(new long[] { 1, 0, 0, 0 });
+                var isUnit = plane.Multiply(Sum((a, 0b00), (b, 0b11)), Sum((a, 0b00), (-b, 0b11))).Equals(Sum((1, 0b00)));
                 Assert.Equal(isUnit, Spin2MatrixLieGroup<long, PrimeField<ModulusSeven>>.Contains([a, (7 - b) % 7, b, a]));
                 members += isUnit ? 1 : 0;
             }
@@ -84,24 +108,8 @@ public sealed class CliffordAlgebraLawTests
         Assert.Equal(8, members);
     }
 
-    private static long[] Basis(int length, int index)
-    {
-        var vector = new long[length];
-        vector[index] = 1;
-        return vector;
-    }
-
-    private static long[] Scale(int length, long[] vector, long scalar)
-    {
-        var result = new long[length];
-
-        for (var index = 0; index < length; index++)
-        {
-            result[index] = PrimeField<ModulusSeven>.Multiply(vector[index], scalar);
-        }
-
-        return result;
-    }
+    private static FormalSum<uint, long> Sum(params (long Coefficient, uint Blade)[] terms) =>
+        FreeModule<uint, long, PrimeField<ModulusSeven>>.Sum(terms.Select(term => ((term.Coefficient % 7 + 7) % 7, term.Blade)));
 
     private readonly struct ModulusSeven : IPrimeModulus
     {

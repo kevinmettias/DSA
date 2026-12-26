@@ -5422,6 +5422,21 @@ What is special is now what is general with one part swapped, wherever the parts
 - **One loop each** for the inverse of an arrangement (`Permutation.PlacesOf`, eight copies), a polynomial's value
   (`HornerRule`, six, two of them for real coefficients at a complex point), every choice of items (`Subsequences`, three),
   the number of inversions, and a moved bit mask. Karger's cuts use the library's disjoint sets.
+- **A cache ranks its entries.** Least recently used, least frequently used and first in, first out differ in what an entry is
+  ranked by (`IUseRanking`), so `RankedEvictionPolicy` and `ScanCache` are one body for all of them.
+- **A game on heaps is its moves.** `HeapGrundyTable` fills the table for any `IHeapMoves`. The octal games and the
+  take-and-break games were two copies.
+- **A sketch is its reading.** Count-min and count sketch add in the same way and read differently (`ISketchReading`).
+  Misra-Gries and space-saving keep the same counters and differ in what happens when all are in use (`IFullCounters`).
+- **One algebra of finite sums, 2026-12-25.** Nine types were a dictionary from things to coefficients with a hand-written
+  product: polynomials in several variables twice, Laurent polynomials, functions under Dirichlet's convolution, words with
+  coefficients, group algebras of two groups, blades, and the elements of a minimal model. Each is `FormalSum` now, and its
+  product is what the product of the things gives (`MonoidAlgebra`). Changing the things, their product or the ring changes
+  the algebra, so polynomials over any ring, Gröbner bases over any field under any monomial order, and the Hopf algebra of
+  every group came without code of their own. An operad's operations with coefficients are the same step (`LinearOperad`).
+- **Where the algebra stops.** A Clifford algebra multiplies blades with a sign and a square, so its product gives a factor
+  beside the thing. `ExtendBilinearly` takes that factor, which is why it is the primitive and not the monoid. `Polynomial`
+  stays apart with its coefficients in an array, and is compared with the sums over whole numbers.
 - **What sharing found.** A leaf of the leftist heap had rank 0 and not 1, so a single child could stay on the right. The
   left-leaning tree reddened its root before a removal for no effect.
 - **What stays apart.** `ExpiringSet` knows that every life is of one length, so a plain queue holds them in order. The

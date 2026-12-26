@@ -1,6 +1,12 @@
-using DSAExperimentation.Operations.Semirings.Rings.Polynomials;
+using System.Numerics;
+using DSAExperimentation.Operations.Modules.Free;
 using DSAExperimentation.Relations.Spaces.Curves;
 using DSAExperimentation.Tests.Relations.Spaces.Fixtures;
+using Laurent = DSAExperimentation.Operations.Modules.Free.GroupAlgebra<int, System.Numerics.BigInteger,
+    DSAExperimentation.Operations.Monoids.Groups.Addition<int>,
+    DSAExperimentation.Operations.Semirings.Rings.CheckedInteger<System.Numerics.BigInteger>>;
+using LaurentTerms = DSAExperimentation.Operations.Modules.Free.FreeModule<int, System.Numerics.BigInteger,
+    DSAExperimentation.Operations.Semirings.Rings.CheckedInteger<System.Numerics.BigInteger>>;
 
 namespace DSAExperimentation.Tests.Relations.Spaces.Curves;
 
@@ -22,8 +28,8 @@ public sealed class JonesPolynomialTests
             var without = Braid(strands, [.. before, .. after]);
 
             Assert.Equal(
-                Times(new((1, 1), (-1, -1)), without),
-                LaurentPolynomial.Combine(Times(new((1, -2)), positive), Times(new((-1, 2)), negative)));
+                Times(LaurentTerms.Sum((1, 1), (-1, -1)), without),
+                Laurent.Combine(Times(LaurentTerms.Sum((1, -2)), positive), Times(LaurentTerms.Sum((-1, 2)), negative)));
         });
 
     // The closed curve climbs from its first corner to its last and goes straight back, so it has one top and one bottom,
@@ -35,7 +41,7 @@ public sealed class JonesPolynomialTests
             var random = new Random(seed);
             var corners = Enumerable.Range(0, 9).Select(height => (random.Next(100), random.Next(100), 10 * height)).ToArray();
 
-            Assert.Equal(LaurentPolynomial.One, JonesPolynomial.Of(new SpaceCurves([.. corners, corners[0]])));
+            Assert.Equal(Laurent.One, JonesPolynomial.Of(new SpaceCurves([.. corners, corners[0]])));
         });
 
     // Jones's formula for the right-handed torus knot: (1 − t²)·V = t^((p−1)(q−1)/2)·(1 − t^(p+1) − t^(q+1) + t^(p+q)).
@@ -53,8 +59,8 @@ public sealed class JonesPolynomialTests
         var least = (p - 1) * (q - 1);
 
         Assert.Equal(
-            new LaurentPolynomial((1, least), (-1, least + (2 * p) + 2), (-1, least + (2 * q) + 2), (1, least + (2 * (p + q)))),
-            Times(new((1, 0), (-1, 4)), JonesPolynomial.Of(knot)));
+            LaurentTerms.Sum((1, least), (-1, least + (2 * p) + 2), (-1, least + (2 * q) + 2), (1, least + (2 * (p + q)))),
+            Times(LaurentTerms.Sum((1, 0), (-1, 4)), JonesPolynomial.Of(knot)));
         Assert.Equal(p > 1, JonesPolynomial.ShowsChirality(knot, areDirected: false));
     }
 
@@ -88,8 +94,8 @@ public sealed class JonesPolynomialTests
     {
         var (once, twice) = (Closed(2, 1, 1), Closed(2, 1, 1, 1, 1));
 
-        Assert.Equal(new LaurentPolynomial((-1, 1), (-1, 5)), JonesPolynomial.Of(once));
-        Assert.Equal(new LaurentPolynomial((-1, 3), (-1, 7), (1, 9), (-1, 11)), JonesPolynomial.Of(twice));
+        Assert.Equal(LaurentTerms.Sum((-1, 1), (-1, 5)), JonesPolynomial.Of(once));
+        Assert.Equal(LaurentTerms.Sum((-1, 3), (-1, 7), (1, 9), (-1, 11)), JonesPolynomial.Of(twice));
         Assert.True(JonesPolynomial.ShowsChirality(once, areDirected: true));
         Assert.False(JonesPolynomial.ShowsChirality(once, areDirected: false));
         Assert.True(JonesPolynomial.ShowsChirality(twice, areDirected: true));
@@ -102,10 +108,10 @@ public sealed class JonesPolynomialTests
         (int, int, int)[] ring = [(0, 0, 0), (4, 0, 0), (0, 4, 0), (0, 0, 0)];
         var rings = new SpaceCurves(ring, [.. ring.Select(point => (point.Item1 + 9, point.Item2, 0))], [.. ring.Select(point => (point.Item1, point.Item2 + 9, 0))]);
 
-        Assert.Equal(new LaurentPolynomial((1, 2), (2, 0), (1, -2)), JonesPolynomial.Of(rings));
+        Assert.Equal(LaurentTerms.Sum((1, 2), (2, 0), (1, -2)), JonesPolynomial.Of(rings));
 
         // A trefoil with a ring beside it.
-        Assert.Equal(Times(new((-1, 1), (-1, -1)), Braid(2, 1, 1, 1)), Braid(3, 1, 1, 1));
+        Assert.Equal(Times(LaurentTerms.Sum((-1, 1), (-1, -1)), Braid(2, 1, 1, 1)), Braid(3, 1, 1, 1));
     }
 
     [Fact]
@@ -118,11 +124,11 @@ public sealed class JonesPolynomialTests
             var polynomial = JonesPolynomial.Of(link);
 
             Assert.Equal(polynomial, JonesPolynomial.Of(moved));
-            Assert.Equal(polynomial.Reflected(), JonesPolynomial.Of(moved.Mirrored()));
+            Assert.Equal(Laurent.Antipode(polynomial), JonesPolynomial.Of(moved.Mirrored()));
 
             // Reversing one curve multiplies the polynomial by t^(−3λ), where λ is how often the others are linked with it.
             var signs = link.Crossings.Where(crossing => (crossing.Over.Curve == 0) != (crossing.Under.Curve == 0)).Sum(crossing => crossing.Sign);
-            Assert.Equal(Times(new((1, -3 * signs)), polynomial), JonesPolynomial.Of(moved.Reversed(curve => curve == 0)));
+            Assert.Equal(Times(LaurentTerms.Sum((1, -3 * signs)), polynomial), JonesPolynomial.Of(moved.Reversed(curve => curve == 0)));
         });
 
     [Fact]
@@ -137,10 +143,10 @@ public sealed class JonesPolynomialTests
 
     private static SpaceCurves Closed(int strands, params int[] word) => new(SpacePolygons.ClosedBraid(strands, word));
 
-    private static LaurentPolynomial Braid(int strands, params int[] word) => JonesPolynomial.Of(Closed(strands, word));
+    private static FormalSum<int, BigInteger> Braid(int strands, params int[] word) => JonesPolynomial.Of(Closed(strands, word));
 
-    private static LaurentPolynomial InT(params (int Coefficient, int Exponent)[] terms) =>
-        new(terms.Select(term => ((System.Numerics.BigInteger)term.Coefficient, 2 * term.Exponent)));
+    private static FormalSum<int, BigInteger> InT(params (int Coefficient, int Exponent)[] terms) =>
+        LaurentTerms.Sum(terms.Select(term => ((BigInteger)term.Coefficient, 2 * term.Exponent)));
 
-    private static LaurentPolynomial Times(LaurentPolynomial left, LaurentPolynomial right) => LaurentPolynomial.Multiply(left, right);
+    private static FormalSum<int, BigInteger> Times(FormalSum<int, BigInteger> left, FormalSum<int, BigInteger> right) => Laurent.Multiply(left, right);
 }

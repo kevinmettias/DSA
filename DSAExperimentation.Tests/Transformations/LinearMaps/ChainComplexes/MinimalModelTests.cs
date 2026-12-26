@@ -1,3 +1,4 @@
+using DSAExperimentation.Operations.Modules.Free;
 using DSAExperimentation.Transformations.LinearMaps.ChainComplexes;
 using DSAExperimentation.Values.Numbers.Fractions;
 
@@ -74,7 +75,7 @@ public sealed class MinimalModelTests
     {
         var plane = SullivanMinimalModels.Of(FiniteCochainAlgebra.TruncatedPolynomials(2, 3), 8);
         Assert.Equal([2, 5], plane.Generators.Select(generator => generator.Degree));
-        Assert.Equal("\0\0\0", Assert.Single(plane.Generators[1].Differential).Key);
+        Assert.Equal("\0\0\0", Assert.Single(plane.Generators[1].Differential.Terms).Key);
 
         Assert.Equal([4, 11], Degrees(FiniteCochainAlgebra.TruncatedPolynomials(4, 3), 12));
         Assert.Equal([2, 2, 3, 3], Degrees(FiniteCochainAlgebra.Spheres(2).Tensor(FiniteCochainAlgebra.Spheres(2)), 7));
@@ -147,7 +148,7 @@ public sealed class MinimalModelTests
 
             Assert.True(algebra.SatisfiesLaws());
             Assert.All(Enumerable.Range(0, 8), degree => Assert.Equal(algebra.CohomologyDimension(degree), model.CohomologyDimension(degree)));
-            Assert.All(model.Generators, generator => Assert.All(generator.Differential.Keys, word => Assert.True(word.Length > 1)));
+            Assert.All(model.Generators, generator => Assert.All(generator.Differential.Terms.Keys, word => Assert.True(word.Length > 1)));
         }
     }
 
@@ -160,7 +161,7 @@ public sealed class MinimalModelTests
         Assert.False(new FiniteCochainAlgebra([0, 2, 4, 5], (left, right) => left == 1 && right == 1 ? [(2, 1)] : [], form => form == 2 ? [(3, 1)] : []).SatisfiesLaws());
         Assert.False(new FiniteCochainAlgebra([0, 2, 3, 4], (_, _) => [], form => form < 1 || form > 2 ? [] : [(form + 1, 1)]).SatisfiesLaws());
         Assert.Throws<ArgumentException>(() => SullivanMinimalModels.Of(FiniteCochainAlgebra.Spheres(1), 3));
-        Assert.Throws<ArgumentException>(() => new SullivanAlgebra().Add(2, new Dictionary<string, Rational> { [string.Empty] = 1 }));
+        Assert.Throws<ArgumentException>(() => new SullivanAlgebra().Add(2, FreeModule<string, Rational, Rational>.Of(string.Empty)));
     }
 
     private static IEnumerable<int> Degrees(FiniteCochainAlgebra algebra, int maxDegree) =>
