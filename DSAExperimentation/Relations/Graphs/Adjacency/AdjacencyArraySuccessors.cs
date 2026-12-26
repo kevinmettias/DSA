@@ -17,14 +17,6 @@ public readonly struct AdjacencyArraySuccessors(int[][] targets) : ISuccessors<i
     /// <returns>The successors over one array per vertex.</returns>
     public static AdjacencyArraySuccessors Of(int vertexCount, IReadOnlyList<(int From, int To)> edges)
     {
-        ArgumentNullException.ThrowIfNull(edges);
-        var lists = Enumerable.Range(0, vertexCount).Select(_ => new List<int>()).ToArray();
-
-        foreach (var (from, to) in edges)
-        {
-            lists[from].Add(to);
-        }
-
-        return new AdjacencyArraySuccessors([.. lists.Select(list => list.ToArray())]);
+        return new AdjacencyArraySuccessors([.. NeighborLists.Along(vertexCount, edges).Select(list => list.ToArray())]);
     }
 }

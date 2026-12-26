@@ -7,13 +7,20 @@ using DSAExperimentation.Operations.Semirings.Rings.Polynomials;
 using DSAExperimentation.Operations.Semirings;
 using DSAExperimentation.Products.Sequences.Aggregates;
 using DSAExperimentation.Products.Sequences.Scans;
+using DSAExperimentation.Recursion.Recurrences;
+using DSAExperimentation.Relations.Graphs.Acyclic.Folding.PathSums;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Folding;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Segment;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Arithmetic;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Metrics;
 using DSAExperimentation.Relations.Graphs.Automata;
+using DSAExperimentation.Relations.Graphs.Lines;
 using DSAExperimentation.Relations.Graphs.Paths;
 using DSAExperimentation.Relations.Graphs.Searching;
 using DSAExperimentation.Relations.Graphs;
+using DSAExperimentation.Relations.Joins.Earlier;
+using DSAExperimentation.Relations.Joins.Stretches;
 using DSAExperimentation.Relations.Spaces.Manifolds;
 using DSAExperimentation.Tests.Operations.Fixtures;
 using DSAExperimentation.Transformations.LinearMaps;
@@ -61,6 +68,7 @@ public sealed partial class LawStrengthTests
     public static TheoryData<Type, string, Strength> Computations =>
         new()
         {
+            { typeof(Scan), nameof(Scan.Total), Strength.Operations },
             { typeof(Scan), nameof(Scan.Inclusive), Strength.Rounded },
             { typeof(Scan), nameof(Scan.Exclusive), Strength.Rounded },
             { typeof(Scan), nameof(Scan.ExclusiveFromRight), Strength.Rounded },
@@ -113,6 +121,27 @@ public sealed partial class LawStrengthTests
         [typeof(SixteenPointTransform<,>).Name] = Strength.Operations,
         [typeof(SplitTransform<,,,>).Name] = Strength.Operations,
         [typeof(TwoPointTransform<,>).Name] = Strength.Operations,
+
+        // A sum over walks, paths or stretches adds and extends in one fixed order, and is as exact as its values are.
+        [typeof(PathSumAlgebra<,,,>).Name] = Strength.Operations,
+        [typeof(DownwardPathSumAlgebra<,,,>).Name] = Strength.Operations,
+        [typeof(LeafPathSumAlgebra<,,,>).Name] = Strength.Operations,
+        [typeof(OnlyEnd<,,>).Name] = Strength.Operations,
+        [typeof(FreeSteps<,>).Name] = Strength.Operations,
+        [typeof(WalkSumRecurrence<,,,,,>).Name] = Strength.Operations,
+        [typeof(StretchSum<,,,,,,>).Name] = Strength.Operations,
+        [typeof(OneEach<,>).Name] = Strength.Operations,
+        [typeof(ListedPositions<,,>).Name] = Strength.Operations,
+        [typeof(SummedPositions<,,,>).Name] = Strength.Operations,
+        [$"{nameof(LineWalks)}.{nameof(LineWalks.To)}"] = Strength.Operations,
+        [$"{nameof(ShortStepWalks)}.{nameof(ShortStepWalks.ReachingTwo)}"] = Strength.Operations,
+        [$"{nameof(ShortStepWalks)}.{nameof(ShortStepWalks.ReachingThree)}"] = Strength.Operations,
+        [$"{nameof(StretchesInTrees)}.{nameof(StretchesInTrees.Below)}"] = Strength.Operations,
+
+        // What a program wrote out does the operations of the general computation in the same order.
+        [$"{nameof(BinaryPathSum)}.{nameof(BinaryPathSum.Downward)}"] = Strength.Operations,
+        [$"{nameof(BinaryPathSum)}.{nameof(BinaryPathSum.ToLeaves)}"] = Strength.Operations,
+        [$"{nameof(BinaryPathSum)}.{nameof(BinaryPathSum.Anywhere)}"] = Strength.Rounded,
 
         [typeof(SemiringProduct<,>).Name] = Strength.Operations,
         [typeof(TensorWeights<,,,>).Name] = Strength.Operations,
@@ -177,9 +206,14 @@ public sealed partial class LawStrengthTests
         var listed = ReadOffTheConstraint
             .Concat(Structures.Select(row => KeyValuePair.Create(((Type)row[0]).Name, (Strength)row[1])))
             .Concat(Computations.Select(row => KeyValuePair.Create($"{((Type)row[0]).Name}.{row[1]}", (Strength)row[2])))
-            .Where(entry => entry.Value != Strength.Exact);
+            .Where(entry => entry.Value != Strength.Exact)
+            .Distinct()
+            .ToList();
+        var accepting = AcceptingLessThanAnExactLaw().Distinct().ToList();
 
-        Assert.Equal(Lines(listed), Lines(AcceptingLessThanAnExactLaw()));
+        Assert.True(
+            listed.ToHashSet().SetEquals(accepting),
+            $"Not listed:\n{Lines(accepting.Except(listed))}\nListed for nothing:\n{Lines(listed.Except(accepting))}");
     }
 
     // The weakest witness must have no more than it claims, or the table above would prove nothing.

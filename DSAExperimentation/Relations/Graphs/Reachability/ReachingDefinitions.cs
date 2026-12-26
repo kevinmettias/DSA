@@ -1,4 +1,4 @@
-using DSAExperimentation.Relations.Graphs.Dominance;
+using DSAExperimentation.Relations.Graphs.Adjacency;
 
 namespace DSAExperimentation.Relations.Graphs.Reachability;
 
@@ -19,7 +19,7 @@ public static class ReachingDefinitions
     {
         ArgumentNullException.ThrowIfNull(generated);
         ArgumentNullException.ThrowIfNull(killed);
-        var predecessors = Dominators.Predecessors(nodeCount, edges);
+        var predecessors = NeighborLists.Against(nodeCount, edges);
         var leaving = generated.Take(nodeCount).Select(made => made.ToHashSet()).ToArray();
 
         // Definitions only spread, so a node has news exactly when its set grows.

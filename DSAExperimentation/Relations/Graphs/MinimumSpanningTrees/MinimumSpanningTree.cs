@@ -1,3 +1,4 @@
+using System.Runtime.InteropServices;
 using DSAExperimentation.Products.Sequences;
 using DSAExperimentation.Relations.Equivalences;
 using DSAExperimentation.Relations.Graphs;
@@ -150,18 +151,31 @@ public static class MinimumSpanningTree
 
         var spanningEdges = new List<(TVertex A, TVertex B, TWeight Weight)>();
 
-        foreach (var edge in candidates)
-        {
-            var (a, b) = (vertices.IndexOf(edge.From), vertices.IndexOf(edge.To));
-
-            if (!components.IsConnected(a, b))
-            {
-                components.Union(a, b);
-                spanningEdges.Add(edge);
-            }
-        }
+        JoinWhatIsApart(CollectionsMarshal.AsSpan(candidates), vertices, components, spanningEdges);
 
         return spanningEdges;
+    }
+
+    // Each edge in turn, where its ends are still in different trees.
+    private static void JoinWhatIsApart<TVertices, TVertex, TWeight, TSets>(
+        ReadOnlySpan<(TVertex From, TVertex To, TWeight Weight)> edges,
+        TVertices vertices,
+        TSets trees,
+        List<(TVertex A, TVertex B, TWeight Weight)> forest)
+        where TVertices : struct, IDenseVertices<TVertex>
+        where TVertex : notnull
+        where TSets : IDisjointSets
+    {
+        foreach (var edge in edges)
+        {
+            var (one, other) = (vertices.IndexOf(edge.From), vertices.IndexOf(edge.To));
+
+            if (!trees.IsConnected(one, other))
+            {
+                trees.Union(one, other);
+                forest.Add(edge);
+            }
+        }
     }
 
     private static List<(TVertex A, TVertex B, TWeight Weight)> KruskalCore<TWeighted, TVertex, TEdges, TWeight>(
@@ -309,16 +323,7 @@ public static class MinimumSpanningTree
                 return forest;
             }
 
-            foreach (var edge in lightest.Values)
-            {
-                var (one, other) = (vertices.IndexOf(edge.From), vertices.IndexOf(edge.To));
-
-                if (!trees.IsConnected(one, other))
-                {
-                    trees.Union(one, other);
-                    forest.Add(edge);
-                }
-            }
+            JoinWhatIsApart([.. lightest.Values], vertices, trees, forest);
 
             void Take(int tree, (TVertex From, TVertex To, TWeight Weight) edge)
             {

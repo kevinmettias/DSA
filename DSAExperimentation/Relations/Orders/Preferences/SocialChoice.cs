@@ -1,3 +1,5 @@
+using DSAExperimentation.Relations.Graphs.Acyclic.Orderings;
+
 namespace DSAExperimentation.Relations.Orders.Preferences;
 
 /// <summary>Social choice facts: majority preference and the Condorcet cycle behind Arrow's theorem.</summary>
@@ -52,46 +54,8 @@ public static class SocialChoice
     {
         ArgumentNullException.ThrowIfNull(relation);
         var count = relation.GetLength(0);
+        var beaten = Enumerable.Range(0, count).SelectMany(winner => Enumerable.Range(0, count).Select(loser => (From: winner, To: loser)));
 
-        for (var start = 0; start < count; start++)
-        {
-            var visited = new bool[count];
-            visited[start] = true;
-            if (Reaches(relation, start, start, visited))
-            {
-                return true;
-            }
-        }
-
-        return false;
-    }
-
-    private static bool Reaches(bool[,] relation, int current, int target, bool[] visited)
-    {
-        for (var next = 0; next < relation.GetLength(0); next++)
-        {
-            if (!relation[current, next])
-            {
-                continue;
-            }
-
-            if (next == target)
-            {
-                return true;
-            }
-
-            if (visited[next])
-            {
-                continue;
-            }
-
-            visited[next] = true;
-            if (Reaches(relation, next, target, visited))
-            {
-                return true;
-            }
-        }
-
-        return false;
+        return TopologicalSort.HasCycle(count, [.. beaten.Where(pair => relation[pair.From, pair.To])]);
     }
 }

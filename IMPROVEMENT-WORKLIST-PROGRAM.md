@@ -5483,6 +5483,23 @@ that is a fact of the code, so it is read and not written:
   choose, the most used first. The problems with only strategies by hand are counted there, and are the work that is left.
 - **Limit.** A part that is passed as a function has no type to read, so such a strategy counts as made with the library.
 
+**A loop is in the library once, checked 2026-12-25.** The rule that a computation has one place was kept by reading. A search
+for loops that say the same thing under other names found what reading had missed:
+
+- **The lists of a vertex's neighbours were built by hand in ten files.** `NeighborLists` builds them, along the edges, against
+  them or both ways. Closeness built them again for every vertex, and does it once now.
+- **Four questions were a cycle test:** deadlock, a preference that goes round, a Morse matching, and the topological order that
+  answers it. They ask `TopologicalSort.HasCycle`.
+- **Four structures summed a stretch of their values with their own loop.** `Scan.Total` does it, in order and with no law asked,
+  so it serves values whose combination is not associative too.
+- **The approximate tour had its own Prim, and the closure of an ontology a loop for every rule.** The tour asks
+  `MinimumSpanningTree`. The ontology says what each fact leads to and repeats until nothing is new.
+- **`CopiedLoopsTests` keeps it so.** It compares the shape of every loop in the library with every other, with names left out. Two
+  places may be alike on purpose, and are listed with the reason: the row queries, whose type is fixed so that a call is direct,
+  the two directions of the dancing links, and the two walks of the counted trie.
+- **Limit.** It sees loops of 28 tokens and more that are nearly in the same order. The same idea written another way is for
+  the page of what is derived from what to show.
+
 **The computations, the mechanisms and the mathematics, moved 2026-12-25.** `Algorithms/`, `Mechanisms/` and
 `Domain/Mathematics/` are gone, 1,765 files in one step, because the mathematics of space and the computations over it
 read each other. The library's families are now the seven roots of the tree and `Domain/`. The numbers and what combines

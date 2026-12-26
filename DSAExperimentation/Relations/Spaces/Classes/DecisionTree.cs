@@ -143,52 +143,18 @@ public sealed class DecisionTree
     private static double Impurity(SplitCriterion criterion, int[] labels, int[] indices) =>
         criterion == SplitCriterion.Gini ? Gini(labels, indices) : Entropy(labels, indices);
 
-    private static double Gini(int[] labels, int[] indices)
-    {
-        var counts = new Dictionary<int, int>();
-        foreach (var index in indices)
-        {
-            counts[labels[index]] = counts.GetValueOrDefault(labels[index]) + 1;
-        }
+    private static double Gini(int[] labels, int[] indices) =>
+        1.0 - Shares(labels, indices).Sum(share => share * share);
 
-        var sum = 0.0;
-        foreach (var count in counts.Values)
-        {
-            var probability = count / (double)indices.Length;
-            sum += probability * probability;
-        }
+    private static int Majority(int[] labels, int[] indices) =>
+        indices.CountBy(index => labels[index]).OrderByDescending(pair => pair.Value).ThenBy(pair => pair.Key).First().Key;
 
-        return 1.0 - sum;
-    }
+    private static double Entropy(int[] labels, int[] indices) =>
+        -Shares(labels, indices).Sum(share => share * Math.Log2(share));
 
-    private static int Majority(int[] labels, int[] indices)
-    {
-        var counts = new Dictionary<int, int>();
-        foreach (var index in indices)
-        {
-            counts[labels[index]] = counts.GetValueOrDefault(labels[index]) + 1;
-        }
-
-        return counts.OrderByDescending(pair => pair.Value).ThenBy(pair => pair.Key).First().Key;
-    }
-
-    private static double Entropy(int[] labels, int[] indices)
-    {
-        var counts = new Dictionary<int, int>();
-        foreach (var index in indices)
-        {
-            counts[labels[index]] = counts.GetValueOrDefault(labels[index]) + 1;
-        }
-
-        var entropy = 0.0;
-        foreach (var count in counts.Values)
-        {
-            var probability = count / (double)indices.Length;
-            entropy -= probability * Math.Log2(probability);
-        }
-
-        return entropy;
-    }
+    // How much of the examples each label has.
+    private static IEnumerable<double> Shares(int[] labels, int[] indices) =>
+        indices.CountBy(index => labels[index]).Select(pair => pair.Value / (double)indices.Length);
 
     private sealed record Node(int Feature, int Label, IReadOnlyDictionary<int, Node> Children);
 }

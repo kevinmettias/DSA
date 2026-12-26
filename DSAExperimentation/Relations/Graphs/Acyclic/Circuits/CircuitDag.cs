@@ -203,28 +203,15 @@ public sealed class BooleanCircuit
 
         for (var position = 1; position <= bits; position++)
         {
+            // A carry begins at a place that generates one, or comes in at the front, and every place after that passes it on.
             var terms = new List<int>();
             for (var generateIndex = position - 1; generateIndex >= 0; generateIndex--)
             {
-                var factors = new List<int>();
-                for (var factor = position - 1; factor > generateIndex; factor--)
-                {
-                    factors.Add(propagates[factor]);
-                }
-
-                factors.Add(generates[generateIndex]);
-                terms.Add(AndAll(builder, factors));
+                terms.Add(Balanced(builder, LogicGate.And, [.. PassedOnAfter(generateIndex, position), generates[generateIndex]]));
             }
 
-            var carryFactors = new List<int>();
-            for (var factor = position - 1; factor >= 0; factor--)
-            {
-                carryFactors.Add(propagates[factor]);
-            }
-
-            carryFactors.Add(carryIn);
-            terms.Add(AndAll(builder, carryFactors));
-            carries[position] = OrAll(builder, terms);
+            terms.Add(Balanced(builder, LogicGate.And, [.. PassedOnAfter(-1, position), carryIn]));
+            carries[position] = Balanced(builder, LogicGate.Or, terms);
         }
 
         var outputs = new int[bits + 1];
@@ -235,44 +222,21 @@ public sealed class BooleanCircuit
 
         outputs[bits] = carries[bits];
         return builder.Build(outputs);
+
+        // Whether each place after this one and before the end passes a carry on, the last place first.
+        IEnumerable<int> PassedOnAfter(int place, int end) =>
+            Enumerable.Range(place + 1, end - place - 1).Reverse().Select(between => propagates[between]);
     }
 
-    private static int AndAll(Builder builder, IReadOnlyList<int> nodes)
+    // Neighbours in pairs, then the results in pairs, so the depth grows with the logarithm of the number of nodes.
+    private static int Balanced(Builder builder, LogicGate gate, IReadOnlyList<int> nodes)
     {
-        var current = new List<int>(nodes);
-        while (current.Count > 1)
+        while (nodes.Count > 1)
         {
-            var next = new List<int>();
-            for (var index = 0; index < current.Count; index += 2)
-            {
-                next.Add(index + 1 < current.Count
-                    ? builder.Add(LogicGate.And, current[index], current[index + 1])
-                    : current[index]);
-            }
-
-            current = next;
+            nodes = [.. nodes.Chunk(2).Select(pair => pair is [var first, var second] ? builder.Add(gate, first, second) : pair[0])];
         }
 
-        return current[0];
-    }
-
-    private static int OrAll(Builder builder, IReadOnlyList<int> nodes)
-    {
-        var current = new List<int>(nodes);
-        while (current.Count > 1)
-        {
-            var next = new List<int>();
-            for (var index = 0; index < current.Count; index += 2)
-            {
-                next.Add(index + 1 < current.Count
-                    ? builder.Add(LogicGate.Or, current[index], current[index + 1])
-                    : current[index]);
-            }
-
-            current = next;
-        }
-
-        return current[0];
+        return nodes[0];
     }
 
     private readonly record struct Gate(LogicGate Kind, int[] Inputs);

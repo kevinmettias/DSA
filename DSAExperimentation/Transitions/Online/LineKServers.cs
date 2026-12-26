@@ -52,16 +52,7 @@ public static class LineKServers
 
         foreach (var request in requests)
         {
-            var next = new Dictionary<(int First, int Second), int>();
-
-            foreach (var pair in dp)
-            {
-                var (first, second) = pair.Key;
-                Relax(next, (Math.Min(request, second), Math.Max(request, second)), pair.Value + Math.Abs(first - request));
-                Relax(next, (Math.Min(first, request), Math.Max(first, request)), pair.Value + Math.Abs(second - request));
-            }
-
-            dp = next;
+            dp = AfterServing(request, dp);
         }
 
         return dp.Values.Min();
@@ -86,16 +77,7 @@ public static class LineKServers
 
         foreach (var request in requests)
         {
-            var nextWork = new Dictionary<(int First, int Second), int>();
-            foreach (var pair in workFunction)
-            {
-                var (first, second) = pair.Key;
-                Relax(nextWork, (Math.Min(request, second), Math.Max(request, second)),
-                    pair.Value + Math.Abs(first - request));
-                Relax(nextWork, (Math.Min(first, request), Math.Max(first, request)),
-                    pair.Value + Math.Abs(second - request));
-            }
-
+            var nextWork = AfterServing(request, workFunction);
             var bestState = current;
             var bestScore = int.MaxValue;
             foreach (var state in nextWork.Keys)
@@ -115,6 +97,20 @@ public static class LineKServers
         }
 
         return movement;
+    }
+
+    // The least movement that ends in each pair of positions, once either server has gone to the request.
+    private static Dictionary<(int First, int Second), int> AfterServing(int request, Dictionary<(int First, int Second), int> work)
+    {
+        var next = new Dictionary<(int First, int Second), int>();
+
+        foreach (var ((first, second), moved) in work)
+        {
+            Relax(next, (Math.Min(request, second), Math.Max(request, second)), moved + Math.Abs(first - request));
+            Relax(next, (Math.Min(first, request), Math.Max(first, request)), moved + Math.Abs(second - request));
+        }
+
+        return next;
     }
 
     private static int MoveDistance((int First, int Second) from, (int First, int Second) to)

@@ -1,3 +1,5 @@
+using DSAExperimentation.Relations.Graphs.Adjacency;
+
 namespace DSAExperimentation.Relations.Graphs.Matching;
 
 // The matchings are counted one by one, not by a formula: take the uncovered vertex of the lowest number, and go through
@@ -30,22 +32,17 @@ public static class PerfectMatchings
     {
         ArgumentOutOfRangeException.ThrowIfNegative(vertexCount);
         ArgumentNullException.ThrowIfNull(edges);
-        List<int>[] adjacency = [.. Enumerable.Range(0, vertexCount).Select(_ => new List<int>())];
 
-        foreach (var (first, second) in edges)
+        if (edges.Any(edge => edge.First == edge.Second))
         {
-            if (first == second || (uint)first >= vertexCount || (uint)second >= vertexCount)
-            {
-                throw new ArgumentException("Every edge joins two different vertices of the graph.", nameof(edges));
-            }
+            throw new ArgumentException("Every edge joins two different vertices of the graph.", nameof(edges));
+        }
 
-            if (adjacency[first].Contains(second))
-            {
-                throw new ArgumentException("No two edges join the same pair of vertices.", nameof(edges));
-            }
+        var adjacency = NeighborLists.BothWays(vertexCount, edges);
 
-            adjacency[first].Add(second);
-            adjacency[second].Add(first);
+        if (adjacency.Any(neighbors => neighbors.Distinct().Count() < neighbors.Count))
+        {
+            throw new ArgumentException("No two edges join the same pair of vertices.", nameof(edges));
         }
 
         return adjacency;

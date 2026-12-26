@@ -114,15 +114,7 @@ public sealed record AbelianInvariants(int Rank, IReadOnlyList<BigInteger> Torsi
             AddRow(rows, corner, row, -(rows[row][corner] / pivot), columns);
         }
 
-        for (var column = corner + 1; column < columns; column++)
-        {
-            var factor = rows[corner][column] / pivot;
-
-            foreach (var row in rows)
-            {
-                row[column] -= factor * row[corner];
-            }
-        }
+        ReduceCornerRow();
 
         if (Enumerable.Range(corner + 1, rows.Length - corner - 1).Any(row => !rows[row][corner].IsZero)
             || Enumerable.Range(corner + 1, columns - corner - 1).Any(column => !rows[corner][column].IsZero))
@@ -135,22 +127,27 @@ public sealed record AbelianInvariants(int Rank, IReadOnlyList<BigInteger> Torsi
             if (rows[row].Skip(corner + 1).Any(entry => !(entry % pivot).IsZero))
             {
                 AddRow(rows, row, corner, BigInteger.One, columns);
-
-                for (var column = corner + 1; column < columns; column++)
-                {
-                    var factor = rows[corner][column] / pivot;
-
-                    foreach (var other in rows)
-                    {
-                        other[column] -= factor * other[corner];
-                    }
-                }
+                ReduceCornerRow();
 
                 return false;
             }
         }
 
         return true;
+
+        // Takes multiples of the corner's column from the others until the corner's row holds remainders only.
+        void ReduceCornerRow()
+        {
+            for (var column = corner + 1; column < columns; column++)
+            {
+                var factor = rows[corner][column] / pivot;
+
+                foreach (var row in rows)
+                {
+                    row[column] -= factor * row[corner];
+                }
+            }
+        }
     }
 
     private static void AddRow(BigInteger[][] rows, int from, int to, BigInteger factor, int columns)

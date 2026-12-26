@@ -60,13 +60,6 @@ public sealed class FoldedRange<Element, TOperation> : IPointAssignRangeQuery<El
             throw new ArgumentOutOfRangeException(nameof(left), left, RangeOutOfBoundsMessage);
         }
 
-        var combined = TOperation.Identity;
-
-        for (var index = left; index <= right; index++)
-        {
-            combined = TOperation.Combine(combined, _values[index]);
-        }
-
-        return combined;
+        return Scan.Total<TOperation, Element>(_values.AsSpan(left, right - left + 1));
     }
 }

@@ -1,3 +1,5 @@
+using DSAExperimentation.Relations.Graphs.Adjacency;
+
 namespace DSAExperimentation.Relations.Graphs.Matching;
 
 // Edmonds's blossom algorithm (1965). In a graph with odd cycles a search along alternating paths can reach a vertex with
@@ -17,20 +19,13 @@ public static class GeneralMatching
     {
         ArgumentOutOfRangeException.ThrowIfNegative(vertexCount);
         ArgumentNullException.ThrowIfNull(edges);
-        var adjacency = Enumerable.Range(0, vertexCount).Select(_ => new List<int>()).ToArray();
 
-        foreach (var (first, second) in edges)
+        if (edges.Any(edge => edge.First == edge.Second))
         {
-            if (first < 0 || first >= vertexCount || second < 0 || second >= vertexCount || first == second)
-            {
-                throw new ArgumentOutOfRangeException(nameof(edges));
-            }
-
-            adjacency[first].Add(second);
-            adjacency[second].Add(first);
+            throw new ArgumentOutOfRangeException(nameof(edges));
         }
 
-        var search = new BlossomSearch(adjacency);
+        var search = new BlossomSearch(NeighborLists.BothWays(vertexCount, edges));
 
         for (var vertex = 0; vertex < vertexCount; vertex++)
         {

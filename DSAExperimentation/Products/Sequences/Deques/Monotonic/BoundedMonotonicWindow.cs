@@ -50,38 +50,15 @@ public sealed class BoundedMonotonicWindow<Key, TOrder, TDeque> : IWindowAggrega
             throw new InvalidOperationException(FullMessage);
         }
 
-        while (_entries.TryPeekBack(out var back) && TOrder.IsDominatedBy(back.Key, key))
-        {
-            _entries.TryPopBack(out _);
-        }
-
-        _ = _entries.TryPushBack((position, key));
+        MonotonicEntries.Push<Key, TOrder, TDeque>(_entries, position, key);
     }
 
     /// <summary>Drops every entry whose position is below <paramref name="firstPosition"/>.</summary>
     /// <param name="firstPosition">The first position still inside the window.</param>
-    public void EvictBefore(int firstPosition)
-    {
-        while (_entries.TryPeekFront(out var front) && front.Position < firstPosition)
-        {
-            _entries.TryPopFront(out _);
-        }
-    }
+    public void EvictBefore(int firstPosition) => MonotonicEntries.EvictBefore<Key, TDeque>(_entries, firstPosition);
 
     /// <summary>The window's extremum: the front entry's key, which no later key dominates.</summary>
     /// <param name="aggregate">The extremum, when the window holds a key.</param>
     /// <returns>Whether the window holds a key.</returns>
-    public bool TryPeek([MaybeNullWhen(false)] out Key aggregate)
-    {
-        if (!_entries.TryPeekFront(out var front))
-        {
-            aggregate = default;
-
-            return false;
-        }
-
-        aggregate = front.Key;
-
-        return true;
-    }
+    public bool TryPeek([MaybeNullWhen(false)] out Key aggregate) => MonotonicEntries.TryPeek(_entries, out aggregate);
 }

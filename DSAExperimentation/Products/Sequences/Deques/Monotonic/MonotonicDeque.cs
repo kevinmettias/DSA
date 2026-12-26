@@ -31,26 +31,14 @@ public sealed class MonotonicDeque<Key, TOrder> : IWindowAggregate<Key>
     /// <summary>Appends an entry at the back after evicting every entry whose key it dominates.</summary>
     /// <param name="position">The entry's position, which must not be below any position already pushed.</param>
     /// <param name="key">The entry's key.</param>
-    public void Push(int position, Key key)
-    {
-        while (_entries.TryPeekBack(out var back) && TOrder.IsDominatedBy(back.Key, key))
-        {
-            _entries.TryPopBack(out _);
-        }
-
-        _ = _entries.TryPushBack((position, key));
-    }
+    public void Push(int position, Key key) =>
+        MonotonicEntries.Push<Key, TOrder, NeverFull<(int Position, Key Key)>>(new(_entries), position, key);
 
     // Drops every front entry whose position is below firstPosition - the ones the window has slid past.
     /// <summary>Drops every entry whose position is below <paramref name="firstPosition"/>.</summary>
     /// <param name="firstPosition">The first position still inside the window.</param>
-    public void EvictBefore(int firstPosition)
-    {
-        while (_entries.TryPeekFront(out var front) && front.Position < firstPosition)
-        {
-            _entries.TryPopFront(out _);
-        }
-    }
+    public void EvictBefore(int firstPosition) =>
+        MonotonicEntries.EvictBefore<Key, NeverFull<(int Position, Key Key)>>(new(_entries), firstPosition);
 
     /// <summary>Reads the front entry, the extremum of the keys still held, without removing it.</summary>
     /// <param name="front">The front entry, newest on a tie, or <c>default</c> when the deque is empty.</param>
@@ -59,19 +47,8 @@ public sealed class MonotonicDeque<Key, TOrder> : IWindowAggregate<Key>
 
     // The window's extremum alone, as IWindowAggregate asks it (program S): the front's key, which no later key
     // dominates.
-    public bool TryPeek([MaybeNullWhen(false)] out Key aggregate)
-    {
-        if (!_entries.TryPeekFront(out var front))
-        {
-            aggregate = default;
-
-            return false;
-        }
-
-        aggregate = front.Key;
-
-        return true;
-    }
+    public bool TryPeek([MaybeNullWhen(false)] out Key aggregate) =>
+        MonotonicEntries.TryPeek(new NeverFull<(int Position, Key Key)>(_entries), out aggregate);
 
     /// <summary>Removes the front entry, the extremum of the keys still held.</summary>
     /// <param name="front">The removed entry, newest on a tie, or <c>default</c> when the deque is empty.</param>

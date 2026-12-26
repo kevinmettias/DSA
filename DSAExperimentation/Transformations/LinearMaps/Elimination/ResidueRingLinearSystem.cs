@@ -132,8 +132,8 @@ public static class ResidueRingLinearSystem<TModulus>
             {
                 (rows[corner], rows[row]) = (rows[row], rows[corner]);
                 (changedTarget[corner], changedTarget[row]) = (changedTarget[row], changedTarget[corner]);
-                SwapColumns(rows, corner, column);
-                SwapColumns(columnMoves, corner, column);
+                Columns.Exchange(rows, corner, column);
+                Columns.Exchange(columnMoves, corner, column);
                 ClearCross(rows, changedTarget, columnMoves, corner);
                 pivots.Add(rows[corner][corner]);
             }
@@ -221,14 +221,6 @@ public static class ResidueRingLinearSystem<TModulus>
 
             (row, column) = (-1, -1);
             return false;
-        }
-
-        private static void SwapColumns(long[][] rows, int one, int other)
-        {
-            foreach (var row in rows)
-            {
-                (row[one], row[other]) = (row[other], row[one]);
-            }
         }
 
         // Clears the corner's row and column but for the corner itself: rows first, then columns, and

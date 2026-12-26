@@ -1,4 +1,5 @@
 using DSAExperimentation.Relations.Equivalences;
+using DSAExperimentation.Relations.Graphs.Adjacency;
 using DSAExperimentation.Relations.Graphs.Automata;
 using DSAExperimentation.Relations.Graphs.Reachability;
 
@@ -197,15 +198,8 @@ public static class AutomataAlgorithms
     // The states on some path from the start to an accepting state. No word needs any other state.
     private static bool[] UsefulStates(IDeterministicFiniteAutomaton dfa)
     {
-        var predecessors = Enumerable.Range(0, dfa.StateCount).Select(_ => new List<int>()).ToArray();
-        for (var state = 0; state < dfa.StateCount; state++)
-        {
-            foreach (var target in Successors(state))
-            {
-                predecessors[target].Add(state);
-            }
-        }
-
+        var steps = Enumerable.Range(0, dfa.StateCount).SelectMany(state => Successors(state).Select(target => (From: state, To: target)));
+        var predecessors = NeighborLists.Against(dfa.StateCount, steps);
         var fromStart = ReachableVertices<int>.From([dfa.StartState], Successors);
         var toAccepting = ReachableVertices<int>.From(
             Enumerable.Range(0, dfa.StateCount).Where(dfa.IsAccepting), state => predecessors[state]);

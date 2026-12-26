@@ -59,28 +59,13 @@ public sealed class SqrtBlocks<Element, TOperation> : IPointAddRangeQuery<Elemen
             return CombineValues(left, right);
         }
 
-        var total = CombineValues(left, ((firstBlock + 1) * _blockSize) - 1);
-
-        for (var block = firstBlock + 1; block < lastBlock; block++)
-        {
-            total = TOperation.Combine(total, _blockTotals[block]);
-        }
-
+        var head = CombineValues(left, ((firstBlock + 1) * _blockSize) - 1);
+        var between = Scan.Total<TOperation, Element>(_blockTotals.AsSpan(firstBlock + 1, lastBlock - firstBlock - 1));
         var tail = CombineValues(lastBlock * _blockSize, right);
 
-        return TOperation.Combine(total, tail);
+        return TOperation.Combine(TOperation.Combine(head, between), tail);
     }
 
     // The values from left to right, one by one.
-    private Element CombineValues(int left, int right)
-    {
-        var total = TOperation.Identity;
-
-        for (var index = left; index <= right; index++)
-        {
-            total = TOperation.Combine(total, _values[index]);
-        }
-
-        return total;
-    }
+    private Element CombineValues(int left, int right) => Scan.Total<TOperation, Element>(_values.AsSpan(left, right - left + 1));
 }

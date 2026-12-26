@@ -1,3 +1,5 @@
+using DSAExperimentation.Relations.Graphs.Adjacency;
+
 namespace DSAExperimentation.Relations.Graphs.Dominance;
 
 // A node dominates another when every way from the entry to that one passes it. The sets here come straight from that: a
@@ -12,7 +14,7 @@ public static class Dominators
     /// <returns>The dominators per node, itself included; none for a node the entry does not reach.</returns>
     public static IReadOnlySet<int>[] Compute(int nodeCount, IReadOnlyList<(int From, int To)> edges)
     {
-        var predecessors = Predecessors(nodeCount, edges);
+        var predecessors = NeighborLists.Against(nodeCount, edges);
         var dominators = new HashSet<int>?[nodeCount];
         var changed = nodeCount > 0;
 
@@ -85,24 +87,5 @@ public static class Dominators
         }
 
         return frontiers;
-    }
-
-    internal static List<int>[] Predecessors(int nodeCount, IReadOnlyList<(int From, int To)> edges)
-    {
-        ArgumentOutOfRangeException.ThrowIfNegative(nodeCount);
-        ArgumentNullException.ThrowIfNull(edges);
-        var predecessors = Enumerable.Range(0, nodeCount).Select(_ => new List<int>()).ToArray();
-
-        foreach (var (from, to) in edges)
-        {
-            if (from < 0 || from >= nodeCount || to < 0 || to >= nodeCount)
-            {
-                throw new ArgumentOutOfRangeException(nameof(edges));
-            }
-
-            predecessors[to].Add(from);
-        }
-
-        return predecessors;
     }
 }

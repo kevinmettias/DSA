@@ -1,3 +1,5 @@
+using DSAExperimentation.Relations.Graphs.Adjacency;
+
 namespace DSAExperimentation.Relations.Graphs.Dominance;
 
 /// <summary>Lengauer-Tarjan nearly-linear dominator tree construction.</summary>
@@ -15,22 +17,7 @@ public static class LengauerTarjan
             return [];
         }
 
-        var successors = new List<int>[nodeCount];
-        for (var node = 0; node < nodeCount; node++)
-        {
-            successors[node] = [];
-        }
-
-        foreach (var (from, to) in edges)
-        {
-            if (from < 0 || from >= nodeCount || to < 0 || to >= nodeCount)
-            {
-                throw new ArgumentOutOfRangeException(nameof(edges));
-            }
-
-            successors[from].Add(to);
-        }
-
+        var successors = NeighborLists.Along(nodeCount, edges);
         var dfsNumber = new int[nodeCount];
         var vertex = new int[nodeCount + 1];
         var parent = new int[nodeCount + 1];
@@ -76,19 +63,10 @@ public static class LengauerTarjan
             open.Push(node);
         }
 
-        var predecessors = new List<int>[count + 1];
-        for (var index = 0; index <= count; index++)
-        {
-            predecessors[index] = [];
-        }
-
-        foreach (var (from, to) in edges)
-        {
-            if (dfsNumber[from] != 0 && dfsNumber[to] != 0)
-            {
-                predecessors[dfsNumber[to]].Add(dfsNumber[from]);
-            }
-        }
+        // By the numbers of the search, and only between vertices that it reached.
+        var predecessors = NeighborLists.Against(
+            count + 1,
+            edges.Select(edge => (From: dfsNumber[edge.From], To: dfsNumber[edge.To])).Where(edge => edge.From != 0 && edge.To != 0));
 
         // Hangs every vertex between v and the root of its tree under that root, from the top down.
         void Compress(int v)

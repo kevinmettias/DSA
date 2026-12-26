@@ -1,4 +1,6 @@
 using DSAExperimentation.Products.Sequences;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees;
+using DSAExperimentation.Relations.Graphs.Adjacency;
 using DSAExperimentation.Relations.Graphs.Properties;
 using DSAExperimentation.Relations.Orders.PriorityQueues;
 
@@ -37,6 +39,14 @@ namespace DSAExperimentation.Relations.Graphs.Acyclic.Orderings;
 /// <summary>Orders a graph's nodes so each precedes its children, or reports that a cycle prevents it.</summary>
 public static class TopologicalSort
 {
+    // A graph has a cycle exactly when it has no such order, so nothing looks for a cycle in a way of its own.
+    /// <summary>Says whether some edges lead back to where they began.</summary>
+    /// <param name="vertexCount">The number of vertices, numbered from zero.</param>
+    /// <param name="edges">Each edge's source and target.</param>
+    /// <returns>True when the graph has a cycle, an edge from a vertex to itself among them.</returns>
+    public static bool HasCycle(int vertexCount, IReadOnlyList<(int From, int To)> edges) =>
+        !TrySort<CompressedSuccessors, DenseRangeVertices, int, OffsetChildren>(CompressedSuccessors.Of(vertexCount, edges), new(vertexCount), out _);
+
     /// <summary>
     /// Orders the nodes so each precedes all of its children, releasing each node's children in <c>TOrder</c>'s order.
     /// </summary>

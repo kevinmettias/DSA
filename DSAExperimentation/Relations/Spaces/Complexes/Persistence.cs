@@ -1,3 +1,5 @@
+using DSAExperimentation.Relations.Graphs.Acyclic.Orderings;
+
 namespace DSAExperimentation.Relations.Spaces.Complexes;
 
 /// <summary>A finite chain complex with a real filtration value on each cell.</summary>
@@ -166,70 +168,18 @@ public static class DiscreteMorse
     {
         ArgumentNullException.ThrowIfNull(complex);
         ArgumentNullException.ThrowIfNull(matching);
-        var adjacency = new List<int>[complex.Faces.Count];
+        var edges = matching.Select(pair => (From: pair.Key, To: pair.Value)).ToList();
 
-        for (var index = 0; index < adjacency.Length; index++)
-        {
-            adjacency[index] = [];
-        }
-
-        foreach (var (lower, upper) in matching)
-        {
-            adjacency[lower].Add(upper);
-        }
-
+        // A face of one dimension less is an edge down, but for the one it is matched with, which is the edge up above.
         for (var upper = 0; upper < complex.Faces.Count; upper++)
         {
-            var upperVertices = complex.Faces[upper].ToHashSet();
-
-            for (var lower = 0; lower < complex.Faces.Count; lower++)
-            {
-                if (complex.Faces[lower].Length != complex.Faces[upper].Length - 1)
-                {
-                    continue;
-                }
-
-                if (!matching.TryGetValue(lower, out var matchedUpper) || matchedUpper != upper)
-                {
-                    if (complex.Faces[lower].All(upperVertices.Contains))
-                    {
-                        adjacency[upper].Add(lower);
-                    }
-                }
-            }
+            var vertices = complex.Faces[upper].ToHashSet();
+            var facets = Enumerable.Range(0, complex.Faces.Count)
+                .Where(lower => complex.Faces[lower].Length == complex.Faces[upper].Length - 1 && complex.Faces[lower].All(vertices.Contains))
+                .Where(lower => !matching.TryGetValue(lower, out var matched) || matched != upper);
+            edges.AddRange(facets.Select(lower => (From: upper, To: lower)));
         }
 
-        var state = new int[adjacency.Length];
-
-        for (var start = 0; start < adjacency.Length; start++)
-        {
-            if (state[start] == 0 && HasCycle(start, adjacency, state))
-            {
-                return false;
-            }
-        }
-
-        return true;
-    }
-
-    private static bool HasCycle(int node, List<int>[] adjacency, int[] state)
-    {
-        state[node] = 1;
-
-        foreach (var next in adjacency[node])
-        {
-            if (state[next] == 1)
-            {
-                return true;
-            }
-
-            if (state[next] == 0 && HasCycle(next, adjacency, state))
-            {
-                return true;
-            }
-        }
-
-        state[node] = 2;
-        return false;
+        return !TopologicalSort.HasCycle(complex.Faces.Count, edges);
     }
 }

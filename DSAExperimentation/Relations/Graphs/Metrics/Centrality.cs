@@ -1,4 +1,5 @@
 using DSAExperimentation.Products.Sequences.Synchronous;
+using DSAExperimentation.Relations.Graphs.Adjacency;
 using DSAExperimentation.Relations.Graphs.Reachability;
 
 namespace DSAExperimentation.Relations.Graphs.Metrics;
@@ -17,7 +18,7 @@ public static class Centrality
     public static double[] Betweenness(int vertexCount, IReadOnlyList<(int First, int Second)> edges)
     {
         var scores = new double[vertexCount];
-        var adjacency = BuildAdjacency(vertexCount, edges);
+        var adjacency = NeighborLists.BothWays(vertexCount, edges);
 
         for (var source = 0; source < vertexCount; source++)
         {
@@ -47,52 +48,22 @@ public static class Centrality
         return scores;
     }
 
-    private static List<int>[] BuildAdjacency(int vertexCount, IReadOnlyList<(int First, int Second)> edges)
-    {
-        var adjacency = new List<int>[vertexCount];
-        for (var vertex = 0; vertex < vertexCount; vertex++) adjacency[vertex] = [];
-        foreach (var (first, second) in edges)
-        {
-            adjacency[first].Add(second);
-            adjacency[second].Add(first);
-        }
-        return adjacency;
-    }
-
     /// <summary>Closeness as 1 / sum of shortest-path distances (0 for isolated vertices).</summary>
     /// <param name="vertexCount">The number of vertices.</param>
     /// <param name="edges">The undirected edges.</param>
     /// <returns>Closeness per vertex.</returns>
     public static double[] Closeness(int vertexCount, IReadOnlyList<(int First, int Second)> edges)
     {
-        var result = new double[vertexCount];
+        var adjacency = NeighborLists.BothWays(vertexCount, edges);
+        return [.. Enumerable.Range(0, vertexCount).Select(CloseTo)];
 
-        for (var source = 0; source < vertexCount; source++)
+        // A vertex that some other cannot be reached from is infinitely far from it.
+        double CloseTo(int source)
         {
-            var distances = ShortestDistances(vertexCount, edges, source);
-            var sum = 0.0;
-            var reachable = true;
-
-            for (var target = 0; target < vertexCount; target++)
-            {
-                if (target == source)
-                {
-                    continue;
-                }
-
-                if (distances[target] == int.MaxValue)
-                {
-                    reachable = false;
-                    break;
-                }
-
-                sum += distances[target];
-            }
-
-            result[source] = reachable && sum > 0 ? 1.0 / sum : 0.0;
+            var reached = ReachableVertices<int>.From([source], vertex => adjacency[vertex]);
+            var steps = reached.InOrder.Sum(vertex => (double)reached.StepsTo(vertex)!.Value);
+            return reached.Count == vertexCount && steps > 0 ? 1.0 / steps : 0.0;
         }
-
-        return result;
     }
 
     /// <summary>PageRank by power iteration on directed edges.</summary>
@@ -111,44 +82,6 @@ public static class Centrality
         var walk = new DampedWalk([.. Enumerable.Range(0, vertexCount).Select(vertex => successors[vertex].ToArray())], damping);
 
         return SynchronousSteps.After<double, DampedWalk>(walk, [.. Enumerable.Repeat(1.0 / vertexCount, vertexCount)], iterations);
-    }
-
-    private static int[] ShortestDistances(int vertexCount, IReadOnlyList<(int First, int Second)> edges, int source) =>
-        BfsDistances(BuildAdjacency(vertexCount, edges), source, vertexCount);
-
-    private static int[] BfsDistances(List<int>[] adjacency, int source, int vertexCount)
-    {
-        var reached = ReachableVertices<int>.From([source], vertex => adjacency[vertex]);
-        return [.. Enumerable.Range(0, vertexCount).Select(vertex => reached.StepsTo(vertex) ?? int.MaxValue)];
-    }
-
-    private static List<int>[] BuildPredecessors(
-        int vertexCount,
-        IReadOnlyList<(int First, int Second)> edges,
-        int source,
-        int[] distances)
-    {
-        var predecessors = new List<int>[vertexCount];
-
-        for (var vertex = 0; vertex < vertexCount; vertex++)
-        {
-            predecessors[vertex] = [];
-        }
-
-        foreach (var (first, second) in edges)
-        {
-            if (distances[first] + 1 == distances[second])
-            {
-                predecessors[second].Add(first);
-            }
-
-            if (distances[second] + 1 == distances[first])
-            {
-                predecessors[first].Add(second);
-            }
-        }
-
-        return predecessors;
     }
 
     // A visitor follows a random edge with the damping as the probability, and otherwise starts again anywhere. Where no edge

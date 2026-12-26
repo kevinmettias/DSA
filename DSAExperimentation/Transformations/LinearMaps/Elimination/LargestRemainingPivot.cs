@@ -33,10 +33,7 @@ public readonly struct LargestRemainingPivot<Element>(Element noise) : IPivotRul
 
         if (front != column)
         {
-            foreach (var row in rows)
-            {
-                (row[column], row[front]) = (row[front], row[column]);
-            }
+            Columns.Exchange(rows, column, front);
         }
 
         return chosen;

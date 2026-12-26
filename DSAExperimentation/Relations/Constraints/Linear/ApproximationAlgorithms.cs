@@ -1,3 +1,7 @@
+using DSAExperimentation.Relations.Graphs;
+using DSAExperimentation.Relations.Graphs.Adjacency;
+using DSAExperimentation.Relations.Graphs.MinimumSpanningTrees;
+
 namespace DSAExperimentation.Relations.Constraints.Linear;
 
 // W4 exact oracles and ratio-bounded approximation engines over plain optimization models:
@@ -475,8 +479,7 @@ public static class TravelingSalesmanApproximation
     /// <returns>The shortcut tour cost.</returns>
     public static double MstDouble(double[][] distances)
     {
-        var (adjacency, _) = BuildMst(distances);
-        var order = Preorder(adjacency, 0);
+        var order = Preorder(NeighborLists.BothWays(distances.Length, SpanningTree(distances)), 0);
         return TourCost(order, distances);
     }
 
@@ -487,70 +490,23 @@ public static class TravelingSalesmanApproximation
     /// <returns>The shortcut tour cost.</returns>
     public static double Christofides(double[][] distances)
     {
-        var (adjacency, degree) = BuildMst(distances);
-        var odd = Enumerable.Range(0, distances.Length).Where(vertex => degree[vertex] % 2 == 1).ToList();
-        var graph = adjacency.Select(list => new List<int>(list)).ToArray();
-
-        foreach (var (first, second) in MinimumPerfectMatching(odd, distances))
-        {
-            graph[first].Add(second);
-            graph[second].Add(first);
-        }
+        var tree = SpanningTree(distances);
+        var odd = tree.SelectMany(edge => new[] { edge.First, edge.Second }).CountBy(vertex => vertex)
+            .Where(met => met.Value % 2 == 1).Select(met => met.Key).Order().ToList();
+        var graph = NeighborLists.BothWays(distances.Length, [.. tree, .. MinimumPerfectMatching(odd, distances)]);
 
         var order = new List<int>();
         Euler(graph, 0, order);
         return TourCost([.. order.Distinct()], distances);
     }
 
-    private static (List<int>[] Adjacency, int[] Degree) BuildMst(double[][] distances)
+    // Every pair of places is an edge, so the matrix itself is the graph.
+    private static List<(int First, int Second)> SpanningTree(double[][] distances)
     {
-        var n = distances.Length;
-        var inTree = new bool[n];
-        var key = Enumerable.Repeat(double.PositiveInfinity, n).ToArray();
-        var parent = Enumerable.Repeat(-1, n).ToArray();
-        var adjacency = new List<int>[n];
-        var degree = new int[n];
-
-        for (var index = 0; index < n; index++)
-        {
-            adjacency[index] = [];
-        }
-
-        key[0] = 0;
-
-        for (var step = 0; step < n; step++)
-        {
-            var next = -1;
-
-            for (var vertex = 0; vertex < n; vertex++)
-            {
-                if (!inTree[vertex] && (next < 0 || key[vertex] < key[next]))
-                {
-                    next = vertex;
-                }
-            }
-
-            inTree[next] = true;
-
-            if (parent[next] >= 0)
-            {
-                adjacency[next].Add(parent[next]);
-                adjacency[parent[next]].Add(next);
-                degree[next]++;
-                degree[parent[next]]++;
-            }
-
-            for (var other = 0; other < n; other++)
-            {
-                if (!inTree[other] && distances[next][other] < key[other])
-                {
-                    key[other] = distances[next][other];
-                    parent[other] = next;
-                }
-            }
-        }
-
-        return (adjacency, degree);
+        var tree = MinimumSpanningTree.Prim<
+            DenseWeights<JaggedWeights<double>, double>, DenseRangeVertices, int, MatrixRow<JaggedWeights<double>, double>, double>(
+            new(new(distances, distances.Length)), new(distances.Length));
+        return [.. tree.Select(edge => (edge.A, edge.B))];
     }
 
     private static void Euler(List<int>[] graph, int vertex, List<int> order)

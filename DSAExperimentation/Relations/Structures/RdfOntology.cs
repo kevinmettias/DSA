@@ -51,83 +51,49 @@ public sealed class RdfOntology
     public IReadOnlySet<(string Subject, string Predicate, string Object)> Closure()
     {
         var closure = new HashSet<(string Subject, string Predicate, string Object)>(_triples);
-        var changed = true;
-        while (changed)
+        int known;
+
+        do
         {
-            changed = false;
-            var snapshot = closure.ToList();
-
-            // Subclass and subproperty transitivity.
-            foreach (var first in snapshot.Where(t => t.Predicate is SubClassOf or SubPropertyOf))
-            {
-                foreach (var second in snapshot.Where(t => t.Predicate == first.Predicate && t.Subject == first.Object))
-                {
-                    changed |= closure.Add((first.Subject, first.Predicate, second.Object));
-                }
-            }
-
-            // Type propagation through subclass hierarchy.
-            foreach (var typeAssertion in snapshot.Where(t => t.Predicate == Type))
-            {
-                foreach (var subclass in snapshot.Where(t => t.Predicate == SubClassOf && t.Subject == typeAssertion.Object))
-                {
-                    changed |= closure.Add((typeAssertion.Subject, Type, subclass.Object));
-                }
-            }
-
-            // Subproperty propagation, domain, range.
-            foreach (var assertion in snapshot.Where(t => t.Predicate is not (Type or SubClassOf or SubPropertyOf or Domain or Range or InverseOf)))
-            {
-                foreach (var subproperty in snapshot.Where(t => t.Predicate == SubPropertyOf && t.Subject == assertion.Predicate))
-                {
-                    changed |= closure.Add((assertion.Subject, subproperty.Object, assertion.Object));
-                }
-
-                foreach (var domain in snapshot.Where(t => t.Predicate == Domain && t.Subject == assertion.Predicate))
-                {
-                    changed |= closure.Add((assertion.Subject, Type, domain.Object));
-                }
-
-                foreach (var range in snapshot.Where(t => t.Predicate == Range && t.Subject == assertion.Predicate))
-                {
-                    changed |= closure.Add((assertion.Object, Type, range.Object));
-                }
-
-                // Being inverse is symmetric, so the declaration is read from both sides.
-                foreach (var inverse in snapshot.Where(t => t.Predicate == InverseOf))
-                {
-                    if (inverse.Subject == assertion.Predicate)
-                    {
-                        changed |= closure.Add((assertion.Object, inverse.Object, assertion.Subject));
-                    }
-
-                    if (inverse.Object == assertion.Predicate)
-                    {
-                        changed |= closure.Add((assertion.Object, inverse.Subject, assertion.Subject));
-                    }
-                }
-
-                if (snapshot.Contains((assertion.Predicate, Type, SymmetricProperty)))
-                {
-                    changed |= closure.Add((assertion.Object, assertion.Predicate, assertion.Subject));
-                }
-            }
-
-            // Transitive properties.
-            foreach (var transitive in snapshot.Where(t => t.Predicate == Type && t.Object == TransitiveProperty))
-            {
-                var property = transitive.Subject;
-                foreach (var left in snapshot.Where(t => t.Predicate == property))
-                {
-                    foreach (var right in snapshot.Where(t => t.Predicate == property && t.Subject == left.Object))
-                    {
-                        changed |= closure.Add((left.Subject, property, right.Object));
-                    }
-                }
-            }
+            known = closure.Count;
+            closure.UnionWith([.. InOneStepFrom([.. closure])]);
         }
+        while (closure.Count > known);
 
         return closure;
+    }
+
+    private static IEnumerable<(string Subject, string Predicate, string Object)> InOneStepFrom(
+        IReadOnlyList<(string Subject, string Predicate, string Object)> known)
+    {
+        var bySubject = known.ToLookup(triple => (triple.Subject, triple.Predicate), triple => triple.Object);
+        var inverses = known.Where(triple => triple.Predicate == InverseOf)
+            .SelectMany(triple => new[] { (Of: triple.Subject, Is: triple.Object), (Of: triple.Object, Is: triple.Subject) })
+            .ToLookup(pair => pair.Of, pair => pair.Is);
+
+        return known.SelectMany(triple => triple.Predicate switch
+        {
+            // What is under a class or a property is under whatever that one is under, and so is what belongs to it.
+            SubClassOf or SubPropertyOf => bySubject[(triple.Object, triple.Predicate)].Select(above => (triple.Subject, triple.Predicate, above)),
+            Type => bySubject[(triple.Object, SubClassOf)].Select(above => (triple.Subject, Type, above)),
+            Domain or Range or InverseOf => [],
+            _ => FromAnAssertion(triple),
+        }).Concat(Chained());
+
+        IEnumerable<(string Subject, string Predicate, string Object)> FromAnAssertion((string Subject, string Predicate, string Object) told) =>
+        [
+            .. bySubject[(told.Predicate, SubPropertyOf)].Select(above => (told.Subject, above, told.Object)),
+            .. bySubject[(told.Predicate, Domain)].Select(domain => (told.Subject, Type, domain)),
+            .. bySubject[(told.Predicate, Range)].Select(range => (told.Object, Type, range)),
+
+            // Being inverse is symmetric, so the declaration was read from both sides.
+            .. inverses[told.Predicate].Select(inverse => (told.Object, inverse, told.Subject)),
+            .. bySubject[(told.Predicate, Type)].Where(kind => kind == SymmetricProperty).Select(_ => (told.Object, told.Predicate, told.Subject)),
+        ];
+
+        IEnumerable<(string Subject, string Predicate, string Object)> Chained() =>
+            known.Where(triple => bySubject[(triple.Predicate, Type)].Contains(TransitiveProperty))
+                .SelectMany(triple => bySubject[(triple.Object, triple.Predicate)].Select(end => (triple.Subject, triple.Predicate, end)));
     }
 
     /// <summary>Checks whether a triple is entailed by the finite ontology.</summary>

@@ -39,10 +39,8 @@ public sealed class MatrixScan<Element, TOperation> : IPointAddRectangleQuery<El
 
         for (var row = top; row <= bottom; row++)
         {
-            for (var column = left; column <= right; column++)
-            {
-                total = TOperation.Combine(total, _cells[row][column]);
-            }
+            var rowTotal = Scan.Total<TOperation, Element>(_cells[row].AsSpan(left, right - left + 1));
+            total = TOperation.Combine(total, rowTotal);
         }
 
         return total;

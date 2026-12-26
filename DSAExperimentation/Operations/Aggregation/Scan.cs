@@ -24,6 +24,23 @@ public static class Scan
     private const string LengthMessage = "The destination's length does not fit the scan.";
     private const string OverlapMessage = "A total would replace a value that is not read yet.";
 
+    // Reading from left to right needs no law, so an operation that is not associative has a total too: the one from the left.
+    /// <summary>Combines a sequence from left to right.</summary>
+    /// <param name="values">The sequence.</param>
+    /// <returns>The combination of all of it; the identity when there is nothing.</returns>
+    public static Element Total<TOperation, Element>(ReadOnlySpan<Element> values)
+        where TOperation : struct, IUnitalMagma<Element>
+    {
+        var total = TOperation.Identity;
+
+        foreach (var value in values)
+        {
+            total = TOperation.Combine(total, value);
+        }
+
+        return total;
+    }
+
     /// <summary>Writes the combination of each prefix that ends at and includes each position.</summary>
     /// <param name="values">The sequence scanned.</param>
     /// <param name="totals">

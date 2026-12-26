@@ -45,11 +45,7 @@ public static class SlidingWindowSearch
         {
             steps.AddRight(state, items[right]);
 
-            while (left <= right && !steps.IsFeasible(state))
-            {
-                steps.RemoveLeft(state, items[left]);
-                left++;
-            }
+            left = ShrunkToFeasible(items, steps, left, right);
 
             if (left > right)
             {
@@ -122,11 +118,7 @@ public static class SlidingWindowSearch
         {
             steps.AddRight(state, items[right]);
 
-            while (left <= right && !steps.IsFeasible(state))
-            {
-                steps.RemoveLeft(state, items[left]);
-                left++;
-            }
+            left = ShrunkToFeasible(items, steps, left, right);
 
             if (left <= right)
             {
@@ -137,5 +129,17 @@ public static class SlidingWindowSearch
         }
 
         return count;
+    }
+
+    // Drops items from the left until the window is feasible, which is at the latest when it holds none.
+    private static int ShrunkToFeasible<TItem, TState>(ReadOnlySpan<TItem> items, SlidingWindowSteps<TItem, TState> steps, int left, int right)
+    {
+        while (left <= right && !steps.IsFeasible(steps.State))
+        {
+            steps.RemoveLeft(steps.State, items[left]);
+            left++;
+        }
+
+        return left;
     }
 }

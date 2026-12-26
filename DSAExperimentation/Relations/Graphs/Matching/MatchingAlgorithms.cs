@@ -1,3 +1,5 @@
+using DSAExperimentation.Relations.Graphs.Adjacency;
+
 namespace DSAExperimentation.Relations.Graphs.Matching;
 
 // Bipartite maximum matching (Kuhn augmenting paths and Hopcroft-Karp layers), weighted square
@@ -8,7 +10,7 @@ public readonly struct KuhnMatching : IMatching
     /// <inheritdoc/>
     public int[] MaximumMatching(int leftCount, int rightCount, IReadOnlyList<(int Left, int Right)> edges)
     {
-        var paths = new AlternatingPaths(BuildAdjacency(leftCount, rightCount, edges), rightCount);
+        var paths = new AlternatingPaths(NeighborLists.Between(leftCount, rightCount, edges), rightCount);
 
         for (var left = 0; left < leftCount; left++)
         {
@@ -21,32 +23,6 @@ public readonly struct KuhnMatching : IMatching
 
         return paths.LeftMatch;
     }
-
-    internal static List<int>[] BuildAdjacency(
-        int leftCount,
-        int rightCount,
-        IReadOnlyList<(int Left, int Right)> edges)
-    {
-        ArgumentNullException.ThrowIfNull(edges);
-        var adjacency = new List<int>[leftCount];
-
-        for (var index = 0; index < leftCount; index++)
-        {
-            adjacency[index] = [];
-        }
-
-        foreach (var (left, right) in edges)
-        {
-            if (left < 0 || left >= leftCount || right < 0 || right >= rightCount)
-            {
-                throw new ArgumentOutOfRangeException(nameof(edges));
-            }
-
-            adjacency[left].Add(right);
-        }
-
-        return adjacency;
-    }
 }
 
 // Every phase takes shortest paths that share no vertex until none is left, and the shortest path is longer after it. So
@@ -57,7 +33,7 @@ public readonly struct HopcroftKarpMatching : IMatching
     /// <inheritdoc/>
     public int[] MaximumMatching(int leftCount, int rightCount, IReadOnlyList<(int Left, int Right)> edges)
     {
-        var adjacency = KuhnMatching.BuildAdjacency(leftCount, rightCount, edges);
+        var adjacency = NeighborLists.Between(leftCount, rightCount, edges);
         var paths = new AlternatingPaths(adjacency, rightCount);
 
         while (Layers(adjacency, paths) is { } layers)

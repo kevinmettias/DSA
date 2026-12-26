@@ -1,3 +1,5 @@
+using DSAExperimentation.Operations.Semirings;
+
 namespace DSAExperimentation.Transitions.Games.TwistyPuzzles;
 
 // A 2x2x2 position as two numbers: the seven movable corners' arrangement ranked in factorial base (its
@@ -104,17 +106,7 @@ internal static class CornerCoordinates
         return arrangement;
     }
 
-    private static int Code(int[] twists)
-    {
-        var code = 0;
-
-        for (var position = Corners - 1; position >= 0; position--)
-        {
-            code = (code * Slots) + twists[position];
-        }
-
-        return code;
-    }
+    private static int Code(int[] twists) => HornerRule.Evaluate<PlusTimes<int>, int>(twists, Slots);
 
     private static int[] Digits(int code)
     {

@@ -62,45 +62,13 @@ public sealed class CayleyDiagram<TElement>
 
         for (var step = 0; step < radius; step++)
         {
-            var next = new List<TElement>();
-
-            foreach (var element in frontier)
-            {
-                foreach (var generator in group.Generators)
-                {
-                    var product = group.Multiply(element, generator);
-
-                    if (seen.Add(product))
-                    {
-                        elements.Add(product);
-                        next.Add(product);
-                    }
-                }
-            }
-
-            frontier = next;
+            frontier = [.. frontier.SelectMany(ProductsOf).Where(seen.Add)];
+            elements.AddRange(frontier);
         }
 
-        var edges = new Dictionary<TElement, List<TElement>>();
+        return new(elements, elements.ToDictionary(element => element, element => ProductsOf(element).Where(seen.Contains).ToList()));
 
-        foreach (var element in elements)
-        {
-            var children = new List<TElement>();
-
-            foreach (var generator in group.Generators)
-            {
-                var product = group.Multiply(element, generator);
-
-                if (seen.Contains(product))
-                {
-                    children.Add(product);
-                }
-            }
-
-            edges[element] = children;
-        }
-
-        return new(elements, edges);
+        IEnumerable<TElement> ProductsOf(TElement element) => group.Generators.Select(generator => group.Multiply(element, generator));
     }
 
     /// <summary>Returns the right-multiplication successors of an element that lie in the ball.</summary>

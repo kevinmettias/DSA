@@ -1,3 +1,5 @@
+using DSAExperimentation.Relations.Graphs.Adjacency;
+
 namespace DSAExperimentation.Relations.Graphs.Coloring;
 
 /// <summary>Greedy graph colouring and a Chaitin-style simplify/select register allocator.</summary>
@@ -11,27 +13,12 @@ public static class GraphColoring
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(vertexCount);
         ArgumentNullException.ThrowIfNull(edges);
-        var adjacency = Adjacency(vertexCount, edges);
+        var adjacency = NeighborLists.BothWays(vertexCount, edges);
         var colors = Enumerable.Repeat(-1, vertexCount).ToArray();
 
         for (var vertex = 0; vertex < vertexCount; vertex++)
         {
-            var used = new HashSet<int>();
-            foreach (var neighbor in adjacency[vertex])
-            {
-                if (colors[neighbor] >= 0)
-                {
-                    used.Add(colors[neighbor]);
-                }
-            }
-
-            var color = 0;
-            while (used.Contains(color))
-            {
-                color++;
-            }
-
-            colors[vertex] = color;
+            colors[vertex] = LowestFree(adjacency[vertex], colors);
         }
 
         return colors;
@@ -48,7 +35,7 @@ public static class GraphColoring
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(variableCount);
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(registerCount);
         ArgumentNullException.ThrowIfNull(interference);
-        var adjacency = Adjacency(variableCount, interference);
+        var adjacency = NeighborLists.BothWays(variableCount, interference);
         var remaining = adjacency.Select(neighbors => new HashSet<int>(neighbors)).ToArray();
         var active = new bool[variableCount];
         Array.Fill(active, true);
@@ -83,20 +70,7 @@ public static class GraphColoring
         while (stack.Count > 0)
         {
             var vertex = stack.Pop();
-            var used = new HashSet<int>();
-            foreach (var neighbor in adjacency[vertex])
-            {
-                if (colors[neighbor] >= 0)
-                {
-                    used.Add(colors[neighbor]);
-                }
-            }
-
-            var color = 0;
-            while (used.Contains(color))
-            {
-                color++;
-            }
+            var color = LowestFree(adjacency[vertex], colors);
 
             if (color >= registerCount)
             {
@@ -109,15 +83,10 @@ public static class GraphColoring
         return colors;
     }
 
-    private static List<int>[] Adjacency(int vertexCount, IReadOnlyList<(int First, int Second)> edges)
+    // A neighbour without a colour yet has -1, which takes none away.
+    private static int LowestFree(List<int> neighbors, int[] colors)
     {
-        var adjacency = Enumerable.Range(0, vertexCount).Select(_ => new List<int>()).ToArray();
-        foreach (var (first, second) in edges)
-        {
-            adjacency[first].Add(second);
-            adjacency[second].Add(first);
-        }
-
-        return adjacency;
+        var used = neighbors.Select(neighbor => colors[neighbor]).ToHashSet();
+        return Enumerable.Range(0, neighbors.Count + 1).First(color => !used.Contains(color));
     }
 }

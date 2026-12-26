@@ -39,13 +39,7 @@ public sealed class PointAddArray<Element, TOperation> : IPointAddRangeQuery<Ele
     public Element Query(int left, int right)
     {
         RangeBounds.ValidateRange(left, right, _values.Length, RangeOutOfBoundsMessage);
-        var total = TOperation.Identity;
 
-        for (var index = left; index <= right; index++)
-        {
-            total = TOperation.Combine(total, _values[index]);
-        }
-
-        return total;
+        return Scan.Total<TOperation, Element>(_values.AsSpan(left, right - left + 1));
     }
 }
