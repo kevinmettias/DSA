@@ -2,6 +2,7 @@ using DSAExperimentation.Operations.Semirings;
 using DSAExperimentation.Operations.Semirings.Rings.Polynomials;
 using DSAExperimentation.Relations.Spaces.Manifolds;
 using DSAExperimentation.Relations.Spaces.OpenSets;
+using DSAExperimentation.Transformations.RealFunctions.Smooth;
 using DSAExperimentation.Values.Numbers.DualNumbers;
 
 namespace DSAExperimentation.Tests.Relations.Spaces.OpenSets;
@@ -53,7 +54,7 @@ public sealed class U54BoundaryGeometryTopologyTests
             [-1.0, 2.0],
         ];
         double[] scales = [0.0, 0.5, 2.0, 3.0];
-        var riemannian = new RiemannianFinslerMetric(new EuclideanRiemannianMetric());
+        var riemannian = new RiemannianFinslerMetric(new FlatMetric(2));
         var randers = new RandersFinslerMetric();
 
         Assert.True(FinslerNormLaws.SatisfiesNormLaws(riemannian, points, directions, scales));
@@ -65,8 +66,9 @@ public sealed class U54BoundaryGeometryTopologyTests
     [Fact]
     public void ConformalMetrics_PreserveAnglesAndRejectAnisotropicScaling()
     {
-        var euclidean = new EuclideanRiemannianMetric();
-        var scaled = new ConformalScaledMetric(euclidean, point => 2.0 + point[0]);
+        var euclidean = new FlatMetric(2);
+        var scaled = new ConformalScaledMetric(
+            euclidean, new SmoothFormula(SmoothFormula.Constant(2).Expression + SmoothFormula.Variable(0).Expression));
         var point = new[] { 0.5, 0.25 };
         double[] left = [1.0, 0.0];
         double[] right = [1.0, 1.0];
@@ -83,13 +85,13 @@ public sealed class U54BoundaryGeometryTopologyTests
     public void SyntheticDifferential_InfinitesimalSquaresToZeroAndComputesDerivative()
     {
         Assert.True(NilpotentInfinitesimal.SatisfiesNilpotentAxiom);
-        Assert.True(NilpotentInfinitesimal.IsNilpotent(DualNumber.Epsilon));
-        Assert.False(NilpotentInfinitesimal.IsNilpotent(DualNumber.One));
+        Assert.True(NilpotentInfinitesimal.IsNilpotent(DualNumber<RealNumber>.Epsilon));
+        Assert.False(NilpotentInfinitesimal.IsNilpotent(DualNumber<RealNumber>.One));
 
-        var evaluated = NilpotentInfinitesimal.Evaluate(value => DualNumber.Multiply(value, value), 3.0);
-        Assert.Equal(9.0, evaluated.Real);
-        Assert.Equal(6.0, evaluated.Infinitesimal);
-        Assert.Equal(6.0, NilpotentInfinitesimal.Derivative(value => DualNumber.Multiply(value, value), 3.0));
+        var evaluated = NilpotentInfinitesimal.Evaluate(value => value * value, 3.0);
+        Assert.Equal(9.0, evaluated.Real.Value);
+        Assert.Equal(6.0, evaluated.Infinitesimal.Value);
+        Assert.Equal(6.0, NilpotentInfinitesimal.Derivative(value => value * value, 3.0));
     }
 
     [Fact]
@@ -185,14 +187,10 @@ public sealed class U54BoundaryGeometryTopologyTests
 
     private readonly struct AnisotropicMetric : IRiemannianMetric
     {
-        public IManifold UnderlyingManifold => new EuclideanManifold(2);
-
         public int Dimension => 2;
 
-        public double Component(int first, int second, double[] point) =>
-            first == second ? first == 0 ? 1.0 : 2.0 : 0.0;
-
-        public double Derivative(int first, int second, int direction, double[] point) => 0.0;
+        public TNumber Component<TNumber>(int first, int second, ReadOnlySpan<TNumber> point)
+            where TNumber : struct, ISmoothNumber<TNumber> => first == second ? first == 0 ? 1.0 : 2.0 : 0.0;
     }
 
     // A frame whose join of a family is always the bottom keeps the distributive law, 0 = 0, but joins nothing.

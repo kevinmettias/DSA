@@ -17,16 +17,9 @@ public static class ConformalEquivalence
         ArgumentNullException.ThrowIfNull(point);
         ArgumentNullException.ThrowIfNull(left);
         ArgumentNullException.ThrowIfNull(right);
-        var dimension = metric.Dimension;
-
-        if (left.Length < dimension || right.Length < dimension || point.Length < dimension)
-        {
-            throw new ArgumentException("Vectors and point must cover the metric dimension.");
-        }
-
-        var inner = Inner(metric, point, left, right);
-        var leftSquared = Inner(metric, point, left, left);
-        var rightSquared = Inner(metric, point, right, right);
+        var inner = metric.Inner(point, left, right);
+        var leftSquared = metric.Inner(point, left, left);
+        var rightSquared = metric.Inner(point, right, right);
 
         if (leftSquared <= 0.0 || rightSquared <= 0.0)
         {
@@ -60,8 +53,8 @@ public static class ConformalEquivalence
         {
             for (var second = 0; second < left.Dimension; second++)
             {
-                var leftValue = left.Component(first, second, point);
-                var rightValue = right.Component(first, second, point);
+                var leftValue = left.ValueAt(first, second, point);
+                var rightValue = right.ValueAt(first, second, point);
 
                 if (Math.Abs(leftValue) <= tolerance)
                 {
@@ -87,20 +80,5 @@ public static class ConformalEquivalence
         }
 
         return !double.IsNaN(scale) && scale > 0.0;
-    }
-
-    private static double Inner(IRiemannianMetric metric, double[] point, double[] left, double[] right)
-    {
-        var sum = 0.0;
-
-        for (var first = 0; first < metric.Dimension; first++)
-        {
-            for (var second = 0; second < metric.Dimension; second++)
-            {
-                sum += metric.Component(first, second, point) * left[first] * right[second];
-            }
-        }
-
-        return sum;
     }
 }

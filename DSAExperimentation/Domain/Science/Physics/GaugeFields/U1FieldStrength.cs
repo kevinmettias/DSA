@@ -1,10 +1,11 @@
+using DSAExperimentation.Transformations.RealFunctions.Smooth;
+using DSAExperimentation.Values.Numbers.DualNumbers;
+
 namespace DSAExperimentation.Domain.Science.Physics.GaugeFields;
 
 /// <summary>U1FieldStrength as U(1) curvature of a connection and gauge invariance.</summary>
 public static class U1FieldStrength
 {
-    private const double Step = 1e-5;
-
     /// <summary>The field tensor F_01 = ∂_0 A_1 - ∂_1 A_0 at a point.</summary>
     /// <param name="connection">The U(1) connection.</param>
     /// <param name="x">The first coordinate.</param>
@@ -13,17 +14,19 @@ public static class U1FieldStrength
     public static double FieldTensor(U1Connection connection, double x, double y)
     {
         ArgumentNullException.ThrowIfNull(connection);
-        var derivative0A1 = (connection.Component(1, x + Step, y) - connection.Component(1, x - Step, y)) / (2.0 * Step);
-        var derivative1A0 = (connection.Component(0, x, y + Step) - connection.Component(0, x, y - Step)) / (2.0 * Step);
-        return derivative0A1 - derivative1A0;
+
+        return connection.Component(1).DerivativeIn(0).ValueAt(x, y) - connection.Component(0).DerivativeIn(1).ValueAt(x, y);
     }
 
     /// <summary>The uniform magnetic connection A = (-By/2, Bx/2).</summary>
     /// <param name="fieldStrength">The magnetic field B.</param>
     /// <returns>The connection.</returns>
     public static U1Connection UniformMagnetic(double fieldStrength) =>
-        new((x, y) => -0.5 * fieldStrength * y, (x, y) => 0.5 * fieldStrength * x);
+        new(new Proportional(-0.5 * fieldStrength, 1), new Proportional(0.5 * fieldStrength, 0));
 
-    /// <summary>Gauge invariance statement: F is unchanged by A ↦ A + dχ.</summary>
-    public static string GaugeInvariance => "The field tensor F = dA is invariant under A ↦ A + dχ.";
+    private sealed class Proportional(double factor, int variable) : ISmoothFunction
+    {
+        public TNumber At<TNumber>(ReadOnlySpan<TNumber> point)
+            where TNumber : struct, ISmoothNumber<TNumber> => factor * point[variable];
+    }
 }

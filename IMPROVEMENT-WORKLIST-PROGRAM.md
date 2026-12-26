@@ -5381,8 +5381,9 @@ table and a compressed matrix can each stand on either side.
 - **Three more matrices are computed when read.** `TensorWeights` puts two relations side by side and replaces three written-out
   tensor products. `CommutingEquations` are the equations of the maps that commute with an operator, which Morita equivalence and
   the Weyl pair each built by hand. `RealForm` is a complex matrix as a real one, so complex rank needs no elimination of its own.
-- **What stays apart.** `RiemannianCurvature` lowers an index with a sum of its own until its metrics are rewritten. A solver
-  that updates a block in place, such as a factorization, is not a product into a new matrix.
+- **What stays apart.** A solver that updates a block in place, such as a factorization, is not a product into a new matrix.
+  `RiemannianCurvature`, whose sums over an index stood apart as well, goes through the shared product since its metrics were
+  rewritten.
 - **Timing owed.** `RealMatrix.Product` skips a factor of 0 and goes through the shared loop, unmeasured.
 
 **Families whose members were copies, 2026-12-25.** A family can have many configurations and still be one mechanism written
@@ -5526,6 +5527,23 @@ From the owner's discussion of 2026-12-25 about recursive strategies, refined wh
   are found on the way, is the next larger step and not this one.
 - **One derivative, stated by the function itself.** Metrics, Lagrangians and brackets state a function once, and its
   derivative follows from it.
+
+  Built 2026-12-25. Eight places wrote differences of their own, with five different steps, and a metric stated its
+  derivatives beside its components, so the two could contradict each other. Now `ISmoothFunction` is a function stated once
+  over any `ISmoothNumber`. Over `RealNumber` it gives its value and over `DualNumber` its derivative as well; a dual number
+  over dual numbers gives the second. `PartialDerivative` and `PoissonBracket` are such functions again, so they nest:
+  Jacobi's identity can be evaluated. A metric states its components and nothing else. `MetricAtPoint` works out the
+  connection, the curvature and the divergence of Einstein's tensor, each as the same class one infinitesimal deeper.
+
+  Metrics are now put together as well. `FlatMetric` covers the space of Euclid and Minkowski's spacetime, `ProductMetric` a
+  static spacetime, the polar plane and the sphere, and with time and distance in front the space around a star. That this
+  one holds no matter comes out of its curvature. A `YangMills` potential is one `U1Connection` along each generator, and
+  only the commutator is its own.
+
+  What it changed: tolerances of 1e-3 to 1e-5 became 1e-9, and tests now compare to 13 digits instead of 4 or 5.
+  `FiniteDifferences` stays for functions known only by their values, such as the best value of a problem.
+
+  Its cost: C# has no generic lambda, so a function that is no `SmoothFormula` needs a small type of its own.
 
 #### How progress is counted
 

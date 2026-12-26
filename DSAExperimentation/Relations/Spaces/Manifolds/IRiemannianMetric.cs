@@ -1,26 +1,19 @@
+using DSAExperimentation.Values.Numbers.DualNumbers;
+
 namespace DSAExperimentation.Relations.Spaces.Manifolds;
 
-/// <summary>A Riemannian metric on a manifold with first coordinate derivatives of its components.</summary>
-public interface IRiemannianMetric
+// A metric states its components and nothing about their derivatives. It is asked for them over the numbers of the caller,
+// and over dual numbers the derivatives come along. So there is no second statement that could contradict the first, and
+// the connection and the curvature, which are derivatives of it, belong to this metric whatever it is.
+/// <summary>A manifold with a metric: at each point an inner product of the directions there.</summary>
+public interface IRiemannianMetric : IManifold
 {
-    /// <summary>The underlying manifold.</summary>
-    IManifold UnderlyingManifold { get; }
-
-    /// <summary>The manifold dimension.</summary>
-    int Dimension { get; }
-
     /// <summary>The metric component g_ij at a coordinate point.</summary>
+    /// <typeparam name="TNumber">The numbers to work it out over.</typeparam>
     /// <param name="first">The first tensor index.</param>
-    /// <param name="second">The second tensor index.</param>
-    /// <param name="point">The coordinate point.</param>
-    /// <returns>The metric component.</returns>
-    double Component(int first, int second, double[] point);
-
-    /// <summary>The derivative ∂_direction g_ij at a coordinate point.</summary>
-    /// <param name="first">The first tensor index.</param>
-    /// <param name="second">The second tensor index.</param>
-    /// <param name="direction">The coordinate direction.</param>
-    /// <param name="point">The coordinate point.</param>
-    /// <returns>The partial derivative.</returns>
-    double Derivative(int first, int second, int direction, double[] point);
+    /// <param name="second">The second tensor index. The component is the same with the two exchanged.</param>
+    /// <param name="point">The coordinates of the point.</param>
+    /// <returns>The component, with as many derivatives as the numbers carry.</returns>
+    TNumber Component<TNumber>(int first, int second, ReadOnlySpan<TNumber> point)
+        where TNumber : struct, ISmoothNumber<TNumber>;
 }

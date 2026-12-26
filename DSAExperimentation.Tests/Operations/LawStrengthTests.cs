@@ -1,22 +1,25 @@
 using System.Numerics;
 using System.Reflection;
 using DSAExperimentation.Operations.Aggregation;
-using DSAExperimentation.Operations.Monoids;
 using DSAExperimentation.Operations.Monoids.Groups;
-using DSAExperimentation.Operations.Semirings;
+using DSAExperimentation.Operations.Monoids;
 using DSAExperimentation.Operations.Semirings.Rings.Polynomials;
+using DSAExperimentation.Operations.Semirings;
 using DSAExperimentation.Products.Sequences.Aggregates;
 using DSAExperimentation.Products.Sequences.Scans;
-using DSAExperimentation.Relations.Graphs;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Segment;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Arithmetic;
 using DSAExperimentation.Relations.Graphs.Automata;
 using DSAExperimentation.Relations.Graphs.Paths;
 using DSAExperimentation.Relations.Graphs.Searching;
+using DSAExperimentation.Relations.Graphs;
+using DSAExperimentation.Relations.Spaces.Manifolds;
 using DSAExperimentation.Tests.Operations.Fixtures;
 using DSAExperimentation.Transformations.LinearMaps;
+using DSAExperimentation.Transformations.RealFunctions.Smooth;
 using DSAExperimentation.Transitions.Chains;
+using DSAExperimentation.Values.Numbers.DualNumbers;
 
 namespace DSAExperimentation.Tests.Operations;
 
@@ -91,6 +94,13 @@ public sealed partial class LawStrengthTests
         [$"{nameof(ArithmeticRules)}.{nameof(ArithmeticRules.KeptBy)}"] = Strength.Rounded,
         [typeof(Evaluation<,>).Name] = Strength.Operations,
         [$"{nameof(StackProgram)}.{nameof(StackProgram.Run)}"] = Strength.Operations,
+
+        // A derivative is worked out by the rules of arithmetic, which hold for rounded numbers up to their error.
+        [typeof(DualNumber<>).Name] = Strength.Rounded,
+        [typeof(ISmoothNumber<>).Name] = Strength.Rounded,
+        [typeof(MetricAtPoint<>).Name] = Strength.Rounded,
+        [$"{nameof(ISmoothFunction)}.{nameof(ISmoothFunction.At)}"] = Strength.Rounded,
+        [$"{nameof(IRiemannianMetric)}.{nameof(IRiemannianMetric.Component)}"] = Strength.Rounded,
 
         [typeof(SemiringProduct<,>).Name] = Strength.Operations,
         [typeof(TensorWeights<,,,>).Name] = Strength.Operations,
@@ -189,7 +199,8 @@ public sealed partial class LawStrengthTests
                 yield return KeyValuePair.Create(type.Name, ofType);
             }
 
-            foreach (var method in type.GetMethods(declared).Where(method => !method.IsPrivate && !method.Name.Contains('<')))
+            foreach (var method in type.GetMethods(declared)
+                .Where(method => !method.IsPrivate && !method.Name.Contains('<') && !KeepsAPromise(type, method)))
             {
                 if (WeakestAlgebraOf(method.GetGenericArguments()) is { } ofMethod and not Strength.Exact)
                 {
@@ -198,6 +209,13 @@ public sealed partial class LawStrengthTests
             }
         }
     }
+
+    // A method that a contract of the type promises accepts what the contract says and has no say in it. The contract is
+    // listed in its place.
+    private static bool KeepsAPromise(Type type, MethodInfo method) => type.GetInterfaces()
+        .SelectMany(contract => contract.GetMethods())
+        .Any(promised => promised.Name == method.Name
+            && promised.GetGenericArguments().Length == method.GetGenericArguments().Length);
 
     // The least any parameter that stands for an algebra asks for, or nothing where no parameter does.
     private static Strength? WeakestAlgebraOf(Type[] parameters) => parameters

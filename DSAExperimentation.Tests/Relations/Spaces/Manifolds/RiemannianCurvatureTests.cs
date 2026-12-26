@@ -1,4 +1,6 @@
 using DSAExperimentation.Relations.Spaces.Manifolds;
+using DSAExperimentation.Transformations.RealFunctions.Smooth;
+using DSAExperimentation.Values.Numbers.DualNumbers;
 
 namespace DSAExperimentation.Tests.Relations.Spaces.Manifolds;
 
@@ -10,8 +12,10 @@ namespace DSAExperimentation.Tests.Relations.Spaces.Manifolds;
 public sealed class RiemannianCurvatureTests
 {
     private static readonly RoundSphereMetric Sphere = new(2.0);
-    private static readonly EuclideanRiemannianMetric Plane = new();
+    private static readonly FlatMetric Plane = new(2);
+    private static readonly ProductMetric TwoSpheres = new(new RoundSphereMetric(2.0), new RoundSphereMetric(3.0));
     private static readonly double[] Point = [1.0, 0.0];
+    private static readonly double[] PointOfTwo = [1.0, 0.5, 1.2, 0.4];
 
     [Fact]
     public void SphereMetric_CurvatureSymmetriesAndBianchiHold()
@@ -27,27 +31,61 @@ public sealed class RiemannianCurvatureTests
                     for (var fourth = 0; fourth < 2; fourth++)
                     {
                         var value = riemann[first, second, third, fourth];
-                        Assert.Equal(-value, riemann[second, first, third, fourth], 5);
-                        Assert.Equal(-value, riemann[first, second, fourth, third], 5);
-                        Assert.Equal(value, riemann[third, fourth, first, second], 5);
+                        Assert.Equal(-value, riemann[second, first, third, fourth], 14);
+                        Assert.Equal(-value, riemann[first, second, fourth, third], 14);
+                        Assert.Equal(value, riemann[third, fourth, first, second], 14);
                         Assert.Equal(
                             0.0,
                             value
                             + riemann[first, third, fourth, second]
                             + riemann[first, fourth, second, third],
-                            5);
+                            14);
                     }
                 }
             }
         }
+
+        // R_θφθφ = R² sin²θ.
+        Assert.Equal(4 * Math.Sin(1.0) * Math.Sin(1.0), riemann[0, 1, 0, 1], 14);
     }
 
+    // Γ^θ_φφ = −sin θ cos θ and Γ^φ_θφ = Γ^φ_φθ = cot θ, whatever the radius.
     [Fact]
-    public void SphereMetric_IsTorsionFreeAndMetricCompatible()
+    public void Christoffel_OfASphere_HasTheKnownSymbols()
     {
-        Assert.True(RiemannianCurvature.IsTorsionFree(Sphere, Point));
-        Assert.True(RiemannianCurvature.IsMetricCompatible(Sphere, Point));
-        Assert.True(RiemannianCurvature.IsMetricCompatible(Plane, Point));
+        var gamma = RiemannianCurvature.Christoffel(Sphere, Point);
+        double[] expected = [0, 0, 0, -Math.Sin(1.0) * Math.Cos(1.0), 0, 1 / Math.Tan(1.0), 1 / Math.Tan(1.0), 0];
+
+        Assert.All(gamma.Cast<double>().Zip(expected), pair => Assert.Equal(pair.Second, pair.First, 14));
+    }
+
+    // Not one of the two, but both together, say which connection belongs to a metric. On the sphere the connection that
+    // turns nothing is without torsion and does not keep the metric. On the plane one that turns every direction while it
+    // is carried along the first axis keeps the metric and has torsion.
+    [Fact]
+    public void TheConnection_IsTheOneWithoutTorsionThatKeepsTheMetric()
+    {
+        var spherical = RiemannianCurvature.Christoffel(Sphere, Point);
+        var still = new double[2, 2, 2];
+        var turning = new double[2, 2, 2];
+        (turning[0, 0, 1], turning[1, 0, 0]) = (1, -1);
+
+        Assert.True(RiemannianCurvature.IsTorsionFree(spherical));
+        Assert.True(RiemannianCurvature.IsMetricCompatible(Sphere, spherical, Point));
+        Assert.True(RiemannianCurvature.IsTorsionFree(still));
+        Assert.True(RiemannianCurvature.IsMetricCompatible(Plane, still, Point));
+        Assert.False(RiemannianCurvature.IsMetricCompatible(Sphere, still, Point));
+        Assert.True(RiemannianCurvature.IsMetricCompatible(Plane, turning, Point));
+        Assert.False(RiemannianCurvature.IsTorsionFree(turning));
+    }
+
+    // A connection worked out a billionth beside the point is already noticed: nothing here is a difference of two values.
+    [Fact]
+    public void IsMetricCompatible_WithTheConnectionOfAPointNearBy_SeesTheDifference()
+    {
+        var beside = RiemannianCurvature.Christoffel(Sphere, [Point[0] + 1e-8, Point[1]]);
+
+        Assert.False(RiemannianCurvature.IsMetricCompatible(Sphere, beside, Point));
     }
 
     [Fact]
@@ -56,14 +94,14 @@ public sealed class RiemannianCurvatureTests
         var scalar = RiemannianCurvature.ScalarCurvature(Sphere, Point);
         var surface = ConstantCurvatureSurface.Sphere(2.0);
 
-        Assert.Equal(0.5, scalar, 4);
-        Assert.Equal(2.0 * surface.Curvature, scalar, 4);
+        Assert.Equal(0.5, scalar, 14);
+        Assert.Equal(2.0 * surface.Curvature, scalar, 14);
     }
 
     // Lengths in a larger unit are smaller numbers, and a sphere does not become singular by that.
     [Fact]
     public void ScalarCurvature_OfASphereMeasuredInALargeUnit_IsStillTwiceOneOverTheSquareOfItsRadius() =>
-        Assert.Equal(1.0, RiemannianCurvature.ScalarCurvature(new RoundSphereMetric(1e-7), Point) / 2e14, 1e-4);
+        Assert.Equal(1.0, RiemannianCurvature.ScalarCurvature(new RoundSphereMetric(1e-7), Point) / 2e14, 1e-12);
 
     [Fact]
     public void GeodesicEquation_ReducesToStraightLinesAndGreatCircles()
@@ -76,134 +114,29 @@ public sealed class RiemannianCurvatureTests
     [Fact]
     public void EinsteinAndWeylTensors_HaveExpectedTwoDimensionalValues()
     {
-        var einstein = RiemannianCurvature.EinsteinTensor(Sphere, Point);
-        var weyl = RiemannianCurvature.WeylTensor(Sphere, Point);
-
-        for (var first = 0; first < 2; first++)
-        {
-            for (var second = 0; second < 2; second++)
-            {
-                Assert.Equal(0.0, einstein[first, second], 4);
-            }
-        }
-
-        Assert.Equal(0.0, weyl[0, 1, 0, 1], 12);
+        Assert.All(RiemannianCurvature.EinsteinTensor(Sphere, Point).Cast<double>(), entry => Assert.Equal(0.0, entry, 14));
+        Assert.All(RiemannianCurvature.WeylTensor(Sphere, Point).Cast<double>(), entry => Assert.Equal(0.0, entry));
     }
 
+    // The conformal curvature is what is left when every trace is taken out.
     [Fact]
-    public void FourDimensionalProductSphere_HasNonzeroTraceFreeWeylTensor()
+    public void WeylTensor_OfAProductOfSpheres_IsNotZeroAndHasNoTrace()
     {
-        var metric = new ProductSphereMetric(2.0, 3.0);
-        double[] point = [1.0, 0.5, 1.2, 0.4];
-        var weyl = RiemannianCurvature.WeylTensor(metric, point);
+        var weyl = RiemannianCurvature.WeylTensor(TwoSpheres, PointOfTwo);
+        int[] all = [0, 1, 2, 3];
 
-        var maximum = 0.0;
-        for (var first = 0; first < 4; first++)
+        Assert.True(weyl.Cast<double>().Max(Math.Abs) > 0.1);
+        Assert.All(from second in all from fourth in all select (second, fourth), pair =>
         {
-            for (var second = 0; second < 4; second++)
-            {
-                for (var third = 0; third < 4; third++)
-                {
-                    for (var fourth = 0; fourth < 4; fourth++)
-                    {
-                        maximum = Math.Max(maximum, Math.Abs(weyl[first, second, third, fourth]));
-                        Assert.Equal(
-                            -weyl[first, second, third, fourth],
-                            weyl[second, first, third, fourth],
-                            4);
-                    }
-                }
-            }
-        }
+            var trace = all.Sum(index => weyl[index, pair.second, index, pair.fourth] / TwoSpheres.ValueAt(index, index, PointOfTwo));
 
-        Assert.True(maximum > 1e-4);
-
-        var inverse = new double[4, 4];
-        for (var index = 0; index < 4; index++)
-        {
-            inverse[index, index] = 1.0 / metric.Component(index, index, point);
-        }
-
-        for (var second = 0; second < 4; second++)
-        {
-            for (var fourth = 0; fourth < 4; fourth++)
-            {
-                var trace = 0.0;
-                for (var upper = 0; upper < 4; upper++)
-                {
-                    for (var lower = 0; lower < 4; lower++)
-                    {
-                        trace += inverse[upper, lower] * weyl[upper, second, lower, fourth];
-                    }
-                }
-
-                Assert.Equal(0.0, trace, 4);
-            }
-        }
-    }
-
-    private readonly struct ProductSphereMetric(double firstRadius, double secondRadius) : IRiemannianMetric
-    {
-        public IManifold UnderlyingManifold => new EuclideanManifold(4);
-
-        public int Dimension => 4;
-
-        public double Component(int first, int second, double[] point)
-        {
-            if (first != second)
-            {
-                return 0.0;
-            }
-
-            return first switch
-            {
-                0 => firstRadius * firstRadius,
-                1 => firstRadius * firstRadius * Math.Sin(point[0]) * Math.Sin(point[0]),
-                2 => secondRadius * secondRadius,
-                3 => secondRadius * secondRadius * Math.Sin(point[2]) * Math.Sin(point[2]),
-                _ => 0.0,
-            };
-        }
-
-        public double Derivative(int first, int second, int direction, double[] point)
-        {
-            if (first == 1 && second == 1 && direction == 0)
-            {
-                return 2.0 * firstRadius * firstRadius * Math.Sin(point[0]) * Math.Cos(point[0]);
-            }
-
-            if (first == 3 && second == 3 && direction == 2)
-            {
-                return 2.0 * secondRadius * secondRadius * Math.Sin(point[2]) * Math.Cos(point[2]);
-            }
-
-            return 0.0;
-        }
-    }
-
-    [Fact]
-    public void AMetricWhoseDerivativeIsWrong_IsNotCompatibleWithItsConnection()
-    {
-        Assert.True(RiemannianCurvature.IsMetricCompatible(new Stretched(2.0), [1.5, 0.3]));
-        Assert.False(RiemannianCurvature.IsMetricCompatible(new Stretched(1.9), [1.5, 0.3]));
-    }
-
-    // ds² = x² dx² + dy², whose first component has the derivative 2x.
-    private sealed class Stretched(double slope) : IRiemannianMetric
-    {
-        public IManifold UnderlyingManifold => new EuclideanManifold(2);
-
-        public int Dimension => 2;
-
-        public double Component(int first, int second, double[] point) => (first, second) switch
-        {
-            (0, 0) => point[0] * point[0],
-            (1, 1) => 1.0,
-            _ => 0.0,
-        };
-
-        public double Derivative(int first, int second, int direction, double[] point) =>
-            (first, second, direction) == (0, 0, 0) ? slope * point[0] : 0.0;
+            Assert.Equal(0.0, trace, 13);
+        });
+        Assert.All(from first in all from second in all from third in all from fourth in all select (first, second, third, fourth), place =>
+            Assert.Equal(
+                -weyl[place.first, place.second, place.third, place.fourth],
+                weyl[place.second, place.first, place.third, place.fourth],
+                13));
     }
 
     // For a product of two spheres with curvatures K and L, measured along unit vectors: (K + L)/3 in the plane of either sphere
@@ -211,55 +144,106 @@ public sealed class RiemannianCurvatureTests
     [Fact]
     public void WeylTensor_OfAProductOfSpheres_HasTheKnownValues()
     {
-        var metric = new ProductSphereMetric(2.0, 3.0);
-        double[] point = [1.0, 0.5, 1.2, 0.4];
-        var weyl = RiemannianCurvature.WeylTensor(metric, point);
+        var weyl = RiemannianCurvature.WeylTensor(TwoSpheres, PointOfTwo);
         var sum = (1 / 4.0) + (1 / 9.0);
         double Along(int first, int second) => weyl[first, second, first, second]
-            / (metric.Component(first, first, point) * metric.Component(second, second, point));
+            / (TwoSpheres.ValueAt(first, first, PointOfTwo) * TwoSpheres.ValueAt(second, second, PointOfTwo));
 
-        Assert.Equal(sum / 3, Along(0, 1), 5);
-        Assert.Equal(sum / 3, Along(2, 3), 5);
-        Assert.All(from first in (int[])[0, 1] from second in (int[])[2, 3] select Along(first, second), value => Assert.Equal(-sum / 6, value, 5));
+        Assert.Equal(sum / 3, Along(0, 1), 13);
+        Assert.Equal(sum / 3, Along(2, 3), 13);
+        Assert.All(from first in (int[])[0, 1] from second in (int[])[2, 3] select Along(first, second), value => Assert.Equal(-sum / 6, value, 13));
     }
 
-    // What the tensor is for: it is 0 for a metric that is flat but for a scale which changes from place to place.
+    // What the tensor is for: it is 0 for a metric that is flat but for a scale which changes from place to place. Such a
+    // metric e^(2f)·δ in four dimensions has the scalar curvature −6 e^(−2f) (Δf + |∇f|²).
     [Fact]
     public void WeylTensor_OfARescaledFlatMetric_IsZeroThoughItIsCurved()
     {
         double[] point = [0.3, -0.2, 0.5, 0.1];
+        var rescaled = new ConformalScaledMetric(new FlatMetric(4), default(SquareOfAScale));
+        var exponent = (Math.Sin(0.3) * -0.2) + (0.5 * 0.01);
+        var laplacian = (-Math.Sin(0.3) * -0.2) + (2 * 0.5);
+        var gradient = Math.Pow(Math.Cos(0.3) * -0.2, 2) + Math.Pow(Math.Sin(0.3), 2) + Math.Pow(0.01, 2) + Math.Pow(2 * 0.5 * 0.1, 2);
 
-        Assert.True(Math.Abs(RiemannianCurvature.ScalarCurvature(new Rescaled(), point)) > 0.1);
-        Assert.All(RiemannianCurvature.WeylTensor(new Rescaled(), point).Cast<double>(), value => Assert.Equal(0, value, 5));
+        Assert.Equal(-6 * Math.Exp(-2 * exponent) * (laplacian + gradient), RiemannianCurvature.ScalarCurvature(rescaled, point), 12);
+        Assert.All(RiemannianCurvature.WeylTensor(rescaled, point).Cast<double>(), value => Assert.Equal(0, value, 12));
+        Assert.True(RiemannianCurvature.IsEinsteinDivergenceFree(rescaled, point));
     }
 
-    // e^(2f) times the flat metric with f = sin(x)·y + z·w².
-    private sealed class Rescaled : IRiemannianMetric
+    // e^(2f) with f = sin(x)·y + z·w².
+    private readonly struct SquareOfAScale : ISmoothFunction
     {
-        public IManifold UnderlyingManifold => new EuclideanManifold(4);
+        public TNumber At<TNumber>(ReadOnlySpan<TNumber> point)
+            where TNumber : struct, ISmoothNumber<TNumber> =>
+            TNumber.Exp(2.0 * ((TNumber.Sin(point[0]) * point[1]) + (point[2] * point[3] * point[3])));
+    }
 
-        public int Dimension => 4;
+    // The plane is a line and a circle that grows with the distance, and bending the coordinates does not bend the plane.
+    [Fact]
+    public void ProductMetric_OfALineAndAGrowingCircle_IsTheFlatPlane()
+    {
+        var polar = new ProductMetric(new FlatMetric(1), new FlatMetric(1), SmoothFormula.Variable(0));
 
-        public double Component(int first, int second, double[] point) =>
-            first == second ? Math.Exp(2 * ((Math.Sin(point[0]) * point[1]) + (point[2] * point[3] * point[3]))) : 0;
+        Assert.Equal(6.25, polar.ValueAt(1, 1, 2.5, 0.3));
+        Assert.Equal(0, polar.ValueAt(0, 1, 2.5, 0.3));
+        Assert.Contains(RiemannianCurvature.Christoffel(polar, [2.5, 0.3]).Cast<double>(), symbol => Math.Abs(symbol) > 0.1);
+        Assert.All(RiemannianCurvature.RiemannTensor(polar, [2.5, 0.3]).Cast<double>(), entry => Assert.Equal(0, entry, 14));
+    }
 
-        public double Derivative(int first, int second, int direction, double[] point) => 2 * Component(first, second, point) * direction switch
-        {
-            0 => Math.Cos(point[0]) * point[1],
-            1 => Math.Sin(point[0]),
-            2 => point[3] * point[3],
-            _ => 2 * point[2] * point[3],
-        };
+    // The sphere is the same product with the circle as long as sin θ says. RoundSphereMetric states what comes out of it.
+    [Fact]
+    public void RoundSphereMetric_IsTheProductItIsMadeOf()
+    {
+        var product = new ProductMetric(new FlatMetric(1), new FlatMetric(1), default(Sine));
+
+        Assert.All((double[])[0.1, 1.0, 2.0, 3.0], angle => Assert.All(
+            from first in (int[])[0, 1] from second in (int[])[0, 1] select (first, second),
+            place => Assert.Equal(
+                product.ValueAt(place.first, place.second, angle, 0.4),
+                default(RoundSphereMetric).ValueAt(place.first, place.second, angle, 0.4),
+                15)));
+    }
+
+    private readonly struct Sine : ISmoothFunction
+    {
+        public TNumber At<TNumber>(ReadOnlySpan<TNumber> point)
+            where TNumber : struct, ISmoothNumber<TNumber> => TNumber.Sin(point[0]);
     }
 
     // The default value of the type is the sphere of radius one, not one of radius 0 on which every distance is 0.
     [Fact]
     public void RoundSphereMetric_ByDefault_IsTheSphereOfRadiusOne()
     {
-        double[] point = [Math.PI / 3, 0.4];
+        Assert.Equal(1, default(RoundSphereMetric).ValueAt(0, 0, Math.PI / 3, 0.4));
+        Assert.Equal(0.75, default(RoundSphereMetric).ValueAt(1, 1, Math.PI / 3, 0.4), 1e-15);
+        Assert.Equal(2, RiemannianCurvature.ScalarCurvature(default(RoundSphereMetric), [Math.PI / 3, 0.4]), 14);
+    }
 
-        Assert.Equal(1, default(RoundSphereMetric).Component(0, 0, point));
-        Assert.Equal(0.75, default(RoundSphereMetric).Component(1, 1, point), 1e-15);
-        Assert.Equal(new RoundSphereMetric(1).Derivative(1, 1, 0, point), default(RoundSphereMetric).Derivative(1, 1, 0, point));
+    // The metrics of a plane, of a spacetime and of one whose coordinates are not at right angles.
+    [Fact]
+    public void Inner_AddsTheProductsThatTheComponentsWeigh()
+    {
+        Assert.Equal(11, Plane.Inner([0, 0], [1, 2], [3, 4]));
+        Assert.Equal(-3 + 8 + 15, new FlatMetric(2, 1).Inner([0, 0, 0], [1, 2, 3], [3, 4, 5]));
+        Assert.Equal((1 * 3) + (0.5 * ((1 * 4) + (2 * 3))) + (2 * 4), default(Oblique).Inner([0, 0], [1, 2], [3, 4]));
+        Assert.Throws<ArgumentException>(() => Plane.Inner([0, 0], [1], [3, 4]));
+    }
+
+    private readonly struct Oblique : IRiemannianMetric
+    {
+        public int Dimension => 2;
+
+        public TNumber Component<TNumber>(int first, int second, ReadOnlySpan<TNumber> point)
+            where TNumber : struct, ISmoothNumber<TNumber> => first == second ? 1.0 : 0.5;
+    }
+
+    [Fact]
+    public void Curvature_WhereTheMetricGivesNone_IsRefused()
+    {
+        Assert.Throws<InvalidOperationException>(() => RiemannianCurvature.ScalarCurvature(Sphere, [0.0, 0.0]));
+        Assert.Throws<ArgumentException>(() => RiemannianCurvature.ScalarCurvature(Sphere, [1.0]));
+        Assert.Throws<ArgumentOutOfRangeException>(() =>
+            RiemannianCurvature.ScalarCurvature(new ConformalScaledMetric(Plane, SmoothFormula.Constant(0)), Point));
+        Assert.Throws<ArgumentOutOfRangeException>(() => new FlatMetric(0));
     }
 }

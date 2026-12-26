@@ -1,4 +1,5 @@
 using DSAExperimentation.Domain.Science.Physics;
+using DSAExperimentation.Transformations.RealFunctions.Smooth;
 
 namespace DSAExperimentation.Tests.Domain.Science.Physics;
 
@@ -10,10 +11,7 @@ public sealed class SymplecticModelsTests
         var form = SymplecticModels.CanonicalForm;
         Assert.True(SymplecticModels.IsClosedNondegenerate(form));
         Assert.Equal(1.0, SymplecticModels.FlowDeterminant(0.7, 2.0), 9);
-        Assert.Equal(1.0, SymplecticModels.PoissonBracket((q, _) => q, (_, p) => p, 0.5, 0.3), 5);
-
-        var bracketQ = SymplecticModels.PoissonBracket((x, _) => x, (_, y) => y, 0.5, 0.3);
-        Assert.InRange(bracketQ, 0.99999, 1.00001);
+        Assert.Equal(1.0, SymplecticModels.PoissonBracket(SmoothFormula.Variable(0), SmoothFormula.Variable(1)).ValueAt(0.5, 0.3));
         Assert.Equal(1.125, SymplecticModels.LegendreHamiltonian(v => v * v / 2, 1.5), 2);
     }
 

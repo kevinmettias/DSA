@@ -731,12 +731,12 @@
           "id": "special_and_general_relativity",
           "topic": "Special and general relativity",
           "status": "witnessed",
-          "notes": "Lorentz, Schwarzschild, redshift and interval models exist; numerical GR is deferred.",
+          "notes": "Lorentz, Schwarzschild, redshift and interval models exist, and the curvature of a spacetime follows from its metric, exactly to rounding; numerical GR is deferred.",
           "evidence": [
             "DSAExperimentation/Domain/Science/Physics/Spacetimes/LorentzTransformation.cs",
             "DSAExperimentation/Domain/Science/Physics/Spacetimes/SchwarzschildGeometry.cs",
-            "DSAExperimentation/Domain/Science/Physics/Spacetimes/StaticSphereSpacetimeMetric.cs",
-            "DSAExperimentation/Domain/Science/Physics/Spacetimes/MinkowskiMetric.cs",
+            "DSAExperimentation/Domain/Science/Physics/Spacetimes/SchwarzschildMetric.cs",
+            "DSAExperimentation/Domain/Science/Physics/Spacetimes/StaticSpacetimes.cs",
             "DSAExperimentation/Domain/Science/Physics/Spacetimes/SpacetimeLaws.cs",
             "DSAExperimentation/Domain/Science/Physics/GaugeFields/U1Connection.cs",
             "DSAExperimentation/Domain/Science/Physics/GaugeFields/U1FieldStrength.cs"

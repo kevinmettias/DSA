@@ -803,8 +803,8 @@
       "domain": "Physical sciences",
       "status": "witnessed",
       "evidence": [
-        "DSAExperimentation/Domain/Science/Physics/Spacetimes/StaticSphereSpacetimeMetric.cs",
-        "DSAExperimentation/Domain/Science/Physics/Spacetimes/MinkowskiMetric.cs",
+        "DSAExperimentation/Domain/Science/Physics/Spacetimes/SchwarzschildMetric.cs",
+        "DSAExperimentation/Domain/Science/Physics/Spacetimes/StaticSpacetimes.cs",
         "DSAExperimentation/Domain/Science/Physics/Spacetimes/SpacetimeLaws.cs",
         "DSAExperimentation/Domain/Science/Physics/GaugeFields/U1Connection.cs",
         "DSAExperimentation/Domain/Science/Physics/GaugeFields/U1FieldStrength.cs",

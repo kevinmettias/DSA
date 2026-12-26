@@ -3,7 +3,7 @@ using DSAExperimentation.Operations.Semirings;
 using DSAExperimentation.Operations.Semirings.Rings;
 using DSAExperimentation.Operations.Semirings.Rings.Fields;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Arithmetic;
-using DSAExperimentation.Values.Numbers.DualNumbers;
+using DSAExperimentation.Transformations.RealFunctions.Smooth;
 using DSAExperimentation.Values.Numbers.Fractions;
 
 namespace DSAExperimentation.Tests.Relations.Graphs.Acyclic.Forests.Trees.Terms.Arithmetic;
@@ -72,9 +72,8 @@ public sealed class DifferentiationTests
     private static double Derivative(ArithmeticExpression expression, int input, double[] point) =>
         Differentiation.Of(expression, input).Fold(new Evaluation<FloatingPlusTimes<double>, double>(point));
 
-    private static double DualDerivative(ArithmeticExpression expression, int input, double[] point) => expression
-        .Fold(new Evaluation<DualNumber, DualNumber>([.. point.Select((value, index) => new DualNumber(value, index == input ? 1 : 0))]))
-        .Infinitesimal;
+    private static double DualDerivative(ArithmeticExpression expression, int input, double[] point) =>
+        new SmoothFormula(expression).DerivativeIn(input).ValueAt(point);
 
     // The derivative at the same point over fractions, or none where the formula divides by 0.
     private static double? ExactDerivative(ArithmeticExpression expression, int input)

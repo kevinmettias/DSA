@@ -1,4 +1,5 @@
 using DSAExperimentation.Transformations.RealFunctions.Extrema;
+using DSAExperimentation.Transformations.RealFunctions.Smooth;
 
 namespace DSAExperimentation.Domain.Science.Physics;
 
@@ -41,32 +42,14 @@ public static class SymplecticModels
     }
 
     /// <summary>The canonical Poisson bracket {f,g} = ∂_q f ∂_p g − ∂_p f ∂_q g.</summary>
+    /// <typeparam name="TFirst">The type of the first observable.</typeparam>
+    /// <typeparam name="TSecond">The type of the second observable.</typeparam>
     /// <param name="first">The first observable f(q,p).</param>
     /// <param name="second">The second observable g(q,p).</param>
-    /// <param name="q">The position coordinate.</param>
-    /// <param name="p">The momentum coordinate.</param>
-    /// <param name="step">The finite-difference step.</param>
-    /// <returns>The bracket value.</returns>
-    public static double PoissonBracket(
-        Func<double, double, double> first,
-        Func<double, double, double> second,
-        double q,
-        double p,
-        double step = 1e-5)
-    {
-        ArgumentNullException.ThrowIfNull(first);
-        ArgumentNullException.ThrowIfNull(second);
-        if (step <= 0)
-        {
-            throw new ArgumentOutOfRangeException(nameof(step));
-        }
-
-        var dqFirst = (first(q + step, p) - first(q - step, p)) / (2 * step);
-        var dpFirst = (first(q, p + step) - first(q, p - step)) / (2 * step);
-        var dqSecond = (second(q + step, p) - second(q - step, p)) / (2 * step);
-        var dpSecond = (second(q, p + step) - second(q, p - step)) / (2 * step);
-        return (dqFirst * dpSecond) - (dpFirst * dqSecond);
-    }
+    /// <returns>The bracket, which is again a function of (q,p).</returns>
+    public static PoissonBracket<TFirst, TSecond> PoissonBracket<TFirst, TSecond>(TFirst first, TSecond second)
+        where TFirst : ISmoothFunction
+        where TSecond : ISmoothFunction => new(first, second);
 
     /// <summary>Computes the Legendre transform H(p) = sup_v (p v − L(v)) of a convex Lagrangian.</summary>
     /// <param name="lagrangian">

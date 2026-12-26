@@ -21,7 +21,7 @@ public sealed class ArithmeticWitnessTests
         Assert.All(Integers, value => Assert.Equal(value, IntegerArithmetic<CheckedInteger<BigInteger>, BigInteger>.FromInteger(value)));
         Assert.All(Integers, value => Assert.Equal(new BigFraction(value, 1), FieldArithmetic<BigFraction, BigFraction>.FromInteger(value)));
         Assert.All(Integers, value => Assert.Equal((double)value, FloatingPlusTimes<double>.FromInteger(value)));
-        Assert.All(Integers, value => Assert.Equal(new DualNumber(value, 0), DualNumber.FromInteger(value)));
+        Assert.All(Integers, value => Assert.Equal(new DualNumber<RealNumber>(value, 0), DualNumber<RealNumber>.FromInteger(value)));
     }
 
     [Fact]
@@ -59,11 +59,11 @@ public sealed class ArithmeticWitnessTests
     [Fact]
     public void DualNumbers_DividingUndoesMultiplying()
     {
-        DualNumber[] values = [new(1, 0), new(2, 1), new(-0.5, 4), new(4, -2)];
+        DualNumber<RealNumber>[] values = [new(1, 0), new(2, 1), new(-0.5, 4), new(4, -2)];
         Assert.All(values, left => Assert.All(values, right =>
         {
-            Assert.Equal(left, DualNumber.Divide(DualNumber.Multiply(left, right), right));
-            Assert.Equal(left, DualNumber.Subtract(DualNumber.Add(left, right), right));
+            Assert.Equal(left, left * right / right);
+            Assert.Equal(left, left + right - right);
         }));
     }
 }

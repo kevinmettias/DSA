@@ -12,21 +12,6 @@ public readonly struct RiemannianFinslerMetric(IRiemannianMetric metric) : IFins
         ArgumentNullException.ThrowIfNull(point);
         ArgumentNullException.ThrowIfNull(direction);
 
-        if (point.Length < _metric.Dimension || direction.Length < _metric.Dimension)
-        {
-            throw new ArgumentException("The point and direction must cover every metric coordinate.");
-        }
-
-        var squared = 0.0;
-
-        for (var first = 0; first < _metric.Dimension; first++)
-        {
-            for (var second = 0; second < _metric.Dimension; second++)
-            {
-                squared += _metric.Component(first, second, point) * direction[first] * direction[second];
-            }
-        }
-
-        return Math.Sqrt(Math.Max(0.0, squared));
+        return Math.Sqrt(Math.Max(0.0, _metric.Inner(point, direction, direction)));
     }
 }

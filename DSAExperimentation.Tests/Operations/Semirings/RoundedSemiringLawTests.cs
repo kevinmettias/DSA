@@ -77,7 +77,7 @@ public sealed partial class RoundedSemiringLawTests
     [Fact]
     public void DualNumber_BreaksEachExactLaw_AndHoldsTheRoundedOnes()
     {
-        Model<DualNumber, (Rational Real, Rational Infinitesimal)> model = new(
+        Model<DualNumber<RealNumber>, (Rational Real, Rational Infinitesimal)> model = new(
             value => (ExactNumbers.Of(value.Real), ExactNumbers.Of(value.Infinitesimal)),
             (left, right) => (left.Real + right.Real, left.Infinitesimal + right.Infinitesimal),
             (left, right) => (left.Real * right.Real, (left.Real * right.Infinitesimal) + (left.Infinitesimal * right.Real)),
@@ -85,10 +85,10 @@ public sealed partial class RoundedSemiringLawTests
             value => Math.Abs(value.Real) + Math.Abs(value.Infinitesimal),
             (left, right) => left + right,
             (left, right) => left * right);
-        DualNumber[] values = [new(0.1, 0.2), new(0.3, -0.7), new(-1.1, 0.1), new(0.7, 0.3), new(0.2, 1.1)];
+        DualNumber<RealNumber>[] values = [new(0.1, 0.2), new(0.3, -0.7), new(-1.1, 0.1), new(0.7, 0.3), new(0.2, 1.1)];
 
-        var broken = AssertRoundedLaws<DualNumber, DualNumber, (Rational, Rational)>(values, model);
-        AssertRoundoffs<DualNumber, DualNumber, (Rational, Rational)>(random => new(Draw(random), Draw(random)), model);
+        var broken = AssertRoundedLaws<DualNumber<RealNumber>, DualNumber<RealNumber>, (Rational, Rational)>(values, model);
+        AssertRoundoffs<DualNumber<RealNumber>, DualNumber<RealNumber>, (Rational, Rational)>(random => new(Draw(random), Draw(random)), model);
 
         Assert.True(broken is { Sums: > 0, Products: > 0, Distributions: > 0 }, broken.ToString());
     }
@@ -105,7 +105,9 @@ public sealed partial class RoundedSemiringLawTests
         Assert.Equal((0, unit), RoundoffsOf<FloatingMinPlus<double>, double>());
         Assert.Equal((0, unit), RoundoffsOf<MaxTimes<double>, double>());
         Assert.Equal((unit, Math.Sqrt(5) * unit), RoundoffsOf<Complex, Complex>());
-        Assert.Equal((unit, 2 * unit), RoundoffsOf<DualNumber, DualNumber>());
+        Assert.Equal((unit, unit), RoundoffsOf<RealNumber, RealNumber>());
+        Assert.Equal((unit, 2 * unit), RoundoffsOf<DualNumber<RealNumber>, DualNumber<RealNumber>>());
+        Assert.Equal((unit, 3 * unit), RoundoffsOf<DualNumber<DualNumber<RealNumber>>, DualNumber<DualNumber<RealNumber>>>());
         Assert.Equal((0, 0), RoundoffsOf<PlusTimes<int>, int>());
         Assert.Equal((0, 0), RoundoffsOf<RingSemiring<Rational, Rational>, Rational>());
     }

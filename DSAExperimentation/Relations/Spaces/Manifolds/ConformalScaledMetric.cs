@@ -1,52 +1,30 @@
+using DSAExperimentation.Transformations.RealFunctions.Smooth;
+using DSAExperimentation.Values.Numbers.DualNumbers;
+
 namespace DSAExperimentation.Relations.Spaces.Manifolds;
 
-/// <summary>A Riemannian metric scaled by a positive point-dependent conformal factor.</summary>
-public sealed class ConformalScaledMetric : IRiemannianMetric
+/// <summary>A metric scaled by a positive factor that depends on the point. Angles stay as they were.</summary>
+/// <param name="inner">The metric that is scaled.</param>
+/// <param name="factor">The factor of the components, positive at each point where the metric is asked for.</param>
+public sealed class ConformalScaledMetric(IRiemannianMetric inner, ISmoothFunction factor) : IRiemannianMetric
 {
-    private readonly IRiemannianMetric _inner;
-    private readonly Func<double[], double> _factor;
-
-    /// <summary>Wraps a metric with a positive scale factor.</summary>
-    /// <param name="inner">The underlying Riemannian metric.</param>
-    /// <param name="factor">The positive conformal factor at each point.</param>
-    public ConformalScaledMetric(IRiemannianMetric inner, Func<double[], double> factor)
-    {
-        _inner = inner ?? throw new ArgumentNullException(nameof(inner));
-        _factor = factor ?? throw new ArgumentNullException(nameof(factor));
-    }
-
-    /// <inheritdoc/>
-    public IManifold UnderlyingManifold => _inner.UnderlyingManifold;
+    private readonly IRiemannianMetric _inner = inner ?? throw new ArgumentNullException(nameof(inner));
+    private readonly ISmoothFunction _factor = factor ?? throw new ArgumentNullException(nameof(factor));
 
     /// <inheritdoc/>
     public int Dimension => _inner.Dimension;
 
     /// <inheritdoc/>
-    public double Component(int first, int second, double[] point)
+    public TNumber Component<TNumber>(int first, int second, ReadOnlySpan<TNumber> point)
+        where TNumber : struct, ISmoothNumber<TNumber>
     {
-        ArgumentNullException.ThrowIfNull(point);
-        var scale = _factor(point);
+        var scale = _factor.At(point);
 
-        if (scale <= 0.0)
+        if (!(scale.Value > 0.0))
         {
             throw new ArgumentOutOfRangeException(nameof(point), "The conformal factor must be positive.");
         }
 
         return scale * _inner.Component(first, second, point);
-    }
-
-    /// <inheritdoc/>
-    public double Derivative(int first, int second, int direction, double[] point)
-    {
-        ArgumentNullException.ThrowIfNull(point);
-        const double step = 1e-6;
-        var plus = (double[])point.Clone();
-        var minus = (double[])point.Clone();
-        plus[direction] += step;
-        minus[direction] -= step;
-        var derivative = (_factor(plus) - _factor(minus)) / (2.0 * step);
-        var scale = _factor(point);
-        return (derivative * _inner.Component(first, second, point))
-            + (scale * _inner.Derivative(first, second, direction, point));
     }
 }
