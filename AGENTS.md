@@ -38,7 +38,7 @@ id.
 - `routes`: quick topic routes;
 - `codeEntryPoints`: source and test directories.
 
-Read the JSON first to resolve a file, line and anchor, then read the targeted document range.
+Query it with `jq` to find a file, line and anchor, then read that range. At about 350 KB it is never read whole.
 
 Example queries:
 - section owners: `jq '.sections[] | select(.section == "17.9")' DOCUMENTATION-INDEX.json`

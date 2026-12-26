@@ -38,15 +38,15 @@ history) to make progress on it.
   `id`, `title`, `difficulty`, `acceptance`, `status`
   (`pending`/`done`/`blocked`/`skipped`), `skipReason`, `testPath`,
   `benchmarkPath`, `primitivesUsed`, `notes`.
-- 13 already `done` (prior session's curated sample: TwoSum, ValidParentheses,
-  MinStack, MergeTwoSortedLists, NetworkDelayTime, CourseSchedule,
-  RedundantConnection, KthLargestElement, LowestCommonAncestorOfBst,
-  MergeIntervals, Subsets, ClimbingStairs, ImplementTrie). 5 of those 13 have a
-  benchmark already; the other 8 are noted as needing a benchmark backfill for
-  policy consistency (every test should get one).
+- On 2026-12-25: 1,110 `done`, 13 `blocked`, 4 `skipped` and none `pending`.
+  **So this job has nothing left to start.** A call returns `{ done: true }`
+  until problems are added to the manifest or a blocked one is reopened.
+- The 13 `blocked` ones each say why in `notes`. They need a pass of their own.
+- Of the 1,110, 918 carry `architectureTier: "section-17"`. The other 192 are
+  the work of the companion job, `MIGRATION-RUNBOOK.md`.
 - 4 marked `skipped` (192/193/194/195 — LeetCode's Shell category, no
   algorithmic content).
-- Everything else starts `pending`.
+- These numbers go stale. The command below prints the live ones.
 
 ## Checking progress
 
